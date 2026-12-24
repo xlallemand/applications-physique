@@ -69,15 +69,15 @@ function etape1(c_) {
   const kmh = hasard([36, 54, 72, 108]), ms = hasard([5, 15, 20, 30]), kmh3 = hasard([50, 80, 100, 130]);
   c_.aToi(carte, [
     { titre: 'Des km/h aux m/s', enonce: `<p>Un TER roule à ${kmh} km/h.</p>`,
-      parties: [{ type: 'nombre', q: 'Convertis cette vitesse en m/s.', label: 'v =', valeur: kmh / 3.6, unite: 'm/s', signe: false, rel: .01,
+      parties: [{ type: 'nombre', calc: true, q: 'Convertis cette vitesse en m/s.', label: 'v =', valeur: kmh / 3.6, unite: 'm/s', signe: false, rel: .01,
         diag: v => (proche(v, kmh * 3.6, .02) ? 'Des km/h aux m/s, on <b>divise</b> par 3,6 (le nombre en m/s est plus petit).' : 'v (m/s) = v (km/h) / 3,6.'),
         solution: calc(`v = ${fr(kmh, '3,6')} = ${c(fmt(kmh / 3.6) + ' m/s')}`) }] },
     { titre: 'Des m/s aux km/h', enonce: `<p>Un cycliste roule à ${ms} m/s.</p>`,
-      parties: [{ type: 'nombre', q: 'Convertis cette vitesse en km/h.', label: 'v =', valeur: ms * 3.6, unite: 'km/h', signe: false, rel: .01,
+      parties: [{ type: 'nombre', calc: true, q: 'Convertis cette vitesse en km/h.', label: 'v =', valeur: ms * 3.6, unite: 'km/h', signe: false, rel: .01,
         diag: v => (proche(v, ms / 3.6, .02) ? 'Des m/s aux km/h, on <b>multiplie</b> par 3,6 (le nombre en km/h est plus grand).' : 'v (km/h) = v (m/s) × 3,6.'),
         solution: calc(`v = ${ms} × 3,6 = ${c(fmt(ms * 3.6) + ' km/h')}`) }] },
     { titre: 'Un résultat à arrondir', enonce: `<p>Une voiture roule à ${kmh3} km/h.</p>`,
-      parties: [{ type: 'nombre', q: 'Convertis cette vitesse en m/s (3 chiffres significatifs).', label: 'v =', valeur: kmh3 / 3.6, unite: 'm/s', signe: false, rel: .01, affiche: fmt(r3(kmh3 / 3.6)),
+      parties: [{ type: 'nombre', calc: true, q: 'Convertis cette vitesse en m/s (3 chiffres significatifs).', label: 'v =', valeur: kmh3 / 3.6, unite: 'm/s', signe: false, rel: .01, affiche: fmt(r3(kmh3 / 3.6)),
         diag: v => (proche(v, kmh3 * 3.6, .02) ? 'Des km/h aux m/s, on <b>divise</b> par 3,6.' : 'v (m/s) = v (km/h) / 3,6.'),
         solution: calc(`v = ${fr(kmh3, '3,6')} ≈ ${c(fmt(r3(kmh3 / 3.6)) + ' m/s')}`) }] },
   ]);
@@ -97,13 +97,13 @@ function etape2(c_) {
       parties: [
         { type: 'nombre', q: 'Convertis la masse en kg (1 t = 1 000 kg).', label: 'm =', valeur: 38000, unite: 'kg', signe: false,
           diag: v => (proche(v, 38) ? 'La masse est donnée en tonnes : multiplie par 1 000.' : '1 t = 1 000 kg.'), solution: calc(`m = 38 × 1 000 = ${c('38 000 kg')}`) },
-        { type: 'nombre', q: 'Convertis la vitesse en m/s.', label: 'v =', valeur: 20, unite: 'm/s', signe: false,
+        { type: 'nombre', calc: true, q: 'Convertis la vitesse en m/s.', label: 'v =', valeur: 20, unite: 'm/s', signe: false,
           diag: v => (proche(v, 259.2) ? 'Des km/h aux m/s, on <b>divise</b> par 3,6.' : 'v = 72 / 3,6.'), solution: calc(`v = 72 / 3,6 = ${c('20 m/s')}`) },
-        { type: 'sci', q: `Calcule son énergie cinétique ${EC_}.`, label: `${EC_} =`, valeur: ec(38000, 20), unite: 'J', cs: 2, rel: .01,
+        { type: 'sci', calc: true, q: `Calcule son énergie cinétique ${EC_}.`, label: `${EC_} =`, valeur: ec(38000, 20), unite: 'J', cs: 2, rel: .01,
           diag: x => diagEc(x, 38000, 20, { v: 72, m: 38 }), solution: calc(`${EC_} = 0,5 × 38 000 × 20² = 7 600 000 J = ${c('7,6 × 10<sup>6</sup> J')}`) },
       ] },
     { titre: 'Une moto', enonce: '<p>Une moto de 250 kg (avec son pilote) roule à <b>108 km/h</b>.</p>',
-      parties: [{ type: 'sci', q: `Calcule son énergie cinétique ${EC_} (3 chiffres significatifs).`, label: `${EC_} =`, valeur: ec(250, 30), unite: 'J', cs: 3, rel: .01,
+      parties: [{ type: 'sci', calc: true, q: `Calcule son énergie cinétique ${EC_} (3 chiffres significatifs).`, label: `${EC_} =`, valeur: ec(250, 30), unite: 'J', cs: 3, rel: .01,
         diag: x => diagEc(x, 250, 30, { v: 108 }), solution: calc(`v = 108 / 3,6 = 30 m/s ; ${EC_} = 0,5 × 250 × 30² = 112 500 J ≈ ${c('1,13 × 10<sup>5</sup> J')}`) }] },
   ]);
   return carte;

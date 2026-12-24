@@ -38,7 +38,7 @@ const G1 = [
     const [m, a, u] = hasard([[600, 11.1, 'kg'], [740, 11.5, 'kg'], [46, 2.5, 'g'], [1200, 2, 'kg'], [10, 6, 't']]);
     const mk = u === 'g' ? m / 1000 : u === 't' ? m * 1000 : m, F = mk * a;
     return { theme: 'Σ F = m a', enonce: `<p>Un système de masse ${fmt(m)} ${u === 't' ? 'tonnes' : u} a une accélération de ${fmt(a)} ${MS2}.</p>`,
-      parties: [{ type: 'sci', q: 'Calcule la valeur de la résultante des forces (3 chiffres significatifs).', label: 'Σ F =', valeur: F, unite: 'N', cs: 3, rel: .01,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule la valeur de la résultante des forces (3 chiffres significatifs).', label: 'Σ F =', valeur: F, unite: 'N', cs: 3, rel: .01,
         diag: v => proche(v, m * a, .02) && u !== 'kg' ? 'Convertis la masse en kg.' : proche(v, mk / a, .02) ? 'Σ F = m × a : on multiplie.' : 'Σ F = m × a, m en kg.',
         solution: calc(`Σ F = m × a = ${fmt(mk)} kg × ${fmt(a)} ${MS2} ≈ ${c(sci(F, 3) + ' N')}`) }] };
   },
@@ -54,13 +54,13 @@ const G2 = [
   function accel() {
     const [F, m] = hasard([[3000, 1200], [6660, 600], [150, 75], [9000, 1500], [0.115, 0.046]]);
     return { theme: 'a = Σ F / m', enonce: `<p>La résultante des forces sur un système de ${fmt(m)} kg vaut ${fmt(F)} N.</p>`,
-      parties: [fq.nombre('Calcule son accélération (3 chiffres significatifs).', 'a =', F / m, MS2, { signe: false, rel: .01, affiche: fmt(r3(F / m)),
+      parties: [fq.nombre('Calcule son accélération (3 chiffres significatifs).', 'a =', F / m, MS2, { calc: true, signe: false, rel: .01, affiche: fmt(r3(F / m)),
         diag: v => proche(v, F * m, .02) ? 'a = Σ F / m : on divise.' : proche(v, m / F, .02) ? 'Rapport inversé : a = Σ F / m.' : 'a = Σ F / m.', solution: calc(`a = ${fr('Σ F', 'm')} = ${fr(fmt(F), fmt(m))} ${eg(F / m)} ${c(fmt(r3(F / m)) + ' ' + MS2)}`) })] };
   },
   function masse() {
     const [F, a] = hasard([[2400, 2], [8510, 11.5], [60000, 6]]);
     return { theme: 'Retrouver la masse', enonce: `<p>Une résultante de ${fmt(F)} N donne à un véhicule une accélération de ${fmt(a)} ${MS2}.</p>`,
-      parties: [fq.nombre('Quelle est la masse du véhicule ?', 'm =', F / a, 'kg', { signe: false, rel: .01, diag: v => proche(v, F * a, .02) ? 'm = Σ F / a : on divise.' : 'Σ F = m a donc m = Σ F / a.', solution: calc(`m = ${fr('Σ F', 'a')} = ${fr(fmt(F), fmt(a))} = ${c(fmt(r3(F / a)) + ' kg')}`) })] };
+      parties: [fq.nombre('Quelle est la masse du véhicule ?', 'm =', F / a, 'kg', { calc: true, signe: false, rel: .01, diag: v => proche(v, F * a, .02) ? 'm = Σ F / a : on divise.' : 'Σ F = m a donc m = Σ F / a.', solution: calc(`m = ${fr('Σ F', 'a')} = ${fr(fmt(F), fmt(a))} = ${c(fmt(r3(F / a)) + ' kg')}`) })] };
   },
 ];
 
@@ -70,14 +70,14 @@ const G3 = [
     const [m, a, f] = hasard([[850, 2.5, 250], [1200, 1.5, 400], [900, 3, 350], [1500, 2, 600]]);
     return { theme: 'Force motrice', enonce: `<p>Une voiture de ${fmt(m)} kg démarre en ligne droite avec une accélération de ${fmt(a)} ${MS2}. Les frottements valent f = ${f} N ; le poids et la réaction de la route se compensent.</p>`,
       parties: [fq.choix('Quelle relation écrire ?', [o('ok', 'm a = F<sub>m</sub> − f'), o('a', 'm a = F<sub>m</sub> + f'), o('b', 'm a = f − F<sub>m</sub>')], 'ok', { indices: { a: 'Les frottements s\'opposent au mouvement : ils comptent négativement.', b: 'La force motrice est dans le sens du mouvement : elle compte positivement.' }, solution: '<p>Projection sur le sens du mouvement : m a = F<sub>m</sub> − f.</p>' }),
-        fq.nombre('Calcule la force motrice.', 'F<sub>m</sub> =', m * a + f, 'N', { signe: false, rel: .005, diag: v => proche(v, m * a - f) ? 'F<sub>m</sub> = m a <b>+</b> f.' : proche(v, m * a) ? 'N\'oublie pas les frottements.' : 'F<sub>m</sub> = m a + f.', solution: calc(`F<sub>m</sub> = m a + f = ${fmt(m)} × ${fmt(a)} + ${f} = ${c(fmt(m * a + f) + ' N')}`) })] };
+        fq.nombre('Calcule la force motrice.', 'F<sub>m</sub> =', m * a + f, 'N', { calc: true, signe: false, rel: .005, diag: v => proche(v, m * a - f) ? 'F<sub>m</sub> = m a <b>+</b> f.' : proche(v, m * a) ? 'N\'oublie pas les frottements.' : 'F<sub>m</sub> = m a + f.', solution: calc(`F<sub>m</sub> = m a + f = ${fmt(m)} × ${fmt(a)} + ${f} = ${c(fmt(m * a + f) + ' N')}`) })] };
   },
   function frottements() {
     const [m, v0, t] = hasard([[0.046, 10, 4], [0.16, 6, 3], [0.43, 8, 5]]);
     const a = v0 / t, f = m * a;
     return { theme: 'Frottements', enonce: `<p>Une balle de ${fmt(m * 1000)} g roule sur l'herbe : sa vitesse passe de ${v0} m/s à 0 en ${t} s. Le poids et la réaction du sol se compensent ; seuls les frottements <span class="vec-nom">f</span> ralentissent la balle.</p>`,
       parties: [fq.nombre('Calcule la valeur de l\'accélération.', 'a =', a, MS2, { signe: false, rel: .01, diag: x => proche(x, -a, .02) ? 'Pour la valeur, garde le nombre positif.' : 'a = |Δv| / Δt.', solution: calc(`a = ${fr(v0, t)} = ${c(fmt(r3(a)) + ' ' + MS2)}`) }),
-        fq.nombre('Calcule la valeur des frottements (3 chiffres significatifs).', 'f =', f, 'N', { signe: false, rel: .01, affiche: fmt(r3(f)),
+        fq.nombre('Calcule la valeur des frottements (3 chiffres significatifs).', 'f =', f, 'N', { calc: true, signe: false, rel: .01, affiche: fmt(r3(f)),
           diag: x => proche(x, m * 1000 * a, .02) ? 'Convertis la masse en kg.' : 'Σ F = f = m × a.', solution: calc(`<span class="vec-nom">P</span> + <span class="vec-nom">R</span><sub>N</sub> = <span class="vec-nom">0</span> donc Σ F = f = m a = ${fmt(m)} × ${fmt(r3(a))} ${eg(f)} ${c(fmt(r3(f)) + ' N')}`) })] };
   },
 ];

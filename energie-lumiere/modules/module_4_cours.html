@@ -146,10 +146,10 @@ function etape4(c_) {
       <p>En 3 h : E = P × Δt = 1 200 W × 3 h = 3 600 Wh = 3,6 kWh.</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Un panneau en été', enonce: '<p>Un panneau de 1,6 m² reçoit une irradiance de 800 W·m<sup>−2</sup>.</p>',
-      parties: [{ type: 'nombre', q: 'Calcule la puissance solaire reçue.', label: 'P<sub>reçue</sub> =', valeur: 1280, unite: 'W', signe: false, tol: .5,
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule la puissance solaire reçue.', label: 'P<sub>reçue</sub> =', valeur: 1280, unite: 'W', signe: false, tol: .5,
           diag: v => (pr(v, 800 / 1.6) || pr(v, 1.6 / 800) ? 'L\'unité W·m<sup>−2</sup> dit « W par m² » : on <b>multiplie</b> par la surface.' : 'P = 800 × 1,6.'),
           solution: calc(`P<sub>reçue</sub> = 800 W·m<sup>−2</sup> × 1,6 m² = ${c('1 280 W')}`) },
-        { type: 'sci', q: 'Quelle énergie reçoit-il en 2 h, en joules ?', label: 'E =', valeur: 1280 * 7200, unite: 'J', cs: 3, rel: .01,
+        { type: 'sci', calc: true, q: 'Quelle énergie reçoit-il en 2 h, en joules ?', label: 'E =', valeur: 1280 * 7200, unite: 'J', cs: 3, rel: .01,
           diag: v => (pr(v, 2560) ? 'Pour avoir des joules, la durée doit être en <b>secondes</b> : 2 h = 7 200 s.' : pr(v, 1280 * 120) ? '1 h = 3 600 s (et non 60 s).' : 'E = P × Δt = 1 280 × 7 200.'),
           solution: calc('Δt = 2 h = 2 × 3 600 s = 7 200 s') + calc(`E = P × Δt = 1 280 W × 7 200 s ≈ ${c('9,22 × 10<sup>6</sup> J')}`) }] },
   ]);
@@ -171,10 +171,10 @@ function etape5(c_) {
       parties: [{ type: 'nombre', q: 'Calcule la surface du panneau, en m².', label: 'S =', valeur: .36, unite: 'm²', signe: false, tol: .002,
           diag: v => (pr(v, 360000) ? 'Convertis d\'abord le côté en mètres : 100 mm = 0,100 m.' : pr(v, 3.6) ? 'La surface d\'un carré est a² : 0,100² = 0,0100 m².' : pr(v, .01) ? 'C\'est la surface d\'<b>une</b> cellule : multiplie par 36.' : 'S = 36 × 0,100².'),
           solution: calc(`S = 36 × (0,100 m)² = ${c('0,36 m²')}`) },
-        { type: 'nombre', q: 'Quelle puissance solaire reçoit-il ?', label: 'P<sub>reçue</sub> =', valeur: 324, unite: 'W', signe: false, tol: .5,
+        { type: 'nombre', calc: true, q: 'Quelle puissance solaire reçoit-il ?', label: 'P<sub>reçue</sub> =', valeur: 324, unite: 'W', signe: false, tol: .5,
           diag: v => (pr(v, 2500) ? 'P = irradiance × S : on multiplie.' : 'P = 900 × 0,36.'),
           solution: calc(`P<sub>reçue</sub> = 900 × 0,36 = ${c('324 W')}`) },
-        { type: 'nombre', q: 'Calcule son rendement, en pourcentage (une décimale).', label: 'η =', valeur: 50 / 324 * 100, unite: '%', signe: false, tol: .1, dec: 1,
+        { type: 'nombre', calc: true, q: 'Calcule son rendement, en pourcentage (une décimale).', label: 'η =', valeur: 50 / 324 * 100, unite: '%', signe: false, tol: .1, dec: 1,
           diag: v => (pr(v, 324 / 50 * 100) || pr(v, 324 / 50) ? 'η = P<sub>électrique</sub> / P<sub>reçue</sub> (plus petit que 1).' : pr(v, 50 / 324) ? 'Multiplie par 100 pour l\'avoir en %.' : 'η = 50 / 324, puis × 100.'),
           solution: calc(`η = ${fr('50 W', '324 W')} ≈ ${c('15,4 %')}`) }] },
   ]);

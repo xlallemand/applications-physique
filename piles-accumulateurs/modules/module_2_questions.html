@@ -33,7 +33,7 @@ const G1 = [
   function enWh() {
     const [U, Q] = hasard([[1.55, 105], [1.5, 2400], [7.4, 900], [3.7, 2600], [1.2, 2000], [3.6, 3400]]);
     return { theme: 'Énergie disponible', enonce: `<p>Une pile de tension nominale ${fmt(U)} V a une capacité de ${fmt(Q)} mAh.</p>`,
-      parties: [fq.nombre('Calcule l\'énergie disponible, en Wh (3 chiffres significatifs).', 'E =', U * Q / 1000, 'Wh', { rel: .01, signe: false, affiche: fmt(r3(U * Q / 1000)),
+      parties: [fq.nombre('Calcule l\'énergie disponible, en Wh (3 chiffres significatifs).', 'E =', U * Q / 1000, 'Wh', { calc: true, rel: .01, signe: false, affiche: fmt(r3(U * Q / 1000)),
         diag: v => proche(v, U * Q, .02) ? 'Convertis la capacité en Ah avant de multiplier (1 Ah = 1 000 mAh).' : proche(v, U * Q / 1000 * 3600, .02) ? 'C\'est en joules : avec Q en Ah, E est en Wh.' : 'E = U × Q, avec Q en Ah.',
         solution: calc(`Q = ${fmt(Q)} mAh = ${fmt(Q / 1000)} Ah<br>E = U × Q = ${fmt(U)} V × ${fmt(Q / 1000)} Ah ≈ ${c(fmt(r3(U * Q / 1000)) + ' Wh')}`) })] };
   },
@@ -48,7 +48,7 @@ const G1 = [
     const [U, Q] = hasard([[1.5, 2.4], [3.7, 2.6], [12, 80], [1.2, 2]]);
     const E = U * Q * 3600;
     return { theme: 'Énergie en joules', enonce: `<p>Un accumulateur de ${fmt(U)} V a une capacité de ${fmt(Q)} Ah.</p>`,
-      parties: [{ type: 'sci', q: 'Calcule l\'énergie disponible, en joules.', label: 'E =', valeur: E, unite: 'J', cs: 3, rel: .01,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule l\'énergie disponible, en joules.', label: 'E =', valeur: E, unite: 'J', cs: 3, rel: .01,
         diag: v => proche(v, U * Q, .02) ? 'C\'est en Wh : multiplie par 3 600 pour l\'avoir en joules.' : proche(v, U * Q * 60, .02) ? '1 h = 3 600 s (pas 60).' : 'E = U × Q avec Q en A·s (1 Ah = 3 600 A·s), ou E en Wh × 3 600.',
         solution: calc(`E = ${fmt(U)} × ${fmt(Q)} = ${fmt(U * Q)} Wh = ${fmt(U * Q)} × 3 600 J ≈ ${c(sci(E, 3) + ' J')}`) }] };
   },
@@ -63,7 +63,7 @@ const G2 = [
   function duree() {
     const [Q, I] = hasard([[2600, 30], [2600, 2600], [2400, 200], [1200, 50], [3000, 250], [800, 40]]);
     return { theme: 'Durée de fonctionnement', enonce: `<p>Une pile de capacité ${fmt(Q)} mAh alimente un appareil qui consomme ${I} mA.</p>`,
-      parties: [fq.nombre('Pendant combien de temps fonctionne-t-il (3 chiffres significatifs) ?', 'Δt =', Q / I, 'h', { rel: .01, signe: false, affiche: fmt(r3(Q / I)),
+      parties: [fq.nombre('Pendant combien de temps fonctionne-t-il (3 chiffres significatifs) ?', 'Δt =', Q / I, 'h', { calc: true, rel: .01, signe: false, affiche: fmt(r3(Q / I)),
         diag: v => proche(v, I / Q, .02) ? 'Rapport inversé : Δt = Q / I.' : proche(v, Q * I, .02) ? 'On divise : Δt = Q / I.' : 'Δt = Q / I.',
         solution: calc(`Q = I × Δt donc Δt = ${fr('Q', 'I')} = ${fr(fmt(Q) + ' mAh', I + ' mA')} ≈ ${c(fmt(r3(Q / I)) + ' h')}`) })] };
   },
@@ -71,7 +71,7 @@ const G2 = [
     const [Q, I] = hasard([[2.4, 300], [1.5, 250], [3.6, 450], [0.9, 150], [80, 11200]]);
     const ImA = I, IA = I / 1000;
     return { theme: 'Durée de fonctionnement', enonce: `<p>Une batterie de capacité ${fmt(Q)} Ah alimente un appareil qui consomme ${Q >= 80 ? fmt(IA) + ' A' : ImA + ' mA'}.</p>`,
-      parties: [fq.nombre('Pendant combien de temps fonctionne-t-il (3 chiffres significatifs) ?', 'Δt =', Q / IA, 'h', { rel: .01, signe: false, affiche: fmt(r3(Q / IA)),
+      parties: [fq.nombre('Pendant combien de temps fonctionne-t-il (3 chiffres significatifs) ?', 'Δt =', Q / IA, 'h', { calc: true, rel: .01, signe: false, affiche: fmt(r3(Q / IA)),
         diag: v => proche(v, Q / ImA, .02) ? `Convertis : ${ImA} mA = ${fmt(IA)} A (ou ${fmt(Q)} Ah = ${fmt(Q * 1000)} mAh).` : proche(v, IA / Q, .02) ? 'Rapport inversé : Δt = Q / I.' : 'Δt = Q / I, avec des unités qui vont ensemble.',
         solution: calc(`Δt = ${fr(fmt(Q) + ' Ah', fmt(IA) + ' A')} ≈ ${c(fmt(r3(Q / IA)) + ' h')}`) })] };
   },
@@ -100,7 +100,7 @@ const G3 = [
   function sommeDuree() {
     const l = melanger(APPAREILS).slice(0, 2), I = l.reduce((s, x) => s + x[1], 0), Q = hasard([60, 80, 100, 120]);
     return { theme: 'Plusieurs appareils', enonce: `<p>Une batterie de ${Q} Ah alimente en même temps : ${l.map(x => `${x[0]} (${fmt(x[1])} A)`).join(' et ')}.</p>`,
-      parties: [fq.nombre('Combien de temps peut-elle les alimenter (3 chiffres significatifs) ?', 'Δt =', Q / I, 'h', { signe: false, rel: .01, affiche: fmt(r3(Q / I)),
+      parties: [fq.nombre('Combien de temps peut-elle les alimenter (3 chiffres significatifs) ?', 'Δt =', Q / I, 'h', { calc: true, signe: false, rel: .01, affiche: fmt(r3(Q / I)),
         diag: v => proche(v, Q / l[0][1], .02) || proche(v, Q / l[1][1], .02) ? 'Les deux appareils fonctionnent en même temps : additionne leurs intensités.' : proche(v, I / Q, .02) ? 'Rapport inversé : Δt = Q / I.' : 'I = somme des intensités, puis Δt = Q / I.',
         solution: calc(`I = ${l.map(x => fmt(x[1])).join(' + ')} = ${fmt(+I.toFixed(3))} A<br>Δt = ${fr(Q + ' Ah', fmt(+I.toFixed(3)) + ' A')} ≈ ${c(fmt(r3(Q / I)) + ' h')}`) })] };
   },

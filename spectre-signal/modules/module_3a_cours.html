@@ -75,7 +75,7 @@ function etape1(c_) {
         solution: `<p>Le motif se répète toutes les ${fmt(TM)} ms : par exemple, ${Math.floor(19 / TM)} périodes durent ${fmt(Math.floor(19 / TM) * TM)} ms.</p>` }),
       { type: 'nombre', q: 'Calcule la période T (durée mesurée divisée par n).', label: 'T =', valeur: TM, unite: 'ms', rel: .03, signe: false, diag: v => diagT(v, TM),
         solution: calc(`T = ${fr('durée', 'n')} ≈ ${c(fmt(TM) + ' ms')}`) },
-      { type: 'nombre', q: 'Calcule la fréquence f du signal.', label: 'f =', valeur: SM.f1, unite: 'Hz', rel: .03, signe: false,
+      { type: 'nombre', calc: true, q: 'Calcule la fréquence f du signal.', label: 'f =', valeur: SM.f1, unite: 'Hz', rel: .03, signe: false,
         diag: v => (proche(v, 1 / TM, .03) ? 'T doit être en <b>secondes</b> : ' + fmt(TM) + ' ms = ' + fmt(TM / 1000) + ' s.' : proche(v, TM, .03) ? 'f = 1 / T.' : 'f = 1 / T, avec T en s.'),
         solution: calc(`f = ${fr('1', 'T')} = ${fr('1', fmt(TM / 1000) + ' s')} = ${c(fmt(SM.f1) + ' Hz')}`) }] },
   ]);
@@ -92,7 +92,7 @@ function etape2(c_) {
     ${exemple(`<p>Exemple du cours : on mesure f = 149 Hz sur le signal ; le spectre donne un fondamental à f<sub>1</sub> = 150 Hz. Les deux concordent, à la précision de la lecture près.</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Du signal au spectre', enonce: `<p>On mesure la période d'un signal : T = ${fmt(T2)} ms.</p>`, parties: [
-      { type: 'nombre', q: 'Quelle est la fréquence f<sub>1</sub> du fondamental de son spectre ?', label: 'f<sub>1</sub> =', valeur: F2, unite: 'Hz', signe: false,
+      { type: 'nombre', calc: true, q: 'Quelle est la fréquence f<sub>1</sub> du fondamental de son spectre ?', label: 'f<sub>1</sub> =', valeur: F2, unite: 'Hz', signe: false,
         diag: v => (proche(v, 1 / T2, .02) ? 'Convertis T en secondes : ' + fmt(T2) + ' ms = ' + fmt(T2 / 1000) + ' s.' : 'f<sub>1</sub> = f = 1 / T, avec T en s.'),
         solution: calc(`f<sub>1</sub> = f = ${fr('1', fmt(T2 / 1000) + ' s')} = ${c(fmt(F2) + ' Hz')}`) },
       { type: 'nombre', q: `Quelle est la fréquence de son harmonique de rang ${N2} ?`, label: `f<sub>${N2}</sub> =`, valeur: N2 * F2, unite: 'Hz', signe: false,

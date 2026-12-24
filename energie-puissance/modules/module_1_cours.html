@@ -153,10 +153,10 @@ function etape3(c_) {
   const [ku, Wa3] = hasard([[2.8, 3000], [1.8, 2000], [4.5, 5000], [0.9, 1200]]); // P_u en kW, P_a en W
   c_.aToi(carte, [
     { titre: 'Même unité', enonce: `<p>Un appareil reçoit P<sub>a</sub> = ${Pa1} W et fournit P<sub>u</sub> = ${Pu1} W.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule son rendement (2 chiffres significatifs).', label: 'η =', valeur: Pu1 / Pa1, rel: .02, signe: false,
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule son rendement (2 chiffres significatifs).', label: 'η =', valeur: Pu1 / Pa1, rel: .02, signe: false,
         diag: v => diagEta(v, Pu1, Pa1), solution: `<p class="crs-calc">η = ${fr(Pu1 + ' W', Pa1 + ' W')} = ${c(EP.cs(Pu1 / Pa1, 2))}</p>` }] },
     { titre: 'Des unités différentes', enonce: `<p>Un petit moteur reçoit P<sub>a</sub> = ${fmt(Wa)} W et fournit P<sub>u</sub> = ${mu} mW.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule son rendement (2 chiffres significatifs).', label: 'η =', valeur: mu / 1000 / Wa, rel: .02, signe: false,
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule son rendement (2 chiffres significatifs).', label: 'η =', valeur: mu / 1000 / Wa, rel: .02, signe: false,
         diag: v => diagEta(v, mu / 1000, Wa, mu, Wa), solution: `<p class="crs-calc">P<sub>u</sub> = ${mu} mW = ${fmt(mu / 1000)} W<br>η = ${fr(fmt(mu / 1000) + ' W', fmt(Wa) + ' W')} = ${c(EP.cs(mu / 1000 / Wa, 2))}</p>` }] },
     { titre: 'En pourcentage', enonce: `<p>Un convertisseur reçoit P<sub>a</sub> = ${fmt(Wa3)} W et fournit P<sub>u</sub> = ${fmt(ku)} kW.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule son rendement, en pourcentage.', label: 'η =', valeur: 100 * ku * 1000 / Wa3, rel: .01, unite: '%', signe: false,
@@ -184,7 +184,7 @@ function etape4(c_) {
       parties: [{ type: 'nombre', q: 'Calcule la puissance utile.', label: 'P<sub>u</sub> =', valeur: e1 * Pa1, unite: 'W', rel: .01, signe: false,
         diag: v => diagPu(v, e1, Pa1), solution: `<p class="crs-calc">P<sub>u</sub> = η × P<sub>a</sub> = ${fmt(e1)} × ${fmt(Pa1)} W = ${c(fmt(+(e1 * Pa1).toPrecision(4)) + ' W')}</p>` }] },
     { titre: 'La puissance apportée', enonce: `<p>Un appareil de rendement η = ${fmt(e2)} fournit P<sub>u</sub> = ${fmt(Pu2)} mW.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule la puissance qu\'il reçoit, en mW.', label: 'P<sub>a</sub> =', valeur: Pu2 / e2, unite: 'mW', rel: .01, signe: false,
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule la puissance qu\'il reçoit, en mW.', label: 'P<sub>a</sub> =', valeur: Pu2 / e2, unite: 'mW', rel: .01, signe: false,
         diag: v => proche(v, Pu2 / e2 / 1000, .02) ? 'Le résultat est demandé en mW : garde l\'unité de P<sub>u</sub>.' : diagPa(v, e2, Pu2),
         solution: `<p class="crs-calc">P<sub>a</sub> = ${fr('P<sub>u</sub>', 'η')} = ${fr(fmt(Pu2) + ' mW', fmt(e2))} ≈ ${c(fmt(+(Pu2 / e2).toPrecision(3)) + ' mW')}</p>` }] },
   ]);
@@ -211,7 +211,7 @@ function etape5(c_) {
         indices: { a: 'Impossible : l\'énergie utile est toujours plus petite que l\'énergie apportée (il y a des pertes).', b: 'Un rendement supérieur à 100 % n\'existe pas.' },
         solution: `<p>η = P<sub>u</sub> / P<sub>a</sub> = ${Pu} / ${Pa} = ${fmt(+(Pu / Pa).toPrecision(3))}.</p>` }] },
     { titre: 'Des kW et des W', enonce: '<p>Un convertisseur reçoit P<sub>a</sub> = 3 000 W et fournit P<sub>u</sub> = 2,8 kW.</p>',
-      parties: [{ type: 'nombre', q: 'Calcule son rendement (2 chiffres significatifs).', label: 'η =', valeur: 2800 / 3000, rel: .02, signe: false,
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule son rendement (2 chiffres significatifs).', label: 'η =', valeur: 2800 / 3000, rel: .02, signe: false,
         diag: v => diagEta(v, 2800, 3000, 2.8, 3000), solution: `<p class="crs-calc">P<sub>u</sub> = 2,8 kW = 2 800 W<br>η = ${fr('2 800 W', '3 000 W')} ≈ ${c('0,93')} (93 %)</p>` }] },
   ]);
   return carte;

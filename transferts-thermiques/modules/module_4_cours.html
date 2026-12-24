@@ -70,7 +70,7 @@ function etape1(c_) {
       parties: [{ type: 'nombre', q: 'Calcule sa résistance thermique totale (3 chiffres significatifs).', label: 'R =', valeur: a + b, unite: KW, signe: false, rel: .01, affiche: cs(a + b, 3),
         diag: v => proche(v, a * b, .03) ? 'Les résistances de couches accolées s\'<b>additionnent</b>.' : 'R = R<sub>1</sub> + R<sub>2</sub>.', solution: `<p class="crs-calc">R = ${fmt(a)} + ${fmt(b)} ≈ ${c(cs(a + b, 3) + ' ' + KW)}</p>` }] },
     { titre: 'Trois couches', enonce: `<p>Un mur est formé de trois couches : R<sub>1</sub> = ${sci(x, 2)} ${KW}, R<sub>2</sub> = ${fmt(y)} ${KW} et R<sub>3</sub> = ${sci(z, 3)} ${KW}.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule sa résistance thermique totale (2 chiffres significatifs).', label: 'R =', valeur: x + y + z, unite: KW, signe: false, rel: .03, affiche: cs(x + y + z, 2),
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule sa résistance thermique totale (2 chiffres significatifs).', label: 'R =', valeur: x + y + z, unite: KW, signe: false, rel: .03, affiche: cs(x + y + z, 2),
         diag: v => proche(v, y, .02) ? 'N\'oublie pas les petites résistances : elles s\'ajoutent aussi.' : 'R = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> (attention aux puissances de 10).',
         solution: `<p class="crs-calc">R = ${fmt(x)} + ${fmt(y)} + ${fmt(z)} ≈ ${c(cs(x + y + z, 2) + ' ' + KW)}</p>` }] },
   ]);
@@ -103,15 +103,15 @@ function etape2(c_) {
       parties: [
         glisser(schemaParoi(d)),
         partieSens({ cotes: [`${d.cotes[0].nom === 'pièce' ? 'la pièce' : 'l\'intérieur'} (${fmt(d.cotes[0].T)} °C)`, `${d.cotes[1].nom === 'grenier' ? 'le grenier' : 'l\'extérieur'} (${fmt(d.cotes[1].T)} °C)`], bon: 1 }),
-        { type: 'sci', q: `Calcule la résistance R<sub>1</sub> de la couche de ${n1} (2 chiffres significatifs).`, label: 'R<sub>1</sub> =', valeur: R1, unite: KW, cs: 2, rel: .05,
+        { type: 'sci', calc: true, q: `Calcule la résistance R<sub>1</sub> de la couche de ${n1} (2 chiffres significatifs).`, label: 'R<sub>1</sub> =', valeur: R1, unite: KW, cs: 2, rel: .05,
           diag: v => proche(v, R1 * 100, .03) || proche(v, R1 * 1000, .03) ? `L'épaisseur doit être en mètres : ${c1.e} = ${fmt(c1.ev)} m.` : 'R<sub>1</sub> = e<sub>1</sub> / (λ<sub>1</sub> × S).',
           solution: `<p class="crs-calc">R<sub>1</sub> = ${fr(fmt(c1.ev), fmt(c1.lam) + ' × ' + fmt(d.S))} ≈ ${c(sci(R1, 2) + ' ' + KW)}</p>` },
-        { type: 'sci', q: `Calcule la résistance R<sub>2</sub> de la couche de ${n2} (2 chiffres significatifs).`, label: 'R<sub>2</sub> =', valeur: R2, unite: KW, cs: 2, rel: .05,
+        { type: 'sci', calc: true, q: `Calcule la résistance R<sub>2</sub> de la couche de ${n2} (2 chiffres significatifs).`, label: 'R<sub>2</sub> =', valeur: R2, unite: KW, cs: 2, rel: .05,
           diag: v => proche(v, R2 * 100, .03) || proche(v, R2 * 1000, .03) ? `L'épaisseur doit être en mètres : ${c2.e} = ${fmt(c2.ev)} m.` : 'R<sub>2</sub> = e<sub>2</sub> / (λ<sub>2</sub> × S).',
           solution: `<p class="crs-calc">R<sub>2</sub> = ${fr(fmt(c2.ev), fmt(c2.lam) + ' × ' + fmt(d.S))} ≈ ${c(sci(R2, 2) + ' ' + KW)}</p>` },
-        { type: 'nombre', q: 'Calcule la résistance totale de la paroi (3 chiffres significatifs).', label: 'R =', valeur: R, unite: KW, signe: false, rel: .01, affiche: cs(R, 3),
+        { type: 'nombre', calc: true, q: 'Calcule la résistance totale de la paroi (3 chiffres significatifs).', label: 'R =', valeur: R, unite: KW, signe: false, rel: .01, affiche: cs(R, 3),
           diag: v => proche(v, R1 * R2, .03) ? 'Les résistances s\'additionnent.' : 'R = R<sub>1</sub> + R<sub>2</sub>.', solution: `<p class="crs-calc">R = R<sub>1</sub> + R<sub>2</sub> ≈ ${c(cs(R, 3) + ' ' + KW)}</p>` },
-        { type: 'nombre', q: 'Calcule le flux thermique (3 chiffres significatifs).', label: 'Φ =', valeur: dT / R, unite: 'W', rel: .015, affiche: fmt(r3(dT / R)),
+        { type: 'nombre', calc: true, q: 'Calcule le flux thermique (3 chiffres significatifs).', label: 'Φ =', valeur: dT / R, unite: 'W', rel: .015, affiche: fmt(r3(dT / R)),
           aussi: [{ valeur: -dT / R, note: noteFluxNeg(`${de_(d.cotes[1].nom)} ${vers_(d.cotes[0].nom)}`, `${de_(d.cotes[0].nom)} ${vers_(d.cotes[1].nom)}`) }],
           diag: v => proche(Math.abs(v), dT / R1, .03) || proche(Math.abs(v), dT / R2, .03) ? 'Utilise la résistance <b>totale</b> R.' : proche(Math.abs(v), Math.abs(d.cotes[0].T + d.cotes[1].T) / R, .03) ? `Calcule bien ΔT = ${fmt(d.cotes[0].T)} − (${fmt(d.cotes[1].T)}) = ${dT} K.` : 'Φ = ΔT / R.',
           solution: `<p class="crs-calc">ΔT = ${fmt(d.cotes[0].T)} − (${fmt(d.cotes[1].T)}) = ${dT} K ; Φ = ${fr(dT, cs(R, 3))} ≈ ${c(fmt(r3(dT / R)) + ' W')}</p>` +
@@ -135,9 +135,9 @@ function etape3(c_) {
   const ea = hasard([12, 10, 20]), Ra2 = ea / 1000 / (.025 * 2), R = 2 * Rv + Ra2;
   c_.aToi(carte, [
     { titre: 'Un autre double vitrage', enonce: `<p>Double vitrage de 2,0 m<sup>2</sup> : deux verres de 4 mm (λ = 0,811) et ${ea} mm d'air (λ = 0,025). R<sub>verre</sub> ≈ 2,47 × 10<sup>−3</sup> K·W<sup>−1</sup>.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule la résistance de la lame d\'air (2 chiffres significatifs).', label: 'R<sub>air</sub> =', valeur: Ra2, unite: KW, signe: false, rel: .03, affiche: cs(Ra2, 2),
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule la résistance de la lame d\'air (2 chiffres significatifs).', label: 'R<sub>air</sub> =', valeur: Ra2, unite: KW, signe: false, rel: .03, affiche: cs(Ra2, 2),
           diag: v => proche(v, Ra2 * 1000, .03) ? `Convertis : ${ea} mm = ${fmt(ea / 1000)} m.` : 'R<sub>air</sub> = e / (λ<sub>air</sub> × S).', solution: `<p class="crs-calc">R<sub>air</sub> = ${fr(ea + ' × 10<sup>−3</sup>', '0,025 × 2,0')} = ${c(cs(Ra2, 2) + ' ' + KW)}</p>` },
-        { type: 'nombre', q: 'Calcule la résistance du double vitrage (2 chiffres significatifs).', label: 'R =', valeur: R, unite: KW, signe: false, rel: .03, affiche: cs(R, 2),
+        { type: 'nombre', calc: true, q: 'Calcule la résistance du double vitrage (2 chiffres significatifs).', label: 'R =', valeur: R, unite: KW, signe: false, rel: .03, affiche: cs(R, 2),
           diag: v => proche(v, Rv + Ra2, .01) ? 'Il y a <b>deux</b> verres.' : 'R = R<sub>verre</sub> + R<sub>air</sub> + R<sub>verre</sub>.', solution: `<p class="crs-calc">R = 2 × 2,47 × 10<sup>−3</sup> + ${cs(Ra2, 2)} ≈ ${c(cs(R, 2) + ' ' + KW)}</p>` },
         { type: 'choix', q: 'Qu\'est-ce qui isole surtout dans un double vitrage ?', options: [o('air', 'la lame d\'air immobile'), o('verre', 'les deux verres'), o('cadre', 'le cadre de la fenêtre')], bonne: 'air', melanger: false,
           indices: { verre: 'Compare R<sub>verre</sub> ≈ 0,0025 et R<sub>air</sub> : le verre conduit bien l\'énergie (λ ≈ 1).', cadre: 'Le calcul porte sur le vitrage seul : compare les résistances des couches.' },
@@ -160,7 +160,7 @@ function etape4(c_) {
     { titre: 'Isoler un mur', enonce: `<p>Un mur de ${fmt(S)} m<sup>2</sup> a déjà une résistance de ${fmt(Rb)} ${KW}. On veut atteindre R = ${fmt(Rv)} ${KW} avec de la ${nom} (λ = ${fmt(l)} W·m<sup>−1</sup>·K<sup>−1</sup>).</p>`,
       parties: [{ type: 'nombre', q: 'Quelle résistance doit avoir la couche d\'isolant ?', label: 'R<sub>isolant</sub> =', valeur: Ri, unite: KW, signe: false, rel: .005,
           diag: v => proche(v, Rv) ? 'Le mur a déjà une résistance : retire-la de la valeur visée.' : proche(v, Rv + Rb) ? 'On soustrait : R<sub>isolant</sub> = R − R<sub>mur</sub>.' : 'R = R<sub>mur</sub> + R<sub>isolant</sub>.', solution: `<p class="crs-calc">R<sub>isolant</sub> = ${fmt(Rv)} − ${fmt(Rb)} = ${c(fmt(Ri) + ' ' + KW)}</p>` },
-        { type: 'nombre', q: 'Quelle épaisseur d\'isolant faut-il, en cm (3 chiffres significatifs) ?', label: 'e =', valeur: e * 100, unite: 'cm', signe: false, rel: .01, affiche: fmt(r3(e * 100)),
+        { type: 'nombre', calc: true, q: 'Quelle épaisseur d\'isolant faut-il, en cm (3 chiffres significatifs) ?', label: 'e =', valeur: e * 100, unite: 'cm', signe: false, rel: .01, affiche: fmt(r3(e * 100)),
           diag: v => proche(v, e, .02) ? 'C\'est en mètres : convertis en cm.' : proche(v, Rv * l * S * 100, .02) ? 'Utilise R<sub>isolant</sub>, pas la résistance totale.' : 'e = R<sub>isolant</sub> × λ × S.', solution: `<p class="crs-calc">e = ${fmt(Ri)} × ${fmt(l)} × ${fmt(S)} ≈ ${fmt(r3(e))} m = ${c(fmt(r3(e * 100)) + ' cm')}</p>` }] },
   ]);
   return carte;
@@ -181,10 +181,10 @@ function etape5(c_) {
   const [nom, e, l, Re, S] = hasard([['Laine de verre', 200, .04, 5, 40], ['Laine de bois', 140, .035, 4, 10], ['Laine de roche', 100, .04, 2.5, 5], ['Polystyrène', 90, .03, 3, 12]]);
   c_.aToi(carte, [
     { titre: 'Une étiquette', enonce: `<p>On isole un mur de ${S} m<sup>2</sup> avec ce produit :</p>${etiquette(nom, e, l, null)}`,
-      parties: [{ type: 'nombre', q: 'La valeur de R est effacée. Retrouve-la avec e et λ.', label: 'R<sub>étiquette</sub> =', valeur: Re, unite: 'm<sup>2</sup>·K·W<sup>−1</sup>', signe: false, rel: .01,
+      parties: [{ type: 'nombre', calc: true, q: 'La valeur de R est effacée. Retrouve-la avec e et λ.', label: 'R<sub>étiquette</sub> =', valeur: Re, unite: 'm<sup>2</sup>·K·W<sup>−1</sup>', signe: false, rel: .01,
           diag: v => proche(v, Re * 1000, .02) ? `L'épaisseur doit être en mètres : ${e} mm = ${fmt(e / 1000)} m.` : proche(v, Re / S, .02) ? 'La surface du mur n\'intervient pas encore : R<sub>étiquette</sub> = e / λ.' : proche(v, 1 / Re, .02) ? 'Rapport inversé : R<sub>étiquette</sub> = e / λ.' : 'R<sub>étiquette</sub> = e / λ, avec e en m.',
           solution: `<p class="crs-calc">R<sub>étiquette</sub> = ${fr('e', 'λ')} = ${fr(fmt(e / 1000), fmt(l))} = ${c(fmt(Re) + ' m<sup>2</sup>·K·W<sup>−1</sup>')}</p>` },
-        { type: 'nombre', q: `Calcule la résistance thermique de la couche posée sur les ${S} m<sup>2</sup>.`, label: 'R =', valeur: Re / S, unite: KW, signe: false, rel: .01,
+        { type: 'nombre', calc: true, q: `Calcule la résistance thermique de la couche posée sur les ${S} m<sup>2</sup>.`, label: 'R =', valeur: Re / S, unite: KW, signe: false, rel: .01,
           diag: v => proche(v, Re * S, .02) ? 'On <b>divise</b> par la surface : un grand mur laisse passer plus d\'énergie, sa résistance est plus petite.' : proche(v, Re, .02) ? 'C\'est la valeur pour 1 m<sup>2</sup> : tiens compte de la surface du mur.' : 'R = R<sub>étiquette</sub> / S.',
           solution: `<p class="crs-calc">R = ${fr('R<sub>étiquette</sub>', 'S')} = ${fr(fmt(Re), S)} = ${c(fmt(Re / S) + ' ' + KW)}</p>` }] },
   ]);

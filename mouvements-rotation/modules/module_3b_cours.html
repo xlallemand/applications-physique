@@ -73,7 +73,7 @@ function etape2(c_) {
     ${exemple(`<p>Pour ouvrir une vanne, il faut un couple de 18 N·m. On la tourne à deux mains, avec D = 0,30 m.</p>${calc(`F = ${fr('M', 'D')} = ${fr('18 N·m', '0,30 m')} = ${c('60 N')} de chaque côté`)}`)}`);
   c_.aToi(carte, [
     { titre: 'La force minimale', enonce: '<p>Pour débloquer une vis, il faut un couple de moment M = 24 N·m. La distance entre les droites d\'action des deux forces est D = 0,30 m.</p>',
-      parties: [{ type: 'nombre', q: 'Quelle force minimale F faut-il exercer de chaque côté ?', label: 'F =', valeur: 80, unite: 'N', signe: false, rel: .01,
+      parties: [{ type: 'nombre', calc: true, q: 'Quelle force minimale F faut-il exercer de chaque côté ?', label: 'F =', valeur: 80, unite: 'N', signe: false, rel: .01,
         diag: v => (pr(v, 7.2) ? 'M = F × D donc F = M / D : on <b>divise</b>.' : pr(v, .0125) ? 'F = M / D (et non D / M).' : pr(v, 40) ? 'F est la valeur de <b>chacune</b> des deux forces : F = M / D.' : 'F = M / D.'),
         solution: calc(`M = F × D donc F = ${fr('M', 'D')} = ${fr('24 N·m', '0,30 m')} = ${c('80 N')}`) }] },
   ]);

@@ -62,7 +62,7 @@ function qChute(avecEq) {
   const egal = Math.abs(r3(Wp) - Wp) < 1e-9 ? '=' : '≈';
   const ps = [];
   if (avecEq) ps.push(partieEquation(CHUTE, { solution: `<p>Le poids, seule force qui travaille, est dans le sens du déplacement : ${W('P')} = m g h.</p>` }));
-  ps.push(fq.nombre(`Calcule ${vB}, la vitesse en arrivant au sol (3 chiffres significatifs).`, `${vB} =`, v, 'm/s', { signe: false, rel: .01, affiche: fmt(r3(v)),
+  ps.push(fq.nombre(`Calcule ${vB}, la vitesse en arrivant au sol (3 chiffres significatifs).`, `${vB} =`, v, 'm/s', { calc: true, signe: false, rel: .01, affiche: fmt(r3(v)),
     diag: x => (proche(x, v * v, .02) ? 'Tu as trouvé v² : prends la <b>racine carrée</b>.' : proche(x, Math.sqrt(g * h), .02) ? `${v2(vB)} = 2 g h : n'oublie pas le 2.` : proche(x, 2 * g * h, .02) ? 'Prends la racine carrée.' : `${vB} = ${rac('2 g h')}.`),
     solution: resolution({
       ecA: ['> En A, lâché sans vitesse :', `${ECA} = 0 J`],
@@ -79,7 +79,7 @@ function qChuteLancee() {
   const [va, h] = hasard([[5, 4], [6, 6.5], [10, 15], [4, 2.5]]);
   const v = Math.sqrt(va * va + 2 * g * h);
   return { theme: 'Vitesse après une chute', enonce: `<p>On lance une balle vers le bas avec une vitesse ${vA} = ${va} m/s, d'une hauteur de ${fmt(h)} m (${gTxt} ; on néglige l'air).</p>`,
-    parties: [fq.nombre(`Calcule ${vB}, la vitesse en arrivant au sol (3 chiffres significatifs).`, `${vB} =`, v, 'm/s', { signe: false, rel: .01, affiche: fmt(r3(v)),
+    parties: [fq.nombre(`Calcule ${vB}, la vitesse en arrivant au sol (3 chiffres significatifs).`, `${vB} =`, v, 'm/s', { calc: true, signe: false, rel: .01, affiche: fmt(r3(v)),
       diag: x => (proche(x, Math.sqrt(2 * g * h), .02) ? `${vA} n'est pas nulle ici : ½ m ${v2(vB)} − ½ m ${v2(vA)} = m g h.` : proche(x, va + Math.sqrt(2 * g * h), .02) ? 'On n\'ajoute pas les vitesses : ce sont les <b>carrés</b> qui s\'ajoutent.' : `${v2(vB)} = ${v2(vA)} + 2 g h.`),
       solution: resolution({
         schema: schemaMvt(Object.assign({ angles: true }, CHUTE, { objet: 'balle' }), { vA: va + ' m/s', vB: '?', d: fmt(h) + ' m' }),
@@ -96,7 +96,7 @@ function qHauteur(avecSommet) {
   const ps = [];
   if (avecSommet) ps.push(fq.choix(`Que vaut la vitesse ${vB} au sommet B ?`, [o('0', '0 m/s'), o('vA', `${v} m/s (la même qu'au départ)`), o('div', `${v / 2} m/s (la moitié)`)], '0',
     { melanger: false, indices: { vA: 'L\'objet ralentit en montant…', div: 'Au sommet, l\'objet s\'arrête un instant avant de redescendre.' }, solution: `<p>Au sommet, l'objet s'arrête un instant : ${vB} = 0 (à savoir).</p>` }));
-  ps.push(fq.nombre('Calcule la hauteur h atteinte (3 chiffres significatifs).', 'h =', h, 'm', { signe: false, rel: .01, affiche: cs(h, 3),
+  ps.push(fq.nombre('Calcule la hauteur h atteinte (3 chiffres significatifs).', 'h =', h, 'm', { calc: true, signe: false, rel: .01, affiche: cs(h, 3),
     diag: x => (proche(x, -h, .02) ? 'Une hauteur est positive : 0 − ½ m v<sub>A</sub>² = −m g h.' : proche(x, 2 * h, .02) ? 'N\'oublie pas le ½ de l\'énergie cinétique.' : proche(x, v / (2 * g), .02) ? 'La vitesse est au carré.' : `h = ${fr(v2(vA), '2 g')}.`),
     solution: resolution({
       ecA: ['> En A, m n\'est pas donnée :', `${ECA} = ½ m ${v2(vA)}`],
@@ -116,7 +116,7 @@ function qForce(avecEq) {
   const m = hasard([800, 1000, 1200, 1500]), kmh = hasard([36, 54, 72, 90]), d = hasard([10, 15, 20, 25, 30, 40]), v = kmh / 3.6, ec = .5 * m * v * v, f = ec / d;
   const ps = [];
   if (avecEq) ps.push(partieEquation(FREIN, { solution: `<p>${W('P')} = ${W('RN')} = 0 (⊥ au déplacement) ; ${W('f')} = f × AB × cos 180° = −f × AB.</p>` }));
-  ps.push({ type: 'sci', q: 'Calcule la valeur f de la force de frottement (3 chiffres significatifs).', label: 'f =', valeur: f, unite: 'N', cs: 3, rel: .01,
+  ps.push({ type: 'sci', calc: true, q: 'Calcule la valeur f de la force de frottement (3 chiffres significatifs).', label: 'f =', valeur: f, unite: 'N', cs: 3, rel: .01,
     diag: x => (proche(x, .5 * m * kmh * kmh / d, .02) ? 'Convertis la vitesse en m/s (÷ 3,6).' : proche(x, 2 * f, .02) ? 'N\'oublie pas le ½.' : proche(x, ec, .02) ? 'Il faut encore diviser par AB.' : proche(x, -f, .02) ? 'La valeur d\'une force est positive.' : 'f = ½ m v<sub>A</sub>² / AB.'),
     solution: resolution({
       ecA: ['> En A :', `${vA} = ${fr(kmh, '3,6')} = ${fmt(v)} m/s`, `${ECA} = ½ m ${v2(vA)}`, `= ½ × ${fmt(m)} × ${fmt(v)}<sup>2</sup>`, `= ${sci(ec, 3)} J`],
@@ -134,10 +134,10 @@ function qPente() {
   const wp = m * g * h, wf = -f * AB, e = wp + wf, v = Math.sqrt(2 * e / m), u = x => fmt(Math.round(x));
   return { theme: 'Descente d\'une pente', enonce: `<p>${qui} de ${m} kg descend une pente de longueur AB = ${AB} m, en partant sans vitesse. Le dénivelé est h = ${h} m et les frottements valent f = ${f} N (${gTxt}).</p>`,
     figure: z => { z.innerHTML = schemaMvt(PENTE, { m: m + ' kg', vA: '0', vB: '?', d: AB + ' m', h: h + ' m', f: f + ' N' }); },
-    parties: [fq.nombre('Calcule la somme des travaux Σ W (3 chiffres significatifs).', 'Σ W =', e, 'J', { rel: .01,
+    parties: [fq.nombre('Calcule la somme des travaux Σ W (3 chiffres significatifs).', 'Σ W =', e, 'J', { calc: true, rel: .01,
         diag: x => (proche(x, wp - wf, .02) ? 'Le travail des frottements est <b>négatif</b>.' : proche(x, m * g * AB + wf, .02) ? 'Pour le poids, on utilise le <b>dénivelé</b> h, pas la longueur AB.' : proche(x, wp - f * h, .02) ? 'Les frottements agissent sur toute la <b>longueur</b> AB.' : proche(x, wp, .01) ? 'N\'oublie pas les frottements.' : 'Σ W = m × g × h − f × AB.'),
         solution: calc(`${W('P')} = m g h = ${m} × 9,81 × ${h} ≈ ${u(wp)} J<br>${W('RN')} = 0 (⊥ au déplacement)<br>${W('f')} = −f × AB = −${f} × ${AB} = ${fmt(wf)} J<br>Σ W ≈ ${c(u(e) + ' J')}`) }),
-      fq.nombre(`Calcule ${vB}, la vitesse en bas de la pente (3 chiffres significatifs).`, `${vB} =`, v, 'm/s', { signe: false, rel: .01, affiche: cs(v, 3),
+      fq.nombre(`Calcule ${vB}, la vitesse en bas de la pente (3 chiffres significatifs).`, `${vB} =`, v, 'm/s', { calc: true, signe: false, rel: .01, affiche: cs(v, 3),
         diag: x => (proche(x, v * v, .02) ? 'Tu as trouvé v² : prends la <b>racine carrée</b>.' : proche(x, Math.sqrt(e / m), .02) ? 'N\'oublie pas le ½ de l\'énergie cinétique.' : `½ m ${v2(vB)} − 0 = Σ W.`),
         solution: calc(`½ m ${v2(vB)} − 0 = Σ W<br>½ × ${m} × ${v2(vB)} = ${u(e)}<br>⟺ ${vB} = ${rac(fr('2 × ' + u(e), m))}<br>≈ ${c(cs(v, 3) + ' m/s')}`) })] };
 }
@@ -146,7 +146,7 @@ function qDistance() {
   const m = hasard([800, 1000, 1200]), kmh = hasard([36, 54, 72, 90, 108]), f = hasard([5000, 6000, 8000, 9000, 10000]), v = kmh / 3.6, ec = .5 * m * v * v, AB = ec / f;
   return { theme: 'Distance de freinage', enonce: `<p>Une voiture de ${fmt(m)} kg roule à ${kmh} km/h et freine jusqu'à l'arrêt. La force de frottement vaut f = ${sci(f, 2)} N.</p>`,
     figure: z => { z.innerHTML = schemaMvt(FREIN, { m: fmt(m) + ' kg', vA: kmh + ' km/h', vB: '0', d: '?', f: sci(f, 2) + ' N' }); },
-    parties: [fq.nombre('Calcule la distance de freinage AB (3 chiffres significatifs).', 'AB =', AB, 'm', { signe: false, rel: .01, affiche: fmt(r3(AB)),
+    parties: [fq.nombre('Calcule la distance de freinage AB (3 chiffres significatifs).', 'AB =', AB, 'm', { calc: true, signe: false, rel: .01, affiche: fmt(r3(AB)),
       diag: x => (proche(x, .5 * m * kmh * kmh / f, .02) ? 'Convertis la vitesse en m/s (÷ 3,6).' : proche(x, 2 * AB, .02) ? 'N\'oublie pas le ½.' : proche(x, -AB, .02) ? 'Une distance est positive.' : 'AB = ½ m v<sub>A</sub>² / f.'),
       solution: resolution({
         ecA: ['> En A :', `${vA} = ${fr(kmh, '3,6')} = ${fmt(v)} m/s`, `${ECA} = ½ m ${v2(vA)}`, `= ½ × ${fmt(m)} × ${fmt(v)}<sup>2</sup>`, `= ${sci(ec, 3)} J`],
@@ -162,7 +162,7 @@ function qDemarrage() {
   const SWd = `${W('P')} + ${W('RN')} + ${W('Fm')} + ${W('f')}`;
   return { theme: 'Frottements au démarrage', enonce: `<p>Une voiture de ${fmt(m)} kg démarre et atteint ${kmh} km/h sur ${d} m. La force motrice vaut F<sub>m</sub> = ${fmt(Fm)} N.</p>`,
     figure: z => { z.innerHTML = schemaMvt(DEMAR, { m: fmt(m) + ' kg', vA: '0', vB: kmh + ' km/h', d: d + ' m', Fm: fmt(Fm) + ' N', f: '?' }); },
-    parties: [fq.nombre('Calcule la force de frottement f.', 'f =', f, 'N', { signe: false, rel: .01,
+    parties: [fq.nombre('Calcule la force de frottement f.', 'f =', f, 'N', { calc: true, signe: false, rel: .01,
       diag: x => (proche(x, Fm + ec / d, .02) ? `Le travail des frottements est négatif : ½ m ${v2(vB)} = F<sub>m</sub> × AB − f × AB.` : proche(x, Fm, .02) ? 'Tu as oublié l\'énergie cinétique gagnée.' : proche(x, Fm - .5 * m * kmh * kmh / d, .05) ? 'Convertis la vitesse en m/s.' : `½ m ${v2(vB)} = F<sub>m</sub> × AB − f × AB.`),
       solution: resolution({
         ecA: ['> En A, la voiture démarre :', `${ECA} = 0 J`],

@@ -38,7 +38,7 @@ function qCalcul(a) {
   const F = hasard([20, 25, 40, 50, 80, 120, 150, 200, 500]), AB = hasard([2, 3, 4, 5, 8, 10, 12, 15, 20]), w = F * AB * cosd(a);
   const ctx = hasard([`Une force de ${F} N tire un chariot sur ${AB} m.`, `On pousse une caisse avec une force de ${F} N sur ${AB} m.`, `Une corde exerce une force de ${F} N sur un traîneau qui avance de ${AB} m.`]);
   return { theme: 'Travail d\'une force', enonce: `<p>${ctx} L'angle entre la force et le déplacement vaut α = ${a}°.</p>`,
-    parties: [fq.nombre(`Calcule le travail ${W('F')} (3 chiffres significatifs, avec son signe).`, `${W('F')} =`, w, 'J', { rel: .01, tol: w === 0 ? 1e-9 : null, affiche: fmt(r3(w)),
+    parties: [fq.nombre(`Calcule le travail ${W('F')} (3 chiffres significatifs, avec son signe).`, `${W('F')} =`, w, 'J', { calc: true, rel: .01, tol: w === 0 ? 1e-9 : null, affiche: fmt(r3(w)),
       diag: v => (Math.abs(w) > 1e-9 && proche(v, F * AB * Math.cos(a), .02) ? 'Ta calculatrice est en <b>radians</b> : règle-la en <b>degrés</b>.'
         : w < 0 && proche(v, -w, .02) ? `α = ${a}° est plus grand que 90° : cos α &lt; 0, le travail est <b>négatif</b>.`
         : proche(v, F * AB * Math.sin(a * Math.PI / 180), .02) && a !== 45 ? 'C\'est <b>cos α</b>, pas sin α.'
@@ -78,7 +78,7 @@ function qPoids(monte) {
   const h = hasard([150, 200, 300, 450, 600]), AB = h * hasard([4, 5, 6]), w = (monte ? -1 : 1) * m * G * h;
   return { theme: 'Travail du poids', enonce: `<p>${qui} de ${m} kg ${monte ? 'monte' : 'descend'} un chemin de ${fmt(AB)} m de long ; le dénivelé est de ${h} m (g = 9,81 N·kg<sup>−1</sup>).</p>`,
     parties: [fq.choix(`Le travail du poids ${W('P')} est :`, NAT, monte ? 'r' : 'm', { melanger: false, indices: { [monte ? 'm' : 'r']: monte ? 'Il monte : le poids (vers le bas) s\'oppose au mouvement.' : 'Il descend : le poids (vers le bas) aide le mouvement.', n: 'L\'altitude change : le poids travaille.' } }),
-      { type: 'sci', q: `Calcule ${W('P')} (3 chiffres significatifs, avec son signe).`, label: `${W('P')} =`, valeur: w, unite: 'J', cs: 3, rel: .01,
+      { type: 'sci', calc: true, q: `Calcule ${W('P')} (3 chiffres significatifs, avec son signe).`, label: `${W('P')} =`, valeur: w, unite: 'J', cs: 3, rel: .01,
         diag: v => (proche(Math.abs(v), m * G * AB, .02) ? 'h est le <b>dénivelé</b>, pas la longueur du chemin.' : proche(v, -w, .02) ? (monte ? 'À la montée, le travail du poids est <b>négatif</b>.' : 'À la descente, le travail du poids est <b>positif</b>.') : `${monte ? '−' : ''}m × g × h.`),
         solution: calc(`${W('P')} = ${monte ? '−' : ''}m × g × h = ${monte ? '−' : ''}${m} × 9,81 × ${h} ≈ ${c(EC.sci(w, 3) + ' J')}`) }] };
 }

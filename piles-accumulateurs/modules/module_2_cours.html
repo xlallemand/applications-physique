@@ -82,14 +82,14 @@ function etape2(c_) {
   const Wh = hasard([2.4, 3.6, 10, 18.5]);
   c_.aToi(carte, [
     { titre: 'En wattheures', enonce: `<p>Un accumulateur de ${fmt(U)} V a une capacité de ${fmt(Qm)} mAh.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule l\'énergie disponible, en Wh.', label: 'E =', valeur: U * Qm / 1000, rel: .01, unite: 'Wh', signe: false,
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule l\'énergie disponible, en Wh.', label: 'E =', valeur: U * Qm / 1000, rel: .01, unite: 'Wh', signe: false,
         diag: v => proche(v, U * Qm, .02) ? `Convertis d'abord la capacité en Ah : ${fmt(Qm)} mAh = ${fmt(Qm / 1000)} Ah.` : proche(v, Qm / 1000 / U, .02) || proche(v, U / (Qm / 1000), .02) ? 'E = U × Q : on multiplie.' : 'E = U × Q, avec Q en Ah.',
         solution: `<p class="crs-calc">Q = ${fmt(Qm)} mAh = ${fmt(Qm / 1000)} Ah<br>E = ${fmt(U)} V × ${fmt(Qm / 1000)} Ah = ${c(fmt(r3(U * Qm / 1000)) + ' Wh')}</p>` }] },
     { titre: 'Une batterie de voiture', enonce: `<p>Une batterie porte l'indication « ${U2} V – ${Q2} Ah ».</p>`,
       parties: [{ type: 'nombre', q: 'Calcule l\'énergie disponible.', label: 'E =', valeur: U2 * Q2, unite: 'Wh', signe: false,
         diag: v => proche(v, U2 * Q2 * 3600) ? 'C\'est en joules : avec Q en Ah, E = U × Q est en Wh.' : 'E = U × Q.', solution: `<p class="crs-calc">E = U × Q = ${U2} V × ${Q2} Ah = ${c(fmt(U2 * Q2) + ' Wh')}</p>` }] },
     { titre: 'Des wattheures aux joules', enonce: `<p>Une pile contient une énergie de ${fmt(Wh)} Wh.</p>`,
-      parties: [{ type: 'nombre', q: 'Convertis cette énergie en joules.', label: 'E =', valeur: Wh * 3600, unite: 'J', signe: false,
+      parties: [{ type: 'nombre', calc: true, q: 'Convertis cette énergie en joules.', label: 'E =', valeur: Wh * 3600, unite: 'J', signe: false,
         diag: v => proche(v, Wh / 3600) ? 'On multiplie par 3 600 : 1 Wh = 3 600 J.' : proche(v, Wh * 60) ? '1 h = 3 600 s, donc 1 Wh = 3 600 J.' : '1 Wh = 3 600 J.', solution: `<p class="crs-calc">E = ${fmt(Wh)} × 3 600 = ${c(fmt(Wh * 3600) + ' J')}</p>` }] },
   ]);
   return carte;
@@ -109,7 +109,7 @@ function etape3(c_) {
     { titre: 'L\'intensité totale', enonce: `<p>Trois appareils fonctionnent ensemble : ${app.map(x => fmt(x) + ' A').join(', ')}.</p>`,
       parties: [{ type: 'nombre', q: 'Quelle intensité la batterie débite-t-elle ?', label: 'I =', valeur: I, rel: .005, unite: 'A', signe: false,
         diag: () => 'Les intensités s\'additionnent.', solution: `<p class="crs-calc">I = ${app.map(x => fmt(x)).join(' + ')} = ${c(fmt(+I.toFixed(3)) + ' A')}</p>` },
-      { type: 'nombre', q: `La batterie a une capacité de ${Q} Ah. Combien de temps peut-elle les alimenter ?`, label: 'Δt =', valeur: Q / I, rel: .01, unite: 'h', signe: false,
+      { type: 'nombre', calc: true, q: `La batterie a une capacité de ${Q} Ah. Combien de temps peut-elle les alimenter ?`, label: 'Δt =', valeur: Q / I, rel: .01, unite: 'h', signe: false,
         diag: v => proche(v, I / Q, .02) ? 'Rapport inversé : Δt = Q / I.' : 'Δt = Q / I.', solution: `<p class="crs-calc">Δt = ${fr(Q + ' Ah', fmt(+I.toFixed(3)) + ' A')} ≈ ${c(fmt(r3(Q / I)) + ' h')}</p>` }] },
   ]);
   return carte;

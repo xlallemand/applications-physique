@@ -147,7 +147,7 @@ const G2 = [
   function calculNombre() {
     const T = hasard([20, 16, 12.5, 10]), dt = arr(T * hasard([.075, .1, .125, .15, .175, .2, .225]), 2);
     const phi = 2 * Math.PI * dt / T;
-    return { theme: 'Calcul du déphasage', parties: [{ type: 'nombre', q: `T = ${fmt(T)} ms et Δt = ${fmt(dt)} ms. Calcule le déphasage φ (au centième).`,
+    return { theme: 'Calcul du déphasage', parties: [{ type: 'nombre', calc: true, q: `T = ${fmt(T)} ms et Δt = ${fmt(dt)} ms. Calcule le déphasage φ (au centième).`,
       label: 'φ ≈', valeur: phi, tol: .006, unite: 'rad', dec: 2,
       diag: v => Math.abs(v - 360 * dt / T) < .6 ? 'Tu as calculé en <b>degrés</b> : en radians, une période correspond à 2π rad.'
         : Math.abs(v - dt / T) < .006 ? 'Tu as oublié de multiplier par 2π.' : Math.abs(v - 2 * Math.PI * T / dt) < .1 ? 'Tu as inversé T et Δt.' : null,
@@ -181,7 +181,7 @@ const G3 = [
       { type: 'choixFig', figure: PA.figPhi(o), q: 'Le décalage Δt entre u et i vaut :', options: optionsNum(fmt(d), [fmt(o.T - d), fmt(o.T), fmt(d / 2)].filter(x => x !== fmt(d)), 'ms'), bonne: 'ok',
         indice: 'Lis la date d\'un sommet de i et celle du sommet de u le plus proche.',
         solution: `Sommets voisins : ${fmt(t1)} ms et ${fmt(t2)} ms, donc Δt = ${fmt(d)} ms (T = ${fmt(o.T)} ms).` },
-      { type: 'nombre', q: `Calcule φ (au centième), avec T = ${fmt(o.T)} ms.`, label: 'φ ≈', valeur: phi, tol: .006, unite: 'rad', dec: 2,
+      { type: 'nombre', calc: true, q: `Calcule φ (au centième), avec T = ${fmt(o.T)} ms.`, label: 'φ ≈', valeur: phi, tol: .006, unite: 'rad', dec: 2,
         indice: 'φ = 2π × Δt / T.', solution: `φ = 2π × ${fmt(d)} / ${fmt(o.T)} ≈ ${fmt(phi, 2)} rad.` }] };
   },
   function lectureAvance() {

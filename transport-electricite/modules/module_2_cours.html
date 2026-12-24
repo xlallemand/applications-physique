@@ -138,9 +138,9 @@ new TE.Cours(document.getElementById('etapes'), [
           { id: 'c', label: '444 A', cible: 'I1', indice: 'L\'intensité d\'entrée est du côté du primaire (indice 1).' },
         ], solution: '<p>Entrée (primaire) : ' + U1 + ' = 225 kV et ' + I1 + ' = 444 A. Sortie (secondaire) : ' + U2 + ' = 63 kV.</p>' },
         F(['U1', 'U2', 'I1'], 'm'),
-        fq.nombre('Calcule m (arrondi à 0,01).', 'm =', 0.28, '', { tol: 0.006, diag: v => proche(v, 3.57, .02) ? `En abaisseur, m &lt; 1 : m = ${U2} / ${U1}.` : `m = ${U2} / ${U1}.`, solution: calc(`m = ${rap(U2, U1)} = ${rap('63', '225')} = ${c('0,28')}`) }),
+        fq.nombre('Calcule m (arrondi à 0,01).', 'm =', 0.28, '', { calc: true, tol: 0.006, diag: v => proche(v, 3.57, .02) ? `En abaisseur, m &lt; 1 : m = ${U2} / ${U1}.` : `m = ${U2} / ${U1}.`, solution: calc(`m = ${rap(U2, U1)} = ${rap('63', '225')} = ${c('0,28')}`) }),
         F(['U1', 'U2', 'I1', 'm'], 'I2'),
-        fq.nombre(`Calcule l'intensité de sortie ${I2}.`, `${I2} =`, 1586, 'A', { rel: .01, diag: v => proche(v, 124, .03) ? `Relation à l'envers : m = ${I1} / ${I2}, donc ${I2} = ${I1} / m. La tension baisse, l'intensité augmente.` : `${I2} = ${I1} / m.`, solution: calc(`${I2} = ${rap(I1, 'm')} = ${rap('444', '0,28')} ≈ ${c('1 586 A')}`) + '<p>La tension est abaissée : l\'intensité augmente.</p>' }),
+        fq.nombre(`Calcule l'intensité de sortie ${I2}.`, `${I2} =`, 1586, 'A', { calc: true, rel: .01, diag: v => proche(v, 124, .03) ? `Relation à l'envers : m = ${I1} / ${I2}, donc ${I2} = ${I1} / m. La tension baisse, l'intensité augmente.` : `${I2} = ${I1} / m.`, solution: calc(`${I2} = ${rap(I1, 'm')} = ${rap('444', '0,28')} ≈ ${c('1 586 A')}`) + '<p>La tension est abaissée : l\'intensité augmente.</p>' }),
       ] },
       { titre: `Le transformateur d'une lampe halogène est branché sur le secteur (230 V) et alimente l'ampoule sous 11,5 V. Son primaire a 1 000 spires ; l'ampoule est parcourue par 4 A.`, parties: [
         { type: 'schema', q: 'Place les valeurs de l\'énoncé sur le schéma.', schema: lampe, etiquettes: [
@@ -150,7 +150,7 @@ new TE.Cours(document.getElementById('etapes'), [
           { id: 'd', label: '4 A', cible: 'I2', indice: 'L\'intensité dans l\'ampoule est celle du secondaire.' },
         ] },
         F(['U1', 'U2', 'N1', 'I2'], 'm'),
-        fq.nombre('Calcule m.', 'm =', 0.05, '', { diag: v => proche(v, 20) ? `m = ${U2} / ${U1} (sortie sur entrée).` : `m = ${U2} / ${U1}.`, solution: calc(`m = ${rap('11,5', '230')} = ${c('0,05')}`) }),
+        fq.nombre('Calcule m.', 'm =', 0.05, '', { calc: true, diag: v => proche(v, 20) ? `m = ${U2} / ${U1} (sortie sur entrée).` : `m = ${U2} / ${U1}.`, solution: calc(`m = ${rap('11,5', '230')} = ${c('0,05')}`) }),
         F(['U1', 'U2', 'N1', 'I2', 'm'], 'N2'),
         fq.nombre(`Calcule ${N2}.`, `${N2} =`, 50, 'spires', { diag: v => proche(v, 20000) ? `m = ${N2} / ${N1}, donc ${N2} = m × ${N1}.` : `${N2} = m × ${N1}.`, solution: calc(`${N2} = m × ${N1} = 0,05 × 1 000 = ${c('50 spires')}`) }),
         F(['U1', 'U2', 'N1', 'I2', 'm'], 'I1'),

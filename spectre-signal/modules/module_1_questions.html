@@ -66,13 +66,13 @@ const G1 = [
 function qOmega() {
   const f = hasard([50, 100, 150, 200, 440, 1000]), w = DPI * f;
   return { theme: 'Pulsation', enonce: `<p>Un signal périodique a pour fréquence f = ${fmt(f)} Hz.</p>`,
-    parties: [fq.nombre('Calcule sa pulsation ω.', 'ω =', w, 'rad/s', { rel: .01, signe: false, affiche: fmt(Math.round(w)), diag: v => diagOmega(v, f),
+    parties: [fq.nombre('Calcule sa pulsation ω.', 'ω =', w, 'rad/s', { calc: true, rel: .01, signe: false, affiche: fmt(Math.round(w)), diag: v => diagOmega(v, f),
       solution: calc(`ω = 2 × π × f = 2 × π × ${fmt(f)} Hz ≈ ${c(fmt(Math.round(w)) + ' rad/s')}`) })] };
 }
 function qFreqOmega() {
   const f = hasard([50, 100, 200, 400]), w = Math.round(DPI * f);
   return { theme: 'Pulsation', enonce: `<p>Un signal s'écrit s(t) = 3 × sin(${fmt(w)} × t) (t en s).</p>`,
-    parties: [fq.nombre('Quelle est sa fréquence f ?', 'f =', w / DPI, 'Hz', { rel: .01, signe: false, affiche: fmt(f),
+    parties: [fq.nombre('Quelle est sa fréquence f ?', 'f =', w / DPI, 'Hz', { calc: true, rel: .01, signe: false, affiche: fmt(f),
       diag: v => (proche(v, w * DPI, .02) ? 'ω = 2πf, donc f = ω / (2π) : on <b>divise</b>.' : proche(v, w / Math.PI, .02) ? 'Divise par 2π, pas seulement par π.' : proche(v, w) ? 'Le nombre devant t est la pulsation ω, pas la fréquence.' : 'f = ω / (2π).'),
       solution: calc(`ω = ${fmt(w)} rad/s, donc f = ${fr('ω', '2π')} = ${fr(fmt(w), '2π')} ≈ ${c(fmt(f) + ' Hz')}`) })] };
 }

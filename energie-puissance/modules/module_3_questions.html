@@ -80,7 +80,7 @@ const G2 = [
   function kWh() {
     const [P, h, mn] = hasard([[2, 3, 0], [1.5, 2, 30], [0.8, 5, 0], [3, 1, 30]]), d = h + mn / 60;
     return { theme: 'E = P × Δt', enonce: `<p>Un appareil de puissance ${fmt(P)} kW fonctionne pendant ${h} h${mn ? ' ' + mn + ' min' : ''}.</p>`,
-      parties: [fq.nombre('Quelle énergie consomme-t-il, en kWh ?', 'E =', P * d, 'kWh', { signe: false,
+      parties: [fq.nombre('Quelle énergie consomme-t-il, en kWh ?', 'E =', P * d, 'kWh', { calc: true, signe: false,
         diag: v => mn && proche(v, P * (h + mn / 100)) ? `${mn} min = ${fmt(mn / 60)} h (pas 0,${mn} h).` : proche(v, P * d * 1000) ? 'Avec P en kW et Δt en h, E est en kWh.' : 'E = P × Δt, avec Δt en heures.',
         solution: calc(`${mn ? `Δt = ${h} h ${mn} min = ${fmt(d)} h<br>` : ''}E = ${fmt(P)} kW × ${fmt(d)} h = ${c(fmt(P * d) + ' kWh')}`) })] };
   },
@@ -104,7 +104,7 @@ const G3 = [
   function autonomie() {
     const [Wh, P] = hasard([[11.5, 21.7], [20, 8], [5, 2.5], [60, 45], [12, 18]]), s = Wh * 3600 / P;
     return { theme: 'Autonomie', enonce: `<p>Une batterie de ${fmt(Wh)} Wh alimente un appareil de puissance moyenne ${fmt(P)} W.</p>`,
-      parties: [fq.nombre('Quelle est son autonomie, en minutes ?', 'autonomie ≈', s / 60, 'min', { signe: false, rel: .01, affiche: fmt(r3(s / 60)),
+      parties: [fq.nombre('Quelle est son autonomie, en minutes ?', 'autonomie ≈', s / 60, 'min', { calc: true, signe: false, rel: .01, affiche: fmt(r3(s / 60)),
         diag: v => proche(v, Wh / P, .02) ? `C'est l'autonomie en heures : convertis en minutes (× 60).` : proche(v, s, .02) ? 'C\'est en secondes : divise par 60.' : proche(v, P / Wh * 60, .02) ? 'Rapport inversé : autonomie = énergie / puissance.' : 'autonomie = énergie / puissance, puis conversion en minutes.',
         solution: calc(`autonomie = ${fr(fmt(Wh) + ' Wh', fmt(P) + ' W')} ≈ ${fmt(r3(Wh / P))} h ≈ ${c(fmt(r3(s / 60)) + ' min')}<br>(ou E = ${fmt(Wh * 3600)} J, puis ${fmt(Wh * 3600)} / ${fmt(P)} ≈ ${fmt(Math.round(s))} s)`) })] };
   },

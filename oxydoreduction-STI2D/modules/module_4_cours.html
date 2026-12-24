@@ -100,7 +100,7 @@ function etape2(c) {
         diag: v => (egal(v, I1 * t1 * 3600) ? 'Ça, c\'est Q en coulombs. Ici, avec Δt en heures, Q est en A·h.' : egal(v, I1 / t1) ? 'Q = I × Δt : on multiplie.' : `Q = I × Δt = ${fmt(I1)} × ${t1}.`),
         solution: `<p class="crs-calc">Q = I × Δt = ${fmt(I1)} A × ${t1} h = <span class="c">${fmt(I1 * t1)} A·h</span></p>` }] },
     { titre: 'En coulombs', enonce: `<p>La capacité d'une batterie est Q = ${fmt(Q2)} A·h.</p>`,
-      parties: [{ type: 'nombre', q: 'Quelle est sa capacité en coulombs ?', label: 'Q =', unite: 'C', valeur: Q2 * 3600, rel: .01, signe: false,
+      parties: [{ type: 'nombre', calc: true, q: 'Quelle est sa capacité en coulombs ?', label: 'Q =', unite: 'C', valeur: Q2 * 3600, rel: .01, signe: false,
         diag: v => (egal(v, Q2 * 60) ? '1 h = 3 600 s, pas 60 s : 1 A·h = 3 600 C.' : egal(v, Q2 / 3600) ? 'On multiplie par 3 600 : 1 A·h = 3 600 C.' : `1 A·h = 3 600 C, donc Q = ${fmt(Q2)} × 3 600.`),
         solution: `<p class="crs-calc">Q = ${fmt(Q2)} × 3 600 = <span class="c">${fmt(Q2 * 3600)} C</span></p>` }] },
     { titre: 'La durée de fonctionnement', enonce: `<p>Une batterie de capacité ${fmt(Qm)} mA·h alimente un appareil qui consomme I = ${Im} mA.</p>`,
@@ -128,11 +128,11 @@ function etape3(c) {
   const E3 = hasard([12, 24, 50]), P3 = hasard([0.5, 2, 4]);
   c.aToi(carte, [
     { titre: 'En W·h', enonce: `<p>Une batterie a une capacité Q = ${fmt(Q)} A·h sous une tension U = ${fmt(U)} V.</p>`,
-      parties: [{ type: 'nombre', q: 'Quelle énergie peut-elle fournir ?', label: 'E =', unite: 'W·h', valeur: Q * U, rel: .01, signe: false,
+      parties: [{ type: 'nombre', calc: true, q: 'Quelle énergie peut-elle fournir ?', label: 'E =', unite: 'W·h', valeur: Q * U, rel: .01, signe: false,
         diag: v => (egal(v, Q * U * 3600) ? 'Ça, c\'est E en joules. Avec Q en A·h, E = Q × U est en W·h.' : egal(v, Q / U) || egal(v, U / Q) ? 'E = Q × U : on multiplie.' : `E = Q × U = ${fmt(Q)} × ${fmt(U)}.`),
         solution: `<p class="crs-calc">E = Q × U = ${fmt(Q)} A·h × ${fmt(U)} V = <span class="c">${fmt(Q * U)} W·h</span></p>` }] },
     { titre: 'En joules', enonce: `<p>Une pile a une capacité Q = ${fmt(Qc)} C sous une tension U = ${fmt(Uc)} V.</p>`,
-      parties: [{ type: 'nombre', q: 'Quelle énergie peut-elle fournir ?', label: 'E =', unite: 'J', valeur: Qc * Uc, rel: .01, signe: false,
+      parties: [{ type: 'nombre', calc: true, q: 'Quelle énergie peut-elle fournir ?', label: 'E =', unite: 'J', valeur: Qc * Uc, rel: .01, signe: false,
         diag: v => (egal(v, Qc * Uc / 3600) ? 'Ça, c\'est E en W·h. Avec Q en coulombs, E = Q × U est en joules.' : `E = Q × U = ${fmt(Qc)} × ${fmt(Uc)}.`),
         solution: `<p class="crs-calc">E = Q × U = ${fmt(Qc)} C × ${fmt(Uc)} V = <span class="c">${fmt(Qc * Uc)} J</span></p>` }] },
     { titre: 'La durée de fonctionnement', enonce: `<p>Une batterie stocke E = ${fmt(E3)} W·h. L'appareil qu'elle alimente consomme P = ${fmt(P3)} W.</p>`,

@@ -71,7 +71,7 @@ function etape1(c) {
         <p>m(³H) = 5,0074 × 10<sup>−27</sup> kg ; m(¹H) = 1,6726 × 10<sup>−27</sup> kg ; m(⁴He) = 6,6446 × 10<sup>−27</sup> kg.</p>`, parties: [
       sci('Calcule Δm (3 chiffres significatifs).', 'Δm =', dm, 'kg',
         v => (v > 0 ? 'Δm = m<sub>produits</sub> − m<sub>réactifs</sub> : produits moins réactifs. Ici il est négatif.' : NUC.decale(v, dm) ? 'Vérifie la puissance de 10.' : 'Δm = m(⁴He) − m(³H) − m(¹H).'),
-        '<p class="ph-calc">Δm = 6,6446 × 10<sup>−27</sup> − 5,0074 × 10<sup>−27</sup> − 1,6726 × 10<sup>−27</sup> = −3,54 × 10<sup>−29</sup> kg</p>') ] },
+        '<p class="ph-calc">Δm = 6,6446 × 10<sup>−27</sup> − 5,0074 × 10<sup>−27</sup> − 1,6726 × 10<sup>−27</sup> = −3,54 × 10<sup>−29</sup> kg</p>', { calc: true }) ] },
   ]);
   return carte;
 }
@@ -112,12 +112,12 @@ function etape3(c) {
   c.aToi(carte, [
     { titre: 'Convertir en kg', enonce: '<p>Un noyau d\'hélium 4 a une masse de 4,00151 u.</p>', parties: [
       sci('Convertis cette masse en kg (5 chiffres significatifs).', 'm(⁴He) =', 4.00151 * U_KG, 'kg', v => diagKg(v, 4.00151),
-        '<p class="ph-calc">m = 4,00151 × 1,660539 × 10<sup>−27</sup> = 6,6447 × 10<sup>−27</sup> kg : la valeur du cours.</p>', { cs: 5, rel: .002 })] },
+        '<p class="ph-calc">m = 4,00151 × 1,660539 × 10<sup>−27</sup> = 6,6447 × 10<sup>−27</sup> kg : la valeur du cours.</p>', { calc: true, cs: 5, rel: .002 })] },
     { titre: 'Un tableau en u', parties: [
       versCours(partieDefaut(KR, { q: 'Coefficients (Valider), somme de chaque colonne en u (Valider), puis Δm en u.',
         solution: '<p class="ph-calc">m<sub>réactifs</sub> = 1,00867 + 234,99332 = 236,00199 u ; m<sub>produits</sub> = 91,90642 + 140,88368 + 3 × 1,00867 = 235,81611 u ; Δm = −0,18588 u</p>' })),
       sci('Convertis Δm en kg (4 chiffres significatifs).', 'Δm =', dmu * U_KG, 'kg', v => diagKg(v, dmu),
-        '<p class="ph-calc">Δm = −0,18588 × 1,660539 × 10<sup>−27</sup> = −3,087 × 10<sup>−28</sup> kg</p>', { cs: 4, rel: .005 })] },
+        '<p class="ph-calc">Δm = −0,18588 × 1,660539 × 10<sup>−27</sup> = −3,087 × 10<sup>−28</sup> kg</p>', { calc: true, cs: 4, rel: .005 })] },
   ]);
   return carte;
 }

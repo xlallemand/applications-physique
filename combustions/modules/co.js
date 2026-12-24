@@ -146,11 +146,14 @@
     const l = String(p.solution || p.correction || '').match(/<span class="c">[^<]*/g), t = l && /[\d\s\u00a0\u202f]*\d(,\d+)?/.exec(l[l.length - 1].slice(16));
     return t && egal(lire(t[0]), p.valeur, p.tol) ? t[0].trim() : fmt(p.valeur);
   }
+  // icône calculatrice après l'unité (p.calc : valeur qui se calcule à la calculatrice, charte §7)
+  const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
   function pValeur(zone, p, api) {
     const U = UNITES[p.unite], liste = p.unites || ['mol', 'g', 'gmol'];
     const d = el('div', 'co-valeur', `<span class="co-lab">${p.label}</span>
       <input type="text" class="co-champ" inputmode="decimal" autocomplete="off" aria-label="Valeur">
       ${p.uniteFixe ? `<span class="co-unite-fixe">${U.t}</span>` : '<span class="co-unites" role="group" aria-label="Unité"></span>'}`);
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const champ = d.querySelector('input');
     let choisie = p.uniteFixe ? p.unite : null;
@@ -289,6 +292,7 @@
       <span class="co-sci-n"><input type="text" class="co-champ co-champ-m" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Nombre devant la puissance de 10">
         <span class="co-x10">× 10</span><span class="co-expo"><button type="button" class="co-pm" aria-label="Changer le signe de l'exposant" title="Changer le signe">±</button><input type="text" class="co-champ co-champ-e" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Exposant de la puissance de 10"></span></span>
       <span class="co-unite-fixe">${UNITES[p.unite] ? UNITES[p.unite].t : p.unite || ''}</span>`);
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const a = d.querySelector('.co-champ-m'), n = d.querySelector('.co-champ-e'), pm = d.querySelector('.co-pm');
     const act = el('div', 'er-actions co-actions-partie', '<button type="button" class="btn-primary">Valider</button>');

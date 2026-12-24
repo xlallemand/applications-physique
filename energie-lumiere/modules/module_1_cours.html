@@ -90,14 +90,14 @@ function etape2(c_) {
       ${calc(`${Pp} = 1 200 − 180 = ${c('1 020 W')}`)}`)}`);
   c_.aToi(carte, [
     { titre: 'Un capteur thermique', enonce: '<p>Un capteur solaire thermique reçoit 2 000 W et fournit 1 100 W à l\'eau qui le traverse.</p>',
-      parties: [{ type: 'nombre', q: 'Calcule son rendement (nombre décimal).', label: 'r =', valeur: 0.55, signe: false, tol: .005,
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule son rendement (nombre décimal).', label: 'r =', valeur: 0.55, signe: false, tol: .005,
         diag: v => (pr(v, 2000 / 1100) ? 'Tu as calculé P<sub>absorbée</sub> / P<sub>utile</sub> : le rendement est toujours plus petit que 1.' : pr(v, 55) ? 'C\'est le pourcentage : écris le nombre décimal (55 % = 0,55).' : 'r = P<sub>utile</sub> / P<sub>absorbée</sub> = 1 100 / 2 000.'),
         solution: calc(`r = ${fr('1 100 W', '2 000 W')} = ${c('0,55 = 55 %')}`) },
       { type: 'nombre', q: 'Quelle puissance est perdue ?', label: `${Pp} =`, valeur: 900, unite: 'W', signe: false, tol: .5,
         diag: v => (pr(v, 3100) ? 'On <b>retire</b> l\'énergie utile de l\'énergie absorbée.' : 'P<sub>perdue</sub> = P<sub>absorbée</sub> − P<sub>utile</sub>.'),
         solution: calc(`${Pp} = 2 000 − 1 100 = ${c('900 W')}`) }] },
     { titre: 'Avec des énergies', enonce: '<p>En une journée, un panneau photovoltaïque reçoit 50 kWh d\'énergie lumineuse et produit 9 kWh d\'énergie électrique.</p>',
-      parties: [{ type: 'nombre', q: 'Calcule son rendement, en pourcentage.', label: 'r =', valeur: 18, unite: '%', signe: false, tol: .2,
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule son rendement, en pourcentage.', label: 'r =', valeur: 18, unite: '%', signe: false, tol: .2,
         diag: v => (pr(v, .18) ? 'C\'est le nombre décimal : multiplie par 100 pour l\'avoir en %.' : pr(v, 50 / 9 * 100) || pr(v, 50 / 9) ? 'C\'est E<sub>utile</sub> / E<sub>absorbée</sub> : 9 / 50.' : 'r = E<sub>utile</sub> / E<sub>absorbée</sub> = 9 / 50, puis × 100.'),
         solution: calc(`r = ${fr('9 kWh', '50 kWh')} = 0,18 = ${c('18 %')}`) + '<p>Les deux énergies sont dans la même unité : pas besoin de convertir.</p>' }] },
   ]);
@@ -116,15 +116,15 @@ function etape3(c_) {
       ${calc(`${Pu} = r × ${Pa} = 0,20 × 800 W = ${c('160 W')}`)}`)}`);
   c_.aToi(carte, [
     { titre: 'Puissance utile', enonce: '<p>Un panneau photovoltaïque de rendement 16 % reçoit une puissance lumineuse de 1 500 W.</p>',
-      parties: [{ type: 'nombre', q: 'Calcule la puissance électrique fournie.', label: `${Pu} =`, valeur: 240, unite: 'W', signe: false, tol: .5,
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule la puissance électrique fournie.', label: `${Pu} =`, valeur: 240, unite: 'W', signe: false, tol: .5,
         diag: v => (pr(v, 24000) ? 'Écris le rendement en nombre décimal : 16 % = 0,16.' : pr(v, 1500 / .16) ? 'On <b>multiplie</b> : P<sub>utile</sub> = r × P<sub>absorbée</sub>.' : 'P<sub>utile</sub> = 0,16 × 1 500.'),
         solution: calc(`${Pu} = 0,16 × 1 500 W = ${c('240 W')}`) }] },
     { titre: 'Puissance absorbée', enonce: '<p>Un capteur thermique de rendement 60 % fournit 300 W à l\'eau.</p>',
-      parties: [{ type: 'nombre', q: 'Quelle puissance lumineuse reçoit-il ?', label: `${Pa} =`, valeur: 500, unite: 'W', signe: false, tol: .5,
+      parties: [{ type: 'nombre', calc: true, q: 'Quelle puissance lumineuse reçoit-il ?', label: `${Pa} =`, valeur: 500, unite: 'W', signe: false, tol: .5,
         diag: v => (pr(v, 180) ? 'Tu as multiplié : ici on cherche P<sub>absorbée</sub> = P<sub>utile</sub> / r. Elle est plus grande que P<sub>utile</sub>.' : pr(v, 5) ? 'Écris le rendement en nombre décimal : 60 % = 0,60.' : 'P<sub>absorbée</sub> = P<sub>utile</sub> / r = 300 / 0,60.'),
         solution: calc(`${Pa} = ${fr(Pu, 'r')} = ${fr('300 W', '0,60')} = ${c('500 W')}`) }] },
     { titre: 'Une toiture', enonce: '<p>Une toiture photovoltaïque de rendement 15 % fournit 1,2 kW.</p>',
-      parties: [{ type: 'nombre', q: 'Quelle puissance lumineuse reçoit-elle ?', label: `${Pa} =`, valeur: 8, unite: 'kW', signe: false, rel: .01,
+      parties: [{ type: 'nombre', calc: true, q: 'Quelle puissance lumineuse reçoit-elle ?', label: `${Pa} =`, valeur: 8, unite: 'kW', signe: false, rel: .01,
         diag: v => (pr(v, .18) ? 'On divise : P<sub>absorbée</sub> = P<sub>utile</sub> / r.' : pr(v, .08) ? 'Écris le rendement en nombre décimal : 15 % = 0,15.' : 'P<sub>absorbée</sub> = 1,2 / 0,15.'),
         solution: calc(`${Pa} = ${fr('1,2 kW', '0,15')} = ${c('8,0 kW')}`) }] },
   ]);

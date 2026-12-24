@@ -42,12 +42,12 @@ function qSignal() {
     parties: [
       fq.nombre(`Lis la durée de ces ${n} périodes.`, `${n}T =`, n * T, 'ms', { tol: .25, signe: false, diag: v => (proche(v, T, .05) ? `C'est la durée d'<b>une</b> période : lis la durée totale de la flèche (${n} périodes).` : 'Lis l\'instant où finit la flèche sur l\'axe des temps.'), solution: `<p>${n}T = ${c(fmt(n * T) + ' ms')}.</p>` }),
       fq.nombre('Calcule la période T.', 'T =', T, 'ms', { rel: .02, signe: false, diag: v => (proche(v, n * T) ? `Divise par le nombre de périodes, ${n}.` : `T = durée / ${n}.`), solution: calc(`T = ${fr(fmt(n * T) + ' ms', n)} = ${c(fmt(T) + ' ms')}`) }),
-      fq.nombre('Calcule la fréquence f du signal.', 'f =', f1, 'Hz', { rel: .02, signe: false, diag: v => (proche(v, 1 / T, .02) ? `T doit être en secondes : ${fmt(T)} ms = ${fmt(T / 1000)} s.` : 'f = 1 / T, avec T en s.'), solution: calc(`f = ${fr('1', fmt(T / 1000) + ' s')} = ${c(fmt(f1) + ' Hz')}`) })] };
+      fq.nombre('Calcule la fréquence f du signal.', 'f =', f1, 'Hz', { calc: true, rel: .02, signe: false, diag: v => (proche(v, 1 / T, .02) ? `T doit être en secondes : ${fmt(T)} ms = ${fmt(T / 1000)} s.` : 'f = 1 / T, avec T en s.'), solution: calc(`f = ${fr('1', fmt(T / 1000) + ' s')} = ${c(fmt(f1) + ' Hz')}`) })] };
 }
 function qFreqT() {
   const [T, u, Ts] = hasard([[2.5, 'ms', 2.5e-3], [8, 'ms', 8e-3], [20, 'ms', 20e-3], [500, 'µs', 500e-6], [125, 'µs', 125e-6]]), f = 1 / Ts;
   return { theme: 'Fréquence à partir de la période', enonce: `<p>On mesure la période d'un signal : T = ${fmt(T)} ${u}.</p>`,
-    parties: [fq.nombre('Quelle est la fréquence f<sub>1</sub> de son fondamental ?', 'f<sub>1</sub> =', f, 'Hz', { rel: .01, signe: false,
+    parties: [fq.nombre('Quelle est la fréquence f<sub>1</sub> de son fondamental ?', 'f<sub>1</sub> =', f, 'Hz', { calc: true, rel: .01, signe: false,
       diag: v => (proche(v, 1 / T, .02) ? `Convertis d'abord T en secondes : ${fmt(T)} ${u} = ${SP.sci(Ts, 2)} s.` : 'La fréquence du fondamental est celle du signal : f = 1 / T, T en s.'),
       solution: calc(`f<sub>1</sub> = f = ${fr('1', 'T')} = ${fr('1', SP.sci(Ts, 2) + ' s')} = ${c(fmt(f) + ' Hz')}`) })] };
 }

@@ -93,7 +93,7 @@ function etape3(c_) {
   c_.aToi(carte, [
     { titre: 'Une première batterie', parties: [partieAssemblage(a)] },
     { titre: 'Une deuxième batterie', parties: [partieAssemblage(b),
-      { type: 'nombre', q: 'Quelle est l\'énergie disponible dans cette batterie ?', label: 'E =', valeur: b.cible.U * b.cible.Q, unite: 'Wh', signe: false, rel: .01,
+      { type: 'nombre', calc: true, q: 'Quelle est l\'énergie disponible dans cette batterie ?', label: 'E =', valeur: b.cible.U * b.cible.Q, unite: 'Wh', signe: false, rel: .01,
         diag: v => proche(v, b.U * b.Q, .02) ? 'C\'est l\'énergie d\'une seule cellule : utilise U et Q de la batterie.' : 'E = U × Q de la batterie.',
         solution: `<p class="crs-calc">E = U × Q = ${fmt(b.cible.U)} V × ${fmt(b.cible.Q)} Ah = ${c(fmt(+(b.cible.U * b.cible.Q).toPrecision(4)) + ' Wh')}</p>` }] },
   ]);

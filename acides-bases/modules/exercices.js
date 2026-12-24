@@ -157,11 +157,11 @@
           nombre(`1. ${lettre}) Lis sur le graphique le pH auquel ${qui} disparaissent.`, 'pH =', ph, '', `<p>La barre s'arrête à ${c('pH = ' + fmt(ph, 1))}.</p>`, { tol: .051, dec: 1, rel: undefined,
             indice: 'L\'axe du pH va de 7,5 (à gauche) à 3,5 (à droite) ; une graduation vaut 0,1. Lis l\'abscisse de la fin de la barre.' }),
           scient(`1. ${lettre}) Calcule la concentration en ions ${H3O} correspondante.`, `${CH} =`, Hde(ph), UNITE.c,
-            `${calc(`${CH} = 10<sup>−pH</sup> = 10<sup>−${fmt(ph, 1)}</sup> ≈ ${c(`${sci(Hde(ph), 2)} ${UNITE.c}`)}`)}`, { diag: v => diagH(v, ph) }),
+            `${calc(`${CH} = 10<sup>−pH</sup> = 10<sup>−${fmt(ph, 1)}</sup> ≈ ${c(`${sci(Hde(ph), 2)} ${UNITE.c}`)}`)}`, { calc: true, diag: v => diagH(v, ph) }),
         ];
         const pmin = (lettre, qui, cc, txt) => nombre(`2. ${lettre}) pH minimal pour ${qui} (une décimale).`, 'pH =', pHde(cc), '',
           `${calc(`pH = −log(${CH}) = −log(${txt}) ≈ ${c(fmt(pHde(cc), 1))}`)}<p>L'eau doit avoir un pH supérieur à ${fmt(pHde(cc), 1)} pour que ${qui} survive.</p>`,
-          { tol: .051, dec: 1, rel: undefined, diag: v => diagPH(v, cc) });
+          { calc: true, tol: .051, dec: 1, rel: undefined, diag: v => diagPH(v, cc) });
         return [].concat(lire('a', 'les brochets', 5.0), lire('b', 'les anguilles', 4.4), lire('c', 'les crevettes', 5.9), [
           pmin('a', 'la truite', 1.0e-5, '1,0 × 10<sup>−5</sup>'), pmin('b', 'l\'escargot', 1.2e-6, '1,2 × 10<sup>−6</sup>'),
           pmin('c', 'l\'écrevisse', 3.2e-6, '3,2 × 10<sup>−6</sup>'), pmin('d', 'la grenouille', 0.9e-4, '0,9 × 10<sup>−4</sup>')]);
@@ -210,22 +210,22 @@
           choix('b) Le taux d\'acidité de l\'eau est-il compatible avec le milieu de vie du guppy ?', [o('non', 'non : 8,5 est en dehors de l\'intervalle 6,5 à 7,5'), o('oui', 'oui : 8,5 est proche de 7,5')], 'non',
             `<p>8,5 n'est pas compris entre 6,5 et 7,5 : c'est ${c('incompatible')} avec le milieu de vie des guppys.</p>`, { melanger: false, indices: { oui: 'Le pH conseillé est compris entre 6,5 et 7,5 : 8,5 est en dehors.' } }),
           scient('c) Calcule la concentration en ions H<sub>3</sub>O<sup>+</sup> dans cette eau.', `${CH} =`, Hde(8.5), UNITE.c,
-            calc(`${CH} = 10<sup>−pH</sup> = 10<sup>−8,5</sup> ≈ ${c(`3,2 × 10<sup>−9</sup> ${UNITE.c}`)}`), { diag: v => diagH(v, 8.5) }),
+            calc(`${CH} = 10<sup>−pH</sup> = 10<sup>−8,5</sup> ≈ ${c(`3,2 × 10<sup>−9</sup> ${UNITE.c}`)}`), { calc: true, diag: v => diagH(v, 8.5) }),
           choix('d) Quelle solution est la plus judicieuse pour adapter le pH ?', [o('hcl', 'l\'acide chlorhydrique'), o('soude', 'la soude'), o('sel', 'l\'eau salée')], 'hcl',
             `<p>Il faut abaisser le pH d'au moins une unité : il faut donc ajouter ${c('l\'acide')} (acide chlorhydrique), qui apporte des ions ${H3O}.</p>`,
             { indices: { soude: 'La soude est une base : elle ferait encore augmenter le pH.', sel: 'L\'eau salée ne contient ni acide ni base : elle ne fait pas baisser le pH.' } }),
           scient('e) On souhaite un pH de 6,5. Quelle sera alors la concentration en ions H<sub>3</sub>O<sup>+</sup> ?', `${CH} =`, Hde(6.5), UNITE.c,
-            calc(`${CH} = 10<sup>−6,5</sup> ≈ ${c(`3,2 × 10<sup>−7</sup> ${UNITE.c}`)}`), { diag: v => diagH(v, 6.5) }),
+            calc(`${CH} = 10<sup>−6,5</sup> ≈ ${c(`3,2 × 10<sup>−7</sup> ${UNITE.c}`)}`), { calc: true, diag: v => diagH(v, 6.5) }),
           scient('f) Calcule la quantité d\'ions H<sub>3</sub>O<sup>+</sup> au départ, dans les 200 L.', 'n<sub>i</sub> =', ni, 'mol',
-            calc(`n<sub>i</sub> = ${CH}<sub>i</sub> × V = 3,2 × 10<sup>−9</sup> ${UNITE.c} × 200 L = ${c('6,4 × 10<sup>−7</sup> mol')}`), { diag: v => (Math.abs(v - Hi / V) / (Hi / V) < .05 ? 'n = c × V : on multiplie par le volume.' : 'n<sub>i</sub> = [H<sub>3</sub>O<sup>+</sup>] × V, avec la concentration de la question c) et V = 200 L.') }),
+            calc(`n<sub>i</sub> = ${CH}<sub>i</sub> × V = 3,2 × 10<sup>−9</sup> ${UNITE.c} × 200 L = ${c('6,4 × 10<sup>−7</sup> mol')}`), { calc: true, diag: v => (Math.abs(v - Hi / V) / (Hi / V) < .05 ? 'n = c × V : on multiplie par le volume.' : 'n<sub>i</sub> = [H<sub>3</sub>O<sup>+</sup>] × V, avec la concentration de la question c) et V = 200 L.') }),
           scient('f) Calcule la quantité d\'ions H<sub>3</sub>O<sup>+</sup> à atteindre, à pH 6,5.', 'n<sub>f</sub> =', nf, 'mol',
-            calc(`n<sub>f</sub> = ${CH}<sub>f</sub> × V = 3,2 × 10<sup>−7</sup> ${UNITE.c} × 200 L = ${c('6,4 × 10<sup>−5</sup> mol')}`), { indice: 'n<sub>f</sub> = [H<sub>3</sub>O<sup>+</sup>] × V, avec la concentration de la question e).' }),
+            calc(`n<sub>f</sub> = ${CH}<sub>f</sub> × V = 3,2 × 10<sup>−7</sup> ${UNITE.c} × 200 L = ${c('6,4 × 10<sup>−5</sup> mol')}`), { calc: true, indice: 'n<sub>f</sub> = [H<sub>3</sub>O<sup>+</sup>] × V, avec la concentration de la question e).' }),
           scient('f) Quelle quantité d\'ions H<sub>3</sub>O<sup>+</sup> faut-il ajouter ?', 'n =', n, 'mol',
             calc(`n = n<sub>f</sub> − n<sub>i</sub> = 6,4 × 10<sup>−5</sup> − 6,4 × 10<sup>−7</sup> ≈ ${c('6,3 × 10<sup>−5</sup> mol')}`),
-            { diag: v => (Math.abs(v - (nf + ni)) / (nf + ni) < .005 ? 'On cherche ce qu\'il faut ajouter : on soustrait ce qu\'il y a déjà, n = n<sub>f</sub> − n<sub>i</sub>.' : 'n = n<sub>f</sub> − n<sub>i</sub>.') }),
+            { calc: true, diag: v => (Math.abs(v - (nf + ni)) / (nf + ni) < .005 ? 'On cherche ce qu\'il faut ajouter : on soustrait ce qu\'il y a déjà, n = n<sub>f</sub> − n<sub>i</sub>.' : 'n = n<sub>f</sub> − n<sub>i</sub>.') }),
           nombre('f) Quel volume de solution d\'acide chlorhydrique faut-il ajouter, en mL ?', 'V =', VmL, 'mL',
             `${calc(`V = ${fr('n', 'c')} = ${fr('6,3 × 10<sup>−5</sup> mol', `1,0 × 10<sup>−2</sup> ${UNITE.c}`)} = 6,3 × 10<sup>−3</sup> L`)}${calc(`V = ${c('6,3 mL')}`)}<p><b>Remarque :</b> ce calcul néglige les ions HO<sup>−</sup> de l'eau, qui consomment une partie de l'acide. En réalité, il en faut davantage : on ajoute l'acide petit à petit en surveillant le pH-mètre.</p>`,
-            { rel: .03, affiche: '6,3', diag: v => (Math.abs(v - VmL / 1000) < 1e-4 ? 'Ce volume est en litres : convertis-le en mL (1 L = 1 000 mL).' : diagV(v / 1000, n, cs)) }),
+            { calc: true, rel: .03, affiche: '6,3', diag: v => (Math.abs(v - VmL / 1000) < 1e-4 ? 'Ce volume est en litres : convertis-le en mL (1 L = 1 000 mL).' : diagV(v / 1000, n, cs)) }),
         ];
       } },
 
@@ -264,7 +264,7 @@
             [o('ok', `pH = −log(${CH})`), o('sig', `pH = log(${CH})`), o('p10', `pH = 10<sup>−${CH}</sup>`)], 'ok', calc(c(`pH = −log(${CH})`)),
             { indices: { sig: 'Il manque le signe − : le log d\'une concentration inférieure à 1 est négatif.', p10: 'C\'est la fonction log qui donne le pH ; 10<sup>x</sup> sert dans l\'autre sens.' } }),
           scient('7. Montre que la concentration en ions H<sub>3</sub>O<sup>+</sup> de l\'eau du bassin est d\'environ 2,5 × 10<sup>−6</sup> mol·L<sup>−1</sup> : calcule-la.', `${CH} =`, Hde(5.6), UNITE.c,
-            calc(`${CH} = 10<sup>−pH</sup> = 10<sup>−5,6</sup> ≈ ${c(`2,5 × 10<sup>−6</sup> ${UNITE.c}`)}`), { diag: v => diagH(v, 5.6) }),
+            calc(`${CH} = 10<sup>−pH</sup> = 10<sup>−5,6</sup> ≈ ${c(`2,5 × 10<sup>−6</sup> ${UNITE.c}`)}`), { calc: true, diag: v => diagH(v, 5.6) }),
         ].concat(M8.parties, [
           nombre('9. Calcule la masse molaire de CaCO<sub>3</sub>.', 'M =', 100, UNITE.M, calc('M(CaCO<sub>3</sub>) = 40 + 12 + 3 × 16 = 100 g·mol<sup>−1</sup>'),
             { tol: .01, diag: v => (Math.abs(v - 68) < .1 ? 'Il y a trois atomes d\'oxygène : 3 × 16.' : 'M = M(Ca) + M(C) + 3 × M(O).') }),
@@ -287,7 +287,7 @@
         gamma('2. Établis l\'équation de la réaction entre l\'acide nitrique HNO<sub>3</sub> et l\'eau.', CP.HNO3, CP.H3O, ['a1', 'b2'],
           'HNO<sub>3</sub> + H<sub>2</sub>O → H<sub>3</sub>O<sup>+</sup> + NO<sub>3</sub><sup>−</sup>'),
         scient('3. On mesure pH = 6,2. Calcule la concentration en ions H<sub>3</sub>O<sup>+</sup> de cet échantillon.', `${CH} =`, Hde(6.2), UNITE.c,
-          calc(`${CH} = 10<sup>−pH</sup> = 10<sup>−6,2</sup> ≈ ${c(`6,3 × 10<sup>−7</sup> ${UNITE.c}`)}`), { diag: v => diagH(v, 6.2) }),
+          calc(`${CH} = 10<sup>−pH</sup> = 10<sup>−6,2</sup> ≈ ${c(`6,3 × 10<sup>−7</sup> ${UNITE.c}`)}`), { calc: true, diag: v => diagH(v, 6.2) }),
         choix('4. Par analogie avec l\'acide nitrique, comment l\'augmentation du taux de dioxyde de carbone dans l\'atmosphère se voit-elle sur le pH des carottes de glace ?',
           [o('ok', `plus de CO<sub>2</sub> dissous, donc plus d'acide carbonique, qui forme des ions ${H3O} : le pH diminue`), o('aug', `plus de CO<sub>2</sub> dissous, donc plus d'ions ${H3O} : le pH augmente`), o('rien', 'le CO<sub>2</sub> n\'a aucun effet sur le pH')], 'ok',
           `<p>Si le taux de CO<sub>2</sub> augmente, le CO<sub>2</sub> dissous augmente aussi ; l'acide carbonique formé réagit avec l'eau comme l'acide nitrique et produit des ions ${H3O}. ${CH} augmente, donc ${c('le pH diminue')} : on mesure une diminution du pH.</p>`,

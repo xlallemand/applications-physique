@@ -33,7 +33,7 @@ const G1 = [
   function courantCorps() {
     const [U, R] = hasard([[230, 1000], [50, 2000], [25, 2500], [120, 1500], [230, 2000]]), I = U / R * 1000;
     return { theme: 'Le courant et le corps humain', enonce: `<p>Une personne touche un conducteur sous une tension U = ${U} V. Son corps se comporte comme un conducteur ohmique de résistance R = ${fmt(R)} Ω.</p>`,
-      parties: [fq.nombre('Calcule l\'intensité du courant qui la traverse, en milliampères.', 'I =', I, 'mA', {
+      parties: [fq.nombre('Calcule l\'intensité du courant qui la traverse, en milliampères.', 'I =', I, 'mA', { calc: true,
         diag: v => proche(v, I / 1000) ? 'Exprime le résultat en milliampères : 1 A = 1 000 mA.' : proche(v, U * R) ? 'I = U / R : on divise.' : 'I = U / R, puis convertis en mA.',
         solution: calc(`I = ${TE.fr('U', 'R')} = ${TE.fr(String(U), fmt(R))} = ${fmt(I / 1000)} A = ${c(fmt(I) + ' mA')}`) })] };
   },
@@ -53,7 +53,7 @@ const G2 = [
     const [app, P] = hasard([['Un four', 2600], ['Un lave-linge', 2300], ['Une bouilloire', 2070], ['Un radiateur', 1610], ['Un sèche-linge', 3450]]), I = P / 230, cal = [10, 16, 20, 32].find(x => x > I);
     return { theme: 'Protéger les biens', enonce: `<p>${app} (résistif, k = 1) porte l'indication « 230 V ~ 50 Hz ; ${fmt(P)} W ».</p>`,
       parties: [
-        fq.nombre('Calcule l\'intensité efficace du courant qu\'il appelle.', 'I =', I, 'A', { rel: .01, diag: v => proche(v, P * 230) ? 'I = P / U (on divise).' : 'Pour un appareil résistif, S = P et I = P / U.', solution: calc(`I = ${TE.fr('P', 'U')} = ${TE.fr(fmt(P), '230')} ≈ ${c(fmt(+I.toFixed(1)) + ' A')}`) }),
+        fq.nombre('Calcule l\'intensité efficace du courant qu\'il appelle.', 'I =', I, 'A', { calc: true, rel: .01, diag: v => proche(v, P * 230) ? 'I = P / U (on divise).' : 'Pour un appareil résistif, S = P et I = P / U.', solution: calc(`I = ${TE.fr('P', 'U')} = ${TE.fr(fmt(P), '230')} ≈ ${c(fmt(+I.toFixed(1)) + ' A')}`) }),
         fq.choix('Quel est le plus petit calibre de disjoncteur qui convient ?', [10, 16, 20, 32].map(x => o(String(x), x + ' A')), String(cal), { melanger: false, indice: 'Le calibre doit être supérieur à l\'intensité appelée.', solution: `${fmt(+I.toFixed(1))} A &lt; ${cal} A : un disjoncteur de ${cal} A convient.` }),
       ] };
   },

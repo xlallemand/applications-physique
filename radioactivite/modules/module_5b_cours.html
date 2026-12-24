@@ -95,7 +95,7 @@ function etape1(c) {
       options: [o('ln', 'ln'), o('log', 'log'), o('exp', 'e<sup>x</sup>'), o('p10', '10<sup>x</sup>')], bonne: 'ln',
       indices: { log: 'log annule 10<sup>x</sup> (pH). Pour e<sup>x</sup>, c\'est le logarithme népérien.', exp: 'Appliquer e<sup>x</sup> à une exponentielle ne l\'annule pas : il faut sa fonction réciproque.', p10: '10<sup>x</sup> annule log, pas e<sup>x</sup>.' },
       solution: 'ln, le logarithme népérien : ln(e<sup>a</sup>) = a.' }] },
-    { parties: [{ type: 'nombre', q: 'e<sup>x</sup> = 0,25. Calcule x (3 chiffres significatifs).', label: 'x =', valeur: Math.log(.25), rel: .005,
+    { parties: [{ type: 'nombre', calc: true, q: 'e<sup>x</sup> = 0,25. Calcule x (3 chiffres significatifs).', label: 'x =', valeur: Math.log(.25), rel: .005,
       diag: v => (Math.abs(v - Math.log10(.25)) < .005 ? 'Tu as utilisé log : c\'est ln (logarithme népérien) qui annule e<sup>x</sup>.' : Math.abs(v - Math.exp(.25)) < .005 ? 'e<sup>0,25</sup> : il faut la réciproque, ln.' : Math.abs(v + Math.log(.25)) < .005 ? 'Attention au signe : ln d\'un nombre inférieur à 1 est négatif.' : 'x = ln(0,25) : touche ln.'),
       solution: `x = ln(0,25) ≈ ${M}1,39.` }] },
   ]);

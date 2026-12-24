@@ -87,7 +87,7 @@ function qPU() {
 function qPrecue() {
   const irr = hasard([400, 500, 600, 750, 800, 1000]), S = hasard([1.2, 1.6, 2.4, 3.5, 10, 25]), P = irr * S;
   return { theme: 'Puissance solaire reçue', enonce: `<p>Une installation de ${fmt(S)} m² reçoit une irradiance de ${irr} W·m<sup>−2</sup>.</p>`,
-    parties: [fq.nombre('Calcule la puissance solaire reçue.', 'P<sub>reçue</sub> =', P, 'W', { signe: false, tol: .5,
+    parties: [fq.nombre('Calcule la puissance solaire reçue.', 'P<sub>reçue</sub> =', P, 'W', { calc: true, signe: false, tol: .5,
       diag: v => (pr(v, irr / S) || pr(v, S / irr) ? 'W·m<sup>−2</sup>, c\'est des watts <b>par</b> mètre carré : on multiplie par la surface.' : `P = ${irr} × ${fmt(S)}.`),
       solution: calc(`P<sub>reçue</sub> = ${irr} ${fr('W', 'm²')} × ${fmt(S)} m² = ${c(fmt(P) + ' W')}`) })] };
 }
@@ -95,10 +95,10 @@ function qPrecueE() {
   const [L, l] = hasard([[1.65, 0.99], [1.70, 1.00], [1.20, 0.80], [2.00, 1.00]]), irr = hasard([500, 800, 1000]), h = hasard([2, 3, 4]);
   const S = L * l, P = irr * S, E = P * h * 3600;
   return { theme: 'Puissance et énergie reçues', enonce: `<p>Un panneau rectangulaire mesure ${fmt(L)} m sur ${fmt(l)} m. Il reçoit une irradiance de ${irr} W·m<sup>−2</sup> pendant ${h} h.</p>`,
-    parties: [fq.nombre('a) Calcule la puissance solaire reçue (au watt près).', 'P<sub>reçue</sub> =', P, 'W', { signe: false, tol: .6, dec: 0,
+    parties: [fq.nombre('a) Calcule la puissance solaire reçue (au watt près).', 'P<sub>reçue</sub> =', P, 'W', { calc: true, signe: false, tol: .6, dec: 0,
         diag: v => (pr(v, irr * (L + l)) || pr(v, irr * 2 * (L + l)) ? 'La surface d\'un rectangle est L × l.' : `S = ${fmt(L)} × ${fmt(l)} = ${fmt(S)} m², puis P = ${irr} × S.`),
         solution: calc(`S = ${fmt(L)} × ${fmt(l)} = ${fmt(S)} m²`) + calc(`P<sub>reçue</sub> = ${irr} × ${fmt(S)} ≈ ${c(fmt(Math.round(P)) + ' W')}`) }),
-      fq.sci('b) Quelle énergie reçoit-il pendant cette durée, en joules ?', 'E =', E, 'J', { cs: 3, rel: .01,
+      fq.sci('b) Quelle énergie reçoit-il pendant cette durée, en joules ?', 'E =', E, 'J', { calc: true, cs: 3, rel: .01,
         diag: v => (pr(v, P * h) ? 'Pour des joules, la durée doit être en <b>secondes</b> : 1 h = 3 600 s.' : pr(v, P * h * 60) ? '1 h = 3 600 s (et non 60 s).' : `E = P × Δt = ${fmt(Math.round(P))} × ${h * 3600}.`),
         solution: calc(`Δt = ${h} h = ${fmt(h * 3600)} s`) + calc(`E = P × Δt = ${fmt(Math.round(P))} × ${fmt(h * 3600)} ≈ ${c(sci(E, 3) + ' J')}`) })] };
 }
@@ -111,7 +111,7 @@ function qRendementUI() {
         diag: v => (pr(v, U / I) || pr(v, I / U) ? 'P = U × I.' : `P = ${U} × ${fmt(I)}.`), solution: calc(`P<sub>électrique</sub> = ${U} × ${fmt(I)} = ${c(fmt(Pe) + ' W')}`) }),
       fq.nombre('b) Calcule la puissance solaire reçue.', 'P<sub>reçue</sub> =', Pr, 'W', { signe: false, tol: .5,
         diag: v => (pr(v, irr / S) ? 'On multiplie l\'irradiance par la surface.' : `P = ${irr} × ${fmt(S)}.`), solution: calc(`P<sub>reçue</sub> = ${irr} × ${fmt(S)} = ${c(fmt(Pr) + ' W')}`) }),
-      fq.nombre('c) Calcule le rendement du panneau, en pourcentage (au % près).', 'η =', eta * 100, '%', { signe: false, tol: .6, dec: 0,
+      fq.nombre('c) Calcule le rendement du panneau, en pourcentage (au % près).', 'η =', eta * 100, '%', { calc: true, signe: false, tol: .6, dec: 0,
         diag: v => (pr(v, Pr / Pe * 100) || pr(v, Pr / Pe) ? 'η = P<sub>électrique</sub> / P<sub>reçue</sub> : le rendement est plus petit que 1.' : pr(v, eta) ? 'Multiplie par 100 pour l\'avoir en %.' : `η = ${fmt(Pe)} / ${fmt(Pr)}, puis × 100.`),
         solution: calc(`η = ${fr(fmt(Pe) + ' W', fmt(Pr) + ' W')} ≈ ${c(fmt(Math.round(eta * 100)) + ' %')}`) })] };
 }
@@ -119,7 +119,7 @@ function qRendementP() {
   const [Pe, Pr] = hasard([[255, 1600], [18, 120], [3.2, 20], [76, 500], [210, 1400]]), eta = Pe / Pr;
   const k = Pr >= 1000 ? 'kW' : 'W', f = v => (k === 'kW' ? fmt(v / 1000) : fmt(v));
   return { theme: 'Rendement d\'un panneau', enonce: `<p>Un panneau photovoltaïque reçoit une puissance lumineuse de ${f(Pr)} ${k} et fournit une puissance électrique de ${f(Pe)} ${k}.</p>`,
-    parties: [fq.nombre('Calcule son rendement, en pourcentage (une décimale).', 'η =', eta * 100, '%', { signe: false, tol: .06, dec: 1,
+    parties: [fq.nombre('Calcule son rendement, en pourcentage (une décimale).', 'η =', eta * 100, '%', { calc: true, signe: false, tol: .06, dec: 1,
       diag: v => (pr(v, Pr / Pe * 100) || pr(v, Pr / Pe) ? 'η = P<sub>électrique</sub> / P<sub>reçue</sub>.' : pr(v, eta) ? 'Multiplie par 100 pour l\'avoir en %.' : `η = ${f(Pe)} / ${f(Pr)}, puis × 100.`),
       solution: calc(`η = ${fr(f(Pe) + ' ' + k, f(Pr) + ' ' + k)} ≈ ${c(fmt(eta * 100, 1) + ' %')}`) })] };
 }
@@ -128,7 +128,7 @@ function qRendementP() {
 function qCellules() {
   const [N, a] = hasard([[36, 125], [60, 156], [72, 125], [48, 100], [60, 166], [32, 150]]), am = a / 1000, S = N * am * am;
   return { theme: 'Surface des cellules', enonce: `<p>Un module photovoltaïque compte ${N} cellules carrées de ${a} mm de côté.</p>`,
-    parties: [fq.nombre('Calcule la surface totale des cellules, en m² (3 chiffres significatifs).', 'S =', S, 'm²', { signe: false, rel: .006, cs: 3,
+    parties: [fq.nombre('Calcule la surface totale des cellules, en m² (3 chiffres significatifs).', 'S =', S, 'm²', { calc: true, signe: false, rel: .006, cs: 3,
       diag: v => (pr(v, N * a * a) ? 'Convertis d\'abord le côté en mètres : ' + a + ' mm = ' + fmt(am) + ' m.' : pr(v, N * am) ? 'La surface d\'un carré est a² : il faut élever le côté au carré.' : pr(v, am * am) ? 'C\'est la surface d\'<b>une</b> cellule : multiplie par ' + N + '.' : pr(v, N * a * a / 100) || pr(v, N * a * a * 1e-4) ? '1 mm = 10<sup>−3</sup> m, donc 1 mm² = 10<sup>−6</sup> m².' : `S = ${N} × (${fmt(am)} m)².`),
       solution: calc(`Une cellule : (${fmt(am)} m)² = ${fmt(am * am, 6).replace(/0+$/, '')} m²`) + calc(`S = ${N} × ${fmt(am * am, 6).replace(/0+$/, '')} ≈ ${c(cs(S, 3) + ' m²')}`) })] };
 }

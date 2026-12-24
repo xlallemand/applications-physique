@@ -60,9 +60,9 @@ function etape1(c) {
       sci('10 g, c\'est combien de kg ?', 'm =', 1e-2, 'kg', v => (Math.abs(v - 1e4) < 1 ? '1 kg = 1 000 g : pour passer des grammes aux kg, on divise par 1 000.' : 'm (kg) = m (g) / 1 000 = m (g) × 10<sup>−3</sup>.'),
         '<p class="ph-calc">10 g = 10 × 10<sup>−3</sup> kg = 1,0 × 10<sup>−2</sup> kg</p>', { cs: 2 })] },
     { titre: 'Compter les noyaux', enonce: '<p>Un échantillon de 1,00 g d\'uranium 235 ; m(²³⁵U) = 3,902170 × 10<sup>−25</sup> kg.</p>', parties: [
-      sci('Combien contient-il de noyaux ?', 'N =', 1e-3 / mU, 'noyaux', v => diagN(v, 1, mU), '<p class="ph-calc">N = 1,00 × 10<sup>−3</sup> / (3,902170 × 10<sup>−25</sup>) = 2,56 × 10<sup>21</sup> noyaux</p>')] },
+      sci('Combien contient-il de noyaux ?', 'N =', 1e-3 / mU, 'noyaux', v => diagN(v, 1, mU), '<p class="ph-calc">N = 1,00 × 10<sup>−3</sup> / (3,902170 × 10<sup>−25</sup>) = 2,56 × 10<sup>21</sup> noyaux</p>', { calc: true })] },
     { enonce: '<p>Un échantillon de 2,0 g de deutérium ; m(²H) = 3,3436 × 10<sup>−27</sup> kg.</p>', parties: [
-      sci('Combien contient-il de noyaux ?', 'N =', 2e-3 / mD, 'noyaux', v => diagN(v, 2, mD), '<p class="ph-calc">N = 2,0 × 10<sup>−3</sup> / (3,3436 × 10<sup>−27</sup>) = 5,98 × 10<sup>23</sup> noyaux</p>')] },
+      sci('Combien contient-il de noyaux ?', 'N =', 2e-3 / mD, 'noyaux', v => diagN(v, 2, mD), '<p class="ph-calc">N = 2,0 × 10<sup>−3</sup> / (3,3436 × 10<sup>−27</sup>) = 5,98 × 10<sup>23</sup> noyaux</p>', { calc: true })] },
   ]);
   return carte;
 }
@@ -80,10 +80,10 @@ function etape2(c) {
   c.aToi(carte, [
     { titre: 'L\'énergie de 1 g d\'uranium', enonce: '<p>1,00 g d\'uranium 235 contient 2,563 × 10<sup>21</sup> noyaux. La fission d\'un noyau libère 2,971 × 10<sup>−11</sup> J.</p>', parties: [
       sci('Calcule l\'énergie libérée par la fission de tous les noyaux.', 'E =', 2.563e21 * 2.971e-11, 'J', v => diagEtot(v, 2.563e21, 2.971e-11),
-        '<p class="ph-calc">E = 2,563 × 10<sup>21</sup> × 2,971 × 10<sup>−11</sup> = 7,61 × 10<sup>10</sup> J</p>')] },
+        '<p class="ph-calc">E = 2,563 × 10<sup>21</sup> × 2,971 × 10<sup>−11</sup> = 7,61 × 10<sup>10</sup> J</p>', { calc: true })] },
     { titre: 'L\'énergie de 2 g de deutérium', enonce: '<p>2,0 g de deutérium contiennent 5,98 × 10<sup>23</sup> noyaux. Chacun fusionne avec un noyau de tritium en libérant 17,6 MeV.</p>', parties: [
-      sci('a) Énergie libérée en MeV.', 'E =', 5.98e23 * 17.6, 'MeV', v => diagEtot(v, 5.98e23, 17.6), '<p class="ph-calc">E = 5,98 × 10<sup>23</sup> × 17,6 = 1,05 × 10<sup>25</sup> MeV</p>'),
-      sci('b) La même énergie en joules (1 MeV = 1,60 × 10<sup>−13</sup> J).', 'E =', 5.98e23 * 17.6 * MEV, 'J', v => diagJ(v, 5.98e23 * 17.6), '<p class="ph-calc">E = 1,053 × 10<sup>25</sup> × 1,60 × 10<sup>−13</sup> = 1,68 × 10<sup>12</sup> J</p>')] },
+      sci('a) Énergie libérée en MeV.', 'E =', 5.98e23 * 17.6, 'MeV', v => diagEtot(v, 5.98e23, 17.6), '<p class="ph-calc">E = 5,98 × 10<sup>23</sup> × 17,6 = 1,05 × 10<sup>25</sup> MeV</p>', { calc: true }),
+      sci('b) La même énergie en joules (1 MeV = 1,60 × 10<sup>−13</sup> J).', 'E =', 5.98e23 * 17.6 * MEV, 'J', v => diagJ(v, 5.98e23 * 17.6), '<p class="ph-calc">E = 1,053 × 10<sup>25</sup> × 1,60 × 10<sup>−13</sup> = 1,68 × 10<sup>12</sup> J</p>', { calc: true })] },
   ]);
   return carte;
 }

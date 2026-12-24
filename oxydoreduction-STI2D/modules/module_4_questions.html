@@ -74,7 +74,7 @@ function qQC() {
   return { theme: 'Capacité en coulombs', enonce: `<p>Capacité d'une batterie : ${fmt(Q)} ${mAh ? 'mA·h' : 'A·h'}.</p>`,
     parties: [nombre('Quelle est sa capacité en coulombs ?', 'Q =', QAh * 3600, 'C',
       v => (egal(v, QAh * 60) ? '1 h = 3 600 s : 1 A·h = 3 600 C.' : mAh && egal(v, Q * 3600) ? 'Convertis d\'abord les mA·h en A·h : on divise par 1 000.' : egal(v, QAh / 3600) ? 'On multiplie par 3 600.' : `${mAh ? `${fmt(Q)} mA·h = ${fmt(QAh)} A·h, puis ` : ''}1 A·h = 3 600 C.`),
-      `${mAh ? `<p>${fmt(Q)} mA·h = ${fmt(QAh)} A·h.</p>` : ''}<p class="ph-calc">Q = ${fmt(QAh)} × 3 600 = <span class="c">${fmt(QAh * 3600)} C</span></p>`)] };
+      `${mAh ? `<p>${fmt(Q)} mA·h = ${fmt(QAh)} A·h.</p>` : ''}<p class="ph-calc">Q = ${fmt(QAh)} × 3 600 = <span class="c">${fmt(QAh * 3600)} C</span></p>`, { calc: true })] };
 }
 // capacité d'après I et une durée en minutes
 function qQmin() {
@@ -98,7 +98,7 @@ function qEWh() {
   return { theme: 'Énergie disponible', enonce: `<p>Une batterie de capacité Q = ${fmt(Q)} A·h fonctionne sous U = ${fmt(U)} V.</p>`,
     parties: [nombre('Quelle énergie peut-elle fournir ?', 'E =', Q * U, 'W·h',
       v => (egal(v, Q * U * 3600) ? 'Ça, c\'est E en J. Avec Q en A·h, E = Q × U est en W·h.' : `E = Q × U = ${fmt(Q)} × ${fmt(U)}.`),
-      `<p class="ph-calc">E = Q × U = ${fmt(Q)} A·h × ${fmt(U)} V = <span class="c">${fmt(Q * U)} W·h</span></p>`)] };
+      `<p class="ph-calc">E = Q × U = ${fmt(Q)} A·h × ${fmt(U)} V = <span class="c">${fmt(Q * U)} W·h</span></p>`, { calc: true })] };
 }
 // énergie en J
 function qEJ() {
@@ -107,7 +107,7 @@ function qEJ() {
   return { theme: 'Énergie disponible', enonce: `<p>Une pile de capacité Q = ${fmt(Q)} A·h a une tension U = ${fmt(U)} V.</p>`,
     parties: [nombre('Quelle énergie peut-elle fournir, en joules ?', 'E =', E, 'J',
       v => (egal(v, Q * U) ? 'Ça, c\'est E en W·h. En joules, Q doit être en coulombs : 1 A·h = 3 600 C.' : egal(v, Q * 60 * U) ? '1 A·h = 3 600 C, pas 60 C.' : `Q = ${fmt(Q)} × 3 600 C, puis E = Q × U.`),
-      `<p>Q = ${fmt(Q)} × 3 600 = ${fmt(Q * 3600)} C.</p><p class="ph-calc">E = Q × U = ${fmt(Q * 3600)} C × ${fmt(U)} V = <span class="c">${fmt(E)} J</span></p>`, { affiche: fmt(E) })] };
+      `<p>Q = ${fmt(Q)} × 3 600 = ${fmt(Q * 3600)} C.</p><p class="ph-calc">E = Q × U = ${fmt(Q * 3600)} C × ${fmt(U)} V = <span class="c">${fmt(E)} J</span></p>`, { calc: true, affiche: fmt(E) })] };
 }
 // durée d'après E et P
 function qDureeP() {
@@ -115,7 +115,7 @@ function qDureeP() {
   return { theme: 'Durée de fonctionnement', enonce: `<p>Une batterie stocke E = ${fmt(E)} W·h. Elle alimente un appareil de puissance P = ${fmt(P)} W.</p>`,
     parties: [nombre('Pendant combien de temps peut-elle l\'alimenter ?', 'Δt =', E / P, 'h',
       v => (egal(v, E * P) ? 'E = P × Δt, donc Δt = E / P.' : egal(v, P / E) ? 'Tu as inversé : Δt = E / P.' : `Δt = ${fmt(E)} / ${fmt(P)}.`),
-      `<p class="ph-calc">Δt = ${fr('E', 'P')} = ${fr(`${fmt(E)} W·h`, `${fmt(P)} W`)} = <span class="c">${fmt(E / P)} h</span></p>`)] };
+      `<p class="ph-calc">Δt = ${fr('E', 'P')} = ${fr(`${fmt(E)} W·h`, `${fmt(P)} W`)} = <span class="c">${fmt(E / P)} h</span></p>`, { calc: true })] };
 }
 // puissance P = U × I
 function qP() {
@@ -123,7 +123,7 @@ function qP() {
   return { theme: 'Puissance', enonce: `<p>Une batterie de tension U = ${fmt(U)} V débite un courant I = ${fmt(I)} A.</p>`,
     parties: [nombre('Quelle puissance fournit-elle ?', 'P =', U * I, 'W',
       v => (egal(v, U / I) || egal(v, I / U) ? 'P = U × I : on multiplie.' : `P = ${fmt(U)} × ${fmt(I)}.`),
-      `<p class="ph-calc">P = U × I = ${fmt(U)} V × ${fmt(I)} A = <span class="c">${fmt(U * I)} W</span></p>`)] };
+      `<p class="ph-calc">P = U × I = ${fmt(U)} V × ${fmt(I)} A = <span class="c">${fmt(U * I)} W</span></p>`, { calc: true })] };
 }
 
 function tirage() { return [qDef(), qChaine(), qQAh(), qQC(), qQmin(), qDuree(), qEWh(), qEJ(), qDureeP(), qP()]; }

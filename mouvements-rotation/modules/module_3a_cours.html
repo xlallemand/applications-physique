@@ -69,7 +69,7 @@ function etape1(c_) {
           montrer: { a: .4, beta: 90 } },
         solution: `<p>On appuie au bout de la clé (OA = 40 cm), avec une force perpendiculaire à la clé : d = OA = 0,40 m.</p>${calc(`M = 20 N × 0,40 m = ${c('8,0 N·m')}`)}` })] },
     { titre: 'Une clé de mécanicien', enonce: '<p>Un mécanicien exerce une force F = 50 N, perpendiculaire à la clé, à <b>25 cm</b> de l\'axe de l\'écrou.</p>',
-      parties: [{ type: 'nombre', q: 'Calcule le moment de cette force.', label: 'M =', valeur: 12.5, unite: 'N·m', signe: false, rel: .01,
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule le moment de cette force.', label: 'M =', valeur: 12.5, unite: 'N·m', signe: false, rel: .01,
         diag: v => (pr(v, 1250) ? 'd doit être en <b>mètres</b> : 25 cm = 0,25 m.' : pr(v, 200) || pr(v, .005) ? 'M = F × d : on multiplie.' : 'M = F × d, d en m.'),
         solution: calc(`M = F × d = 50 N × 0,25 m = ${c('12,5 N·m')}`) }] },
   ]);
@@ -120,10 +120,10 @@ function etape3(c_) {
   c_.aToi(carte, [
     { titre: 'Une manivelle inclinée', enonce: '<p>Une manivelle OA = 50 cm fait un angle α = 30° avec l\'horizontale. On appuie verticalement en A avec une force F = 80 N.</p>',
       parties: [
-        { type: 'nombre', q: 'Calcule le bras de levier d, en cm (3 chiffres significatifs).', label: 'd =', valeur: 50 * Math.cos(rad(30)), unite: 'cm', signe: false, rel: .01, affiche: '43,3',
+        { type: 'nombre', calc: true, q: 'Calcule le bras de levier d, en cm (3 chiffres significatifs).', label: 'd =', valeur: 50 * Math.cos(rad(30)), unite: 'cm', signe: false, rel: .01, affiche: '43,3',
           diag: v => (pr(v, 25) ? 'Dans le triangle OHA, OH est le côté adjacent à α : c\'est <b>cos</b> α (et non sin α).' : pr(v, 50) ? 'd n\'est pas OA : la force n\'est pas perpendiculaire à la manivelle. d = OA × cos α.' : pr(v, 50 * Math.cos(30)) ? 'Ta calculatrice est en radians : mets-la en <b>degrés</b>.' : 'd = OA × cos α.'),
           solution: calc(`d = 50 cm × cos 30° ≈ ${c('43,3 cm')}`) },
-        { type: 'nombre', q: 'Calcule le moment de la force.', label: 'M =', valeur: 80 * .5 * Math.cos(rad(30)), unite: 'N·m', signe: false, rel: .01, affiche: '34,6',
+        { type: 'nombre', calc: true, q: 'Calcule le moment de la force.', label: 'M =', valeur: 80 * .5 * Math.cos(rad(30)), unite: 'N·m', signe: false, rel: .01, affiche: '34,6',
           diag: v => (pr(v, 80 * 50 * Math.cos(rad(30))) ? 'd doit être en mètres : 43,3 cm = 0,433 m.' : pr(v, 40) ? 'Utilise le bras de levier d = 0,433 m (et non OA).' : 'M = F × d, d en m.'),
           solution: calc(`M = 80 N × 0,433 m ≈ ${c('34,6 N·m')}`) },
       ] },
@@ -155,7 +155,7 @@ function etape4(c_) {
         indices: { Nsm: 'N/m, ce sont des newtons <b>divisés</b> par des mètres. Or M = F × d : on <b>multiplie</b>.', mN: 'mN, c\'est le millinewton : une force (un millième de newton).', J: 'Le joule est l\'unité des énergies, pas des moments.' },
         solution: '<p>M = F × d : des newtons multipliés par des mètres, donc des <b>N·m</b> (newton-mètre).</p>' }] },
     { titre: 'Un tapis roulant', enonce: '<p>Le moteur d\'un tapis roulant exerce un couple de 3,0 N·m sur un rouleau de <b>rayon 6,0 cm</b>. La force du rouleau sur le tapis est tangente au rouleau.</p>',
-      parties: [{ type: 'nombre', q: 'Quelle force F le rouleau exerce-t-il sur le tapis ?', label: 'F =', valeur: 50, unite: 'N', signe: false, rel: .01,
+      parties: [{ type: 'nombre', calc: true, q: 'Quelle force F le rouleau exerce-t-il sur le tapis ?', label: 'F =', valeur: 50, unite: 'N', signe: false, rel: .01,
         diag: v => (pr(v, .5) ? 'Le rayon doit être en <b>mètres</b> : 6,0 cm = 0,060 m.' : pr(v, .18) ? 'M = F × d donc F = M / d : on <b>divise</b>.' : pr(v, 25) ? 'Le bras de levier est le <b>rayon</b> (6,0 cm), pas le diamètre.' : pr(v, .02) ? 'F = M / d (et non d / M).' : 'F = M / d, d en m.'),
         solution: calc(`La force est tangente au rouleau : d = rayon = 0,060 m. M = F × d donc F = ${fr('M', 'd')} = ${fr('3,0 N·m', '0,060 m')} = ${c('50 N')}`) }] },
   ]);

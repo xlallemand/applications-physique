@@ -306,7 +306,7 @@
         nombre('8. Quel volume de dihydrogène faut-il pour parcourir 100 km ?', 'V =', V, 'L',
           `<div class="ph-defile"><table class="ph-tableau"><thead><tr><th>V (L)</th><th>n (mol)</th></tr></thead><tbody><tr><td>24</td><td>1</td></tr><tr><td><b>V</b></td><td>${fmt(nH2)}</td></tr></tbody></table></div>
             ${calc(`V = ${fr(`24 × ${fmt(nH2)}`, '1')} = ${c(`${fmt(V)} L`)} = 6 m<sup>3</sup>`)}`,
-          { diag: v => (egal(v, nH2 / 24) ? 'Un volume molaire de 24 L·mol<sup>−1</sup> : 1 mol occupe 24 L, donc 250 mol occupent 250 fois plus.' : egal(v, 500 * 24) ? 'Tu as pris la masse (500 g) : il faut la quantité de matière n(H<sub>2</sub>) = 250 mol.' : 'V = n × V<sub>m</sub> = 250 × 24.'),
+          { calc: true, diag: v => (egal(v, nH2 / 24) ? 'Un volume molaire de 24 L·mol<sup>−1</sup> : 1 mol occupe 24 L, donc 250 mol occupent 250 fois plus.' : egal(v, 500 * 24) ? 'Tu as pris la masse (500 g) : il faut la quantité de matière n(H<sub>2</sub>) = 250 mol.' : 'V = n × V<sub>m</sub> = 250 × 24.'),
             affiche: fmt(V) }),
         choix('8. Un réservoir de 6 000 L vous paraît-il raisonnable pour une voiture ?', [o('non', 'Non : 6 m<sup>3</sup>, c\'est beaucoup trop gros'), o('oui', 'Oui : c\'est le volume d\'un réservoir d\'essence')], 'non',
           '<p>6 000 L = 6 m<sup>3</sup> : ce n\'est pas raisonnable (un réservoir d\'essence contient environ 50 L).</p>', { indices: { oui: 'Un réservoir d\'essence contient environ 50 L : 6 000 L, c\'est plus de cent fois plus.' }, melanger: false }),
@@ -338,7 +338,7 @@
       // masse molaire de NiO(OH), avant le calcul de la masse
       parties.splice(parties.length - 1, 0, nombre('5. Calcule la masse molaire de NiO(OH).', 'M(NiO(OH)) =', Mn, UNITE.M,
         calc(`M(NiO(OH)) = M(Ni) + 2 M(O) + M(H) = 58,7 + 2 × 16 + 1 = ${c(`${fmt(Mn)} ${UNITE.M}`)}`),
-        { rel: .001, affiche: fmt(Mn), diag: v => (egal(v, 58.7 + 16 + 1, .001) ? 'NiO(OH) contient 2 atomes d\'oxygène : un dans « NiO », un dans « (OH) ».' : 'Additionne les masses molaires de tous les atomes : 1 Ni, 2 O, 1 H.') }));
+        { calc: true, rel: .001, affiche: fmt(Mn), diag: v => (egal(v, 58.7 + 16 + 1, .001) ? 'NiO(OH) contient 2 atomes d\'oxygène : un dans « NiO », un dans « (OH) ».' : 'Additionne les masses molaires de tous les atomes : 1 Ni, 2 O, 1 H.') }));
       return [
         orienter([{ html: `${NIOOH} + ${EAU} + ${E} = ${NIOH2} + ${OH}`, inv: false, oriente: `${NIOOH} + ${EAU} + ${E} → ${NIOH2} + ${OH}`, role: 'réduction' },
                   { html: `${CDOH2} + 2 ${E} = Cd + 2 ${OH}`, inv: true, oriente: `Cd + 2 ${OH} → ${CDOH2} + 2 ${E}`, role: 'oxydation' }],
@@ -352,11 +352,11 @@
           { indices: { ni: 'NiO(OH) capte des électrons : ils arrivent à cette électrode, c\'est le +.' }, melanger: false }),
         nombre('3. Quelle quantité d\'électricité (en C) peut fournir l\'accumulateur de 1,6 A·h ?', 'Q =', Q, 'C',
           calc(`Q = 1,6 A·h = 1,6 × 3 600 A·s = ${c(`${fmt(Q)} C`)}`),
-          { affiche: fmt(Q), diag: v => (egal(v, 1.6 * 60) ? '1 h = 3 600 s : 1 A·h = 3 600 C.' : 'Q = 1,6 × 3 600.') }),
+          { calc: true, affiche: fmt(Q), diag: v => (egal(v, 1.6 * 60) ? '1 h = 3 600 s : 1 A·h = 3 600 C.' : 'Q = 1,6 × 3 600.') }),
       ].concat(parties, [
         nombre('6. Quelle énergie peut fournir l\'accumulateur sous U = 1,2 V ?', 'E =', Q * 1.2, 'J',
           calc(`E = Q × U = ${fmt(Q)} C × 1,2 V = ${fmt(Q * 1.2)} J ≈ ${c(`6,9 × 10<sup>3</sup> J`)}`),
-          { affiche: fmt(Q * 1.2), diag: v => (egal(v, 1.6 * 1.2) ? 'Ça, c\'est l\'énergie en W·h (Q en A·h). En joules, Q doit être en coulombs : 5 760 C.' : 'E = Q × U = 5 760 × 1,2.') }),
+          { calc: true, affiche: fmt(Q * 1.2), diag: v => (egal(v, 1.6 * 1.2) ? 'Ça, c\'est l\'énergie en W·h (Q en A·h). En joules, Q doit être en coulombs : 5 760 C.' : 'E = Q × U = 5 760 × 1,2.') }),
       ]);
     } };
 

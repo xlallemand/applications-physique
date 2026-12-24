@@ -68,7 +68,7 @@ function hauteurSignal() {
     parties: [fq.nombre('Quelle est la période T du signal ? (Lis la durée de plusieurs motifs, puis divise.)', 'T =', T, 'ms', { tol: .1, signe: false,
       diag: v => (proche(v, n * T) ? `C'est la durée de ${n} périodes : divise par ${n}.` : v > T ? 'C\'est plus que la durée d\'un motif : compte les motifs qui se répètent.' : 'Le motif complet se répète : cherche deux sommets les plus hauts voisins.'),
       solution: calc(`${n} motifs durent ${fmt(n * T)} ms : T = ${fr(fmt(n * T) + ' ms', n)} = ${c(fmt(T) + ' ms')}`) }),
-      fq.nombre('Calcule la fréquence f de ce son.', 'f =', f, 'Hz', { rel: .01, signe: false,
+      fq.nombre('Calcule la fréquence f de ce son.', 'f =', f, 'Hz', { calc: true, rel: .01, signe: false,
         diag: v => (proche(v, 1 / T, .02) ? 'T doit être en <b>secondes</b> : ' + fmt(T) + ' ms = ' + fmt(T / 1000) + ' s.' : 'f = 1 / T, avec T en s.'),
         solution: calc(`f = ${fr('1', 'T')} = ${fr('1', fmt(T / 1000) + ' s')} = ${c(fmt(f) + ' Hz')}`) })] };
 }

@@ -63,13 +63,13 @@ function etape1(c_) {
   c_.aToi(carte, [{ titre: 'Un freinage', enonce: '<p>Une voiture de <b>1 000 kg</b> roule à <b>72 km/h</b>. Elle freine et s\'arrête sur <b>25 m</b>. On cherche la force de frottement f, supposée constante.</p>',
     parties: [
       versCours(partieDonnees(FREIN, { m: '1 000 kg', vA: '72 km/h', vB: '0 m/s', d: '25 m' }, { q: '1. Schéma : place les données de l\'énoncé.' })),
-      { type: 'nombre', q: `2. Énergies cinétiques : convertis d'abord ${vA} en m/s.`, label: `${vA} =`, valeur: 20, unite: 'm/s', signe: false, diag: v => (proche(v, 259.2) ? 'On <b>divise</b> par 3,6.' : '72 / 3,6.'), solution: demo([`${vA} = ${fr('72', '3,6')} = ${c('20 m/s')}`]) },
+      { type: 'nombre', calc: true, q: `2. Énergies cinétiques : convertis d'abord ${vA} en m/s.`, label: `${vA} =`, valeur: 20, unite: 'm/s', signe: false, diag: v => (proche(v, 259.2) ? 'On <b>divise</b> par 3,6.' : '72 / 3,6.'), solution: demo([`${vA} = ${fr('72', '3,6')} = ${c('20 m/s')}`]) },
       { type: 'sci', q: `Calcule ${ECA}, l'énergie cinétique de la voiture au début du freinage.`, label: `${ECA} =`, valeur: 2e5, unite: 'J', cs: 2, rel: .01,
         diag: v => (proche(v, .5 * 1000 * 72 * 72) ? 'Utilise la vitesse en m/s.' : proche(v, 4e5) ? 'N\'oublie pas le ½.' : proche(v, -2e5) ? 'Une énergie cinétique est positive.' : `${ECA} = ½ × 1 000 × 20<sup>2</sup>.`),
         solution: demo([`${ECA} = ½ m ${v2(vA)}`, '= ½ × 1 000 × 20<sup>2</sup>', `= ${c('2,0 × 10<sup>5</sup> J')}`, `> À l'arrêt, ${vB} = 0 : ${ECB} = 0 J.`]) },
       versCours(partieAngles(FREIN, { q: '3. Travaux : pour chaque force, choisis l\'angle α entre la force et le déplacement A → B.' })),
       partieEquation(FREIN, { q: '4. Écris le théorème de l\'énergie cinétique pour cette situation : quelle égalité est juste ?' }),
-      { type: 'nombre', q: 'Remplace par les valeurs trouvées (0 − 2,0 × 10<sup>5</sup> = 0 + 0 − f × 25), puis isole f et calcule-la.', label: 'f =', valeur: 8000, unite: 'N', signe: false,
+      { type: 'nombre', calc: true, q: 'Remplace par les valeurs trouvées (0 − 2,0 × 10<sup>5</sup> = 0 + 0 − f × 25), puis isole f et calcule-la.', label: 'f =', valeur: 8000, unite: 'N', signe: false,
         diag: v => (proche(v, -8000) ? 'Une force (sa valeur) est positive : −2,0 × 10<sup>5</sup> = −25 f donne f &gt; 0.' : proche(v, 2e5 * 25) ? 'On <b>divise</b> par AB : f = 2,0 × 10<sup>5</sup> / 25.' : '0 − 2,0 × 10<sup>5</sup> = −f × 25.'),
         solution: resolution({
           schema: schemaMvt(Object.assign({ angles: true }, FREIN), { m: '1 000 kg', vA: '72 km/h', vB: '0 m/s', d: '25 m', f: '?' }),

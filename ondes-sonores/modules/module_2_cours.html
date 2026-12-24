@@ -96,7 +96,7 @@ function etape2(c_) {
     { titre: 'Sur le signal', enonce: `<p>Voici le signal d'un son. Mesure sa période avec les curseurs.</p>`, parties: [
       OS.partieMesure({ spec: spec2, tmax: 10, pasT: 1, ymin: -4, ymax: 4, pasY: 1, res: res2, minN: 2,
         solution: '<p>Plus on encadre de périodes, plus la mesure est précise.</p>' }),
-      { type: 'nombre', q: 'Déduis-en la fréquence f de ce son (T = durée mesurée / n, en s).', label: 'f =', valeur: S2.f1, unite: 'Hz', rel: .03, signe: false,
+      { type: 'nombre', calc: true, q: 'Déduis-en la fréquence f de ce son (T = durée mesurée / n, en s).', label: 'f =', valeur: S2.f1, unite: 'Hz', rel: .03, signe: false,
         diag: v => (proche(v, S2.f1 / 1000, .04) ? 'T doit être en <b>secondes</b> : 1 ms = 10<sup>−3</sup> s.' : proche(v, 1000 / S2.f1, .05) ? 'C\'est la période (en ms) : la fréquence est f = 1 / T.' : 'T = Δt / n, puis f = 1 / T avec T en s.'),
         solution: calc(`T = ${fr('1', 'f')} ≈ ${OS.cs(1000 / S2.f1, 3)} ms, donc f = ${fr('1', OS.cs(1 / S2.f1 * 1000, 3) + ' × 10<sup>−3</sup> s')} ≈ ${c(fmt(S2.f1) + ' Hz')}`) }] },
     { titre: 'Sur le spectre', enonce: `<p>Voici le spectre du même son.</p>${figSpe(S2.f1, I[S2.k].a, { Wmax: 560, fmax: 3000, pasF: 100, etiqF: [0, 500, 1000, 1500, 2000, 2500, 3000], etiquettes: false })}`, parties: [

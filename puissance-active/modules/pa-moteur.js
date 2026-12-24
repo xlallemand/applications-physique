@@ -178,6 +178,8 @@
     return b;
   }
 
+  // icône calculatrice après l'unité (p.calc : valeur qui se calcule à la calculatrice, charte §7)
+  const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
   // Valeur numérique : p.label (« pH = »), p.valeur, p.tol (écart absolu accepté) ou p.rel (écart relatif),
   // p.unite, p.entier, p.diag(v) → indice, p.indice
   function pNombre(zone, p, api) {
@@ -186,6 +188,7 @@
     const ch = champ({ entier: p.entier, signe: p.signe });
     d.appendChild(ch.el);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     ch.input.addEventListener('input', () => api.effacer());
@@ -247,6 +250,7 @@
     const s = champsSci(true);
     d.appendChild(s.el);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     [s.a.input, s.n.input].forEach(i => {

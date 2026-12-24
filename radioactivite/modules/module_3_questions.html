@@ -46,7 +46,7 @@ function qDuree() {
   const [N, d, unite, s] = hasard([[6e6, 5, 'minutes', 300], [3.6e5, 2, 'minutes', 120], [9e4, 30, 'secondes', 30], [4.5e7, 1, 'heure', 3600], [1.8e6, 10, 'minutes', 600], [2.4e5, 4, 'minutes', 240]]);
   const A = N / s;
   return { theme: 'Désintégrations pendant une durée', enonce: `<p>Un échantillon subit ${ecrit(N)} désintégrations en ${d} ${unite}.</p>`,
-    parties: [partieA('Calcule son activité en becquerels.', A, {
+    parties: [partieA('Calcule son activité en becquerels.', A, { calc: true,
       diag: v => (pr(v, N / d) && s !== d ? `La durée doit être en secondes : ${d} ${unite} = ${fmt(s)} s.` : pr(v, N * s) ? 'On divise le nombre de désintégrations par la durée.' : pr(v, N) ? 'Ramène à une seconde : divise par la durée en secondes.' : `A = N / Δt avec Δt = ${fmt(s)} s.`),
       solution: (s !== d ? calc(`Δt = ${d} ${unite} = ${fmt(s)} s`) : '') + calc(`A = ${fr(ecrit(N), fmt(s))} = ${c_((A >= 1e4 ? sci(A, 2) : fmt(A)) + ' Bq')}`) })] };
 }

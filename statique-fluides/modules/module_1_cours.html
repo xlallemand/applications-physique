@@ -110,15 +110,15 @@ function etape3(c_) {
       ${calc(`P = ${fr('F', 'S')} = ${fr('0,981 N', '30 × 10<sup>−4</sup> m²')} ≈ ${c('327 Pa')}`)}`)}`);
   c_.aToi(carte, [
     { titre: 'Une valise', enonce: '<p>Une valise de poids 200 N repose sur le sol par une surface de 0,050 m².</p>',
-      parties: [{ type: 'sci', q: 'Calcule la pression exercée sur le sol.', label: 'P =', valeur: 4000, unite: 'Pa', cs: 2, rel: .02,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule la pression exercée sur le sol.', label: 'P =', valeur: 4000, unite: 'Pa', cs: 2, rel: .02,
         diag: v => (pr(v, 0.05 / 200) ? 'Tu as calculé S / F : c\'est P = F / S.' : pr(v, 10) ? 'Tu as multiplié : P = F / S.' : 'P = F / S = 200 / 0,050.'),
         solution: calc(`P = ${fr('F', 'S')} = ${fr('200 N', '0,050 m²')} = ${c('4,0 × 10<sup>3</sup> Pa')}`) }] },
     { titre: 'Une brique', enonce: '<p>Une brique de masse 2,5 kg est posée sur sa grande face, de surface 200 cm² (g = 9,81 N·kg<sup>−1</sup>).</p>',
-      parties: [{ type: 'sci', q: 'Calcule la pression exercée par la brique sur le sol.', label: 'P =', valeur: 2.5 * 9.81 / 200e-4, unite: 'Pa', cs: 2, rel: .03,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule la pression exercée par la brique sur le sol.', label: 'P =', valeur: 2.5 * 9.81 / 200e-4, unite: 'Pa', cs: 2, rel: .03,
         diag: v => (pr(v, 2.5 * 9.81 / 2) ? 'Tu as converti les cm² comme des cm (× 10<sup>−2</sup>) : 1 cm² = 10<sup>−4</sup> m².' : pr(v, 2.5 / 200e-4) ? 'La force est le <b>poids</b> F = m × g, pas la masse.' : pr(v, 2.5 * 9.81 / 200) ? 'Convertis d\'abord la surface en m² : 200 cm² = 200 × 10<sup>−4</sup> m².' : 'F = m × g, S en m², puis P = F / S.'),
         solution: calc('F = m × g = 2,5 × 9,81 ≈ 24,5 N ; S = 200 × 10<sup>−4</sup> m²') + calc(`P = ${fr('24,5 N', '200 × 10<sup>−4</sup> m²')} ≈ ${c('1,2 × 10<sup>3</sup> Pa')}`) }] },
     { titre: 'Une punaise', enonce: '<p>Le pouce pousse une punaise avec une force de 20 N. La pointe touche le mur sur 0,20 mm².</p>',
-      parties: [{ type: 'sci', q: 'Calcule la pression exercée par la pointe sur le mur.', label: 'P =', valeur: 1e8, unite: 'Pa', cs: 2, rel: .02,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule la pression exercée par la pointe sur le mur.', label: 'P =', valeur: 1e8, unite: 'Pa', cs: 2, rel: .02,
         diag: v => (pr(v, 1e5) ? 'Tu as utilisé 1 mm² = 10<sup>−3</sup> m² : c\'est 10<sup>−6</sup> m².' : pr(v, 1e4) ? 'Tu as utilisé 1 mm² = 10<sup>−2</sup> m² : c\'est 10<sup>−6</sup> m².' : pr(v, 100) ? 'Convertis la surface en m² : 1 mm² = 10<sup>−6</sup> m².' : 'S = 0,20 × 10<sup>−6</sup> m², puis P = F / S.'),
         solution: calc(`P = ${fr('20 N', '0,20 × 10<sup>−6</sup> m²')} = ${c('1,0 × 10<sup>8</sup> Pa')}`) + '<p>Une pression énorme : la pointe s\'enfonce dans le mur.</p>' }] },
   ]);
@@ -141,7 +141,7 @@ function etape4(c_) {
         diag: v => (pr(v, 250) ? 'Tu as multiplié par 100, comme pour des hPa : 1 bar = 10<sup>5</sup> Pa.' : pr(v, 2.5e3) ? '1 bar = 1 000 <b>hPa</b> = 10<sup>5</sup> Pa (pas 10<sup>3</sup> Pa).' : pr(v, 2.5e-5) ? 'Un bar vaut 100 000 Pa : on <b>multiplie</b> par 10<sup>5</sup>.' : '1 bar = 10<sup>5</sup> Pa.'),
         solution: calc(`2,5 bar = ${c('2,5 × 10<sup>5</sup> Pa')}`) }] },
     { titre: 'hPa → Pa', enonce: '<p>La météo annonce une pression de 1 013 hPa.</p>',
-      parties: [{ type: 'sci', q: 'Convertis cette pression en pascals.', label: 'P =', valeur: 101300, unite: 'Pa', cs: 4, rel: .002,
+      parties: [{ type: 'sci', calc: true, q: 'Convertis cette pression en pascals.', label: 'P =', valeur: 101300, unite: 'Pa', cs: 4, rel: .002,
         diag: v => (pr(v, 10.13) ? 'Un hPa vaut 100 Pa : on <b>multiplie</b> par 100.' : pr(v, 1.013e6) ? '1 hPa = 100 Pa (h = hecto = 100, pas 1 000).' : '1 hPa = 100 Pa.'),
         solution: calc(`1 013 hPa = 1 013 × 100 Pa = ${c('1,013 × 10<sup>5</sup> Pa')}`) }] },
     { titre: 'Pa → bar',
@@ -166,11 +166,11 @@ function etape5(c_) {
       <p>C'est le poids d'une masse m = F / g = 3,0 × 10<sup>7</sup> / 9,81 ≈ 3 × 10<sup>6</sup> kg, soit <b>3 000 tonnes</b> !</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Le hublot d\'un sous-marin', enonce: '<p>En plongée, l\'eau exerce une pression de 5,0 × 10<sup>6</sup> Pa sur un hublot de surface 0,20 m².</p>',
-      parties: [{ type: 'sci', q: 'Calcule la force pressante sur le hublot.', label: 'F =', valeur: 1e6, unite: 'N', cs: 2, rel: .02,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule la force pressante sur le hublot.', label: 'F =', valeur: 1e6, unite: 'N', cs: 2, rel: .02,
         diag: v => (pr(v, 2.5e7) ? 'Tu as divisé : F = P × S.' : pr(v, 4e-8) ? 'Tu as calculé S / P : F = P × S.' : 'F = P × S = 5,0 × 10<sup>6</sup> × 0,20.'),
         solution: calc(`F = P × S = 5,0 × 10<sup>6</sup> Pa × 0,20 m² = ${c('1,0 × 10<sup>6</sup> N')}`) }] },
     { titre: 'Un vérin hydraulique', enonce: '<p>L\'huile d\'un vérin est à 150 bar. Elle pousse un piston de surface 20 cm².</p>',
-      parties: [{ type: 'sci', q: 'Calcule la force exercée par l\'huile sur le piston.', label: 'F =', valeur: 150e5 * 20e-4, unite: 'N', cs: 2, rel: .02,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule la force exercée par l\'huile sur le piston.', label: 'F =', valeur: 150e5 * 20e-4, unite: 'N', cs: 2, rel: .02,
         diag: v => (pr(v, 150 * 20e-4) ? 'Convertis la pression en Pa : 150 bar = 150 × 10<sup>5</sup> Pa.' : pr(v, 150e5 * 20e-2) ? '1 cm² = 10<sup>−4</sup> m² (et pas 10<sup>−2</sup>).' : pr(v, 150e5 * 20) ? 'Convertis la surface en m² : 20 cm² = 20 × 10<sup>−4</sup> m².' : pr(v, 150e3 * 20e-4) ? '1 bar = 10<sup>5</sup> Pa.' : 'P en Pa, S en m², puis F = P × S.'),
         solution: calc('P = 150 × 10<sup>5</sup> Pa ; S = 20 × 10<sup>−4</sup> m²') + calc(`F = P × S = 150 × 10<sup>5</sup> × 20 × 10<sup>−4</sup> = ${c('3,0 × 10<sup>4</sup> N')}`) }] },
   ]);

@@ -57,11 +57,11 @@ function etape1(c_) {
       ${calc(`P<sub>bas</sub> − P<sub>haut</sub> = ρ × g × h = 1 000 kg·m<sup>−3</sup> × 9,81 N·kg<sup>−1</sup> × 2,0 m ≈ ${c('2,0 × 10<sup>4</sup> Pa')}`)}`)}`);
   c_.aToi(carte, [
     { titre: '5 m d\'eau',
-      parties: [{ type: 'sci', q: 'De combien la pression augmente-t-elle quand on descend de 5,0 m dans l\'eau (g = 9,81 N·kg<sup>−1</sup>) ?', label: 'ρ × g × h =', valeur: 4.9e4, unite: 'Pa', cs: 2, rel: .02,
+      parties: [{ type: 'sci', calc: true, q: 'De combien la pression augmente-t-elle quand on descend de 5,0 m dans l\'eau (g = 9,81 N·kg<sup>−1</sup>) ?', label: 'ρ × g × h =', valeur: 4.9e4, unite: 'Pa', cs: 2, rel: .02,
         diag: v => (pr(v, 5000) ? 'Tu as oublié g : ρ × g × h.' : pr(v, 9810) ? 'Tu as oublié h : ρ × g × h.' : pr(v, 1.49e5) ? 'On demande l\'augmentation ρ × g × h, sans ajouter P<sub>atm</sub>.' : 'ρ × g × h = 1 000 × 9,81 × 5,0.'),
         solution: calc(`ρ × g × h = 1 000 × 9,81 × 5,0 ≈ ${c('4,9 × 10<sup>4</sup> Pa')}`) }] },
     { titre: 'Dans de l\'huile', enonce: '<p>Dans une cuve d\'huile (ρ = 900 kg·m<sup>−3</sup>), deux points sont séparés de 40 cm.</p>',
-      parties: [{ type: 'sci', q: 'Calcule la différence de pression entre ces deux points.', label: 'ρ × g × h =', valeur: 900 * 9.81 * 0.4, unite: 'Pa', cs: 2, rel: .02,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule la différence de pression entre ces deux points.', label: 'ρ × g × h =', valeur: 900 * 9.81 * 0.4, unite: 'Pa', cs: 2, rel: .02,
         diag: v => (pr(v, 900 * 9.81 * 40) ? 'h doit être en <b>mètres</b> : 40 cm = 0,40 m.' : pr(v, 1000 * 9.81 * 0.4) ? 'Ce n\'est pas de l\'eau : prends ρ = 900 kg·m<sup>−3</sup>.' : pr(v, 900 * 0.4) ? 'Tu as oublié g.' : 'ρ × g × h = 900 × 9,81 × 0,40.'),
         solution: calc(`ρ × g × h = 900 × 9,81 × 0,40 ≈ ${c('3,5 × 10<sup>3</sup> Pa')}`) }] },
     { titre: 'Point haut ou point bas ?', enonce: '<p>Dans un lac, le point A est à 3 m de profondeur, le point B à 1 m de profondeur.</p>',

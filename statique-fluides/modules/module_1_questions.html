@@ -38,7 +38,7 @@ function qPm2() {
   const [qui, F, S] = hasard([['Une armoire de poids 1 500 N', 1500, 0.25], ['Un coffre de poids 800 N', 800, 0.04], ['Un réfrigérateur de poids 600 N', 600, 0.30], ['Une caisse de poids 2 400 N', 2400, 1.2]]);
   const P = F / S;
   return { theme: 'P = F / S', enonce: `<p>${qui} repose sur le sol par une surface de ${fmt(S)} m².</p>`,
-    parties: [fq.sci('Calcule la pression exercée sur le sol (2 chiffres significatifs).', 'P =', P, 'Pa', { cs: 2, rel: .02,
+    parties: [fq.sci('Calcule la pression exercée sur le sol (2 chiffres significatifs).', 'P =', P, 'Pa', { calc: true, cs: 2, rel: .02,
       diag: v => (pr(v, S / F) ? 'Tu as calculé S / F : c\'est P = F / S.' : pr(v, F * S) ? 'Tu as multiplié : P = F / S.' : `P = F / S = ${fmt(F)} / ${fmt(S)}.`),
       solution: calc(`P = ${fr('F', 'S')} = ${fr(fmt(F) + ' N', fmt(S) + ' m²')} = ${c(s2(P) + ' Pa')}`) })] };
 }
@@ -47,7 +47,7 @@ function qPcm2() {
   const [F, S] = hasard([[12, 4], [30, 15], [60, 25], [90, 50], [45, 20]]);
   const P = F / (S * 1e-4);
   return { theme: 'P = F / S, S en cm²', enonce: `<p>Une force pressante de ${F} N s'exerce sur une surface de ${S} cm².</p>`,
-    parties: [fq.sci('Calcule la pression (2 chiffres significatifs).', 'P =', P, 'Pa', { cs: 2, rel: .02,
+    parties: [fq.sci('Calcule la pression (2 chiffres significatifs).', 'P =', P, 'Pa', { calc: true, cs: 2, rel: .02,
       diag: v => (pr(v, F / (S * 1e-2)) ? 'Tu as converti les cm² comme des cm (× 10<sup>−2</sup>) : 1 cm² = 10<sup>−4</sup> m².' : pr(v, F / S) ? 'Convertis d\'abord la surface en m² : 1 cm² = 10<sup>−4</sup> m².' : pr(v, S * 1e-4 / F) ? 'C\'est P = F / S (pas S / F).' : `S = ${S} × 10<sup>−4</sup> m², puis P = F / S.`),
       solution: calc(`S = ${S} cm² = ${S} × 10<sup>−4</sup> m²`) + calc(`P = ${fr('F', 'S')} = ${fr(F + ' N', S + ' × 10<sup>−4</sup> m²')} = ${c(s2(P) + ' Pa')}`) })] };
 }
@@ -56,7 +56,7 @@ function qMasse() {
   const [qui, m, S] = hasard([['Un pot de fleurs de 5,0 kg', 5, 80], ['Un livre de 1,2 kg', 1.2, 400], ['Une bouteille de 1,5 kg', 1.5, 50], ['Un haltère de 2,0 kg', 2, 20]]);
   const F = m * G, P = F / (S * 1e-4);
   return { theme: 'Pression d\'un objet posé', enonce: `<p>${qui} est posé sur une table. Il la touche sur une surface de ${S} cm² (g = 9,81 N·kg<sup>−1</sup>).</p>`,
-    parties: [fq.sci('Calcule la pression exercée sur la table (2 chiffres significatifs).', 'P =', P, 'Pa', { cs: 2, rel: .03,
+    parties: [fq.sci('Calcule la pression exercée sur la table (2 chiffres significatifs).', 'P =', P, 'Pa', { calc: true, cs: 2, rel: .03,
       diag: v => (pr(v, m / (S * 1e-4)) ? 'La force pressante est le <b>poids</b> : F = m × g.' : pr(v, F / (S * 1e-2)) ? '1 cm² = 10<sup>−4</sup> m² (pas 10<sup>−2</sup>).' : pr(v, F / S) ? 'Convertis la surface en m².' : 'F = m × g, S en m², puis P = F / S.'),
       solution: calc(`F = m × g = ${fmt(m)} × 9,81 ≈ ${fmt(+F.toPrecision(3))} N ; S = ${S} × 10<sup>−4</sup> m²`) + calc(`P = ${fr('F', 'S')} ≈ ${c(s2(P) + ' Pa')}`) })] };
 }
@@ -65,7 +65,7 @@ function qPmm2() {
   const [qui, F, S] = hasard([['Un clou', 40, 2], ['La lame d\'un couteau', 10, 4], ['Une aiguille', 5, 0.5], ['La pointe d\'un compas', 2, 0.1]]);
   const P = F / (S * 1e-6);
   return { theme: 'P = F / S, S en mm²', enonce: `<p>${qui} appuie avec une force de ${F} N sur une surface de ${fmt(S)} mm².</p>`,
-    parties: [fq.sci('Calcule la pression exercée (2 chiffres significatifs).', 'P =', P, 'Pa', { cs: 2, rel: .02,
+    parties: [fq.sci('Calcule la pression exercée (2 chiffres significatifs).', 'P =', P, 'Pa', { calc: true, cs: 2, rel: .02,
       diag: v => (pr(v, F / (S * 1e-3)) ? 'Tu as utilisé 1 mm² = 10<sup>−3</sup> m² : c\'est 10<sup>−6</sup> m² (3 × 2 rangs).' : pr(v, F / (S * 1e-2)) ? '1 mm² = 10<sup>−6</sup> m².' : pr(v, F / S) ? 'Convertis la surface en m² : 1 mm² = 10<sup>−6</sup> m².' : `S = ${fmt(S)} × 10<sup>−6</sup> m², puis P = F / S.`),
       solution: calc(`S = ${fmt(S)} mm² = ${fmt(S)} × 10<sup>−6</sup> m²`) + calc(`P = ${fr(F + ' N', fmt(S) + ' × 10<sup>−6</sup> m²')} = ${c(s2(P) + ' Pa')}`) })] };
 }
@@ -76,7 +76,7 @@ function qFbar() {
   const [qui, Pb, S] = hasard([['la porte d\'un caisson de plongée', 3, 1.5], ['le fond d\'une cuve', 1.5, 0.40], ['un hublot', 6, 0.05], ['le couvercle d\'une cocotte', 2, 0.02]]);
   const F = Pb * 1e5 * S;
   return { theme: 'F = P × S', enonce: `<p>Un fluide exerce une pression de ${fmt(Pb)} bar sur ${qui}, de surface ${fmt(S)} m².</p>`,
-    parties: [fq.sci('Calcule la force pressante (2 chiffres significatifs).', 'F =', F, 'N', { cs: 2, rel: .02,
+    parties: [fq.sci('Calcule la force pressante (2 chiffres significatifs).', 'F =', F, 'N', { calc: true, cs: 2, rel: .02,
       diag: v => (pr(v, Pb * S) ? 'Convertis d\'abord la pression en Pa : 1 bar = 10<sup>5</sup> Pa.' : pr(v, Pb * 1e5 / S) ? 'Tu as divisé : F = P × S.' : pr(v, Pb * 1e3 * S) ? '1 bar = 10<sup>5</sup> Pa (pas 10<sup>3</sup>).' : 'P en Pa, puis F = P × S.'),
       solution: calc(`P = ${fmt(Pb)} bar = ${fmt(Pb)} × 10<sup>5</sup> Pa`) + calc(`F = P × S = ${fmt(Pb)} × 10<sup>5</sup> Pa × ${fmt(S)} m² = ${c(s2(F) + ' N')}`) })] };
 }
@@ -85,7 +85,7 @@ function qFbarcm2() {
   const [Pb, S] = hasard([[2, 10], [5, 20], [10, 50], [8, 5], [200, 4]]);
   const F = Pb * 1e5 * S * 1e-4;
   return { theme: 'F = P × S, deux conversions', enonce: `<p>Dans un circuit hydraulique, l'huile est à ${Pb} bar. Elle pousse un piston de surface ${S} cm².</p>`,
-    parties: [fq.sci('Calcule la force exercée sur le piston (2 chiffres significatifs).', 'F =', F, 'N', { cs: 2, rel: .02,
+    parties: [fq.sci('Calcule la force exercée sur le piston (2 chiffres significatifs).', 'F =', F, 'N', { calc: true, cs: 2, rel: .02,
       diag: v => (pr(v, Pb * S * 1e-4) ? 'Convertis la pression en Pa : 1 bar = 10<sup>5</sup> Pa.' : pr(v, Pb * 1e5 * S * 1e-2) ? '1 cm² = 10<sup>−4</sup> m² (pas 10<sup>−2</sup>).' : pr(v, Pb * 1e5 * S) ? 'Convertis la surface en m² : 1 cm² = 10<sup>−4</sup> m².' : pr(v, Pb * S) ? 'Convertis la pression en Pa et la surface en m².' : 'P en Pa, S en m², puis F = P × S.'),
       solution: calc(`P = ${Pb} × 10<sup>5</sup> Pa ; S = ${S} × 10<sup>−4</sup> m²`) + calc(`F = P × S = ${c(s2(F) + ' N')}`) })] };
 }
@@ -94,7 +94,7 @@ function qFhPa() {
   const [hpa, qui, S] = hasard([[1013, 'une vitre', 1.2], [950, 'une porte', 2], [1020, 'une table', 0.8], [990, 'une feuille de papier', 0.06]]);
   const F = hpa * 100 * S;
   return { theme: 'Force pressante de l\'air', enonce: `<p>L'air est à ${fmt(hpa)} hPa. Il pousse sur ${qui}, de surface ${fmt(S)} m².</p>`,
-    parties: [fq.sci('Calcule la force pressante de l\'air sur cette surface (2 chiffres significatifs).', 'F =', F, 'N', { cs: 2, rel: .02,
+    parties: [fq.sci('Calcule la force pressante de l\'air sur cette surface (2 chiffres significatifs).', 'F =', F, 'N', { calc: true, cs: 2, rel: .02,
       diag: v => (pr(v, hpa * S) ? 'Convertis la pression en Pa : 1 hPa = 100 Pa.' : pr(v, hpa * 1000 * S) ? '1 hPa = 100 Pa (pas 1 000).' : pr(v, hpa * 100 / S) ? 'F = P × S (on multiplie).' : 'P en Pa, puis F = P × S.'),
       solution: calc(`P = ${fmt(hpa)} hPa = ${fmt(hpa)} × 100 Pa`) + calc(`F = P × S = ${fmt(hpa * 100)} Pa × ${fmt(S)} m² ≈ ${c(s2(F) + ' N')}`) })] };
 }

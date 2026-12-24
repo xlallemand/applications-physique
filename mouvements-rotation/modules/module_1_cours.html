@@ -126,7 +126,7 @@ function etape3(c_) {
         solution: calc(`${omega} = ${fr('2π', 'T')} = ${fr('2π', '2,0')} = π ≈ ${c('3,14 rad/s')}`) })] },
     { titre: 'Un disque de ponceuse', enonce: '<p>Le disque d\'une ponceuse fait un tour en T = 0,50 s.</p>',
       parties: [
-        { type: 'nombre', q: `Calcule sa vitesse angulaire ${omega}.`, label: `${omega} =`, valeur: DEUX_PI / .5, unite: 'rad/s', signe: false, rel: .01, affiche: '12,6',
+        { type: 'nombre', calc: true, q: `Calcule sa vitesse angulaire ${omega}.`, label: `${omega} =`, valeur: DEUX_PI / .5, unite: 'rad/s', signe: false, rel: .01, affiche: '12,6',
           diag: v => (proche(v, 2) ? 'Tu as calculé 1 / T : un tour, c\'est <b>2π</b> rad, ω = 2π / T.' : proche(v, Math.PI / .5) ? 'Un tour, c\'est 2π rad (pas π).' : proche(v, DEUX_PI * .5) ? 'On <b>divise</b> 2π par T.' : `${omega} = 2π / T.`),
           solution: calc(`${omega} = ${fr('2π', '0,50 s')} ≈ ${c('12,6 rad/s')}`) },
         { type: 'nombre', q: 'Calcule sa fréquence de rotation f.', label: 'f =', valeur: 2, unite: 'Hz', signe: false, rel: .01,
@@ -160,7 +160,7 @@ function etape4(c_) {
       parties: [
         { type: 'nombre', q: 'Calcule l\'angle θ balayé, en radians.', label: 'θ =', valeur: 3, unite: 'rad', signe: false, rel: .01,
           diag: v => (proche(v, 12) ? 'θ = ω × Δt : on <b>multiplie</b>.' : proche(v, 1 / 12) ? 'θ = ω × Δt.' : 'θ = ω × Δt.'), solution: calc(`θ = 0,50 rad/s × 6,0 s = ${c('3,0 rad')}`) },
-        { type: 'nombre', q: 'Convertis cet angle en degrés (arrondi au degré).', label: 'θ =', valeur: 3 * 360 / DEUX_PI, unite: '°', signe: false, tol: 1, affiche: '172',
+        { type: 'nombre', calc: true, q: 'Convertis cet angle en degrés (arrondi au degré).', label: 'θ =', valeur: 3 * 360 / DEUX_PI, unite: '°', signe: false, tol: 1, affiche: '172',
           diag: v => (proche(v, 1080) ? 'Un radian ne vaut pas 360° : c\'est <b>2π rad</b> qui vaut 360°.' : proche(v, 3 * DEUX_PI / 360) ? 'Le produit en croix est inversé : 360 × 3,0 / 2π.' : proche(v, 3 * 180 / DEUX_PI) ? '2π rad = 360° (et π rad = 180°).' : 'Tableau : 2π rad ↔ 360°, 3,0 rad ↔ ? ; θ = 360 × 3,0 / 2π.'),
           solution: calc(`θ = ${fr('360 × 3,0', '2π')} ≈ ${c('172°')}`) },
       ] },

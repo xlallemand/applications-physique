@@ -63,7 +63,7 @@ const G1 = [
   function deuxCouches() {
     const [cc, S] = hasard(DEUX), cs_ = cc.map(couche), R = cs_.reduce((s, x) => s + Rc(x, S), 0);
     return { theme: 'Résistance totale', enonce: `<p>Une paroi de ${fmt(S)} m<sup>2</sup> est formée de ${cs_.map(x => `${x.e} de ${x.nom} (λ = ${fmt(x.lam)} W·m<sup>−1</sup>·K<sup>−1</sup>)`).join(' et de ')}.</p>${schema(cs_, S)}`,
-      parties: [fq.nombre('Calcule la résistance thermique totale de la paroi (2 chiffres significatifs).', 'R =', R, KW, { signe: false, rel: .03, affiche: cs(R, 2), diag: v => dR(v, cs_, S),
+      parties: [fq.nombre('Calcule la résistance thermique totale de la paroi (2 chiffres significatifs).', 'R =', R, KW, { calc: true, signe: false, rel: .03, affiche: cs(R, 2), diag: v => dR(v, cs_, S),
         solution: calc(cs_.map((x, i) => `R<sub>${i + 1}</sub> = ${fr(fmt(x.ev), fmt(x.lam) + ' × ' + fmt(S))} ≈ ${sci(Rc(x, S), 2)} ${KW}`).join('<br>') + `<br>R = R<sub>1</sub> + R<sub>2</sub> ≈ ${c(cs(R, 2) + ' ' + KW)}`) })] };
   },
   function plusIsolante() {
@@ -84,7 +84,7 @@ const G2 = [
   function troisCouches() {
     const [cc, S] = hasard(TROIS), cs_ = cc.map(couche), R = cs_.reduce((s, x) => s + Rc(x, S), 0);
     return { theme: 'Trois couches', enonce: `<p>Une paroi de ${fmt(S)} m<sup>2</sup> est formée de trois couches accolées (λ en W·m<sup>−1</sup>·K<sup>−1</sup>) :</p>${schema(cs_, S)}`,
-      parties: [fq.nombre('Calcule la résistance thermique totale (2 chiffres significatifs).', 'R =', R, KW, { signe: false, rel: .03, affiche: cs(R, 2), diag: v => dR(v, cs_, S),
+      parties: [fq.nombre('Calcule la résistance thermique totale (2 chiffres significatifs).', 'R =', R, KW, { calc: true, signe: false, rel: .03, affiche: cs(R, 2), diag: v => dR(v, cs_, S),
         solution: calc(cs_.map((x, i) => `R<sub>${i + 1}</sub> = ${fr(fmt(x.ev), fmt(x.lam) + ' × ' + fmt(S))} ≈ ${sci(Rc(x, S), 2)}`).join('<br>') + `<br>R = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> ≈ ${c(cs(R, 2) + ' ' + KW)}`) })] };
   },
   function troisR() {
@@ -102,9 +102,9 @@ const G3 = [
     const [ti, te] = hasard([[20, 8], [19, 5], [20, -2], [21, -5], [19, 2]]), dT = ti - te;
     const cotes = [{ nom: 'intérieur', T: ti }, { nom: 'extérieur', T: te }];
     return { theme: 'Flux à travers un mur isolé', enonce: `<p>Une paroi de ${fmt(S)} m<sup>2</sup> sépare l'intérieur (${ti} °C) de l'extérieur (${fmt(te)} °C) :</p>${paroiRemplie({ couches: cs_, cotes, S })}`,
-      parties: [fq.nombre('Calcule la résistance totale (3 chiffres significatifs).', 'R =', R, KW, { signe: false, rel: .01, affiche: cs(R, 3), diag: v => dR(v, cs_, S),
+      parties: [fq.nombre('Calcule la résistance totale (3 chiffres significatifs).', 'R =', R, KW, { calc: true, signe: false, rel: .01, affiche: cs(R, 3), diag: v => dR(v, cs_, S),
           solution: calc(`R = ${cs_.map(x => sci(Rc(x, S), 3)).join(' + ')} ≈ ${c(cs(R, 3) + ' ' + KW)}`) }),
-        fq.nombre('Calcule le flux thermique (3 chiffres significatifs).', 'Φ =', dT / R, 'W', { rel: .015, affiche: fmt(r3(dT / R)),
+        fq.nombre('Calcule le flux thermique (3 chiffres significatifs).', 'Φ =', dT / R, 'W', { calc: true, rel: .015, affiche: fmt(r3(dT / R)),
           aussi: [{ valeur: -dT / R, note: noteFluxNeg('de l\'extérieur vers l\'intérieur', 'de l\'intérieur vers l\'extérieur') }],
           diag: v => cs_.some(x => proche(Math.abs(v), dT / Rc(x, S), .03)) ? 'Utilise la résistance <b>totale</b>.' : proche(Math.abs(v), Math.abs(ti + te) / R, .03) ? `ΔT = ${ti} − (${fmt(te)}) = ${dT} K.` : 'Φ = ΔT / R.',
           solution: calc(`Φ = ${fr(dT, cs(R, 3))} ≈ ${c(fmt(r3(dT / R)) + ' W')}, de l'intérieur vers l'extérieur`) })] };
@@ -112,7 +112,7 @@ const G3 = [
   function energie() {
     const [P, h] = hasard([[167, 0.5], [340, 2], [88, 24], [113, 10]]);
     return { theme: 'Énergie perdue', enonce: `<p>Un flux de ${P} W traverse une paroi pendant ${fmt(h)} h.</p>`,
-      parties: [{ type: 'sci', q: 'Calcule l\'énergie perdue, en joules (2 chiffres significatifs).', label: 'Q =', valeur: P * h * 3600, unite: 'J', cs: 2, rel: .05,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule l\'énergie perdue, en joules (2 chiffres significatifs).', label: 'Q =', valeur: P * h * 3600, unite: 'J', cs: 2, rel: .05,
         diag: v => proche(v, P * h, .03) ? 'La durée doit être en secondes : 1 h = 3 600 s.' : 'Q = Φ × Δt, Δt en s.', solution: calc(`Q = ${P} × ${fmt(h)} × 3 600 ≈ ${c(sci(P * h * 3600, 2) + ' J')}`) }] };
   },
 ];
@@ -125,7 +125,7 @@ const G4 = [
     return { theme: 'Épaisseur d\'isolant', enonce: `<p>Un mur de ${fmt(S)} m<sup>2</sup> a déjà une résistance de ${fmt(Rb)} ${KW}. On veut atteindre R = ${fmt(Rv)} ${KW} en ajoutant de la ${nom} (λ = ${fmt(l)} W·m<sup>−1</sup>·K<sup>−1</sup>).</p>`,
       parties: [fq.nombre('Quelle résistance doit avoir la couche d\'isolant ?', 'R<sub>isolant</sub> =', Ri, KW, { signe: false, rel: .005,
           diag: v => proche(v, Rv) ? 'Le mur a déjà une résistance : retire-la.' : proche(v, Rv + Rb) ? 'On soustrait.' : 'R = R<sub>mur</sub> + R<sub>isolant</sub>.', solution: calc(`R<sub>isolant</sub> = ${fmt(Rv)} − ${fmt(Rb)} = ${c(fmt(Ri) + ' ' + KW)}`) }),
-        fq.nombre('Quelle épaisseur d\'isolant faut-il, en cm (3 chiffres significatifs) ?', 'e =', e * 100, 'cm', { signe: false, rel: .01, affiche: fmt(r3(e * 100)),
+        fq.nombre('Quelle épaisseur d\'isolant faut-il, en cm (3 chiffres significatifs) ?', 'e =', e * 100, 'cm', { calc: true, signe: false, rel: .01, affiche: fmt(r3(e * 100)),
           diag: v => proche(v, e, .02) ? 'C\'est en mètres : convertis en cm.' : proche(v, Rv * l * S * 100, .02) ? 'Utilise R<sub>isolant</sub>, pas la résistance totale.' : proche(v, Ri / (l * S) * 100, .02) ? 'e = R × λ × S : on multiplie.' : 'e = R<sub>isolant</sub> × λ × S.',
           solution: calc(`e = ${fmt(Ri)} × ${fmt(l)} × ${fmt(S)} ≈ ${fmt(r3(e))} m = ${c(fmt(r3(e * 100)) + ' cm')}`) })] };
   },
@@ -139,7 +139,7 @@ const G4 = [
 function etiq() {
   const [nom, e, l, Re, S] = hasard([['Laine de verre', 200, .04, 5, 40], ['Laine de bois', 140, .035, 4, 10], ['Laine de roche', 100, .04, 2.5, 5], ['Polystyrène', 90, .03, 3, 12], ['Laine de verre', 120, .04, 3, 20]]);
   return { theme: 'Étiquette d\'un isolant', enonce: `<p>On recouvre un mur de ${S} m<sup>2</sup> avec cet isolant :</p>${etiquette(nom, e, l, Re)}`,
-    parties: [fq.nombre('Quelle est la résistance thermique de cette couche d\'isolant ?', 'R =', Re / S, KW, { signe: false, rel: .01,
+    parties: [fq.nombre('Quelle est la résistance thermique de cette couche d\'isolant ?', 'R =', Re / S, KW, { calc: true, signe: false, rel: .01,
       diag: v => proche(v, Re, .02) ? 'L\'étiquette est en m<sup>2</sup>·K·W<sup>−1</sup> : c\'est la valeur pour 1 m<sup>2</sup>. Tiens compte de la surface.' : proche(v, Re * S, .02) ? 'On <b>divise</b> par la surface.' : 'R = R<sub>étiquette</sub> / S, ou R = e / (λ × S).',
       solution: calc(`R = ${fr('R<sub>étiquette</sub>', 'S')} = ${fr(fmt(Re), S)} = ${c(fmt(Re / S) + ' ' + KW)}`) + `<p>Même résultat avec R = e / (λ × S).</p>` })] };
 }
@@ -150,7 +150,7 @@ const G5 = [
     const ea = hasard([12, 16, 20]), Rv = .004 / (.811 * 2), Ra = ea / 1000 / (.025 * 2), R = 2 * Rv + Ra;
     const cs_ = [couche(['verre', 4, 'mm']), couche(['air', ea, 'mm']), couche(['verre', 4, 'mm'])];
     return { theme: 'Double vitrage', enonce: `<p>Un double vitrage de 2,0 m<sup>2</sup> (λ en W·m<sup>−1</sup>·K<sup>−1</sup>) :</p>${schema(cs_, 2)}`,
-      parties: [fq.nombre('Calcule sa résistance thermique (2 chiffres significatifs).', 'R =', R, KW, { signe: false, rel: .03, affiche: cs(R, 2), diag: v => (proche(v, Rv + Ra, .01) ? 'Il y a <b>deux</b> verres.' : dR(v, cs_, 2)),
+      parties: [fq.nombre('Calcule sa résistance thermique (2 chiffres significatifs).', 'R =', R, KW, { calc: true, signe: false, rel: .03, affiche: cs(R, 2), diag: v => (proche(v, Rv + Ra, .01) ? 'Il y a <b>deux</b> verres.' : dR(v, cs_, 2)),
         solution: calc(`R<sub>verre</sub> = ${fr('4 × 10<sup>−3</sup>', '0,811 × 2,0')} ≈ 2,47 × 10<sup>−3</sup> ; R<sub>air</sub> = ${fr(ea + ' × 10<sup>−3</sup>', '0,025 × 2,0')} = ${cs(Ra, 2)}<br>R = 2 × R<sub>verre</sub> + R<sub>air</sub> ≈ ${c(cs(R, 2) + ' ' + KW)}`) })] };
   },
 ];

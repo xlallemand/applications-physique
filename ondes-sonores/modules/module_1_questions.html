@@ -78,7 +78,7 @@ const situation = f => ({ theme: 'Propagation du son', parties: [f()] });
 function longueurOnde() {
   const f = hasard([170, 262, 440, 523, 850, 1000, 1700, 3400]);
   return { theme: 'Longueur d\'onde', enonce: `<p>Un son de fréquence f = ${fmt(f)} Hz se propage dans l'air (v = 340 m·s<sup>−1</sup>). Rappel : λ = v / f.</p>`,
-    parties: [fq.nombre('Calcule sa longueur d\'onde λ.', 'λ =', V / f, 'm', { rel: .01, signe: false, affiche: cs(V / f, 3), diag: v => diagL(v, f),
+    parties: [fq.nombre('Calcule sa longueur d\'onde λ.', 'λ =', V / f, 'm', { calc: true, rel: .01, signe: false, affiche: cs(V / f, 3), diag: v => diagL(v, f),
       solution: calc(`λ = ${fr('v', 'f')} = ${fr('340 m·s<sup>−1</sup>', fmt(f) + ' Hz')} ≈ ${c(cs(V / f, 3) + ' m')}`) })] };
 }
 

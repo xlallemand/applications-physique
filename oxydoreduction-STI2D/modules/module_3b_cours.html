@@ -90,11 +90,11 @@ function etape2(c) {
   const M = methode({ especes: colonnes(X), produits: 1, signe: '=', depart: { k: 0, m: mX, M: X.M }, cible: { k: 2, quoi: 'Q' }, autres: [1], sans: ['schema'] });
   c.aToi(carte, [
     { titre: 'Calculer la charge', enonce: `<p>Il circule n(${E}) = ${cs(ne, 3)} mol d'électrons.</p>`,
-      parties: [{ type: 'nombre', q: 'Quelle charge électrique a circulé ?', label: 'Q =', unite: 'C', valeur: ne * FARADAY, rel: .01, signe: false, affiche: fmt(ne * FARADAY),
+      parties: [{ type: 'nombre', calc: true, q: 'Quelle charge électrique a circulé ?', label: 'Q =', unite: 'C', valeur: ne * FARADAY, rel: .01, signe: false, affiche: fmt(ne * FARADAY),
         diag: v => (egal(v, ne / FARADAY) ? 'Q = n × F : on multiplie par F.' : egal(v, ne) ? 'Multiplie n(e<sup>−</sup>) par F = 96 500 C·mol<sup>−1</sup>.' : `Q = ${cs(ne, 3)} × 96 500.`),
         solution: `<p class="crs-calc">Q = n(${E}) × F = ${cs(ne, 3)} × 96 500 = <span class="c">${fmt(ne * FARADAY)} C</span></p>` }] },
     { titre: 'Retrouver n(e<sup>−</sup>)', enonce: `<p>Une charge Q = ${fmt(Q)} C a circulé.</p>`,
-      parties: [{ type: 'nombre', q: 'Quelle quantité d\'électrons a circulé ?', label: `n(${E}) =`, unite: 'mol', valeur: Q / FARADAY, rel: .01, signe: false, affiche: cs(Q / FARADAY, 3),
+      parties: [{ type: 'nombre', calc: true, q: 'Quelle quantité d\'électrons a circulé ?', label: `n(${E}) =`, unite: 'mol', valeur: Q / FARADAY, rel: .01, signe: false, affiche: cs(Q / FARADAY, 3),
         diag: v => (egal(v, Q * FARADAY) ? 'n = Q / F : on divise la charge par F.' : egal(v, FARADAY / Q) ? 'Tu as inversé la division : n = Q / F, la charge en haut.' : `n = ${fmt(Q)} / 96 500.`),
         solution: `<p class="crs-calc">n(${E}) = ${fr('Q', 'F')} = ${fr(`${fmt(Q)} C`, `96 500 ${UNITE.F}`)} = <span class="c">${cs(Q / FARADAY, 3)} mol</span></p>` }] },
     { titre: 'De la masse à la charge',

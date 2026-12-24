@@ -58,7 +58,7 @@ function etape1(c_) {
       <p>Et non 160 dB : 80 + 3 = 83 dB.</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Deux sources identiques', enonce: `<p>Une machine produit un niveau sonore de ${L1} dB. On en met une deuxième, identique, à côté.</p>`, parties: [
-      { type: 'nombre', q: 'Quel est le niveau sonore des deux machines ensemble ?', label: 'L =', valeur: niveau(2 * intensite(L1)), unite: 'dB', tol: .2, signe: false, affiche: fmt(L1 + 3),
+      { type: 'nombre', calc: true, q: 'Quel est le niveau sonore des deux machines ensemble ?', label: 'L =', valeur: niveau(2 * intensite(L1)), unite: 'dB', tol: .2, signe: false, affiche: fmt(L1 + 3),
         diag: v => (Math.abs(v - 2 * L1) < .5 ? '<b>Les niveaux ne s\'additionnent pas</b> : ce sont les intensités. Quand l\'intensité double, le niveau augmente de 3 dB.' : Math.abs(v - L1) < .5 ? 'Deux machines font plus de bruit qu\'une seule : l\'intensité double.' : 'L\'intensité double : le niveau augmente de 3 dB.'),
         solution: calc(`L = 10 log${fr('2 × I<sub>1</sub>', 'I<sub>0</sub>')} = ${L1} + 10 log 2 ≈ ${c(fmt(L1 + 3) + ' dB')}`) }] },
   ]);
@@ -83,14 +83,14 @@ function etape2(c_) {
       <p>Le total est un peu plus grand que le plus fort des deux niveaux : rien à voir avec 70 + 75 = 145 dB.</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Deux sources différentes', enonce: `<p>Deux sources sonores produisent, seules, des niveaux L<sub>1</sub> = ${LA} dB et L<sub>2</sub> = ${LB} dB.</p>`, parties: [
-      { type: 'sci', q: '1. Calcule l\'intensité sonore I<sub>1</sub> de la première source.', label: 'I<sub>1</sub> =', valeur: IA, unite: 'W·m<sup>−2</sup>', cs: 2, diag: v => diagI(v, LA),
+      { type: 'sci', calc: true, q: '1. Calcule l\'intensité sonore I<sub>1</sub> de la première source.', label: 'I<sub>1</sub> =', valeur: IA, unite: 'W·m<sup>−2</sup>', cs: 2, diag: v => diagI(v, LA),
         solution: calc(`I<sub>1</sub> = 10<sup>−12</sup> × 10<sup>${LA}/10</sup> = ${c(sci(IA, 2) + ' W·m<sup>−2</sup>')}`) },
-      { type: 'sci', q: 'Puis celle de la deuxième, I<sub>2</sub>.', label: 'I<sub>2</sub> =', valeur: IB, unite: 'W·m<sup>−2</sup>', cs: 2, diag: v => diagI(v, LB),
+      { type: 'sci', calc: true, q: 'Puis celle de la deuxième, I<sub>2</sub>.', label: 'I<sub>2</sub> =', valeur: IB, unite: 'W·m<sup>−2</sup>', cs: 2, diag: v => diagI(v, LB),
         solution: calc(`I<sub>2</sub> = 10<sup>−12</sup> × 10<sup>${LB}/10</sup> ≈ ${c(sci(IB, 2) + ' W·m<sup>−2</sup>')}`) },
-      { type: 'sci', q: '2. Calcule l\'intensité sonore totale I.', label: 'I =', valeur: It, unite: 'W·m<sup>−2</sup>', cs: 2,
+      { type: 'sci', calc: true, q: '2. Calcule l\'intensité sonore totale I.', label: 'I =', valeur: It, unite: 'W·m<sup>−2</sup>', cs: 2,
         diag: v => (proche(v, intensite(LA + LB), .05) ? 'Ce sont les intensités qui s\'additionnent, pas les niveaux : I = I<sub>1</sub> + I<sub>2</sub>.' : proche(v, IA * IB, .05) ? 'On <b>additionne</b> les intensités.' : 'I = I<sub>1</sub> + I<sub>2</sub> : attention aux puissances de 10.'),
         solution: calc(`I = ${sci(IA, 2)} + ${sci(IB, 2)} ≈ ${c(sci(It, 2) + ' W·m<sup>−2</sup>')}`) },
-      { type: 'nombre', q: '3. Déduis-en le niveau sonore total (au dixième).', label: 'L =', valeur: Lt, unite: 'dB', tol: .15, signe: false, affiche: fmt(Lt, 1),
+      { type: 'nombre', calc: true, q: '3. Déduis-en le niveau sonore total (au dixième).', label: 'L =', valeur: Lt, unite: 'dB', tol: .15, signe: false, affiche: fmt(Lt, 1),
         diag: v => (Math.abs(v - (LA + LB)) < .5 ? '<b>Les niveaux ne s\'additionnent pas</b> : calcule L = 10 log(I / I<sub>0</sub>) avec l\'intensité totale.' : Math.abs(v - 10 * Math.log(It / 1e-12)) < .6 ? 'Touche <b>log</b>, pas ln.' : 'L = 10 log(I / I<sub>0</sub>) avec I l\'intensité totale.'),
         solution: calc(`L = 10 log${fr(sci(It, 2), '1,0 × 10<sup>−12</sup>')} ≈ ${c(fmt(Lt, 1) + ' dB')}`) },
     ] },

@@ -47,8 +47,8 @@ const eqHTML = R => `<p class="ph-calc">${R.equation}</p>`;
 function qNm() {
   const X = hasard(METAUX), n = hasard(NS), m = r3(n * X.M);
   return { theme: 'Quantité de matière', enonce: `<p>On pèse ${fmt(m)} g ${de(X.nom)} ${X.red}. M(${X.red}) = ${fmt(X.M)} ${UNITE.M}.</p>`,
-    parties: [nombre(`Quelle est la quantité de matière de ${X.red} ?`, `n(${X.red}) =`, m / X.M, 'mol', v => diagNm(v, m, X.M),
-      `<p class="ph-calc">n = ${fr('m', 'M')} = ${fr(`${fmt(m)} g`, `${fmt(X.M)} ${UNITE.M}`)} = <span class="c">${ecr(m / X.M)} mol</span></p>`)] };
+    parties: [Object.assign(nombre(`Quelle est la quantité de matière de ${X.red} ?`, `n(${X.red}) =`, m / X.M, 'mol', v => diagNm(v, m, X.M),
+      `<p class="ph-calc">n = ${fr('m', 'M')} = ${fr(`${fmt(m)} g`, `${fmt(X.M)} ${UNITE.M}`)} = <span class="c">${ecr(m / X.M)} mol</span></p>`), { calc: true })] };
 }
 // n d'après c et V (en mL)
 function qNcV() {
@@ -76,15 +76,15 @@ function qNB() {
 function qMasse() {
   const X = hasard(METAUX), n = hasard(NS);
   return { theme: 'Masse formée', enonce: `<p>Il s'est déposé n = ${cs(n, 3)} mol ${de(X.nom)} ${X.red}. M(${X.red}) = ${fmt(X.M)} ${UNITE.M}.</p>`,
-    parties: [nombre(`Quelle masse ${de(X.nom)} s'est déposée ?`, `m(${X.red}) =`, n * X.M, 'g', v => diagMasse(v, n, X.M),
-      `<p class="ph-calc">m = n × M = ${cs(n, 3)} mol × ${fmt(X.M)} ${UNITE.M} = <span class="c">${ecr(n * X.M)} g</span></p>`)] };
+    parties: [Object.assign(nombre(`Quelle masse ${de(X.nom)} s'est déposée ?`, `m(${X.red}) =`, n * X.M, 'g', v => diagMasse(v, n, X.M),
+      `<p class="ph-calc">m = n × M = ${cs(n, 3)} mol × ${fmt(X.M)} ${UNITE.M} = <span class="c">${ecr(n * X.M)} g</span></p>`), { calc: true })] };
 }
 // concentration d'un ion formé
 function qC() {
   const X = hasard(IONS), n = hasard([0.00500, 0.0100, 0.0150, 0.0200]), V = hasard([50, 100, 200, 250]);
   return { theme: 'Concentration', enonce: `<p>Il s'est formé ${ecr(n)} mol d'ions ${X.ox} dans V = ${V} mL de solution.</p>`,
-    parties: [nombre(`Quelle est la concentration des ions ${X.ox} ?`, `c(${X.ox}) =`, n / (V / 1000), UNITE.c, v => diagC(v, n, V),
-      `<p>V = ${V} mL = ${fmt(V / 1000)} L.</p><p class="ph-calc">c = ${fr('n', 'V')} = ${fr(`${ecr(n)} mol`, `${fmt(V / 1000)} L`)} = <span class="c">${cs(n / (V / 1000), 3)} ${UNITE.c}</span></p>`)] };
+    parties: [Object.assign(nombre(`Quelle est la concentration des ions ${X.ox} ?`, `c(${X.ox}) =`, n / (V / 1000), UNITE.c, v => diagC(v, n, V),
+      `<p>V = ${V} mL = ${fmt(V / 1000)} L.</p><p class="ph-calc">c = ${fr('n', 'V')} = ${fr(`${ecr(n)} mol`, `${fmt(V / 1000)} L`)} = <span class="c">${cs(n / (V / 1000), 3)} ${UNITE.c}</span></p>`), { calc: true })] };
 }
 // méthode complète : masse de métal consommé → masse de métal formé (schéma à compléter)
 function qChaineMasse() {
@@ -114,12 +114,12 @@ function qQ() {
   return hasard([
     () => { const n = hasard([0.0500, 0.150, 0.400, 1.20]);
       return { theme: 'Charge électrique', enonce: `<p>Il circule n(${E}) = ${cs(n, 3)} mol d'électrons. F = 96 500 ${UNITE.F}.</p>`,
-        parties: [nombre('Quelle charge électrique a circulé ?', 'Q =', n * FARADAY, 'C', v => (egal(v, n / FARADAY) ? 'Q = n × F : on multiplie par F.' : egal(v, n) ? 'Multiplie n(e<sup>−</sup>) par F.' : `Q = ${cs(n, 3)} × 96 500.`),
-          `<p class="ph-calc">Q = n(${E}) × F = ${cs(n, 3)} × 96 500 = <span class="c">${fmt(n * FARADAY)} C</span></p>`)] }; },
+        parties: [Object.assign(nombre('Quelle charge électrique a circulé ?', 'Q =', n * FARADAY, 'C', v => (egal(v, n / FARADAY) ? 'Q = n × F : on multiplie par F.' : egal(v, n) ? 'Multiplie n(e<sup>−</sup>) par F.' : `Q = ${cs(n, 3)} × 96 500.`),
+          `<p class="ph-calc">Q = n(${E}) × F = ${cs(n, 3)} × 96 500 = <span class="c">${fmt(n * FARADAY)} C</span></p>`), { calc: true })] }; },
     () => { const Q = hasard([1930, 4825, 9650, 28950]);
       return { theme: 'Charge électrique', enonce: `<p>Une charge Q = ${fmt(Q)} C a circulé. F = 96 500 ${UNITE.F}.</p>`,
-        parties: [nombre('Quelle quantité d\'électrons a circulé ?', `n(${E}) =`, Q / FARADAY, 'mol', v => (egal(v, Q * FARADAY) ? 'n = Q / F : on divise par F.' : egal(v, FARADAY / Q) ? 'Tu as inversé : n = Q / F.' : `n = ${fmt(Q)} / 96 500.`),
-          `<p class="ph-calc">n(${E}) = ${fr('Q', 'F')} = ${fr(fmt(Q), '96 500')} = <span class="c">${cs(Q / FARADAY, 3)} mol</span></p>`)] }; },
+        parties: [Object.assign(nombre('Quelle quantité d\'électrons a circulé ?', `n(${E}) =`, Q / FARADAY, 'mol', v => (egal(v, Q * FARADAY) ? 'n = Q / F : on divise par F.' : egal(v, FARADAY / Q) ? 'Tu as inversé : n = Q / F.' : `n = ${fmt(Q)} / 96 500.`),
+          `<p class="ph-calc">n(${E}) = ${fr('Q', 'F')} = ${fr(fmt(Q), '96 500')} = <span class="c">${cs(Q / FARADAY, 3)} mol</span></p>`), { calc: true })] }; },
   ])();
 }
 

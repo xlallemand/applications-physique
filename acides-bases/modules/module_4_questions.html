@@ -30,7 +30,7 @@
    oublié dans 10⁻ᵖᴴ.
    ============================================================ */
 const { o, hasard, melanger, fmt, sci, cs, fr, f, CH, H3O, UNITE, CP, Hde, diagH, diagNm, diagNcV, diagMasse, diagV, methode, EQS, eqTexte, ecrire, de } = AB;
-const num = (v, opts) => Object.assign(v < 0.01 || v >= 1e5 ? { type: 'sci', valeur: v, cs: 2, rel: .03 } : { type: 'nombre', valeur: v, rel: .03, signe: false, affiche: cs(v, 2) }, opts);
+const num = (v, opts) => Object.assign(v < 0.01 || v >= 1e5 ? { type: 'sci', calc: true, valeur: v, cs: 2, rel: .03 } : { type: 'nombre', valeur: v, rel: .03, signe: false, affiche: cs(v, 2) }, opts);
 
 // formule de n(H3O+)
 function qFormule() {
@@ -57,7 +57,7 @@ function qNH3O() {
   const H = +Hde(ph).toPrecision(2), n = H * V;
   return { theme: `Ions ${H3O} d'une solution`, enonce: `<p>On dispose de V = ${fmt(V0)} ${Ut} d'une solution de pH ${fmt(ph)}.</p>`,
     parties: [
-      { type: 'sci', q: `Calcule ${CH} (deux chiffres significatifs).`, label: `${CH} =`, unite: UNITE.c, valeur: Hde(ph), cs: 2, diag: v => diagH(v, ph),
+      { type: 'sci', calc: true, q: `Calcule ${CH} (deux chiffres significatifs).`, label: `${CH} =`, unite: UNITE.c, valeur: Hde(ph), cs: 2, diag: v => diagH(v, ph),
         solution: `<p class="ph-calc">${CH} = 10<sup>−${fmt(ph)}</sup> ≈ ${sci(H, 2)} ${UNITE.c}</p>` },
       num(n, { q: `Calcule la quantité de matière d'ions ${H3O}${u === 'L' ? '' : ' (V en litres)'}.`, label: `n(${H3O}) =`, unite: 'mol',
         diag: v => diagNcV(v, H, V, { v: V0, u: Ut }),

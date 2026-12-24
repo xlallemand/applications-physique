@@ -191,7 +191,7 @@ function exercice(n) {
   return { theme: 'Exercice', enonce: `<div class="pa-enonce">${insecable(e.texte)}</div>`, consigne: 'Place d\'abord les données sur le schéma, puis fais les calculs (puissances et intensités à 3 chiffres significatifs).', parties: [
     { type: 'schema', q: 'Place les données de l\'énoncé sur le schéma.', contenus: PA.SCHEMA_DONNEES, etiquettes: e.etiquettes, titrePalette: 'Données de l\'énoncé',
       solution: placement(e) },
-  ].concat(e.calculs.map(c => Object.assign({ type: 'nombre' }, C[c](m)))) };
+  ].concat(e.calculs.map(c => Object.assign({ type: 'nombre', calc: !/^(Pp|PpDirect|PuDePp)$/.test(c) }, C[c](m)))) };
 }
 
 /* ---------- Groupe 3 : calculs (QCM) ---------- */

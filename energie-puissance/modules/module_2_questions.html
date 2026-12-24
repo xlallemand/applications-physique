@@ -41,7 +41,7 @@ const G1 = [
   function kilojoules() {
     const [E, t] = hasard([[54, 45], [36, 30], [180, 90], [96, 80], [30, 25]]);
     return { theme: 'Puissance moyenne', enonce: `<p>Un appareil convertit une énergie E = ${E} kJ en ${t} s.</p>`,
-      parties: [fq.nombre('Calcule sa puissance moyenne, en W.', 'P =', E * 1000 / t, 'W', { signe: false,
+      parties: [fq.nombre('Calcule sa puissance moyenne, en W.', 'P =', E * 1000 / t, 'W', { calc: true, signe: false,
         diag: v => proche(v, E / t) ? `C'est en kW : convertis E en joules (${E} kJ = ${fmt(E * 1000)} J).` : proche(v, t / E) || proche(v, t / E / 1000) ? 'Rapport inversé : P = E / Δt.' : 'P = E / Δt, avec E en J et Δt en s.',
         solution: calc(`P = ${fr('E', 'Δt')} = ${fr(fmt(E * 1000) + ' J', t + ' s')} = ${c(fmt(E * 1000 / t) + ' W')}`) })] };
   },
@@ -56,7 +56,7 @@ const G1 = [
     const [E, m] = hasard([[360, 2], [720, 3], [900, 5], [1500, 10], [24, 4]]);
     const unite = E < 100 ? 'kJ' : 'J', EJ = E < 100 ? E * 1000 : E;
     return { theme: 'Puissance moyenne', enonce: `<p>Un moteur convertit ${fmt(E)} ${unite} en ${m} min.</p>`,
-      parties: [fq.nombre('Calcule sa puissance moyenne, en W.', 'P =', EJ / (m * 60), 'W', { signe: false, rel: .01,
+      parties: [fq.nombre('Calcule sa puissance moyenne, en W.', 'P =', EJ / (m * 60), 'W', { calc: true, signe: false, rel: .01,
         diag: v => proche(v, EJ / m, .02) ? `Convertis la durée en secondes : ${m} min = ${m * 60} s.` : proche(v, E / (m * 60), .02) ? `Convertis l'énergie en joules : ${E} kJ = ${fmt(EJ)} J.` : 'P = E / Δt, avec E en J et Δt en s.',
         solution: calc(`${unite === 'kJ' ? `E = ${E} kJ = ${fmt(EJ)} J ; ` : ''}Δt = ${m} min = ${m * 60} s<br>P = ${fr(fmt(EJ) + ' J', (m * 60) + ' s')} = ${c(fmt(r3(EJ / (m * 60))) + ' W')}`) })] };
   },
@@ -102,7 +102,7 @@ const G2 = [
       parties: [
         { type: 'gabarit', q: 'a. Écris l\'expression de P(t).', label: 'P(t) =', morceaux: [{ v: A * w, rel: .001, aria: 'Coefficient devant le cosinus' }, 'cos(', { v: w, aria: 'Nombre devant t' }, 't)'],
           diag: ([u]) => proche(u, A, .001) ? `Multiplie A par ω : ${A} × ${fmt(w)}.` : 'La dérivée de A sin(ω t) est A ω cos(ω t).', solution: calc(`P(t) = ${A} × ${fmt(w)} cos(${fmt(w)} t) = ${c(`${fmt(A * w)} cos(${fmt(w)} t)`)}`) },
-        fq.nombre(`b. Calcule P à t = ${t} s (3 chiffres significatifs).`, `P(${t}) =`, P, 'W', { rel: .01, affiche: fmt(r3(P)),
+        fq.nombre(`b. Calcule P à t = ${t} s (3 chiffres significatifs).`, `P(${t}) =`, P, 'W', { calc: true, rel: .01, affiche: fmt(r3(P)),
           diag: v => proche(v, Pdeg, .02) ? 'Ta calculatrice est en <b>degrés</b> : passe-la en <b>radians</b>.' : proche(v, -P, .02) ? 'Attention au signe.' : proche(v, A * Math.sin(w * t) + 2, .02) ? 'Tu as calculé E(t), pas P(t).' : `P(${t}) = ${fmt(A * w)} × cos(${fmt(r3(w * t))}), en radians.`,
           solution: calc(`P(${t}) = ${fmt(A * w)} × cos(${fmt(w)} × ${t}) ≈ ${c(fmt(r3(P)) + ' W')}`) }),
       ] };

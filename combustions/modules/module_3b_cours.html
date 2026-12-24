@@ -79,9 +79,9 @@ function etape1(c) {
     { titre: 'Du volume à la quantité de matière',
       enonce: `<p>On brûle V = ${V2} mL d'éthanol ${fH('C2H6O')} : ρ = 0,79 g/mL et M = 46 g/mol.</p>`,
       parties: [
-        { type: 'nombre', q: 'Calcule d\'abord la masse d\'éthanol.', label: 'm =', unite: 'g', valeur: m2, signe: false, rel: .01,
+        { type: 'nombre', calc: true, q: 'Calcule d\'abord la masse d\'éthanol.', label: 'm =', unite: 'g', valeur: m2, signe: false, rel: .01,
           diag: v => diagRho(v, 0.79, V2), solution: `<p class="crs-calc">m = ρ × V = 0,79 × ${V2} = <span class="c">${fmt(m2)} g</span></p>` },
-        { type: 'nombre', q: 'Puis la quantité de matière d\'éthanol.', label: 'n =', unite: 'mol', valeur: m2 / 46, signe: false, rel: .02,
+        { type: 'nombre', calc: true, q: 'Puis la quantité de matière d\'éthanol.', label: 'n =', unite: 'mol', valeur: m2 / 46, signe: false, rel: .02,
           diag: v => (CO.egal(v, V2 / 46) ? 'Tu as utilisé le volume à la place de la masse : n = m / M, avec la masse calculée juste avant.' : diagN(v, m2, 46)),
           solution: `<p class="crs-calc">n = ${frac('m', 'M')} = ${frac(fmt(m2), '46')} = <span class="c">${fmt(+(m2 / 46).toPrecision(3))} mol</span></p>` },
       ] },

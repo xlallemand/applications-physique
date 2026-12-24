@@ -83,7 +83,7 @@ function etape2(c_) {
       <p>De 470 MHz à 790 MHz : bande ${c('UHF')}.</p>`)}`);
   const [l, t] = LAMBDA, f = C / l, nb = parseFloat(t.replace(',', '.'));
   c_.aToi(carte, [{ titre: 'Bande d\'une longueur d\'onde', enonce: `<p>Une onde radio a pour longueur d'onde λ = ${t}.</p>`, parties: [
-    { type: 'sci', q: 'Calcule sa fréquence f.', label: 'f =', valeur: f, unite: 'Hz', rel: .02, cs: 2, diag: v => OEM.diagFreq(v, l, nb),
+    { type: 'sci', calc: true, q: 'Calcule sa fréquence f.', label: 'f =', valeur: f, unite: 'Hz', rel: .02, cs: 2, diag: v => OEM.diagFreq(v, l, nb),
       solution: calc(`f = ${fr('c', 'λ')} = ${fr('3,00 × 10<sup>8</sup>', sci(l, 2))} = ${c(sci(f, 2) + ' Hz')} = ${OEM.txtF(f, 2)}`) },
     qBande(f, 'Dans quelle bande est cette onde ?', false)] }]);
   return carte;

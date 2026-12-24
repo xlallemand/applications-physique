@@ -188,7 +188,7 @@
       sciP('5. Une deuxième voiture se gare à côté de la première en émettant le même son avec la même intensité acoustique. Quelle est l\'intensité acoustique totale ?', 'I =', 2 * I6, 'W·m<sup>−2</sup>', calc(`I = I<sub>1</sub> + I<sub>2</sub> = 2 × 1,0 × 10<sup>−2</sup> = ${c('2,0 × 10<sup>−2</sup> W·m<sup>−2</sup>')}`),
         { diag: v => (proche(v, intensite(200), .05) ? 'Ce sont les intensités qui s\'additionnent, pas les niveaux.' : 'Les intensités s\'additionnent : I = I<sub>1</sub> + I<sub>2</sub> = 2 × I<sub>1</sub>.') }),
       nombre('Quel est le niveau sonore auquel un amateur de mécanique est soumis ?', 'L =', niveau(2 * I6), 'dB', calc(`L = 10 log${fr('I', 'I<sub>0</sub>')} = 10 log${fr('2,0 × 10<sup>−2</sup>', '10<sup>−12</sup>')} = 10 log(2,0 × 10<sup>10</sup>) ≈ ${c('103 dB')}`) + '<p>Deux sources identiques : + 3 dB (et non 200 dB).</p>',
-        { tol: .3, affiche: '103', diag: v => (Math.abs(v - 200) < 1 ? '<b>Les niveaux ne s\'additionnent pas</b>.' : diagL(v, 2 * I6)) }),
+        { calc: true, tol: .3, affiche: '103', diag: v => (Math.abs(v - 200) < 1 ? '<b>Les niveaux ne s\'additionnent pas</b>.' : diagL(v, 2 * I6)) }),
     ],
   };
 
@@ -228,7 +228,7 @@
       <ul class="er-liste"><li>a) 1,0 × 10<sup>−5</sup> W·m<sup>−2</sup> ;</li><li>b) 4,3 × 10<sup>−7</sup> W·m<sup>−2</sup> ;</li><li>c) 5,0 × 10<sup>−8</sup> W·m<sup>−2</sup>.</li></ul>${donnees}`,
     parties: I10.map((I, k) => nombre(`${'abc'[k]}) I = ${sci(I, 2)} W·m<sup>−2</sup> :`, 'L =', niveau(I), 'dB',
       calc(`L = 10 log${fr('I', 'I<sub>0</sub>')} = 10 log${fr(sci(I, 2), I0f)} = 10 log(${sci(I / 1e-12, 2)}) ≈ ${c(Math.round(niveau(I)) + ' dB')}`),
-      { tol: .6, affiche: String(Math.round(niveau(I))), diag: v => diagL(v, I) })),
+      { calc: true, tol: .6, affiche: String(Math.round(niveau(I))), diag: v => diagL(v, I) })),
   };
 
   /* ---------- Exercice 11 p. 232 : calculer une intensité sonore ---------- */
@@ -239,7 +239,7 @@
       <ul class="er-liste"><li>a) 45 dB ;</li><li>b) 130 dB ;</li><li>c) 90 dB.</li></ul>${donnees}`,
     parties: L11.map((L, k) => sciP(`${'abc'[k]}) L = ${L} dB :`, 'I =', intensite(L), 'W·m<sup>−2</sup>',
       calc(`I = I<sub>0</sub> × 10<sup>L/10</sup> = ${I0f} × 10<sup>${L}/10</sup> = 10<sup>−12</sup> × 10<sup>${fmt(L / 10)}</sup> ≈ ${c(sci(intensite(L), 2) + ' W·m<sup>−2</sup>')}`),
-      { diag: v => diagI(v, L) })),
+      { calc: true, diag: v => diagI(v, L) })),
   };
 
   /* ---------- Exercice 17 p. 233 : béton ou plâtre ---------- */
@@ -317,7 +317,7 @@
       nombre('b) Détermine la période T du signal, en secondes.', 'T =', .008, 's', '<p>Deux sommets les plus hauts voisins : t = 8 ms et t = 16 ms. T = 8 ms = ' + c('0,008 s') + '.</p>',
         { rel: .02, affiche: '0,008', diag: v => (proche(v, 8, .02) ? 'En <b>secondes</b> : 8 ms = 0,008 s.' : proche(v, .004, .03) ? 'Une période va d\'un sommet le plus haut au suivant.' : proche(v, .024, .02) ? 'C\'est la durée de 3 périodes.' : 'Repère la durée d\'un motif complet (1 ligne verticale par ms).') }),
       nombre('Détermine la fréquence de ce signal.', 'f =', 125, 'Hz', calc(`f = ${fr('1', 'T')} = ${fr('1', '0,008 s')} = ${c('125 Hz')}`),
-        { rel: .02, diag: v => (proche(v, .125, .02) ? 'T doit être en secondes.' : 'f = 1 / T.') }),
+        { calc: true, rel: .02, diag: v => (proche(v, .125, .02) ? 'T doit être en secondes.' : 'f = 1 / T.') }),
       choix('c) Que représentent les fréquences qui apparaissent sur le spectre 1 ?', [o('ok', 'Les fréquences du fondamental et des harmoniques'), o('notes', 'Quatre notes jouées en même temps')], 'ok',
         '<p>Ce sont les fréquences du ' + c('fondamental') + ' (la première raie) et des ' + c('harmoniques') + ' (fréquences multiples).</p>',
         { indices: { notes: 'Les fréquences des raies sont des multiples de la première : c\'est un seul son, avec ses harmoniques.' } }),
@@ -349,9 +349,9 @@
       nombre('1. Détermine le plus précisément possible la période T du son émis par le violon à l\'aide du chronogramme : mesure d\'abord la durée de 7 motifs.', '7T =', 18.25, 'ms', '<p>Les sommets les plus hauts sont à 1,2 ms et 19,4 ms environ : 7 motifs durent ' + c('18,25 ms') + ' (environ 18,2 à 18,4 ms).</p>',
         { tol: .3, affiche: '18,25', diag: v => (proche(v, 18.25 / 7, .05) ? 'C\'est la durée d\'un seul motif : lis celle de 7 motifs.' : 'Prends le premier et le dernier des sommets les plus hauts du document : ils sont séparés de 7 motifs.') }),
       nombre('En déduire la période T.', 'T =', 18.25 / 7, 'ms', calc(`T = ${fr('18,25 ms', '7')} ≈ ${c('2,6 ms')}`),
-        { tol: .05, affiche: '2,6', diag: v => (proche(v, 18.25 * 7, .02) ? 'On <b>divise</b> par 7.' : 'T = durée de 7 motifs / 7.') }),
+        { calc: true, tol: .05, affiche: '2,6', diag: v => (proche(v, 18.25 * 7, .02) ? 'On <b>divise</b> par 7.' : 'T = durée de 7 motifs / 7.') }),
       nombre('2. Vérifie que la fréquence du son émis par le violon est voisine de 390 Hz : calcule f.', 'f =', fBac, 'Hz', calc(`f = ${fr('1', 'T')} = ${fr('1', '2,6 × 10<sup>−3</sup> s')} ≈ ${c('384 Hz')}`) + '<p>La fréquence trouvée avoisine bien les 390 Hz, aux incertitudes de mesure près.</p>',
-        { rel: .03, affiche: '384', diag: v => (proche(v, fBac / 1000, .04) ? 'T doit être en secondes : 2,6 ms = 2,6 × 10<sup>−3</sup> s.' : 'f = 1 / T avec T en s.') }),
+        { calc: true, rel: .03, affiche: '384', diag: v => (proche(v, fBac / 1000, .04) ? 'T doit être en secondes : 2,6 ms = 2,6 × 10<sup>−3</sup> s.' : 'f = 1 / T avec T en s.') }),
       choix('3. Justifie que le pic A correspond au fondamental du signal enregistré.', [o('ok', 'C\'est le pic de plus petite fréquence, à la fréquence du signal (≈ 390 Hz)'), o('haut', 'C\'est le pic le plus haut'), o('prem', 'C\'est le premier pic nommé sur le graphique')], 'ok',
         '<p>Le pic A est le ' + c('plus petit pic en fréquence') + '. Il est situé autour de 390 Hz, qui est bien la fréquence émise par le violon : c\'est le ' + c('fondamental') + '.</p>',
         { indices: { haut: 'Le plus haut est le pic B. Le fondamental n\'est pas forcément le plus grand.', prem: 'Ce qui compte, c\'est sa fréquence : la plus petite, égale à celle du signal.' } }),

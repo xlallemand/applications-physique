@@ -44,7 +44,7 @@ const nombre = (q, label, valeur, unite, diag, correction, opts) => Object.assig
 const enKg = mg => (mg >= 1000 ? `${fmt(mg / 1000)} kg` : `${fmt(mg)} × 10<sup>−3</sup> kg`);
 // partie : nombre de noyaux
 const partieN = (x, mg, mt, q) => sci(q || 'Combien de noyaux contient cet échantillon ?', 'N =', mg * 1e-3 / x.m, 'noyaux', v => diagN(v, mg, x.m, mt),
-  `<p class="ph-calc">m = ${mt} = ${enKg(mg)}</p><p class="ph-calc">N = m / m(1 noyau) = ${enKg(mg)} / (${x.mt}) = ${sciTxt(mg * 1e-3 / x.m, 3)} noyaux</p>`);
+  `<p class="ph-calc">m = ${mt} = ${enKg(mg)}</p><p class="ph-calc">N = m / m(1 noyau) = ${enKg(mg)} / (${x.mt}) = ${sciTxt(mg * 1e-3 / x.m, 3)} noyaux</p>`, { calc: true });
 
 function qN() {
   const x = hasard(NOYAUX), [mg, mt] = hasard(MASSES);
@@ -53,18 +53,18 @@ function qN() {
 function qEtot() {
   const x = hasard(NOYAUX), N = +(hasard([1, 2, 5, 10, 500, 1000]) * 1e-3 / x.m).toPrecision(3);
   return { theme: 'Énergie de l\'échantillon', enonce: `<p>Un échantillon contient ${sciTxt(N, 3)} noyaux ${x.nom}. Chaque ${x.reac} libère ${sciTxt(x.E, 3)} J.</p>`,
-    parties: [sci('Calcule l\'énergie libérée par tous les noyaux.', 'E =', N * x.E, 'J', v => diagEtot(v, N, x.E), `<p class="ph-calc">E = N × E(1 noyau) = ${sciTxt(N, 3)} × ${sciTxt(x.E, 3)} = ${sciTxt(N * x.E, 3)} J</p>`)] };
+    parties: [sci('Calcule l\'énergie libérée par tous les noyaux.', 'E =', N * x.E, 'J', v => diagEtot(v, N, x.E), `<p class="ph-calc">E = N × E(1 noyau) = ${sciTxt(N, 3)} × ${sciTxt(x.E, 3)} = ${sciTxt(N * x.E, 3)} J</p>`, { calc: true })] };
 }
 function qPetrole() {
   const E = +(hasard([1.2, 2.5, 3.8, 5.9, 7.6, 8.6]) * Math.pow(10, hasard([10, 11, 12, 13]))).toPrecision(2);
   const m = E / PC;
   return { theme: 'Masse de pétrole équivalente', enonce: `<p>Un combustible nucléaire libère E = ${sciTxt(E, 2)} J. Pouvoir calorifique du pétrole : PC = 42 MJ·kg<sup>−1</sup>.</p>`,
-    parties: [sci('Quelle masse de pétrole libère la même énergie par combustion ?', 'm =', m, 'kg', v => diagPetrole(v, E), `<p class="ph-calc">m = E / PC = ${sciTxt(E, 2)} / (42 × 10<sup>6</sup>) = ${sciTxt(m, 3)} kg${m >= 1000 ? `, soit ${fmt(+(m / 1000).toPrecision(3))} t` : ''}</p>`)] };
+    parties: [sci('Quelle masse de pétrole libère la même énergie par combustion ?', 'm =', m, 'kg', v => diagPetrole(v, E), `<p class="ph-calc">m = E / PC = ${sciTxt(E, 2)} / (42 × 10<sup>6</sup>) = ${sciTxt(m, 3)} kg${m >= 1000 ? `, soit ${fmt(+(m / 1000).toPrecision(3))} t` : ''}</p>`, { calc: true })] };
 }
 function qActivite() {
   const P = hasard([1, 2, 5, 20, 50, 100, 240, 4400]), x = hasard(NOYAUX.filter(y => y.reac === 'désintégration α').concat([{ E: 8.64e-13 }, { E: 6.4e-13 }]));
   return { theme: 'Puissance et activité', enonce: `<p>Une source radioactive fournit une puissance thermique P = ${fmt(P)} W. Chaque désintégration libère ${sciTxt(x.E, 3)} J.</p>`,
-    parties: [sci('Combien de désintégrations par seconde ? C\'est l\'activité de la source.', 'A =', P / x.E, 'Bq', v => diagActivite(v, P, x.E), `<p class="ph-calc">A = P / E(1 désintégration) = ${fmt(P)} / (${sciTxt(x.E, 3)}) = ${sciTxt(P / x.E, 3)} Bq</p>`)] };
+    parties: [sci('Combien de désintégrations par seconde ? C\'est l\'activité de la source.', 'A =', P / x.E, 'Bq', v => diagActivite(v, P, x.E), `<p class="ph-calc">A = P / E(1 désintégration) = ${fmt(P)} / (${sciTxt(x.E, 3)}) = ${sciTxt(P / x.E, 3)} Bq</p>`, { calc: true })] };
 }
 function qNotion() {
   return hasard([
@@ -87,7 +87,7 @@ function qChaine() {
   const x = hasard(NOYAUX), [mg, mt] = hasard(MASSES.slice(0, 4)), N = mg * 1e-3 / x.m;
   return { theme: 'Énergie d\'un échantillon', enonce: `<p>Un échantillon de ${mt} ; masse d'un noyau ${x.nom} : ${x.mt} kg. Chaque ${x.reac} libère ${sciTxt(x.E, 3)} J.</p>`,
     parties: [partieN(x, mg, mt, 'a) Combien de noyaux contient l\'échantillon ?'),
-      sci('b) Quelle énergie libèrent-ils ?', 'E =', N * x.E, 'J', v => diagEtot(v, N, x.E), `<p class="ph-calc">E = ${sciTxt(N, 3)} × ${sciTxt(x.E, 3)} = ${sciTxt(N * x.E, 3)} J</p>`)] };
+      sci('b) Quelle énergie libèrent-ils ?', 'E =', N * x.E, 'J', v => diagEtot(v, N, x.E), `<p class="ph-calc">E = ${sciTxt(N, 3)} × ${sciTxt(x.E, 3)} = ${sciTxt(N * x.E, 3)} J</p>`, { calc: true })] };
 }
 
 function tirage() {

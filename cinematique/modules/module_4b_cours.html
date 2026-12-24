@@ -88,7 +88,7 @@ new CIN.Cours(document.getElementById('etapes'), [
           diag: v => (v[0] === 2 ? 'La dérivée de 2t² est 4t.' : null) },
         { type: 'gabarit', q: 'Calcule v<sub>y</sub>(t).', label: `v<sub>y</sub> = ${dd('y')} =`, morceaux: [{ v: 5 }], indice: 'Dérive y(t) = 5t + 1.', solution: 'v<sub>y</sub> = 5' },
         { type: 'gabarit', q: `Écris le vecteur vitesse ${N('v')}(t) avec ${I} et ${J}.`, label: `${N('v')}(t) =`, morceaux: ['(', { v: 4 }, ' t + ', { v: -3 }, `) ${I} + `, { v: 5 }, ` ${J}`], indice: `${N('v')} = v<sub>x</sub>${I} + v<sub>y</sub>${J}.`, solution: `${N('v')}(t) = (${poly([4, -3])})${I} + 5${J}` },
-        { type: 'nombre', q: 'Calcule la valeur de la vitesse à t = 2 s, arrondie au dixième.', label: 'v(2) ≈', valeur: Math.sqrt(50), tol: .051, dec: 1, unite: MS,
+        { type: 'nombre', calc: true, q: 'Calcule la valeur de la vitesse à t = 2 s, arrondie au dixième.', label: 'v(2) ≈', valeur: Math.sqrt(50), tol: .051, dec: 1, unite: MS,
           diag: v => (Math.abs(v - 10) < .06 ? 'On n\'additionne pas les coordonnées : v = √(vx² + vy²).' : Math.abs(v - 50) < .1 ? 'Tu as oublié la racine carrée.' : null),
           indice: 'Calcule d\'abord vx(2) et vy(2), puis v = √(vx² + vy²).', solution: `v<sub>x</sub>(2) = 4 × 2 − 3 = 5 ${MS} ; v<sub>y</sub>(2) = 5 ${MS} ; v = ${R('5² + 5²')} = ${R('50')} ≈ 7,1 ${MS}` }] },
       { parties: [{ type: 'choix', q: `x est en m et t en s. v<sub>x</sub> = ${dd('x')} s'exprime en :`, options: [o('ok', MS), o('a', 'm'), o('b', `m·s<sup>${M}2</sup>`), o('c', 'm·s')], bonne: 'ok',

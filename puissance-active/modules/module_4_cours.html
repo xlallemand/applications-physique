@@ -81,7 +81,7 @@ new PH.Cours(document.getElementById('etapes'), [
       </div>`);
     aToi(c, [
       nombre('Un moteur est alimenté sous U<sub>eff</sub> = 230 V et absorbe I<sub>eff</sub> = 6,5 A. Calcule sa puissance apparente.', 'S =', 230 * 6.5, 'VA',
-        { indice: 'S = U<sub>eff</sub> × I<sub>eff</sub>.', solution: 'S = 230 × 6,5 = 1 495 VA' }),
+        { calc: true, indice: 'S = U<sub>eff</sub> × I<sub>eff</sub>.', solution: 'S = 230 × 6,5 = 1 495 VA' }),
       choix('U<sub>eff</sub> = 230 V et I<sub>eff</sub> = 2,0 A. La puissance apparente vaut :', [
         { id: 'ok', label: '460 VA' }, { id: 'a', label: '232 VA' }, { id: 'b', label: '115 VA' }, { id: 'c', label: '650 VA' }], 'ok',
         { indice: 'Multiplie U<sub>eff</sub> par I<sub>eff</sub>.', solution: 'S = 230 × 2,0 = 460 VA' }),
@@ -126,7 +126,7 @@ new PH.Cours(document.getElementById('etapes'), [
         { id: 'eff', label: 'la tension efficace U<sub>eff</sub>' }, { id: 'max', label: 'la tension maximale U<sub>max</sub>' }, { id: 'moy', label: 'la tension moyenne' }], 'eff',
         { colonne: true, indice: 'Les tensions et les intensités écrites sur les appareils sont des valeurs efficaces, même si ce n\'est pas écrit.', solution: '« 230 V » signifie U<sub>eff</sub> = 230 V (la tension maximale vaut 230 × √2 ≈ 325 V).' }),
       nombre('Un moteur est alimenté sous 230 V ; il absorbe 5,0 A avec cos φ = 0,80. Calcule sa puissance active.', 'P =', 230 * 5 * .8, 'W',
-        { indice: 'P = U<sub>eff</sub> × I<sub>eff</sub> × cos φ.', diag: v => Math.abs(v - 1150) < 1 ? 'Tu as calculé la puissance apparente S : il faut multiplier par cos φ.' : null,
+        { calc: true, indice: 'P = U<sub>eff</sub> × I<sub>eff</sub> × cos φ.', diag: v => Math.abs(v - 1150) < 1 ? 'Tu as calculé la puissance apparente S : il faut multiplier par cos φ.' : null,
           solution: 'P = 230 × 5,0 × 0,80 = 920 W' }),
     ], () => cours.continuer(c));
     return c;
@@ -152,10 +152,10 @@ new PH.Cours(document.getElementById('etapes'), [
       </div>`);
     aToi(c, [
       nombre('Un appareil a une puissance active P = 1 500 W et une puissance apparente S = 1 875 VA. Calcule son facteur de puissance.', 'k =', 1500 / 1875, '',
-        { tol: .006, indice: 'k = P / S.', diag: v => Math.abs(v - 1.25) < .01 ? 'Tu as calculé S / P : le facteur de puissance est k = P / S (il est inférieur à 1).' : null,
+        { calc: true, tol: .006, indice: 'k = P / S.', diag: v => Math.abs(v - 1.25) < .01 ? 'Tu as calculé S / P : le facteur de puissance est k = P / S (il est inférieur à 1).' : null,
           solution: 'k = P / S = 1 500 / 1 875 = 0,80' }),
       nombre('Le déphasage entre u et i vaut φ = 0,52 rad. Calcule k = cos φ (au centième).', 'k =', Math.cos(.52), '',
-        { tol: .006, indice: 'Calculatrice en mode radians : cos(0,52).', diag: v => v > .999 && v <= 1 ? 'Ta calculatrice est en mode <b>degrés</b> : passe-la en mode radians.' : null,
+        { calc: true, tol: .006, indice: 'Calculatrice en mode radians : cos(0,52).', diag: v => v > .999 && v <= 1 ? 'Ta calculatrice est en mode <b>degrés</b> : passe-la en mode radians.' : null,
           solution: 'k = cos(0,52) ≈ 0,87' }),
       choix('Un appareil a une puissance apparente S = 2 000 VA et un facteur de puissance k = 0,90. Sa puissance active vaut :', [
         { id: 'ok', label: '1 800 W' }, { id: 'a', label: '2 222 W' }, { id: 'b', label: '2 000 W' }], 'ok',
@@ -182,7 +182,7 @@ new PH.Cours(document.getElementById('etapes'), [
       </div>`);
     aToi(c, [
       nombre('Un moteur de puissance active P = 1 200 W a un rendement de 70 %. Calcule sa puissance utile.', 'P<sub>u</sub> =', 840, 'W',
-        { indice: 'P<sub>u</sub> = η × P, avec η = 0,70.', diag: v => Math.abs(v - 84000) < 1 ? 'Le rendement 70 % s\'écrit 0,70 dans le calcul.' : Math.abs(v - 1714.3) < 1 ? 'Tu as divisé : P<sub>u</sub> = η × P.' : null,
+        { calc: true, indice: 'P<sub>u</sub> = η × P, avec η = 0,70.', diag: v => Math.abs(v - 84000) < 1 ? 'Le rendement 70 % s\'écrit 0,70 dans le calcul.' : Math.abs(v - 1714.3) < 1 ? 'Tu as divisé : P<sub>u</sub> = η × P.' : null,
           solution: 'P<sub>u</sub> = 0,70 × 1 200 = 840 W' }),
       nombre('Calcule la puissance perdue par ce moteur.', 'P<sub>perdue</sub> =', 360, 'W',
         { indice: 'P<sub>perdue</sub> = P − P<sub>u</sub>.', solution: 'P<sub>perdue</sub> = 1 200 − 840 = 360 W' }),
@@ -220,9 +220,9 @@ new PH.Cours(document.getElementById('etapes'), [
           ],
           solution: 'U<sub>eff</sub> = 230 V, I<sub>eff</sub> = 2,0 A, P = 368 W (puissance indiquée sur l\'appareil) et η = 0,60.' },
         { type: 'nombre', q: 'Calcule la puissance apparente.', label: 'S =', valeur: 460, unite: 'VA', indice: 'S = U<sub>eff</sub> × I<sub>eff</sub>.', solution: 'S = 230 × 2,0 = 460 VA' },
-        { type: 'nombre', q: 'Calcule le facteur de puissance.', label: 'k =', valeur: .8, tol: .006, indice: 'k = P / S.',
+        { type: 'nombre', calc: true, q: 'Calcule le facteur de puissance.', label: 'k =', valeur: .8, tol: .006, indice: 'k = P / S.',
           diag: v => Math.abs(v - 1.25) < .01 ? 'Tu as calculé S / P : k = P / S.' : null, solution: 'k = P / S = 368 / 460 = 0,80' },
-        { type: 'nombre', q: 'Calcule la puissance utile.', label: 'P<sub>u</sub> =', valeur: 220.8, rel: .01, unite: 'W', indice: 'P<sub>u</sub> = η × P, avec η = 0,60.',
+        { type: 'nombre', calc: true, q: 'Calcule la puissance utile.', label: 'P<sub>u</sub> =', valeur: 220.8, rel: .01, unite: 'W', indice: 'P<sub>u</sub> = η × P, avec η = 0,60.',
           diag: v => Math.abs(v - 276) < 1 ? 'Le rendement s\'applique à la puissance active P (368 W), pas à S.' : null, solution: 'P<sub>u</sub> = 0,60 × 368 ≈ 221 W' },
         { type: 'nombre', q: 'Calcule la puissance perdue.', label: 'P<sub>perdue</sub> =', valeur: 147.2, rel: .01, unite: 'W', indice: 'P<sub>perdue</sub> = P − P<sub>u</sub>.', solution: 'P<sub>perdue</sub> = 368 − 220,8 ≈ 147 W' },
       ] },

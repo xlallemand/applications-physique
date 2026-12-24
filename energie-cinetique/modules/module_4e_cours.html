@@ -66,11 +66,11 @@ function etape1(c_) {
   c_.aToi(carte, [{ titre: 'Une distance de freinage', enonce: '<p>Une voiture de <b>1 200 kg</b> roule à <b>90 km/h</b> et freine jusqu\'à l\'arrêt. La force de frottement vaut f = <b>1,5 × 10<sup>4</sup> N</b>. On cherche la distance de freinage.</p>',
     parties: [
       versCours(partieDonnees(FREIN, { m: '1 200 kg', vA: '90 km/h', vB: '0 m/s', d: '?', f: '1,5 × 10<sup>4</sup> N' }, { q: '1. Schéma : place les données de l\'énoncé, valeur de la force comprise (le « ? » sur la grandeur cherchée).' })),
-      { type: 'sci', q: `2. Énergies cinétiques : calcule ${ECA} (90 km/h = 25 m/s).`, label: `${ECA} =`, valeur: 3.75e5, unite: 'J', cs: 3, rel: .01,
+      { type: 'sci', calc: true, q: `2. Énergies cinétiques : calcule ${ECA} (90 km/h = 25 m/s).`, label: `${ECA} =`, valeur: 3.75e5, unite: 'J', cs: 3, rel: .01,
         diag: v => (proche(v, .5 * 1200 * 8100) ? 'Utilise la vitesse en m/s : 25 m/s.' : proche(v, 7.5e5) ? 'N\'oublie pas le ½.' : `${ECA} = ½ × 1 200 × 25<sup>2</sup>.`),
         solution: demo([`${ECA} = ½ m ${v2(vA)}`, '= ½ × 1 200 × 25<sup>2</sup>', `= ${c('3,75 × 10<sup>5</sup> J')}`, `> À l'arrêt : ${ECB} = 0 J.`]) },
       versCours(partieAngles(FREIN, { q: '3. Travaux : pour chaque force, choisis l\'angle α entre la force et le déplacement A → B.' })),
-      { type: 'nombre', q: '4. Théorème de l\'énergie cinétique : remplace par les valeurs trouvées, puis calcule la distance de freinage AB.', label: 'AB =', valeur: 25, unite: 'm', signe: false, rel: .01,
+      { type: 'nombre', calc: true, q: '4. Théorème de l\'énergie cinétique : remplace par les valeurs trouvées, puis calcule la distance de freinage AB.', label: 'AB =', valeur: 25, unite: 'm', signe: false, rel: .01,
         diag: v => (proche(v, .5 * 1200 * 90 * 90 / 15000) ? 'Convertis d\'abord la vitesse : 90 km/h = 25 m/s.' : proche(v, 1200 * 625 / 15000) ? 'N\'oublie pas le ½ de l\'énergie cinétique.' : proche(v, -25) ? 'Une distance est positive.' : '0 − 3,75 × 10<sup>5</sup> = −1,5 × 10<sup>4</sup> × AB.'),
         solution: resolution({
           schema: schemaMvt(Object.assign({ angles: true }, FREIN), { m: '1 200 kg', vA: '90 km/h', vB: '0 m/s', d: '?', f: '1,5 × 10<sup>4</sup> N' }),

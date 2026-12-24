@@ -100,7 +100,7 @@ function qStations() {
   const [a, b, l, u, nom] = hasard([[148.5, 238.5, 9, 'kHz', 'La bande des grandes ondes'], [87.5, 108, .1, 'MHz', 'La bande FM'], [446, 446.1, .0125, 'MHz', 'La bande des talkies-walkies (PMR 446)'], [526.5, 1606.5, 9, 'kHz', 'La bande des petites ondes']]);
   const n = Math.round((b - a) / l);
   return { theme: 'Nombre de stations', enonce: `<p>${nom} va de ${fmt(a)} ${u} à ${fmt(b)} ${u}. Les porteuses de deux stations voisines sont séparées de ${fmt(l)} ${u}.</p>`,
-    parties: [fq.nombre('Combien de stations (de canaux) peut-on y placer ?', 'N =', n, '', { tol: .01, signe: false,
+    parties: [fq.nombre('Combien de stations (de canaux) peut-on y placer ?', 'N =', n, '', { calc: true, tol: .01, signe: false,
       diag: v => (proche(v, n + 1) ? 'On compte les intervalles : N = largeur de la bande / écart entre porteuses.' : 'N = largeur de la bande / écart entre deux porteuses (même unité).'),
       solution: calc(`N = ${fr(fmt(b) + ' − ' + fmt(a), fmt(l))} = ${c(n)}`) })] };
 }

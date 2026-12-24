@@ -97,7 +97,7 @@ const G4 = [
   function apparente() {
     const P = hasard([1150, 2300, 3450, 4600]), k = hasard([0.5, 0.8]), S = P / k;
     return { theme: 'Facteur de puissance', enonce: `<p>Un appareil consomme une puissance active P = ${fmt(P)} W avec un facteur de puissance k = ${fmt(k)}.</p>`,
-      parties: [fq.nombre('Calcule la puissance apparente S fournie par le réseau.', 'S =', S, 'VA', {
+      parties: [fq.nombre('Calcule la puissance apparente S fournie par le réseau.', 'S =', S, 'VA', { calc: true,
         diag: v => proche(v, P * k) ? 'Tu as multiplié par k. Comme k = P / S, on a S = P / k.' : 'k = P / S, donc S = P / k.',
         solution: calc(`S = ${TE.fr('P', 'k')} = ${TE.fr(fmt(P), fmt(k))} = ${c(fmt(S) + ' VA')}`) })] };
   },
@@ -105,8 +105,8 @@ const G4 = [
     const P = hasard([1840, 2300, 4600, 3680]), k = hasard([0.8, 0.5]), S = P / k, I = S / 230;
     return { theme: 'Facteur de puissance', enonce: `<p>Un moteur consomme une puissance active P = ${fmt(P)} W sous U = 230 V, avec un facteur de puissance k = ${fmt(k)}.</p>`,
       parties: [
-        fq.nombre('Calcule la puissance apparente S.', 'S =', S, 'VA', { diag: v => proche(v, P * k) ? 'S = P / k (et non P × k).' : 'S = P / k.', solution: calc(`S = ${TE.fr(fmt(P), fmt(k))} = ${c(fmt(S) + ' VA')}`) }),
-        fq.nombre('Calcule l\'intensité du courant appelé.', 'I =', I, 'A', { diag: v => proche(v, P / 230) ? 'Tu as utilisé P : c\'est S = U × I, donc I = S / U.' : 'I = S / U.', solution: calc(`I = ${TE.fr('S', 'U')} = ${TE.fr(fmt(S), '230')} = ${c(fmt(I) + ' A')}`) }),
+        fq.nombre('Calcule la puissance apparente S.', 'S =', S, 'VA', { calc: true, diag: v => proche(v, P * k) ? 'S = P / k (et non P × k).' : 'S = P / k.', solution: calc(`S = ${TE.fr(fmt(P), fmt(k))} = ${c(fmt(S) + ' VA')}`) }),
+        fq.nombre('Calcule l\'intensité du courant appelé.', 'I =', I, 'A', { calc: true, diag: v => proche(v, P / 230) ? 'Tu as utilisé P : c\'est S = U × I, donc I = S / U.' : 'I = S / U.', solution: calc(`I = ${TE.fr('S', 'U')} = ${TE.fr(fmt(S), '230')} = ${c(fmt(I) + ' A')}`) }),
       ] };
   },
   function compare() {

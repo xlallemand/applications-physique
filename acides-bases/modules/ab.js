@@ -184,13 +184,16 @@
     return fmt(p.valeur);
   }
 
-  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.diag(v), p.indice
+  // icône calculatrice après l'unité (p.calc : valeur qui se calcule à la calculatrice, charte §7)
+  const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
+  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.calc, p.diag(v), p.indice
   function pNombre(zone, p, api) {
     const d = el('div', 'ph-valeur');
     if (p.label) d.appendChild(el('span', 'ph-lab', p.label));
     const ch = champ({ signe: p.signe });
     d.appendChild(ch.el);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     ch.input.addEventListener('input', () => api.effacer());
@@ -222,6 +225,7 @@
       const c = champ({ petit: true, signe: m.signe, aria: m.aria || 'Nombre à compléter' });
       c.m = m; champs.push(c); grp.appendChild(c.el);
     });
+    if (p.calc) grp.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     champs.forEach(c => {
@@ -261,6 +265,7 @@
     s.appendChild(a.el); s.appendChild(el('span', 'ph-x10', '× 10')); s.appendChild(n.el);
     d.appendChild(s);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     [a, n].forEach(c => {
@@ -1222,15 +1227,15 @@
       const calc = typeD === 'm' ? `n(${A.f}) = ${fr(`m(${A.f})`, `M(${A.f})`)} = ${fr(`${d.mTxt || fmt(d.m)} g`, `${fmt(d.M)} ${UNITE.M}`)} ≈ <span class="c">${ecr(nA)} mol</span>`
         : typeD === 'c' ? `n(${A.f}) = c × V = ${ecrire(d.c)} ${UNITE.c} × ${fmt(d.V)} L ≈ <span class="c">${ecr(nA)} mol</span>`
           : `n(${A.f}) = ${CH} × V = ${sci(Hc, n0)} ${UNITE.c} × ${fmt(d.V)} L ≈ <span class="c">${ecr(nA)} mol</span>`;
-      parties.push(num(nA, `n(${A.f}) =`, 'mol', qs.nA || `Calcule la quantité de matière de ${A.f}${c ? ' ' + verbe(d.k) : ''}${conv ? ' (V en litres)' : ''}.`,
+      parties.push(Object.assign(num(nA, `n(${A.f}) =`, 'mol', qs.nA || `Calcule la quantité de matière de ${A.f}${c ? ' ' + verbe(d.k) : ''}${conv ? ' (V en litres)' : ''}.`,
         v => (typeD === 'm' ? diagNm(v, d.m, d.M) : diagNcV(v, typeD === 'c' ? d.c : Hc, d.V, d.Vd)),
-        `${conv}<p class="ph-calc">${calc}</p>`));
+        `${conv}<p class="ph-calc">${calc}</p>`), { calc: true }));
     }
     if (c && !sans.includes('relation')) parties.push(window.SCHM.choixRelation({ especes: E, depart: d, cible: c }, qs.relation ? { q: qs.relation } : {}));
     if (c && !sans.includes('nB')) {
       const calc = `${fr(`n(${A.f})`, a)} = ${fr(`n(${B.f})`, b)} donc n(${B.f}) = ${b === 1 ? '' : b + ' × '}${a === 1 ? `n(${A.f})` : fr(`n(${A.f})`, a)} = ${b === 1 ? '' : b + ' × '}${a === 1 ? ecr(nA) : fr(ecr(nA), a)} ≈ <span class="c">${ecr(nB)} mol</span>`;
-      parties.push(num(nB, `n(${B.f}) =`, 'mol', qs.nB || `Calcule la quantité de matière de ${B.f} ${verbe(c.k)}.`,
-        v => diagRel(v, nA, a, b, A.f, B.f), `<p class="ph-calc">${calc}</p>`));
+      parties.push(Object.assign(num(nB, `n(${B.f}) =`, 'mol', qs.nB || `Calcule la quantité de matière de ${B.f} ${verbe(c.k)}.`,
+        v => diagRel(v, nA, a, b, A.f, B.f), `<p class="ph-calc">${calc}</p>`), { calc: true }));
     }
     if (c && c.quoi !== 'n' && !sans.includes('res')) {
       if (c.quoi === 'm') {

@@ -83,10 +83,10 @@ function etape1(c_) {
         solution: `<p>2 change de côté (il multiplie), puis m (il divise), puis la racine carrée des deux membres supprime le carré : ${V_EC}.</p>` }] },
     { titre: 'Un traîneau', enonce: '<p>Un traîneau de 20 kg a une énergie cinétique de 9 000 J.</p>',
       parties: [
-        { type: 'nombre', q: 'Calcule sa vitesse en m/s.', label: 'v =', valeur: 30, unite: 'm/s', signe: false,
+        { type: 'nombre', calc: true, q: 'Calcule sa vitesse en m/s.', label: 'v =', valeur: 30, unite: 'm/s', signe: false,
           diag: v => (proche(v, 900) ? 'Tu as trouvé v² : prends la <b>racine carrée</b>.' : proche(v, Math.sqrt(450)) ? 'v² = 2 × E<sub>c</sub> / m : n\'oublie pas le 2.' : proche(v, 450) ? 'Il manque le 2, puis la racine carrée.' : 'v = √(2 × E<sub>c</sub> / m).'),
           solution: calc(`v = ${rac(fr('2 × 9 000', '20'))} = ${rac('900')} = ${c('30 m/s')}`) },
-        { type: 'nombre', q: 'Convertis-la en km/h.', label: 'v =', valeur: 108, unite: 'km/h', signe: false,
+        { type: 'nombre', calc: true, q: 'Convertis-la en km/h.', label: 'v =', valeur: 108, unite: 'km/h', signe: false,
           diag: v => (proche(v, 30 / 3.6) ? 'Des m/s aux km/h, on <b>multiplie</b> par 3,6.' : 'v (km/h) = v (m/s) × 3,6.'), solution: calc(`v = 30 × 3,6 = ${c('108 km/h')}`) },
       ] },
   ]);

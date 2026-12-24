@@ -150,8 +150,8 @@ new TE.Cours(document.getElementById('etapes'), [
       </div>`);
     TE.aToi(k, [
       { titre: 'Une machine consomme une puissance active P = 4 600 W sous U = 230 V, avec un facteur de puissance k = 0,8.', parties: [
-        fq.nombre('Calcule la puissance apparente S.', 'S =', 5750, 'VA', { diag: v => TE.proche(v, 3680) ? 'Tu as multiplié par k. Or k = P / S, donc S = P / k.' : 'S = P / k = 4 600 / 0,8.', solution: calc(`S = ${TE.fr('P', 'k')} = ${TE.fr('4 600', '0,8')} = ${c('5 750 VA')}`) }),
-        fq.nombre('Calcule l\'intensité I du courant dans la ligne qui l\'alimente.', 'I =', 25, 'A', { diag: v => TE.proche(v, 20) ? 'Tu as utilisé P au lieu de S : I = S / U.' : 'I = S / U = 5 750 / 230.', solution: calc(`I = ${TE.fr('S', 'U')} = ${TE.fr('5 750', '230')} = ${c('25 A')}`) }),
+        fq.nombre('Calcule la puissance apparente S.', 'S =', 5750, 'VA', { calc: true, diag: v => TE.proche(v, 3680) ? 'Tu as multiplié par k. Or k = P / S, donc S = P / k.' : 'S = P / k = 4 600 / 0,8.', solution: calc(`S = ${TE.fr('P', 'k')} = ${TE.fr('4 600', '0,8')} = ${c('5 750 VA')}`) }),
+        fq.nombre('Calcule l\'intensité I du courant dans la ligne qui l\'alimente.', 'I =', 25, 'A', { calc: true, diag: v => TE.proche(v, 20) ? 'Tu as utilisé P au lieu de S : I = S / U.' : 'I = S / U = 5 750 / 230.', solution: calc(`I = ${TE.fr('S', 'U')} = ${TE.fr('5 750', '230')} = ${c('25 A')}`) }),
         fq.choix('Avec k = 1, on aurait I = 4 600 / 230 = 20 A. Le passage de k = 1 à k = 0,8 multiplie les pertes dans la ligne par :', [o('ok', '1,56'), o('a', '1,25'), o('b', '0,8'), o('c', '1')], 'ok',
           { indice: 'Intensité multipliée par 25 / 20 = 1,25. Et les pertes dépendent de I<sup>2</sup>.', solution: '(25 / 20)<sup>2</sup> = 1,25<sup>2</sup> ≈ 1,56 : les pertes augmentent de plus de 50 %.' }),
       ] },

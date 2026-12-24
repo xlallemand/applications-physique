@@ -62,10 +62,10 @@ function etape1(c) {
   c.aToi(carte, [
     { titre: 'Calculer E<sub>lib</sub>', enonce: `<p>${L(equation([esp(2, 1), esp(2, 1)], [esp(3, 2), neutron()]))} : Δm = −5,9 × 10<sup>−30</sup> kg. La valeur de c n'est pas donnée.</p>`, parties: [
       sci('Calcule l\'énergie libérée (2 chiffres significatifs, comme Δm).', 'E<sub>lib</sub> =', Math.abs(dm1) * C * C, 'J', v => diagE(v, dm1, C),
-        '<p class="ph-calc">E<sub>lib</sub> = 5,9 × 10<sup>−30</sup> × (3,00 × 10<sup>8</sup>)² ≈ 5,3 × 10<sup>−13</sup> J</p>', { cs: 2 })] },
+        '<p class="ph-calc">E<sub>lib</sub> = 5,9 × 10<sup>−30</sup> × (3,00 × 10<sup>8</sup>)² ≈ 5,3 × 10<sup>−13</sup> J</p>', { calc: true, cs: 2 })] },
     { enonce: `<p>Fission de l'uranium 235 : Δm = −3,3057 × 10<sup>−28</sup> kg ; c = 299 792 458 m·s<sup>−1</sup>.</p>`, parties: [
       sci('Calcule l\'énergie libérée (4 chiffres significatifs).', 'E<sub>lib</sub> =', Math.abs(dm2) * C_EXACT * C_EXACT, 'J', v => diagE(v, dm2, C_EXACT),
-        '<p class="ph-calc">E<sub>lib</sub> = 3,3057 × 10<sup>−28</sup> × 299 792 458² = 2,971 × 10<sup>−11</sup> J</p>', { cs: 4, rel: .003 })] },
+        '<p class="ph-calc">E<sub>lib</sub> = 3,3057 × 10<sup>−28</sup> × 299 792 458² = 2,971 × 10<sup>−11</sup> J</p>', { calc: true, cs: 4, rel: .003 })] },
   ]);
   return carte;
 }
@@ -85,11 +85,11 @@ function etape2(c) {
   const E1 = 5.3e-13, E2 = 2.971e-11;
   c.aToi(carte, [
     { titre: 'Des joules aux MeV', enonce: '<p>E = 5,3 × 10<sup>−13</sup> J.</p>', parties: [
-      nombre('Convertis en MeV (2 chiffres significatifs).', 'E =', E1 / MEV, 'MeV', v => diagMeV(v, E1), '<p class="ph-calc">E = 5,3 × 10<sup>−13</sup> / (1,60 × 10<sup>−13</sup>) ≈ 3,3 MeV</p>', { cs: 2 })] },
+      nombre('Convertis en MeV (2 chiffres significatifs).', 'E =', E1 / MEV, 'MeV', v => diagMeV(v, E1), '<p class="ph-calc">E = 5,3 × 10<sup>−13</sup> / (1,60 × 10<sup>−13</sup>) ≈ 3,3 MeV</p>', { calc: true, cs: 2 })] },
     { enonce: '<p>Fission d\'un noyau d\'uranium 235 : E = 2,971 × 10<sup>−11</sup> J.</p>', parties: [
-      nombre('Convertis en MeV (4 chiffres significatifs).', 'E =', E2 / MEV, 'MeV', v => diagMeV(v, E2), '<p class="ph-calc">E = 2,971 × 10<sup>−11</sup> / (1,60 × 10<sup>−13</sup>) = 185,7 MeV (185,4 MeV en passant par les eV)</p>', { rel: .005, cs: 4 })] },
+      nombre('Convertis en MeV (4 chiffres significatifs).', 'E =', E2 / MEV, 'MeV', v => diagMeV(v, E2), '<p class="ph-calc">E = 2,971 × 10<sup>−11</sup> / (1,60 × 10<sup>−13</sup>) = 185,7 MeV (185,4 MeV en passant par les eV)</p>', { calc: true, rel: .005, cs: 4 })] },
     { titre: 'Des MeV aux joules', enonce: '<p>La fusion d\'un noyau de deutérium et d\'un noyau de tritium libère 17,6 MeV.</p>', parties: [
-      sci('Convertis en joules.', 'E =', 17.6 * MEV, 'J', v => diagJ(v, 17.6), '<p class="ph-calc">E = 17,6 × 1,60 × 10<sup>−13</sup> = 2,82 × 10<sup>−12</sup> J</p>')] },
+      sci('Convertis en joules.', 'E =', 17.6 * MEV, 'J', v => diagJ(v, 17.6), '<p class="ph-calc">E = 17,6 × 1,60 × 10<sup>−13</sup> = 2,82 × 10<sup>−12</sup> J</p>', { calc: true })] },
   ]);
   return carte;
 }
@@ -111,8 +111,8 @@ function etape3(c) {
   c.aToi(carte, [
     { titre: 'À toi, en entier', enonce: `<p>${L(equation([esp(2, 1), esp(3, 2)], [helium(), esp(1, 1)]))}. La valeur de c n'est pas donnée.</p>`, parties: [
       versCours(partieDefaut(R, { q: 'a) Le défaut de masse : coefficients (Valider), puis Δm.', solution: '<p class="ph-calc">Δm = m(⁴He) + m(¹H) − m(²H) − m(³He) = −3,28 × 10<sup>−29</sup> kg</p>' })),
-      sci('b) L\'énergie libérée en joules.', 'E =', E, 'J', v => diagE(v, dm, C), '<p class="ph-calc">E = 3,28 × 10<sup>−29</sup> × (3,00 × 10<sup>8</sup>)² = 2,95 × 10<sup>−12</sup> J</p>'),
-      nombre('c) L\'énergie libérée en MeV (3 chiffres significatifs).', 'E =', E / MEV, 'MeV', v => diagMeV(v, E), '<p class="ph-calc">E = 2,952 × 10<sup>−12</sup> / (1,60 × 10<sup>−13</sup>) = 18,5 MeV</p>', { cs: 3 })] },
+      sci('b) L\'énergie libérée en joules.', 'E =', E, 'J', v => diagE(v, dm, C), '<p class="ph-calc">E = 3,28 × 10<sup>−29</sup> × (3,00 × 10<sup>8</sup>)² = 2,95 × 10<sup>−12</sup> J</p>', { calc: true }),
+      nombre('c) L\'énergie libérée en MeV (3 chiffres significatifs).', 'E =', E / MEV, 'MeV', v => diagMeV(v, E), '<p class="ph-calc">E = 2,952 × 10<sup>−12</sup> / (1,60 × 10<sup>−13</sup>) = 18,5 MeV</p>', { calc: true, cs: 3 })] },
   ]);
   return carte;
 }

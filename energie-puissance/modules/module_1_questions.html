@@ -58,13 +58,13 @@ const G1 = [
     const Pu = cas.u[0] * cas.fu, Pa = cas.a[0] * cas.fa, eta = Pu / Pa;
     const conversion = cas.fu !== 1 ? `P<sub>u</sub> = ${fmt(cas.u[0])} ${cas.u[1]} = ${fmt(Pu)} W` : `P<sub>a</sub> = ${fmt(cas.a[0])} ${cas.a[1]} = ${fmt(Pa)} W`;
     return { theme: 'Calculer un rendement', enonce: `<p>Un convertisseur reçoit P<sub>a</sub> = ${fmt(cas.a[0])} ${cas.a[1]} et fournit P<sub>u</sub> = ${fmt(cas.u[0])} ${cas.u[1]}.</p>`,
-      parties: [fq.nombre('Calcule son rendement (2 chiffres significatifs).', 'η =', eta, '', { rel: .02, signe: false, affiche: r2(eta), diag: v => diagEta(v, Pu, Pa, cas.u[0], cas.a[0]),
+      parties: [fq.nombre('Calcule son rendement (2 chiffres significatifs).', 'η =', eta, '', { calc: true, rel: .02, signe: false, affiche: r2(eta), diag: v => diagEta(v, Pu, Pa, cas.u[0], cas.a[0]),
         solution: calc(`${conversion}<br>η = ${fr(fmt(Pu) + ' W', fmt(Pa) + ' W')} ≈ ${c(r2(eta))}`) })] };
   },
   function energies() {
     const [Eu, Ea] = hasard([[1.2, 1.5], [36, 45], [0.9, 1.2], [5.4, 6], [27, 36]]);
     return { theme: 'Rendement et énergies', enonce: `<p>Pendant une heure de fonctionnement, un moteur reçoit ${fmt(Ea)} MJ d'énergie électrique et fournit ${fmt(Eu)} MJ d'énergie mécanique.</p>`,
-      parties: [fq.nombre('Calcule son rendement, en pourcentage.', 'η =', 100 * Eu / Ea, '%', { rel: .01, signe: false, affiche: fmt(r3(100 * Eu / Ea)),
+      parties: [fq.nombre('Calcule son rendement, en pourcentage.', 'η =', 100 * Eu / Ea, '%', { calc: true, rel: .01, signe: false, affiche: fmt(r3(100 * Eu / Ea)),
         diag: v => proche(v, Eu / Ea, .02) ? 'C\'est l\'écriture décimale : multiplie par 100 pour l\'avoir en %.' : proche(v, 100 * Ea / Eu, .02) ? 'Rapport inversé : η = E<sub>u</sub> / E<sub>a</sub> (un rendement ne dépasse pas 100 %).' : 'η = E<sub>u</sub> / E<sub>a</sub>, puis × 100.',
         solution: calc(`η = ${fr('E<sub>u</sub>', 'E<sub>a</sub>')} = ${fr(fmt(Eu) + ' MJ', fmt(Ea) + ' MJ')} = ${fmt(r3(Eu / Ea))} = ${c(fmt(r3(100 * Eu / Ea)) + ' %')}`) })] };
   },
@@ -87,14 +87,14 @@ const G2 = [
   function puissanceApportee() {
     const [eta, Pu, u] = hasard([[.13, 500, 'W'], [.42, 54, 'mW'], [.6, 5.2, 'kW'], [.8, 36, 'W'], [.25, 15, 'W'], [.9, 4.5, 'kW']]);
     return { theme: 'Calculer une puissance apportée', enonce: `<p>Un appareil de rendement η = ${fmt(eta)} fournit une puissance utile P<sub>u</sub> = ${fmt(Pu)} ${u}.</p>`,
-      parties: [fq.nombre(`Calcule la puissance qu'il reçoit, en ${u}.`, 'P<sub>a</sub> =', Pu / eta, u, { cs2: true, rel: .01, signe: false, affiche: fmt(r3(Pu / eta)), diag: v => diagPa(v, eta, Pu),
+      parties: [fq.nombre(`Calcule la puissance qu'il reçoit, en ${u}.`, 'P<sub>a</sub> =', Pu / eta, u, { calc: true, cs2: true, rel: .01, signe: false, affiche: fmt(r3(Pu / eta)), diag: v => diagPa(v, eta, Pu),
         solution: calc(`η = ${fr('P<sub>u</sub>', 'P<sub>a</sub>')} donc P<sub>a</sub> = ${fr('P<sub>u</sub>', 'η')}<br>P<sub>a</sub> = ${fr(fmt(Pu) + ' ' + u, fmt(eta))} ≈ ${c(fmt(r3(Pu / eta)) + ' ' + u)}`) })] };
   },
   function pourcentage() {
     const [pc, Pu] = hasard([[80, 400], [75, 600], [40, 20], [90, 1800], [25, 50]]);
     const eta = pc / 100;
     return { theme: 'Rendement en pourcentage', enonce: `<p>Le rendement d'un moteur est de ${pc} %. Il fournit une puissance mécanique de ${fmt(Pu)} W.</p>`,
-      parties: [fq.nombre('Quelle puissance électrique reçoit-il ?', 'P<sub>a</sub> =', Pu / eta, 'W', { rel: .01, signe: false,
+      parties: [fq.nombre('Quelle puissance électrique reçoit-il ?', 'P<sub>a</sub> =', Pu / eta, 'W', { calc: true, rel: .01, signe: false,
         diag: v => proche(v, Pu / pc, .02) ? `Écris d'abord η en écriture décimale : ${pc} % = ${fmt(eta)}.` : proche(v, Pu * pc, .02) || proche(v, Pu * eta, .02) ? diagPa(Pu * eta, eta, Pu) : 'P<sub>a</sub> = P<sub>u</sub> / η, avec η en écriture décimale.',
         solution: calc(`η = ${pc} % = ${fmt(eta)}<br>P<sub>a</sub> = ${fr('P<sub>u</sub>', 'η')} = ${fr(fmt(Pu) + ' W', fmt(eta))} = ${c(fmt(r3(Pu / eta)) + ' W')}`) })] };
   },
@@ -175,7 +175,7 @@ const G4 = [
         fq.nombre('a. Quelle énergie est perdue sous forme thermique ?', 'E<sub>perdue</sub> =', Ep, 'J', { rel: .01, signe: false,
           diag: v => proche(v, Ea + Eu) ? 'L\'énergie apportée se partage entre énergie utile et énergie perdue : soustrais.' : 'E<sub>perdue</sub> = E<sub>a</sub> − E<sub>u</sub>.',
           solution: calc(`E<sub>perdue</sub> = E<sub>a</sub> − E<sub>u</sub> = ${fmt(Ea)} − ${fmt(Eu)} = ${c(fmt(Ep) + ' J')}`) }),
-        fq.nombre('b. Calcule le rendement de l\'appareil (2 chiffres significatifs).', 'η =', Eu / Ea, '', { rel: .02, signe: false, affiche: r2(Eu / Ea),
+        fq.nombre('b. Calcule le rendement de l\'appareil (2 chiffres significatifs).', 'η =', Eu / Ea, '', { calc: true, rel: .02, signe: false, affiche: r2(Eu / Ea),
           diag: v => proche(v, Ep / Ea, .02) ? 'Tu as utilisé l\'énergie perdue. Le rendement compare l\'énergie <b>utile</b> à l\'énergie apportée.' : proche(v, Ea / Eu, .02) ? 'Rapport inversé : η = E<sub>u</sub> / E<sub>a</sub>.' : 'η = E<sub>u</sub> / E<sub>a</sub>.',
           solution: calc(`η = ${fr('E<sub>u</sub>', 'E<sub>a</sub>')} = ${fr(fmt(Eu) + ' J', fmt(Ea) + ' J')} ≈ ${c(r2(Eu / Ea))}`) }),
       ] };

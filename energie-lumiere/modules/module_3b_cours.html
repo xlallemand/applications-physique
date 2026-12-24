@@ -65,15 +65,15 @@ function etape1(c_) {
       ${calc(`E = ${fr('h × c', 'λ')} = ${fr(HV + ' × ' + CV, '650 × 10<sup>−9</sup>')} ≈ ${c('3,06 × 10<sup>−19</sup> J')}`)}`)}`);
   c_.aToi(carte, [
     { titre: 'Avec la fréquence', enonce: '<p>Une lumière a une fréquence f = 5,0 × 10<sup>14</sup> Hz.</p>',
-      parties: [{ type: 'sci', q: 'Calcule l\'énergie d\'un de ses photons.', label: 'E =', valeur: H * 5e14, unite: 'J', cs: 2, rel: .02,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule l\'énergie d\'un de ses photons.', label: 'E =', valeur: H * 5e14, unite: 'J', cs: 2, rel: .02,
         diag: v => (pr(v, 5e14) ? 'Multiplie par la constante de Planck h.' : pr(v, H / 5e14) || pr(v, 5e14 / H) ? 'On <b>multiplie</b> : E = h × f.' : `E = ${HV} × 5,0 × 10<sup>14</sup>.`),
         solution: calc(`E = h × f = ${HV} × 5,0 × 10<sup>14</sup> ≈ ${c('3,3 × 10<sup>−19</sup> J')}`) }] },
     { titre: 'Avec la longueur d\'onde', enonce: '<p>Une lumière violette a une longueur d\'onde λ = 400 nm.</p>',
-      parties: [{ type: 'sci', q: 'Calcule l\'énergie d\'un de ses photons (3 chiffres significatifs).', label: 'E =', valeur: H * C / 400e-9, unite: 'J', cs: 3, rel: .01,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule l\'énergie d\'un de ses photons (3 chiffres significatifs).', label: 'E =', valeur: H * C / 400e-9, unite: 'J', cs: 3, rel: .01,
         diag: v => (pr(v, H * C / 400) ? 'Convertis λ en mètres : 400 nm = 400 × 10<sup>−9</sup> m.' : pr(v, H * 400e-9 / C) || pr(v, 400e-9 / (H * C)) ? 'E = h × c / λ : λ est au dénominateur.' : pr(v, C / 400e-9) ? 'Ça, c\'est la fréquence : multiplie-la par h.' : `E = ${HV} × ${CV} / (400 × 10<sup>−9</sup>).`),
         solution: calc(`E = ${fr('h × c', 'λ')} = ${fr(HV + ' × ' + CV, '400 × 10<sup>−9</sup>')} ≈ ${c('4,97 × 10<sup>−19</sup> J')}`) }] },
     { titre: 'Retrouver la fréquence', enonce: '<p>Un photon infrarouge a une énergie E = 6,63 × 10<sup>−20</sup> J.</p>',
-      parties: [{ type: 'sci', q: 'Calcule la fréquence de l\'onde.', label: 'f =', valeur: 6.63e-20 / H, unite: 'Hz', cs: 2, rel: .02,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule la fréquence de l\'onde.', label: 'f =', valeur: 6.63e-20 / H, unite: 'Hz', cs: 2, rel: .02,
         diag: v => (pr(v, 6.63e-20 * H) ? 'De E = h × f, on tire f = E / h : on <b>divise</b>.' : pr(v, H / 6.63e-20) ? 'C\'est f = E / h (pas h / E).' : `f = 6,63 × 10<sup>−20</sup> / ${HV}.`),
         solution: calc(`f = ${fr('E', 'h')} = ${fr('6,63 × 10<sup>−20</sup>', HV)} = ${c('1,0 × 10<sup>14</sup> Hz')}`) }] },
   ]);
@@ -92,11 +92,11 @@ function etape2(c_) {
       ${calc(`3,06 × 10<sup>−19</sup> J = ${fr('3,06 × 10<sup>−19</sup>', '1,602 × 10<sup>−19</sup>')} eV ≈ ${c('1,91 eV')}`)}`)}`);
   c_.aToi(carte, [
     { titre: 'eV → J',
-      parties: [{ type: 'sci', q: 'Convertis 3,0 eV en joules.', label: 'E =', valeur: 3 * EV, unite: 'J', cs: 3, rel: .01,
+      parties: [{ type: 'sci', calc: true, q: 'Convertis 3,0 eV en joules.', label: 'E =', valeur: 3 * EV, unite: 'J', cs: 3, rel: .01,
         diag: v => (pr(v, 3 / EV) ? 'eV → J : on <b>multiplie</b> par 1,602 × 10<sup>−19</sup>.' : pr(v, 3 * 1.602) ? 'N\'oublie pas 10<sup>−19</sup>.' : '3,0 × 1,602 × 10<sup>−19</sup>.'),
         solution: calc(`3,0 eV = 3,0 × 1,602 × 10<sup>−19</sup> J ≈ ${c('4,81 × 10<sup>−19</sup> J')}`) }] },
     { titre: 'J → eV',
-      parties: [{ type: 'nombre', q: 'Convertis 8,0 × 10<sup>−19</sup> J en électronvolts (2 chiffres significatifs).', label: 'E =', valeur: 8e-19 / EV, unite: 'eV', signe: false, rel: .01, affiche: '5,0',
+      parties: [{ type: 'nombre', calc: true, q: 'Convertis 8,0 × 10<sup>−19</sup> J en électronvolts (2 chiffres significatifs).', label: 'E =', valeur: 8e-19 / EV, unite: 'eV', signe: false, rel: .01, affiche: '5,0',
         diag: v => (pr(v, 8e-19 * EV) ? 'J → eV : on <b>divise</b> par 1,602 × 10<sup>−19</sup>.' : 'E = 8,0 × 10<sup>−19</sup> / 1,602 × 10<sup>−19</sup>.'),
         solution: calc(`E = ${fr('8,0 × 10<sup>−19</sup>', '1,602 × 10<sup>−19</sup>')} ≈ ${c('5,0 eV')}`) }] },
   ]);
@@ -148,10 +148,10 @@ function etape4(c_) {
       parties: [{ type: 'nombre', q: 'Quelle énergie perd l\'électron, en eV ?', label: 'ΔE =', valeur: dE, unite: 'eV', signe: false, tol: .01,
           diag: v => (pr(v, 17) ? 'C\'est la <b>différence</b> : −3,40 − (−13,6) = −3,40 + 13,6.' : pr(v, -10.2) ? 'Une énergie perdue s\'écrit positive : ΔE = E<sub>2</sub> − E<sub>1</sub>.' : 'ΔE = E<sub>2</sub> − E<sub>1</sub> = −3,40 − (−13,6).'),
           solution: calc(`ΔE = −3,40 − (−13,6) = ${c('10,2 eV')}`) },
-        { type: 'sci', q: 'Convertis-la en joules.', label: 'ΔE =', valeur: J, unite: 'J', cs: 3, rel: .01,
+        { type: 'sci', calc: true, q: 'Convertis-la en joules.', label: 'ΔE =', valeur: J, unite: 'J', cs: 3, rel: .01,
           diag: v => (pr(v, dE / EV) ? 'eV → J : on multiplie par 1,602 × 10<sup>−19</sup>.' : '10,2 × 1,602 × 10<sup>−19</sup>.'),
           solution: calc(`ΔE = 10,2 × 1,602 × 10<sup>−19</sup> ≈ ${c('1,63 × 10<sup>−18</sup> J')}`) },
-        { type: 'sci', q: 'Calcule la longueur d\'onde du photon émis.', label: 'λ =', valeur: lam, unite: 'm', cs: 3, rel: .015,
+        { type: 'sci', calc: true, q: 'Calcule la longueur d\'onde du photon émis.', label: 'λ =', valeur: lam, unite: 'm', cs: 3, rel: .015,
           diag: v => (pr(v, J / (H * C)) ? 'λ = h × c / ΔE : ΔE est au dénominateur.' : pr(v, H * C / dE) ? 'Utilise ΔE en <b>joules</b>.' : pr(v, J / H) ? 'Ça, c\'est la fréquence f = ΔE / h ; λ = c / f.' : `λ = ${HV} × ${CV} / 1,63 × 10<sup>−18</sup>.`),
           solution: calc(`λ = ${fr('h × c', 'ΔE')} = ${fr(HV + ' × ' + CV, '1,63 × 10<sup>−18</sup>')} ≈ ${c('1,22 × 10<sup>−7</sup> m')}`) },
         { type: 'choix', q: 'À quel domaine appartient ce photon ?', options: optionsDomaine(), bonne: 'UV', melanger: false,

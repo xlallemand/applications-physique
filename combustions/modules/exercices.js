@@ -181,7 +181,7 @@
   // (tol : 1,1 mol pour 1,148 mol, l'arrondi à 2 chiffres de la correction, doit être accepté)
   function nFe(q, label, mg, Mm, cs, conv, corr, opts) {
     const v = mg / Mm, diag = diagN(mg, Mm, conv);
-    opts = Object.assign({ tol: .05 }, opts);
+    opts = Object.assign({ tol: .05, calc: true }, opts);
     const p = v < 0.1 || v >= 1000 ? sci(q, label, v, 'mol', corr, Object.assign({ cs, diag }, opts)) : valeur(q, label, v, 'mol', U_N, corr, Object.assign({ diag }, opts));
     return p;
   }
@@ -198,7 +198,7 @@
         { indices: { une: 'Chaque élément n\'est compté qu\'une fois : il faut multiplier par le nombre d\'atomes (6 C, 12 H, 6 O).', nb: 'Cette somme compte les atomes ; il faut additionner leurs masses molaires.' } }),
         valeur('b. Calcule la masse molaire du glucose.', `${Mf('C6H12O6')} =`, 180, 'gmol', U_MM,
           calc(`${Mf('C6H12O6')} = 6 × M(C) + 12 × M(H) + 6 × M(O) = 6 × 12 + 12 × 1 + 6 × 16 = ${c('180 g/mol')}`),
-          { tol: 0, diag: diagMM(29, 24) }),
+          { calc: true, tol: 0, diag: diagMM(29, 24) }),
       ] },
 
     /* ============================ EXERCICE 2 ============================ */
@@ -223,7 +223,7 @@
         valeur(`1. e) m = 2,1 g de méthane. Calcule d'abord la masse molaire du méthane.`, `${Mf('CH4')} =`, 16, 'gmol', U_MM,
           calc(`${Mf('CH4')} = M(C) + 4 × M(H) = 12 + 4 × 1 = ${c('16 g/mol')}`), { tol: 0, diag: diagMM(13, 5) }),
         valeur('Puis la quantité de matière de méthane.', `${n('CH4')} =`, 2.1 / 16, 'mol', U_N,
-          calc(`${n('CH4')} = ${frac(m('CH4'), Mf('CH4'))} = ${frac('2,1 g', '16 g/mol')} = ${c('0,13 mol')}`), { diag: diagN(2.1, 16) }),
+          calc(`${n('CH4')} = ${frac(m('CH4'), Mf('CH4'))} = ${frac('2,1 g', '16 g/mol')} = ${c('0,13 mol')}`), { calc: true, diag: diagN(2.1, 16) }),
         valeur('1. f) V = 2,0 mL d\'éthanol, ρ = 0,79 g/mL. Calcule d\'abord la masse d\'éthanol.', 'm<sub>éthanol</sub> =', 1.58, 'g', U_M,
           `<p>La <b>masse volumique</b> ρ est la masse d'un millilitre : ρ = 0,79 g/mL signifie que 1 mL d'éthanol a une masse de 0,79 g. La masse est proportionnelle au volume :</p>
           ${calc(`ρ = ${frac('m', 'V')} donc m = ρ × V`)}${calc(`m<sub>éthanol</sub> = 0,79 g/mL × 2,0 mL = ${c('1,58 g')}`)}`,
@@ -232,13 +232,13 @@
           calc(`${Mf('C2H6O')} = 2 × 12 + 6 × 1 + 16 = ${c('46 g/mol')}`), { tol: 0, diag: diagMM(29, 9) }),
         sci('Puis la quantité de matière d\'éthanol.', 'n<sub>éthanol</sub> =', 1.58 / 46, 'mol',
           calc(`n<sub>éthanol</sub> = ${frac('m<sub>éthanol</sub>', 'M<sub>éthanol</sub>')} = ${frac('1,58 g', '46 g/mol')} = ${c(p10('3,4', '−2') + ' mol')}`),
-          { diag: v => diagN(1.58, 46)(v) || (egal(v, 2 / 46) ? 'Tu as utilisé le volume (2,0 mL) à la place de la masse : n = m / M, avec la masse m = 1,58 g.' : '') }),
+          { calc: true, diag: v => diagN(1.58, 46)(v) || (egal(v, 2 / 46) ? 'Tu as utilisé le volume (2,0 mL) à la place de la masse : n = m / M, avec la masse m = 1,58 g.' : '') }),
         valeur('1. g) V = 2,0 mL d\'eau. Quelle est la masse de cette eau ?', 'm<sub>eau</sub> =', 2, 'g', U_M,
           `<p>La masse volumique de l'eau est 1 g/mL (1 kg/L) : 1 mL d'eau a une masse de 1 g.</p>${calc(`m<sub>eau</sub> = ρ × V = 1 g/mL × 2,0 mL = ${c('2,0 g')}`)}`,
           { indice: 'La masse volumique de l\'eau vaut ρ = 1 g/mL : 1 mL d\'eau a une masse de 1 g.' }),
         sci('Puis la quantité de matière d\'eau.', 'n<sub>eau</sub> =', 2 / 18, 'mol',
           calc(`n<sub>eau</sub> = ${frac('m<sub>eau</sub>', 'M<sub>eau</sub>')} = ${frac('2,0 g', '2 × 1 + 16 g/mol')} = ${frac('2,0', '18')} = ${c(p10('1,1', '−1') + ' mol')}`),
-          { diag: diagN(2, 18) }),
+          { calc: true, diag: diagN(2, 18) }),
         valeur('2. Calcule la masse molaire de l\'eau.', `${Mf('H2O')} =`, 18, 'gmol', U_MM,
           calc(`${Mf('H2O')} = 2 × M(H) + M(O) = 2 + 16 = ${c('18 g/mol')}`), { tol: 0, diag: diagMM(17, 3) }),
         valeur('Quelle masse d\'eau faut-il prélever pour en avoir 10 moles ?', `${m('H2O')} =`, 180, 'g', U_M,
@@ -246,10 +246,10 @@
           { diag: v => (egal(v, 10 / 18) ? 'Tu as divisé n par M. Pour retrouver la masse, on <b>multiplie</b> : m = n × M.' : 'm = n × M, avec n en mol et M en g/mol.') }),
         valeur(`3. Calcule la masse molaire de l'hydroxyde de cuivre ${fH('Cu(OH)2')}.`, `${Mf('Cu(OH)2')} =`, 97.5, 'gmol', U_MM,
           calc(`${Mf('Cu(OH)2')} = M(Cu) + 2 × (M(O) + M(H)) = 63,5 + 2 × (16 + 1) = ${c('97,5 g/mol')}`),
-          { tol: .001, diag: v => (egal(v, 80.5, .001) ? 'Les parenthèses : (OH)<sub>2</sub> contient 2 atomes O <b>et</b> 2 atomes H. Multiplie M(O) + M(H) par 2.' : egal(v, 81.5, .001) ? 'Le 2 multiplie tout le groupe OH : 2 atomes O et 2 atomes H.' : '') }),
+          { calc: true, tol: .001, diag: v => (egal(v, 80.5, .001) ? 'Les parenthèses : (OH)<sub>2</sub> contient 2 atomes O <b>et</b> 2 atomes H. Multiplie M(O) + M(H) par 2.' : egal(v, 81.5, .001) ? 'Le 2 multiplie tout le groupe OH : 2 atomes O et 2 atomes H.' : '') }),
         valeur(`Quelle est la masse de ${p10('3,0', '−2')} mol d'hydroxyde de cuivre ?`, `${m('Cu(OH)2')} =`, 3e-2 * 97.5, 'g', U_M,
           calc(`${m('Cu(OH)2')} = ${n('Cu(OH)2')} × ${Mf('Cu(OH)2')} = ${p10('3,0', '−2')} mol × 97,5 g/mol = ${c('2,9 g')}`),
-          { diag: v => (egal(v, 3e-2 / 97.5) ? 'Tu as divisé n par M. Pour retrouver la masse, on <b>multiplie</b> : m = n × M.' : 'm = n × M, avec n en mol et M en g/mol.') }),
+          { calc: true, diag: v => (egal(v, 3e-2 / 97.5) ? 'Tu as divisé n par M. Pour retrouver la masse, on <b>multiplie</b> : m = n × M.' : 'm = n × M, avec n en mol et M en g/mol.') }),
       ] },
 
     /* ============================ EXERCICE 3 ============================ */
@@ -268,16 +268,16 @@
         valeur('2. Calcule d\'abord la masse molaire du pentane.', `${Mf('C5H12')} =`, 72, 'gmol', U_MM,
           calc(`${Mf('C5H12')} = 5 × 12 + 12 × 1 = ${c('72 g/mol')}`), { tol: 0, diag: diagMM(13, 17) }),
         sci('Puis la quantité de matière de pentane qui a brûlé.', `${n('C5H12')} =`, 5.3 / 72, 'mol',
-          calc(`${n('C5H12')} = ${frac(m('C5H12'), Mf('C5H12'))} = ${frac('5,3 g', '72 g/mol')} = ${c(p10('7,4', '−2') + ' mol')}`), { diag: diagN(5.3, 72) }),
+          calc(`${n('C5H12')} = ${frac(m('C5H12'), Mf('C5H12'))} = ${frac('5,3 g', '72 g/mol')} = ${c(p10('7,4', '−2') + ' mol')}`), { calc: true, diag: diagN(5.3, 72) }),
         valeur('3. Quelle quantité de dioxyde de carbone est formée ?', `${n('CO2')} =`, 5 * 5.3 / 72, 'mol', U_N,
           `<p>D'après l'équation : ${frac(n('CO2'), 5)} = ${frac(n('C5H12'), 1)}, donc</p>${calc(`${n('CO2')} = 5 × ${n('C5H12')} = 5 × ${p10('7,4', '−2')} = ${c('0,37 mol')}`)}`,
-          { diag: v => (egal(v, 5.3 / 72) ? `Une molécule de pentane donne 5 molécules de CO<sub>2</sub> : multiplie par 5.` : egal(v, 5.3 / 72 / 5) ? 'Il se forme 5 fois <b>plus</b> de CO<sub>2</sub> que de pentane consommé : multiplie par 5.' : '') }),
+          { calc: true, diag: v => (egal(v, 5.3 / 72) ? `Une molécule de pentane donne 5 molécules de CO<sub>2</sub> : multiplie par 5.` : egal(v, 5.3 / 72 / 5) ? 'Il se forme 5 fois <b>plus</b> de CO<sub>2</sub> que de pentane consommé : multiplie par 5.' : '') }),
         valeur('Calcule la masse de dioxyde de carbone émis.', `${m('CO2')} =`, 5 * 5.3 / 72 * 44, 'g', U_M,
           calc(`${m('CO2')} = ${n('CO2')} × ${Mf('CO2')} = 0,37 mol × (12 + 2 × 16) g/mol = 0,37 × 44 = ${c('16 g')}`) + '<p>Soit 16 g de dioxyde de carbone émis (2 chiffres significatifs, comme les données).</p>',
-          { diag: v => (egal(v, 5.3) ? 'La masse de CO<sub>2</sub> n\'est pas égale à la masse de pentane : m = n × M(CO<sub>2</sub>).' : 'm = n × M, avec M(CO<sub>2</sub>) = 12 + 2 × 16 = 44 g/mol.') }),
+          { calc: true, diag: v => (egal(v, 5.3) ? 'La masse de CO<sub>2</sub> n\'est pas égale à la masse de pentane : m = n × M(CO<sub>2</sub>).' : 'm = n × M, avec M(CO<sub>2</sub>) = 12 + 2 × 16 = 44 g/mol.') }),
         valeur('4. Calcule l\'énergie libérée par cette combustion.', 'E =', 48.6 * 5.3e-3, 'MJ', U_E,
           `<p>Le pouvoir calorifique est en MJ/kg : la masse doit être en kg, 5,3 g = ${p10('5,3', '−3')} kg.</p>${calc(`E = PC × m = 48,6 MJ/kg × ${p10('5,3', '−3')} kg = ${c('0,26 MJ')}`)}`,
-          { diag: v => (egal(v, 48.6 * 5.3) ? 'Le pouvoir calorifique est donné par <b>kilogramme</b> : convertis 5,3 g en kg.' : egal(v, 48.6 / 5.3e-3) ? 'E = PC × m : on multiplie le pouvoir calorifique par la masse (en kg).' : '') }),
+          { calc: true, diag: v => (egal(v, 48.6 * 5.3) ? 'Le pouvoir calorifique est donné par <b>kilogramme</b> : convertis 5,3 g en kg.' : egal(v, 48.6 / 5.3e-3) ? 'E = PC × m : on multiplie le pouvoir calorifique par la masse (en kg).' : '') }),
       ] },
 
     /* ============================ EXERCICE 4 ============================ */
@@ -287,28 +287,28 @@
         <p class="er-contexte"><b>2.</b> Calculer l'énergie libérée par la combustion complète de : a) 12 mol de propane ${fH('C3H8')} ; b) 15 mmol de méthane ${fH('CH4')} ; c) 25 kmol d'essence ${fH('C8H18')}.</p>`,
       parties: [
         valeur('1. a) 2,50 kg de propane.', 'E =', 2.5 * 45.8, 'MJ', U_E, calc(`E = PC × m = 45,8 MJ/kg × 2,5 kg = ${c('114,5 MJ')}`),
-          { diag: v => (egal(v, 45.8 / 2.5) ? 'E = PC × m : on <b>multiplie</b> le pouvoir calorifique par la masse.' : 'Lis le pouvoir calorifique du propane dans le tableau, puis E = PC × m.') }),
+          { calc: true, diag: v => (egal(v, 45.8 / 2.5) ? 'E = PC × m : on <b>multiplie</b> le pouvoir calorifique par la masse.' : 'Lis le pouvoir calorifique du propane dans le tableau, puis E = PC × m.') }),
         valeur('1. b) 100 g d\'éthanol.', 'E =', 0.1 * 28.8, 'MJ', U_E,
           `<p>100 g = ${p10('100', '−3')} kg = 0,100 kg.</p>${calc(`E = PC × m = 28,8 MJ/kg × 0,100 kg = ${c('2,88 MJ')}`)}`,
           { diag: v => (egal(v, 2880) ? 'Le pouvoir calorifique est en MJ/<b>kg</b> : convertis 100 g en kg.' : '') }),
         sci('1. c) 6,0 tonnes de charbon.', 'E =', 6e3 * 33.3, 'MJ',
           `<p>6,0 t = ${p10('6,0', '3')} kg.</p>${calc(`E = PC × m = 33,3 MJ/kg × ${p10('6,0', '3')} kg = ${c(p10('2,0', '5') + ' MJ')}`)}`,
-          { diag: v => (egal(v, 6 * 33.3) ? 'Convertis les tonnes en kg : 1 t = 1 000 kg.' : egal(v, 6e6 * 33.3) ? 'Le pouvoir calorifique est par <b>kg</b> : 6,0 t = 6,0 × 10<sup>3</sup> kg (pas en g).' : '') }),
+          { calc: true, diag: v => (egal(v, 6 * 33.3) ? 'Convertis les tonnes en kg : 1 t = 1 000 kg.' : egal(v, 6e6 * 33.3) ? 'Le pouvoir calorifique est par <b>kg</b> : 6,0 t = 6,0 × 10<sup>3</sup> kg (pas en g).' : '') }),
         valeur('2. a) 12 mol de propane : calcule d\'abord la masse de propane.', `${m('C3H8')} =`, 12 * 44, 'g', U_M,
           calc(`${m('C3H8')} = n × M = 12 mol × (3 × 12 + 8) g/mol = 12 × 44 = ${c('528 g')}`),
-          { diag: v => (egal(v, 12 / 44) ? 'Tu as divisé n par M : m = n × M.' : 'm = n × M, avec M(C<sub>3</sub>H<sub>8</sub>) = 3 × 12 + 8 × 1 = 44 g/mol.') }),
+          { calc: true, diag: v => (egal(v, 12 / 44) ? 'Tu as divisé n par M : m = n × M.' : 'm = n × M, avec M(C<sub>3</sub>H<sub>8</sub>) = 3 × 12 + 8 × 1 = 44 g/mol.') }),
         valeur('Puis l\'énergie libérée.', 'E =', 0.528 * 45.8, 'MJ', U_E, calc(`E = m × PC = ${p10('528', '−3')} kg × 45,8 MJ/kg = ${c('24,2 MJ')}`),
-          { diag: v => (egal(v, 528 * 45.8) ? 'Convertis la masse en kg : 528 g = 0,528 kg.' : egal(v, 12 * 45.8) ? 'Le pouvoir calorifique est par kg, pas par mole : utilise la masse (en kg).' : '') }),
+          { calc: true, diag: v => (egal(v, 528 * 45.8) ? 'Convertis la masse en kg : 528 g = 0,528 kg.' : egal(v, 12 * 45.8) ? 'Le pouvoir calorifique est par kg, pas par mole : utilise la masse (en kg).' : '') }),
         valeur('2. b) 15 mmol de méthane : calcule d\'abord la masse de méthane.', `${m('CH4')} =`, 15e-3 * 16, 'g', U_M,
           `<p>15 mmol = ${p10('15', '−3')} mol.</p>${calc(`${m('CH4')} = n × M = ${p10('15', '−3')} mol × (12 + 4) g/mol = ${c('0,24 g')}`)}`,
-          { diag: v => (egal(v, 15 * 16) ? '15 mmol = 15 × 10<sup>−3</sup> mol (1 mmol = 10<sup>−3</sup> mol).' : '') }),
+          { calc: true, diag: v => (egal(v, 15 * 16) ? '15 mmol = 15 × 10<sup>−3</sup> mol (1 mmol = 10<sup>−3</sup> mol).' : '') }),
         sci('Puis l\'énergie libérée.', 'E =', 0.24e-3 * 50.1, 'MJ', calc(`E = m × PC = 0,24 × 10<sup>−3</sup> kg × 50,1 MJ/kg = ${c(p10('1,2', '−2') + ' MJ')}`),
-          { diag: v => (egal(v, 0.24 * 50.1) ? 'Convertis la masse en kg : 0,24 g = 0,24 × 10<sup>−3</sup> kg.' : '') }),
+          { calc: true, diag: v => (egal(v, 0.24 * 50.1) ? 'Convertis la masse en kg : 0,24 g = 0,24 × 10<sup>−3</sup> kg.' : '') }),
         sci('2. c) 25 kmol d\'essence : calcule d\'abord la masse d\'essence.', `${m('C8H18')} =`, 25e3 * 114 / 1e3, 'kg',
           `<p>25 kmol = ${p10('25', '3')} mol et M(C<sub>8</sub>H<sub>18</sub>) = 8 × 12 + 18 = 114 g/mol.</p>${calc(`${m('C8H18')} = n × M = ${p10('25', '3')} × 114 = ${p10('2,85', '6')} g = ${c(p10('2,85', '3') + ' kg')}`)}`,
-          { cs: 3, diag: v => (egal(v, 25e3 * 114) ? 'Ce résultat est en grammes : convertis en kg (÷ 1 000).' : egal(v, 25 * 114 / 1e3) ? '25 kmol = 25 × 10<sup>3</sup> mol (1 kmol = 1 000 mol).' : '') }),
+          { calc: true, cs: 3, diag: v => (egal(v, 25e3 * 114) ? 'Ce résultat est en grammes : convertis en kg (÷ 1 000).' : egal(v, 25 * 114 / 1e3) ? '25 kmol = 25 × 10<sup>3</sup> mol (1 kmol = 1 000 mol).' : '') }),
         sci('Puis l\'énergie libérée.', 'E =', 2850 * 42.5, 'MJ', calc(`E = m × PC = ${p10('2,85', '3')} kg × 42,5 MJ/kg = ${c(p10('1,21', '5') + ' MJ')}`),
-          { cs: 3, diag: v => (egal(v, 2.85e6 * 42.5) ? 'Utilise la masse en kg : 2,85 × 10<sup>3</sup> kg.' : '') }),
+          { calc: true, cs: 3, diag: v => (egal(v, 2.85e6 * 42.5) ? 'Utilise la masse en kg : 2,85 × 10<sup>3</sup> kg.' : '') }),
       ] },
 
     /* ============================ EXERCICE 16 p. 178 ============================ */
@@ -328,13 +328,13 @@
           '<p>On part de la masse de propane (200 g) pour calculer n(C<sub>3</sub>H<sub>8</sub>) puis n(CO<sub>2</sub>). Avec l\'énergie libérée (9,16 MJ), on cherche le pouvoir calorifique.</p>'),
         equilibrer('C3H8', 'b) Écris l\'équation de combustion du propane : équilibre-la.', `<p class="co-eq">${equation('C3H8')}</p>`),
         valeur('c) Calcule la quantité de matière de propane ayant réagi.', `${n('C3H8')} =`, 200 / 44, 'mol', U_N,
-          calc(`${n('C3H8')} = ${frac(m('C3H8'), Mf('C3H8'))} = ${frac('200 g', '(3 × 12 + 8) g/mol')} = ${frac('200', '44')} = ${c('4,55 mol')}`), { diag: diagN(200, 44) }),
+          calc(`${n('C3H8')} = ${frac(m('C3H8'), Mf('C3H8'))} = ${frac('200 g', '(3 × 12 + 8) g/mol')} = ${frac('200', '44')} = ${c('4,55 mol')}`), { calc: true, diag: diagN(200, 44) }),
         valeur('d) Déduis-en la quantité de matière de dioxyde de carbone formé.', `${n('CO2')} =`, 3 * 200 / 44, 'mol', U_N,
           `<p>D'après la réaction : ${frac(n('CO2'), 3)} = ${frac(n('C3H8'), 1)}, donc</p>${calc(`${n('CO2')} = 3 × ${n('C3H8')} = 3 × 4,55 = ${c('13,6 mol')}`)}`,
-          { diag: v => (egal(v, 200 / 44) ? 'Une molécule de propane donne 3 molécules de CO<sub>2</sub> : multiplie par 3.' : egal(v, 200 / 44 / 3) ? 'Il se forme 3 fois <b>plus</b> de CO<sub>2</sub> que de propane consommé.' : '') }),
+          { calc: true, diag: v => (egal(v, 200 / 44) ? 'Une molécule de propane donne 3 molécules de CO<sub>2</sub> : multiplie par 3.' : egal(v, 200 / 44 / 3) ? 'Il se forme 3 fois <b>plus</b> de CO<sub>2</sub> que de propane consommé.' : '') }),
         valeur('e) Détermine le pouvoir calorifique du propane.', 'PC =', 9.16 / 0.2, 'MJkg', ['MJkg', 'MJ', 'kg'],
           `${calc('E = PC × m<sub>propane</sub> donc PC = ' + frac('E', 'm<sub>propane</sub>'))}${calc(`PC = ${frac('9,16 MJ', '200 × 10<sup>−3</sup> kg')} = ${c('45,8 MJ/kg')}`)}`,
-          { diag: v => (egal(v, 9.16 / 200) ? 'Le pouvoir calorifique est en MJ par <b>kg</b> : convertis 200 g en kg.' : egal(v, 9.16 * 0.2) ? 'E = PC × m, donc PC = E / m : on divise l\'énergie par la masse.' : '') }),
+          { calc: true, diag: v => (egal(v, 9.16 / 200) ? 'Le pouvoir calorifique est en MJ par <b>kg</b> : convertis 200 g en kg.' : egal(v, 9.16 * 0.2) ? 'E = PC × m, donc PC = E / m : on divise l\'énergie par la masse.' : '') }),
       ] },
 
     /* ============================ EXERCICE 15 p. 178 ============================ */
@@ -377,7 +377,7 @@
           { diag: v => (egal(v, 6 / 18) ? 'Tu as divisé n par M : m = n × M.' : 'm = n × M, avec M(H<sub>2</sub>O) = 18 g/mol.') }),
         valeur('f) Quelle est l\'énergie libérée par la combustion totale de l\'alcool ?', 'E =', 28.8 * 0.092, 'MJ', U_E,
           `${calc(`E = PC × m<sub>éthanol</sub> = 28,8 MJ/kg × ${p10('92', '−3')} kg = ${c('2,65 MJ')}`)}<p>(92 g = ${p10('92', '−3')} kg : le pouvoir calorifique est donné par kilogramme.)</p>`,
-          { diag: v => (egal(v, 28.8 * 92) ? 'Convertis la masse d\'éthanol en kg : 92 g = 0,092 kg.' : egal(v, 28.8 * 2) ? 'Le pouvoir calorifique est par <b>kg</b>, pas par mole : utilise la masse.' : '') }),
+          { calc: true, diag: v => (egal(v, 28.8 * 92) ? 'Convertis la masse d\'éthanol en kg : 92 g = 0,092 kg.' : egal(v, 28.8 * 2) ? 'Le pouvoir calorifique est par <b>kg</b>, pas par mole : utilise la masse.' : '') }),
       ] },
 
     /* ============================ EXERCICE 21 p. 179 ============================ */
@@ -399,28 +399,28 @@
           etiq('l', '2 260 kJ/kg', 'l', 'La chaleur latente de liquéfaction L donne l\'énergie de la condensation : ligne du bas.')],
           '<p>Ici le pouvoir calorifique est donné <b>par mole</b> : Q<sub>comb</sub> = PC × n. La vapeur d\'eau formée (colonne de H<sub>2</sub>O) libère encore de l\'énergie en se liquéfiant : Q<sub>liq</sub> = L × m(H<sub>2</sub>O).</p>'),
         valeur('a) Calcule la quantité de matière de méthane contenue dans 100 g.', `${n('CH4')} =`, 6.25, 'mol', U_N,
-          calc(`${n('CH4')} = ${frac(m('CH4'), Mf('CH4'))} = ${frac('100 g', '(12 + 4) g/mol')} = ${c('6,25 mol')}`), { diag: diagN(100, 16) }),
+          calc(`${n('CH4')} = ${frac(m('CH4'), Mf('CH4'))} = ${frac('100 g', '(12 + 4) g/mol')} = ${c('6,25 mol')}`), { calc: true, diag: diagN(100, 16) }),
         sci('b) Calcule l\'énergie thermique produite par la combustion.', 'Q<sub>comb</sub> =', 802 * 6.25, 'kJ',
           `<p>Le pouvoir calorifique est en kJ par <b>mole</b> : on le multiplie par la quantité de matière (kJ·mol<sup>−1</sup> × mol → kJ).</p>${calc(`Q<sub>comb</sub> = PC × ${n('CH4')} = 802 kJ/mol × 6,25 mol = ${c(p10('5,01', '3') + ' kJ')}`)}`,
-          { cs: 3, diag: v => (egal(v, 802 * 100) || egal(v, 802 * 0.1) ? 'Ici le PC est donné <b>par mole</b> (kJ/mol) : multiplie-le par la quantité de matière n, pas par la masse.' : egal(v, 802 / 6.25) ? 'Q = PC × n : on multiplie.' : '') }),
+          { calc: true, cs: 3, diag: v => (egal(v, 802 * 100) || egal(v, 802 * 0.1) ? 'Ici le PC est donné <b>par mole</b> (kJ/mol) : multiplie-le par la quantité de matière n, pas par la masse.' : egal(v, 802 / 6.25) ? 'Q = PC × n : on multiplie.' : '') }),
         equilibrer('CH4', 'c) Écris l\'équation bilan de la combustion complète du méthane.', `<p class="co-eq">${equation('CH4')}</p>`),
         valeur('d) Calcule la quantité de matière d\'eau produite.', `${n('H2O')} =`, 12.5, 'mol', U_N,
           `<p>D'après l'équation de la réaction : ${frac(n('H2O'), 2)} = ${frac(n('CH4'), 1)}, donc</p>${calc(`${n('H2O')} = 2 × ${n('CH4')} = 2 × 6,25 = ${c('12,5 mol')}`)}`,
           { diag: v => (egal(v, 6.25) ? 'Une molécule de méthane donne 2 molécules d\'eau : multiplie par 2.' : egal(v, 3.125) ? 'Il se forme 2 fois <b>plus</b> d\'eau que de méthane consommé.' : '') }),
         valeur('e) Calcule la masse de vapeur d\'eau produite.', `${m('H2O')} =`, 225, 'g', U_M,
           calc(`${m('H2O')} = ${n('H2O')} × ${Mf('H2O')} = 12,5 mol × (2 + 16) g/mol = ${c('225 g')}`),
-          { diag: v => (egal(v, 12.5 / 18) ? 'Tu as divisé n par M : m = n × M.' : 'm = n × M, avec M(H<sub>2</sub>O) = 18 g/mol.') }),
+          { calc: true, diag: v => (egal(v, 12.5 / 18) ? 'Tu as divisé n par M : m = n × M.' : 'm = n × M, avec M(H<sub>2</sub>O) = 18 g/mol.') }),
         valeur('Calcule l\'énergie thermique produite par cette condensation.', 'Q<sub>liq</sub> =', 2260 * 0.225, 'kJ', ['kJ', 'MJ', 'MJkg'],
           `${calc(`Q<sub>liq</sub> = |L<sub>liquéfaction</sub>| × ${m('H2O')} = 2 260 kJ/kg × ${p10('225', '−3')} kg = ${c('508,5 kJ')}`)}
           <p>Le signe − de L indique que l'eau <b>cède</b> cette énergie ; le circuit de chauffage la reçoit : 508,5 kJ.</p>
           <p>Remarque de la correction : Q<sub>condensation</sub> devrait s'appeler Q<sub>liquéfaction</sub> (la vapeur d'eau devient liquide).</p>`,
-          { diag: v => (egal(v, 2260 * 225) ? 'L est en kJ par <b>kg</b> : convertis 225 g en kg.' : egal(v, 2260 * 12.5) ? 'L est par kilogramme : utilise la masse d\'eau (en kg), pas la quantité de matière.' : '') }),
+          { calc: true, diag: v => (egal(v, 2260 * 225) ? 'L est en kJ par <b>kg</b> : convertis 225 g en kg.' : egal(v, 2260 * 12.5) ? 'L est par kilogramme : utilise la masse d\'eau (en kg), pas la quantité de matière.' : '') }),
         sci('f) Calcule l\'énergie thermique totale produite dans la chaudière.', 'Q<sub>totale</sub> =', 802 * 6.25 + 2260 * 0.225, 'kJ',
           calc(`Q<sub>totale</sub> = Q<sub>comb</sub> + Q<sub>liq</sub> = ${p10('5,01', '3')} + 508,5 = ${c(p10('5,52', '3') + ' kJ')}`),
-          { cs: 3, diag: v => (egal(v, 802 * 6.25 - 508.5) ? 'Les deux énergies sont <b>reçues</b> par le circuit de chauffage : on les additionne.' : '') }),
+          { calc: true, cs: 3, diag: v => (egal(v, 802 * 6.25 - 508.5) ? 'Les deux énergies sont <b>reçues</b> par le circuit de chauffage : on les additionne.' : '') }),
         valeur('g) Quel pourcentage d\'énergie supplémentaire la condensation apporte-t-elle, par rapport à une chaudière classique ?', 'gain =', 2260 * 0.225 / (802 * 6.25) * 100, 'pct', null,
           `<p>Une chaudière classique ne récupère que Q<sub>comb</sub>. La condensation apporte 508,5 kJ en plus de ${p10('5,01', '3')} kJ :</p>${calc(`${frac('Q<sub>liq</sub>', 'Q<sub>comb</sub>')} = ${frac('508,5', p10('5,01', '3'))} = 0,10 = ${c('10 %')}`)}`,
-          { uniteFixe: true, tol: .03, diag: v => (egal(v, 508.5 / 5521 * 100, .02) ? 'On compare à une chaudière <b>classique</b> : divise par Q<sub>comb</sub> (5,01 × 10<sup>3</sup> kJ), pas par le total.' : egal(v, 0.1014, .03) ? 'C\'est la proportion : multiplie par 100 pour l\'avoir en pourcentage.' : '') }),
+          { calc: true, uniteFixe: true, tol: .03, diag: v => (egal(v, 508.5 / 5521 * 100, .02) ? 'On compare à une chaudière <b>classique</b> : divise par Q<sub>comb</sub> (5,01 × 10<sup>3</sup> kJ), pas par le total.' : egal(v, 0.1014, .03) ? 'C\'est la proportion : multiplie par 100 pour l\'avoir en pourcentage.' : '') }),
       ] },
 
     /* ============================ SUJET DE BAC A ============================ */
@@ -459,7 +459,7 @@
           { depart: [2, 1, 20, 1], max: 40 }),
         valeur('3. Calcule la quantité de matière n<sub>k</sub> de kérosène nécessaire au vol de 24 h.', 'n<sub>k</sub> =', 500e3 / 142, 'mol', U_N,
           `<p>La masse molaire est en g/mol : 500 kg = 500 × 10<sup>3</sup> g.</p>${calc(`n<sub>k</sub> = ${frac('m<sub>k</sub>', 'M<sub>k</sub>')} = ${frac('500 × 10<sup>3</sup> g', '142 g/mol')} = ${c('3 521 mol')}`)}`,
-          { diag: diagN(500e3, 142, 500 / 142) }),
+          { calc: true, diag: diagN(500e3, 142, 500 / 142) }),
         choix(`4. D'après l'équation, n<sub>CO<sub>2</sub></sub> = … × n<sub>k</sub>`, [o('20', '20'), o('ok', '10'), o('2', '2'), o('f', frac(1, 10))], 'ok',
           `<p>Pour 2 moles de kérosène consommées, 20 moles de CO<sub>2</sub> sont formées : ${frac('n<sub>CO<sub>2</sub></sub>', 20)} = ${frac('n<sub>k</sub>', 2)}, donc n<sub>CO<sub>2</sub></sub> = 10 n<sub>k</sub>.</p>`,
           { indices: { 20: 'Le nombre stœchiométrique du kérosène vaut 2 : 2 moles de kérosène donnent 20 moles de CO<sub>2</sub>.', 2: 'C\'est le nombre stœchiométrique du kérosène : compare 2 kérosène et 20 CO<sub>2</sub>.', f: 'Il se forme <b>plus</b> de CO<sub>2</sub> que de kérosène consommé.' } }),
@@ -467,11 +467,11 @@
           calc(`n<sub>CO<sub>2</sub></sub> = 10 n<sub>k</sub> = 10 × 3 521 = ${c(p10('3,52', '4') + ' mol')}`), { cs: 3 }),
         valeur('5. Calcule la masse de dioxyde de carbone rejetée durant ce vol de 24 h.', 'm<sub>CO<sub>2</sub></sub> =', 10 * 500e3 / 142 * 44 / 1e3, 'kg', ['kg', 'g', 'mol'],
           `<p>M<sub>CO<sub>2</sub></sub> = M<sub>C</sub> + 2 × M<sub>O</sub> = 12 + 2 × 16 = 44 g/mol = 44 × 10<sup>−3</sup> kg/mol.</p>${calc(`m<sub>CO<sub>2</sub></sub> = n<sub>CO<sub>2</sub></sub> × M<sub>CO<sub>2</sub></sub> = ${p10('3,52', '4')} mol × 44 × 10<sup>−3</sup> kg/mol = ${c('1 549 kg')}`)}`,
-          { diag: v => (egal(v, 3.52e4 / 44) ? 'Tu as divisé n par M : m = n × M.' : '') }),
+          { calc: true, diag: v => (egal(v, 3.52e4 / 44) ? 'Tu as divisé n par M : m = n × M.' : '') }),
         valeur('6. Quelle masse de CO<sub>2</sub> aurait rejetée l\'avion pendant les 560 h du tour du monde (en nombre entier de tonnes) ?', 'm =', 1549.3 * 560 / 24 / 1e3, 't', null,
           `<p>La masse rejetée est proportionnelle à la durée du vol :</p>${tableau('m (kg)', 't (h)', ['1 549', '24'], ['<b class="x">m</b>', '560'])}
           ${calc(`m = ${frac('1 549 × 560', '24')} ≈ 36 143 kg ≈ ${c('36 t')}`)}`,
-          { uniteFixe: true, diag: v => (egal(v, 1549.3 * 560 / 1e3) ? 'Les 1 549 kg sont rejetés en 24 h : le tour du monde dure 560 h, soit 560 / 24 fois plus longtemps.' : egal(v, 1549.3 * 560 / 24) ? 'Ce résultat est en kg : convertis en tonnes (1 t = 1 000 kg).' : egal(v, 1.5493 * 24 / 560, .05) ? 'Le tour du monde dure plus longtemps (560 h) que le vol de 24 h : la masse rejetée est plus grande.' : '') }),
+          { calc: true, uniteFixe: true, diag: v => (egal(v, 1549.3 * 560 / 1e3) ? 'Les 1 549 kg sont rejetés en 24 h : le tour du monde dure 560 h, soit 560 / 24 fois plus longtemps.' : egal(v, 1549.3 * 560 / 24) ? 'Ce résultat est en kg : convertis en tonnes (1 t = 1 000 kg).' : egal(v, 1.5493 * 24 / 560, .05) ? 'Le tour du monde dure plus longtemps (560 h) que le vol de 24 h : la masse rejetée est plus grande.' : '') }),
       ] },
 
     /* ============================ SUJET DE BAC B ============================ */
@@ -496,19 +496,19 @@
           `${calc(`E = PC × m donc m = ${frac('E', 'PC')}`)}<p>1 MWh = 1 000 kWh, car PC est en kWh/kg :</p>${calc(`${m('C6H10O5')} = ${frac('1 000 kWh', '4,0 kWh/kg')} = ${c('250 kg')}`)}`,
           { diag: v => (egal(v, 0.25) ? 'Convertis 1 MWh en kWh : 1 MWh = 1 000 kWh, comme le pouvoir calorifique est en kWh/kg.' : egal(v, 4000) || egal(v, 4) ? 'E = PC × m, donc m = E / PC : on divise l\'énergie par le pouvoir calorifique.' : '') }),
         valeur('Calcule la masse molaire de la cellulose.', `${Mf('C6H10O5')} =`, 162, 'gmol', U_MM,
-          calc(`${Mf('C6H10O5')} = 6 × M(C) + 10 × M(H) + 5 × M(O) = 6 × 12 + 10 × 1 + 5 × 16 = ${c('162 g/mol')}`), { tol: 0, diag: diagMM(29, 21) }),
+          calc(`${Mf('C6H10O5')} = 6 × M(C) + 10 × M(H) + 5 × M(O) = 6 × 12 + 10 × 1 + 5 × 16 = ${c('162 g/mol')}`), { calc: true, tol: 0, diag: diagMM(29, 21) }),
         sci('Calcule la quantité de matière de bois et compare à la valeur de l\'énoncé.', `${n('C6H10O5')} =`, 250e3 / 162, 'mol',
           calc(`${n('C6H10O5')} = ${frac(m('C6H10O5'), Mf('C6H10O5'))} = ${frac('250 × 10<sup>3</sup> g', '162 g/mol')} = 1 543 mol, soit ${c(p10('1,5', '3') + ' mol')}`),
-          { tol: .035, diag: diagN(250e3, 162, 250 / 162) }),
+          { calc: true, tol: .035, diag: diagN(250e3, 162, 250 / 162) }),
         equilibrer('C6H10O5', '2.2. Écris l\'équation de la combustion de la cellulose.', `<p class="co-eq">${equation('C6H10O5')}</p><p>Le dioxygène est en large excès : la cellulose est le réactif limitant.</p>`),
         sci('Quelle quantité de CO<sub>2</sub> est formée ?', `${n('CO2')} =`, 6 * 250e3 / 162, 'mol',
           calc(`${frac(n('CO2'), 6)} = ${frac(n('C6H10O5'), 1)} donc ${n('CO2')} = 6 × ${n('C6H10O5')} = 6 × 1 543 = ${c(p10('9,26', '3') + ' mol')}`),
-          { tol: .04, cs: 3, diag: v => (egal(v, 250e3 / 162, .04) ? 'Une molécule de cellulose donne 6 molécules de CO<sub>2</sub> : multiplie par 6.' : '') }),
+          { calc: true, tol: .04, cs: 3, diag: v => (egal(v, 250e3 / 162, .04) ? 'Une molécule de cellulose donne 6 molécules de CO<sub>2</sub> : multiplie par 6.' : '') }),
         sci('Calcule la masse de dioxyde de carbone libérée pour obtenir 1 MWh.', `${m('CO2')} =`, 6 * 250e3 / 162 * 44 / 1e3, 'kg',
           `${calc(`${m('CO2')} = ${n('CO2')} × ${Mf('CO2')} = ${p10('9,26', '3')} mol × 44 g/mol = ${p10('4,07', '5')} g ≈ ${c(p10('4,1', '2') + ' kg')}`)}
           <p>La correction arrondit d'abord n à ${p10('1,5', '3')} mol : n(CO<sub>2</sub>) = 6 × ${p10('1,5', '3')} = ${p10('9', '3')} mol, puis m = ${p10('9', '3')} × 44 = 396 kg. Cela fait environ ${p10('4,0', '2')} kg : les deux réponses sont acceptées.
             Pour éviter cet écart, on garde la valeur non arrondie dans la calculatrice et on n'arrondit que le résultat final.</p>`,
-          { tol: .04, diag: v => (egal(v, 6 * 250e3 / 162 * 44, .04) ? 'Ce résultat est en grammes : convertis en kg (÷ 1 000).' : egal(v, 250e3 / 162 * 44 / 1e3, .04) ? 'Utilise n(CO<sub>2</sub>) = 6 × n(cellulose), pas la quantité de cellulose.' : '') }),
+          { calc: true, tol: .04, diag: v => (egal(v, 6 * 250e3 / 162 * 44, .04) ? 'Ce résultat est en grammes : convertis en kg (÷ 1 000).' : egal(v, 250e3 / 162 * 44 / 1e3, .04) ? 'Utilise n(CO<sub>2</sub>) = 6 × n(cellulose), pas la quantité de cellulose.' : '') }),
         choix('2.3. Pourquoi la valeur trouvée est-elle très supérieure aux 40 kg par MWh de l\'ADEME ?', [
           o('pc', 'le pouvoir calorifique du bois est surestimé'),
           o('ok', 'le bois n\'est pas constitué que de cellulose : le modèle est très simplifié, et l\'ADEME donne un bilan net'),

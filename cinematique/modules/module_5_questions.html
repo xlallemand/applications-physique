@@ -89,7 +89,7 @@ function vitesse() {
 function normale() {
   const v = hasard([2, 3, 4, 5, 6, 8, 10, 12, 15, 20]), r = hasard([2, 4, 5, 8, 10, 20, 25, 50]), an = v * v / r;
   return { theme: 'Accélération normale', consigne: `Un point décrit un cercle de rayon r = ${r} m ; à un instant, sa vitesse vaut v = ${v} ${MS}. Calcule a<sub>n</sub>.`,
-    parties: [{ type: 'nombre', label: 'a<sub>n</sub> =', valeur: an, rel: .01, cs: 3, unite: MS2, diag: diagAn(v, r), indice: 'a<sub>n</sub> = v² / r.', solution: `a<sub>n</sub> = ${fr(`${v}²`, r)} = ${fmt(+an.toPrecision(3))} ${MS2}` }] };
+    parties: [{ type: 'nombre', calc: true, label: 'a<sub>n</sub> =', valeur: an, rel: .01, cs: 3, unite: MS2, diag: diagAn(v, r), indice: 'a<sub>n</sub> = v² / r.', solution: `a<sub>n</sub> = ${fr(`${v}²`, r)} = ${fmt(+an.toPrecision(3))} ${MS2}` }] };
 }
 /* ---------- Vecteur accélération ---------- */
 function acceleration() {
@@ -109,13 +109,13 @@ function mcu() {
   if (Math.random() < .5) {
     const r = hasard([.2, .5, 1.5, 2, 5, 8, 10, 20]), T = hasard([.5, 2, 4, 5, 10, 12, 20, 30]), v = 2 * Math.PI * r / T;
     return { theme: 'Mouvement circulaire uniforme', consigne: `Un point décrit un cercle de rayon r = ${fmt(r)} m à vitesse constante ; il fait un tour en T = ${fmt(T)} s. Calcule sa vitesse v (trois chiffres significatifs).`,
-      parties: [{ type: 'nombre', label: 'v ≈', valeur: v, rel: .006, cs: 3, unite: MS,
+      parties: [{ type: 'nombre', calc: true, label: 'v ≈', valeur: v, rel: .006, cs: 3, unite: MS,
         diag: w => (CIN.proche(w, r / T, .02) ? 'En un tour, le point parcourt le périmètre 2πr : v = 2πr / T.' : CIN.proche(w, Math.PI * r / T, .02) ? 'Le périmètre est 2πr (et non πr).' : CIN.proche(w, 2 * Math.PI * T / r, .02) ? 'C\'est v = 2πr / T (distance divisée par durée).' : null),
         indice: 'Distance parcourue en un tour : 2πr, en une durée T.', solution: `v = ${fr(`2π × ${fmt(r)}`, fmt(T))} ≈ ${cs(v, 3)} ${MS}` }] };
   }
   const v = hasard([2, 3, 5, 8, 10, 12, 15, 20, 25]), r = hasard([1, 2, 5, 10, 15, 20, 50, 100]), a = v * v / r;
   return { theme: 'Mouvement circulaire uniforme', consigne: `Un véhicule parcourt un virage circulaire de rayon r = ${r} m à la vitesse constante v = ${v} ${MS}. Calcule la valeur de son accélération (trois chiffres significatifs).`,
-    parties: [{ type: 'nombre', label: 'a ≈', valeur: a, rel: .006, cs: 3, unite: MS2, diag: diagAn(v, r), indice: 'Mouvement circulaire uniforme : a = v² / r.', solution: `a = ${fr(`${v}²`, r)} ≈ ${cs(a, 3)} ${MS2}` }] };
+    parties: [{ type: 'nombre', calc: true, label: 'a ≈', valeur: a, rel: .006, cs: 3, unite: MS2, diag: diagAn(v, r), indice: 'Mouvement circulaire uniforme : a = v² / r.', solution: `a = ${fr(`${v}²`, r)} ≈ ${cs(a, 3)} ${MS2}` }] };
 }
 
 /* ---------- Questions de cours ---------- */

@@ -85,11 +85,11 @@ function etape2(c_) {
   const [kWh, EV] = hasard([[4, 1.2e5], [6, 2e5], [10, 2.5e5], [3, 1e5]]);
   c_.aToi(carte, [
     { titre: 'Calculer une énergie volumique', enonce: `<p>Une batterie stocke ${fmt(E)} Wh dans un volume de ${fmt(V)} m<sup>3</sup>.</p>`,
-      parties: [{ type: 'sci', q: 'Calcule son énergie volumique.', label: 'E<sub>V</sub> =', valeur: E / V, unite: 'Wh/m<sup>3</sup>', cs: 3, rel: .01,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule son énergie volumique.', label: 'E<sub>V</sub> =', valeur: E / V, unite: 'Wh/m<sup>3</sup>', cs: 3, rel: .01,
         diag: v => proche(v, V / E, .02) ? 'Rapport inversé : E<sub>V</sub> = E / V.' : proche(v, E * V, .02) ? 'On divise : E<sub>V</sub> = E / V.' : 'E<sub>V</sub> = E / V.',
         solution: `<p class="crs-calc">E<sub>V</sub> = ${fr(fmt(E) + ' Wh', fmt(V) + ' m<sup>3</sup>')} ≈ ${c(sci(E / V, 3) + ' Wh/m<sup>3</sup>')}</p>` }] },
     { titre: 'Calculer un volume', enonce: `<p>On veut stocker ${kWh} kWh avec une batterie d'énergie volumique ${sci(EV, 2)} Wh·m<sup>−3</sup>.</p>`,
-      parties: [{ type: 'sci', q: 'Quel volume faut-il ?', label: 'V =', valeur: kWh * 1000 / EV, unite: 'm<sup>3</sup>', cs: 2, rel: .02,
+      parties: [{ type: 'sci', calc: true, q: 'Quel volume faut-il ?', label: 'V =', valeur: kWh * 1000 / EV, unite: 'm<sup>3</sup>', cs: 2, rel: .02,
         diag: v => proche(v, kWh / EV, .03) ? `Convertis l'énergie en Wh : ${kWh} kWh = ${fmt(kWh * 1000)} Wh.` : proche(v, EV / (kWh * 1000), .03) ? 'Rapport inversé : V = E / E<sub>V</sub>.' : 'V = E / E<sub>V</sub>, avec E en Wh.',
         solution: `<p class="crs-calc">E = ${kWh} kWh = ${fmt(kWh * 1000)} Wh<br>V = ${fr('E', 'E<sub>V</sub>')} = ${fr(fmt(kWh * 1000) + ' Wh', sci(EV, 2) + ' Wh/m<sup>3</sup>')} = ${c(sci(kWh * 1000 / EV, 2) + ' m<sup>3</sup>')}</p>` }] },
   ]);
@@ -108,7 +108,7 @@ function etape3(c_) {
   const d = hasard([[513, 189, 223], [242, 175, 190], [278, 175, 190], [353, 175, 190]]), V = d.reduce((p, x) => p * x / 1000, 1);
   c_.aToi(carte, [
     { titre: 'À toi de calculer', enonce: `<p>Une batterie mesure ${d.join(' × ')} mm.</p>`,
-      parties: [{ type: 'sci', q: 'Calcule son volume en m<sup>3</sup>.', label: 'V =', valeur: V, unite: 'm<sup>3</sup>', cs: 3, rel: .01,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule son volume en m<sup>3</sup>.', label: 'V =', valeur: V, unite: 'm<sup>3</sup>', cs: 3, rel: .01,
         diag: v => proche(v, V * 1e9, .02) ? 'Ce sont des mm<sup>3</sup> : convertis chaque dimension en mètres avant de multiplier.' : proche(v, V * 1e6, .02) ? 'Ce sont des cm<sup>3</sup> : convertis les dimensions en mètres.' : 'Convertis chaque dimension en m (÷ 1 000), puis multiplie.',
         solution: `<p class="crs-calc">V = ${d.map(x => fmt(x / 1000)).join(' × ')} ≈ ${c(sci(V, 3) + ' m<sup>3</sup>')}</p>` }] },
   ]);

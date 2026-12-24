@@ -132,7 +132,7 @@ new CIN.Cours(document.getElementById('etapes'), [
         { type: 'nombre', q: 'Calcule a<sub>n</sub>.', label: 'a<sub>n</sub> =', valeur: 9, tol: .051, unite: MS2, diag: diagAn(6, 4), indice: 'a<sub>n</sub> = v² / r.', solution: `a<sub>n</sub> = ${fr('6,0²', '4,0')} = 9,0 ${MS2}` },
         { type: 'nombre', q: 'Que vaut a<sub>t</sub> ?', label: 'a<sub>t</sub> =', valeur: 3, tol: .051, unite: MS2, indice: 'a<sub>t</sub> = dv/dt, donné dans l\'énoncé.', solution: `a<sub>t</sub> = ${dd('v')} = 3,0 ${MS2}` },
         { type: 'ij', q: `Écris ${N('a')} dans le repère de Frenet.`, label: `${N('a')} =`, valeurs: [3, 9], unites: F, lecture: false, diag: c => (c[0] === 9 && c[1] === 3 ? `a<sub>t</sub> va devant ${UT} et a<sub>n</sub> devant ${UN}.` : null), indice: `${N('a')} = a<sub>t</sub>${UT} + a<sub>n</sub>${UN}.`, solution: `${N('a')} = 3${UT} + 9${UN}` },
-        { type: 'nombre', q: 'Calcule la valeur a de l\'accélération, arrondie au dixième.', label: 'a ≈', valeur: Math.sqrt(90), tol: .051, dec: 1, unite: MS2,
+        { type: 'nombre', calc: true, q: 'Calcule la valeur a de l\'accélération, arrondie au dixième.', label: 'a ≈', valeur: Math.sqrt(90), tol: .051, dec: 1, unite: MS2,
           diag: w => (Math.abs(w - 12) < .06 ? 'On n\'additionne pas : a = √(at² + an²).' : null), indice: 'a = √(at² + an²) (module 2).', solution: `a = ${R('3,0² + 9,0²')} = ${R('90')} ≈ 9,5 ${MS2}` }] },
     ], () => cours.continuer(c));
     return c;
@@ -158,12 +158,12 @@ new CIN.Cours(document.getElementById('etapes'), [
       choix('Dans un mouvement circulaire uniforme, le vecteur accélération est :', [o('ok', 'dirigé vers le centre du cercle'), o('a', 'nul, car la vitesse est constante'), o('b', 'tangent à la trajectoire'), o('c', 'dirigé vers l\'extérieur du cercle')], 'ok',
         { indice: 'a⃗ = (v²/r) u⃗n.', solution: `${N('a')} = (v²/r)${UN} : il est dirigé vers le centre (centripète).` }),
       { titre: `Une voiture tourne sur un rond-point de rayon r = 15 m à la vitesse constante v = 9,0 ${MS}.`, parties: [
-        { type: 'nombre', q: 'Calcule la valeur de son accélération, arrondie au dixième.', label: 'a ≈', valeur: 81 / 15, tol: .051, dec: 1, unite: MS2, diag: diagAn(9, 15), indice: 'Mouvement circulaire uniforme : a = v² / r.', solution: `a = ${fr('9,0²', '15')} = ${fr('81', '15')} ≈ 5,4 ${MS2}` },
+        { type: 'nombre', calc: true, q: 'Calcule la valeur de son accélération, arrondie au dixième.', label: 'a ≈', valeur: 81 / 15, tol: .051, dec: 1, unite: MS2, diag: diagAn(9, 15), indice: 'Mouvement circulaire uniforme : a = v² / r.', solution: `a = ${fr('9,0²', '15')} = ${fr('81', '15')} ≈ 5,4 ${MS2}` },
         { type: 'choix', q: 'Que vaut a<sub>t</sub> ?', options: [o('ok', '0'), o('a', `5,4 ${MS2}`), o('b', `9,0 ${MS2}`), o('c', `81 ${MS2}`)], bonne: 'ok', indice: 'a<sub>t</sub> = dv/dt, et v est constante.', solution: 'v est constante, donc a<sub>t</sub> = dv/dt = 0.' }] },
       { titre: 'Un manège de rayon r = 6,0 m fait un tour en T = 12 s.', parties: [
-        { type: 'nombre', q: 'Calcule la vitesse v d\'un point du bord, arrondie au centième.', label: 'v ≈', valeur: 2 * Math.PI * 6 / 12, tol: .006, dec: 2, unite: MS,
+        { type: 'nombre', calc: true, q: 'Calcule la vitesse v d\'un point du bord, arrondie au centième.', label: 'v ≈', valeur: 2 * Math.PI * 6 / 12, tol: .006, dec: 2, unite: MS,
           diag: w => (Math.abs(w - 6 / 12) < .01 ? 'Le point parcourt le périmètre 2πr en une période : v = 2πr / T.' : Math.abs(w - Math.PI * 6 / 12) < .01 ? 'Le périmètre est 2πr (et non πr).' : null), indice: 'v = 2πr / T.', solution: `v = ${fr('2π × 6,0', '12')} ≈ 3,14 ${MS}` },
-        { type: 'nombre', q: 'Calcule la valeur de son accélération, arrondie au centième.', label: 'a ≈', valeur: Math.pow(2 * Math.PI * 6 / 12, 2) / 6, tol: .006, dec: 2, unite: MS2, diag: diagAn(Math.PI, 6), indice: 'a = v² / r.', solution: `a = ${fr('3,14²', '6,0')} ≈ 1,64 ${MS2}` }] },
+        { type: 'nombre', calc: true, q: 'Calcule la valeur de son accélération, arrondie au centième.', label: 'a ≈', valeur: Math.pow(2 * Math.PI * 6 / 12, 2) / 6, tol: .006, dec: 2, unite: MS2, diag: diagAn(Math.PI, 6), indice: 'a = v² / r.', solution: `a = ${fr('3,14²', '6,0')} ≈ 1,64 ${MS2}` }] },
     ], () => cours.continuer(c, 'Ce qu\'il faut retenir →'));
     return c;
   },

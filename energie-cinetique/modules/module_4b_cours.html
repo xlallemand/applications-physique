@@ -76,11 +76,11 @@ function etape1(c_) {
         diag: () => `La bille est lâchée : ${vA} = 0, donc ${ECA} = ½ × m × 0<sup>2</sup>.`,
         solution: demo([`${ECA} = ½ m ${v2(vA)} = ${c('0 J')}`, `> ${ECB} = ½ m ${v2(vB)} : on ne peut pas la calculer, ${vB} est inconnue.`]) },
       versCours(partieAngles(o1, { q: '3. Travaux : choisis l\'angle α entre le poids et le déplacement A → B.' })),
-      { type: 'nombre', q: `Calcule le travail du poids ${W('P')} (m en kg ; 3 chiffres significatifs).`, label: `${W('P')} =`, valeur: .05 * 9.81 * 1.8, affiche: '0,883', unite: 'J', signe: false, rel: .01,
+      { type: 'nombre', calc: true, q: `Calcule le travail du poids ${W('P')} (m en kg ; 3 chiffres significatifs).`, label: `${W('P')} =`, valeur: .05 * 9.81 * 1.8, affiche: '0,883', unite: 'J', signe: false, rel: .01,
         diag: v => (proche(v, 882.9) ? 'La masse doit être en kg : 50 g = 0,050 kg.' : proche(v, 17.658) ? 'Il manque la masse : W = m × g × h.' : proche(v, .09) ? 'Il manque g : W = m × g × h.' : `${W('P')} = m × g × h.`),
         solution: demo([`${W('P')} = m × g × h`, '= 0,050 × 9,81 × 1,8', `≈ ${c('0,883 J')}`]) },
       partieEquation(o1, { q: '4. Écris le théorème de l\'énergie cinétique pour cette situation : quelle égalité est juste ?', solution: `<p>Le poids est la seule force qui travaille : ½ m ${v2(vB)} − ½ m ${v2(vA)} = m g h.</p>` }),
-      { type: 'nombre', q: `Remplace par les valeurs trouvées (½ m ${v2(vB)} − 0 = 0,883), puis isole ${vB} et calcule-la (3 chiffres significatifs).`, label: `${vB} =`, valeur: Math.sqrt(2 * 9.81 * 1.8), affiche: '5,94', rel: .01, unite: 'm/s', signe: false,
+      { type: 'nombre', calc: true, q: `Remplace par les valeurs trouvées (½ m ${v2(vB)} − 0 = 0,883), puis isole ${vB} et calcule-la (3 chiffres significatifs).`, label: `${vB} =`, valeur: Math.sqrt(2 * 9.81 * 1.8), affiche: '5,94', rel: .01, unite: 'm/s', signe: false,
         diag: v => (proche(v, 35.316) ? 'Tu as trouvé v² : prends la <b>racine carrée</b>.' : proche(v, Math.sqrt(17.658)) ? `${v2(vB)} = 2 × 0,883 / m : n'oublie pas le 2.` : proche(v, Math.sqrt(.035316)) ? 'La masse est en kg : 0,050 kg.' : `${vB} = ${rac(fr('2 × 0,883', 'm'))}.`),
         solution: resolution({
           schema: schemaMvt(Object.assign({ angles: true }, o1), { m: '50 g = 0,050 kg', vA: '0', vB: '?', d: '1,8 m' }),

@@ -84,7 +84,7 @@ function etape1(c_) {
 const tirerI = () => hasard([1, 2, 2.5, 4, 5, 6.3]) * Math.pow(10, hasard([-9, -8, -7, -6, -5, -4, -3, -2]));
 const IA = tirerI(), IB = tirerI();
 const itemL = (I, titre) => ({ titre, enonce: `<p>Un son a une intensité sonore I = ${sci(I, 2)} W·m<sup>−2</sup>.</p>`, parties: [
-  { type: 'nombre', q: 'Calcule son niveau sonore L (au dixième).', label: 'L =', valeur: niveau(I), unite: 'dB', tol: .15, signe: false, affiche: fmt(niveau(I), 1), diag: v => diagL(v, I),
+  { type: 'nombre', calc: true, q: 'Calcule son niveau sonore L (au dixième).', label: 'L =', valeur: niveau(I), unite: 'dB', tol: .15, signe: false, affiche: fmt(niveau(I), 1), diag: v => diagL(v, I),
     solution: calc(`L = 10 log${fr('I', 'I<sub>0</sub>')} = 10 log${fr(sci(I, 2), '1,0 × 10<sup>−12</sup>')} = 10 log(${sci(I / 1e-12, 2)}) ≈ ${c(fmt(niveau(I), 1) + ' dB')}`) }] });
 function etape2(c_) {
   const carte = c_.carte('2. Le niveau sonore en décibels');
@@ -119,7 +119,7 @@ function etape3(c_) {
       ${calc(`I = I<sub>0</sub> × 10<sup>L/10</sup> = 1,0 × 10<sup>−12</sup> × 10<sup>60/10</sup> = 10<sup>−12</sup> × 10<sup>6</sup> = ${c('1,0 × 10<sup>−6</sup> W·m<sup>−2</sup>')}`)}`)}`);
   c_.aToi(carte, [
     { titre: 'Calculer une intensité', enonce: `<p>Un son a un niveau sonore L = ${LC} dB.</p>`, parties: [
-      { type: 'sci', q: 'Calcule son intensité sonore I.', label: 'I =', valeur: intensite(LC), unite: 'W·m<sup>−2</sup>', cs: 2,
+      { type: 'sci', calc: true, q: 'Calcule son intensité sonore I.', label: 'I =', valeur: intensite(LC), unite: 'W·m<sup>−2</sup>', cs: 2,
         diag: v => (proche(v, Math.pow(10, LC / 10), .03) ? 'Il manque I<sub>0</sub> : I = I<sub>0</sub> × 10<sup>L/10</sup>.' : proche(v, 1e-12 * Math.pow(10, LC), .03) ? 'L\'exposant est <b>L / 10</b>, pas L.' : 'I = 10<sup>−12</sup> × 10<sup>L/10</sup>.'),
         solution: calc(`I = I<sub>0</sub> × 10<sup>L/10</sup> = 1,0 × 10<sup>−12</sup> × 10<sup>${LC}/10</sup> = ${c(sci(intensite(LC), 2) + ' W·m<sup>−2</sup>')}`) }] },
     { titre: 'Audible ?', enonce: `<p>Dans un studio d'enregistrement, on mesure un bruit de fond d'intensité I = ${sci(IF, 1)} W·m<sup>−2</sup>.</p>`, parties: [

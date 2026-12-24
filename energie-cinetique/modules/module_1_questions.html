@@ -41,7 +41,7 @@ function diagFx(x, rho, v, S, cx, brut) {
   if (rho === 1000 && proche(x, tr(1, v, S, cx), .02)) return 'Dans l\'eau, ρ = 1 000 kg/m³.';
   return `${FX} = 0,5 × ρ × v² × S × ${CX}, avec v en m/s et S en m².`;
 }
-const conv = (kmh) => fq.nombre('Convertis la vitesse en m/s (3 chiffres significatifs).', 'v =', kmh / 3.6, 'm/s', { signe: false, rel: .01, affiche: fmt(r3(kmh / 3.6)),
+const conv = (kmh) => fq.nombre('Convertis la vitesse en m/s (3 chiffres significatifs).', 'v =', kmh / 3.6, 'm/s', { calc: true, signe: false, rel: .01, affiche: fmt(r3(kmh / 3.6)),
   diag: x => (proche(x, kmh * 3.6, .02) ? 'Des km/h aux m/s, on <b>divise</b> par 3,6.' : 'v (m/s) = v (km/h) / 3,6.'), solution: calc(`v = ${kmh} / 3,6 ≈ ${c(fmt(r3(kmh / 3.6)) + ' m/s')}`) });
 
 /* ---------- Groupe 1 : calcul de la traînée ---------- */
@@ -49,13 +49,13 @@ const G1 = [
   function voiture() {
     const kmh = hasard([72, 90, 108, 126]), S = hasard([1.8, 2, 2.2]), cx = hasard([.28, .3, .32, .35]), rho = hasard([1, 1.2]), v = kmh / 3.6, t = tr(rho, v, S, cx);
     return { theme: 'Traînée d\'une voiture', enonce: `<p>Une voiture roule à <b>${kmh} km/h</b> dans l'air (ρ = ${fmt(rho)} kg/m³). Son maître-couple vaut S = ${fmt(S)} m² et ${CX} = ${fmt(cx)}.</p>`,
-      parties: [conv(kmh), fq.nombre(`Calcule la traînée ${FX} (3 chiffres significatifs).`, `${FX} =`, t, 'N', { signe: false, rel: .01, affiche: fmt(r3(t)),
+      parties: [conv(kmh), fq.nombre(`Calcule la traînée ${FX} (3 chiffres significatifs).`, `${FX} =`, t, 'N', { calc: true, signe: false, rel: .01, affiche: fmt(r3(t)),
         diag: x => diagFx(x, rho, v, S, cx, { v: kmh }), solution: calc(`${FX} = 0,5 × ${fmt(rho)} × ${fmt(r3(v))}² × ${fmt(S)} × ${fmt(cx)} ≈ ${c(fmt(r3(t)) + ' N')}`) })] };
   },
   function cycliste() {
     const [qui, kmh, S, cx] = hasard([['Un cycliste', 36, .5, .9], ['Un cycliste', 45, .4, .8], ['Un skieur', 54, .5, .7], ['Un skieur recroquevillé', 72, .3, .6]]), v = kmh / 3.6, t = tr(1, v, S, cx);
     return { theme: 'Traînée', enonce: `<p>${qui} avance à <b>${kmh} km/h</b> dans l'air (ρ = 1 kg/m³) ; S = ${fmt(S)} m², ${CX} = ${fmt(cx)}.</p>`,
-      parties: [conv(kmh), fq.nombre(`Calcule la traînée ${FX} (3 chiffres significatifs).`, `${FX} =`, t, 'N', { signe: false, rel: .01, affiche: fmt(r3(t)),
+      parties: [conv(kmh), fq.nombre(`Calcule la traînée ${FX} (3 chiffres significatifs).`, `${FX} =`, t, 'N', { calc: true, signe: false, rel: .01, affiche: fmt(r3(t)),
         diag: x => diagFx(x, 1, v, S, cx, { v: kmh }), solution: calc(`${FX} = 0,5 × 1 × ${fmt(r3(v))}² × ${fmt(S)} × ${fmt(cx)} ≈ ${c(fmt(r3(t)) + ' N')}`) })] };
   },
   function balle() {
@@ -64,13 +64,13 @@ const G1 = [
       parties: [fq.nombre('Convertis le maître-couple en m².', 'S =', S, 'm²', { signe: false, rel: .01, affiche: fmt(S),
           diag: x => (proche(x, Scm * 1e-2) ? '1 cm² = 10<sup>−4</sup> m² (un carré de 0,01 m de côté), et non 10<sup>−2</sup> m².' : proche(x, Scm * 1e4) ? 'Les m² sont plus grands que les cm² : le nombre doit diminuer.' : `${Scm} cm² = ${Scm} × 10<sup>−4</sup> m².`),
           solution: calc(`S = ${Scm} × 10<sup>−4</sup> = ${c(fmt(S) + ' m²')}`) }),
-        fq.nombre(`Calcule la traînée ${FX} (2 chiffres significatifs).`, `${FX} =`, t, 'N', { signe: false, rel: .03, affiche: fmt(+t.toPrecision(2)),
+        fq.nombre(`Calcule la traînée ${FX} (2 chiffres significatifs).`, `${FX} =`, t, 'N', { calc: true, signe: false, rel: .03, affiche: fmt(+t.toPrecision(2)),
           diag: x => diagFx(x, 1, v, S, cx, { S: Scm }), solution: calc(`${FX} = 0,5 × 1 × ${v}² × ${fmt(S)} × ${fmt(cx)} ≈ ${c(fmt(+t.toPrecision(2)) + ' N')}`) })] };
   },
   function eau() {
     const [qui, v, S, cx] = hasard([['Un nageur', 2, .1, .8], ['Un nageur', 1.5, .12, .7], ['Un plongeur', 1, .15, .9], ['Un kayak', 3, .08, .5]]), t = tr(1000, v, S, cx);
     return { theme: 'Traînée dans l\'eau', enonce: `<p>${qui} avance à ${fmt(v)} m/s dans l'<b>eau</b> (ρ = 1 000 kg/m³) ; S = ${fmt(S)} m², ${CX} = ${fmt(cx)}.</p>`,
-      parties: [fq.nombre(`Calcule la traînée ${FX} (3 chiffres significatifs).`, `${FX} =`, t, 'N', { signe: false, rel: .01, affiche: fmt(r3(t)),
+      parties: [fq.nombre(`Calcule la traînée ${FX} (3 chiffres significatifs).`, `${FX} =`, t, 'N', { calc: true, signe: false, rel: .01, affiche: fmt(r3(t)),
         diag: x => diagFx(x, 1000, v, S, cx), solution: calc(`${FX} = 0,5 × 1 000 × ${fmt(v)}² × ${fmt(S)} × ${fmt(cx)} = ${c(fmt(r3(t)) + ' N')}`) })] };
   },
 ];

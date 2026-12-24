@@ -130,7 +130,7 @@ function etape3(c_) {
       parties: [{ type: 'champs', ligne: true, q: 'Écris l\'expression de P(t).', champs: [{ label: 'P(t) =', valeur: A * w, signe: false, unite: '× cos(' }, { valeur: w, signe: false, unite: 't)' }],
         diag: vs => proche(vs[0], A, .001) ? `On multiplie A par ω : ${A} × ${fmt(w)}.` : 'La dérivée de A sin(ω t) est A ω cos(ω t) ; la constante disparaît.',
         solution: `<p class="crs-calc">P(t) = ${A} × ${fmt(w)} cos(${fmt(w)} t) = ${c(`${fmt(A * w)} cos(${fmt(w)} t)`)}</p>` },
-      { type: 'nombre', q: `Calcule P à t = ${t} s (3 chiffres significatifs).`, label: `P(${t}) =`, valeur: P, rel: .01, unite: 'W',
+      { type: 'nombre', calc: true, q: `Calcule P à t = ${t} s (3 chiffres significatifs).`, label: `P(${t}) =`, valeur: P, rel: .01, unite: 'W',
         diag: v => proche(v, Pdeg, .02) ? 'Ta calculatrice est en <b>degrés</b> : passe-la en <b>radians</b>.' : proche(v, -P, .02) ? 'Attention au signe : le cosinus est négatif ici.' : proche(v, A * Math.sin(w * t) + 5, .02) ? 'Tu as calculé E(t), pas P(t).' : `P(${t}) = ${fmt(A * w)} × cos(${fmt(w * t)}), en radians.`,
         solution: `<p class="crs-calc">P(${t}) = ${fmt(A * w)} × cos(${fmt(w)} × ${t}) = ${fmt(A * w)} × cos(${fmt(w * t)}) ≈ ${c(fmt(r3(P)) + ' W')}</p>${P < 0 ? '<p>P est négative : à cet instant, le système perd de l\'énergie.</p>' : ''}` }] },
   ]);

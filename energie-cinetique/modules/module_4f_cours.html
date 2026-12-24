@@ -69,11 +69,11 @@ function etape1(c_) {
         diag: v => (proche(v, .5 * 1000 * 36 * 36) ? 'Utilise la vitesse en m/s : 10 m/s.' : proche(v, 1e5) ? 'N\'oublie pas le ½.' : '½ × 1 000 × 10².'),
         solution: demo([`> La voiture démarre : ${ECA} = 0 J.`, `${ECB} = ½ m ${v2(vB)}`, '= ½ × 1 000 × 10<sup>2</sup>', `= ${c('5,0 × 10<sup>4</sup> J')}`]) },
       versCours(partieAngles(DEMAR, { q: '3. Travaux : pour chaque force, choisis l\'angle α entre la force et le déplacement A → B.' })),
-      { type: 'sci', q: `Calcule le travail de la force motrice ${W('Fm')}.`, label: `${W('Fm')} =`, valeur: 6.25e4, unite: 'J', cs: 3, rel: .01,
+      { type: 'sci', calc: true, q: `Calcule le travail de la force motrice ${W('Fm')}.`, label: `${W('Fm')} =`, valeur: 6.25e4, unite: 'J', cs: 3, rel: .01,
         diag: v => (proche(v, -6.25e4) ? 'La force motrice est dans le sens du déplacement : cos 0° = 1, travail <b>positif</b>.' : proche(v, 2500) ? 'Multiplie par la distance AB = 25 m.' : `${W('Fm')} = ${Fm} × AB × cos 0°.`),
         solution: demo([`${W('Fm')} = ${Fm} × AB × cos 0°`, '= 2,5 × 10<sup>3</sup> × 25 × 1', `= ${c('6,25 × 10<sup>4</sup> J')}`, `> ${W('f')} = −f × 25 : f est inconnue.`]) },
       partieEquation(DEMAR, { q: '4. Écris le théorème de l\'énergie cinétique pour cette situation : quelle égalité est juste ?' }),
-      { type: 'nombre', q: 'Remplace par les valeurs trouvées, puis isole f et calcule-la.', label: 'f =', valeur: 500, unite: 'N', signe: false,
+      { type: 'nombre', calc: true, q: 'Remplace par les valeurs trouvées, puis isole f et calcule-la.', label: 'f =', valeur: 500, unite: 'N', signe: false,
         diag: v => (proche(v, 4500) ? 'Il faut retrancher : 5,0 × 10<sup>4</sup> − 0 = 6,25 × 10<sup>4</sup> − 25 f.' : proche(v, -500) ? 'Une valeur de force est positive.' : '5,0 × 10<sup>4</sup> − 0 = 0 + 0 + 6,25 × 10<sup>4</sup> − f × 25.'),
         solution: resolution({
           schema: schemaMvt(Object.assign({ angles: true }, DEMAR), { m: '1 000 kg', vA: '0 m/s', vB: '36 km/h', d: '25 m', Fm: '2,5 × 10<sup>3</sup> N', f: '?' }),

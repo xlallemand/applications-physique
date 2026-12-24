@@ -70,7 +70,7 @@ function etape1(c) {
   c.aToi(carte, [
     { titre: 'Avec une masse',
       enonce: `<p>On dispose de ${fmt(m1)} g ${de(X.nom)} ${X.red}. M(${X.red}) = ${fmt(X.M)} ${UNITE.M}.</p>`,
-      parties: [{ type: 'nombre', q: `Quelle est la quantité de matière de ${X.red} ?`, label: `n(${X.red}) =`, unite: 'mol', valeur: m1 / X.M, rel: .01, signe: false, affiche: cs(m1 / X.M, 3),
+      parties: [{ type: 'nombre', calc: true, q: `Quelle est la quantité de matière de ${X.red} ?`, label: `n(${X.red}) =`, unite: 'mol', valeur: m1 / X.M, rel: .01, signe: false, affiche: cs(m1 / X.M, 3),
         diag: v => diagNm(v, m1, X.M),
         solution: `<p class="crs-calc">n = ${fr('m', 'M')} = ${fr(`${fmt(m1)} g`, `${fmt(X.M)} ${UNITE.M}`)} = <span class="c">${ecr(m1 / X.M)} mol</span></p>` }] },
     { titre: 'Avec une concentration et un volume',
@@ -147,7 +147,7 @@ function etape3(c) {
       parties: M.parties },
     { titre: 'Une concentration',
       enonce: `<p>Il s'est formé ${cs(nc, 3)} mol d'ions ${Es[3].f} dans V = ${Vc} mL de solution.</p>`,
-      parties: [{ type: 'nombre', q: `Quelle est la concentration des ions ${Es[3].f} ?`, label: `c(${Es[3].f}) =`, unite: UNITE.c, valeur: nc / (Vc / 1000), rel: .01, signe: false, affiche: cs(nc / (Vc / 1000), 3),
+      parties: [{ type: 'nombre', calc: true, q: `Quelle est la concentration des ions ${Es[3].f} ?`, label: `c(${Es[3].f}) =`, unite: UNITE.c, valeur: nc / (Vc / 1000), rel: .01, signe: false, affiche: cs(nc / (Vc / 1000), 3),
         diag: v => diagC(v, nc, Vc),
         solution: `<p>V = ${Vc} mL = ${fmt(Vc / 1000)} L.</p><p class="crs-calc">c = ${fr('n', 'V')} = ${fr(`${cs(nc, 3)} mol`, `${fmt(Vc / 1000)} L`)} = <span class="c">${cs(nc / (Vc / 1000), 3)} ${UNITE.c}</span></p>` }] },
   ]);

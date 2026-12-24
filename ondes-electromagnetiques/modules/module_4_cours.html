@@ -84,7 +84,7 @@ function etape2(c_) {
   const [Lcm, Lm, finv, uinv] = LINV;
   c_.aToi(carte, [
     { titre: 'De la fréquence à l\'antenne', enonce: `<p>On veut une antenne demi-onde pour émettre à f = ${fmt(nb)} ${pre}.</p>`, parties: [
-      { type: 'nombre', q: 'Calcule d\'abord la longueur d\'onde λ.', label: 'λ =', valeur: l, unite: 'm', rel: .01, signe: false, diag: v => OEM.diagLambda(v, f, nb),
+      { type: 'nombre', calc: true, q: 'Calcule d\'abord la longueur d\'onde λ.', label: 'λ =', valeur: l, unite: 'm', rel: .01, signe: false, diag: v => OEM.diagLambda(v, f, nb),
         solution: calc(`λ = ${fr(C8, fmt(nb) + ' × 10<sup>' + Math.round(Math.log10(k)) + '</sup>')} = ${c(fmt(+l.toPrecision(3)) + ' m')}`) },
       { type: 'nombre', q: 'Quelle est la longueur L de l\'antenne demi-onde ?', label: 'L =', valeur: l / 2, unite: 'm', rel: .01, signe: false, diag: v => diagL(v, l, 2),
         solution: calc(`L = ${fr('λ', '2')} = ${fr(fmt(+l.toPrecision(3)) + ' m', '2')} = ${c(fmt(+(l / 2).toPrecision(3)) + ' m')}`) }] },
@@ -92,7 +92,7 @@ function etape2(c_) {
       { type: 'nombre', q: 'Quelle est la longueur d\'onde λ de l\'onde qu\'elle reçoit le mieux ?', label: 'λ =', valeur: 2 * Lm, unite: 'm', rel: .01, signe: false,
         diag: v => (proche(v, Lm / 2, .02) ? 'L = λ / 2, donc λ = 2 L (on multiplie).' : proche(v, 2 * Lcm, .02) ? 'En mètres : 1 cm = 0,01 m.' : 'λ = 2 L, en mètres.'),
         solution: calc(`λ = 2 L = 2 × ${fmt(Lm)} m = ${c(fmt(2 * Lm) + ' m')}`) },
-      { type: 'sci', q: 'Quelle est sa fréquence f ?', label: 'f =', valeur: finv, unite: 'Hz', rel: .02, cs: 2, diag: v => OEM.diagFreq(v, 2 * Lm),
+      { type: 'sci', calc: true, q: 'Quelle est sa fréquence f ?', label: 'f =', valeur: finv, unite: 'Hz', rel: .02, cs: 2, diag: v => OEM.diagFreq(v, 2 * Lm),
         solution: calc(`f = ${fr('c', 'λ')} = ${fr(C8, fmt(2 * Lm))} = ${c(sci(finv, 2) + ' Hz')} = ${OEM.txtF(finv, 2)}`) }] },
   ]);
   return carte;

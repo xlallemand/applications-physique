@@ -35,15 +35,15 @@ const G1 = [
   function demarrage() {
     const [v, t] = hasard([[27.8, 2.5], [20, 4], [30, 5], [12, 3], [25, 2]]);
     return { theme: 'Accélération', enonce: `<p>Un véhicule passe de 0 à ${fmt(v)} m/s en ${fmt(t)} s, avec une accélération constante.</p>`,
-      parties: [fq.nombre('Calcule son accélération (3 chiffres significatifs).', 'a =', v / t, MS2, { signe: false, rel: .01, affiche: fmt(r3(v / t)),
+      parties: [fq.nombre('Calcule son accélération (3 chiffres significatifs).', 'a =', v / t, MS2, { calc: true, signe: false, rel: .01, affiche: fmt(r3(v / t)),
         diag: x => proche(x, t / v, .02) ? 'Rapport inversé : a = Δv / Δt.' : proche(x, v * t, .02) ? 'On divise : a = Δv / Δt.' : 'a = Δv / Δt.', solution: calc(`a = ${fr('Δv', 'Δt')} = ${fr(fmt(v) + ' − 0', fmt(t))} ${eg(v / t)} ${c(fmt(r3(v / t)) + ' ' + MS2)}`) })] };
   },
   function kmh() {
     const [v, t] = hasard([[100, 2.5], [100, 8], [90, 10], [50, 5], [72, 4], [130, 12]]);
     return { theme: 'Accélération et km/h', enonce: `<p>Une voiture passe de 0 à ${v} km/h en ${fmt(t)} s.</p>`,
-      parties: [fq.nombre('Convertis la vitesse finale en m/s (3 chiffres significatifs).', 'v =', v / 3.6, 'm/s', { signe: false, rel: .01, affiche: fmt(r3(v / 3.6)),
+      parties: [fq.nombre('Convertis la vitesse finale en m/s (3 chiffres significatifs).', 'v =', v / 3.6, 'm/s', { calc: true, signe: false, rel: .01, affiche: fmt(r3(v / 3.6)),
           diag: x => proche(x, v * 3.6, .02) ? 'Des km/h aux m/s, on <b>divise</b> par 3,6.' : 'v (m/s) = v (km/h) / 3,6.', solution: calc(`v = ${fr(v, '3,6')} ${eg(v / 3.6)} ${c(fmt(r3(v / 3.6)) + ' m/s')}`) }),
-        fq.nombre('Calcule son accélération (3 chiffres significatifs).', 'a =', v / 3.6 / t, MS2, { signe: false, rel: .01, affiche: fmt(r3(v / 3.6 / t)),
+        fq.nombre('Calcule son accélération (3 chiffres significatifs).', 'a =', v / 3.6 / t, MS2, { calc: true, signe: false, rel: .01, affiche: fmt(r3(v / 3.6 / t)),
           diag: x => proche(x, v / t, .02) ? 'Utilise la vitesse en m/s.' : 'a = Δv / Δt.', solution: calc(`a = ${fr(fmt(r3(v / 3.6)), fmt(t))} ${eg(v / 3.6 / t)} ${c(fmt(r3(v / 3.6 / t)) + ' ' + MS2)}`) })] };
   },
   function deuxVitesses() {
@@ -55,7 +55,7 @@ const G1 = [
   function duree() {
     const [v, a] = hasard([[20, 4], [27.8, 11.1], [30, 2.5], [12, 1.5]]);
     return { theme: 'Durée', enonce: `<p>Un véhicule accélère de 0 à ${fmt(v)} m/s avec une accélération constante de ${fmt(a)} ${MS2}.</p>`,
-      parties: [fq.nombre('Combien de temps lui faut-il (3 chiffres significatifs) ?', 'Δt =', v / a, 's', { signe: false, rel: .01, affiche: fmt(r3(v / a)),
+      parties: [fq.nombre('Combien de temps lui faut-il (3 chiffres significatifs) ?', 'Δt =', v / a, 's', { calc: true, signe: false, rel: .01, affiche: fmt(r3(v / a)),
         diag: x => proche(x, v * a, .02) ? 'a = Δv / Δt donc Δt = Δv / a : on divise.' : proche(x, a / v, .02) ? 'Rapport inversé : Δt = Δv / a.' : 'Δt = Δv / a.', solution: calc(`a = ${fr('Δv', 'Δt')} donc Δt = ${fr('Δv', 'a')} = ${fr(fmt(v), fmt(a))} ${eg(v / a)} ${c(fmt(r3(v / a)) + ' s')}`) })] };
   },
 ];

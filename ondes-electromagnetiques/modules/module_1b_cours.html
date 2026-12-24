@@ -64,7 +64,7 @@ function etape1(c_) {
   const lf = C / ONDE_F[0];
   c_.aToi(carte, ONDES.map(([l, t], i) => ({ titre: `Domaine d'une onde (${i + 1})`, parties: [qDomaine(l, t)] })).concat([
     { titre: 'À partir de la fréquence', enonce: `<p>Une onde a pour fréquence f = ${ONDE_F[1]}.</p>`, parties: [
-      { type: 'sci', q: 'Calcule sa longueur d\'onde.', label: 'λ =', valeur: lf, unite: 'm', rel: .02, cs: 2, diag: v => OEM.diagLambda(v, ONDE_F[0]),
+      { type: 'sci', calc: true, q: 'Calcule sa longueur d\'onde.', label: 'λ =', valeur: lf, unite: 'm', rel: .02, cs: 2, diag: v => OEM.diagLambda(v, ONDE_F[0]),
         solution: calc(`λ = ${fr('c', 'f')} = ${fr('3,00 × 10<sup>8</sup>', ONDE_F[1].replace(' Hz', '').replace('100 MHz', '100 × 10<sup>6</sup>'))} = ${c(sci(lf, 2) + ' m')}`) },
       qDomaine(lf, sci(lf, 2) + ' m', 'Dans quel domaine est cette onde ?')] },
   ]));

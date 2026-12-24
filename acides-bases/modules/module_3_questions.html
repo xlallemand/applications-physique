@@ -48,14 +48,14 @@ function qMesure() {
 function qPH() {
   const c = concentration();
   return { theme: 'Calculer un pH', enonce: `<p>Dans une solution, ${CH} = ${sci(c, 2)} ${UNITE.c}.</p>`,
-    parties: [{ type: 'nombre', q: 'Calcule le pH de cette solution (une décimale).', label: 'pH =', valeur: pHde(c), tol: .051, dec: 1,
+    parties: [{ type: 'nombre', calc: true, q: 'Calcule le pH de cette solution (une décimale).', label: 'pH =', valeur: pHde(c), tol: .051, dec: 1,
       diag: v => diagPH(v, c), solution: `<p class="ph-calc">pH = −log(${CH}) = −log(${sci(c, 2)}) ≈ <span class="c">${fmt(pHde(c), 1)}</span></p>` }] };
 }
 // [H3O+] à partir du pH
 function qH() {
   const ph = hasard([1.6, 2.3, 3.5, 4.7, 5.2, 6.4, 7.8, 8.5, 9.3, 10.6, 11.2, 12.9]);
   return { theme: 'Calculer ' + CH, enonce: `<p>Une solution a un pH de ${fmt(ph)}.</p>`,
-    parties: [{ type: 'sci', q: `Calcule ${CH} (deux chiffres significatifs).`, label: `${CH} =`, unite: UNITE.c, valeur: Hde(ph), cs: 2,
+    parties: [{ type: 'sci', calc: true, q: `Calcule ${CH} (deux chiffres significatifs).`, label: `${CH} =`, unite: UNITE.c, valeur: Hde(ph), cs: 2,
       diag: v => diagH(v, ph), solution: `<p class="ph-calc">${CH} = 10<sup>−pH</sup> = 10<sup>−${fmt(ph)}</sup> ≈ <span class="c">${sci(Hde(ph), 2)} ${UNITE.c}</span></p>` }] };
 }
 // sens d'évolution
@@ -92,7 +92,7 @@ function qSurvie() {
       { type: 'nombre', q: `À quel pH ${qui} disparaissent-${b.f ? 'elles' : 'ils'} ?`, label: 'pH =', valeur: b.fin, tol: .051, dec: 1,
         indice: 'Lis la fin de la barre sur l\'axe du haut (attention, il va de 7,5 à gauche vers 3,5 à droite ; une graduation = 0,1).',
         solution: `<p>La barre s'arrête à pH = <b>${fmt(b.fin, 1)}</b>.</p>` },
-      { type: 'sci', q: `Calcule la concentration en ions ${H3O} correspondante (deux chiffres significatifs).`, label: `${CH} =`, unite: UNITE.c, valeur: Hde(b.fin), cs: 2,
+      { type: 'sci', calc: true, q: `Calcule la concentration en ions ${H3O} correspondante (deux chiffres significatifs).`, label: `${CH} =`, unite: UNITE.c, valeur: Hde(b.fin), cs: 2,
         diag: v => diagH(v, b.fin), solution: `<p class="ph-calc">${CH} = 10<sup>−${fmt(b.fin, 1)}</sup> ≈ <span class="c">${sci(Hde(b.fin), 2)} ${UNITE.c}</span></p>` },
     ] };
 }

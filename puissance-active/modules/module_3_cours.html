@@ -191,9 +191,9 @@ new PH.Cours(document.getElementById('etapes'), [
         <p>C'est π/2 rad : Δt est un quart de période. Ici, ${I} est en avance sur ${U} (il arrive au sommet en premier) : <b>i est en avance de 1,57 rad sur u</b>.</p>
       </div>`);
     aToi(c, [
-      { parties: [{ type: 'nombre', q: 'T = 20 ms et Δt = 2,5 ms. Calcule le déphasage φ (au centième).', label: 'φ ≈', valeur: 2 * Math.PI * 2.5 / 20, tol: .006, unite: 'rad',
+      { parties: [{ type: 'nombre', calc: true, q: 'T = 20 ms et Δt = 2,5 ms. Calcule le déphasage φ (au centième).', label: 'φ ≈', valeur: 2 * Math.PI * 2.5 / 20, tol: .006, unite: 'rad',
         diag: diagPhi(20, 2.5), indice: 'φ = 2π × Δt / T = 2π × 2,5 / 20.', solution: 'φ = 2π × Δt / T = 2π × 2,5 / 20 ≈ 0,79 rad' }] },
-      { parties: [{ type: 'nombre', q: 'T = 10 ms et Δt = 3 ms. Calcule φ (au centième).', label: 'φ ≈', valeur: 2 * Math.PI * 3 / 10, tol: .006, unite: 'rad',
+      { parties: [{ type: 'nombre', calc: true, q: 'T = 10 ms et Δt = 3 ms. Calcule φ (au centième).', label: 'φ ≈', valeur: 2 * Math.PI * 3 / 10, tol: .006, unite: 'rad',
         diag: diagPhi(10, 3), indice: 'φ = 2π × Δt / T = 2π × 3 / 10.', solution: 'φ = 2π × Δt / T = 2π × 3 / 10 ≈ 1,88 rad' }] },
       choix('T = 20 ms et Δt = 0,004 s. Le déphasage vaut :', [
         { id: 'ok', label: 'φ ≈ 1,26 rad' }, { id: 'a', label: 'φ ≈ 0,0013 rad' }, { id: 'b', label: 'φ ≈ 1 257 rad' }], 'ok',
@@ -236,7 +236,7 @@ new PH.Cours(document.getElementById('etapes'), [
           { id: '4', label: '4 ms' }, { id: '16', label: '16 ms' }, { id: '10', label: '10 ms' }, { id: '6', label: '6 ms' }], bonne: '4', melanger: false,
           indice: 'Lis la date d\'un sommet de u, puis celle du sommet de i le plus proche.', indices: { 16: 'Ces deux sommets ne sont pas voisins : prends le sommet de i le plus proche du sommet de u.' },
           solution: 'Sommet de u à 6 ms, sommet de i le plus proche à 10 ms : Δt = 10 − 6 = 4 ms.' },
-        { type: 'nombre', q: 'Calcule φ (au centième).', label: 'φ ≈', valeur: 2 * Math.PI * 4 / 20, tol: .006, unite: 'rad', diag: diagPhi(20, 4),
+        { type: 'nombre', calc: true, q: 'Calcule φ (au centième).', label: 'φ ≈', valeur: 2 * Math.PI * 4 / 20, tol: .006, unite: 'rad', diag: diagPhi(20, 4),
           indice: 'φ = 2π × Δt / T = 2π × 4 / 20.', solution: 'φ = 2π × 4 / 20 ≈ 1,26 rad' },
         { type: 'choix', q: 'Qui est en avance ?', options: AVANCE.slice(0, 2), bonne: 'u', melanger: false,
           indice: 'Quelle courbe arrive à son sommet en premier ?', solution: 'u atteint son sommet (6 ms) avant i (10 ms) : u est en avance de 1,26 rad sur i.' },

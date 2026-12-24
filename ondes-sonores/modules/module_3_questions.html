@@ -37,9 +37,9 @@ function diagL(v, I) {
   return 'L = 10 log(I / I<sub>0</sub>) : calcule d\'abord I / I<sub>0</sub>, puis son log, puis multiplie par 10.';
 }
 const diagI = (v, L) => (proche(v, Math.pow(10, L / 10), .03) ? 'Il manque I<sub>0</sub> : I = I<sub>0</sub> × 10<sup>L/10</sup>.' : proche(v, 1e-12 * Math.pow(10, L), .03) ? 'L\'exposant est <b>L / 10</b>, pas L.' : 'I = I<sub>0</sub> × 10<sup>L/10</sup>, avec I<sub>0</sub> = 10<sup>−12</sup> W·m<sup>−2</sup>.');
-const nombreL = (q, I, opts) => fq.nombre(q, 'L =', niveau(I), 'dB', Object.assign({ tol: .15, signe: false, affiche: fmt(niveau(I), 1), diag: v => diagL(v, I),
+const nombreL = (q, I, opts) => fq.nombre(q, 'L =', niveau(I), 'dB', Object.assign({ calc: true, tol: .15, signe: false, affiche: fmt(niveau(I), 1), diag: v => diagL(v, I),
   solution: calc(`L = 10 log${fr('I', 'I<sub>0</sub>')} = 10 log${fr(sci(I, 2), I0f)} ≈ ${c(fmt(niveau(I), 1) + ' dB')}`) }, opts));
-const sciI = (q, L, lab) => ({ type: 'sci', q, label: (lab || 'I') + ' =', valeur: intensite(L), unite: 'W·m<sup>−2</sup>', cs: 2, diag: v => diagI(v, L),
+const sciI = (q, L, lab) => ({ type: 'sci', calc: true, q, label: (lab || 'I') + ' =', valeur: intensite(L), unite: 'W·m<sup>−2</sup>', cs: 2, diag: v => diagI(v, L),
   solution: calc(`${lab || 'I'} = I<sub>0</sub> × 10<sup>L/10</sup> = ${I0f} × 10<sup>${fmt(L)}/10</sup> ≈ ${c(sci(intensite(L), 2) + ' W·m<sup>−2</sup>')}`) });
 
 /* ---------- Groupe 1 : L à partir de I ---------- */
@@ -85,7 +85,7 @@ const distance = () => ({ theme: 'Intensité et distance', enonce: OS.svgDistanc
 function identiques() {
   const L = hasard([62, 68, 74, 81, 87, 93]);
   return { theme: 'Deux sources identiques', enonce: `<p>Un haut-parleur seul produit un niveau sonore de ${L} dB. On ajoute un second haut-parleur identique, qui diffuse le même son.</p>`,
-    parties: [fq.nombre('Quel est le niveau sonore avec les deux haut-parleurs ?', 'L =', niveau(2 * intensite(L)), 'dB', { tol: .2, signe: false, affiche: fmt(L + 3),
+    parties: [fq.nombre('Quel est le niveau sonore avec les deux haut-parleurs ?', 'L =', niveau(2 * intensite(L)), 'dB', { calc: true, tol: .2, signe: false, affiche: fmt(L + 3),
       diag: v => (Math.abs(v - 2 * L) < .5 ? '<b>Les niveaux ne s\'additionnent pas</b> : l\'intensité double, le niveau augmente de 3 dB.' : 'Intensité doublée : + 3 dB.'),
       solution: calc(`L = 10 log${fr('2 I<sub>1</sub>', 'I<sub>0</sub>')} = ${L} + 10 log 2 ≈ ${c(fmt(L + 3) + ' dB')}`) })] };
 }
@@ -105,7 +105,7 @@ function differentes() {
     parties: [
       sciI('1. Calcule l\'intensité sonore I<sub>1</sub> de la première source.', LA, 'I<sub>1</sub>'),
       sciI('Calcule celle de la deuxième, I<sub>2</sub>.', LB, 'I<sub>2</sub>'),
-      { type: 'sci', q: '2. Calcule l\'intensité sonore totale I.', label: 'I =', valeur: It, unite: 'W·m<sup>−2</sup>', cs: 2,
+      { type: 'sci', calc: true, q: '2. Calcule l\'intensité sonore totale I.', label: 'I =', valeur: It, unite: 'W·m<sup>−2</sup>', cs: 2,
         diag: v => (proche(v, intensite(LA + LB), .05) ? 'Ce sont les intensités qui s\'additionnent : I = I<sub>1</sub> + I<sub>2</sub>.' : 'I = I<sub>1</sub> + I<sub>2</sub> : attention aux puissances de 10.'),
         solution: calc(`I = ${sci(IA, 2)} + ${sci(IB, 2)} ≈ ${c(sci(It, 2) + ' W·m<sup>−2</sup>')}`) },
       nombreL('3. Déduis-en le niveau sonore total (au dixième).', It, { diag: v => (Math.abs(v - (LA + LB)) < .5 ? '<b>Les niveaux ne s\'additionnent pas</b> : L = 10 log(I / I<sub>0</sub>) avec l\'intensité totale.' : diagL(v, It)) }),

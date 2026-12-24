@@ -60,7 +60,7 @@
         { indices: { mc: 'La température ne change pas pendant la solidification : c\'est un changement d\'état.', div: 'Plus il y a d\'eau, plus il faut d\'énergie : on multiplie.' } }),
       scient('Calcule l\'énergie Q (3 chiffres significatifs, signe compris).', 'Q =', 500 * -334, 'J',
         calc(`Q = m × L = 500 g × (−334 J·g<sup>−1</sup>) ≈ ${c('−1,67 × 10<sup>5</sup> J')}`) + '<p>m en g avec L en J·g<sup>−1</sup> : le résultat est en J. On peut la noter Q ou E. Q < 0 : l\'eau <b>cède</b> cette énergie.</p>',
-        { diag: v => (pr(v, 500 * 334) ? 'L est négative (solidification) : l\'eau cède de l\'énergie, Q < 0.' : pr(v, -.5 * 334) || pr(v, .5 * 334) ? 'L est en J·g<sup>−1</sup> : garde la masse en grammes (500 g).' : 'Q = m × L = 500 × (−334).') }),
+        { calc: true, diag: v => (pr(v, 500 * 334) ? 'L est négative (solidification) : l\'eau cède de l\'énergie, Q < 0.' : pr(v, -.5 * 334) || pr(v, .5 * 334) ? 'L est en J·g<sup>−1</sup> : garde la masse en grammes (500 g).' : 'Q = m × L = 500 × (−334).') }),
     ],
   };
 
@@ -199,12 +199,12 @@
         { cs: 2, rel: .02, diag: v => (pr(v, 560) ? 'm = ρ × V : multiplie le volume par la masse volumique (1 000 kg·m<sup>−3</sup>).' : pr(v, 560 / 1000) || pr(v, 1000 / 560) ? 'm = ρ × V (on multiplie).' : 'm = 1 000 × 560.') }),
       scient('Calcule l\'énergie thermique reçue par l\'eau du bassin (2 chiffres significatifs).', 'Q =', Q17, 'J',
         calc('Q = m × c<sub>eau</sub> × (θ<sub>f</sub> − θ<sub>i</sub>) = ρ × V × c<sub>eau</sub> × (θ<sub>f</sub> − θ<sub>i</sub>)') + calc(`Q = 1 000 × 560 × 4,18 × 10<sup>3</sup> × (28 − 17) ≈ ${c('2,6 × 10<sup>10</sup> J')}`),
-        { cs: 2, rel: .02, diag: v => (pr(v, Q17 / 1000) ? 'Convertis c en J : 4,18 kJ·kg<sup>−1</sup>·K<sup>−1</sup> = 4,18 × 10<sup>3</sup> J·kg<sup>−1</sup>·K<sup>−1</sup>.' : pr(v, -Q17) ? 'L\'eau chauffe : Q > 0.' : pr(v, m17 * 4180 * 28) ? 'C\'est l\'écart θ<sub>f</sub> − θ<sub>i</sub> = 28 − 17 = 11 °C.' : 'Q = 5,6 × 10<sup>5</sup> × 4 180 × (28 − 17).') }),
+        { calc: true, cs: 2, rel: .02, diag: v => (pr(v, Q17 / 1000) ? 'Convertis c en J : 4,18 kJ·kg<sup>−1</sup>·K<sup>−1</sup> = 4,18 × 10<sup>3</sup> J·kg<sup>−1</sup>·K<sup>−1</sup>.' : pr(v, -Q17) ? 'L\'eau chauffe : Q > 0.' : pr(v, m17 * 4180 * 28) ? 'C\'est l\'écart θ<sub>f</sub> − θ<sub>i</sub> = 28 − 17 = 11 °C.' : 'Q = 5,6 × 10<sup>5</sup> × 4 180 × (28 − 17).') }),
       scient('d) En déduire Q<sub>c</sub>.', 'Q<sub>c</sub> =', Q17, 'J', `<p>Toute l'énergie cédée par le fluide est reçue par l'eau : Q<sub>c</sub> = |Q| = ${c('2,6 × 10<sup>10</sup> J')}.</p>`,
-        { cs: 2, rel: .02, diag: v => (pr(v, -Q17) ? 'Q<sub>c</sub> est une grandeur positive (énoncé) : Q<sub>c</sub> = |Q|.' : 'Sans déperdition, l\'énergie cédée par le fluide est celle reçue par l\'eau.') }),
+        { calc: true, cs: 2, rel: .02, diag: v => (pr(v, -Q17) ? 'Q<sub>c</sub> est une grandeur positive (énoncé) : Q<sub>c</sub> = |Q|.' : 'Sans déperdition, l\'énergie cédée par le fluide est celle reçue par l\'eau.') }),
       scient('e) Détermine Q<sub>f</sub>.', 'Q<sub>f</sub> =', 1.8e10, 'J',
         calc('Q<sub>f</sub> + W<sub>e</sub> − Q<sub>c</sub> = 0, donc Q<sub>f</sub> = Q<sub>c</sub> − W<sub>e</sub>') + calc(`Q<sub>f</sub> = 2,6 × 10<sup>10</sup> − 8,0 × 10<sup>9</sup> ≈ ${c('1,8 × 10<sup>10</sup> J')}`),
-        { cs: 2, rel: .03, diag: v => (pr(v, Q17 + We) || pr(v, 2.6e10 + We) ? 'D\'après b), Q<sub>f</sub> = Q<sub>c</sub> − W<sub>e</sub> (on retranche W<sub>e</sub>).' : pr(v, -1.8e10) ? 'Q<sub>f</sub> est positive : Q<sub>f</sub> = Q<sub>c</sub> − W<sub>e</sub>.' : 'Q<sub>f</sub> = Q<sub>c</sub> − W<sub>e</sub> = 2,6 × 10<sup>10</sup> − 8,0 × 10<sup>9</sup>.') }),
+        { calc: true, cs: 2, rel: .03, diag: v => (pr(v, Q17 + We) || pr(v, 2.6e10 + We) ? 'D\'après b), Q<sub>f</sub> = Q<sub>c</sub> − W<sub>e</sub> (on retranche W<sub>e</sub>).' : pr(v, -1.8e10) ? 'Q<sub>f</sub> est positive : Q<sub>f</sub> = Q<sub>c</sub> − W<sub>e</sub>.' : 'Q<sub>f</sub> = Q<sub>c</sub> − W<sub>e</sub> = 2,6 × 10<sup>10</sup> − 8,0 × 10<sup>9</sup>.') }),
     ],
   };
 
@@ -229,7 +229,7 @@
     parties: () => [
       nombre('1. Masse de glace sur l\'aile (une décimale).', 'm =', 920 * 5 * .5e-3, 'kg',
         calc('m = ρ<sub>es</sub> × V<sub>glace</sub> = ρ<sub>es</sub> × S × e') + calc(`m = 920 kg·m<sup>−3</sup> × 5 m² × 0,5 × 10<sup>−3</sup> m = ${c('2,3 kg')}`),
-        { tol: .05, dec: 1, diag: v => (pr(v, 2300) ? 'L\'épaisseur doit être en m : e = 0,5 mm = 0,5 × 10<sup>−3</sup> m.' : pr(v, 2.3e-3) || pr(v, .23) ? 'V = S × e avec S en m² et e = 0,5 × 10<sup>−3</sup> m.' : 'm = ρ × V = ρ × S × e.') }),
+        { calc: true, tol: .05, dec: 1, diag: v => (pr(v, 2300) ? 'L\'épaisseur doit être en m : e = 0,5 mm = 0,5 × 10<sup>−3</sup> m.' : pr(v, 2.3e-3) || pr(v, .23) ? 'V = S × e avec S en m² et e = 0,5 × 10<sup>−3</sup> m.' : 'm = ρ × V = ρ × S × e.') }),
     ].concat(etapes(PROBLEMES.bac(), { sans: ['sens'] }).map((p, k, l) => (k === 0 ? Object.assign(p, { q: '2 à 4. ' + p.q }) : p)), [
       { type: 'grille', q: '5. Quels sont les appareils M<sub>1</sub> et M<sub>2</sub> ?', options: [o('A', 'ampèremètre (intensité)'), o('V', 'voltmètre (tension)')],
         lignes: [
@@ -246,7 +246,7 @@
         correction: `<p>M<sub>1</sub> : le courant entre par A (à gauche) et sort par <b>COM</b> (à droite). M<sub>2</sub> : V en haut (côté +), <b>COM</b> en bas (côté −).</p>${dessin('circuit', { com: true })}` },
       nombre('7. Incertitude-type de la tension (deux décimales).', 'u(U) =', .005 * 28.02 + .04, 'V',
         '<p>Valeur lue : 28,02 V, sur le calibre 60 V : 1 digit = 10 mV = 0,01 V.</p>' + calc(`u(U) = ${CE.fr('0,5', '100')} × 28,02 + 4 × 0,01 ≈ ${c('0,18 V')}`),
-        { tol: .006, dec: 2, diag: v => (pr(v, .005 * 28.02) ? 'Ajoute les 4 digits : 4 × 0,01 V.' : pr(v, .005 * 28.02 + .004) ? 'Calibre 60 V : 1 digit = 10 mV = 0,01 V (pas 1 mV).' : pr(v, .5 * 28.02 + .04) ? '0,5 % = 0,5 / 100.' : 'u = 0,5 % × 28,02 + 4 × 0,01.') }),
+        { calc: true, tol: .006, dec: 2, diag: v => (pr(v, .005 * 28.02) ? 'Ajoute les 4 digits : 4 × 0,01 V.' : pr(v, .005 * 28.02 + .004) ? 'Calibre 60 V : 1 digit = 10 mV = 0,01 V (pas 1 mV).' : pr(v, .5 * 28.02 + .04) ? '0,5 % = 0,5 / 100.' : 'u = 0,5 % × 28,02 + 4 × 0,01.') }),
       { type: 'schema', titrePalette: 'Étiquettes', q: '8. Complète la chaîne énergétique de la résistance chauffante.',
         schema: chaineEnergie({ entree: { slot: 'in' }, conv: { slot: 'conv' }, sortie: { slot: 'out' } }),
         etiquettes: [
@@ -260,9 +260,9 @@
         { tol: .5, diag: v => (pr(v, 250) ? 'Il y a cinq éléments chauffants de 250 W chacun.' : pr(v, 28 * 250) ? 'La batterie alimente 5 résistances de 250 W : P = 5 × 250.' : 'P = 5 × 250.') }),
       nombre('10. Durée t<sub>1</sub> du dégivrage, en secondes.', 't<sub>1</sub> =', dt, 's',
         calc('E = P × Δt, donc Δt = E / P') + calc(`Δt = ${CE.fr('8,14 × 10<sup>5</sup> J', '1 250 W')} ≈ ${c('651 s')}`),
-        { tol: 3, affiche: '651', diag: v => (pr(v, E * 1250) ? 'Δt = E / P : on divise l\'énergie par la puissance.' : pr(v, E / 250) ? 'Utilise la puissance totale des cinq résistances : 1 250 W.' : 'Δt = 8,14 × 10<sup>5</sup> / 1 250.') }),
+        { calc: true, tol: 3, affiche: '651', diag: v => (pr(v, E * 1250) ? 'Δt = E / P : on divise l\'énergie par la puissance.' : pr(v, E / 250) ? 'Utilise la puissance totale des cinq résistances : 1 250 W.' : 'Δt = 8,14 × 10<sup>5</sup> / 1 250.') }),
       nombre('Convertis cette durée en minutes (une décimale).', 't<sub>1</sub> =', dt / 60, 'min', calc(`t<sub>1</sub> = 651 / 60 ≈ ${c('10,9 min')}`),
-        { tol: .11, dec: 1, diag: v => (pr(v, dt / 100) ? '1 min = 60 s (pas 100 s).' : pr(v, dt * 60) ? 'Pour passer des secondes aux minutes, on divise par 60.' : 't = 651 / 60.') }),
+        { calc: true, tol: .11, dec: 1, diag: v => (pr(v, dt / 100) ? '1 min = 60 s (pas 100 s).' : pr(v, dt * 60) ? 'Pour passer des secondes aux minutes, on divise par 60.' : 't = 651 / 60.') }),
       choix('Cette durée est-elle réaliste ?', [o('oui', 'oui : une dizaine de minutes, c\'est compatible avec la préparation d\'un avion'), o('non', 'non : c\'est beaucoup trop long')], 'oui',
         '<p>Une dizaine de minutes : cette durée paraît <b>réaliste</b> par rapport à la durée totale de préparation d\'un avion avant le décollage.</p>',
         { indices: { non: 'Compare avec la préparation d\'un avion avant le décollage (embarquement, vérifications) : bien plus de 10 minutes.' } }),

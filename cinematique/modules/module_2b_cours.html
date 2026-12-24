@@ -64,9 +64,9 @@ new CIN.Cours(document.getElementById('etapes'), [
     new VEC.Repere(c.querySelector('[data-x="ex"]'), { mode: 'aucun', vecteurs: [fixe('u', [1, 1], [3, 4]), fixe('w', [1, -1], [-6, -2], { nomPos: [.3, -.6] })], extra: g => FIG.decomp([1, 1], [3, 4])(g) });
     CIN.aToi(c, [
       nombre(`${N('A')} ${col(4, 3)}. Calcule ‖${N('A')}‖.`, `‖${N('A')}‖ =`, 5, { diag: diagModule(4, 3), indice: '‖A⃗‖ = √(a² + b²).', solution: `‖${N('A')}‖ = ${R('4² + 3²')} = ${R('25')} = 5` }),
-      nombre(`${N('B')} ${col(-5, 12)}. Calcule ‖${N('B')}‖.`, `‖${N('B')}‖ =`, 13, { diag: diagModule(-5, 12), indice: '(−5)² = 25 : le carré d\'un nombre négatif est positif.', solution: `‖${N('B')}‖ = ${R('(−5)² + 12²')} = ${R('25 + 144')} = ${R('169')} = 13` }),
+      nombre(`${N('B')} ${col(-5, 12)}. Calcule ‖${N('B')}‖.`, `‖${N('B')}‖ =`, 13, { calc: true, diag: diagModule(-5, 12), indice: '(−5)² = 25 : le carré d\'un nombre négatif est positif.', solution: `‖${N('B')}‖ = ${R('(−5)² + 12²')} = ${R('25 + 144')} = ${R('169')} = 13` }),
       nombre(`${N('C')} = ${ij(0, -7)}. Calcule ‖${N('C')}‖.`, `‖${N('C')}‖ =`, 7, { diag: diagModule(0, -7), indice: `${N('C')} ${col(0, -7)} : une flèche verticale de 7 carreaux.`, solution: `‖${N('C')}‖ = ${R('0² + (−7)²')} = ${R('49')} = 7` }),
-      nombre(`${N('D')} = ${ij(2, 5)}. Calcule ‖${N('D')}‖, arrondi au dixième.`, `‖${N('D')}‖ ≈`, Math.sqrt(29), { tol: .051, dec: 1, diag: diagModule(2, 5), indice: 'Calcule 2² + 5², puis prends la racine carrée à la calculatrice.', solution: `‖${N('D')}‖ = ${R('2² + 5²')} = ${R('29')} ≈ 5,4` }),
+      nombre(`${N('D')} = ${ij(2, 5)}. Calcule ‖${N('D')}‖, arrondi au dixième.`, `‖${N('D')}‖ ≈`, Math.sqrt(29), { calc: true, tol: .051, dec: 1, diag: diagModule(2, 5), indice: 'Calcule 2² + 5², puis prends la racine carrée à la calculatrice.', solution: `‖${N('D')}‖ = ${R('2² + 5²')} = ${R('29')} ≈ 5,4` }),
       { titre: 'Lis les coordonnées, puis calcule le module.', figure: z => new VEC.Repere(z, { mode: 'aucun', vecteurs: [fixe('E', [2, 3], [-3, -4])] }), parties: [
         { type: 'coord', label: N('E'), valeurs: [-3, -4], lecture: true, indice: 'De l\'origine à la pointe : horizontalement, puis verticalement.', solution: `${N('E')} ${col(-3, -4)}` },
         { type: 'nombre', label: `‖${N('E')}‖ =`, valeur: 5, tol: 1e-9, diag: diagModule(-3, -4), indice: '√(a² + b²), avec a = −3 et b = −4.', solution: `‖${N('E')}‖ = ${R('(−3)² + (−4)²')} = ${R('25')} = 5` }] },
@@ -92,7 +92,7 @@ new CIN.Cours(document.getElementById('etapes'), [
     const MS = `m·s<sup>${M}1</sup>`;
     CIN.aToi(c, [
       nombre(`Le vecteur vitesse d'un drone est ${N('v')} = ${ij(6, 8)}, coordonnées en ${MS}. Calcule la valeur v de sa vitesse.`, 'v =', 10, { unite: MS, diag: diagModule(6, 8), indice: 'v = ‖v⃗‖ = √(vx² + vy²).', solution: `v = ${R('6² + 8²')} = ${R('100')} = 10 ${MS}` }),
-      nombre(`Une force a pour coordonnées ${col('−9 N', '12 N')}. Calcule sa valeur F.`, 'F =', 15, { unite: 'N', diag: diagModule(-9, 12), indice: 'F = √(Fx² + Fy²).', solution: `F = ${R('(−9)² + 12²')} = ${R('81 + 144')} = ${R('225')} = 15 N` }),
+      nombre(`Une force a pour coordonnées ${col('−9 N', '12 N')}. Calcule sa valeur F.`, 'F =', 15, { calc: true, unite: 'N', diag: diagModule(-9, 12), indice: 'F = √(Fx² + Fy²).', solution: `F = ${R('(−9)² + 12²')} = ${R('81 + 144')} = ${R('225')} = 15 N` }),
       nombre(`Sur un schéma, 1 carreau représente 2 ${MS}. La flèche de ${N('v')} fait 3 carreaux horizontalement et 4 carreaux verticalement. Calcule v.`, 'v =', 10, { unite: MS,
         diag: v => (Math.abs(v - 5) < .01 ? 'La flèche mesure bien 5 carreaux, mais il faut utiliser l\'échelle : 1 carreau représente 2 m·s⁻¹.' : null), indice: 'Longueur de la flèche (Pythagore), puis échelle.', solution: `Longueur : ${R('3² + 4²')} = 5 carreaux, donc v = 5 × 2 = 10 ${MS}.` }),
       { parties: [{ type: 'choix', q: 'La valeur a de l\'accélération d\'un objet est :', colonne: true, options: [o('ok', `le module du vecteur accélération : a = ‖${N('a')}‖`), o('b', 'la 1<sup>re</sup> coordonnée du vecteur accélération'), o('c', 'la somme des coordonnées du vecteur accélération'), o('d', 'toujours égale à la valeur de la vitesse')], bonne: 'ok',
@@ -137,10 +137,10 @@ new CIN.Cours(document.getElementById('etapes'), [
       cur.addEventListener('input', maj);
       maj();
       CIN.aToi(c, [
-        nombre('V = 5 et α = 30°. Calcule le côté adjacent, arrondi au dixième (calculatrice en mode degrés).', 'adjacent ≈', 5 * Math.cos(Math.PI / 6), { tol: .051, dec: 1,
+        nombre('V = 5 et α = 30°. Calcule le côté adjacent, arrondi au dixième (calculatrice en mode degrés).', 'adjacent ≈', 5 * Math.cos(Math.PI / 6), { calc: true, tol: .051, dec: 1,
           diag: v => (Math.abs(v - 5 * Math.cos(30)) < .06 ? 'Ta calculatrice est en mode radians : passe-la en mode degrés.' : Math.abs(v - 2.5) < .06 ? 'C\'est le côté opposé (V × sin α). Le côté adjacent vaut V × cos α.' : null),
           indice: 'adjacent = V × cos α.', solution: 'adjacent = 5 × cos 30° ≈ 4,3' }),
-        nombre('V = 5 et α = 30°. Calcule le côté opposé.', 'opposé =', 2.5, { tol: .051, dec: 1,
+        nombre('V = 5 et α = 30°. Calcule le côté opposé.', 'opposé =', 2.5, { calc: true, tol: .051, dec: 1,
           diag: v => (Math.abs(v - 5 * Math.sin(30)) < .06 ? 'Ta calculatrice est en mode radians : passe-la en mode degrés.' : Math.abs(v - 4.33) < .06 ? 'C\'est le côté adjacent. Le côté opposé vaut V × sin α.' : null),
           indice: 'opposé = V × sin α.', solution: 'opposé = 5 × sin 30° = 2,5' }),
       ], () => cours.continuer(c), 'À toi');

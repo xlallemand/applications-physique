@@ -50,7 +50,7 @@ const qKHz = () => qBandeF([[162e3, '162 kHz'], [135e3, '135 kHz'], [77.5e3, '77
 function qBandeL(liste, theme) {
   const [l, t] = hasard(liste), f = C / l, nb = parseFloat(t.replace(',', '.'));
   return { theme, enonce: `<p>Une onde radio a pour longueur d'onde λ = ${t}.</p>${OEM.figBandes()}`, parties: [
-    { type: 'sci', q: 'Calcule sa fréquence f.', label: 'f =', valeur: f, unite: 'Hz', rel: .02, cs: 2, diag: v => OEM.diagFreq(v, l, nb),
+    { type: 'sci', calc: true, q: 'Calcule sa fréquence f.', label: 'f =', valeur: f, unite: 'Hz', rel: .02, cs: 2, diag: v => OEM.diagFreq(v, l, nb),
       solution: calc(`f = ${fr('c', 'λ')} = ${fr(C8, sci(l, 2))} = ${c(sci(f, 2) + ' Hz')} = ${OEM.txtF(f, 2)}`) },
     partieBande(f, 'Dans quelle bande est cette onde ?')] };
 }

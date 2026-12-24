@@ -59,10 +59,10 @@
         `<p>Le vecteur force de la réaction de la route ${nomV('R')} est perpendiculaire à la trajectoire du camion, donc ${W('R')} = 0.</p>`,
         { indices: { comp: 'Elle compense bien le poids, mais ce n\'est pas la raison : c\'est son angle avec le déplacement (90°) qui rend son travail nul.', route: 'C\'est le déplacement du <b>camion</b> qui compte, et l\'angle entre la force et ce déplacement.' } }),
       nombre('c) Pour calculer l\'énergie cinétique, convertis d\'abord la vitesse en m/s.', `${vA} =`, V18, 'm/s', calc(`${vA} = ${fr('90,0', '3,6')} = ${c('25,0 m/s')}`),
-        { rel: .005, diag: v => (proche(v, 324) ? 'Des km/h aux m/s, on <b>divise</b> par 3,6.' : 'v = 90,0 / 3,6.') }),
+        { calc: true, rel: .005, diag: v => (proche(v, 324) ? 'Des km/h aux m/s, on <b>divise</b> par 3,6.' : 'v = 90,0 / 3,6.') }),
       scient(`Calcule l'énergie cinétique ${EC_},<sub>A</sub> du camion au début du freinage.`, `${EC_},<sub>A</sub> =`, EC18, 'J',
         calc(`${EC_},<sub>A</sub> = ½ × m × v<sup>2</sup> = ½ × 33,0 × 10<sup>3</sup> kg × (25,0 m/s)<sup>2</sup> = ${c('1,03 × 10<sup>7</sup> J')}`),
-        { diag: v => (proche(v, .5 * 33 * 625, .02) ? 'La masse doit être en kg : 33,0 t = 33,0 × 10<sup>3</sup> kg.' : proche(v, .5 * M18 * 8100, .02) ? 'Utilise la vitesse en m/s (25,0 m/s).' : proche(v, 2 * EC18, .02) ? 'N\'oublie pas le ½.' : 'E<sub>c</sub> = ½ m v², m en kg, v en m/s.') }),
+        { calc: true, diag: v => (proche(v, .5 * 33 * 625, .02) ? 'La masse doit être en kg : 33,0 t = 33,0 × 10<sup>3</sup> kg.' : proche(v, .5 * M18 * 8100, .02) ? 'Utilise la vitesse en m/s (25,0 m/s).' : proche(v, 2 * EC18, .02) ? 'N\'oublie pas le ½.' : 'E<sub>c</sub> = ½ m v², m en kg, v en m/s.') }),
       nombre(`d) Que vaut son énergie cinétique ${EC_},<sub>B</sub> à l'arrêt ?`, `${EC_},<sub>B</sub> =`, 0, 'J', '<p>À l\'arrêt, v<sub>B</sub> = 0 : son énergie cinétique est <b>nulle</b>, E<sub>c,B</sub> = 0 J.</p>',
         { tol: 1e-9, diag: () => 'À l\'arrêt, v = 0 : E<sub>c</sub> = ½ × m × 0².' }),
       scient(`e) La variation de l'énergie cinétique est égale à la somme des travaux des forces : détermine le travail de la force de freinage ${W('f')}.`, `${W('f')} =`, -EC18, 'J',
@@ -81,7 +81,7 @@
             theoreme: [`${EC_},<sub>B</sub> − ${EC_},<sub>A</sub> = ${W('P')} + ${W('R')} + ${W('f')}`, '0 − 1,03 × 10<sup>7</sup> = 0 + 0 − f × 60,0',
               `⟺ f = ${fr('1,03 × 10<sup>7</sup>', '60,0')}`, `≈ ${c('1,72 × 10<sup>5</sup> N')}`],
           }),
-        { diag: v => (proche(v, -F18, .02) ? 'L\'intensité d\'une force est positive : −1,03 × 10<sup>7</sup> = −f × 60,0.' : proche(v, EC18 * D18, .02) ? 'On <b>divise</b> par AB.' : proche(v, EC18 / 5, .02) ? 'On divise par la <b>distance</b> AB (60,0 m), pas par la durée.' : 'W(f⃗) = −f × AB.') }),
+        { calc: true, diag: v => (proche(v, -F18, .02) ? 'L\'intensité d\'une force est positive : −1,03 × 10<sup>7</sup> = −f × 60,0.' : proche(v, EC18 * D18, .02) ? 'On <b>divise</b> par AB.' : proche(v, EC18 / 5, .02) ? 'On divise par la <b>distance</b> AB (60,0 m), pas par la durée.' : 'W(f⃗) = −f × AB.') }),
     ],
   };
 
@@ -109,7 +109,7 @@
       choix('Ce travail est :', [o('r', 'résistant'), o('m', 'moteur'), o('n', 'nul')], 'r', '<p>Il est négatif : travail <b>résistant</b>, la pierre ralentit.</p>',
         { indices: { m: 'Les frottements ralentissent la pierre.', n: 'Les frottements ne sont pas perpendiculaires au déplacement.' } }),
       nombre(`e) Calcule l'énergie cinétique ${EC_},<sub>i</sub> de la pierre quand elle quitte la main du joueur (2 chiffres significatifs).`, `${EC_},<sub>i</sub> =`, EC19, 'J',
-        calc(`${EC_},<sub>i</sub> = ½ × m × v<sub>i</sub><sup>2</sup> = ½ × 18,52 kg × (2,8 m/s)<sup>2</sup> ≈ ${c('73 J')}`), { rel: .012, affiche: '73',
+        calc(`${EC_},<sub>i</sub> = ½ × m × v<sub>i</sub><sup>2</sup> = ½ × 18,52 kg × (2,8 m/s)<sup>2</sup> ≈ ${c('73 J')}`), { calc: true, rel: .012, affiche: '73',
           diag: v => (proche(v, 2 * EC19, .02) ? 'N\'oublie pas le ½.' : proche(v, .5 * M19 * V19, .02) ? 'La vitesse est au carré.' : 'E<sub>c</sub> = ½ m v².') }),
       nombre(`Et ${EC_},<sub>f</sub>, quand elle s'immobilise dans la « maison » ?`, `${EC_},<sub>f</sub> =`, 0, 'J', '<p>E<sub>c,f</sub> = 0 J car la pierre est à l\'arrêt.</p>', { tol: 1e-9, diag: () => 'La pierre s\'immobilise : v = 0.' }),
       choix('f) Applique le théorème de l\'énergie cinétique à la pierre en granite.', [o('ok', `0 − ${EC_},<sub>i</sub> = −${mgl}`), o('inv', `${EC_},<sub>i</sub> − 0 = −${mgl}`), o('signe', `0 − ${EC_},<sub>i</sub> = ${mgl}`), o('P', `0 − ${EC_},<sub>i</sub> = m × g × ℓ − ${mgl}`)], 'ok',
@@ -125,7 +125,7 @@
             theoreme: [`${EC_},<sub>f</sub> − ${EC_},<sub>i</sub> = ${Wp('P')} + ${Wp('N')} + ${Wp('f')}`, `0 − 72,6 = 0 + 0 − ${mgl}`, `⟺ μ = ${fr('72,6', 'm × g × ℓ')}`,
               `= ${fr('72,6', '18,52 × 9,81 × 27,5')}`, `≈ ${c('0,015')}`],
           }),
-        { tol: .0003, affiche: '0,015',
+        { calc: true, tol: .0003, affiche: '0,015',
           diag: v => (proche(v, .014, .01) ? '0,0145… s\'arrondit à <b>0,015</b> avec 2 chiffres significatifs (et non 0,014).' : proche(v, 1 / MU, .03) ? 'Rapport inversé : μ = E<sub>c,i</sub> / (m × g × ℓ).' : proche(v, EC19 / (M19 * L19), .03) ? 'N\'oublie pas g au dénominateur.' : 'μ = E<sub>c,i</sub> / (m × g × ℓ).') }),
     ],
   };
@@ -178,7 +178,7 @@
         correction: `<p>La cabine monte : ${nomV('T')}, vers le haut, est dans le sens du déplacement (α = 0°) ; ${nomV('P')}, vers le bas, est opposé au déplacement (α = 180°).</p>` }),
       scient(`f) Calcule le travail ${W('T')} de la force du câble.`, `${W('T')} =`, 2.43e4, 'J',
         demo([`${W('T')} = T × h × cos 0°`, '= 5,4 × 10<sup>3</sup> × 4,5 × 1', `= ${c('2,43 × 10<sup>4</sup> J')}`]),
-        { diag: v => (proche(v, -2.43e4, .02) ? 'La force du câble est dans le sens du déplacement : cos 0° = 1, travail <b>positif</b>.' : proche(v, 5.4e3 / 4.5, .02) ? 'On <b>multiplie</b> la force par la distance.' : 'W = T × h × cos α.') }),
+        { calc: true, diag: v => (proche(v, -2.43e4, .02) ? 'La force du câble est dans le sens du déplacement : cos 0° = 1, travail <b>positif</b>.' : proche(v, 5.4e3 / 4.5, .02) ? 'On <b>multiplie</b> la force par la distance.' : 'W = T × h × cos α.') }),
       choix(`g) La masse est inconnue : exprime le travail du poids ${W('P')} en fonction de m.`, [o('ok', `${W('P')} = −44,1 × m`), o('signe', `${W('P')} = 44,1 × m`), o('sansh', `${W('P')} = −9,81 × m`), o('sansg', `${W('P')} = −4,5 × m`)], 'ok',
         demo([`${W('P')} = P × h × cos 180°`, '= −m × g × h', '= −m × 9,81 × 4,5', `≈ ${c('−44,1 × m')}`]),
         { indices: { signe: 'La cabine monte et le poids est dirigé vers le bas : α = 180°, le travail est <b>négatif</b>.', sansh: 'Le travail est une force multipliée par une <b>distance</b> : il manque h.', sansg: 'P = m × g : il manque g.' } }),
@@ -193,7 +193,7 @@
           theoreme: [`${ECB} − ${ECA} = ${W('P')} + ${W('T')}`, '4,5 × m − 0 = −44,1 × m + 2,43 × 10<sup>4</sup>', '⟺ 4,5 × m + 44,1 × m = 2,43 × 10<sup>4</sup>', '⟺ 48,6 × m = 2,43 × 10<sup>4</sup>',
             `⟺ m = ${fr('2,43 × 10<sup>4</sup>', '48,6')}`, `= ${c('500 kg')}`],
         }),
-        { rel: .01, diag: v => (proche(v, 2.43e4 / 44.1, .02) ? `${ECB} dépend aussi de m : regroupe <b>tous</b> les termes en m du même côté (4,5 m + 44,1 m).` : proche(v, 2.43e4 / 4.5, .02) ? 'Le travail du poids dépend aussi de m : −44,1 × m.' : proche(v, 2.43e4 / 39.6, .02) ? 'En passant −44,1 × m de l\'autre côté, il change de signe : 4,5 m + 44,1 m.' : '4,5 × m = −44,1 × m + 2,43 × 10<sup>4</sup>.') }),
+        { calc: true, rel: .01, diag: v => (proche(v, 2.43e4 / 44.1, .02) ? `${ECB} dépend aussi de m : regroupe <b>tous</b> les termes en m du même côté (4,5 m + 44,1 m).` : proche(v, 2.43e4 / 4.5, .02) ? 'Le travail du poids dépend aussi de m : −44,1 × m.' : proche(v, 2.43e4 / 39.6, .02) ? 'En passant −44,1 × m de l\'autre côté, il change de signe : 4,5 m + 44,1 m.' : '4,5 × m = −44,1 × m + 2,43 × 10<sup>4</sup>.') }),
     ],
   };
 
@@ -212,13 +212,13 @@
         { rel: .001, diag: v => (proche(v, 1.5) ? '1 m = 100 cm : 15 cm = 15 / 100 m.' : proche(v, .015) ? '1 m = 100 cm (et non 1 000).' : '15 cm = 15 / 100 m.') }),
       scient(`c) Énergies cinétiques : calcule ${ECA}, l'énergie cinétique du mouton au moment du choc.`, `${ECA} =`, 2.16e4, 'J',
         demo([`${ECA} = ½ m v<sub>A</sub><sup>2</sup>`, '= ½ × 1 200 × 6,0<sup>2</sup>', `= ${c('2,16 × 10<sup>4</sup> J')}`]),
-        { diag: v => (proche(v, 21.6, .02) ? 'La masse doit être en kg : 1,2 t = 1 200 kg.' : proche(v, 4.32e4, .02) ? 'N\'oublie pas le ½.' : proche(v, 3600, .02) ? 'La vitesse est au carré : 6,0² = 36.' : 'E<sub>c</sub> = ½ m v².') }),
+        { calc: true, diag: v => (proche(v, 21.6, .02) ? 'La masse doit être en kg : 1,2 t = 1 200 kg.' : proche(v, 4.32e4, .02) ? 'N\'oublie pas le ½.' : proche(v, 3600, .02) ? 'La vitesse est au carré : 6,0² = 36.' : 'E<sub>c</sub> = ½ m v².') }),
       nombre(`Que vaut ${ECB}, quand le mouton s'arrête ?`, `${ECB} =`, 0, 'J', `<p>Le mouton s'arrête : ${vB} = 0, donc ${ECB} = 0 J.</p>`, { tol: 1e-9, diag: () => 'Le mouton s\'arrête : v = 0.' }),
       partieAngles(MOUTON, { q: 'd) Travaux : pour chaque force, choisis l\'angle α entre la force et le déplacement A → B.',
         correction: `<p>Le mouton descend : ${nomV('P')}, vers le bas, est dans le sens du déplacement (α = 0°) ; ${nomV('F')}, vers le haut, est opposée au déplacement (α = 180°).</p>` }),
       scient(`e) Calcule le travail du poids ${W('P')} pendant l'enfoncement.`, `${W('P')} =`, 1765.8, 'J',
         demo([`${W('P')} = m × g × h`, '= 1 200 × 9,81 × 0,15', `≈ ${c('1,77 × 10<sup>3</sup> J')}`, '> (1 766 J : garde cette valeur pour la suite)']),
-        { diag: v => (proche(v, -1765.8, .02) ? 'Le mouton descend et le poids est dirigé vers le bas : même sens, travail <b>positif</b>.' : proche(v, 176580, .02) ? 'La hauteur doit être en mètres : 0,15 m.' : proche(v, 1.7658, .02) ? 'La masse doit être en kg : 1 200 kg.' : 'W = m × g × h.') }),
+        { calc: true, diag: v => (proche(v, -1765.8, .02) ? 'Le mouton descend et le poids est dirigé vers le bas : même sens, travail <b>positif</b>.' : proche(v, 176580, .02) ? 'La hauteur doit être en mètres : 0,15 m.' : proche(v, 1.7658, .02) ? 'La masse doit être en kg : 1 200 kg.' : 'W = m × g × h.') }),
       choix(`f) F est inconnue : exprime le travail ${W('F')} de la force du pieu.`, [o('ok', `${W('F')} = −F × 0,15`), o('signe', `${W('F')} = F × 0,15`), o('cm', `${W('F')} = −F × 15`), o('nul', `${W('F')} = 0`)], 'ok',
         demo([`${W('F')} = F × h × cos 180°`, '= −F × h', `= ${c('−F × 0,15')}`]),
         { indices: { signe: `${nomV('F')} est vers le haut et le mouton descend : α = 180°, cos 180° = −1.`, cm: 'La hauteur doit être en mètres : 0,15 m.', nul: `${nomV('F')} est verticale, comme le déplacement : elle n'est pas perpendiculaire.` } }),
@@ -234,7 +234,7 @@
             `⟺ F = ${fr('2,34 × 10<sup>4</sup>', '0,15')}`, `≈ ${c('1,56 × 10<sup>5</sup> N')}`],
           apres: '<p>Avec 23 366 dans la calculatrice : 23 366 / 0,15 ≈ 155 770 N. C\'est environ 13 fois le poids du mouton (1,2 × 10<sup>4</sup> N).</p>',
         }),
-        { diag: v => (proche(v, 2.16e4 / .15, .02) ? 'Le poids travaille aussi pendant l\'enfoncement : W(P⃗) = 1 766 J.' : proche(v, (2.16e4 - 1765.8) / .15, .02) ? 'Le travail du poids est <b>positif</b> : 0,15 F = 1 766 + 2,16 × 10<sup>4</sup>.' : proche(v, 23365.8 / 15, .02) ? 'La hauteur doit être en mètres : 0,15 m.' : '0 − 2,16 × 10<sup>4</sup> = 1 766 − F × 0,15.') }),
+        { calc: true, diag: v => (proche(v, 2.16e4 / .15, .02) ? 'Le poids travaille aussi pendant l\'enfoncement : W(P⃗) = 1 766 J.' : proche(v, (2.16e4 - 1765.8) / .15, .02) ? 'Le travail du poids est <b>positif</b> : 0,15 F = 1 766 + 2,16 × 10<sup>4</sup>.' : proche(v, 23365.8 / 15, .02) ? 'La hauteur doit être en mètres : 0,15 m.' : '0 − 2,16 × 10<sup>4</sup> = 1 766 − F × 0,15.') }),
     ],
   };
 
@@ -251,10 +251,10 @@
         q: 'a) Schéma : place les données de l\'énoncé, valeurs des forces comprises (le « ? » sur la grandeur cherchée).',
         correction: '<p>En A (à l\'arrêt) : v<sub>A</sub> = 0 ; en B (décollage) : v<sub>B</sub> = 270 km/h ; F = 2,4 × 10<sup>5</sup> N ; f = 3,0 × 10<sup>4</sup> N ; AB est cherchée.</p>' }),
       nombre(`b) Énergies cinétiques : convertis d'abord la vitesse de décollage ${vB} en m/s.`, `${vB} =`, 75, 'm/s', demo([`${vB} = ${fr('270', '3,6')} = ${c('75 m/s')}`]),
-        { rel: .005, diag: v => (proche(v, 972) ? 'Des km/h aux m/s, on <b>divise</b> par 3,6.' : '270 / 3,6.') }),
+        { calc: true, rel: .005, diag: v => (proche(v, 972) ? 'Des km/h aux m/s, on <b>divise</b> par 3,6.' : '270 / 3,6.') }),
       scient(`Calcule ${ECB}, l'énergie cinétique de l'avion au décollage (${ECA} = 0 : il part à l'arrêt).`, `${ECB} =`, .5 * 6e4 * 75 * 75, 'J',
         demo([`${ECB} = ½ m ${v2(vB)}`, '= ½ × 6,0 × 10<sup>4</sup> × 75<sup>2</sup>', `= ${c('1,69 × 10<sup>8</sup> J')}`, `> ${ECA} = 0 J : l'avion part à l'arrêt.`]),
-        { diag: v => (proche(v, .5 * 6e4 * 72900, .02) ? 'Utilise la vitesse en m/s : 75 m/s.' : proche(v, 6e4 * 5625, .02) ? 'N\'oublie pas le ½.' : proche(v, .5 * 6e4 * 75, .02) ? 'La vitesse est au carré.' : 'E<sub>c</sub> = ½ m v².') }),
+        { calc: true, diag: v => (proche(v, .5 * 6e4 * 72900, .02) ? 'Utilise la vitesse en m/s : 75 m/s.' : proche(v, 6e4 * 5625, .02) ? 'N\'oublie pas le ½.' : proche(v, .5 * 6e4 * 75, .02) ? 'La vitesse est au carré.' : 'E<sub>c</sub> = ½ m v².') }),
       partieAngles(AVION, { q: 'c) Travaux : pour chaque force, choisis l\'angle α entre la force et le déplacement A → B.',
         correction: `<p>${nomV('P')} et ${nomV('R')} sont perpendiculaires au déplacement : travaux nuls. La poussée est dans le sens du déplacement (α = 0°), les frottements en sens contraire (α = 180°).</p>` }),
       choix(`d) AB est inconnue : exprime les travaux de la poussée et des frottements.`, [
@@ -276,7 +276,7 @@
             `⟺ AB = ${fr('1,69 × 10<sup>8</sup>', '2,1 × 10<sup>5</sup>')}`, `≈ ${c('804 m')}`],
           apres: '<p>Avec la valeur non arrondie : 1,6875 × 10<sup>8</sup> / 2,1 × 10<sup>5</sup> = 803,6 m ≈ 804 m.</p>',
         }),
-        { rel: .01, affiche: '804', diag: v => (proche(v, 1.6875e8 / 2.4e5, .02) ? 'Les frottements travaillent aussi : (F − f) × AB.' : proche(v, 1.6875e8 / 2.7e5, .02) ? 'Le travail des frottements est <b>négatif</b> : 2,4 × 10<sup>5</sup> − 3,0 × 10<sup>4</sup> = 2,1 × 10<sup>5</sup>.' : proche(v, 2.187e9 / 2.1e5, .02) ? 'Utilise la vitesse en m/s.' : '1,69 × 10<sup>8</sup> = (2,4 × 10<sup>5</sup> − 3,0 × 10<sup>4</sup>) × AB.') }),
+        { calc: true, rel: .01, affiche: '804', diag: v => (proche(v, 1.6875e8 / 2.4e5, .02) ? 'Les frottements travaillent aussi : (F − f) × AB.' : proche(v, 1.6875e8 / 2.7e5, .02) ? 'Le travail des frottements est <b>négatif</b> : 2,4 × 10<sup>5</sup> − 3,0 × 10<sup>4</sup> = 2,1 × 10<sup>5</sup>.' : proche(v, 2.187e9 / 2.1e5, .02) ? 'Utilise la vitesse en m/s.' : '1,69 × 10<sup>8</sup> = (2,4 × 10<sup>5</sup> − 3,0 × 10<sup>4</sup>) × AB.') }),
     ],
   };
 
@@ -309,9 +309,9 @@
           theoreme: [`${ECB} − ${ECA} = ${SW4}`, '0 − 27,5 × v<sub>A</sub><sup>2</sup> = 0 + 0 − 880', '⟺ 27,5 × v<sub>A</sub><sup>2</sup> = 880', `⟺ v<sub>A</sub><sup>2</sup> = ${fr('880', '27,5')}`, '= 32',
             `⟺ v<sub>A</sub> = ${rac('32')}`, `≈ ${c('5,66 m/s')}`],
         }),
-        { rel: .01, affiche: '5,66', diag: v => (proche(v, 32) ? 'Tu as trouvé v<sub>A</sub>² : prends la <b>racine carrée</b>.' : proche(v, 4) ? 'N\'oublie pas le ½ : ½ × 55 = 27,5.' : proche(v, 880 / 27.5 / 27.5, .05) ? 'Divise 880 par 27,5, puis prends la racine carrée.' : '27,5 × v<sub>A</sub>² = 880.') }),
+        { calc: true, rel: .01, affiche: '5,66', diag: v => (proche(v, 32) ? 'Tu as trouvé v<sub>A</sub>² : prends la <b>racine carrée</b>.' : proche(v, 4) ? 'N\'oublie pas le ½ : ½ × 55 = 27,5.' : proche(v, 880 / 27.5 / 27.5, .05) ? 'Divise 880 par 27,5, puis prends la racine carrée.' : '27,5 × v<sub>A</sub>² = 880.') }),
       nombre('f) Exprime cette vitesse en km/h (3 chiffres significatifs).', 'v<sub>A</sub> =', Math.sqrt(32) * 3.6, 'km/h', demo(['v<sub>A</sub> = 5,66 × 3,6', `≈ ${c('20,4 km/h')}`]),
-        { rel: .01, affiche: '20,4', diag: v => (proche(v, Math.sqrt(32) / 3.6, .02) ? 'Des m/s aux km/h, on <b>multiplie</b> par 3,6.' : '5,66 × 3,6.') }),
+        { calc: true, rel: .01, affiche: '20,4', diag: v => (proche(v, Math.sqrt(32) / 3.6, .02) ? 'Des m/s aux km/h, on <b>multiplie</b> par 3,6.' : '5,66 × 3,6.') }),
     ],
   };
 
@@ -334,7 +334,7 @@
         correction: `<p>Le poids entraîne le skieur vers le bas : moteur. ${nomV('RN')} est perpendiculaire à la pente : nul. Les frottements s'opposent au mouvement : résistant.</p>` }),
       scient(`d) Calcule le travail du poids ${W('P')}.`, `${W('P')} =`, WP5, 'J',
         demo([`${W('P')} = m × g × h`, '= 80 × 9,81 × 12', `≈ ${c('9,42 × 10<sup>3</sup> J')}`, '> h est le dénivelé : la longueur AB ne sert pas ici.']),
-        { diag: v => (proche(v, 80 * 9.81 * 50, .02) ? 'Pour le poids, on utilise le <b>dénivelé</b> h = 12 m, pas la longueur AB de la piste.' : proche(v, -WP5, .02) ? 'Le skieur <b>descend</b> : le travail du poids est positif.' : proche(v, 960, .02) ? 'P = m × g : il manque g.' : 'W = m × g × h.') }),
+        { calc: true, diag: v => (proche(v, 80 * 9.81 * 50, .02) ? 'Pour le poids, on utilise le <b>dénivelé</b> h = 12 m, pas la longueur AB de la piste.' : proche(v, -WP5, .02) ? 'Le skieur <b>descend</b> : le travail du poids est positif.' : proche(v, 960, .02) ? 'P = m × g : il manque g.' : 'W = m × g × h.') }),
       nombre(`e) Calcule le travail des frottements ${W('f')}, avec son signe.`, `${W('f')} =`, -4500, 'J', demo([`${W('f')} = f × AB × cos 180°`, '= 90 × 50 × (−1)', `= ${c('−4 500 J')}`]),
         { signe: true, rel: .005, diag: v => (proche(v, 4500) ? 'Les frottements s\'opposent au mouvement : cos 180° = −1, travail <b>négatif</b>.' : proche(Math.abs(v), 1080) ? 'Les frottements agissent sur toute la <b>longueur</b> AB = 50 m, pas sur le dénivelé.' : 'W = f × AB × cos 180°.') }),
       choix('f) Écris le théorème de l\'énergie cinétique pour cette situation : quelle égalité est juste ?', [o('ok', `½ m ${v2(vB)} − 0 = m × g × h − f × AB`), o('ab', `½ m ${v2(vB)} − 0 = m × g × AB − f × AB`), o('h', `½ m ${v2(vB)} − 0 = m × g × h − f × h`), o('signe', `½ m ${v2(vB)} − 0 = m × g × h + f × AB`)], 'ok',
@@ -349,7 +349,7 @@
           theoreme: [`${ECB} − ${ECA} = ${W('P')} + ${W('RN')} + ${W('f')}`, `½ × 80 × ${v2(vB)} − 0 = 9 418 + 0 − 4 500`, `⟺ 40 × ${v2(vB)} = 4 918`, `⟺ ${v2(vB)} = ${fr('4 918', '40')}`, '≈ 122,9', `⟺ ${vB} = ${rac('122,9')}`, `≈ ${c('11,1 m/s')}`],
           apres: '<p>Soit environ 40 km/h. Sans frottements, il arriverait à √(2 × 9,81 × 12) ≈ 15,3 m/s.</p>',
         }),
-        { rel: .01, affiche: '11,1', diag: v => (proche(v, V5 * V5, .02) ? 'Tu as trouvé v² : prends la <b>racine carrée</b>.' : proche(v, Math.sqrt(2 * 9.81 * 12), .02) ? 'Tu as oublié le travail des frottements.' : proche(v, Math.sqrt(2 * (WP5 + 4500) / 80), .02) ? 'Le travail des frottements est négatif : 9 418 − 4 500.' : proche(v, Math.sqrt(E5 / 80), .02) ? 'N\'oublie pas le ½ : v² = 2 × 4 918 / 80.' : '40 × v² = 9 418 − 4 500.') }),
+        { calc: true, rel: .01, affiche: '11,1', diag: v => (proche(v, V5 * V5, .02) ? 'Tu as trouvé v² : prends la <b>racine carrée</b>.' : proche(v, Math.sqrt(2 * 9.81 * 12), .02) ? 'Tu as oublié le travail des frottements.' : proche(v, Math.sqrt(2 * (WP5 + 4500) / 80), .02) ? 'Le travail des frottements est négatif : 9 418 − 4 500.' : proche(v, Math.sqrt(E5 / 80), .02) ? 'N\'oublie pas le ½ : v² = 2 × 4 918 / 80.' : '40 × v² = 9 418 − 4 500.') }),
     ],
   };
 

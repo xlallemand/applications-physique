@@ -49,7 +49,7 @@ function qDepuisF(n, liste, pre, k, u, ku, deux) {
   const partieL = fq.nombre(`Quelle est la longueur L de l'antenne ${NOM[n]} ?`, 'L =', L, u, { rel: .01, signe: false,
     diag: v => diagL(v, l / ku, n) || (proche(v, l / n, .02) && ku !== 1 ? `Le résultat est demandé en ${u}.` : OEM.diagLambda(v * n, f, nb, u) + ` Puis L = λ / ${n}.`),
     solution: (deux ? '' : solL) + calc(`L = ${fr('λ', n)} = ${fr(fmt(+l.toPrecision(3)) + ' m', n)} = ${ku === 1 ? c(fmt(+L.toPrecision(3)) + ' m') : `${fmt(+(l / n).toPrecision(3))} m = ${c(fmt(+L.toPrecision(3)) + ' ' + u)}`}`) });
-  const parties = deux ? [fq.nombre('Calcule d\'abord la longueur d\'onde λ.', 'λ =', l, 'm', { rel: .01, signe: false, diag: v => OEM.diagLambda(v, f, nb), solution: solL }), partieL] : [partieL];
+  const parties = deux ? [fq.nombre('Calcule d\'abord la longueur d\'onde λ.', 'λ =', l, 'm', { calc: true, rel: .01, signe: false, diag: v => OEM.diagLambda(v, f, nb), solution: solL }), partieL] : [partieL];
   return { theme: `Antenne ${NOM[n]} à partir de f`, enonce: `<p>On veut une antenne ${NOM[n]} pour une onde de fréquence f = ${fmt(nb)} ${pre}.</p>`, parties };
 }
 const qFMHz = () => qDepuisF(2, [150, 50, 600, 75, 300, 30], 'MHz', 1e6, 'm', 1, true);
@@ -62,7 +62,7 @@ function qInverse() {
     fq.nombre('Quelle est la longueur d\'onde λ de l\'onde qu\'elle reçoit le mieux ?', 'λ =', l, 'm', { rel: .01, signe: false,
       diag: v => (proche(v, Lcm / 200, .02) ? 'L = λ / 2, donc λ = 2 L (on multiplie).' : proche(v, 2 * Lcm, .02) ? 'En mètres : 1 cm = 0,01 m.' : 'λ = 2 L, en mètres.'),
       solution: calc(`λ = 2 L = 2 × ${fmt(Lcm / 100)} m = ${c(fmt(l) + ' m')}`) }),
-    { type: 'sci', q: 'Quelle est sa fréquence f ?', label: 'f =', valeur: f, unite: 'Hz', rel: .02, cs: 2, diag: v => OEM.diagFreq(v, l),
+    { type: 'sci', calc: true, q: 'Quelle est sa fréquence f ?', label: 'f =', valeur: f, unite: 'Hz', rel: .02, cs: 2, diag: v => OEM.diagFreq(v, l),
       solution: calc(`f = ${fr('c', 'λ')} = ${fr(C8, fmt(l))} = ${c(sci(f, 2) + ' Hz')} = ${OEM.txtF(f, 2)}`) }] };
 }
 function qType() {
@@ -75,7 +75,7 @@ function qType() {
 function qBobine() {
   const [L, a, b] = hasard([[11, 8, 5], [11, 6.5, 4.5], [22, 7, 4], [5.5, 6, 5], [1111, 6.5, 4.5], [44, 8, 3]]), p = 2 * a + 2 * b, n = L / (p / 100);
   return { theme: 'Antenne bobinée', enonce: `<p>Une antenne demi-onde de longueur L = ${fmt(L)} m est bobinée sur un rectangle de ${fmt(a)} cm × ${fmt(b)} cm.</p>`, parties: [
-    fq.nombre('Combien de tours de fil faut-il bobiner ?', 'n ≈', n, 'tours', { rel: .02, signe: false,
+    fq.nombre('Combien de tours de fil faut-il bobiner ?', 'n ≈', n, 'tours', { calc: true, rel: .02, signe: false,
       diag: v => (proche(v, L / p, .03) ? 'Convertis le périmètre en mètres (1 cm = 0,01 m).' : proche(v, L / ((a + b) / 100), .03) ? 'Le périmètre est 2 × longueur + 2 × largeur.' : 'n = L / p, avec p = 2 × longueur + 2 × largeur, en mètres.'),
       solution: calc(`p = 2 × ${fmt(a)} + 2 × ${fmt(b)} = ${fmt(p)} cm = ${fmt(p / 100)} m ; n = ${fr(fmt(L) + ' m', fmt(p / 100) + ' m')} ≈ ${c(fmt(Math.round(n)) + ' tours')}`) })] };
 }

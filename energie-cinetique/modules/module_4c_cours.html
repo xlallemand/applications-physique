@@ -62,12 +62,12 @@ function etape1(c_) {
   c_.aToi(carte, [{ titre: 'Une balle lancée vers le haut', enonce: `<p>On lance verticalement vers le haut une balle de <b>200 g</b>, avec une vitesse de <b>8,0 m/s</b>. On cherche la hauteur atteinte (g = 9,81 ${G}, air négligé).</p>`,
     parties: [
       versCours(partieDonnees(LANCER, { m: '200 g', vA: '8,0 m/s', vB: '0 m/s', d: '?' }, { q: '1. Schéma : place les données de l\'énoncé (le « ? » sur la grandeur que l\'on cherche).' })),
-      { type: 'nombre', q: `2. Énergies cinétiques : calcule ${ECA}, l'énergie cinétique de la balle au départ.`, label: `${ECA} =`, valeur: 6.4, unite: 'J', signe: false, rel: .01,
+      { type: 'nombre', calc: true, q: `2. Énergies cinétiques : calcule ${ECA}, l'énergie cinétique de la balle au départ.`, label: `${ECA} =`, valeur: 6.4, unite: 'J', signe: false, rel: .01,
         diag: v => (proche(v, 6400) ? 'La masse doit être en kg : 200 g = 0,200 kg.' : proche(v, 12.8) ? 'N\'oublie pas le ½.' : proche(v, .8) ? 'La vitesse est au carré : 8,0² = 64.' : `${ECA} = ½ × m × ${v2(vA)}.`),
         solution: demo([`${ECA} = ½ m ${v2(vA)}`, '= ½ × 0,200 × 8,0<sup>2</sup>', `= ${c('6,4 J')}`, `> Au sommet, ${vB} = 0 : ${ECB} = 0 J.`]) },
       versCours(partieAngles(LANCER, { q: '3. Travaux : choisis l\'angle α entre le poids et le déplacement A → B.' })),
       partieEquation(LANCER, { q: '4. Écris le théorème de l\'énergie cinétique pour cette situation : quelle égalité est juste ?' }),
-      { type: 'nombre', q: 'Remplace par les valeurs trouvées (0 − 6,4 = −m × g × h), puis calcule la hauteur h atteinte (3 chiffres significatifs).', label: 'h =', valeur: 6.4 / 1.962, affiche: '3,26', rel: .01, unite: 'm', signe: false,
+      { type: 'nombre', calc: true, q: 'Remplace par les valeurs trouvées (0 − 6,4 = −m × g × h), puis calcule la hauteur h atteinte (3 chiffres significatifs).', label: 'h =', valeur: 6.4 / 1.962, affiche: '3,26', rel: .01, unite: 'm', signe: false,
         diag: v => (proche(v, -6.4 / 1.962) ? 'Une hauteur est positive : les deux membres sont négatifs (0 − 6,4 = −m g h), le signe − se simplifie.' : proche(v, 6.4) ? 'Divise par m × g = 0,200 × 9,81 = 1,962.' : proche(v, .0064 / 1.962) || proche(v, 6.4 / 1962) ? 'La masse est en kg : 0,200 kg.' : `h = ${fr('6,4', 'm × g')}.`),
         solution: resolution({
           schema: schemaMvt(Object.assign({ angles: true }, LANCER), { m: '200 g = 0,200 kg', vA: '8,0 m/s', vB: '0 (sommet)', d: '?' }),

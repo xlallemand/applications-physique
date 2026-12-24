@@ -62,11 +62,11 @@ function etape1(c_) {
       ${calc(`Q = ${c('3,34 × 10<sup>7</sup> J')}`)}`)}`);
   c_.aToi(carte, [
     { titre: 'Une bassine d\'eau', enonce: '<p>50 L d\'eau (50 kg) passent de 20 °C à 60 °C.</p>',
-      parties: [{ type: 'sci', q: 'Calcule l\'énergie reçue par l\'eau (3 chiffres significatifs).', label: 'Q =', valeur: 50 * CE * 40, unite: 'J', cs: 3, rel: .01,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule l\'énergie reçue par l\'eau (3 chiffres significatifs).', label: 'Q =', valeur: 50 * CE * 40, unite: 'J', cs: 3, rel: .01,
         diag: v => (pr(v, 50 * CE * 60) ? 'Tu as utilisé T<sub>f</sub> seule : c\'est l\'<b>écart</b> T<sub>f</sub> − T<sub>i</sub> = 40 °C qui compte.' : pr(v, 50 * CE * 80) ? 'C\'est la <b>différence</b> T<sub>f</sub> − T<sub>i</sub>, pas la somme.' : pr(v, 50 * CE * 313) ? 'Pas de conversion en kelvins : un écart de 40 °C est un écart de 40 K.' : 'Q = 50 × 4 180 × (60 − 20).'),
         solution: calc(`Q = 50 × 4 180 × (60 − 20) = ${c('8,36 × 10<sup>6</sup> J')}`) }] },
     { titre: 'c en kJ', enonce: '<p>Une bouilloire chauffe 2,0 kg d\'eau de 15 °C à 85 °C. On donne c = 4,18 kJ·kg<sup>−1</sup>·K<sup>−1</sup>.</p>',
-      parties: [{ type: 'sci', q: 'Calcule l\'énergie reçue par l\'eau, en joules.', label: 'Q =', valeur: 2 * CE * 70, unite: 'J', cs: 3, rel: .01,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule l\'énergie reçue par l\'eau, en joules.', label: 'Q =', valeur: 2 * CE * 70, unite: 'J', cs: 3, rel: .01,
         diag: v => (pr(v, 2 * 4.18 * 70) ? 'Convertis c en J : 4,18 kJ = 4 180 J (sinon le résultat est en kJ).' : pr(v, 2 * CE * 85) ? 'C\'est l\'écart T<sub>f</sub> − T<sub>i</sub> = 70 °C.' : 'c = 4 180 J·kg<sup>−1</sup>·K<sup>−1</sup>, puis Q = 2,0 × 4 180 × 70.'),
         solution: calc('c = 4,18 kJ·kg<sup>−1</sup>·K<sup>−1</sup> = 4 180 J·kg<sup>−1</sup>·K<sup>−1</sup>') + calc(`Q = 2,0 × 4 180 × (85 − 15) = ${c('5,85 × 10<sup>5</sup> J')}`) }] },
     { titre: 'Un écart en kelvins', enonce: '<p>La température de l\'eau passe de 12 °C à 47 °C.</p>',
@@ -89,11 +89,11 @@ function etape2(c_) {
       ${calc(`${Tf} = ${Ti} + ΔT = 15 + 23,9 ≈ ${c('38,9 °C')}`)}`)}`);
   c_.aToi(carte, [
     { titre: 'Élévation', enonce: '<p>100 kg d\'eau reçoivent 5,0 × 10<sup>6</sup> J.</p>',
-      parties: [{ type: 'nombre', q: 'De combien de degrés leur température monte-t-elle ? (une décimale)', label: 'ΔT =', valeur: 5e6 / (100 * CE), unite: 'K', signe: false, tol: .06, dec: 1,
+      parties: [{ type: 'nombre', calc: true, q: 'De combien de degrés leur température monte-t-elle ? (une décimale)', label: 'ΔT =', valeur: 5e6 / (100 * CE), unite: 'K', signe: false, tol: .06, dec: 1,
         diag: v => (pr(v, 5e6 * 100 / CE) || pr(v, 5e6 * CE / 100) ? 'On divise Q par le <b>produit</b> m × c : ΔT = Q / (m × c).' : pr(v, 5e6 / (100 * 4.18)) ? 'c = 4 180 J·kg<sup>−1</sup>·K<sup>−1</sup> (pas 4,18).' : 'ΔT = 5,0 × 10<sup>6</sup> / (100 × 4 180).'),
         solution: calc(`ΔT = ${fr('5,0 × 10<sup>6</sup>', '100 × 4 180')} ≈ ${c('12,0 K')}`) }] },
     { titre: 'Température finale', enonce: '<p>30 kg d\'eau à 18 °C reçoivent 2,5 × 10<sup>6</sup> J.</p>',
-      parties: [{ type: 'nombre', q: 'Calcule l\'élévation de température (une décimale).', label: 'ΔT =', valeur: 2.5e6 / (30 * CE), unite: 'K', signe: false, tol: .06, dec: 1,
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule l\'élévation de température (une décimale).', label: 'ΔT =', valeur: 2.5e6 / (30 * CE), unite: 'K', signe: false, tol: .06, dec: 1,
         diag: v => (pr(v, 18 + 2.5e6 / (30 * CE)) ? 'Ça, c\'est déjà la température finale : on demande d\'abord l\'élévation ΔT.' : 'ΔT = Q / (m × c) = 2,5 × 10<sup>6</sup> / (30 × 4 180).'),
         solution: calc(`ΔT = ${fr('2,5 × 10<sup>6</sup>', '30 × 4 180')} ≈ ${c('19,9 K')}`) },
       { type: 'nombre', q: 'Quelle est la température finale de l\'eau ? (une décimale)', label: `${Tf} =`, valeur: 18 + 2.5e6 / (30 * CE), unite: '°C', signe: false, tol: .06, dec: 1,
@@ -150,7 +150,7 @@ function etape4(c_) {
       parties: [{ type: 'nombre', q: 'Quelle masse d\'eau a traversé le capteur ?', label: 'm =', valeur: 400, unite: 'kg', signe: false, tol: .5,
         diag: v => (pr(v, .4) ? 'Tu as le volume en m³ : 1 m³ d\'eau = 1 000 kg.' : pr(v, .025) || pr(v, 25) ? 'V = D × Δt : on multiplie.' : 'V = 0,10 × 4 = 0,40 m³, soit 400 kg.'),
         solution: calc(`V = 0,10 m³/h × 4 h = 0,40 m³, donc m = ${c('400 kg')}`) },
-      { type: 'sci', q: 'Calcule l\'énergie reçue par l\'eau (3 chiffres significatifs).', label: 'Q =', valeur: 400 * CE * 10, unite: 'J', cs: 3, rel: .01,
+      { type: 'sci', calc: true, q: 'Calcule l\'énergie reçue par l\'eau (3 chiffres significatifs).', label: 'Q =', valeur: 400 * CE * 10, unite: 'J', cs: 3, rel: .01,
         diag: v => (pr(v, .4 * CE * 10) ? 'La masse doit être en kg : 0,40 m³ = 400 kg.' : pr(v, 400 * CE * 25) ? 'C\'est l\'écart de température : 25 − 15 = 10 K.' : 'Q = 400 × 4 180 × (25 − 15).'),
         solution: calc(`Q = 400 × 4 180 × (25 − 15) = ${c('1,67 × 10<sup>7</sup> J')}`) }] },
   ]);

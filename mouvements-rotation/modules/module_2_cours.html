@@ -83,7 +83,7 @@ function etape2(c_) {
       parties: [partieFraction({ sens: 'rads', valeur: 50, q: 'Convertis 50 rad/s en tr/min.',
         solution: calc(`50 rad/s = ${fr('50 / 2π tours', '1 / 60 min')} = ${fr('50 × 60', '2π')} tr/min ≈ ${c('477 tr/min')}`) })] },
     { titre: 'Sans aide', enonce: '<p>Un moteur tourne à 100 rad/s.</p>',
-      parties: [{ type: 'nombre', q: 'Convertis cette vitesse en tr/min (arrondi à l\'unité).', label: 'n =', valeur: 100 * 60 / DEUX_PI, unite: 'tr/min', signe: false, rel: .01, affiche: '955',
+      parties: [{ type: 'nombre', calc: true, q: 'Convertis cette vitesse en tr/min (arrondi à l\'unité).', label: 'n =', valeur: 100 * 60 / DEUX_PI, unite: 'tr/min', signe: false, rel: .01, affiche: '955',
         diag: v => (pr(v, 100 / DEUX_PI / 60) ? 'Diviser par 1/60, c\'est <b>multiplier</b> par 60.' : pr(v, 100 * DEUX_PI * 60) || pr(v, 100 * DEUX_PI / 60) ? 'Des radians aux tours, on <b>divise</b> par 2π.' : pr(v, 100 * 60 / Math.PI) ? 'Un tour vaut 2π rad, pas π.' : pr(v, 6000) ? 'N\'oublie pas de diviser par 2π.' : 'n = 100 × 60 / (2π).'),
         solution: calc(`100 rad/s = ${fr('100 × 60', '2π')} tr/min ≈ ${c('955 tr/min')}`) }] },
   ]);
@@ -102,7 +102,7 @@ function etape3(c_) {
   c_.aToi(carte, [
     { titre: 'Une turbine', enonce: '<p>Une turbine tourne à 50 tr/s.</p>',
       parties: [
-        { type: 'nombre', q: 'Calcule sa vitesse angulaire ω.', label: 'ω =', valeur: DEUX_PI * 50, unite: 'rad/s', signe: false, rel: .01, affiche: '314',
+        { type: 'nombre', calc: true, q: 'Calcule sa vitesse angulaire ω.', label: 'ω =', valeur: DEUX_PI * 50, unite: 'rad/s', signe: false, rel: .01, affiche: '314',
           diag: v => (pr(v, Math.PI * 50) ? 'Un tour vaut 2π rad (pas π).' : pr(v, 50 * DEUX_PI / 60) ? 'Ici n est déjà en tours par <b>seconde</b> : pas de ÷ 60.' : pr(v, 50 / DEUX_PI) ? 'On <b>multiplie</b> par 2π.' : 'ω = 2π × n.'),
           solution: calc(`ω = 2π × 50 ≈ ${c('314 rad/s')}`) },
         { type: 'nombre', q: 'Exprime sa fréquence de rotation en tr/min.', label: 'n =', valeur: 3000, unite: 'tr/min', signe: false, rel: .005,

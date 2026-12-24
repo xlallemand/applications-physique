@@ -42,7 +42,7 @@ const pr = (a, b) => proche(a, b, .02);
 // calcul de N = N₀ e^(−λt), avec les erreurs classiques
 function calculN(N0, N0t, l, lt, t, tt, titre) {
   const N = N0 * Math.exp(-l * t);
-  return { titre, enonce: `<p>N<sub>0</sub> = ${N0t} noyaux ; λ = ${lt} ; t = ${tt}.</p>`, parties: [{ type: 'sci', q: 'Calcule N (3 chiffres significatifs).', label: 'N =', valeur: N, cs: 3, rel: .01,
+  return { titre, enonce: `<p>N<sub>0</sub> = ${N0t} noyaux ; λ = ${lt} ; t = ${tt}.</p>`, parties: [{ type: 'sci', calc: true, q: 'Calcule N (3 chiffres significatifs).', label: 'N =', valeur: N, cs: 3, rel: .01,
     diag: v => (pr(v, N0 * Math.exp(l * t)) ? `Le signe − de l'exposant est oublié : N ne peut pas dépasser N<sub>0</sub>.` : pr(v, N0 * Math.exp(-l) * t) ? `L'exposant est tout le produit −λt : calcule d'abord ${M}λ × t.` : pr(v, N0 * Math.pow(10, -l * t)) ? 'C\'est la touche e<sup>x</sup>, pas 10<sup>x</sup>.' : `N = N<sub>0</sub> × e<sup>${M}λt</sup> : calcule ${M}λ × t, puis e<sup>x</sup>, puis multiplie par N<sub>0</sub>.`),
     solution: `${M}λt = ${M}${fmt(l)} × ${fmt(t)} = ${fmt(+(-l * t).toPrecision(4))} ; N = ${N0t} × e<sup>${fmt(+(-l * t).toPrecision(4))}</sup> ≈ ${sci(N, 3)} noyaux.` }] };
 }
@@ -82,10 +82,10 @@ function etape2(c) {
       options: [o('ok', `${M}λ N<sub>0</sub> e<sup>${M}λt</sup>`), o('meme', `N<sub>0</sub> e<sup>${M}λt</sup>`), o('signe', `λ N<sub>0</sub> e<sup>${M}λt</sup>`)], bonne: 'ok',
       indices: { meme: '(e<sup>ax</sup>)′ = a e<sup>ax</sup> : il faut multiplier par a = −λ.', signe: `a = ${M}λ : la dérivée garde le signe −. C'est A = ${M}N′ qui est positive.` },
       solution: `N′ = N<sub>0</sub> × (${M}λ) e<sup>${M}λt</sup> = ${M}λ N<sub>0</sub> e<sup>${M}λt</sup>, donc A = ${M}N′ = λ N<sub>0</sub> e<sup>${M}λt</sup>.` }] },
-    { titre: 'Activité initiale', parties: [{ type: 'sci', q: `N<sub>0</sub> = 2,0 × 10<sup>9</sup> noyaux, λ = 3,0 × 10<sup>${M}4</sup> s<sup>${M}1</sup>. Calcule A<sub>0</sub>.`, label: 'A<sub>0</sub> =', valeur: 6e5, unite: 'Bq', cs: 2, rel: .01,
+    { titre: 'Activité initiale', parties: [{ type: 'sci', calc: true, q: `N<sub>0</sub> = 2,0 × 10<sup>9</sup> noyaux, λ = 3,0 × 10<sup>${M}4</sup> s<sup>${M}1</sup>. Calcule A<sub>0</sub>.`, label: 'A<sub>0</sub> =', valeur: 6e5, unite: 'Bq', cs: 2, rel: .01,
       diag: v => (pr(v, 2e9 / 3e-4) ? 'On multiplie λ par N<sub>0</sub>.' : pr(v, 2e9) ? 'A<sub>0</sub> = λ × N<sub>0</sub>.' : 'A<sub>0</sub> = λ N<sub>0</sub> : multiplie les puissances de 10.'),
       solution: `A<sub>0</sub> = λ N<sub>0</sub> = 3,0 × 10<sup>${M}4</sup> × 2,0 × 10<sup>9</sup> = 6,0 × 10<sup>5</sup> Bq.` }] },
-    { titre: 'Activité à une date', parties: [{ type: 'nombre', q: `Iode 131 : A<sub>0</sub> = 800 Bq, λ = 0,0866 jour<sup>${M}1</sup>. Calcule A au bout de 8 jours.`, label: 'A ≈', valeur: 800 * Math.exp(-.0866 * 8), unite: 'Bq', affiche: '400', rel: .01, signe: false,
+    { titre: 'Activité à une date', parties: [{ type: 'nombre', calc: true, q: `Iode 131 : A<sub>0</sub> = 800 Bq, λ = 0,0866 jour<sup>${M}1</sup>. Calcule A au bout de 8 jours.`, label: 'A ≈', valeur: 800 * Math.exp(-.0866 * 8), unite: 'Bq', affiche: '400', rel: .01, signe: false,
       diag: v => (pr(v, 800 * Math.exp(.0866 * 8)) ? 'Le signe − de l\'exposant est oublié : l\'activité diminue.' : `A = A<sub>0</sub> e<sup>${M}λt</sup> = 800 × e<sup>${M}0,0866 × 8</sup>.`),
       solution: `A = 800 × e<sup>${M}0,0866 × 8</sup> = 800 × e<sup>${M}0,693</sup> ≈ 400 Bq : 8 jours, c'est justement la demi-vie de l'iode 131.` }] },
   ]);

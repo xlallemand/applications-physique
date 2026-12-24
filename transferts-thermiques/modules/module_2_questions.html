@@ -39,13 +39,13 @@ const G1 = [
   function direct() {
     const [Q, t] = hasard([[6000, 120], [18000, 600], [24000, 300], [9000, 60], [45000, 900]]);
     return { theme: 'Flux thermique', enonce: `<p>Une énergie Q = ${fmt(Q)} J traverse une paroi en Δt = ${t} s.</p>`,
-      parties: [fq.nombre('Calcule le flux thermique.', 'Φ =', Q / t, 'W', { signe: false, diag: v => dPhi(v, Q, t), solution: calc(`Φ = ${fr('Q', 'Δt')} = ${fr(fmt(Q) + ' J', t + ' s')} = ${c(fmt(Q / t) + ' W')}`) })] };
+      parties: [fq.nombre('Calcule le flux thermique.', 'Φ =', Q / t, 'W', { calc: true, signe: false, diag: v => dPhi(v, Q, t), solution: calc(`Φ = ${fr('Q', 'Δt')} = ${fr(fmt(Q) + ' J', t + ' s')} = ${c(fmt(Q / t) + ' W')}`) })] };
   },
   function kJmin() {
     const [Q, m] = hasard([[360, 10], [720, 30], [90, 5], [540, 15], [1200, 40]]);
     const t = m * 60;
     return { theme: 'Flux thermique', enonce: `<p>Un mur laisse passer Q = ${Q} kJ en ${m} min.</p>`,
-      parties: [fq.nombre('Calcule le flux thermique (3 chiffres significatifs).', 'Φ =', Q * 1000 / t, 'W', { signe: false, rel: .01, affiche: fmt(r3(Q * 1000 / t)),
+      parties: [fq.nombre('Calcule le flux thermique (3 chiffres significatifs).', 'Φ =', Q * 1000 / t, 'W', { calc: true, signe: false, rel: .01, affiche: fmt(r3(Q * 1000 / t)),
         diag: v => dPhi(v, Q * 1000, t, 0, m, 1000), solution: calc(`Q = ${Q} kJ = ${fmt(Q * 1000)} J ; Δt = ${m} × 60 = ${t} s<br>Φ = ${fr(fmt(Q * 1000) + ' J', t + ' s')} ≈ ${c(fmt(r3(Q * 1000 / t)) + ' W')}`) })] };
   },
   function heuresMin() {
@@ -54,14 +54,14 @@ const G1 = [
     return { theme: 'Flux thermique', enonce: `<p>Une quantité de chaleur Q = ${fmt(Q)} kJ est échangée à travers une paroi en ${hm(h, m)}.</p>`,
       parties: [fq.nombre('Convertis la durée en secondes.', 'Δt =', t, 's', { signe: false,
           diag: v => proche(v, (h + m / 100) * 3600) ? `${hm(h, m)} n'est pas ${h},${m} h : convertis séparément.` : proche(v, h * 60 + m) ? 'C\'est en minutes : multiplie par 60.' : '1 h = 3 600 s ; 1 min = 60 s.', solution: calc(`Δt = ${h} × 3 600 + ${m} × 60 = ${c(fmt(t) + ' s')}`) }),
-        fq.nombre('Calcule le flux thermique (3 chiffres significatifs).', 'Φ =', Q * 1000 / t, 'W', { signe: false, rel: .01, affiche: fmt(r3(Q * 1000 / t)),
+        fq.nombre('Calcule le flux thermique (3 chiffres significatifs).', 'Φ =', Q * 1000 / t, 'W', { calc: true, signe: false, rel: .01, affiche: fmt(r3(Q * 1000 / t)),
           diag: v => dPhi(v, Q * 1000, t, h, m, 1000), solution: calc(`Φ = ${fr(fmt(Q) + ' × 10<sup>3</sup> J', fmt(t) + ' s')} ≈ ${c(fmt(r3(Q * 1000 / t)) + ' W')}`) })] };
   },
   function MJ() {
     const [Q, m] = hasard([[2.94, 10], [1.8, 30], [3.6, 20], [0.6, 5]]);
     const t = m * 60;
     return { theme: 'Flux thermique', enonce: `<p>Une plaque de cuivre transfère ${fmt(Q)} MJ en ${m} min.</p>`,
-      parties: [fq.nombre('Calcule le flux thermique (3 chiffres significatifs).', 'Φ =', Q * 1e6 / t, 'W', { signe: false, rel: .01, affiche: fmt(r3(Q * 1e6 / t)),
+      parties: [fq.nombre('Calcule le flux thermique (3 chiffres significatifs).', 'Φ =', Q * 1e6 / t, 'W', { calc: true, signe: false, rel: .01, affiche: fmt(r3(Q * 1e6 / t)),
         diag: v => dPhi(v, Q * 1e6, t, 0, m, 1e6), solution: calc(`Φ = ${fr(fmt(Q) + ' × 10<sup>6</sup> J', m + ' × 60 s')} ≈ ${c(fmt(r3(Q * 1e6 / t)) + ' W')}`) })] };
   },
 ];
@@ -71,21 +71,21 @@ const G2 = [
   function minutes() {
     const [P, m] = hasard([[167, 30], [50, 45], [120, 20], [952, 10], [340, 15]]);
     return { theme: 'Énergie transférée', enonce: `<p>Un flux thermique de ${P} W traverse une paroi pendant ${m} min.</p>`,
-      parties: [{ type: 'sci', q: 'Calcule l\'énergie transférée, en joules (2 chiffres significatifs).', label: 'Q =', valeur: P * m * 60, unite: 'J', cs: 2, rel: .05,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule l\'énergie transférée, en joules (2 chiffres significatifs).', label: 'Q =', valeur: P * m * 60, unite: 'J', cs: 2, rel: .05,
         diag: v => proche(v, P * m, .03) ? `La durée doit être en secondes : ${m} min = ${m * 60} s.` : proche(v, P / (m * 60), .03) ? 'On multiplie : Q = Φ × Δt, comme E = P × Δt.' : 'Q = Φ × Δt (comme E = P × Δt), avec Δt en s.',
         solution: calc(`Q = Φ × Δt = ${P} W × ${m * 60} s ≈ ${c(sci(P * m * 60, 2) + ' J')}`) }] };
   },
   function journee() {
     const [P, h] = hasard([[88, 24], [69, 24], [500, 8], [250, 12], [1500, 3]]);
     return { theme: 'Énergie transférée', enonce: `<p>Un flux thermique de ${fmt(P)} W traverse un vitrage pendant ${h} h.</p>`,
-      parties: [{ type: 'sci', q: 'Calcule l\'énergie transférée, en joules (2 chiffres significatifs).', label: 'Q =', valeur: P * h * 3600, unite: 'J', cs: 2, rel: .05,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule l\'énergie transférée, en joules (2 chiffres significatifs).', label: 'Q =', valeur: P * h * 3600, unite: 'J', cs: 2, rel: .05,
         diag: v => proche(v, P * h, .03) ? `Ce sont des Wh : en joules, la durée doit être en secondes (${h} h = ${fmt(h * 3600)} s).` : proche(v, P * h * 60, .03) ? '1 h = 3 600 s.' : 'Q = Φ × Δt (comme E = P × Δt), avec Δt en s.',
         solution: calc(`Q = ${fmt(P)} W × ${h} × 3 600 s ≈ ${c(sci(P * h * 3600, 2) + ' J')}`) }] };
   },
   function duree() {
     const [P, Q] = hasard([[50, 180], [200, 360], [25, 90], [500, 1800]]);
     return { theme: 'Durée d\'un transfert', enonce: `<p>Un flux thermique de ${P} W transfère ${Q} kJ.</p>`,
-      parties: [fq.nombre('Combien de temps faut-il ?', 'Δt =', Q * 1000 / P, 's', { signe: false,
+      parties: [fq.nombre('Combien de temps faut-il ?', 'Δt =', Q * 1000 / P, 's', { calc: true, signe: false,
         diag: v => proche(v, Q / P) ? `Convertis l'énergie en joules : ${Q} kJ = ${fmt(Q * 1000)} J.` : proche(v, P / (Q * 1000)) ? 'Rapport inversé : Δt = Q / Φ.' : 'Q = Φ × Δt (comme E = P × Δt) donc Δt = Q / Φ.',
         solution: calc(`Δt = ${fr('Q', 'Φ')} = ${fr(fmt(Q * 1000) + ' J', P + ' W')} = ${c(fmt(Q * 1000 / P) + ' s')} (soit ${fmt(Q * 1000 / P / 60)} min)`) })] };
   },
@@ -96,7 +96,7 @@ const G3 = [
   function kWh() {
     const [P, h] = hasard([[350, 8], [90, 24], [1200, 5], [250, 12], [8900, 24]]);
     return { theme: 'Énergie en kWh', enonce: `<p>Un flux thermique de ${fmt(P)} W traverse un mur pendant ${h} h.</p>`,
-      parties: [fq.nombre('Calcule l\'énergie perdue, en kWh.', 'Q =', P * h / 1000, 'kWh', { signe: false, rel: .01,
+      parties: [fq.nombre('Calcule l\'énergie perdue, en kWh.', 'Q =', P * h / 1000, 'kWh', { calc: true, signe: false, rel: .01,
         diag: v => proche(v, P * h) ? 'Ce sont des Wh : divise par 1 000.' : proche(v, P * h * 3600 / 1000, .02) ? 'Avec Δt en h, Q = Φ × Δt est en Wh, pas en J.' : 'Q = Φ × Δt (comme E = P × Δt) : Δt en h donne des Wh ; 1 kWh = 1 000 Wh.',
         solution: calc(`Q = ${fmt(P)} W × ${h} h = ${fmt(P * h)} Wh = ${c(fmt(P * h / 1000) + ' kWh')}`) })] };
   },

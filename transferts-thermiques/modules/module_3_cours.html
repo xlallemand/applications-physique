@@ -82,7 +82,7 @@ function etape1(c_) {
   const p5 = fmt(r3((te5 - ti5) / R5));
   c_.aToi(carte, [
     { titre: 'Un flux', enonce: `<p>L'écart de température entre les deux faces d'une paroi est de ${d} °C ; sa résistance thermique est R<sub>th</sub> = ${fmt(R)} K·W<sup>−1</sup>.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule le flux thermique (3 chiffres significatifs).', label: 'Φ =', valeur: d / R, unite: 'W', signe: false, rel: .01, affiche: fmt(r3(d / R)),
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule le flux thermique (3 chiffres significatifs).', label: 'Φ =', valeur: d / R, unite: 'W', signe: false, rel: .01, affiche: fmt(r3(d / R)),
         diag: v => proche(v, d * R, .02) ? 'On divise par R : Φ = ΔT / R.' : proche(v, R / d, .02) ? 'Rapport inversé : Φ = ΔT / R.' : 'Φ = ΔT / R.',
         solution: `<p class="crs-calc">Φ = ${fr('ΔT', 'R')} = ${fr(d, fmt(R))} ≈ ${c(fmt(r3(d / R)) + ' W')}</p>` }] },
     { titre: 'Une température négative', enonce: `<p>Intérieur à ${fmt(a)} °C, extérieur à ${fmt(b)} °C ; R<sub>th</sub> = ${fmt(R2)} K·W<sup>−1</sup>.</p>`,
@@ -97,7 +97,7 @@ function etape1(c_) {
         { type: 'nombre', q: 'Calcule l\'écart de température ΔT.', label: 'ΔT =', valeur: te - ti, unite: 'K', tol: .01,
           aussi: [{ valeur: ti - te, note: noteDTNeg(INT_EXT, EXT_INT) }], diag: () => 'ΔT = T<sub>chaud</sub> − T<sub>froid</sub>.',
           solution: `<p class="crs-calc">ΔT = T<sub>ext</sub> − T<sub>int</sub> = ${te} − ${ti} = ${c((te - ti) + ' K')}</p><p class="tt-note">(Juste aussi : ΔT = T<sub>int</sub> − T<sub>ext</sub> = ${fmt(ti - te)} K, si on compte le flux de l'intérieur vers l'extérieur.)</p>` },
-        { type: 'nombre', q: 'Calcule le flux thermique (3 chiffres significatifs).', label: 'Φ =', valeur: (te - ti) / R4, unite: 'W', rel: .01, affiche: fmt(r3((te - ti) / R4)),
+        { type: 'nombre', calc: true, q: 'Calcule le flux thermique (3 chiffres significatifs).', label: 'Φ =', valeur: (te - ti) / R4, unite: 'W', rel: .01, affiche: fmt(r3((te - ti) / R4)),
           aussi: [{ valeur: (ti - te) / R4, note: noteFluxNeg(INT_EXT, EXT_INT) }],
           diag: v => proche(v, (te - ti) * R4, .02) || proche(-v, (te - ti) * R4, .02) ? 'On divise : Φ = ΔT / R<sub>th</sub>.' : 'Φ = ΔT / R<sub>th</sub>.',
           solution: `<p class="crs-calc">Φ = ${fr('ΔT', 'R<sub>th</sub>')} = ${fr(te - ti, fmt(R4))} ≈ ${c(fmt(r3((te - ti) / R4)) + ' W')}, de l'extérieur vers l'intérieur</p><p class="tt-note">(Juste aussi : Φ = −${fmt(r3((te - ti) / R4))} W, compté de l'intérieur vers l'extérieur.)</p>` }] },
@@ -109,7 +109,7 @@ function etape1(c_) {
         indices: { a: 'Un flux négatif va dans le sens contraire de la flèche : ici, il irait de l\'intérieur vers l\'extérieur, du froid vers le chaud.', b: 'Un flux positif va dans le sens de la flèche : ici, du froid vers le chaud. Or le transfert va toujours du chaud vers le froid.' },
         solution: `<p class="crs-calc">ΔT = ${te5} − ${ti5} = ${te5 - ti5} K ; Φ = ${fr(te5 - ti5, fmt(R5))} = ${p5} W, de l'extérieur (le plus chaud) vers l'intérieur</p><p><b>Deux réponses sont justes</b> : «&nbsp;Φ = ${p5} W, flèche de l'extérieur vers l'intérieur&nbsp;» (écriture préférée en STI2D) et «&nbsp;Φ = −${p5} W, flèche de l'intérieur vers l'extérieur&nbsp;» : le signe «&nbsp;−&nbsp;» indique que le flux va dans le sens contraire de la flèche.</p>` }] },
     { titre: 'Retrouver R', enonce: `<p>Un flux de ${fmt(P3)} W traverse une paroi dont les faces ont un écart de température de ${d3} °C.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule sa résistance thermique (3 chiffres significatifs).', label: 'R<sub>th</sub> =', valeur: d3 / P3, unite: 'K·W<sup>−1</sup>', signe: false, rel: .01, affiche: cs(d3 / P3, 3),
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule sa résistance thermique (3 chiffres significatifs).', label: 'R<sub>th</sub> =', valeur: d3 / P3, unite: 'K·W<sup>−1</sup>', signe: false, rel: .01, affiche: cs(d3 / P3, 3),
         diag: v => proche(v, P3 / d3, .02) ? 'Rapport inversé : Φ = ΔT / R donc R = ΔT / Φ.' : proche(v, P3 * d3, .02) ? 'On divise : R = ΔT / Φ.' : 'R = ΔT / Φ.',
         solution: `<p class="crs-calc">Φ = ${fr('ΔT', 'R')} donc R = ${fr('ΔT', 'Φ')} = ${fr(d3, fmt(P3))} ≈ ${c(cs(d3 / P3, 3) + ' K·W<sup>−1</sup>')}</p>` }] },
   ]);
@@ -135,11 +135,11 @@ function etape2(c_) {
       parties: [{ type: 'nombre', q: 'Écris cette épaisseur en mètres.', label: 'e =', valeur: ecm / 100, unite: 'm', signe: false,
         diag: v => proche(v, ecm / 1000) ? '1 cm = 0,01 m : on divise par 100.' : proche(v, ecm * 100) ? 'Un mètre fait 100 cm : on divise par 100.' : '1 cm = 10<sup>−2</sup> m.', solution: `<p class="crs-calc">e = ${ecm} cm = ${c(fmt(ecm / 100) + ' m')}</p>` }] },
     { titre: 'Une résistance thermique', enonce: `<p>Une couche de ${e2} cm d'épaisseur, de conductivité λ = ${fmt(l2)} W·m<sup>−1</sup>·K<sup>−1</sup>, couvre ${fmt(S2)} m<sup>2</sup>.</p>`,
-      parties: [{ type: 'sci', q: 'Calcule sa résistance thermique (2 chiffres significatifs).', label: 'R<sub>th</sub> =', valeur: R2, unite: 'K·W<sup>−1</sup>', cs: 2, rel: .05,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule sa résistance thermique (2 chiffres significatifs).', label: 'R<sub>th</sub> =', valeur: R2, unite: 'K·W<sup>−1</sup>', cs: 2, rel: .05,
         diag: v => proche(v, R2 * 100, .03) ? `L'épaisseur doit être en mètres : ${e2} cm = ${fmt(e2 / 100)} m.` : proche(v, e2 / 100 * l2 * S2, .03) || proche(v, e2 / 100 * l2 / S2, .03) ? 'R = e / (λ × S) : λ et S sont tous les deux au dénominateur.' : 'R = e / (λ × S), e en m.',
         solution: `<p class="crs-calc">R<sub>th</sub> = ${fr(fmt(e2 / 100) + ' m', fmt(l2) + ' × ' + fmt(S2))} ≈ ${c(sci(R2, 2) + ' K·W<sup>−1</sup>')}</p>` }] },
     { titre: 'Une épaisseur en millimètres', enonce: `<p>Une plaque de ${emm} mm d'épaisseur, de conductivité λ = ${fmt(l3)} W·m<sup>−1</sup>·K<sup>−1</sup>, a une surface de ${fmt(S3)} m<sup>2</sup>.</p>`,
-      parties: [{ type: 'sci', q: 'Calcule sa résistance thermique (2 chiffres significatifs).', label: 'R<sub>th</sub> =', valeur: R3, unite: 'K·W<sup>−1</sup>', cs: 2, rel: .05,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule sa résistance thermique (2 chiffres significatifs).', label: 'R<sub>th</sub> =', valeur: R3, unite: 'K·W<sup>−1</sup>', cs: 2, rel: .05,
         diag: v => proche(v, R3 * 1000, .03) ? `Convertis : ${emm} mm = ${fmt(emm / 1000)} m.` : proche(v, R3 * 10, .03) ? '1 mm = 10<sup>−3</sup> m (et non 10<sup>−2</sup>).' : 'R = e / (λ × S), e en m.',
         solution: `<p class="crs-calc">e = ${emm} mm = ${emm} × 10<sup>−3</sup> m<br>R<sub>th</sub> = ${fr(emm + ' × 10<sup>−3</sup>', fmt(l3) + ' × ' + fmt(S3))} ≈ ${c(sci(R3, 2) + ' K·W<sup>−1</sup>')}</p>` }] },
   ]);
@@ -196,11 +196,11 @@ function etape4(c_) {
   const [R2, l2, S2] = hasard([[0.109, 0.15, 1.6], [0.7, 0.04, 10], [1.5, 0.035, 2], [0.5, 0.03, 4]]);
   c_.aToi(carte, [
     { titre: 'Une conductivité', enonce: `<p>Une plaque de ${fmt(e * 100)} cm d'épaisseur et de ${fmt(S)} m<sup>2</sup> a une résistance thermique de ${fmt(R)} K·W<sup>−1</sup>.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule la conductivité λ du matériau (2 chiffres significatifs).', label: 'λ =', valeur: e / (R * S), unite: 'W·m<sup>−1</sup>·K<sup>−1</sup>', signe: false, rel: .03, affiche: cs(e / (R * S), 2),
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule la conductivité λ du matériau (2 chiffres significatifs).', label: 'λ =', valeur: e / (R * S), unite: 'W·m<sup>−1</sup>·K<sup>−1</sup>', signe: false, rel: .03, affiche: cs(e / (R * S), 2),
         diag: v => proche(v, e * 100 / (R * S), .03) ? 'L\'épaisseur doit être en mètres.' : proche(v, R * S / e, .03) ? 'Rapport inversé : λ = e / (R × S).' : proche(v, e * S / R, .03) ? 'R et S sont tous les deux au dénominateur : λ = e / (R × S).' : 'λ = e / (R × S).',
         solution: `<p class="crs-calc">λ = ${fr('e', 'R × S')} = ${fr(fmt(e) + ' m', fmt(R) + ' × ' + fmt(S))} ≈ ${c(cs(e / (R * S), 2) + ' W·m<sup>−1</sup>·K<sup>−1</sup>')}</p>` }] },
     { titre: 'Une épaisseur', enonce: `<p>On veut une résistance thermique de ${fmt(R2)} K·W<sup>−1</sup> avec un matériau de conductivité ${fmt(l2)} W·m<sup>−1</sup>·K<sup>−1</sup>, sur ${fmt(S2)} m<sup>2</sup>.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule l\'épaisseur nécessaire, en mm (arrondie au mm).', label: 'e =', valeur: R2 * l2 * S2 * 1000, unite: 'mm', signe: false, tol: 1,
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule l\'épaisseur nécessaire, en mm (arrondie au mm).', label: 'e =', valeur: R2 * l2 * S2 * 1000, unite: 'mm', signe: false, tol: 1,
         diag: v => proche(v, R2 * l2 * S2, .03) ? 'C\'est en mètres : convertis en mm (× 1 000).' : proche(v, R2 / (l2 * S2) * 1000, .03) ? 'e = R × λ × S : on multiplie par λ et par S.' : 'R = e / (λ × S) donc e = R × λ × S (en m), puis en mm.',
         solution: `<p class="crs-calc">e = R × λ × S = ${fmt(R2)} × ${fmt(l2)} × ${fmt(S2)} ≈ ${fmt(+(R2 * l2 * S2).toFixed(4))} m = ${c(fmt(Math.round(R2 * l2 * S2 * 1000)) + ' mm')}</p>` }] },
   ]);

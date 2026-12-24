@@ -76,10 +76,10 @@ function etape2(c_) {
   const kmh = hasard([36, 54, 72, 90, 108]), [kmh2, t2] = hasard([[100, 8], [90, 10], [50, 5], [130, 12]]);
   c_.aToi(carte, [
     { titre: 'Une conversion', enonce: `<p>Une voiture roule à ${kmh} km/h.</p>`,
-      parties: [{ type: 'nombre', q: 'Convertis cette vitesse en m/s.', label: 'v =', valeur: kmh / 3.6, unite: 'm/s', signe: false, rel: .01,
+      parties: [{ type: 'nombre', calc: true, q: 'Convertis cette vitesse en m/s.', label: 'v =', valeur: kmh / 3.6, unite: 'm/s', signe: false, rel: .01,
         diag: v => proche(v, kmh * 3.6, .02) ? 'Des km/h aux m/s, on <b>divise</b> par 3,6.' : 'v = v (km/h) / 3,6.', solution: `<p class="crs-calc">v = ${fr(kmh, '3,6')} = ${c(fmt(r3(kmh / 3.6)) + ' m/s')}</p>` }] },
     { titre: 'Une accélération', enonce: `<p>Une voiture passe de 0 à ${kmh2} km/h en ${t2} s.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule son accélération (3 chiffres significatifs).', label: 'a =', valeur: kmh2 / 3.6 / t2, unite: MS2, signe: false, rel: .01, affiche: fmt(r3(kmh2 / 3.6 / t2)),
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule son accélération (3 chiffres significatifs).', label: 'a =', valeur: kmh2 / 3.6 / t2, unite: MS2, signe: false, rel: .01, affiche: fmt(r3(kmh2 / 3.6 / t2)),
         diag: v => proche(v, kmh2 / t2, .02) ? `Convertis d'abord la vitesse en m/s : ${kmh2} km/h = ${fmt(r3(kmh2 / 3.6))} m/s.` : proche(v, kmh2 * 3.6 / t2, .02) ? 'Des km/h aux m/s, on divise par 3,6.' : 'a = Δv / Δt, v en m/s.',
         solution: `<p class="crs-calc">v = ${fr(kmh2, '3,6')} ${eg(kmh2 / 3.6)} ${fmt(r3(kmh2 / 3.6))} m/s ; a = ${fr(fmt(r3(kmh2 / 3.6)), t2)} ${eg(kmh2 / 3.6 / t2)} ${c(fmt(r3(kmh2 / 3.6 / t2)) + ' ' + MS2)}</p>` }] },
   ]);

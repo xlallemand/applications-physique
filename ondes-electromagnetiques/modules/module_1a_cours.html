@@ -87,7 +87,7 @@ function etape2(c_) {
   c_.aToi(carte, FL.map(([nb, pre, k], i) => {
     const f = nb * k, l = C / f;
     return { titre: `Calculer λ (${i + 1})`, enonce: `<p>Une onde électromagnétique a pour fréquence f = ${fmt(nb)} ${pre}.</p>`, parties: [
-      { type: 'nombre', q: 'Quelle est sa longueur d\'onde λ ?', label: 'λ =', valeur: l, unite: 'm', rel: .01, signe: false,
+      { type: 'nombre', calc: true, q: 'Quelle est sa longueur d\'onde λ ?', label: 'λ =', valeur: l, unite: 'm', rel: .01, signe: false,
         diag: v => OEM.diagLambda(v, f, nb),
         solution: calc(`λ = ${fr('c', 'f')} = ${fr(C8, fmt(nb) + ' × 10<sup>' + Math.round(Math.log10(k)) + '</sup>')} = ${c(fmt(+l.toPrecision(3)) + ' m')}`) }] };
   }));
@@ -107,7 +107,7 @@ function etape3(c_) {
   c_.aToi(carte, LF.map(([nb, u, k, uf, kf], i) => {
     const l = nb * k, f = C / l;
     return { titre: `Calculer f (${i + 1})`, enonce: `<p>Une onde électromagnétique a pour longueur d'onde λ = ${fmt(nb)} ${u}.</p>`, parties: [
-      { type: 'sci', q: 'Quelle est sa fréquence f, en Hz ? (écriture scientifique)', label: 'f =', valeur: f, unite: 'Hz', rel: .02, cs: 2,
+      { type: 'sci', calc: true, q: 'Quelle est sa fréquence f, en Hz ? (écriture scientifique)', label: 'f =', valeur: f, unite: 'Hz', rel: .02, cs: 2,
         diag: v => OEM.diagFreq(v, l, nb),
         solution: calc(`${u === 'm' ? '' : `λ = ${fmt(nb)} ${u} = ${sci(l, 2)} m ; `}f = ${fr('c', 'λ')} = ${fr(C8, u === 'm' ? fmt(nb) : sci(l, 2))} = ${c(sci(f, 2) + ' Hz')}`) },
       { type: 'nombre', q: `Écris cette fréquence en ${uf}.`, label: 'f =', valeur: f / kf, unite: uf, rel: .02, signe: false,

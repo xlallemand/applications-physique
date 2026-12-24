@@ -63,7 +63,7 @@ function etape1(c_) {
       parties: [
         { type: 'nombre', q: 'Convertis la masse en kg.', label: 'm =', valeur: .058, unite: 'kg', signe: false, rel: .005,
           diag: v => (proche(v, 58000) ? 'Les kg sont plus grands que les g : le nombre diminue (÷ 1 000).' : '1 kg = 1 000 g : on divise par 1 000.'), solution: calc(`m = 58 / 1 000 = ${c('0,058 kg')}`) },
-        { type: 'nombre', q: `Calcule son énergie cinétique ${EC_}.`, label: `${EC_} =`, valeur: 72.5, unite: 'J', signe: false, rel: .01,
+        { type: 'nombre', calc: true, q: `Calcule son énergie cinétique ${EC_}.`, label: `${EC_} =`, valeur: 72.5, unite: 'J', signe: false, rel: .01,
           diag: x => diagEc(x, .058, 50, { m: 58 }), solution: calc(`${EC_} = 0,5 × 0,058 × 50² = ${c('72,5 J')}`) },
       ] },
     { titre: 'Un cycliste', enonce: '<p>Un cycliste et son vélo (80 kg en tout) roulent à 10 m/s.</p>',

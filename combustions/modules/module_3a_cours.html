@@ -88,7 +88,7 @@ function etape1(c) {
         diag: v => diagN(v, na * Ma, Ma), solution: `<p class="crs-calc">n = ${frac(fmt(na * Ma), Ma)} = <span class="c">${fmt(na)} mol</span></p>` }] },
     { titre: 'Un résultat non entier',
       enonce: `<p>On brûle m = ${fmt(nb * Mb)} g ${b.de} ${fH(b.f)}, de masse molaire M = ${Mb} g/mol.</p>`,
-      parties: [{ type: 'nombre', q: 'Quelle quantité de matière de combustible brûle-t-on ?', label: 'n =', unite: 'mol', valeur: nb, signe: false,
+      parties: [{ type: 'nombre', calc: true, q: 'Quelle quantité de matière de combustible brûle-t-on ?', label: 'n =', unite: 'mol', valeur: nb, signe: false,
         diag: v => diagN(v, nb * Mb, Mb), solution: `<p class="crs-calc">n = ${frac(fmt(nb * Mb), Mb)} = <span class="c">${fmt(nb)} mol</span></p>` }] },
     { titre: 'Dans l\'autre sens',
       enonce: `<p>Une combustion forme n = ${nd} mol ${d.de} ${fH(d.f)}, de masse molaire M = ${Md} g/mol.</p>`,

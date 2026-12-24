@@ -104,12 +104,12 @@
     solution: calculM(f),
   });
   const pN = (f, m) => ({
-    type: 'valeur', q: `Calcule la quantité de matière ${nf(f)}.`, label: `${nf(f)} =`, valeur: m / M(f), unite: 'mol', unites: ['g', 'mol', 'gmol'],
+    type: 'valeur', calc: true, q: `Calcule la quantité de matière ${nf(f)}.`, label: `${nf(f)} =`, valeur: m / M(f), unite: 'mol', unites: ['g', 'mol', 'gmol'],
     indice: 'n = m / M, avec m en g et M en g/mol.', diag: diagN(f, m),
     solution: `${nf(f)} = ${frac(mf(f), Mf(f))} = ${frac(fmt(m), M(f))} = ${fmt(m / M(f))} mol`,
   });
   const pMasse = (f, n) => ({
-    type: 'valeur', q: `Calcule la masse ${mf(f)}.`, label: `${mf(f)} =`, valeur: n * M(f), unite: 'g', unites: ['g', 'mol', 'gmol'],
+    type: 'valeur', calc: true, q: `Calcule la masse ${mf(f)}.`, label: `${mf(f)} =`, valeur: n * M(f), unite: 'g', unites: ['g', 'mol', 'gmol'],
     indice: 'm = n × M, avec n en mol et M en g/mol.', diag: diagMasse(f, n),
     solution: `${mf(f)} = ${nf(f)} × ${Mf(f)} = ${fmt(n)} × ${M(f)} = ${fmt(n * M(f))} g`,
   });

@@ -24,12 +24,12 @@
    Parties de question (p.type) :
      'choix'   p.options [{ id, label }], p.bonne (un id, ou une liste d'ids si plusieurs réponses sont justes),
                p.notes { id: remarque ajoutée à « Juste ! » }, p.indices { id: diagnostic }, p.indice, p.colonne, p.melanger
-     'nombre'  p.label, p.valeur, p.tol (écart absolu) ou p.rel (relatif, 0,5 % par défaut), p.unite,
+     'nombre'  p.label, p.valeur, p.tol (écart absolu) ou p.rel (relatif, 0,5 % par défaut), p.unite, p.calc,
                p.entier, p.signe (false : pas de bouton ±), p.diag(v) → diagnostic, p.indice, p.dec / p.affiche,
                p.aussi [{ valeur, note }] : autres réponses justes, avec la remarque ajoutée à « Juste ! »
      'champs'  plusieurs nombres validés ensemble : p.champs [{ label, valeur, tol, rel, unite, entier, signe }],
                p.ligne (true : sur une seule ligne), p.diag(valeurs) → diagnostic
-     'sci'     écriture a × 10ⁿ : p.label, p.valeur, p.unite, p.rel (3 % par défaut), p.cs, p.diag(v)
+     'sci'     écriture a × 10ⁿ : p.label, p.valeur, p.unite, p.calc, p.rel (3 % par défaut), p.cs, p.diag(v)
      'texte'   p.label, p.reponses ['CO2', …] (comparaison sans espaces ni casse, sauf p.casse),
                p.diag(texte) → diagnostic, p.affiche, p.largeur (px)
      'perso'   outil propre à l'application : p.monter(zone, api) → { montrer() }
@@ -203,6 +203,8 @@
     return chiffres >= (/(3|trois) chiffres/.test(p.q || '') ? 3 : 2) && Math.abs(v - valeur) <= .5 * Math.pow(10, -d) * (1 + 1e-6);
   }
 
+  // icône calculatrice après l'unité (p.calc : valeur qui se calcule à la calculatrice, charte §7)
+  const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
   // Une valeur numérique
   function pNombre(zone, p, api) {
     const d = el('div', 'crs-valeur');
@@ -210,6 +212,7 @@
     const ch = champ({ entier: p.entier, signe: p.signe, aria: p.aria });
     d.appendChild(ch.el);
     if (p.unite) d.appendChild(el('span', 'crs-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     ch.input.addEventListener('input', () => api.effacer());
@@ -276,6 +279,7 @@
     s.appendChild(a.el); s.appendChild(el('span', 'crs-x10', '× 10')); s.appendChild(n.el);
     d.appendChild(s);
     if (p.unite) d.appendChild(el('span', 'crs-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     [a.input, n.input].forEach(i => { i.addEventListener('input', () => api.effacer()); surEntree(i, valider); });
@@ -314,6 +318,7 @@
     if (p.largeur) input.style.width = p.largeur + 'px';
     d.appendChild(input);
     if (p.unite) d.appendChild(el('span', 'crs-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     input.addEventListener('input', () => api.effacer());

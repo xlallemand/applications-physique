@@ -51,7 +51,7 @@ function qL(theme, liste, signe, nomL) {
   const [, L, phrase, nl] = hasard(liste), [m, mTxt, mKg] = hasard(MASSES), Q = signe * m * L * 1000;
   const sym = nomL || nl;
   return { theme, enonce: `<p>${phrase.replace('{m}', mTxt)}</p><p class="ph-donnees">Donnée : ${sym} = ${fmt(L)} ${ULk}.</p>`,
-    parties: [fq.sci('Calcule l\'énergie Q reçue (3 chiffres significatifs, signe compris).', 'Q =', Q, 'J', { cs: 3, rel: .01, diag: v => diagL(v, Q),
+    parties: [fq.sci('Calcule l\'énergie Q reçue (3 chiffres significatifs, signe compris).', 'Q =', Q, 'J', { calc: true, cs: 3, rel: .01, diag: v => diagL(v, Q),
       solution: (mKg ? calc(`m = ${mTxt} = ${mKg}`) : '') + calc(`Q = m × ${signe < 0 ? `(−${sym})` : sym} = ${fmt(m)} × ${signe < 0 ? `(−${fmt(L)} × 10<sup>3</sup>)` : `${fmt(L)} × 10<sup>3</sup>`}`) +
         calc(`Q = ${c_(sci(Q, 3) + ' J')}`) + (signe < 0 ? '<p>Q < 0 : le corps cède cette énergie.</p>' : '') })] };
 }
@@ -94,7 +94,7 @@ function qChoixL(t) {
     parties: [
       fq.nombre(`a) Quelle est la valeur de la chaleur latente de ${T.nom}, ${SYM[t]} ?`, SYM[t] + ' =', L, ULk, { signe: true, tol: .5, affiche: fmt(L), diag: diagL1,
         solution: `<p>${T.s < 0 ? inv : `La ${T.nom} est donnée :`} ${SYM[t]} = ${c_(fmt(L) + ' ' + ULk)}${T.s < 0 ? ' : même valeur, signe opposé.' : '.'}</p>` }),
-      fq.sci('b) Calcule l\'énergie Q reçue (3 chiffres significatifs, signe compris).', 'Q =', Q, 'J', { cs: 3, rel: .01, diag: v => diagL(v, Q),
+      fq.sci('b) Calcule l\'énergie Q reçue (3 chiffres significatifs, signe compris).', 'Q =', Q, 'J', { calc: true, cs: 3, rel: .01, diag: v => diagL(v, Q),
         solution: (mKg ? calc(`m = ${mTxt} = ${mKg}`) : '') + calc(`Q = m × ${SYM[t]} = ${fmt(m)} × ${L < 0 ? '(' : ''}${fmt(L)} × 10<sup>3</sup>${L < 0 ? ')' : ''}`) +
           calc(`Q = ${c_(sci(Q, 3) + ' J')}`) + (L < 0 ? '<p>Q < 0 : le corps cède cette énergie.</p>' : '') }),
     ] };

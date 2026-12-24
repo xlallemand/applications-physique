@@ -130,7 +130,7 @@ function etape3(c) {
       <p class="crs-calc">pH = 9,4 : ${CH} = 10<sup>−9,4</sup> = 3,98… × 10<sup>−10</sup> ≈ <span class="c">4,0 × 10<sup>−10</sup> ${UNITE.c}</span></p>`, 'Exemples du cours')}`);
   const p1 = hasard([1.5, 2.2, 3.7, 4.3, 5.8]), p2 = hasard([7.6, 8.3, 9.1, 10.5, 11.8, 12.4]);
   const calc = ph => ({ enonce: `<p>Une solution a un pH de ${fmt(ph)}.</p>`,
-    parties: [{ type: 'sci', q: `Calcule ${CH} (deux chiffres significatifs).`, label: `${CH} =`, unite: UNITE.c, valeur: Hde(ph), cs: 2,
+    parties: [{ type: 'sci', calc: true, q: `Calcule ${CH} (deux chiffres significatifs).`, label: `${CH} =`, unite: UNITE.c, valeur: Hde(ph), cs: 2,
       diag: v => diagH(v, ph),
       solution: `<p class="crs-calc">${CH} = 10<sup>−${fmt(ph)}</sup> ≈ <span class="c">${sci(Hde(ph), 2)} ${UNITE.c}</span></p>` }] });
   c.aToi(carte, [calc(p1), calc(p2)]);

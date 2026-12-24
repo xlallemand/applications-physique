@@ -93,9 +93,9 @@ function etape2(c_) {
       ${calc(`${FX} = ½ × ρ × v² × S × ${CX} = 0,5 × 1 kg/m³ × (10 m/s)² × 0,50 m² × 0,90 = ${c('22,5 N')}`)}`)}`);
   const itemV = { titre: 'Une voiture', enonce: `<p>Une voiture roule à <b>90 km/h</b> dans l'air (ρ = 1,0 kg/m³) ; S = 2,0 m², ${CX} = 0,30.</p>`,
     parties: [
-      { type: 'nombre', q: 'Convertis la vitesse en m/s.', label: 'v =', valeur: 25, unite: 'm/s', signe: false,
+      { type: 'nombre', calc: true, q: 'Convertis la vitesse en m/s.', label: 'v =', valeur: 25, unite: 'm/s', signe: false,
         diag: v => (proche(v, 324) ? 'Des km/h aux m/s, on <b>divise</b> par 3,6.' : 'v (m/s) = v (km/h) / 3,6.'), solution: calc(`v = 90 / 3,6 = ${c('25 m/s')}`) },
-      { type: 'nombre', q: `Calcule la traînée ${FX}.`, label: `${FX} =`, valeur: 187.5, unite: 'N', rel: .0135, signe: false,
+      { type: 'nombre', calc: true, q: `Calcule la traînée ${FX}.`, label: `${FX} =`, valeur: 187.5, unite: 'N', rel: .0135, signe: false,
         diag: v => (proche(v, 375) ? 'N\'oublie pas le facteur ½.' : proche(v, 7.5) ? 'La vitesse est <b>au carré</b> : v² = 25² = 625.' : proche(v, traine(1, 90, 2, .3), .02) ? 'Utilise la vitesse en m/s (25 m/s).' : `${FX} = 0,5 × ρ × v² × S × ${CX}.`),
         solution: calc(`${FX} = 0,5 × 1,0 × 25² × 2,0 × 0,30 = ${c('187,5 N')} ≈ 190 N`) + '<p>190 N (2 chiffres significatifs, comme les données) convient aussi.</p>' },
     ] };
@@ -104,13 +104,13 @@ function etape2(c_) {
       { type: 'nombre', q: 'Convertis le maître-couple en m².', label: 'S =', valeur: .0035, unite: 'm²', rel: .01, signe: false, affiche: '0,0035',
         diag: v => (proche(v, .35) ? '1 cm² = 10<sup>−4</sup> m² (et non 10<sup>−2</sup>) : un carré de 1 cm de côté, c\'est 0,01 m × 0,01 m.' : proche(v, 350000) ? 'Les m² sont plus grands que les cm² : le nombre doit diminuer.' : '35 cm² = 35 × 10<sup>−4</sup> m².'),
         solution: calc(`S = 35 × 10<sup>−4</sup> m² = ${c('0,0035 m²')}`) },
-      { type: 'nombre', q: `Calcule la traînée ${FX}.`, label: `${FX} =`, valeur: .35, unite: 'N', rel: .01, signe: false,
+      { type: 'nombre', calc: true, q: `Calcule la traînée ${FX}.`, label: `${FX} =`, valeur: .35, unite: 'N', rel: .01, signe: false,
         diag: v => (proche(v, .7) ? 'N\'oublie pas le facteur ½.' : proche(v, 3500) ? 'Utilise S en m² (0,0035 m²).' : proche(v, .0175) ? 'La vitesse est <b>au carré</b> : v² = 400.' : `${FX} = 0,5 × ρ × v² × S × ${CX}.`),
         solution: calc(`${FX} = 0,5 × 1,0 × 20² × 0,0035 × 0,50 = ${c('0,35 N')}`) },
     ] };
   const itemN = { titre: 'Un nageur', enonce: `<p>Un nageur avance à 2,0 m/s dans l'<b>eau</b> (ρ = 1 000 kg/m³) ; S = 0,10 m², ${CX} = 0,80.</p>`,
     parties: [
-      { type: 'nombre', q: `Calcule la traînée ${FX}.`, label: `${FX} =`, valeur: 160, unite: 'N', rel: .01, signe: false,
+      { type: 'nombre', calc: true, q: `Calcule la traînée ${FX}.`, label: `${FX} =`, valeur: 160, unite: 'N', rel: .01, signe: false,
         diag: v => (proche(v, .16) ? 'Dans l\'eau, ρ = 1 000 kg/m³ (et non 1 kg/m³ comme l\'air).' : proche(v, 320) ? 'N\'oublie pas le facteur ½.' : proche(v, 80) ? 'La vitesse est <b>au carré</b> : v² = 4.' : `${FX} = 0,5 × ρ × v² × S × ${CX} avec ρ = 1 000 kg/m³.`),
         solution: calc(`${FX} = 0,5 × 1 000 × 2,0² × 0,10 × 0,80 = ${c('160 N')}`) + '<p>Dans l\'eau, mille fois plus dense que l\'air, la traînée est bien plus grande.</p>' },
     ] };

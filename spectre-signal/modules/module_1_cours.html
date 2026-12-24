@@ -94,7 +94,7 @@ function etape2(c_) {
       <p>Le terme de rang 3, a<sub>3</sub> × sin(3 × ω × t), est une sinusoïde de fréquence 3 × 50 = ${c('150 Hz')}.</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Une pulsation', enonce: '<p>Un signal a pour fréquence f = 200 Hz.</p>', parties: [
-      { type: 'nombre', q: 'Calcule sa pulsation ω.', label: 'ω =', valeur: 2 * Math.PI * 200, unite: 'rad/s', rel: .01, signe: false, affiche: '1 257', diag: v => diagOmega(v, 200),
+      { type: 'nombre', calc: true, q: 'Calcule sa pulsation ω.', label: 'ω =', valeur: 2 * Math.PI * 200, unite: 'rad/s', rel: .01, signe: false, affiche: '1 257', diag: v => diagOmega(v, 200),
         solution: calc(`ω = 2 × π × 200 Hz ≈ ${c('1 257 rad/s')}`) },
       { type: 'nombre', q: 'Quelle est la fréquence du terme de rang 4 ?', label: 'f<sub>4</sub> =', valeur: 800, unite: 'Hz', signe: false,
         diag: v => (proche(v, 204) ? 'On <b>multiplie</b> la fréquence par le rang : 4 × 200.' : proche(v, 50) ? 'On multiplie par le rang, on ne divise pas.' : 'Fréquence du terme de rang n : n × f.'),

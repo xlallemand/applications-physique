@@ -81,7 +81,7 @@ function depuisVitesse() {
     parties: [
       { type: 'coord', q: `Donne les coordonnées de ${N('a')}.`, label: N('a'), valeurs: [vx[0], vy[0]], unite: MS2, indice: `a<sub>x</sub> = ${dd('v<sub>x</sub>')} et a<sub>y</sub> = ${dd('v<sub>y</sub>')}.`,
         diag: v => (v[0] === vx[1] || v[1] === vy[1] ? 'La dérivée d\'une constante est 0 : seul le terme en t compte.' : null), solution: `a<sub>x</sub> = ${fmt(vx[0])} ${MS2} et a<sub>y</sub> = ${fmt(vy[0])} ${MS2}` },
-      { type: 'nombre', q: `Calcule la valeur a de l'accélération${ent ? '' : ', arrondie au dixième'}.`, label: `a ${ent ? '=' : '≈'}`, valeur: a, tol: ent ? 1e-9 : .051, dec: ent ? 0 : 1, unite: MS2, indice: 'a = √(ax² + ay²).',
+      { type: 'nombre', calc: true, q: `Calcule la valeur a de l'accélération${ent ? '' : ', arrondie au dixième'}.`, label: `a ${ent ? '=' : '≈'}`, valeur: a, tol: ent ? 1e-9 : .051, dec: ent ? 0 : 1, unite: MS2, indice: 'a = √(ax² + ay²).',
         solution: `a = ${R(`${sq(vx[0])} + ${sq(vy[0])}`)} ${egal(a)} ${MS2}` }] };
 }
 function depuisPosition() {
@@ -102,7 +102,7 @@ function valeur() {
   const x = [nz(4), entre(-9, 9), entre(-9, 9)], y = [nz(4), entre(-9, 9), entre(-9, 9)];
   const a = Math.hypot(2 * x[0], 2 * y[0]), ent = Number.isInteger(a);
   return { theme: 'Valeur de l\'accélération', consigne: `Un point M a pour coordonnées x(t) = ${poly(x)} et y(t) = ${poly(y)} (en m). Calcule la valeur de son accélération${ent ? '' : ', arrondie au dixième'}.`,
-    parties: [{ type: 'nombre', label: `a ${ent ? '=' : '≈'}`, valeur: a, tol: ent ? 1e-9 : .051, dec: ent ? 0 : 1, unite: MS2,
+    parties: [{ type: 'nombre', calc: true, label: `a ${ent ? '=' : '≈'}`, valeur: a, tol: ent ? 1e-9 : .051, dec: ent ? 0 : 1, unite: MS2,
       diag: w => (Math.abs(w - Math.abs(2 * x[0]) - Math.abs(2 * y[0])) < .01 ? 'On n\'additionne pas : a = √(ax² + ay²).' : Math.abs(w - Math.hypot(x[0], y[0])) < .06 ? 'La dérivée de at² est 2at, puis celle de 2at est 2a.' : null),
       indice: 'Dérive deux fois x(t) et y(t), puis a = √(ax² + ay²).',
       solution: `a<sub>x</sub> = ${fmt(2 * x[0])} ${MS2} ; a<sub>y</sub> = ${fmt(2 * y[0])} ${MS2} ; a = ${R(`${sq(2 * x[0])} + ${sq(2 * y[0])}`)} ${egal(a)} ${MS2}` }] };

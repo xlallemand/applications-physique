@@ -76,7 +76,7 @@ function etape2(c) {
       <p>Quand ${CH} = 10<sup>−n</sup> ${UNITE.c}, le pH vaut n.</p>`, 'Exemples du cours')}`);
   const c1 = concentration(), c2 = concentration();
   const calc = v => ({ enonce: `<p>${CH} = ${sci(v, 2)} ${UNITE.c}.</p>`,
-    parties: [{ type: 'nombre', q: 'Calcule le pH de cette solution (une décimale).', label: 'pH =', valeur: pHde(v), tol: .051, dec: 1,
+    parties: [{ type: 'nombre', calc: true, q: 'Calcule le pH de cette solution (une décimale).', label: 'pH =', valeur: pHde(v), tol: .051, dec: 1,
       diag: x => diagPH(x, v),
       solution: `<p class="crs-calc">pH = −log(${sci(v, 2)}) ≈ <span class="c">${fmt(pHde(v), 1)}</span></p>` }] });
   c.aToi(carte, [calc(c1), calc(c2)]);

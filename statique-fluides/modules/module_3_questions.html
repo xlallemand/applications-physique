@@ -49,7 +49,7 @@ function qFondSchema() {
         { pt: 'B', desc: 'fond', role: 'bas', p: null }], h: { label: fmt(d) + ' m' }, intrus: [VIDE],
         solution: `<p>A (surface) : point haut, P<sub>A</sub> = P<sub>atm</sub>. B (fond) : point bas, inconnue. h = ${fmt(d)} m.</p>` }),
       choixFormule({ haut: 'A', bas: 'B', cherche: 'bas' }),
-      fq.sci('Calcule la pression absolue au fond (3 chiffres significatifs).', 'P<sub>B</sub> =', P, 'Pa', { cs: 3, rel: .006,
+      fq.sci('Calcule la pression absolue au fond (3 chiffres significatifs).', 'P<sub>B</sub> =', P, 'Pa', { calc: true, cs: 3, rel: .006,
         diag: diagHydro({ cherche: 'bas', Ph: 1e5, rho: 1000, g: G, h: d, surface: true }),
         solution: calc(`P<sub>B</sub> = P<sub>A</sub> + ρ × g × h = 10<sup>5</sup> + 1 000 × 9,81 × ${fmt(d)} ≈ ${c(s(P, 3) + ' Pa')}`) })] };
 }
@@ -57,7 +57,7 @@ function qFondSchema() {
 function qFond() {
   const d = hasard([5, 8, 12, 15, 25]), P = 1e5 + 1000 * G * d;
   return { theme: 'Pression en profondeur', enonce: `<p>Un plongeur nage à <b>${d} m</b> sous la surface d'un lac (eau douce).</p>`,
-    parties: [fq.sci('Calcule la pression absolue de l\'eau à cette profondeur (2 chiffres significatifs).', 'P =', P, 'Pa', { cs: 2, rel: .02,
+    parties: [fq.sci('Calcule la pression absolue de l\'eau à cette profondeur (2 chiffres significatifs).', 'P =', P, 'Pa', { calc: true, cs: 2, rel: .02,
       diag: diagHydro({ cherche: 'bas', Ph: 1e5, rho: 1000, g: G, h: d, surface: true }),
       solution: calc(`Point haut : la surface, P = P<sub>atm</sub>. P = P<sub>atm</sub> + ρ × g × h = 10<sup>5</sup> + 1 000 × 9,81 × ${d} ≈ ${c(s(P) + ' Pa')}`) })] };
 }
@@ -65,7 +65,7 @@ function qFond() {
 function qFondRel() {
   const d = hasard([2.0, 3.5, 6.0, 10]), r = 1000 * G * d;
   return { theme: 'Pression relative au fond', enonce: `<p>Une cuve d'eau ouverte à l'air libre a une profondeur de ${fmt(d)} m.</p>`,
-    parties: [fq.sci('Calcule la pression <b>relative</b> au fond (2 chiffres significatifs).', 'P<sub>rel</sub> =', r, 'Pa', { cs: 2, rel: .02,
+    parties: [fq.sci('Calcule la pression <b>relative</b> au fond (2 chiffres significatifs).', 'P<sub>rel</sub> =', r, 'Pa', { calc: true, cs: 2, rel: .02,
       diag: v => (pr(v, 1e5 + r) ? 'C\'est la pression absolue. La pression relative est l\'écart avec P<sub>atm</sub> : P<sub>rel</sub> = ρ × g × h.' : pr(v, 1000 * d) ? 'Tu as oublié g.' : 'P<sub>rel</sub> = P<sub>abs</sub> − P<sub>atm</sub> = ρ × g × h.'),
       solution: calc(`P<sub>abs</sub> = P<sub>atm</sub> + ρ × g × h, donc P<sub>rel</sub> = P<sub>abs</sub> − P<sub>atm</sub> = ρ × g × h = 1 000 × 9,81 × ${fmt(d)} ≈ ${c(s(r) + ' Pa')}`) })] };
 }
@@ -81,7 +81,7 @@ function qHautSchema() {
         h: { label: fmt(h) + ' m' }, intrus: [{ label: ATM, indice: 'A n\'est pas une surface libre : sa pression est réglée par le réducteur.' }],
         solution: `<p>A (arrivée) : point bas, P<sub>A</sub> = ${fmt(pb)} bar. C (combles) : point haut, inconnue. h = ${fmt(h)} m.</p>` }),
       choixFormule({ haut: 'C', bas: 'A', cherche: 'haut' }),
-      fq.sci('Calcule P<sub>C</sub> (2 chiffres significatifs).', 'P<sub>C</sub> =', P, 'Pa', { cs: 2, rel: .02,
+      fq.sci('Calcule P<sub>C</sub> (2 chiffres significatifs).', 'P<sub>C</sub> =', P, 'Pa', { calc: true, cs: 2, rel: .02,
         diag: diagHydro({ cherche: 'haut', Pb: pb * 1e5, rho: 1000, g: G, h, bar: true }),
         solution: calc(`P<sub>C</sub> = P<sub>A</sub> − ρ × g × h = ${fmt(pb)} × 10<sup>5</sup> − 1 000 × 9,81 × ${fmt(h)} ≈ ${c(s(P) + ' Pa')}`) })] };
 }
@@ -89,7 +89,7 @@ function qHaut() {
   const [pb, h, txt] = hasard([[4.0, 12, 'au 4ᵉ étage, 12 m plus haut'], [5.0, 18, 'au 6ᵉ étage, 18 m plus haut'], [2.5, 6, 'à l\'étage, 6 m plus haut'], [6.0, 30, 'au 10ᵉ étage, 30 m plus haut']]);
   const P = pb * 1e5 - 1000 * G * h;
   return { theme: 'Pression à un étage', enonce: `<p>Au pied d'un immeuble, la pression absolue de l'eau vaut ${fmt(pb)} bar. Un robinet est ${txt}.</p>`,
-    parties: [fq.sci('Calcule la pression de l\'eau à ce robinet (2 chiffres significatifs).', 'P =', P, 'Pa', { cs: 2, rel: .02,
+    parties: [fq.sci('Calcule la pression de l\'eau à ce robinet (2 chiffres significatifs).', 'P =', P, 'Pa', { calc: true, cs: 2, rel: .02,
       diag: diagHydro({ cherche: 'haut', Pb: pb * 1e5, rho: 1000, g: G, h, bar: true }),
       solution: calc(`Le robinet est le point haut : P = P<sub>bas</sub> − ρ × g × h = ${fmt(pb)} × 10<sup>5</sup> − 1 000 × 9,81 × ${h} ≈ ${c(s(P) + ' Pa')}`) })] };
 }
@@ -105,14 +105,14 @@ function qHauteurSchema() {
         h: { label: null }, intrus: [VIDE],
         solution: `<p>Les deux pressions sont connues : P<sub>C</sub> = P<sub>atm</sub>, P<sub>M</sub> = ${fmt(pb)} bar. L'inconnue est h.</p>` }),
       choixFormule({ haut: 'C', bas: 'M', cherche: 'h' }),
-      fq.nombre('Calcule la hauteur minimale h (3 chiffres significatifs).', 'h =', h, 'm', { signe: false, rel: .01, affiche: fmt(+h.toPrecision(3)),
+      fq.nombre('Calcule la hauteur minimale h (3 chiffres significatifs).', 'h =', h, 'm', { calc: true, signe: false, rel: .01, affiche: fmt(+h.toPrecision(3)),
         diag: diagHydro({ cherche: 'h', Pb: pb * 1e5, Ph: 1e5, rho: 1000, g: G, bar: true }),
         solution: calc(`h = ${fr('P<sub>M</sub> − P<sub>C</sub>', 'ρ × g')} = ${fr(fmt(pb) + ' × 10<sup>5</sup> − 1 × 10<sup>5</sup>', '1 000 × 9,81')} ≈ ${c(fmt(+h.toPrecision(3)) + ' m')}`) })] };
 }
 function qProfondeur() {
   const pa = hasard([1.5, 2.0, 2.5, 3.2]), h = (pa - 1) * 1e5 / (1000 * G);
   return { theme: 'Quelle profondeur ?', enonce: `<p>L'ordinateur de plongée indique une pression absolue de ${fmt(pa)} bar.</p>`,
-    parties: [fq.nombre('À quelle profondeur est le plongeur (3 chiffres significatifs) ?', 'h =', h, 'm', { signe: false, rel: .01, affiche: fmt(+h.toPrecision(3)),
+    parties: [fq.nombre('À quelle profondeur est le plongeur (3 chiffres significatifs) ?', 'h =', h, 'm', { calc: true, signe: false, rel: .01, affiche: fmt(+h.toPrecision(3)),
       diag: diagHydro({ cherche: 'h', Pb: pa * 1e5, Ph: 1e5, rho: 1000, g: G, bar: true }),
       solution: calc(`Point haut : la surface (P<sub>atm</sub>) ; point bas : le plongeur.`) + calc(`h = ${fr('P<sub>bas</sub> − P<sub>atm</sub>', 'ρ × g')} = ${fr(fmt(pa) + ' × 10<sup>5</sup> − 10<sup>5</sup>', '1 000 × 9,81')} ≈ ${c(fmt(+h.toPrecision(3)) + ' m')}`) })] };
 }
@@ -125,10 +125,10 @@ function qDeuxLiquides() {
     figure: z => { z.innerHTML = SF.dessin('reservoir', { liq1: `huile : ρ<tspan dy="4" font-size="10">1</tspan><tspan dy="-4"> = ${r1} kg·m</tspan><tspan dy="-6" font-size="10">−3</tspan>`,
       h1: `h<tspan dy="4" font-size="10">1</tspan><tspan dy="-4"> = ${fmt(h1 * 100)} cm</tspan>`, h2: `h<tspan dy="4" font-size="10">2</tspan><tspan dy="-4"> = ${fmt(h2)} m</tspan>` }); },
     parties: [
-      fq.sci('Étape 1, dans l\'huile : calcule la pression P<sub>I</sub> à l\'interface (3 chiffres significatifs).', 'P<sub>I</sub> =', PI, 'Pa', { cs: 3, rel: .006,
+      fq.sci('Étape 1, dans l\'huile : calcule la pression P<sub>I</sub> à l\'interface (3 chiffres significatifs).', 'P<sub>I</sub> =', PI, 'Pa', { calc: true, cs: 3, rel: .006,
         diag: v => (pr(v, 1e5 + 1000 * G * h1) ? 'Au-dessus de l\'interface, c\'est de l\'<b>huile</b> : ρ<sub>1</sub>.' : diagHydro({ cherche: 'bas', Ph: 1e5, rho: r1, g: G, h: h1, hcm: true, surface: true })(v)),
         solution: calc(`P<sub>I</sub> = P<sub>atm</sub> + ρ<sub>1</sub> × g × h<sub>1</sub> = 10<sup>5</sup> + ${r1} × 9,81 × ${fmt(h1)} ≈ ${c(s(PI, 3) + ' Pa')}`) }),
-      fq.sci('Étape 2, dans l\'eau : calcule la pression P<sub>F</sub> au fond (3 chiffres significatifs).', 'P<sub>F</sub> =', PF, 'Pa', { cs: 3, rel: .006,
+      fq.sci('Étape 2, dans l\'eau : calcule la pression P<sub>F</sub> au fond (3 chiffres significatifs).', 'P<sub>F</sub> =', PF, 'Pa', { calc: true, cs: 3, rel: .006,
         diag: v => (pr(v, PI + r1 * G * h2) ? 'Entre l\'interface et le fond, c\'est de l\'<b>eau</b> : ρ<sub>2</sub> = 1 000 kg·m<sup>−3</sup>.' : pr(v, 1e5 + 1000 * G * h2) ? 'Le point haut est l\'interface : pars de P<sub>I</sub>, pas de P<sub>atm</sub>.' : pr(v, 1e5 + 1000 * G * (h1 + h2)) ? 'Il y a deux liquides : on ne peut pas prendre ρ<sub>eau</sub> sur toute la hauteur.' : diagHydro({ cherche: 'bas', Ph: PI, rho: 1000, g: G, h: h2 })(v)),
         solution: calc(`P<sub>F</sub> = P<sub>I</sub> + ρ<sub>2</sub> × g × h<sub>2</sub> = ${fmt(Math.round(PI))} + 1 000 × 9,81 × ${fmt(h2)} ≈ ${c(s(PF, 3) + ' Pa')}`) })] };
 }
@@ -136,7 +136,7 @@ function qAutreLiquide() {
   const [nom, r, h, unit] = hasard([['d\'eau de mer', 1025, 40, 'm'], ['d\'huile', 920, 2.5, 'm'], ['d\'éthanol', 790, 3.0, 'm'], ['de mercure', 13600, 0.50, 'm'], ['de fioul', 850, 4.0, 'm']]);
   const P = 1e5 + r * G * h;
   return { theme: 'Un autre liquide', enonce: `<p>Une cuve ouverte contient ${fmt(h)} m ${nom} (ρ = ${fmt(r)} kg·m<sup>−3</sup>).</p>`,
-    parties: [fq.sci('Calcule la pression absolue au fond de la cuve (2 chiffres significatifs).', 'P =', P, 'Pa', { cs: 2, rel: .02,
+    parties: [fq.sci('Calcule la pression absolue au fond de la cuve (2 chiffres significatifs).', 'P =', P, 'Pa', { calc: true, cs: 2, rel: .02,
       diag: v => (pr(v, 1e5 + 1000 * G * h) && r !== 1025 ? `Ce n'est pas de l'eau : prends ρ = ${fmt(r)} kg·m<sup>−3</sup>.` : diagHydro({ cherche: 'bas', Ph: 1e5, rho: r, g: G, h, surface: true })(v)),
       solution: calc(`P = P<sub>atm</sub> + ρ × g × h = 10<sup>5</sup> + ${fmt(r)} × 9,81 × ${fmt(h)} ≈ ${c(s(P) + ' Pa')}`) })] };
 }

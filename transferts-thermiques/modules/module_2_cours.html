@@ -98,7 +98,7 @@ function etape2(c_) {
         diag: v => proche(v, h * 60 + m) ? 'C\'est en minutes : multiplie encore par 60.' : proche(v, h * 3600 + m) ? `Les ${m} min font ${m} × 60 = ${m * 60} s.` : proche(v, (h + m / 100) * 3600) ? `${hm(h, m)} n'est pas ${h},${m} h : convertis séparément les heures et les minutes.` : '1 h = 3 600 s et 1 min = 60 s, puis on additionne.',
         solution: `<p class="crs-calc">Δt = ${h} × 3 600 + ${m} × 60 = ${c(fmt(h * 3600 + m * 60) + ' s')}</p>` }] },
     { titre: 'Des mégajoules', enonce: `<p>Une énergie de ${fmt(Q)} MJ traverse un toit en ${hm(h2, m2)}.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule le flux thermique (3 chiffres significatifs).', label: 'Φ =', valeur: Q * 1e6 / t2, unite: 'W', signe: false, rel: .01, affiche: fmt(r3(Q * 1e6 / t2)),
+      parties: [{ type: 'nombre', calc: true, q: 'Calcule le flux thermique (3 chiffres significatifs).', label: 'Φ =', valeur: Q * 1e6 / t2, unite: 'W', signe: false, rel: .01, affiche: fmt(r3(Q * 1e6 / t2)),
         diag: v => proche(v, Q / t2, .02) || proche(v, Q * 1e3 / t2, .02) ? '1 MJ = 10<sup>6</sup> J.' : proche(v, Q * 1e6 / (h2 + m2 / 60), .02) || proche(v, Q * 1e6 / (h2 * 60 + m2), .02) ? 'Convertis la durée en secondes.' : 'Φ = Q / Δt avec Q en J et Δt en s.',
         solution: `<p class="crs-calc">Q = ${fmt(Q)} × 10<sup>6</sup> J ; Δt = ${fmt(t2)} s<br>Φ = ${fr(fmt(Q) + ' × 10<sup>6</sup> J', fmt(t2) + ' s')} ≈ ${c(fmt(r3(Q * 1e6 / t2)) + ' W')}</p>` }] },
   ]);
@@ -121,7 +121,7 @@ function etape3(c_) {
   const [P2, h2] = hasard([[350, 8], [90, 24], [1200, 5], [250, 12]]);
   c_.aToi(carte, [
     { titre: 'En joules', enonce: `<p>Un flux thermique de ${P} W traverse un faux plafond pendant ${m} min.</p>`,
-      parties: [{ type: 'sci', q: 'Calcule l\'énergie transférée, en joules.', label: 'Q =', valeur: P * m * 60, unite: 'J', cs: 2, rel: .05,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule l\'énergie transférée, en joules.', label: 'Q =', valeur: P * m * 60, unite: 'J', cs: 2, rel: .05,
         diag: v => proche(v, P * m, .03) ? `La durée doit être en secondes : ${m} min = ${m * 60} s.` : proche(v, P * m / 60, .03) ? `Multiplie par 60 : ${m} min = ${m * 60} s.` : 'Q = Φ × Δt (comme E = P × Δt), Δt en s.',
         solution: `<p class="crs-calc">Δt = ${m} × 60 = ${m * 60} s<br>Q = ${P} W × ${m * 60} s = ${c(sci(P * m * 60, 2) + ' J')}</p>` }] },
     { titre: 'En kilowattheures', enonce: `<p>Un flux thermique de ${fmt(P2)} W traverse un mur pendant ${h2} h.</p>`,

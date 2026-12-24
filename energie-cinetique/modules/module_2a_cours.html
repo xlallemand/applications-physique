@@ -57,7 +57,7 @@ const CERCLE = `<svg viewBox="0 0 300 168" class="ec-doc ec-doc-petit" style="ma
 function qCalcul(titre, F, AB, a) {
   const w = F * AB * cosd(a);
   return { titre, enonce: `<p>F = ${F} N, AB = ${fmt(AB)} m, α = ${a}°.</p>`,
-    parties: [{ type: 'nombre', q: `Calcule le travail ${WF}.`, label: `${WF} =`, valeur: w, unite: 'J', rel: .01, tol: Math.abs(w) < 1e-9 ? 1e-9 : null,
+    parties: [{ type: 'nombre', calc: true, q: `Calcule le travail ${WF}.`, label: `${WF} =`, valeur: w, unite: 'J', rel: .01, tol: Math.abs(w) < 1e-9 ? 1e-9 : null,
       diag: v => (proche(v, F * AB * rad(a), .02) ? 'Ta calculatrice est en <b>radians</b> : règle-la en <b>degrés</b>.'
         : proche(v, -w, .02) ? `cos ${a}° est <b>négatif</b> : le travail aussi.`
         : proche(v, F * AB * Math.sin(a * Math.PI / 180), .02) ? 'C\'est <b>cos</b> α, pas sin α.'

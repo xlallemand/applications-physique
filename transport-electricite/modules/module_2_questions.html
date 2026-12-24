@@ -110,7 +110,7 @@ const G4 = [
        fq.nombre('Calcule m.', 'm =', m, '', { diag: v => proche(v, 1 / m) ? `m = ${U2} / ${U1}.` : `m = ${U2} / ${U1}.`, solution: calc(`m = ${rap(fmt(u2), fmt(u1))} = ${c(fmt(m))}`) }),
        fq.nombre(`Calcule l'intensité d'entrée ${I1} (S = ${U1} × ${I1}).`, `${I1} =`, i1, 'A', { diag: v => proche(v, i1 / 1000) || proche(v, i1 * 1000) ? 'Exprime la puissance en voltampères et U en volts.' : `${I1} = S / ${U1}.`, solution: calc(`${I1} = ${rap('S', U1)} = ${rap(fmt(P), fmt(u1))} = ${c(fmt(i1) + ' A')}`) }),
        F(['U1', 'U2', 'I1', 'm'], 'I2'),
-       fq.nombre(`Calcule l'intensité de sortie ${I2} (3 chiffres significatifs).`, `${I2} =`, i2, 'A', { rel: .01, diag: v => proche(v, i1 * m) ? `Relation à l'envers : ${I2} = ${I1} / m.` : `m = ${I1} / ${I2}, donc ${I2} = ${I1} / m.`, solution: calc(`${I2} = ${rap(I1, 'm')} = ${rap(fmt(i1), fmt(m))} = ${c(TE.cs(i2, 3) + ' A')}`) + `<p>(ou avec la même puissance S au secondaire : ${I2} = S / ${U2}.)</p>` })]);
+       fq.nombre(`Calcule l'intensité de sortie ${I2} (3 chiffres significatifs).`, `${I2} =`, i2, 'A', { calc: true, rel: .01, diag: v => proche(v, i1 * m) ? `Relation à l'envers : ${I2} = ${I1} / m.` : `m = ${I1} / ${I2}, donc ${I2} = ${I1} / m.`, solution: calc(`${I2} = ${rap(I1, 'm')} = ${rap(fmt(i1), fmt(m))} = ${c(TE.cs(i2, 3) + ' A')}`) + `<p>(ou avec la même puissance S au secondaire : ${I2} = S / ${U2}.)</p>` })]);
   },
   function chargeur() {
     const [u2, m] = hasard([[11.5, 0.05], [23, 0.1], [46, 0.2], [115, 0.5]]), i2 = hasard([2, 4, 5, 10]), n1 = hasard([500, 1000, 2000]);
@@ -146,7 +146,7 @@ const G4 = [
       [F(['U1', 'U2', 'N2'], 'm'),
        fq.nombre('Calcule m.', 'm =', m, '', { diag: v => proche(v, 1 / m) ? `m = ${U2} / ${U1}.` : `m = ${U2} / ${U1}.`, solution: calc(`m = ${rap(fmt(u2), '230')} = ${c(fmt(m))}`) }),
        F(['U1', 'U2', 'N2', 'm'], 'N1'),
-       fq.nombre(`Calcule ${N1}.`, `${N1} =`, n1, 'spires', { diag: v => proche(v, n2 * m) ? `m = ${N2} / ${N1}, donc ${N1} = ${N2} / m.` : `${N1} = ${N2} / m.`, solution: calc(`${N1} = ${rap(N2, 'm')} = ${rap(String(n2), fmt(m))} = ${c(fmt(n1) + ' spires')}`) })]);
+       fq.nombre(`Calcule ${N1}.`, `${N1} =`, n1, 'spires', { calc: true, diag: v => proche(v, n2 * m) ? `m = ${N2} / ${N1}, donc ${N1} = ${N2} / m.` : `${N1} = ${N2} / m.`, solution: calc(`${N1} = ${rap(N2, 'm')} = ${rap(String(n2), fmt(m))} = ${c(fmt(n1) + ' spires')}`) })]);
   },
 ];
 
