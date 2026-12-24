@@ -163,7 +163,7 @@
         calc(`m(noyau) = 234,99332 u = 234,99332 × 1,660539 × 10<sup>−27</sup> kg = ${c('3,90216 × 10<sup>−25</sup> kg')}`), { cs: 5, rel: .002, diag: v => diagKg(v, 234.99332) }),
       scient('d) Le nombre de noyaux d\'uranium dans 5,00 g.', 'N =', N4, 'noyaux',
         `${calc(`N = m / m(noyau) = 5,00 × 10<sup>−3</sup> kg / (3,90216 × 10<sup>−25</sup> kg) = ${c('1,28 × 10<sup>22</sup> noyaux')}`)}
-          <p>Attention : 5,00 g = 5,00 × 10<sup>−3</sup> kg. Les deux masses doivent être dans la même unité (ou 5,00 g / (3,90216 × 10<sup>−22</sup>) g).</p>
+          <p>Attention : 5,00 g = 5,00 × 10<sup>−3</sup> kg. Les deux masses doivent être dans la même unité (ou 5,00 g / (3,90216 × 10<sup>−22</sup> g)).</p>
           <p><b>Contrôle</b> : à l'exercice 3, 5 g d'hélium 3 contiennent environ 10<sup>24</sup> noyaux ; un noyau d'uranium 235 est environ 78 fois plus lourd qu'un noyau d'hélium 3 (235 / 3). On attend donc environ 10<sup>24</sup> / 78 ≈ 1,3 × 10<sup>22</sup> noyaux.</p>`,
         { diag: v => diagN(v, 5, MU4, '5,00 g') }),
       scient('e) L\'énergie libérée par la fission de 5,00 g d\'uranium 235.', 'E =', N4 * Q4, 'J',
