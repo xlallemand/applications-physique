@@ -197,7 +197,9 @@
 
   // noyau dessiné : billes (protons en couleur, neutrons en gris), placées en spirale serrée
   function figNoyau(W, A, Z, s) {
-    const n = A, R = 9, L = Math.min(W, 380), H = 170, cx = 90, cy = 85;
+    const n = A, R = 9, H = 170, cy = 85, rn = R * 1.05 * Math.sqrt(n - 1) + R;   // rn : rayon du noyau
+    // téléphone : noyau à gauche, légende (150 px environ) juste à côté
+    const etroit = W < 360, cx = etroit ? rn + 3 : 90, lx = etroit ? cx + rn + 18 : 200, L = Math.max(Math.min(W, 380), etroit ? lx + 150 : 0);
     // ordre mélangé (protons et neutrons alternés au mieux)
     const sorte = [];
     for (let i = 0, p = 0; i < n; i++) { const prop = (p + 1) / (i + 1); if (p < Z && (prop <= Z / n + 1e-9 || i - p >= n - Z)) { sorte.push('p'); p++; } else sorte.push('n'); }
@@ -206,7 +208,6 @@
       const r = R * 1.05 * Math.sqrt(i), a = i * 2.39996;
       g += `<circle cx="${f1(cx + r * Math.cos(a))}" cy="${f1(cy + r * Math.sin(a))}" r="${R}" fill="${sorte[i] === 'p' ? COUL.proton : '#c9c5bd'}" stroke="#ffffff" stroke-width="1.5"/>`;
     }
-    const lx = 200;
     g += `<circle cx="${lx}" cy="40" r="8" fill="${COUL.proton}"/>` + tx(lx + 14, 45, `${Z} proton${Z > 1 ? 's' : ''} (Z = ${Z})`, { a: 'start', t: 13, c: COUL.proton });
     g += `<circle cx="${lx}" cy="68" r="8" fill="#c9c5bd"/>` + tx(lx + 14, 73, `${A - Z} neutron${A - Z > 1 ? 's' : ''} (N = ${A - Z})`, { a: 'start', t: 13, c: ENCRE2 });
     g += tx(lx, 110, `A = ${A} nucléons`, { a: 'start', t: 13 });
