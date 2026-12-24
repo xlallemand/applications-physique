@@ -310,8 +310,9 @@
     // tracé automatique du trait (bouton « Tracer le trait »)
     function tracerAnime() {
       if (reduit()) { st.progres = 1; validerTrait(); return; }
-      const t0 = performance.now(), p0 = st.progres;
+      const t0 = performance.now(), p0 = st.progres, s0 = st;
       const pas = t => {
+        if (st !== s0 || st.etape !== 0) return;          // « Recommencer » pendant le tracé
         st.progres = Math.min(1, p0 + (t - t0) / 900);
         majScene();
         if (st.progres < 1) requestAnimationFrame(pas); else validerTrait();
@@ -342,7 +343,9 @@
       st.rate = true;
       dire(null);
       maj();
+      const s0 = st;
       anim.dissoudre(() => {
+        if (st !== s0) return;                            // « Recommencer » pendant la dissolution : nouvelle plaque
         st.diag = 'Les dépôts se sont dissous dans l\'éluant : le niveau de l\'éluant doit rester sous le trait de dépôt.';
         maj();
       });
