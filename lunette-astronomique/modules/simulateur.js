@@ -66,7 +66,7 @@
       const ta = Math.tan(etat.a), A1B1 = etat.F1 * ta;
       // pente du rayon central après l'oculaire (vraie lunette) : u′ = u − y / f′₂
       const y2 = -ta * e, up = -ta - y2 / etat.F2;
-      const ap = Math.atan(Math.abs(up));
+      const ap = Math.abs(up);                              // petits angles, comme dans le cours : tan α′ ≈ α′ (donc G = f′₁ / f′₂)
       const xc = e * etat.F2 / (e - etat.F2), Dp = D * etat.F2 / (e - etat.F2);
       return { e, afocal, A1B1, ap, G: ap / etat.a, Gth: etat.F1 / etat.F2, xc, Dp };
     }
