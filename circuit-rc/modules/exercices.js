@@ -107,7 +107,7 @@
   EA.f = 1 / EA.T; EA.u63 = (1 - Math.exp(-1)) * EA.E; EA.R = EA.tau / EA.C; EA.dV = EA.S * EA.a;
   EA.d = EA.avance * EA.reel / EA.photo; EA.v = EA.d / EA.dt; EA.kmh = EA.v * 3.6;
   EA.amax = EA.vA / (EA.tB - EA.tA); EA.ag = EA.amax / EA.g;
-  EA.n = EA.P0 * EA.V / (EA.Rgp * (EA.theta + 273)); EA.mNaN3 = EA.n * 10 / 16 * EA.MNaN3; EA.mKNO3 = EA.mNaN3 / EA.MNaN3 / 5 * EA.MKNO3;
+  EA.n = EA.P0 * EA.V / (EA.Rgp * (EA.theta + 273)); EA.mNaN3 = EA.n * 10 / 16 * EA.MNaN3; EA.mKNO3 = 101 / EA.MNaN3 / 5 * EA.MKNO3;
   EA.V100 = EA.n * EA.Rgp * (EA.theta + 273) / (100 * EA.P0);
 
   /* ============================================================
@@ -640,7 +640,7 @@
         grille('1.4. Associer les courbes 1 et 2 de la figure 2 aux tensions u<sub>C</sub>(t) et u<sub>R</sub>(t).', [{ id: '1', label: 'Courbe 1', bonne: 'R' }, { id: '2', label: 'Courbe 2', bonne: 'C' }], [['C', 'u<sub>C</sub>(t)'], ['R', 'u<sub>R</sub>(t)']],
           '<p>La courbe 1 décroît de 5 V à 0 : u<sub>R</sub>(0) = E et u<sub>R</sub>(∞) = 0, c\'est <b>u<sub>R</sub></b>. La courbe 2 croît de 0 à 5 V : u<sub>C</sub>(0) = 0 et u<sub>C</sub>(∞) = E, c\'est <b>u<sub>C</sub></b>.</p>'),
         nombre('1.5. Les tensions ont été simulées avec C = 1 µF. Estimer la valeur de la résistance R. Calcule d\'abord la tension u<sub>C</sub>(τ).', 'u<sub>C</sub>(τ) =', EA.u63, 'V',
-          demo(['u<sub>C</sub>(τ) = E (1 − e<sup>−1</sup>)', '= 0,63 × 5,0', `≈ ${fmt(EA.u63, 2)} V`]), { rel: .02, cs: 3 }),
+          demo(['u<sub>C</sub>(τ) = E (1 − e<sup>−1</sup>)', '= 0,632 × 5,0', `≈ ${fmt(EA.u63, 2)} V`]), { rel: .02, cs: 3 }),
         nombre('1.5. (suite) La droite horizontale d\'ordonnée 3,15 V coupe la courbe u<sub>C</sub>(t) à la date τ : lis τ.', 'τ =', EA.tau, 's', '<p>La courbe 2 atteint 3,15 V vers <b>τ = 0,1 s</b>.</p>', { rel: .15, calc: false, cs: 1 }),
         scient('1.5. (fin) En déduire R.', 'R =', EA.R, 'Ω', demo(['τ = R C', 'donc R = τ / C', '= 0,1 / 1 × 10<sup>−6</sup>', '= 1 × 10<sup>5</sup> Ω', '= 100 kΩ']), { rel: .15, cs: 1 }),
         choix(`2. L'accéléromètre MEMS est constitué d'une partie mobile qui, soumise à une accélération, entraîne le déplacement de l'armature commune aux deux condensateurs. En l'absence d'accélération, chaque condensateur a une capacité C. Soumis à une accélération suivant Ox, leurs capacités prennent les valeurs C<sub>1</sub> et C<sub>2</sub> (figure 3).
