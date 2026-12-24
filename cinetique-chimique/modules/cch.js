@@ -195,11 +195,36 @@
     if (p.tol != null) return Math.abs(v - p.valeur) <= p.tol + 1e-12;
     return proche(v, p.valeur, p.rel == null ? .005 : p.rel);
   }
+  /* Arrondi écrit dans la correction : dernier résultat (nombre qui suit = ou ≈) qui est un arrondi de la valeur,
+     avec au moins 2 chiffres, et que la question accepte ; '' si la valeur y est écrite en entier ou s'il n'y en a pas */
+  function commeCorrection(p) {
+    if (!p.valeur || p.entier || Number.isInteger(p.valeur) && Math.abs(p.valeur) < 100) return '';
+    const txt = String(p.solution || p.correction || '').replace(/<sup>/g, '^').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ');
+    const re = /[=≈:]\s*[−-]?((?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:,\d+)?)(?:\s*×\s*10\^([−-]?\d+))?(?![\d,]*\s*(?:×|\^|\/|\+|−\s))/g, v = Math.abs(p.valeur);
+    let m, r = '';
+    while ((m = re.exec(txt))) {
+      if (m[2]) {                                              // a × 10ⁿ : écrit en entier dans la case
+        const n = +m[2].replace('−', '-'), y = lire(m[1]) * Math.pow(10, n);
+        if (/^\d(,\d+)?$/.test(m[1]) && n > 0 && n < 7 && Math.abs(y - v) <= .5 * Math.pow(10, n - (m[1].split(',')[1] || '').length) * (1 + 1e-6) && Math.abs(y - v) <= tolere(p, v)) r = fmt(y);
+        continue;
+      }
+      const t = m[1].replace(/\s/g, ''), x = lire(t), d = (t.split(',')[1] || '').length;
+      if (Math.abs(x - v) < 1e-9 * v) { r = m[1]; continue; }
+      const z = d ? 0 : /0*$/.exec(t)[0].length;               // 2 900 : arrondi à la centaine
+      if (t.replace(/^[0,]+|,/g, '').length - z >= 2 && Math.abs(x - v) <= .5 * Math.pow(10, z - d) * (1 + 1e-6) && Math.abs(x - v) <= tolere(p, v)) r = m[1];
+    }
+    return r && (p.valeur < 0 ? '−' : '') + r;
+  }
+  // plus grand écart accepté par la question
+  const tolere = (p, v) => (p.tol != null ? p.tol : v * (p.rel == null ? .005 : p.rel)) + 1e-12;
+
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
     if (p.cs) return cs(p.valeur, p.cs);
     if (p.dec != null) return fmt(p.valeur, p.dec);
+    const arrondi = commeCorrection(p);                        // sinon : arrondie comme dans la correction
+    if (arrondi) return arrondi;
     if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
     return fmt(p.valeur);
   }

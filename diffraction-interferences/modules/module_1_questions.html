@@ -46,7 +46,7 @@ function largeurA() {
 function tache() {
   const [nm, aum, D] = hasard([[650, 100, 2.0], [633, 120, 1.5], [532, 80, 2.0], [650, 200, 3.0]]), ell = 2 * nm * 1e-9 * D / (aum * 1e-6) * 1e3;
   return { theme: 'Largeur de la tache centrale', enonce: `<p>Un laser (λ = ${nm} nm) éclaire une fente de largeur a = ${aum} µm${' '}; l'écran est à D = ${fmt(D, 2)} m.</p>`,
-    parties: [nb('Calcule la largeur ℓ de la tache centrale, en mm (2 chiffres significatifs).', 'ℓ =', ell, 'mm', { rel: .03,
+    parties: [nb('Calcule la largeur ℓ de la tache centrale, en mm (2 chiffres significatifs).', 'ℓ =', ell, 'mm', { rel: .03, affiche: fmt(+ell.toPrecision(2)),
       diag: x => (proche(x, ell / 2, .03) ? 'C\'est la demi-largeur d : ℓ = 2d.' : proche(x, ell / 1000, .03) ? 'Ce résultat est en mètres : donne ℓ en mm.' : 'tan θ = (ℓ / 2) / D et θ = tan θ (petit angle) ; avec θ = λ / a : ℓ = 2λD / a.'),
       solution: demo([...lignesTan('ℓ'), '> et θ = λ / a :', fr('λ', 'a') + ' = ' + fr('ℓ', '2D'), '⟺ ℓ = ' + fr('2λD', 'a'), '= ' + fr(`2 × ${nm} × ${P9} × ${fmt(D, 2)}`, `${aum} × ${P6}`), `≈ ${fmt(+ell.toPrecision(2))} mm`]) })] };
 }

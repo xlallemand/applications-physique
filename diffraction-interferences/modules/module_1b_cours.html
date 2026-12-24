@@ -87,9 +87,9 @@ function etape2(c_) {
   const [nm2, D2, l2] = hasard([[650, 2.0, 13], [633, 1.5, 9.5], [532, 2.5, 19]]), a2 = 2 * nm2 * 1e-9 * D2 / (l2 * 1e-3) * 1e6;
   c_.aToi(carte, [
     { titre: 'Largeur de la tache', enonce: `<p>Un laser (λ = ${nm} nm) éclaire une fente de largeur a = ${aum} µm. L'écran est à D = ${fmt(D, 2)} m.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule la largeur ℓ de la tache centrale, en mm.', label: 'ℓ =', valeur: ell, dec: 1, rel: .02, signe: false, unite: 'mm' + CALC,
+      parties: [{ type: 'nombre', q: 'Calcule la largeur ℓ de la tache centrale, en mm.', label: 'ℓ =', valeur: ell, affiche: fmt(+ell.toPrecision(2)), rel: .03, signe: false, unite: 'mm' + CALC,
         diag: x => (proche(x, ell / 2, .03) ? 'C\'est d, la demi-largeur : ℓ = 2d.' : proche(x, ell / 1000, .03) ? 'Ce résultat est en mètres : donne ℓ en mm.' : 'tan θ = (ℓ / 2) / D et θ = tan θ, puis θ = λ / a : ℓ = 2λD / a, avec λ et a en mètres.'),
-        solution: demo([...lignesTan('ℓ'), '> et θ = λ / a :', fr('λ', 'a') + ' = ' + fr('ℓ', '2D'), '⟺ ℓ = ' + fr('2λD', 'a'), '= ' + fr(`2 × ${nm} × 10<sup>−9</sup> × ${fmt(D, 2)}`, `${aum} × 10<sup>−6</sup>`), `≈ ${sci(ell / 1000, 2)} m`, `= ${c(fmt(+ell.toPrecision(2)) + ' mm')}`]) }] },
+        solution: demo([...lignesTan('ℓ'), '> et θ = λ / a :', fr('λ', 'a') + ' = ' + fr('ℓ', '2D'), '⟺ ℓ = ' + fr('2λD', 'a'), '= ' + fr(`2 × ${nm} × 10<sup>−9</sup> × ${fmt(D, 2)}`, `${aum} × 10<sup>−6</sup>`), `≈ ${sci(+ell.toPrecision(2) / 1000, 2)} m`, `= ${c(fmt(+ell.toPrecision(2)) + ' mm')}`]) }] },
     { titre: 'Largeur de la fente', enonce: `<p>Avec un laser (λ = ${nm2} nm) et un écran à D = ${fmt(D2, 2)} m, la tache centrale mesure ℓ = ${fmt(l2)} mm.</p>`,
       parties: [{ type: 'nombre', q: 'Calcule la largeur a de la fente, en µm.', label: 'a =', valeur: a2, dec: 0, rel: .03, signe: false, unite: 'µm' + CALC,
         diag: x => (proche(x, a2 / 2, .04) ? 'tan θ = (ℓ / 2) / D : n\'oublie pas le facteur 2.' : proche(x, a2 * 1e-6, .05) ? 'Ce résultat est en mètres : donne a en µm.' : 'tan θ = (ℓ / 2) / D et θ = tan θ (petit angle), puis a = λ / θ.'),
