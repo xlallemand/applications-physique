@@ -114,6 +114,7 @@
       sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
       sv.innerHTML = d;
       valeurs(m);
+      if (c.zone.querySelector('[data-s="courbes"].actif')) courbe();      // le point suit la balle sur la courbe affichée
     }
     function valeurs(m) {
       const p = m.pos(st.t), v = m.vit(st.t);
@@ -133,7 +134,7 @@
       const T = Math.max(m.tc, 1e-6), X = t => mg + t / T * (W - mg - 10), Y = y => 12 + (ymax - y) / (ymax - ymin) * (H - 40);
       let d = `<line x1="${mg}" y1="${Y(0)}" x2="${W - 6}" y2="${Y(0)}" stroke="${ENCRE}" stroke-width="1.2"/><line x1="${mg}" y1="${Y(ymin)}" x2="${mg}" y2="6" stroke="${ENCRE}" stroke-width="1.2"/>`;
       [ymin, ymax].forEach(y => { if (Math.abs(y) > 1e-9) d += txt(mg - 4, Y(y) + 4, n3(y), { t: 10, a: 'end' }) + `<line x1="${mg - 3}" y1="${Y(y)}" x2="${W - 6}" y2="${Y(y)}" stroke="${COUL.grille}" stroke-dasharray="3 3"/>`; });
-      d += txt(X(T), Y(0) + 14, n3(T), { t: 10, a: 'middle' }) + txt(W - 6, Y(0) - 5, 't (s)', { t: 10, a: 'end', c: ENCRE, g: 700 });
+      d += txt(X(T), Y(0) + 14, n3(m.tc), { t: 10, a: 'middle' }) + txt(W - 6, Y(0) - 5, 't (s)', { t: 10, a: 'end', c: ENCRE, g: 700 });
       let p = '';
       for (let k = 0; k <= 60; k++) { const t = T * k / 60; p += `${k ? 'L' : 'M'}${X(t).toFixed(1)},${Y(f(t)).toFixed(1)}`; }
       d += `<path d="${p}" fill="none" stroke="${COUL.traj}" stroke-width="2.4"/><circle cx="${X(Math.min(st.t, T))}" cy="${Y(f(Math.min(st.t, T)))}" r="4" fill="${COUL.v}"/>`;

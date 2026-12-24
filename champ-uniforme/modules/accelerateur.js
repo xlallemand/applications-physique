@@ -112,7 +112,7 @@
         const k = gapDe(sim.x), a = k >= 0 ? q * champ(k) / m : 0;
         sim.x += sim.v * h + a * h * h / 2; sim.v += a * h; sim.t += h;
         sim.vmin = Math.min(sim.vmin, sim.v);
-        if (sim.v < 0 && st.mode === 'sans') st.recul = true;
+        if (sim.v < 0 && st.mode === 'sans' && sim.etages.length) st.recul = true;      // freinée dans le deuxième condensateur, et pas repoussée dès le premier
         const k2 = gapDe(sim.x);
         if (k2 !== k) {
           if (k >= 0 && (k2 > k || sim.x >= sim.X[st.N]) && sim.etages.length === k) { sim.etages.push(sim.v); ev.push('etage'); }
@@ -133,8 +133,9 @@
       const vN = vTh(st.N);
       if (sim.fin === 'sortie') {
         st.essais.push({ part: st.part, U: st.U, N: st.N, L: st.L, mode: st.mode, v: sim.v, ratio: sim.v / vN });
-        c.message(`Sortie après ${st.N} étage${st.N > 1 ? 's' : ''} : v = <b>${nb(sim.v)} m·s<sup>−1</sup></b> ; vitesse attendue (un seul condensateur de tension ${st.N} U) : ${nb(vN)} m·s<sup>−1</sup>.${rapide(sim.v) ? ' ' + AVERT : ''}`, sim.v > .98 * vN ? 'ok' : 'info');
-      } else if (sim.fin === 'recul') c.message(`La particule est repoussée vers l'arrière : le champ du premier condensateur n'est pas dans le bon sens pour ${st.part === 'e' ? 'un électron (charge négative)' : 'un proton'}. Change la polarité de départ.`, 'refus');
+        c.message(`Sortie après ${st.N} étage${st.N > 1 ? 's' : ''} : v = <b>${nb(sim.v)} m·s<sup>−1</sup></b> ; vitesse attendue (un seul condensateur de tension ${st.N} U) : ${nb(vN)} m·s<sup>−1</sup>.${st.mode === 'sans' ? ' La particule est partie du quart du premier condensateur : elle n\'y a parcouru que les trois quarts de la largeur, sa vitesse est plus faible.' : ''}${rapide(sim.v) ? ' ' + AVERT : ''}`, sim.v > .98 * vN ? 'ok' : 'info');
+      } else if (sim.fin === 'recul' && P().q * sim.s0 > 0) c.message('La particule ressort par l\'entrée : l\'inversion tombe au mauvais moment (règle la fréquence).', 'info');
+      else if (sim.fin === 'recul') c.message(`La particule est repoussée vers l'arrière : le champ du premier condensateur n'est pas dans le bon sens pour ${st.part === 'e' ? 'un électron (charge négative)' : 'un proton'}. Change la polarité de départ.`, 'refus');
       else c.message(st.mode === 'sans' ? 'Sans inversion : accélérée dans le premier condensateur, freinée dans le deuxième, elle repart en arrière et oscille.' : 'La particule n\'est pas sortie : l\'inversion tombe au mauvais moment (règle la fréquence).', 'info');
       verifier();
     }
