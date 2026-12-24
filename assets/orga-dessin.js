@@ -1533,7 +1533,13 @@
         if (st.effaces.has(i)) return;
         message('');
         const g = svg.querySelector(`.orga-at[data-a="${i}"]`);
-        const fin = () => { st.effaces.add(i); rendre(); if (!aTraiter().length) finPhase(); };
+        // pendant l'estompage : second appui, « Recommencer » ou « Afficher la réponse » → on n'y touche plus
+        const lot = st.effaces;
+        const fin = () => {
+          if (st.effaces !== lot || lot.has(i) || st.fini) return;
+          lot.add(i); rendre();
+          if (!aTraiter().length) finPhase();
+        };
         if (g && animer()) { g.style.transition = 'opacity .25s'; g.style.opacity = '0'; setTimeout(fin, 260); } else fin();
       } else {
         if (el !== 'C') return message(`Au bout de ce trait il y a déjà ${O.etiquetteH(el, nh, true)} : pas de C à ajouter.`);
