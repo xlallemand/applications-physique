@@ -39,12 +39,13 @@ function commencer(autres) {
       solution: '<p>La concentration inconnue d\'abord : c\'est la clé de la réponse.</p>' });
 }
 // contrôle qualité : écart relatif entre la valeur mesurée (m, écrite ma) et la valeur annoncée (ref, écrite refa), puis conclusion ;
+// tolérance : à 0,6 près, ou à 15 % près pour un écart inférieur à 1 % (0 ou une erreur de facteur 10 seraient sinon comptés justes) ;
 // lettres : celles des deux questions ; seuil en % ; quoi : ce qu'on compare ; l'écart est calculé avec la valeur arrondie affichée
 function conforme(m, ma, ref, refa, seuil, quoi, lettres) {
   const e = v => Math.abs(v - ref) / ref * 100, r = AP.lire(ma), ecart = e(r), ok = e(m) <= seuil;
   return [
-    { type: 'nombre', q: `${lettres[0]}) Calcule l'écart relatif entre ${quoi} et la valeur annoncée, en %.`, label: 'écart =', valeur: ecart, tol: Math.abs(e(m) - ecart) + .6, signe: false, unite: '%' + CALC, affiche: fmt(+ecart.toFixed(1)),
-      diag: v => (Math.abs(v - ecart / 100) < .01 ? 'Multiplie par 100 pour l\'écrire en %.' : proche(v, r / ref * 100, .02) ? 'Ça, c\'est le rapport des deux valeurs : calcule d\'abord leur différence.' : 'écart = |valeur mesurée − valeur annoncée| / valeur annoncée × 100.'),
+    { type: 'nombre', q: `${lettres[0]}) Calcule l'écart relatif entre ${quoi} et la valeur annoncée, en %.`, label: 'écart =', valeur: ecart, tol: Math.abs(e(m) - ecart) + (ecart < 1 ? .15 * ecart : .6), signe: false, unite: '%' + CALC, affiche: fmt(+ecart.toFixed(1)),
+      diag: v => (proche(v, ecart / 100, .15) ? 'Multiplie par 100 pour l\'écrire en %.' : proche(v, r / ref * 100, .02) ? 'Ça, c\'est le rapport des deux valeurs : calcule d\'abord leur différence.' : 'écart = |valeur mesurée − valeur annoncée| / valeur annoncée × 100.'),
       solution: demo([`écart = ${fr(`|${ma} − ${refa}|`, refa)} × 100`, `≈ ${fmt(+ecart.toFixed(1))} %`]) },
     conclure(lettres[1], ok, `<p>${fmt(+ecart.toFixed(1))} % ${ok ? '&lt;' : '&gt;'} ${seuil} % : ${ok ? '<b>conforme</b>' : '<b>non conforme</b>'}.</p>`, `Compare l'écart relatif à la limite de l'énoncé : ${seuil} %.`),
   ];
