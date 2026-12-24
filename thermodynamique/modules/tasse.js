@@ -62,10 +62,15 @@
     const R = TH.lierReglages(zone, {
       T0: { aff: v => `${fmt(v)}${NB}°C` }, Tth: { aff: v => `${fmt(v)}${NB}°C` }, m: { aff: v => `${fmt(v)}${NB}g` },
       h: { aff: v => `${fmt(v)}` }, S: { aff: v => `${fmt(v)}${NB}cm<sup>2</sup>` },
-    }, v => changer(() => Object.assign(st, v)));
+    }, v => changer(() => Object.assign(st, v), true));
     // un réglage change : l'ancienne courbe est gardée en tirets, l'évolution repart de t = 0
-    function changer(f) {
-      st.vieux = { T0: st.T0, Tth: st.Tth, tau: tau() };
+    // (curseur : la courbe gardée est celle d'avant le début du glissement, et pas celle du cran précédent)
+    let glisse = false, dernier = 0;
+    zone.addEventListener('change', () => { glisse = false; });
+    function changer(f, curseur) {
+      const t = performance.now();
+      if (!curseur || (!glisse && t - dernier > 1000)) st.vieux = { T0: st.T0, Tth: st.Tth, tau: tau() };
+      if (curseur) { glisse = true; dernier = t; }
       f(); st.t = 0; st.pause = null; arreter(); maj();
     }
     const presser = (bloc, k) => $(bloc).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === String(k) ? 'true' : 'false'));
