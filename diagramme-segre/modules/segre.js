@@ -221,6 +221,7 @@
       C.message(h, 'refus');
     }
     function desintegrer(type) {
+      if (st.anim) return;                                       // désintégration déjà en cours (double appui)
       const x = st.sel, f = fils({ Z: x.Z, N: x.N, type });
       const y = noyauNZ(f.Z, f.N);
       if (!y) { C.message('Le noyau fils est hors du diagramme simplifié.', 'refus'); return; }
@@ -237,6 +238,7 @@
       if (f.N < st.n0 + 1 || f.N > st.n0 + G.nc - 2 || f.Z < st.z0 + 1 || f.Z > st.z0 + G.nr - 2) { st.n0 += f.N - x.N; st.z0 += f.Z - x.Z; dessiner(); }
       if (TN.reduit()) { fin(); return; }
       const k = c(), x1 = X(x.N) + k / 2, y1 = Y(x.Z) + k / 2, x2 = X(f.N) + k / 2, y2 = Y(f.Z) + k / 2, t0 = performance.now();
+      st.anim = { x: x1, y: y1, type };
       const pas = now => {
         const u = Math.min(1, (now - t0) / 650), e = u * u * (3 - 2 * u);
         st.anim = { x: x1 + (x2 - x1) * e, y: y1 + (y2 - y1) * e, type };
