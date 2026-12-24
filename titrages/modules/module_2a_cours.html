@@ -102,10 +102,10 @@ function etape3(c_) {
   const de = Sa.monte ? ind.acide : ind.base, a = Sa.monte ? ind.base : ind.acide;
   c_.aToi(carte, [{ titre: 'Choisir l\'indicateur', enonce: graphe({ courbes: [{ f: ma.pH }], titre: TI.nomTitrage(ida), cle: 'a2-indic' }), parties: [
     { type: 'choix', q: 'Quel indicateur coloré choisis-tu${NB}?'.replace('${NB}', NB), options: opts, bonne: ind.id, indices, colonne: true, surChoix: TI.surChoixIndic('a2-indic'),
-      solution: `<p>Le saut va de pH ≈ ${fmt(+Sa.de.toFixed(1))} à pH ≈ ${fmt(+Sa.a.toFixed(1))}${NB}; à l'équivalence, pH ≈ ${fmt(+Sa.pHeq.toFixed(1))}. La zone de ${ind.court} (${ind.zone}) est dans le saut.</p>` },
+      solution: `<p>Le saut va de pH ≈ ${fmt(+Sa.de.toFixed(1))} à pH ≈ ${fmt(+Sa.a.toFixed(1))}${NB}; à l'équivalence, pH ≈ ${fmt(+Sa.pHeq.toFixed(1))}. La zone ${TI.duIndic(ind)} (${ind.zone}) est dans le saut.</p>` },
     { type: 'choix', q: 'Quel changement de couleur observes-tu à l\'équivalence${NB}?'.replace('${NB}', NB), options: [{ id: 'ok', label: `${de} → ${a}` }, { id: 'inv', label: `${a} → ${de}` }], bonne: 'ok',
       indices: { inv: Sa.monte ? `Le pH augmente${NB}: on passe de la forme acide (${ind.acide}) à la forme basique (${ind.base}).` : `Le pH diminue${NB}: on passe de la forme basique (${ind.base}) à la forme acide (${ind.acide}).` },
-      solution: `<p>Le pH ${Sa.monte ? 'augmente' : 'diminue'}${NB}: ${ind.court} passe du ${de} au ${a}.</p>` }].map(TI.versCours) }]);
+      solution: `<p>Le pH ${Sa.monte ? 'augmente' : 'diminue'}${NB}: ${TI.leIndic(ind)} passe ${TI.virageIndic(de, a)}.</p>` }].map(TI.versCours) }]);
   return carte;
 }
 

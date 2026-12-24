@@ -61,18 +61,18 @@ function indicateur() {
   return { theme: 'Indicateur coloré', enonce: `<div class="crs-defile"><table class="crs-tab"><thead><tr><th>Indicateur</th><th>Zone de virage</th></tr></thead><tbody>${Object.values(INDIC).map(i => `<tr><td>${i.nom}</td><td>${i.acide} ${i.zone} ${i.base}</td></tr>`).join('')}</tbody></table></div>`,
     figure: z => { z.innerHTML = graphe({ courbes: [{ f: m.pH }], titre: Nom(id), cle }); },
     parties: [fq.choix('Quel indicateur coloré est adapté à ce titrage${NB}?'.replace('${NB}', NB), Object.values(INDIC).map(i => o(i.id, `${i.court} (${i.zone})`)), ind.id, { indices, colonne: true, surChoix: TI.surChoixIndic(cle),
-      solution: `<p>Le saut va de pH ≈ ${fmt(+S.de.toFixed(1))} à pH ≈ ${fmt(+S.a.toFixed(1))}, pH ≈ ${fmt(+S.pHeq.toFixed(1))} à l'équivalence${NB}: la zone de ${ind.court} (${ind.zone}) est dans le saut.</p>` })] };
+      solution: `<p>Le saut va de pH ≈ ${fmt(+S.de.toFixed(1))} à pH ≈ ${fmt(+S.a.toFixed(1))}, pH ≈ ${fmt(+S.pHeq.toFixed(1))} à l'équivalence${NB}: la zone ${TI.duIndic(ind)} (${ind.zone}) est dans le saut.</p>` })] };
 }
 function virage() {
   const id = hasard(['HCl-soude', 'ethanoique-soude', 'soude-HCl', 'HCl-ammoniaque', 'ammoniaque-HCl']);
   const S = saut(id), ind = indicateurAdapte(id), m = modele(id);
   const de = S.monte ? ind.acide : ind.base, a = S.monte ? ind.base : ind.acide;
   const autres = melanger(Object.values(INDIC).filter(i => i.id !== ind.id))[0];
-  return { theme: 'Changement de couleur', enonce: `<p>${Nom(id)}, en présence de ${ind.nom} (forme acide ${ind.acide}, zone de virage ${ind.zone}, forme basique ${ind.base}).</p>`,
+  return { theme: 'Changement de couleur', enonce: `<p>${Nom(id)}, en présence ${ind.id === 'heliantine' ? 'd\'' : 'de '}${ind.nom} (forme acide ${ind.acide}, zone de virage ${ind.zone}, forme basique ${ind.base}).</p>`,
     figure: z => { z.innerHTML = graphe({ courbes: [{ f: m.pH }], titre: Nom(id) }); },
     parties: [fq.choix('Quel changement de couleur observes-tu à l\'équivalence${NB}?'.replace('${NB}', NB), melanger([o('ok', `${de} → ${a}`), o('inv', `${a} → ${de}`), o('x', `${autres.acide} → ${autres.base}`)]), 'ok', {
-      indices: { inv: S.monte ? `Le pH augmente${NB}: l'indicateur passe de sa forme acide (${ind.acide}) à sa forme basique (${ind.base}).` : `Le pH diminue${NB}: l'indicateur passe de sa forme basique (${ind.base}) à sa forme acide (${ind.acide}).`, x: `Ce sont les couleurs de ${autres.nom}, pas de ${ind.nom}.` },
-      solution: `<p>Le pH ${S.monte ? 'augmente' : 'diminue'}${NB}: ${ind.court} passe du ${de} au ${a}.</p>` })] };
+      indices: { inv: S.monte ? `Le pH augmente${NB}: l'indicateur passe de sa forme acide (${ind.acide}) à sa forme basique (${ind.base}).` : `Le pH diminue${NB}: l'indicateur passe de sa forme basique (${ind.base}) à sa forme acide (${ind.acide}).`, x: `Ce sont les couleurs ${TI.duIndic(autres)}, pas ${TI.duIndic(ind)}.` },
+      solution: `<p>Le pH ${S.monte ? 'augmente' : 'diminue'}${NB}: ${TI.leIndic(ind)} passe ${TI.virageIndic(de, a)}.</p>` })] };
 }
 // 4 à 6. V_éq par une méthode graphique
 function tangentes() {
