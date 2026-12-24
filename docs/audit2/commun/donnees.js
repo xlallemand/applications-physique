@@ -146,7 +146,7 @@ window.AUDIT = {
    "type": "Présentation",
    "prio": "basse",
    "cout": "faible (5 000 à 15 000 tokens)",
-   "constat": "La charte teste à 390 px, où tout tient. À 360 px, largeur de nombreux Android, la page glisse de côté dans quatre pages :<ul><li>spectre-signal cours 3a et ondes-sonores cours 2 : « Nombre de périodes entre les curseurs » (13 px)</li><li>acides-bases cours 3b : bouton ⇄ de l'atelier (12 px)</li><li>titrage-ph module 4 : « Compatibilité de la mesure avec t<sub>ref</sub> », qui sort de son cadre (3 px)</li></ul>Sans connexion, la police de remplacement est plus large : 28 à 41 px sur ces pages, et 7 à 18 px sur trois autres (accueils de « Lentilles » et « Réfraction », simulation 2 de « Titrages »).",
+   "constat": "La charte teste à 390 px, où tout tient avec la police du thème. À 360 px, largeur de nombreux Android, la page glisse de côté dans quatre pages :<ul><li>spectre-signal cours 3a et ondes-sonores cours 2 : « Nombre de périodes entre les curseurs » (13 px)</li><li>acides-bases cours 3b : bouton ⇄ de l'atelier (12 px)</li><li>titrage-ph module 4 : « Compatibilité de la mesure avec t<sub>ref</sub> », qui sort de son cadre (3 px)</li></ul>Sans connexion, la police de remplacement est plus large : les trois premières pages débordent dès 390 px (8 à 11 px) ; à 360 px, 28 à 41 px sur ces pages, et 7 à 18 px sur trois autres (accueils de « Lentilles » et « Réfraction », simulation 2 de « Titrages »).",
    "prop": "Laisser ces textes passer à la ligne.",
    "ou": "Pages ci-dessus",
    "page": "",
