@@ -35,8 +35,8 @@
         <div class="rad-defile"><table class="rad-tab">
           <tr><th colspan="4">Sources radioactives naturelles</th></tr>
           <tr><td>Eau de pluie</td><td>0,5 Bq/L</td><td>Eau de mer</td><td>14 Bq/L</td></tr>
-          <tr><td>Lait</td><td>70 Bq/L</td><td>Poisson</td><td>100 Bq/L</td></tr>
-          <tr><td>Pommes de terre</td><td>150 Bq/kg</td><td>Corps humain</td><td>120 Bq/L</td></tr>
+          <tr><td>Lait</td><td>70 Bq/L</td><td>Poisson</td><td>100 Bq/kg</td></tr>
+          <tr><td>Pommes de terre</td><td>150 Bq/kg</td><td>Corps humain</td><td>120 Bq/kg</td></tr>
           <tr><td>Terre sédimentaire</td><td>400 Bq/kg</td><td>Engrais phosphatés</td><td>3 000 Bq/kg</td></tr>
           <tr><td>Terre granitique</td><td>8 000 Bq/kg</td><td>Uranium 238 (t<sub>1/2</sub> ≈ 4,5 milliards d'années)</td><td>12 MBq/kg</td></tr>
           <tr><td colspan="3">Radium 226 (t<sub>1/2</sub> ≈ 1 600 ans), issu de l'uranium 238 et isolé par Marie et Pierre Curie</td><td>37 TBq/kg</td></tr>
@@ -114,7 +114,7 @@ const parties = [
     indices: { hz: 'Le hertz sert pour un phénomène périodique ; la radioactivité a son unité, nommée d\'après son découvreur.', j: 'Le joule est l\'unité d\'énergie ; l\'activité compte des désintégrations par seconde.', gy: 'Le gray mesure une dose absorbée, pas un nombre de désintégrations.' },
     solution: '<p>Le <b>becquerel</b> : 1 Bq = 1 désintégration par seconde.</p>' },
   { type: 'nombre', q: '3. D\'après le doc. 2, quelle est l\'activité d\'un litre de lait ?', label: 'A =', valeur: 70, unite: 'Bq', signe: false, tol: .01,
-    diag: v => (v === 120 ? '120 Bq/L, c\'est le corps humain. Cherche la ligne « Lait ».' : v === 14 ? '14 Bq/L, c\'est l\'eau de mer.' : 'Cherche la ligne « Lait » dans le tableau des sources naturelles.'),
+    diag: v => (v === 120 ? '120 Bq/kg, c\'est le corps humain. Cherche la ligne « Lait ».' : v === 14 ? '14 Bq/L, c\'est l\'eau de mer.' : 'Cherche la ligne « Lait » dans le tableau des sources naturelles.'),
     solution: '<p>Un litre de lait a une activité d\'environ <b>70 Bq</b> : 70 désintégrations par seconde.</p>' },
   { type: 'choix', colonne: true, q: 'Parmi ces sources naturelles, laquelle est la plus active ?',
     options: [o('pluie', 'un litre d\'eau de pluie'), o('lait', 'un litre de lait'), o('pdt', 'un kilogramme de pommes de terre'), o('gran', 'un kilogramme de terre granitique')], bonne: 'gran', melanger: false,
