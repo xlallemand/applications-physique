@@ -420,6 +420,7 @@
       if (window.EQ) window.EQ.finir(d);
       bRep.onclick = () => { if (finie) return; ctx.montrer(); etat.vue = true; terminer(true); };
       function terminer(vue, silencieux) {
+        if (finie) return;                 // une partie ne compte qu'une fois
         finie = true;
         aide.remove();
         etat.details.push({ vue, erreurs: erreursIci });

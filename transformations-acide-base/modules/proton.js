@@ -569,7 +569,7 @@
       type: 'perso', q: o.q, solution: o.solution, aide: !!o.aide,
       monter(zone, api) {
         const msg = TAB.el('div', 'tab-geste-msg');
-        let sc;
+        let sc, demonstration = false;      // demonstration : la correction joue le geste, il ne compte pas comme une réussite
         const fini = () => api.fini && api.fini();
         sc = scene(zone, {
           especes: o.especes, reservoir: o.but === 'deposer', taille: o.taille || 26,
@@ -584,7 +584,7 @@
             return null;
           },
           apres(g) {
-            if (fini() || g.retour) return;
+            if (demonstration || fini() || g.retour) return;
             if (o.but === 'detacher' && g.type === 'detacher') { sc.figer(); api.reussi(); }
             if (o.but === 'deposer' && g.type === 'deposer') { sc.figer(); api.reussi(); }
             if (o.but === 'transfert' && g.type === 'deposer' && g.i === o.base) { sc.figer(); api.reussi(); }
@@ -595,6 +595,7 @@
         sc.racine.addEventListener('click', ev => { if (ev.target.closest('[data-hc]') && !fini()) api.compterErreur(); }, true);
         return {
           montrer() {
+            demonstration = true;
             if (o.but === 'detacher') sc.auto(0);
             else if (o.but === 'deposer') sc.auto(-1, 0);
             else sc.auto(o.acide, o.base);
