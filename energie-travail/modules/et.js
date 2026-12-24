@@ -1148,7 +1148,7 @@
     const haut = bas ? ['A : départ', 'v<sub>A</sub>', vals.vA] : ['B : sommet (arrivée)', 'v<sub>B</sub>', vals.vB];
     const dessous = bas ? ['B : arrivée', 'v<sub>B</sub>', vals.vB] : ['A : départ', 'v<sub>A</sub>', vals.vA];
     return `<div class="et-sch et-sch-v" ${role} aria-label="${aria}">
-      <svg viewBox="0 0 ${o.angles && !bas ? 172 : 150} 244" class="et-sc" aria-hidden="true">${g}</svg>
+      <svg viewBox="0 0 ${o.angles && !bas ? 172 : 150} 250" class="et-sc" aria-hidden="true">${g}</svg>
       <div class="et-sch-droite">
         <div class="et-sch-col"><p class="et-sch-pt">${haut[0]}</p>${ligneDonnee(haut[1], haut[2])}</div>
         <div class="et-sch-col">${ligneDonnee('m', vals.m)}${ligneDonnee(d, vals.d)}</div>
