@@ -104,18 +104,18 @@
       const sit = plaque(['ibuprofene', 'aspirine', 'paracetamol'], meds.map(m => Object.assign({}, m)));
       const enonce = `<p>Trois médicaments contre la douleur. On dissout chacun dans un peu d'éthanol, puis on compare par chromatographie à l'ibuprofène, à l'aspirine et au paracétamol.</p>`;
       if (n < 3) return questionChromato('Médicaments', enonce, sit, deux(candidates(sit, true)));
-      // les trois médicaments : une conclusion, puis ceux qui ne contiennent pas d'aspirine
+      // les trois médicaments : une conclusion, puis « je suis allergique à l'aspirine » (l'ibuprofène est accepté : il ne contient pas d'aspirine ; la correction dit pourquoi l'éviter)
       const q1 = hasard(candidates(sit, true));
       return questionChromato('Médicaments', enonce, sit, [q1], [{
-        type: 'choix', q: 'D\'après le chromatogramme, quel(s) médicament(s) ne contiennent pas d\'aspirine ?', colonne: true, bonne: 'bd',
+        type: 'choix', q: 'Je suis allergique à l\'aspirine. D\'après le chromatogramme, quel(s) médicament(s) puis-je utiliser ?', colonne: true, bonne: 'bd',
         options: [{ id: 'bd', label: 'Le Brufen 400 et le Doliprane 500' }, { id: 'd', label: 'Le Doliprane 500 seulement' },
           { id: 'a', label: 'L\'Aspirine UPSA seulement' }, { id: 't', label: 'Les trois médicaments' }],
         indices: {
           d: 'Le Brufen 400 ne donne pas de tache à la même hauteur que l\'aspirine : il n\'en contient pas non plus.',
-          a: 'L\'Aspirine UPSA donne une tache à la même hauteur que l\'aspirine : elle en contient.',
+          a: 'L\'Aspirine UPSA donne une tache à la même hauteur que l\'aspirine : elle en contient, c\'est celle qu\'il faut éviter.',
           t: 'L\'Aspirine UPSA donne une tache à la même hauteur que l\'aspirine : elle en contient.',
         },
-        solution: 'Seule l\'Aspirine UPSA donne une tache à la même hauteur que l\'aspirine. Le Brufen 400 et le Doliprane 500 n\'en contiennent pas.<br>Attention : une personne allergique à l\'aspirine doit aussi éviter l\'ibuprofène, de la même famille de médicaments. Elle demande l\'avis d\'un médecin ou d\'un pharmacien.',
+        solution: 'Seule l\'Aspirine UPSA donne une tache à la même hauteur que l\'aspirine. Le Brufen 400 et le Doliprane 500 n\'en contiennent pas.<br><b>Remarque :</b> dans la vie courante, il faut quand même éviter le Brufen 400. L\'ibuprofène n\'est pas de l\'aspirine, mais il agit dans le corps de la même façon : il peut provoquer la même réaction (asthme, urticaire, gonflement). Demande toujours l\'avis d\'un médecin ou d\'un pharmacien.',
       }]);
     },
   };

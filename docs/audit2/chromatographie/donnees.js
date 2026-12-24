@@ -26,7 +26,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La question porte maintenant sur ce que montre vraiment le chromatogramme (quels médicaments ne contiennent pas d'aspirine) ; la solution ajoute qu'une personne allergique à l'aspirine doit aussi éviter l'ibuprofène et demander l'avis d'un médecin ou d'un pharmacien.",
+   "fait": "Question conservée : « Je suis allergique à l'aspirine. D'après le chromatogramme, quel(s) médicament(s) puis-je utiliser ? » Réponse juste : le Brufen 400 (ibuprofène) et le Doliprane 500. La correction ajoute une remarque : l'ibuprofène est quand même à éviter, car il agit de la même façon et peut provoquer la même réaction.",
    "relecture": true
   },
   {
