@@ -28,7 +28,9 @@ window.AUDIT = {
    "page": "modules/module_2_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RA2-02",
@@ -42,7 +44,9 @@ window.AUDIT = {
    "page": "modules/module_1_simulation.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RA2-03",
@@ -56,7 +60,9 @@ window.AUDIT = {
    "page": "modules/module_1_questions.html",
    "commit": "",
    "avant": "captures/03.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "RA2-04",
@@ -70,7 +76,9 @@ window.AUDIT = {
    "page": "modules/module_1_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

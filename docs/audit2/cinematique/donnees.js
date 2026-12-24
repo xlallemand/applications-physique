@@ -28,7 +28,9 @@ window.AUDIT = {
    "page": "modules/module_1_questions.html",
    "commit": "",
    "avant": "captures/01.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

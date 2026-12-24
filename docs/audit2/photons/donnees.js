@@ -28,7 +28,9 @@ window.AUDIT = {
    "page": "modules/module_2_questions.html",
    "commit": "",
    "avant": "captures/01.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PH2-02",
@@ -42,7 +44,9 @@ window.AUDIT = {
    "page": "modules/module_2b_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PH2-03",
@@ -56,7 +60,9 @@ window.AUDIT = {
    "page": "modules/module_1a_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PH2-04",
@@ -84,7 +90,9 @@ window.AUDIT = {
    "page": "modules/module_3.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

@@ -22,7 +22,9 @@ window.AUDIT = {
    "page": "modules/module_4_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

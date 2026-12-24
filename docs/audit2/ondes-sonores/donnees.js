@@ -45,7 +45,9 @@ window.AUDIT = {
    "page": "modules/module_2_simulation.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

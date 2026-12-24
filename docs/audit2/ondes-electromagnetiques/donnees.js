@@ -28,7 +28,9 @@ window.AUDIT = {
    "page": "modules/module_5.html",
    "commit": "",
    "avant": "captures/01.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "EM2-02",
@@ -42,7 +44,9 @@ window.AUDIT = {
    "page": "modules/module_3_simulation.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

@@ -28,7 +28,9 @@ window.AUDIT = {
    "page": "modules/module_2b_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "NU2-02",

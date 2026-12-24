@@ -29,7 +29,9 @@ window.AUDIT = {
    "page": "modules/module_3_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TH2-02",
@@ -43,7 +45,9 @@ window.AUDIT = {
    "page": "modules/module_6.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TH2-03",
@@ -57,7 +61,9 @@ window.AUDIT = {
    "page": "modules/module_6.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TH2-04",
@@ -99,7 +105,9 @@ window.AUDIT = {
    "page": "modules/module_6.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TH2-07",

@@ -28,7 +28,9 @@ window.AUDIT = {
    "page": "modules/module_2a_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TN2-02",
@@ -42,7 +44,9 @@ window.AUDIT = {
    "page": "modules/module_1a_cours.html",
    "commit": "",
    "avant": "captures/02.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TN2-03",
@@ -56,7 +60,9 @@ window.AUDIT = {
    "page": "modules/module_5.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TN2-04",

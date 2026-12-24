@@ -82,7 +82,9 @@ window.AUDIT = {
    "page": "",
    "commit": "",
    "avant": "captures/05.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE2-06",
@@ -96,7 +98,9 @@ window.AUDIT = {
    "page": "",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE2-07",
@@ -110,7 +114,9 @@ window.AUDIT = {
    "page": "",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE2-08",
@@ -124,7 +130,9 @@ window.AUDIT = {
    "page": "",
    "commit": "",
    "avant": "captures/08.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE2-09",
@@ -138,7 +146,9 @@ window.AUDIT = {
    "page": "",
    "commit": "",
    "avant": "captures/09.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE2-10",

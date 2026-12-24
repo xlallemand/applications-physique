@@ -45,7 +45,9 @@ window.AUDIT = {
    "page": "modules/module_2c_cours.html",
    "commit": "",
    "avant": "captures/02.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };
