@@ -150,7 +150,7 @@
     { id: '9', groupe: 'direction', titre: 'Exercice 9 p. 85 : vecteur accélération', desc: 'Direction de <span class="vec-nom">a</span> ; résultante de trois ou quatre forces.',
       contexte: `<p class="er-contexte">a) Sans soucis d'échelle, représenter le vecteur accélération <span class="vec-nom">a</span> dans chacun des cas suivants :</p>
         <div class="som-fiche-figs">${bloc9(56, 30, '1', '2', 'Cas 1')}${bloc9(42, 42, '3', '4', 'Cas 2')}${bloc9(26, 58, '5', '6', 'Cas 3')}</div>
-        <p class="er-contexte" style="margin-top:8px">b) Dans chaque cas, déterminer la résultante des forces appliquées au point G, puis, sans soucis d'échelle, représenter le vecteur accélération.</p>
+        <p class="er-contexte" style="margin-top:8px">b) Dans chaque cas, déterminer la résultante des forces appliquées au point G, puis, sans souci d'échelle, représenter le vecteur accélération.</p>
         <ul class="pfd-donnees"><li><b>Cas 1</b> : F<sub>1</sub> = 2 N vers le haut ; F<sub>2</sub> = 3 N vers la droite ; F<sub>3</sub> = 4 N vers le bas.</li>
         <li><b>Cas 2</b> : F<sub>1</sub> = 3 N vers le haut ; F<sub>2</sub> = 2 N vers la droite ; F<sub>3</sub> = 4 N vers la gauche ; F<sub>4</sub> = 3 N vers le bas.</li></ul>`,
       parties: [
@@ -185,7 +185,7 @@
       contexte: `<p class="er-contexte">Le bloc ci-dessous glisse le long du sol sans frottement.</p>
         ${svg(300, 110, `<rect x="10" y="88" width="280" height="10" class="pfd-sc-obj"/><rect x="60" y="44" width="56" height="44" class="pfd-sc-sys"/><circle cx="88" cy="66" r="3" class="pfd-pt-m"/><text x="76" y="62" class="pfd-pt-t">G</text>` +
           `<line x1="116" y1="66" x2="246" y2="66" class="pfd-sc-fil"/><path d="M246,58 q 10,-4 18,2 q 6,6 0,12 q -8,6 -18,2 z" class="pfd-sc-obj"/>${fl(92, 30, 150, 30)}${etiq(121, 22, 'a', '')}`, 'Bloc tiré par une corde horizontale, accélération vers la droite')}
-        <ul class="pfd-donnees"><li>a) Tracer, sans soucis d'échelle, la résultante des forces s'exerçant sur le bloc.</li><li>b) Faire le bilan des forces s'exerçant sur le bloc.</li><li>c) En déduire le sens et la direction de la force de traction <span class="vec-nom">F</span>.</li></ul>`,
+        <ul class="pfd-donnees"><li>a) Tracer, sans souci d'échelle, la résultante des forces s'exerçant sur le bloc.</li><li>b) Faire le bilan des forces s'exerçant sur le bloc.</li><li>c) En déduire le sens et la direction de la force de traction <span class="vec-nom">F</span>.</li></ul>`,
       // (le diagramme objet-action garde son état : les parties sont refaites à chaque fois)
       parties: () => { const dia = etapes(bilan(BLOC, { jusqua: 'diagramme' }), k => `b) ${k + 1}. `); return [
         choix('a) Comment est dirigée la résultante des forces ?', [o('ok', 'horizontale, vers la droite, comme <span class="vec-nom">a</span>'), o('a', 'verticale, vers le bas'), o('b', 'elle est nulle')], 'ok',
@@ -202,7 +202,7 @@
     { id: '5', groupe: 'pfd', titre: 'Exercice 5 p. 84 : démarrage au feu vert', desc: 'Bilan (diagramme objet-action), poids, résultante, puis la force motrice.',
       contexte: `<p class="er-contexte">Une automobile de masse m = 850 kg est à l'arrêt à un feu rouge. Quand le feu passe au vert, la voiture a une accélération constante a = 2,50 m·s<sup>−2</sup>, suivant une trajectoire rectiligne. On évalue les forces de frottement à f = 250 N. On note <span class="vec-nom">F</span><sub>m</sub> la force motrice de la voiture.</p>
         <ol class="pfd-donnees"><li>Faire le bilan des forces s'exerçant sur la voiture.</li><li>Calculer la valeur du poids P de l'automobile.</li><li>Exprimer la résultante des forces Σ <span class="vec-nom">F</span> s'exerçant sur la voiture.</li>
-        <li>Représenter, sans soucis d'échelle, le vecteur accélération <span class="vec-nom">a</span> puis la résultante des forces Σ <span class="vec-nom">F</span> sur un même schéma.</li><li>Quelle relation peut-on écrire entre m, a, f et F<sub>m</sub> ?</li><li>En déduire la valeur de la force motrice F<sub>m</sub> de la voiture.</li></ol>
+        <li>Représenter, sans souci d'échelle, le vecteur accélération <span class="vec-nom">a</span> puis la résultante des forces Σ <span class="vec-nom">F</span> sur un même schéma.</li><li>Quelle relation peut-on écrire entre m, a, f et F<sub>m</sub> ?</li><li>En déduire la valeur de la force motrice F<sub>m</sub> de la voiture.</li></ol>
         <p class="pfd-donnees"><b>Donnée</b> : g = 9,81 m·s<sup>−2</sup>.</p>`,
       // (le diagramme objet-action garde son état : les parties sont refaites à chaque fois)
       parties: () => { const dia = etapes(bilan(AUTO, { jusqua: 'diagramme' }), k => `1. ${'abcdef'[k]}) `); return [

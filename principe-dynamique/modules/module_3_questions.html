@@ -99,7 +99,7 @@ function virage() {
   return { theme: 'Vitesse constante', enonce: `<p>${txt}</p>`,
     parties: [fq.choix('Que vaut son accélération ?', [o('nulle', 'elle est nulle'), o('non', 'elle n\'est pas nulle')], qui ? 'non' : 'nulle',
       { melanger: false, indices: { nulle: 'La valeur de la vitesse est constante, mais sa direction change.', non: 'Ligne droite et vitesse constante : la vitesse ne varie pas du tout.' },
-        solution: qui ? `<p>La direction de la vitesse change : l'accélération de ${qui} n'est <b>pas nulle</b>, même à vitesse constante.</p>` : '<p>Mouvement rectiligne uniforme : a = 0.</p>' })] };
+        solution: qui ? `<p>La direction de la vitesse change : l'accélération ${`de ${qui}`.replace('de le ', 'du ')} n'est <b>pas nulle</b>, même à vitesse constante.</p>` : '<p>Mouvement rectiligne uniforme : a = 0.</p>' })] };
 }
 
 /* ---------- Graphique v(t) ---------- */
