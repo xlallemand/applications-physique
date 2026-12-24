@@ -216,8 +216,10 @@
     };
     svg.addEventListener('pointerdown', e => {
       const c = versGrille(e);
-      // pointe d'une autre force sous le doigt : elle devient la force choisie
-      const i = forces.findIndex(f => (f.coord[0] || f.coord[1]) && Math.abs(f.coord[0] - c[0]) <= .5 && Math.abs(f.coord[1] - c[1]) <= .5);
+      // pointe d'une autre force sous le doigt : elle devient la force choisie (deux pointes au même endroit :
+      // la force déjà choisie le reste)
+      const sous = f => (f.coord[0] || f.coord[1]) && Math.abs(f.coord[0] - c[0]) <= .5 && Math.abs(f.coord[1] - c[1]) <= .5;
+      const i = sous(forces[api.sel]) ? api.sel : forces.findIndex(sous);
       if (i >= 0) api.sel = i;
       drag = e.pointerId;
       try { svg.setPointerCapture(e.pointerId); } catch (er) { /* rien */ }
