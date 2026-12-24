@@ -90,7 +90,7 @@ function masse() {
         solution: demo([`${NE} = ${fr('I × Δt', 'F')}`, `= ${fr(`${cs(I, 2)} × ${fmt(dt)}`, '96 500')}`, `≈ ${sci(ne, 2)} mol`]) }),
       nb(`Calcule la masse ${deX(X)} déposée.`, `m(${X.m}) =`, m, 'g', { affiche: cs(m, 2),
         diag: v => (X.z > 1 && proche(v, ne * X.M, .04) ? `Coefficient des électrons oublié : n(${X.m}) = ${NE} / ${X.z}.` : proche(v, n / X.M, .05) ? 'm = n × M (on multiplie).' : `n(${X.m}) = ${X.z > 1 ? NE + ' / ' + X.z : NE}, puis m = n × M.`),
-        solution: demo([`n(${X.m}) = ${X.z > 1 ? fr(NE, X.z) : NE}`, `≈ ${sci(n, 2)} mol`, `m(${X.m}) = n(${X.m}) × M(${X.m})`, `≈ ${sci(n, 2)} × ${fmt(X.M)}`, `≈ ${cs(m, 2)} g`]) })] };
+        solution: demo([`n(${X.m}) = ${X.z > 1 ? fr(NE, X.z) : NE}`, `≈ ${sci(n, 3)} mol`, `m(${X.m}) = n(${X.m}) × M(${X.m})`, `≈ ${sci(n, 3)} × ${fmt(X.M)}`, `≈ ${cs(m, 2)} g`]) })] };
 }
 function duree() {
   const X = hasard(METAUX_Z), m = hasard([0.20, 0.50, 1.0]), I = hasard([0.50, 0.80, 1.2]);
@@ -98,8 +98,8 @@ function duree() {
   return { theme: 'Durée d\'un dépôt', enonce: `<p>On veut déposer ${cs(m, 2)} g ${deX(X)} avec I = ${cs(I, 2)} A : ${demiM(X)}. M(${X.m}) = ${fmt(X.M)} g·mol<sup>−1</sup> ; ${FTXT}.</p>`,
     parties: [nb('Calcule la durée de l\'électrolyse, en minutes.', 'Δt =', dt / 60, 'min', { affiche: cs(dt / 60, 2),
       diag: v => (proche(v, dt, .03) ? 'Tu as la durée en secondes : divise par 60 pour l\'avoir en minutes.' : proche(v, dt / X.z / 60, .03) || proche(v, dt / X.z, .03) ? `Coefficient des électrons oublié : ${NE} = ${X.z} × n(${X.m}).` : proche(v, ne / (F * I) / 60, .05) || proche(v, ne * I / F / 60, .05) ? `F mal utilisée : Q = ${NE} × F, puis Δt = Q / I.` : `n = m / M ; ${NE} = ${X.z} n ; Δt = ${fr(NE + ' × F', 'I')}.`),
-      solution: demo([`n(${X.m}) = ${fr(cs(m, 2), fmt(X.M))}`, `≈ ${sci(n, 2)} mol`, `${NE} = ${X.z} × n(${X.m})`, `≈ ${sci(ne, 2)} mol`,
-        `Δt = ${fr(NE + ' × F', 'I')}`, `≈ ${fr(sci(ne, 2) + ' × 96 500', cs(I, 2))}`, `≈ ${sci(dt, 2)} s`, `≈ ${cs(dt / 60, 2)} min`]) })] };
+      solution: demo([`n(${X.m}) = ${fr(cs(m, 2), fmt(X.M))}`, `≈ ${sci(n, 3)} mol`, `${NE} = ${X.z} × n(${X.m})`, `≈ ${sci(ne, 3)} mol`,
+        `Δt = ${fr(NE + ' × F', 'I')}`, `≈ ${fr(sci(ne, 3) + ' × 96 500', cs(I, 2))}`, `≈ ${sci(dt, 3)} s`, `≈ ${cs(dt / 60, 2)} min`]) })] };
 }
 function gaz() {
   const [g, demi, z] = hasard([['H<sub>2</sub>', `2 H<sup>+</sup> + 2 ${E} → H<sub>2</sub>`, 2], ['O<sub>2</sub>', `2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E}`, 4], ['Cl<sub>2</sub>', `2 Cl<sup>−</sup> → Cl<sub>2</sub> + 2 ${E}`, 2]]);
@@ -107,7 +107,7 @@ function gaz() {
   return { theme: 'Volume de gaz', enonce: `<p>Une électrolyse dure ${dtT} avec I = ${cs(I, 2)} A. Il se forme du ${g === 'H<sub>2</sub>' ? 'dihydrogène' : g === 'O<sub>2</sub>' ? 'dioxygène' : 'dichlore'} : ${demi}. V<sub>m</sub> = 24,0 L·mol<sup>−1</sup> ; ${FTXT}.</p>`,
     parties: [nb(`Calcule le volume de ${g} formé, en litres.`, `V(${g}) =`, V, 'L', { affiche: cs(V, 2),
       diag: v => (proche(v, ne * 24, .03) ? `Coefficient des électrons oublié : n(${g}) = ${NE} / ${z}.` : proche(v, I * brut / F / z * 24, .03) || proche(v, V / 60, .03) || proche(v, V / 3600, .03) ? 'Durée non convertie : Δt en secondes.' : proche(v, n / 24, .05) ? 'V = n × V<sub>m</sub> (on multiplie).' : `${NE} = I × Δt / F ; n(${g}) = ${NE} / ${z} ; V = n × V<sub>m</sub>.`),
-      solution: demo([`${NE} = ${fr('I × Δt', 'F')}`, `= ${fr(`${cs(I, 2)} × ${fmt(dt)}`, '96 500')}`, `≈ ${sci(ne, 2)} mol`, `n(${g}) = ${fr(NE, z)}`, `≈ ${sci(n, 2)} mol`, `V = n × V<sub>m</sub>`, `≈ ${sci(n, 2)} × 24,0`, `≈ ${cs(V, 2)} L`]) })] };
+      solution: demo([`${NE} = ${fr('I × Δt', 'F')}`, `= ${fr(`${cs(I, 2)} × ${fmt(dt)}`, '96 500')}`, `≈ ${sci(ne, 3)} mol`, `n(${g}) = ${fr(NE, z)}`, `≈ ${sci(n, 3)} mol`, `V = n × V<sub>m</sub>`, `≈ ${sci(n, 3)} × 24,0`, `≈ ${cs(V, 2)} L`]) })] };
 }
 function intensite() {
   const X = hasard(METAUX_Z), m = hasard([0.50, 1.0, 2.0]), [dtT, dt] = hasard(DUREES.slice(2));
@@ -115,7 +115,7 @@ function intensite() {
   return { theme: 'Intensité nécessaire', enonce: `<p>On veut déposer ${cs(m, 2)} g ${deX(X)} en ${dtT} : ${demiM(X)}. M(${X.m}) = ${fmt(X.M)} g·mol<sup>−1</sup> ; ${FTXT}.</p>`,
     parties: [nb('Calcule l\'intensité nécessaire.', 'I =', I, 'A', { affiche: cs(I, 2),
       diag: v => (proche(v, I / X.z, .03) ? `Coefficient des électrons oublié : ${NE} = ${X.z} × n(${X.m}).` : proche(v, I * 60, .03) || proche(v, I * 3600, .03) ? 'Durée non convertie : Δt en secondes.' : proche(v, ne / (F * dt), .05) ? `F mal utilisée : Q = ${NE} × F.` : `I = ${fr(NE + ' × F', 'Δt')}`),
-      solution: demo([`n(${X.m}) = ${fr(cs(m, 2), fmt(X.M))}`, `≈ ${sci(n, 2)} mol`, `${NE} = ${X.z} × n(${X.m})`, `≈ ${sci(ne, 2)} mol`, `I = ${fr(NE + ' × F', 'Δt')}`, `≈ ${fr(sci(ne, 2) + ' × 96 500', fmt(dt))}`, `≈ ${cs(I, 2)} A`]) })] };
+      solution: demo([`n(${X.m}) = ${fr(cs(m, 2), fmt(X.M))}`, `≈ ${sci(n, 3)} mol`, `${NE} = ${X.z} × n(${X.m})`, `≈ ${sci(ne, 3)} mol`, `I = ${fr(NE + ' × F', 'Δt')}`, `≈ ${fr(sci(ne, 3) + ' × 96 500', fmt(dt))}`, `≈ ${cs(I, 2)} A`]) })] };
 }
 function ampereHeure() {
   const Qah = hasard([2.0, 3.0, 4.0, 40, 60]), Q = Qah * 3600, n = Q / F;
