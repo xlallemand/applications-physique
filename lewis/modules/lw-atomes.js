@@ -59,6 +59,7 @@
     const etat = { atomes: [], liaisons: [] };
     const cache = [];
     let stubChoisi = null, provisoire = null, geo = null, termine = false;
+    let anim = 0;                                                  // mise en forme en cours (arrêtée par « Recommencer »)
 
     const info = el => LW.info(el);
     const libres = i => { const a = etat.atomes[i]; return a.inconnu ? 0 : Math.max(0, info(a.el).liaisons - LW.somme(etat, i)); };
@@ -100,7 +101,7 @@
         etat.atomes[i].x = dec + cw * (c + .5);
         etat.atomes[i].y = ch * (r + .5);
       });
-      termine = false; stubChoisi = null; provisoire = null;
+      termine = false; stubChoisi = null; provisoire = null; anim++;
     }
 
     // chaque morceau de molécule reste dans le dessin, traits libres compris
@@ -329,7 +330,7 @@
       }
       if (c.type === 'atome' && !g.bouge) {
         const a = etat.atomes[c.i];
-        if (stubChoisi) { const s0 = stubChoisi; stubChoisi = null; return lier(s0.i, c.i, s0.a); }
+        if (stubChoisi) { const s0 = stubChoisi; stubChoisi = null; redessiner(); return lier(s0.i, c.i, s0.a); }
         if (a.inconnu) return msg(`Complète d'abord l'atome <b>${a.el}</b> dans le tableau des atomes : il se dessinera avec ses liaisons.`, 'info');
         return;
       }
@@ -382,8 +383,9 @@
         const de = etat.atomes.map(x => ({ x: x.x, y: x.y })), vers = etat.atomes.map((x, i) => a.pos[p[i]]);
         const fin = () => { etat.atomes.forEach((x, i) => { x.x = vers[i].x; x.y = vers[i].y; }); cache.length = 0; redessiner(); };
         if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.requestAnimationFrame) { fin(); return true; }
-        const t0 = performance.now(), duree = 450;
+        const t0 = performance.now(), duree = 450, num = ++anim;
         (function pas(t) {
+          if (num !== anim) return;
           const u = Math.min(1, (t - t0) / duree), e = u * u * (3 - 2 * u);
           etat.atomes.forEach((x, i) => { x.x = de[i].x + (vers[i].x - de[i].x) * e; x.y = de[i].y + (vers[i].y - de[i].y) * e; });
           cache.length = 0;
