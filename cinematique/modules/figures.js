@@ -294,7 +294,9 @@
     const fmt = window.CIN.fmt, M = window.CIN.MOINS, I = V.nomHTML('i'), J = V.nomHTML('j'), MS = `m·s<sup>${M}1</sup>`;
     const petit = tel();
     const G = window.CIN.graphe(Object.assign({ xmin: 0, xmax: 9, ymin: 0, ymax: 5, nomX: 'x (m)', nomY: 'y (m)' },
-      petit ? { w: 290, h: 260, taille: 12, m: { g: 20, d: 20, h: 26, b: 32 } } : { w: 600, h: 360, m: { g: 34, d: 40, h: 26, b: 30 } }));
+      petit ? { w: 290, h: 260, taille: 12, m: { g: 20, d: 20, h: 26, b: 32 } } : { w: 600, h: 360, m: { g: 34, d: 40, h: 26, b: 30 } },
+      // vecteur vitesse animé : place sous l'axe pour la flèche quand le ballon arrive au sol (sinon elle est coupée)
+      opts.vitesse && opts.fixe == null ? (petit ? { h: 318, m: { g: 20, d: 20, h: 26, b: 90 } } : { h: 486, m: { g: 34, d: 40, h: 26, b: 156 } }) : {}));
     const ux = G.px(1) - G.px(0), uy = G.py(0) - G.py(1);          // pixels par mètre sur chaque axe
     const A = getComputedStyle(document.documentElement).getPropertyValue('--accent-ink').trim() || '#3f2a93';
     const id = 'bt' + Math.random().toString(36).slice(2, 7);
