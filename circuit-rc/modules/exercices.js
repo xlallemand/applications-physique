@@ -402,7 +402,7 @@
         scient('1. Calcule la charge maximale Q que peut porter le condensateur (tension 42 V).', 'Q =', E4.Q, 'C',
           demo(['Q = C × U', '= 330 × 10<sup>−6</sup> × 42', `= ${sci(E4.Q, 3)} C`, `≈ ${sci(E4.Q, 2)} C`]), { diag: v => (proche(v, 330 * 42, .05) ? 'Convertis C en farads : 330 µF = 330 × 10<sup>−6</sup> F.' : '') }),
         nombre('2. Le courant est constant : Q = I × Δt. Calcule la durée de charge maximale Δt.', 'Δt =', E4.dt, 's',
-          demo(['Δt = Q / I', `= ${sci(E4.Q, 3)} / 2,0 × 10<sup>−3</sup>`, `= ${fmt(E4.dt, 1)} s`]) + '<p>Au-delà, la tension dépasserait 42 V.</p>',
+          demo(['Δt = Q / I', `= ${sci(E4.Q, 3)} / (2,0 × 10<sup>−3</sup>)`, `= ${fmt(E4.dt, 1)} s`]) + '<p>Au-delà, la tension dépasserait 42 V.</p>',
           { diag: v => (proche(v, E4.dt * 1e3, .05) ? 'Convertis I en ampères : 2,0 mA = 2,0 × 10<sup>−3</sup> A.' : '') }),
       ] },
 
@@ -431,7 +431,7 @@
         scient('4. a. Le capteur a des armatures de diamètre D = 10 cm et une épaisseur e = 1 mm. Calcule la surface S des armatures.', 'S =', E6.S, 'm²',
           demo(['S = π × (D / 2)<sup>2</sup>', '= π × (0,05)<sup>2</sup>', `= ${sci(E6.S, 2)} m<sup>2</sup>`]), { diag: v => (proche(v, Math.PI * .01, .05) ? 'Le rayon vaut D / 2 = 0,05 m.' : proche(v, 78.5, .05) ? 'Exprime S en m² : D = 0,10 m.' : '') }),
         scient('4. a. (suite) Calculer la capacité de ce capteur.', 'C =', E6.C, 'F',
-          demo(['C = 8,85 × 10<sup>−12</sup> × S / e', `= 8,85 × 10<sup>−12</sup> × ${sci(E6.S, 2)} / 1 × 10<sup>−3</sup>`, `= ${sci(E6.C, 2)} F`, `≈ ${fmt(E6.C * 1e9, 2)} nF`]),
+          demo(['C = 8,85 × 10<sup>−12</sup> × S / e', `= 8,85 × 10<sup>−12</sup> × ${sci(E6.S, 2)} / (1 × 10<sup>−3</sup>)`, `= ${sci(E6.C, 2)} F`, `≈ ${fmt(E6.C * 1e9, 2)} nF`]),
           { diag: v => (proche(v, E6.C * 1e3, .05) ? 'Convertis e en mètres : 1 mm = 1 × 10<sup>−3</sup> m.' : '') }),
         choix('4. b. Son ordre de grandeur est-il usuel ?', [['faible', 'Non : il est très faible (moins de 1 nF), les capacités usuelles vont du nF au µF.'], ['usuel', 'Oui : c\'est l\'ordre de grandeur habituel des condensateurs.'], ['grand', 'Non : il est beaucoup plus grand que les capacités usuelles.']], 'faible',
           `<p>C ≈ 0,07 nF : c'est très faible devant les capacités usuelles (du nF au µF).</p>`, { indices: { usuel: 'Les capacités usuelles vont du nF au µF : compare à 0,07 nF.', grand: '0,07 nF est plus petit que 1 nF, pas plus grand que 1 µF.' }, colonne: true }),
@@ -533,7 +533,7 @@
         nombre('1. (suite) Lis la date à laquelle u<sub>C</sub> vaut cette tension : c\'est τ.', 'τ =', E13.tau * 1e3, 'ms',
           `<p>La courbe passe à ${fmt(E13.u37, 1)} V vers t = 2,0 ms : <b>τ ≈ 2,0 ms</b>. (La tangente à l'origine coupe l'axe des temps au même endroit.)</p>`, { rel: .1, calc: false }),
         nombre('2. En déduire la capacité C du condensateur.', 'C =', E13.C * 1e6, 'µF',
-          demo(['τ = RC', 'donc C = τ / R', '= 2,0 × 10<sup>−3</sup> / 1,0 × 10<sup>3</sup>', '= 2,0 × 10<sup>−6</sup> F', '= 2,0 µF']), { rel: .1, diag: v => (proche(v, 2e-3, .1) ? 'Exprime C en µF.' : proche(v, 2, .1) ? '' : 'C = τ / R, avec τ en s et R en Ω.') }),
+          demo(['τ = RC', 'donc C = τ / R', '= 2,0 × 10<sup>−3</sup> / (1,0 × 10<sup>3</sup>)', '= 2,0 × 10<sup>−6</sup> F', '= 2,0 µF']), { rel: .1, diag: v => (proche(v, 2e-3, .1) ? 'Exprime C en µF.' : proche(v, 2, .1) ? '' : 'C = τ / R, avec τ en s et R en Ω.') }),
       ] },
 
     /* ---------- Exercice 14 ---------- */
@@ -609,7 +609,7 @@
         nombre('3. Déterminer le temps caractéristique de cette charge.', 'τ =', E17.tau, 's',
           demo(['u<sub>C</sub>(τ) = 0,63 × E', '= 0,63 × 1 400', '≈ 880 V', '> la courbe atteint 880 V à t ≈ 0,5 s']) + '<p>On trouve la même valeur avec la tangente à l\'origine : <b>τ ≈ 0,5 s</b>.</p>', { rel: .12, calc: false, cs: 1 }),
         nombre('4. En déduire la résistance interne r de la source de tension.', 'r =', E17.r, 'Ω',
-          demo(['τ = r C', 'donc r = τ / C', '= 0,5 / 470 × 10<sup>−6</sup>', `≈ ${fmt(Math.round(E17.r / 10) * 10)} Ω`, '≈ 1,1 kΩ']), { rel: .12, diag: v => (proche(v, E17.r / 1e3, .12) ? 'Exprime r en ohms (pas en kΩ).' : '') }),
+          demo(['τ = r C', 'donc r = τ / C', '= 0,5 / (470 × 10<sup>−6</sup>)', `≈ ${fmt(Math.round(E17.r / 10) * 10)} Ω`, '≈ 1,1 kΩ']), { rel: .12, diag: v => (proche(v, E17.r / 1e3, .12) ? 'Exprime r en ohms (pas en kΩ).' : '') }),
         nombre('5. Le thorax du patient est assimilé à un conducteur ohmique de résistance R = 50 Ω. Calculer l\'intensité du courant circulant dans le thorax au début de la décharge.', 'i<sub>0</sub> =', E17.i0, 'A',
           demo(['> au début de la décharge, u<sub>C</sub> = E', 'i<sub>0</sub> = E / R', '= 1 400 / 50', '= 28 A']), { rel: .04 }),
       ] },
@@ -642,7 +642,7 @@
         nombre('1.5. Les tensions ont été simulées avec C = 1 µF. Estimer la valeur de la résistance R. Calcule d\'abord la tension u<sub>C</sub>(τ).', 'u<sub>C</sub>(τ) =', EA.u63, 'V',
           demo(['u<sub>C</sub>(τ) = E (1 − e<sup>−1</sup>)', '= 0,632 × 5,0', `≈ ${fmt(EA.u63, 2)} V`]), { rel: .02, cs: 3 }),
         nombre('1.5. (suite) La droite horizontale d\'ordonnée 3,15 V coupe la courbe u<sub>C</sub>(t) à la date τ : lis τ.', 'τ =', EA.tau, 's', '<p>La courbe 2 atteint 3,15 V vers <b>τ = 0,1 s</b>.</p>', { rel: .15, calc: false, cs: 1 }),
-        scient('1.5. (fin) En déduire R.', 'R =', EA.R, 'Ω', demo(['τ = R C', 'donc R = τ / C', '= 0,1 / 1 × 10<sup>−6</sup>', '= 1 × 10<sup>5</sup> Ω', '= 100 kΩ']), { rel: .15, cs: 1 }),
+        scient('1.5. (fin) En déduire R.', 'R =', EA.R, 'Ω', demo(['τ = R C', 'donc R = τ / C', '= 0,1 / (1 × 10<sup>−6</sup>)', '= 1 × 10<sup>5</sup> Ω', '= 100 kΩ']), { rel: .15, cs: 1 }),
         choix(`2. L'accéléromètre MEMS est constitué d'une partie mobile qui, soumise à une accélération, entraîne le déplacement de l'armature commune aux deux condensateurs. En l'absence d'accélération, chaque condensateur a une capacité C. Soumis à une accélération suivant Ox, leurs capacités prennent les valeurs C<sub>1</sub> et C<sub>2</sub> (figure 3).
           ${figMEMS()}<p class="crc-legende" style="text-align:center">Figure 3. Schéma de principe de l'accéléromètre MEMS</p>
           <p>2.1. La capacité d'un condensateur plan dont les armatures ont une surface S et sont séparées d'une distance e est <span class="crc-nobr">C = ε ${fr('S', 'e')}</span>, où ε est une constante. Comparer C<sub>1</sub> et C<sub>2</sub>.</p>`,
@@ -661,7 +661,7 @@
           <p>Trois images issues de la vidéo d'un crash-test sont prises aux dates −24 ms, 0 et 96 ms ; l'impact a lieu à t = 0 et toutes les photos sont à la même échelle. Deux mires consécutives de la portière sont distantes de 25 cm. Les mesures faites sur les photos sont reportées ci-dessous.</p>${figCrash()}
           <p>1. Évaluer la vitesse de la voiture à son arrivée sur l'obstacle. Calcule d'abord la distance réelle d parcourue par l'avant de la voiture entre −24 ms et 0.</p>`, 'd =', EA.d, 'm',
           demo(['> échelle : 9,7 cm sur la photo ↔ 10 × 25 cm = 2,50 m', 'd = 1,6 × 2,50 / 9,7', `≈ ${fmt(EA.d, 2)} m`]), { rel: .04 }),
-        nombre('1. (suite) Vitesse de la voiture :', 'v =', EA.v, MS_(), demo(['v = d / Δt', `= ${fmt(EA.d, 2)} / 24 × 10<sup>−3</sup>`, `≈ ${fmt(EA.v, 0)} m·s<sup>−1</sup>`]) + '<p>Cohérent avec la figure 5 (entre 17 et 18 m·s<sup>−1</sup> avant t = 0).</p>', { rel: .05 }),
+        nombre('1. (suite) Vitesse de la voiture :', 'v =', EA.v, MS_(), demo(['v = d / Δt', `= ${fmt(EA.d, 2)} / (24 × 10<sup>−3</sup>)`, `≈ ${fmt(EA.v, 0)} m·s<sup>−1</sup>`]) + '<p>Cohérent avec la figure 5 (entre 17 et 18 m·s<sup>−1</sup> avant t = 0).</p>', { rel: .05 }),
         nombre('1. (fin) Vitesse en km·h<sup>−1</sup> :', 'v =', EA.kmh, 'km·h<sup>−1</sup>', demo([`v = ${fmt(EA.v, 0)} × 3,6`, `≈ ${fmt(EA.kmh, 0)} km·h<sup>−1</sup>`]), { rel: .05 }),
         choix(`2. L'analyse de la vidéo donne les vitesses d'une mire de la portière arrière de la voiture et de la tête du mannequin simulant le conducteur.
           ${FIGA5()}<p class="crc-legende" style="text-align:center">Figure 5. Évolutions au cours du temps des vitesses de la voiture et de la tête</p>
