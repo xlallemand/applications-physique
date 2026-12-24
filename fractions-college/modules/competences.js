@@ -182,7 +182,7 @@
         const v = tirer(() => ({ a: rnd(1, niv === 3 ? 12 : 7), b: rnd(2, niv === 3 ? 12 : 9), c: rnd(1, niv === 3 ? 12 : 7), d: rnd(2, niv === 3 ? 12 : 9) }),
           v => v.a !== v.b && v.c !== v.d && Q.pgcd(v.a, v.b) === 1 && Q.pgcd(v.c, v.d) === 1 && (niv === 1 ? Q.pgcd(v.a * v.c, v.b * v.d) === 1 : niv === 2 ? Q.pgcd(v.a * v.c, v.b * v.d) > 1 : true) && v.b * v.d <= 100);
         const N = v.a * v.c, D = v.b * v.d;
-        return { consigne: 'Calcule et donne le résultat sous forme d’une <b>fraction irréductible</b>.', depart: fr(v.a, v.b) + ' × ' + fr(v.c, v.d), prefixe: 'A =', valeur: Q.red(N, D), but: 'irr',
+        return { consigne: 'Calcule et donne le résultat sous forme d’une <b>fraction irréductible</b> (ou d’un nombre entier).', depart: fr(v.a, v.b) + ' × ' + fr(v.c, v.d), prefixe: 'A =', valeur: Q.red(N, D), but: 'irr',
           solution: ['[' + v.a + '×' + v.c + '|' + v.b + '×' + v.d + ']', fr(N, D)].concat(simp(N, D)),
           indices: ['Multiplie les numérateurs entre eux et les dénominateurs entre eux.', 'Écris ' + m('[' + v.a + '×' + v.c + '|' + v.b + '×' + v.d + ']') + ' puis calcule.', 'Vérifie à la fin si la fraction peut se simplifier.'] };
       } },
@@ -235,7 +235,7 @@
         const v = tirer(() => ({ a: rnd(1, niv === 3 ? 12 : 8), b: rnd(2, niv === 3 ? 12 : 9), c: rnd(1, niv === 3 ? 12 : 8), d: rnd(2, niv === 3 ? 12 : 9) }),
           v => v.a !== v.b && v.c !== v.d && Q.pgcd(v.a, v.b) === 1 && Q.pgcd(v.c, v.d) === 1 && (niv === 1 ? Q.pgcd(v.a * v.d, v.b * v.c) === 1 : niv === 2 ? Q.pgcd(v.a * v.d, v.b * v.c) > 1 : true) && v.b * v.c <= 100);
         const N = v.a * v.d, D = v.b * v.c;
-        return { consigne: 'Calcule et donne le résultat sous forme d’une <b>fraction irréductible</b>.', depart: fr(v.a, v.b) + ' ÷ ' + fr(v.c, v.d), prefixe: 'A =', valeur: Q.red(N, D), but: 'irr',
+        return { consigne: 'Calcule et donne le résultat sous forme d’une <b>fraction irréductible</b> (ou d’un nombre entier).', depart: fr(v.a, v.b) + ' ÷ ' + fr(v.c, v.d), prefixe: 'A =', valeur: Q.red(N, D), but: 'irr',
           solution: [fr(v.a, v.b) + ' × ' + fr(v.d, v.c), '[' + v.a + '×' + v.d + '|' + v.b + '×' + v.c + ']', fr(N, D)].concat(simp(N, D)),
           indices: ['Diviser par une fraction, c’est multiplier par son inverse.', 'L’inverse de ' + m(fr(v.c, v.d)) + ' est ' + m(fr(v.d, v.c)) + '.',
             'Écris ' + m(fr(v.a, v.b) + ' × ' + fr(v.d, v.c)) + ' puis multiplie.'] };
@@ -346,7 +346,7 @@
         const N = o === '×' ? v.a * v.c : v.a * v.d, D = o === '×' ? v.b * v.d : v.b * v.c;
         const sol = (o === '÷' ? [f1 + ' × ' + (v.s2 < 0 ? fr(-v.d, v.c) : fr(v.d, v.c))] : [])
           .concat([s + '[' + (o === '×' ? v.a + '×' + v.c : v.a + '×' + v.d) + '|' + (o === '×' ? v.b + '×' + v.d : v.b + '×' + v.c) + ']', s + fr(N, D)]).concat(simp(neg ? -N : N, D));
-        return { consigne: 'Calcule et donne le résultat sous forme d’une <b>fraction irréductible</b>.', depart: dep, prefixe: 'A =',
+        return { consigne: 'Calcule et donne le résultat sous forme d’une <b>fraction irréductible</b> (ou d’un nombre entier).', depart: dep, prefixe: 'A =',
           valeur: val(dep), but: 'irr', solution: sol,
           indices: ['Détermine d’abord le signe du résultat : ' + (neg ? 'signes contraires, le résultat est négatif.' : 'même signe, le résultat est positif.'),
             o === '÷' ? 'Diviser par une fraction, c’est multiplier par son inverse.' : 'Multiplie les numérateurs entre eux et les dénominateurs entre eux.', 'Simplifie si c’est possible.'] };
