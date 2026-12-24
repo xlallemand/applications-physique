@@ -45,13 +45,13 @@ function qNucleons() {
       diag: v => (v === N - x.Z || v === x.Z - N ? 'A = protons + neutrons : on additionne.' : v === N ? 'Les neutrons ne sont qu\'une partie des nucléons : ajoute les protons.' : 'Les nucléons sont les protons et les neutrons.'),
       solution: `<p>A = ${x.Z} + ${N} = <b>${x.A}</b> nucléons : c'est le noyau ${L(nuc(x.A, x.Z, x.s))}.</p>` }] };
 }
-// symbole à partir de la composition
+// symbole à partir de la composition (N = Z : « N en bas » serait la bonne réponse, on propose « A + Z en haut » à la place)
 function qSymbole() {
   const x = hasard(POOL), N = x.A - x.Z;
   return { theme: 'Symbole d\'un noyau', enonce: `<p>Un noyau ${deNom(x.Z)} (${x.s}) contient ${x.Z} protons et ${N} neutrons.</p>`,
     parties: [{ type: 'choix', q: 'Quel est son symbole ?',
-      options: [o('ok', L(nuc(x.A, x.Z, x.s))), o('inv', L(nuc(x.Z, x.A, x.s))), o('n', L(nuc(N, x.Z, x.s))), o('nz', L(nuc(x.A, N, x.s)))], bonne: 'ok',
-      indices: { inv: 'A (les nucléons) s\'écrit en haut, Z (les protons) en bas.', n: `En haut, on écrit A, le nombre de nucléons : ${x.Z} + ${N}.`, nz: 'En bas, on écrit Z, le nombre de protons.' },
+      options: [o('ok', L(nuc(x.A, x.Z, x.s))), o('inv', L(nuc(x.Z, x.A, x.s))), o('n', L(nuc(N, x.Z, x.s))), N === x.Z ? o('az', L(nuc(x.A + x.Z, x.Z, x.s))) : o('nz', L(nuc(x.A, N, x.s)))], bonne: 'ok',
+      indices: { inv: 'A (les nucléons) s\'écrit en haut, Z (les protons) en bas.', n: `En haut, on écrit A, le nombre de nucléons : ${x.Z} + ${N}.`, nz: 'En bas, on écrit Z, le nombre de protons.', az: `A = protons + neutrons = ${x.Z} + ${N} : les protons sont déjà comptés dans A.` },
       solution: `<p>A = ${x.Z} + ${N} = ${x.A} en haut, Z = ${x.Z} en bas : ${L(nuc(x.A, x.Z, x.s))}.</p>` }] };
 }
 // isotopes ou non
