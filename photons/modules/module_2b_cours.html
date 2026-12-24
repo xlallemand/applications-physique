@@ -89,12 +89,12 @@ function etape2(c_) {
         `η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}`, `= ${fr('240', '1 600')}`, `= ${c('0,15 = 15 %')}`])}`)}`);
   const k = tirerCas(), Ea = hasard([1200, 1400, 1600]), Sa = hasard([10, 15, 20]), ea = hasard([.15, .18, .20]), El = Ea * Sa, Ee = ea * El;
   c_.aToi(carte, [
-    { titre: 'Rendement d\'un panneau', enonce: `<p>Un panneau de ${cs(k.S, 2)} m² reçoit un éclairement φ = ${fmt(k.phi)} ${WM2}. Il fournit une tension U = ${k.U} V et un courant I = ${cs(k.I, 2)} A.</p>`, parties: [
+    { titre: 'Rendement d\'un panneau', enonce: `<p>Un panneau de ${cs(k.S, 2)} m² reçoit un éclairement φ = ${fmt(k.phi)} ${WM2}. Il fournit une tension U = ${k.U} V et un courant I = ${fmt(k.I, 1)} A.</p>`, parties: [
       versCours({ type: 'nombre', q: 'Calcule la puissance lumineuse reçue P<sub>lum</sub>.', label: 'P<sub>lum</sub> =', valeur: k.Pl, unite: 'W', calc: true, rel: .01, signe: false, affiche: fmt(k.Pl),
         diag: v => (proche(v, k.phi / k.S, .02) ? 'On multiplie l\'éclairement par la surface.' : 'P<sub>lum</sub> = φ × S.'),
         solution: demo(['P<sub>lum</sub> = φ × S', `= ${fmt(k.phi)} × ${cs(k.S, 2)}`, `= ${fmt(k.Pl)} W`]) }),
       versCours({ type: 'nombre', q: 'Calcule la puissance électrique produite P<sub>élec</sub>.', label: 'P<sub>élec</sub> =', valeur: k.Pe, unite: 'W', calc: true, rel: .01, signe: false, affiche: fmt(k.Pe),
-        diag: () => 'P<sub>élec</sub> = U × I.', solution: demo(['P<sub>élec</sub> = U × I', `= ${k.U} × ${cs(k.I, 2)}`, `= ${fmt(k.Pe)} W`]) }),
+        diag: () => 'P<sub>élec</sub> = U × I.', solution: demo(['P<sub>élec</sub> = U × I', `= ${k.U} × ${fmt(k.I, 1)}`, `= ${fmt(k.Pe)} W`]) }),
       versCours({ type: 'nombre', q: 'Calcule le rendement η du panneau, en pourcentage.', label: 'η =', valeur: k.eta * 100, unite: '%', calc: true, tol: .6, signe: false, affiche: fmt(Math.round(k.eta * 100)),
         diag: v => (proche(v, k.eta, .03) ? 'Tu as η sous forme décimale : multiplie par 100 pour l\'avoir en %.' : proche(v, 100 / k.eta, .03) ? `η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}, pas l'inverse.` : `η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}.`),
         solution: demo([`η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}`, `= ${fr(fmt(k.Pe), fmt(k.Pl))}`, `≈ ${PHO.cs(k.eta, 2)}`, `= ${fmt(Math.round(k.eta * 100))} %`]) }),

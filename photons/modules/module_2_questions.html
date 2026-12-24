@@ -75,7 +75,7 @@ function onde() {
   return { theme: 'Longueur d\'onde', enonce: `${figAt(t, true)}<p>Lors de la transition représentée, ${t.at.nom} ${t.em ? 'émet' : 'absorbe'} un photon d'énergie ΔE = ${fmt(t.d)} eV (h = ${HT} J·s ; c = ${CT} ${MS} ; 1 eV = ${EVT} J).</p>`,
     parties: [nb('Calcule la longueur d\'onde λ de ce photon, en nanomètres.', 'λ =', t.l, 'nm', { affiche: fmt(Math.round(t.l)),
       diag: v => (proche(v, t.l * EV, .05) ? 'Convertis d\'abord ΔE en joules.' : proche(v, t.l * 1e-9, .05) ? 'Tu as la valeur en mètres : 1 m = 10<sup>9</sup> nm.' : `λ = ${fr('hc', 'ΔE')}, avec ΔE en joules.`),
-      solution: demo([`ΔE = ${fmt(t.d)} × ${EVT} ≈ ${sci(t.d * EV, 3)} J`, `λ = ${fr('hc', 'ΔE')}`, `= ${fr(`${HT} × ${CT}`, sci(t.d * EV, 3))}`, `≈ ${sci(t.l * 1e-9, 3)} m ≈ ${fmt(Math.round(t.l))} nm`, `> ${nomDomaine(t.l)}.`]) })] };
+      solution: demo([`ΔE = ${fmt(t.d)} × ${EVT} ≈ ${sci(t.d * EV, 4)} J`, `λ = ${fr('hc', 'ΔE')}`, `= ${fr(`${HT} × ${CT}`, sci(t.d * EV, 4))}`, `≈ ${sci(t.l * 1e-9, 3)} m ≈ ${fmt(Math.round(t.l))} nm`, `> ${nomDomaine(t.l)}.`]) })] };
 }
 
 /* ---------- 4. niveau atteint ---------- */
