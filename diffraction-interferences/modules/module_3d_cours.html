@@ -170,16 +170,16 @@ function etape3(c_) {
       parties: [
         { type: 'nombre', q: 'Mesure la largeur ℓ de la tache centrale.', label: 'ℓ =', valeur: ell, rel: .05, signe: false, unite: 'mm',
           diag: x => (proche(x, ell / 2, .08) ? 'C\'est la demi-largeur : mesure ℓ d\'une zone sombre à l\'autre.' : proche(x, i, .15) ? 'Ça, c\'est l\'interfrange : ℓ est la largeur de toute la tache centrale.' : 'ℓ : entre les milieux des deux zones sombres qui bordent la tache centrale.'),
-          solution: `<p>ℓ${NB}≈${NB}${fmt(ell, 0)}${NB}mm (entre les milieux des deux zones sombres qui bordent la tache centrale).</p>` },
+          solution: `<p>ℓ${NB}≈${NB}${fmt(ell, 1)}${NB}mm (entre les milieux des deux zones sombres qui bordent la tache centrale).</p>` },
         { type: 'nombre', q: 'Mesure l\'interfrange i, sur plusieurs interfranges.', label: 'i =', valeur: i, rel: .06, signe: false, unite: 'mm' + CALC,
           diag: x => (proche(x, ell, .08) ? 'Ça, c\'est ℓ : i est la distance entre deux franges brillantes voisines.' : 'Mesure L sur plusieurs interfranges au centre, compte-les (n), puis i = L / n.'),
-          solution: `<p>Sur plusieurs interfranges au centre${NB}: i${NB}≈${NB}${fmt(i, 1)}${NB}mm.</p>` },
+          solution: `<p>Sur plusieurs interfranges au centre${NB}: i${NB}≈${NB}${fmt(i, 2)}${NB}mm.</p>` },
         { type: 'nombre', q: 'Calcule la largeur b d\'une fente.', label: 'b =', valeur: b, rel: .07, signe: false, unite: 'mm' + CALC,
           diag: x => (proche(x, a, .1) ? 'Ça, c\'est la distance entre les fentes (avec i) : b se calcule avec ℓ (diffraction).' : proche(x, b / 2, .1) ? 'ℓ = 2λD / b : n\'oublie pas le facteur 2.' : proche(x, b / 1000, .1) ? 'Ce résultat est en mètres : donne b en mm.' : 'Diffraction : ℓ = 2λD / b ⟺ b = 2λD / ℓ, avec λ et ℓ en mètres.'),
-          solution: demo(['ℓ = ' + fr('2λD', 'b'), '⟺ b = ' + fr('2λD', 'ℓ'), '= ' + fr(`2 × ${nm} × 10<sup>−9</sup> × ${fmt(D, 2)}`, `${fmt(ell, 0)} × 10<sup>−3</sup>`), `≈ ${sci(b * 1e-3, 2)} m`, `= ${c(fmt(b, 2) + ' mm')}`]) },
+          solution: demo(['ℓ = ' + fr('2λD', 'b'), '⟺ b = ' + fr('2λD', 'ℓ'), '= ' + fr(`2 × ${nm} × 10<sup>−9</sup> × ${fmt(D, 2)}`, `${fmt(ell, 1)} × 10<sup>−3</sup>`), `≈ ${sci(b * 1e-3, 2)} m`, `= ${c(fmt(b, 2) + ' mm')}`]) },
         { type: 'nombre', q: 'Calcule la distance a entre les fentes.', label: 'a =', valeur: a, rel: .07, signe: false, unite: 'mm' + CALC,
           diag: x => (proche(x, b, .1) ? 'Ça, c\'est la largeur d\'une fente (avec ℓ) : a se calcule avec i (interférences).' : proche(x, a / 1000, .1) ? 'Ce résultat est en mètres : donne a en mm.' : 'Interférences : i = λD / a ⟺ a = λD / i, avec λ et i en mètres.'),
-          solution: demo(['i = ' + fr('λD', 'a'), '⟺ a = ' + fr('λD', 'i'), '= ' + fr(`${nm} × 10<sup>−9</sup> × ${fmt(D, 2)}`, `${fmt(i, 1)} × 10<sup>−3</sup>`), `≈ ${sci(a * 1e-3, 2)} m`, `= ${c(fmt(a, 2) + ' mm')}`]) }] },
+          solution: demo(['i = ' + fr('λD', 'a'), '⟺ a = ' + fr('λD', 'i'), '= ' + fr(`${nm} × 10<sup>−9</sup> × ${fmt(D, 2)}`, `${fmt(i, 2)} × 10<sup>−3</sup>`), `≈ ${sci(a * 1e-3, 2)} m`, `= ${c(fmt(a, 2) + ' mm')}`]) }] },
   ]);
   return carte;
 }
