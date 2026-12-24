@@ -68,7 +68,21 @@
   "calcul-numerique",
   "conversions",
   "dilution",
-  "forces-vitesse"
+  "forces-vitesse",
+  "equations-college",
+  "fractions-college",
+  "equations-en-physique",
+  "equations-physique-mobile",
+  "lentilles",
+  "lecture-graphique",
+  "puissances-10",
+  "periode-frequence",
+  "proportionnalite",
+  "refraction",
+  "spectres-etoiles",
+  "nomenclature-1re",
+  "incertitudes-2de",
+  "incertitudes-1re"
  ],
  "corrections": [
   {
@@ -696,6 +710,52 @@
     "ondes-electromagnetiques/modules/exercices.js"
    ],
    "n": 26
+  },
+  {
+   "id": "EQ2-01",
+   "app": "equations-en-physique",
+   "t": "Question sur ρ : deux réponses qui se prononcent pareil",
+   "type": "contenu",
+   "prio": "basse",
+   "constat": "Module 1, entraînement, question « Comment se prononce le symbole ρ ? » : les réponses « rho » et « ro » se prononcent de la même façon, et « ro » est comptée fausse.",
+   "fait": "« ro » est remplacé par « êta ».",
+   "ou": "equations-en-physique/modules/module_3.html, ligne 748",
+   "page": "equations-en-physique/modules/module_3.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_3.html",
+     "[\"rho\",\"ro\",\"phi\",\"tau\"]",
+     "[\"rho\",\"êta\",\"phi\",\"tau\"]"
+    ]
+   ],
+   "fichiers": [
+    "equations-en-physique/modules/module_3.html"
+   ],
+   "n": 27
+  },
+  {
+   "id": "EQ2-02",
+   "app": "equations-en-physique",
+   "t": "Entraînement du module 4 : renvoi au « module 8 », qui n'existe pas",
+   "type": "contenu",
+   "prio": "basse",
+   "constat": "L'introduction de l'entraînement du module 4 dit « comme vu au module 8 » : l'application n'a que quatre modules (reste de l'ancienne numérotation).",
+   "fait": "« comme vu au module 8 » devient « comme vu dans la méthode de ce module ».",
+   "ou": "equations-en-physique/modules/module_9.html, ligne 1516",
+   "page": "equations-en-physique/modules/module_9.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_9.html",
+     "comme vu au module 8",
+     "comme vu dans la méthode de ce module"
+    ]
+   ],
+   "fichiers": [
+    "equations-en-physique/modules/module_9.html"
+   ],
+   "n": 28
   }
  ],
  "remarques": [
