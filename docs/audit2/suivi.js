@@ -587,10 +587,10 @@ window.SUIVI = {
    "dossier": "calcul-numerique",
    "titre": "Calcul numérique",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "CN2",
-   "note": "Relu ligne à ligne, aucun défaut",
-   "rapport": false
+   "note": "9 appliquées, à vérifier",
+   "depart": "681d0ce"
   },
   {
    "dossier": "classification-periodique",
@@ -623,10 +623,10 @@ window.SUIVI = {
    "dossier": "equations-college",
    "titre": "Équations du 1er degré",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "EG2",
-   "note": "Relu ligne à ligne, aucun défaut",
-   "rapport": false
+   "note": "3 appliquées, à vérifier",
+   "depart": "681d0ce"
   },
   {
    "dossier": "equations-en-physique",
@@ -641,10 +641,10 @@ window.SUIVI = {
    "dossier": "equations-physique-mobile",
    "titre": "Équations en physique (smartphone)",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "EPM2",
-   "note": "Rien de propre à cette application ; citée dans « Points communs »",
-   "rapport": false
+   "note": "6 appliquées, à vérifier",
+   "depart": "681d0ce"
   },
   {
    "dossier": "forces-vitesse",
@@ -659,10 +659,10 @@ window.SUIVI = {
    "dossier": "fractions-college",
    "titre": "Fractions",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "FR2",
-   "note": "Relu ligne à ligne, aucun défaut",
-   "rapport": false
+   "note": "5 appliquées, à vérifier",
+   "depart": "681d0ce"
   },
   {
    "dossier": "lecture-graphique",

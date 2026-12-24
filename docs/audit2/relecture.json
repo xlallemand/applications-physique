@@ -886,7 +886,7 @@
  ],
  "simulateurs": {
   "date": "24/12/2026",
-  "relu": "Code de tous les simulateurs, animations et outils interactifs, moteurs communs compris. Hors périmètre : equations-college, fractions-college, equations-physique-mobile, calcul-numerique.",
+  "relu": "Code de tous les simulateurs, animations et outils interactifs, moteurs communs compris, et code entier des applications equations-college, fractions-college, equations-physique-mobile et calcul-numerique.",
   "corrections": [
    {
     "id": "GP2-01",
@@ -1092,6 +1092,121 @@
     "id": "DS2-02",
     "app": "dissolution",
     "t": "La conclusion contredisait la concentration donnée"
+   },
+   {
+    "id": "EG2-01",
+    "app": "equations-college",
+    "t": "« Je choisis » : au-delà de 5 compétences cochées, les autres n'étaient jamais travaillées"
+   },
+   {
+    "id": "EG2-02",
+    "app": "equations-college",
+    "t": "« ⚙ Changer les compétences » ne changeait pas la séance proposée"
+   },
+   {
+    "id": "EG2-03",
+    "app": "equations-college",
+    "t": "Fiches : le lien « Avant : … » pouvait ne rien faire"
+   },
+   {
+    "id": "FR2-01",
+    "app": "fractions-college",
+    "t": "« Je choisis » : au-delà de 5 compétences cochées, les autres n'étaient jamais travaillées"
+   },
+   {
+    "id": "FR2-02",
+    "app": "fractions-college",
+    "t": "« ⚙ Changer les compétences » ne changeait pas la séance proposée"
+   },
+   {
+    "id": "FR2-03",
+    "app": "fractions-college",
+    "t": "Fiches : le lien « Avant : … » pouvait ne rien faire"
+   },
+   {
+    "id": "EPM2-01",
+    "app": "equations-physique-mobile",
+    "t": "« Je choisis » : au-delà de 5 compétences cochées, les autres n'étaient jamais travaillées"
+   },
+   {
+    "id": "EPM2-02",
+    "app": "equations-physique-mobile",
+    "t": "« ⚙ Changer les compétences » ne changeait pas la séance proposée"
+   },
+   {
+    "id": "EPM2-03",
+    "app": "equations-physique-mobile",
+    "t": "Fiches : le lien « Avant : … » pouvait ne rien faire"
+   },
+   {
+    "id": "CN2-01",
+    "app": "calcul-numerique",
+    "t": "« Je choisis » : au-delà de 5 compétences cochées, les autres n'étaient jamais travaillées"
+   },
+   {
+    "id": "CN2-02",
+    "app": "calcul-numerique",
+    "t": "« ⚙ Changer les compétences » ne changeait pas la séance proposée"
+   },
+   {
+    "id": "CN2-03",
+    "app": "calcul-numerique",
+    "t": "Fiches : le lien « Avant : … » pouvait ne rien faire"
+   },
+   {
+    "id": "FR2-04",
+    "app": "fractions-college",
+    "t": "Consigne « fraction irréductible » quand la réponse est un nombre entier"
+   },
+   {
+    "id": "FR2-05",
+    "app": "fractions-college",
+    "t": "Une touche du pavé perdue après un défilement"
+   },
+   {
+    "id": "EPM2-04",
+    "app": "equations-physique-mobile",
+    "t": "En 1re, « Choisir ses équations » était proposée dès le départ"
+   },
+   {
+    "id": "EPM2-05",
+    "app": "equations-physique-mobile",
+    "t": "Mon suivi disait que la Découverte comptait"
+   },
+   {
+    "id": "EPM2-06",
+    "app": "equations-physique-mobile",
+    "t": "Équation marquée « reportée » après un report annulé"
+   },
+   {
+    "id": "CN2-04",
+    "app": "calcul-numerique",
+    "t": "« 4,5*10^-3 » tapé au clavier donnait 4,5 × 10⁻¹⁰³"
+   },
+   {
+    "id": "CN2-05",
+    "app": "calcul-numerique",
+    "t": "Chiffres significatifs impossibles à deviner pour un nombre entier"
+   },
+   {
+    "id": "CN2-06",
+    "app": "calcul-numerique",
+    "t": "Corrections avec des zéros ambigus"
+   },
+   {
+    "id": "CN2-07",
+    "app": "calcul-numerique",
+    "t": "Réponse validée après l'affichage de la solution"
+   },
+   {
+    "id": "CN2-08",
+    "app": "calcul-numerique",
+    "t": "Bouton « Valider » encore affiché sur une partie finie"
+   },
+   {
+    "id": "CN2-09",
+    "app": "calcul-numerique",
+    "t": "« 1 zéros » dans un indice"
    }
   ]
  }
