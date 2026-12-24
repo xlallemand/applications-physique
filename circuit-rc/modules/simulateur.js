@@ -122,12 +122,17 @@
       E: { aff: v => `${fmt(v, 1)}${NB}V` }, f: { aff: k => `${fmt(VF[k])}${NB}Hz` },
     }, v => {
       st.R = st.cache === 'R' ? st.cacheV : VR[v.R]; st.C = st.cache === 'C' ? st.cacheV : VC[v.C]; st.E = v.E; st.f = VF[v.f];
-      reprendre();
+      reprendre(true);
     });
     // un réglage a changé : la phase reprend depuis son début, l'ancienne courbe reste en tirets
-    function reprendre() {
-      if (st.mode === 'cren') nouvelleCren(0, true);
-      else nouvelle(acq.pos === st.pos ? (acq.u0 === acq.E && acq.pos === 2 ? st.E : Math.min(acq.u0, st.E)) : 0, true);
+    // (curseur : la courbe gardée est celle d'avant le début du glissement, et pas celle du cran précédent)
+    let glisse = false, dernier = 0;
+    zone.addEventListener('change', () => { glisse = false; });
+    function reprendre(curseur) {
+      const t = performance.now(), garder = !curseur || (!glisse && t - dernier > 1000);
+      if (curseur) { glisse = true; dernier = t; }
+      if (st.mode === 'cren') nouvelleCren(0, garder);
+      else nouvelle(acq.pos === st.pos ? (acq.u0 === acq.E && acq.pos === 2 ? st.E : Math.min(acq.u0, st.E)) : 0, garder);
       schema(); dessiner(); verifier();
     }
     const presser = (bloc, k) => $(bloc).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === String(k) ? 'true' : 'false'));
