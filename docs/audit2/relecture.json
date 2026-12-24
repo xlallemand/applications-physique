@@ -27,7 +27,25 @@
   "equilibrer-reactions",
   "dissolution",
   "titrage-ph",
-  "titrage-conductimetrique"
+  "titrage-conductimetrique",
+  "bilan-forces",
+  "travail-force",
+  "double-periodicite",
+  "audiogramme",
+  "oscilloscope",
+  "montage-electrique",
+  "diagramme-segre",
+  "decroissance-radioactive",
+  "gaz-parfait",
+  "oxydoreduction-spe",
+  "pile",
+  "banc-optique",
+  "modele-oeil",
+  "chromatographie",
+  "energie-puissance",
+  "piles-accumulateurs",
+  "puissance-active",
+  "transport-electricite"
  ],
  "corrections": [
   {
@@ -449,6 +467,92 @@
     "electrolyse/modules/module_2_questions.html"
    ],
    "n": 18
+  },
+  {
+   "app": "chromatographie",
+   "t": "Allergie à l'aspirine : un conseil dangereux",
+   "type": "erreur",
+   "prio": "haute",
+   "constat": "Dans la série du module 3, la question « Je suis allergique à l'aspirine : quel(s) médicament(s) puis-je utiliser ? » donnait comme bonne réponse le Brufen (ibuprofène) et le Doliprane. En réalité, l'ibuprofène est contre-indiqué en cas d'allergie à l'aspirine : ce sont deux anti-inflammatoires de la même famille.",
+   "fait": "La question porte maintenant sur ce que montre vraiment le chromatogramme (quels médicaments ne contiennent pas d'aspirine) ; la solution ajoute qu'une personne allergique à l'aspirine doit aussi éviter l'ibuprofène et demander l'avis d'un médecin ou d'un pharmacien.",
+   "ou": "Module 3, entraînement : question « Médicaments » avec les trois médicaments",
+   "page": "modules/module_3_questions.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/series.js",
+     "// les trois médicaments : une conclusion, puis « je suis allergique à l'aspirine »",
+     "// les trois médicaments : une conclusion, puis ceux qui ne contiennent pas d'aspirine"
+    ],
+    [
+     "modules/series.js",
+     "q: 'Je suis allergique à l\\'aspirine : quel(s) médicament(s) puis-je utiliser ?'",
+     "q: 'D\\'après le chromatogramme, quel(s) médicament(s) ne contiennent pas d\\'aspirine ?'"
+    ],
+    [
+     "modules/series.js",
+     "il n\\'en contient pas, tu peux le prendre aussi.'",
+     "il n\\'en contient pas non plus.'"
+    ],
+    [
+     "modules/series.js",
+     "elle en contient, c\\'est celle qu\\'il faut éviter.'",
+     "elle en contient.'"
+    ],
+    [
+     "modules/series.js",
+     "Le Brufen 400 et le Doliprane 500 n\\'en contiennent pas.'",
+     "Le Brufen 400 et le Doliprane 500 n\\'en contiennent pas.<br>Attention : une personne allergique à l\\'aspirine doit aussi éviter l\\'ibuprofène, de la même famille de médicaments. Elle demande l\\'avis d\\'un médecin ou d\\'un pharmacien.'"
+    ]
+   ],
+   "fichiers": [
+    "chromatographie/modules/series.js"
+   ],
+   "n": 19
+  },
+  {
+   "app": "energie-puissance",
+   "t": "Le pourcentage proposé ne correspondait pas au calcul",
+   "type": "bug",
+   "prio": "moyenne",
+   "constat": "Cours du module 1, « Un résultat impossible » : la troisième réponse proposait toujours « 125 % », alors que le rapport calculé par l'élève vaut 1,33 (soit 133 %) dans trois tirages sur quatre.",
+   "fait": "Le pourcentage est calculé à partir des valeurs tirées au sort.",
+   "ou": "Cours du module 1, étape 5, « Un résultat impossible »",
+   "page": "modules/module_1_cours.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_1_cours.html",
+     "label: 'Il est juste, mais il faut l\\'écrire en % : 125 %' }",
+     "label: `Il est juste, mais il faut l'écrire en % : ${fmt(+(100 * Pa / Pu).toPrecision(3))} %` }"
+    ]
+   ],
+   "fichiers": [
+    "energie-puissance/modules/module_1_cours.html"
+   ],
+   "n": 20
+  },
+  {
+   "app": "piles-accumulateurs",
+   "t": "Énergie de la pile bouton : 587 J",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "Cours du module 2 : « 0,163 × 3 600 ≈ 586 J », alors que ce calcul donne 587 J (586,8).",
+   "fait": "Résultat corrigé : 587 J.",
+   "ou": "Cours du module 2, étape 2, exemple",
+   "page": "modules/module_2_cours.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_2_cours.html",
+     "586",
+     "587"
+    ]
+   ],
+   "fichiers": [
+    "piles-accumulateurs/modules/module_2_cours.html"
+   ],
+   "n": 21
   }
  ],
  "remarques": [
@@ -463,6 +567,18 @@
   {
    "app": "cinematique",
    "t": "Exercice 15 (parachute) : le graphique (50 m/s atteints, jusqu'à 50 s) correspond à environ 2 200 m de chute, alors que l'énoncé fait chuter de 4 000 m à 1 000 m. Données de la feuille, laissées telles quelles."
+  },
+  {
+   "app": "bilan-forces",
+   "t": "Le titre du module écrit « diagramme objets-actions », alors que tous les textes écrivent « diagramme objet-action ». À toi de choisir l'écriture."
+  },
+  {
+   "app": "equilibre-piles",
+   "t": "La série du module 3 tire 11 questions au lieu des 10 de la charte."
+  },
+  {
+   "app": "synthese-organique",
+   "t": "La série du module 3 tire 11 questions au lieu des 10 de la charte."
   }
  ]
 }
