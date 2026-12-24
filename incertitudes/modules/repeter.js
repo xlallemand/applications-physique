@@ -41,7 +41,7 @@
         { id: 'm', html: `<div class="bas-rep-b"><button type="button" class="btn-primary" data-n="1">1 mesure</button><button type="button" class="btn-primary" data-n="10">+ 10</button><button type="button" class="btn-primary" data-n="50">+ 50</button></div><div class="inc-ligne"><button type="button" class="btn-secondary" data-a="vider">↺ Effacer les mesures</button></div>` },
         { id: 'g', html: `<span class="inc-lab">Grandeur mesurée</span><div class="bas-rep-p">${SITU.map(s => `<button type="button" data-g="${s.id}">${s.nom}</button>`).join('')}</div>` },
         { id: 'p', html: '<span class="inc-lab">Protocole</span><div class="bas-rep-p" data-a="prot"></div><label class="inc-cocher"><input type="checkbox" data-a="biais"><span data-a="nb"></span></label>' }],
-      surOnglet(id) { if (!e.pret || id === e.mode) return; e.mode = id; if (id === 'defis') defi(e.defi); else { e.gagne = false; C.message(''); bande(); } },
+      surOnglet(id) { if (!e.pret || id === e.mode) return; e.mode = id; if (id === 'defis') defi(e.defi); else { e.gagne = false; C.message(''); bande(); reglages(); }      // reglages : tous les protocoles redeviennent disponibles (défi 4) },
     });
     const { $ } = C;
 
