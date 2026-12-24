@@ -135,7 +135,10 @@
       echantillon();
     }
     // échantillon pour le graphique : altitude et E_pp comptées depuis le sol (l'origine choisie s'applique au tracé)
-    function echantillon() { st.ech.push({ t: st.t, zAbs: alt(st.x), Ec: Ec(), EppSol: masse() * g * alt(st.x), perte: st.perte }); }
+    function echantillon() {
+      st.ech.push({ t: st.t, zAbs: alt(st.x), Ec: Ec(), EppSol: masse() * g * alt(st.x), perte: st.perte });
+      if (st.ech.length > 3000) st.ech = st.ech.filter((q, i) => i % 2 === 0);      // mouvement sans fin (sans frottements) : un point sur deux suffit
+    }
     // un petit pas de durée dt
     function pas1(dt) {
       const m = masse(), f = frott();
@@ -144,7 +147,8 @@
       const sgn = Math.abs(st.u) > 1e-9 ? Math.sign(st.u) : 0;
       // à l'arrêt : il repart seulement si la pente l'emporte sur les frottements
       if (!sgn && g * Math.abs(sinT) <= f / m + 1e-9) {
-        if (!balle()) { st.arret = true; st.fini = true; }
+        // skieur arrêté, ou balle immobile en l'air (frottements réglés plus grands que son poids)
+        st.arret = true; st.fini = true;
         return;
       }
       let a = -g * sinT - (sgn || -Math.sign(sinT)) * f / m;
@@ -215,7 +219,7 @@
         if (st.zmax > st.h + .01) d += `<line x1="${f1(px(0) - 24)}" y1="${f1(py(st.zmax))}" x2="${f1(px(0) + 24)}" y2="${f1(py(st.zmax))}" stroke="${ENCRE3}" stroke-dasharray="4 3"/>` + txt(px(0) + 28, py(st.zmax) + 4, `z<tspan dy="3" font-size="8">max</tspan><tspan dy="-3"> = ${zMax()} m</tspan>`, { t: 10 });
       }
       // origine des altitudes (ligne à glisser)
-      d += `<g data-a="origine" style="cursor:ns-resize"><line x1="${mg.g - 8}" y1="${f1(py(st.z0))}" x2="${Ws - 4}" y2="${f1(py(st.z0))}" stroke="${COUL.Epp}" stroke-width="1.6" stroke-dasharray="7 4"/>` +
+      d += `<g data-a="origine" style="cursor:ns-resize;touch-action:none"><line x1="${mg.g - 8}" y1="${f1(py(st.z0))}" x2="${Ws - 4}" y2="${f1(py(st.z0))}" stroke="${COUL.Epp}" stroke-width="1.6" stroke-dasharray="7 4"/>` +
         `<rect x="${Ws - 70}" y="${f1(py(st.z0) - 22)}" width="62" height="20" rx="10" fill="${COUL.Epp}"/>` + txt(Ws - 39, py(st.z0) - 8, 'z = 0 ⇅', { g: 800, c: '#fff', t: 11, a: 'middle' }) +
         `<rect x="${mg.g}" y="${f1(py(st.z0) - 16)}" width="${f1(Ws - mg.g)}" height="32" fill="transparent"/></g>`;
       // l'objet
@@ -332,7 +336,9 @@
     function arreter() { st.joue = false; if (rafId) cancelAnimationFrame(rafId); rafId = null; majBoutons(); }
     function finMouvement() {
       arreter();
-      if (st.arret) c.message(`Le skieur s'est arrêté : les frottements ont dissipé ${n3(st.perte)} J.`, 'info');
+      if (st.arret && balle()) c.message(`Les frottements réglés (f = ${n3(frott())} N) sont plus grands que le poids de la balle (${n3(masse() * g)} N) : elle ne retomberait pas, ce réglage n'est pas réaliste. Diminue f ou augmente la masse.`, 'refus');
+      else if (st.arret && !st.perte) c.message('Le skieur ne démarre pas : les frottements l\'emportent sur la pente. Augmente la hauteur de départ ou diminue les frottements.', 'info');
+      else if (st.arret) c.message(`Le skieur s'est arrêté : les frottements ont dissipé ${n3(st.perte)} J.`, 'info');
       else if (balle()) c.message(`La balle est retombée au sol après ${n3(st.t)} s ; altitude maximale atteinte : z = ${zMax()} m${zCache() ? ' (donne ta réponse dans le défi 2 pour la voir)' : ''}.`, 'info');
       else c.message(`Le skieur a passé le sommet et termine la piste à ${n3(vitesse())} ${MS}.`, 'info');
       verifier();
@@ -412,7 +418,7 @@
       { t: 'Déplace l\'<b>origine des altitudes</b> (▲ ▼ ou glisse la ligne z = 0), puis lance : E<sub>pp</sub> change, mais pas ses variations.', preparer: prep({ z0: 0 }),
         ok: () => st.z0 !== 0 && st.lance },
       { t: 'Avec des frottements, fais <b>s\'arrêter le skieur</b> dans le creux : regarde l\'énergie perdue.', preparer: prep({ mode: 'piste', hA: 6, hS: 7, fS: 60, z0: 0 }),
-        ok: () => st.mode === 'piste' && st.arret && st.fS > 0 },
+        ok: () => st.mode === 'piste' && st.arret && st.fS > 0 && st.perte > 0 },
     ], {
       bilan: '<b>Tous les défis sont réussis !</b> Ouvre le « Bilan ».',
       cle: 'energie-travail-defis',
