@@ -49,7 +49,7 @@
     });
     if (!apres) for (let i = 0; i < 5; i++) h += tg(zx - 32 + i * 16, zy + 22, '−', { t: 15, c: COUL.charge, g: 800 });
     h += tg(zx + 46, zy + 4, 'Lame de zinc', { a: 'start', t: 12, c: ENCRE }) + tg(zx, 238, apres ? 'feuilles retombées : électroscope déchargé' : 'feuilles écartées : électroscope chargé', { t: 12 });
-    return svg(370, 246, h, apres ? 'Lame de zinc éclairée par des UV : des électrons sont arrachés, les feuilles de l\'électroscope retombent'
+    return svg(400, 246, h, apres ? 'Lame de zinc éclairée par des UV : des électrons sont arrachés, les feuilles de l\'électroscope retombent'
       : 'Lame de zinc chargée négativement sur un électroscope, feuilles écartées, et une lampe');
   }
 
@@ -113,7 +113,7 @@
       const op = { coul: teinte(l), lo: Math.max(6, l / 42), amp: 4, lt: 8 };
       h += fl(x, Y(a.e) + decal, x, Y(b.e) + decal, ENCRE, { ep: 2.2, lt: 9 });
       if (o.sorte === 'emission') h += ondule(x + 4, ym, x + 72, ym + 16, op) + tg(x + 40, ym - 8, 'photon émis', { t: 11 });
-      else h += ondule(x - 72, ym + 16, x - 4, ym, op) + tg(x - 44, ym - 8, 'photon absorbé', { t: 11 });
+      else h += ondule(x - 72, ym + 16, x - 4, ym, op) + tg(x + 8, ym + 4, 'photon absorbé', { a: 'start', t: 11 });
     }
     h += fl(30, 224 + decal, 30, 18, ENCRE2, { ep: 1.5, lt: 8 }) + tg(36, 14, 'E', { a: 'start', t: 13, c: ENCRE });
     return svg(320, 244 + decal, h, o.titre || 'Diagramme des niveaux d\'énergie d\'un atome');
