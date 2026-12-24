@@ -769,7 +769,9 @@
         if (montre) z.querySelector('[data-r="ret"]').innerHTML = '<div class="callout tc-retour"><b>Réponse</b> Voici la justification complète à écrire.</div>';
         else retour(z.querySelector('[data-r="ret"]'), apres ? 'apres' : true, 'Voici la justification complète à écrire.');
         majEtapes();
-        setTimeout(fin, 1800);
+        // rien si l'élève a recommencé, changé de titrage ou enlevé 2 mL entre-temps
+        const j = jeton;
+        setTimeout(() => { if (j === jeton) fin(); }, 1800);
       };
       z.querySelectorAll('.tc-choix-b').forEach(b => b.addEventListener('click', () => {
         const c = choix[b.dataset.i];
