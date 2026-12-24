@@ -56,7 +56,10 @@
   "radioactivite",
   "energie-nucleaire",
   "rappels-1ere-sti2d",
-  "combustions"
+  "combustions",
+  "oxydoreduction-STI2D",
+  "acides-bases",
+  "spectre-signal"
  ],
  "corrections": [
   {
@@ -587,6 +590,34 @@
     "energie-nucleaire/modules/module_3a_cours.html"
    ],
    "n": 22
+  },
+  {
+   "id": "OR2-02",
+   "app": "oxydoreduction-STI2D",
+   "t": "Deux réactions de l'entraînement du module 2 écrites dans le sens impossible",
+   "type": "erreur",
+   "prio": "moyenne",
+   "constat": "Dans « Écrire les réactions », la question 14 fait réagir I⁻ avec Sn⁴⁺ et la question 18 fait réagir Br⁻ avec Fe³⁺. Ces deux réactions ne se font pas : E°(I₂/I⁻) = 0,54 V est plus grand que E°(Sn⁴⁺/Sn²⁺) = 0,15 V, et E°(Br₂/Br⁻) = 1,09 V plus grand que E°(Fe³⁺/Fe²⁺) = 0,77 V. C'est la réaction inverse qui a lieu.",
+   "fait": "La question 14 fait réagir Sn²⁺ avec I₂ et la question 18 fait réagir Fe²⁺ avec Br₂. Les demi-équations données, la difficulté et le barème ne changent pas ; la solution et les indices sont calculés à partir des réactifs.",
+   "ou": "oxydoreduction-STI2D/modules/module_2_reactions.html",
+   "page": "module_2_reactions.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_2_reactions.html",
+     "reactants:['I<span class=\"sup\">−</span>','Sn<span class=\"sup\">4+</span>']",
+     "reactants:['Sn<span class=\"sup\">2+</span>','I<span class=\"sub\">2</span>']"
+    ],
+    [
+     "modules/module_2_reactions.html",
+     "reactants:['Br<span class=\"sup\">−</span>','Fe<span class=\"sup\">3+</span>']",
+     "reactants:['Fe<span class=\"sup\">2+</span>','Br<span class=\"sub\">2</span>']"
+    ]
+   ],
+   "fichiers": [
+    "oxydoreduction-STI2D/modules/module_2_reactions.html"
+   ],
+   "n": 23
   }
  ],
  "remarques": [
