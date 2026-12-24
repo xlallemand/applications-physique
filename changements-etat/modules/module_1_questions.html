@@ -145,7 +145,7 @@ function qLSigne() {
 }
 function qLQuels() {
   return { theme: 'Signe de la chaleur latente', enonce: '<p>Pour quels changements d\'état la chaleur latente L est-elle <b>positive</b> ?</p>',
-    parties: [fq.choix('Choisis la bonne liste.', [o('ok', 'fusion, vaporisation, sublimation'), o('inv', 'solidification, liquéfaction, condensation'), o('mix', 'fusion, liquéfaction, condensation')], 'ok', { melanger: false, colonne: true,
+    parties: [fq.choix('Choisis la bonne liste.', [o('ok', 'fusion, vaporisation, sublimation'), o('inv', 'solidification, liquéfaction, condensation'), o('mix', 'fusion, liquéfaction, condensation')], 'ok', { colonne: true,
       indices: { inv: 'Pour ces changements d\'état, le corps cède de l\'énergie : L < 0.', mix: 'La liquéfaction et la condensation se font en refroidissant : le corps cède de l\'énergie.' },
       solution: '<p>L > 0 quand le corps reçoit de l\'énergie : <b>fusion, vaporisation, sublimation</b> (vers un état plus désordonné).</p>' })] };
 }

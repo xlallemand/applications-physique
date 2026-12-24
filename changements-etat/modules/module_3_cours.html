@@ -94,7 +94,7 @@ function etape2(c) {
       ${calc(`Q = 1,0 × 2 090 × 15 = ${c_('3,14 × 10<sup>4</sup> J')}`)}`)}`);
   c.aToi(carte, [
     { titre: 'Le bon c', enonce: '<p>On chauffe de la vapeur d\'eau de 100 °C à 130 °C.</p>',
-      parties: [{ type: 'choix', q: 'Quelle capacité thermique massique utilises-tu ?', melanger: false,
+      parties: [{ type: 'choix', q: 'Quelle capacité thermique massique utilises-tu ?',
         options: [o('g', 'c<sub>vapeur</sub> = 2 010 ' + UC), o('l', 'c<sub>eau</sub> = 4 180 ' + UC), o('s', 'c<sub>glace</sub> = 2 090 ' + UC)], bonne: 'g',
         indices: { l: 'L\'eau est déjà à l\'état de vapeur pendant ce chauffage : prends le c de la vapeur.', s: 'Au-dessus de 100 °C, ce n\'est pas de la glace.' },
         solution: '<p>Pendant ce chauffage, l\'eau est à l\'état de <b>vapeur</b> : c<sub>vapeur</sub> = 2 010 ' + UC + '.</p>' }] },

@@ -65,7 +65,7 @@ function etape1(c) {
   let essais = 0;
   c.aToi(carte, [
     { titre: 'Le point triple',
-      parties: [{ type: 'choix', q: 'Que se passe-t-il au point triple ?', colonne: true, melanger: false,
+      parties: [{ type: 'choix', q: 'Que se passe-t-il au point triple ?', colonne: true,
         options: [o('ok', 'les états solide, liquide et gazeux coexistent'), o('crit', 'la courbe de vaporisation s\'arrête'), o('fus', 'la glace fond à la pression atmosphérique')], bonne: 'ok',
         indices: { crit: 'Ça, c\'est le point critique (en haut, au bout de la courbe de vaporisation).', fus: 'À la pression atmosphérique, la glace fond à 0 °C : ce n\'est pas le point triple (0,006 bar).' },
         solution: '<p>Au point triple, les <b>trois états coexistent</b> : les trois courbes s\'y rejoignent.</p>' },
@@ -75,7 +75,7 @@ function etape1(c) {
           : Math.abs(v - .01) < .02 ? 'C\'est la valeur en °C. En kelvins : T (K) = θ (°C) + 273.' : 'Relis le paragraphe « Point triple » : θ = 0,01 °C, soit T = 273,16 K.'),
         solution: '<p>Le texte donne T = <b>273,16 K</b> (θ = 0,01 °C ; avec T = θ + 273, on trouve environ 273 K).</p>' }] },
     { titre: 'Le point critique',
-      parties: [{ type: 'choix', q: 'Au point critique de l\'eau (374 °C, 221 bar)…', colonne: true, melanger: false,
+      parties: [{ type: 'choix', q: 'Au point critique de l\'eau (374 °C, 221 bar)…', colonne: true,
         options: [o('ok', 'la courbe de vaporisation s\'arrête : plus de distinction entre liquide et gaz'), o('tri', 'les trois états coexistent'), o('sol', 'l\'eau devient solide')], bonne: 'ok',
         indices: { tri: 'Ça, c\'est le point triple (en bas, où les trois courbes se rejoignent).', sol: 'Le point critique est au bout de la courbe de vaporisation, loin de la zone solide.' },
         solution: '<p>Le point critique est la <b>fin de la courbe de vaporisation</b> : au-delà, on ne distingue plus le liquide du gaz.</p>' }] },
@@ -125,7 +125,7 @@ function etape3(c) {
       parties: [versCours({ type: 'grille', q: 'Quel est l\'état de l\'espèce dans chaque zone ?', options: ETATS3, lignes: lignesZones(nums),
         solution: '<p>Zone 3 (en haut à gauche) : <b>solide</b> ; zone 1 (en haut, au milieu) : <b>liquide</b> ; zone 2 (en bas à droite) : <b>gaz</b>.</p>' })] },
     { titre: 'On comprime un gaz',
-      parties: [{ type: 'choix', q: 'On augmente la pression d\'un gaz, à température constante. Vers quel état va-t-il ?', colonne: true, melanger: false,
+      parties: [{ type: 'choix', q: 'On augmente la pression d\'un gaz, à température constante. Vers quel état va-t-il ?', colonne: true,
         options: [o('ok', 'vers un état plus ordonné (liquide, voire solide)'), o('des', 'vers un état plus désordonné'), o('gaz', 'il reste forcément gazeux')], bonne: 'ok',
         indices: { des: 'Quand P augmente, on monte sur le diagramme : vers le liquide et le solide, plus ordonnés.', gaz: 'Sur le diagramme, en montant (P augmente), on finit par croiser une courbe : changement d\'état.' },
         solution: '<p>Si P augmente, on passe vers un état <b>plus ordonné</b> : le gaz se liquéfie (ou se condense en solide).</p>' }] },

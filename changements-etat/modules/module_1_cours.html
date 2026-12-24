@@ -89,7 +89,7 @@ function etape2(c) {
         ligne('e', 'solide → gaz', 'sub', 'Solide → gaz directement : sublimation.'), ligne('f', 'gaz → solide', 'con', 'Gaz → solide directement : condensation (le givre).')],
       solution: '<p>Fusion (S → L), solidification (L → S), vaporisation (L → G), liquéfaction (G → L), sublimation (S → G), condensation (G → S).</p>' })] },
     { titre: 'Le signe de L', enonce: `<p>Pour l'eau, L<sub>vaporisation</sub> = 2 257 kJ·kg${sup('−1')}.</p>`,
-      parties: [{ type: 'choix', q: 'Que vaut L<sub>liquéfaction</sub> ?', options: [o('m', `−2 257 kJ·kg${sup('−1')}`), o('p', `2 257 kJ·kg${sup('−1')}`), o('z', '0')], bonne: 'm', melanger: false,
+      parties: [{ type: 'choix', q: 'Que vaut L<sub>liquéfaction</sub> ?', options: [o('m', `−2 257 kJ·kg${sup('−1')}`), o('p', `2 257 kJ·kg${sup('−1')}`), o('z', '0')], bonne: 'm',
         indices: { p: 'La liquéfaction est la transformation inverse de la vaporisation : le corps cède l\'énergie qu\'il avait reçue.', z: 'La vapeur cède de l\'énergie en se liquéfiant : L n\'est pas nulle.' },
         solution: `<p>L<sub>liquéfaction</sub> = −L<sub>vaporisation</sub> = −2 257 kJ·kg${sup('−1')} : la vapeur <b>cède</b> de l'énergie en se liquéfiant.</p>` },
       { type: 'choix', q: 'Lors d\'une fusion, le corps…', options: [o('r', 'reçoit de l\'énergie (L > 0)'), o('c', 'cède de l\'énergie (L < 0)')], bonne: 'r', melanger: false,
@@ -112,12 +112,12 @@ function etape3(c) {
       <p>Les molécules d'eau ont un côté δ${sup('+')} (les H) et un côté δ${sup('−')} (le O) : la règle chargée les attire.</p></div></div>`, 'Expérience du cours')}`);
   c.aToi(carte, [
     { titre: 'Entre quels atomes ?',
-      parties: [{ type: 'choix', q: 'Une liaison hydrogène relie…', colonne: true, melanger: false,
+      parties: [{ type: 'choix', q: 'Une liaison hydrogène relie…', colonne: true,
         options: [o('ok', 'un atome H (δ<sup>+</sup>) d\'une molécule et l\'atome O (2δ<sup>−</sup>) d\'une autre molécule'), o('hh', 'deux atomes H de deux molécules voisines'), o('meme', 'l\'atome O et un atome H d\'une même molécule')],
         bonne: 'ok', indices: { hh: 'Deux atomes H portent la même charge partielle δ<sup>+</sup> : ils se repoussent.', meme: 'Dans une même molécule, O et H sont reliés par une liaison covalente (trait plein).' },
         solution: '<p>La liaison hydrogène relie un H (δ<sup>+</sup>) d\'une molécule au O (2δ<sup>−</sup>) d\'une <b>autre</b> molécule.</p>' }] },
     { titre: 'Les glaçons',
-      parties: [{ type: 'choix', q: 'Pourquoi les glaçons flottent-ils sur l\'eau ?', colonne: true, melanger: false,
+      parties: [{ type: 'choix', q: 'Pourquoi les glaçons flottent-ils sur l\'eau ?', colonne: true,
         options: [o('ok', 'la glace est moins dense que l\'eau liquide (liaisons hydrogène)'), o('plus', 'la glace est plus dense que l\'eau liquide'), o('air', 'les glaçons sont remplis d\'air')],
         bonne: 'ok', indices: { plus: 'Un objet plus dense que l\'eau coule.', air: 'Même sans bulles d\'air, la glace flotte : c\'est l\'arrangement des molécules qui compte.' },
         solution: '<p>Dans la glace, les liaisons hydrogène rangent les molécules en laissant des espaces : la glace est <b>moins dense</b> que l\'eau liquide, elle flotte.</p>' }] },

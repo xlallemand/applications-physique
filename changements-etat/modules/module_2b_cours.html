@@ -52,13 +52,13 @@ function etape1(c) {
       <p>Glace −10 °C → glace 0 °C → eau liquide 0 °C → eau liquide 100 °C → vapeur 100 °C → vapeur 120 °C : ce sont les bulles du <b>schéma des étapes</b> (module 5).</p>`)}`);
   c.aToi(carte, [
     { titre: 'Sous très faible pression', enonce: `${figDiag({ fleche: { P: .003, T1: -40, T2: 50 } })}<p>On chauffe de la glace de −40 °C à 50 °C sous 0,003 bar (en dessous du point triple).</p>`,
-      parties: [{ type: 'choix', q: 'Combien de changements d\'état la flèche rencontre-t-elle, et lequel ?', colonne: true, melanger: false,
+      parties: [{ type: 'choix', q: 'Combien de changements d\'état la flèche rencontre-t-elle, et lequel ?', colonne: true,
         options: [o('sub', 'un seul : la sublimation (solide → gaz)'), o('deux', 'deux : la fusion puis la vaporisation'), o('fus', 'un seul : la fusion')], bonne: 'sub',
         indices: { deux: 'La flèche passe sous le point triple : elle ne traverse pas la zone liquide.', fus: 'Sous le point triple, il n\'y a pas de zone liquide : regarde quelle courbe la flèche croise.' },
         solution: '<p>Sous la pression du point triple, la flèche ne croise que la courbe de <b>sublimation</b> : la glace devient directement de la vapeur.</p>' }] },
     { titre: 'Dans une cocotte-minute', enonce: `${figDiag({ fleche: { P: 2, T1: 20, T2: 150 } })}<p>On chauffe de l'eau de 20 °C à 150 °C sous 2 bar.</p>`,
       parties: [{ type: 'choix', q: 'À quelle température l\'eau bout-elle à 2 bar ?', melanger: false,
-        options: [o('plus', 'au-dessus de 100 °C'), o('cent', 'à 100 °C'), o('moins', 'en dessous de 100 °C')], bonne: 'plus',
+        options: [o('moins', 'en dessous de 100 °C'), o('cent', 'à 100 °C'), o('plus', 'au-dessus de 100 °C')], bonne: 'plus',
         indices: { cent: '100 °C, c\'est à 1 bar. Ici la flèche est plus haute : elle croise la courbe de vaporisation plus à droite.', moins: 'Plus la pression est grande, plus la flèche est haute : elle croise la courbe de vaporisation plus à droite.' },
         solution: '<p>À 2 bar, la flèche croise la courbe de vaporisation <b>à droite de 100 °C</b> (vers 120 °C) : dans une cocotte-minute, l\'eau bout au-dessus de 100 °C.</p>' }] },
   ]);

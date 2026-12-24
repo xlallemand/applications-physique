@@ -82,12 +82,12 @@ function etape2(c) {
     ${exemple(`${dessin('palier')}<p>On chauffe régulièrement de la glace à −20 °C : la température monte, reste à <b>0 °C</b> pendant la fusion, monte, reste à <b>100 °C</b> pendant l'ébullition, puis monte encore.</p>`, 'Exemple : courbe de chauffage de l\'eau')}`);
   c.aToi(carte, [
     { titre: 'Pendant l\'ébullition',
-      parties: [{ type: 'choix', q: 'On chauffe de l\'eau qui bout à 100 °C sous 1 bar. Pendant l\'ébullition, sa température…', melanger: false,
+      parties: [{ type: 'choix', q: 'On chauffe de l\'eau qui bout à 100 °C sous 1 bar. Pendant l\'ébullition, sa température…',
         options: [o('cst', 'reste à 100 °C'), o('monte', 'continue de monter'), o('baisse', 'baisse')], bonne: 'cst',
         indices: { monte: 'Pendant un changement d\'état d\'un corps pur, l\'énergie reçue sert à changer d\'état : la température ne monte pas.', baisse: 'On chauffe : l\'eau reçoit de l\'énergie, sa température ne baisse pas.' },
         solution: '<p>Elle <b>reste à 100 °C</b> tant qu\'il reste de l\'eau liquide : c\'est le palier d\'ébullition.</p>' }] },
     { titre: 'Le premier palier', enonce: dessin('palier', { sans: true }),
-      parties: [{ type: 'choix', q: 'Que se passe-t-il pendant le premier palier ?', melanger: false,
+      parties: [{ type: 'choix', q: 'Que se passe-t-il pendant le premier palier ?',
         options: [o('fus', 'la fusion de la glace'), o('vap', 'l\'ébullition de l\'eau'), o('temp', 'la glace se réchauffe')], bonne: 'fus',
         indices: { vap: 'L\'ébullition se fait à 100 °C : c\'est le deuxième palier.', temp: 'Quand la glace se réchauffe, sa température monte : ce n\'est pas un palier.' },
         solution: '<p>Le premier palier, à 0 °C, est la <b>fusion</b> : glace et eau liquide coexistent.</p>' }] },
