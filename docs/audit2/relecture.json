@@ -4,7 +4,9 @@
   "lois-newton",
   "champ-uniforme",
   "energie-travail",
-  "satellites-planetes"
+  "satellites-planetes",
+  "rappels-chimie",
+  "nomenclature"
  ],
  "corrections": [
   {
@@ -98,6 +100,28 @@
     "champ-uniforme/modules/module_4a_cours.html"
    ],
    "n": 4
+  },
+  {
+   "app": "nomenclature",
+   "t": "Cours 2a : préciser « à chaîne ouverte »",
+   "type": "contenu",
+   "prio": "basse",
+   "constat": "« Un alcane a pour formule brute CₙH₁₂ » : sans préciser la chaîne ouverte, le cyclohexane C₆H₁₂ convient aussi (les alcanes cycliques sont vus au cours 2d).",
+   "fait": "Énoncé complété : « Un alcane à chaîne ouverte a pour formule brute… ».",
+   "ou": "Module 2, cours 1, « Combien de C ? »",
+   "page": "modules/module_2a_cours.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_2a_cours.html",
+     "q: `Un alcane a pour formule brute",
+     "q: `Un alcane à chaîne ouverte a pour formule brute"
+    ]
+   ],
+   "fichiers": [
+    "nomenclature/modules/module_2a_cours.html"
+   ],
+   "n": 5
   }
  ]
 }
