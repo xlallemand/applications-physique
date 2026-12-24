@@ -846,12 +846,15 @@
   }
   // indice d'une espèce à connaître : bulle « à connaître », puis la formule sur demande
   function bulleEsp(i) {
-    const e = ESPECES[i.dataset.esp], ouverte = i.nextElementSibling && i.nextElementSibling.classList.contains('ti-esp-bulle');
-    if (ouverte) { i.nextElementSibling.remove(); i.setAttribute('aria-expanded', 'false'); return; }
+    const e = ESPECES[i.dataset.esp];
+    if (i._bulle && i._bulle.isConnected) { i._bulle.remove(); i._bulle = null; i.setAttribute('aria-expanded', 'false'); return; }
     const b = el('span', 'ti-esp-bulle', `La formule de cette espèce est à connaître. <button type="button" class="btn-small">Je ne la connais pas${NB}: l'afficher</button>`);
     // le bouton est traité par l'écouteur délégué ci-dessous (phase de capture)
     b._formule = () => { b.innerHTML = `${e.nomF ? cap(e.nomF) : cap(i.dataset.esp)}${NB}: <b>${e.f}</b> <span class="ti-petit">(à apprendre${NB}!)</span>`; };
-    i.after(b);
+    i._bulle = b;
+    // téléphone : la bulle s'ouvre sous le paragraphe, dans la largeur de l'écran, sans couper la phrase
+    const bloc = matchMedia('(max-width: 640px)').matches && i.closest('p, li, td, th, button, div');
+    if (bloc) { b.classList.add('dessous'); bloc.append(b); } else i.after(b);
     i.setAttribute('aria-expanded', 'true');
   }
   // délégué (phase de capture : un indice placé dans un bouton ne déclenche pas le bouton)

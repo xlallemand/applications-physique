@@ -684,6 +684,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ti-esp-bulle { display: inline-block; margin: .2em .3em; padding: .25em .6em; border-radius: 8px; border: 1px solid var(--app-accent-200);
   background: var(--app-accent-50); color: var(--ink); font-size: .9em; font-weight: 500; white-space: normal; text-align: left; }
 .ti-esp-bulle .btn-small { margin-left: .3em; }
+.ti-esp-bulle.dessous { display: block; margin: .4em 0 .2em; }
+.ti-esp-bulle.dessous .btn-small { margin: .3em 0 .1em; }
 
 /* tableau « Espèces à connaître par cœur » : titre et ligne intermédiaire (ions spectateurs) */
 .ti-tab-sol caption, .som-tab caption { caption-side: top; text-align: left; font-weight: 800; color: var(--app-accent-700); padding: 0 0 .4em; }
