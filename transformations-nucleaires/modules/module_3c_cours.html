@@ -157,7 +157,7 @@ function etape3(c_) {
             { solution: `<p>t = −ln(N / N<sub>0</sub>) / λ.</p>`, etapes: DEMO_T, g: G })] },
         { titre: 'Calcule la date', enonce: `<p>N<sub>0</sub> = ${sci(N0, 2)} noyaux ; λ = ${sci(l, 3)} ${u.replace(/s$/, '')}<sup>−1</sup>. Il reste N = ${sci(N, 2)} noyaux.</p>`,
           parties: [{ type: 'nombre', q: `À quelle date (en ${u}) ?`, label: 't =', valeur: t, rel: .02, unite: u + CALC, signe: false,
-            diag: x => (proche(x, Math.log(rap) / l, .03) ? 'N < N<sub>0</sub> : ln(N/N<sub>0</sub>) est négatif ; avec le signe −, t = −ln(N/N<sub>0</sub>)/λ est positif.' : proche(x, -Math.log(1 / rap) * l, .05) ? 'On divise par λ.' : 't = −ln(N / N<sub>0</sub>) / λ.'),
+            diag: x => (proche(x, Math.log(rap) / l, .03) ? 'N < N<sub>0</sub> : ln(N/N<sub>0</sub>) est négatif ; avec le signe −, t = −ln(N/N<sub>0</sub>)/λ est positif.' : proche(x, Math.log(1 / rap) * l, .05) ? 'On divise par λ.' : 't = −ln(N / N<sub>0</sub>) / λ.'),
             solution: demo([`t = −${fr('1', 'λ')} ln(${fr('N', 'N<sub>0</sub>')})`, `= −${fr('1', sci(l, 3))} × ln(${fr(sci(N, 2), sci(N0, 2))})`, `≈ ${c(cs(t, 3) + ' ' + u)}`]) }] },
       ], 'Ce qu\'il faut retenir →');
     },
