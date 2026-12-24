@@ -13,8 +13,9 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
-  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
-  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",
+  "Code des simulateurs, animations et outils interactifs relu en entier (24 décembre 2026).",
+  "<b>Pas contrôlé :</b> téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
   {
@@ -47,6 +48,24 @@ window.AUDIT = {
    "commit": "",
    "avant": "",
    "apres": "",
+   "relecture": true
+  },
+  {
+   "id": "CI2-03",
+   "t": "Le vecteur vitesse était coupé quand le ballon arrive au sol",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "En amenant le curseur t vers 4 s, la flèche de la vitesse, dirigée vers le bas, sortait du dessin : on n'en voyait que le début, sans pointe ni nom.",
+   "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+   "ou": "module 4, cours « Vitesse », figure du ballon",
+   "page": "modules/module_4b_cours.html",
+   "commit": "eb41923",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Le dessin garde de la place sous l'axe des x : la flèche et son nom restent entiers jusqu'à t = 4 s, sur ordinateur et sur téléphone.",
    "relecture": true
   }
  ]

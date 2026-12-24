@@ -13,8 +13,9 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
-  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
-  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",
+  "Code des simulateurs, animations et outils interactifs relu en entier (24 décembre 2026).",
+  "<b>Pas contrôlé :</b> téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
   {
@@ -64,6 +65,42 @@ window.AUDIT = {
    "commit": "",
    "avant": "",
    "apres": ""
+  },
+  {
+   "id": "LU2-04",
+   "t": "Trait ondulé du photon : la pointe n'était pas dans l'axe",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "Le trait ondulé gardait toute son amplitude jusqu'à la pointe de la flèche.",
+   "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+   "ou": "module 3, cours « Photons et niveaux d'énergie »",
+   "page": "modules/module_3b_cours.html",
+   "commit": "599783a",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Le trait s'amortit sur sa fin et arrive dans l'axe de la pointe.",
+   "relecture": true
+  },
+  {
+   "id": "LU2-05",
+   "t": "« h f » sur le trait du niveau du haut",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "Quand les deux niveaux sont proches (hydrogène, de 3 vers 2), « h f » chevauchait le trait du niveau du haut.",
+   "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+   "ou": "module 3, cours « Photons et niveaux d'énergie »",
+   "page": "modules/module_3b_cours.html",
+   "commit": "5b3a53f",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« h f » est placé plus haut dans ce cas.",
+   "relecture": true
   }
  ]
 };

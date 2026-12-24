@@ -13,8 +13,9 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
-  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
-  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",
+  "Code des simulateurs, animations et outils interactifs relu en entier (24 décembre 2026).",
+  "<b>Pas contrôlé :</b> téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
   {
@@ -98,6 +99,24 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "L'introduction annonce les exercices 1 à 5, puis A et B. L'ordre de la page n'a pas changé."
+  },
+  {
+   "id": "PH2-06",
+   "t": "Expérience de Hallwachs : message faux avec la plaque de verre",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "Avec la lampe UV-C et la plaque de verre, le bandeau disait que des photons arrachent des électrons, alors que le verre arrête les UV.",
+   "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+   "ou": "scène de Hallwachs",
+   "page": "modules/module_1_simulation.html",
+   "commit": "c235472",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Le bandeau indique qu'aucun photon qui atteint le métal n'a une énergie suffisante.",
+   "relecture": true
   }
  ]
 };

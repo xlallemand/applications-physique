@@ -13,8 +13,9 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
-  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
-  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",
+  "Code des simulateurs, animations et outils interactifs relu en entier (24 décembre 2026).",
+  "<b>Pas contrôlé :</b> téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
   {
@@ -85,6 +86,24 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le quotient est écrit avec 10⁻⁸·⁵ au dénominateur.",
+   "relecture": true
+  },
+  {
+   "id": "FA2-05",
+   "t": "Onglet Tampon : pH faux après plusieurs dilutions",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "Après beaucoup de dilutions, l'eau acidifiée affichait un pH supérieur à 7 et le tampon restait toujours à 4,8. Le volume ajouté était multiplié par la dilution et le pH se figeait une fois la base épuisée.",
+   "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+   "ou": "onglet Tampon",
+   "page": "modules/module_3_simulation.html",
+   "commit": "26b0c67",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Le pH est calculé à partir de l'équilibre complet de la solution, et 1 mL ajouté compte bien pour 1 mL.",
    "relecture": true
   }
  ],

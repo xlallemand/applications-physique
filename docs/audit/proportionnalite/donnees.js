@@ -136,7 +136,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Fiches 1, 2 et 3 : vraies fractions, un calcul par ligne, espaces insécables. Le nom de l'axe vertical des graphiques ne recouvre plus la graduation du haut.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La même question deux fois dans une série » (GE2-06) ; « Changer de méthode faisait oublier la réponse affichée » (PN2-02). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

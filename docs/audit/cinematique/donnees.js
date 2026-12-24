@@ -146,7 +146,8 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Ballon, tangente et référentiels redessinés pour le téléphone, textes de 12 px."
+   "fait": "Ballon, tangente et référentiels redessinés pour le téléphone, textes de 12 px.",
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Le vecteur vitesse était coupé quand le ballon arrive au sol » (CI2-03). Ce résultat reste valable."
   },
   {
    "id": "CI-09",

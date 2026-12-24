@@ -13,8 +13,9 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
-  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
-  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",
+  "Code des simulateurs, animations et outils interactifs relu en entier (24 décembre 2026).",
+  "<b>Pas contrôlé :</b> téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
   {
@@ -65,6 +66,24 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le message annonce maintenant 0,00070, comme la simulation.",
+   "relecture": true
+  },
+  {
+   "id": "IN2-04",
+   "t": "Répéter une mesure : protocoles bloqués en mode Libre",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "Après le défi 4, les autres protocoles restaient grisés en mode Libre.",
+   "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+   "ou": "repeter.js (pages de 2de et de 1re)",
+   "page": "../incertitudes-1re/modules/module_2_simulation.html",
+   "commit": "6dcaec8 1f4f364",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Tous les protocoles sont de nouveau disponibles en mode Libre.",
    "relecture": true
   }
  ]

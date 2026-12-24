@@ -883,5 +883,216 @@
    "t": "Exercice de bac, question 2 : f = 1 / (2,6 × 10⁻³) est affiché ≈ 384 Hz (valeur du corrigé, obtenue avec T non arrondie) ; avec T = 2,6 ms, la calculatrice donne 385 Hz (accepté).",
    "id": "SN2-05"
   }
- ]
+ ],
+ "simulateurs": {
+  "date": "24/12/2026",
+  "relu": "Code de tous les simulateurs, animations et outils interactifs, moteurs communs compris. Hors périmètre : equations-college, fractions-college, equations-physique-mobile, calcul-numerique.",
+  "corrections": [
+   {
+    "id": "GP2-01",
+    "app": "gaz-parfait",
+    "t": "Défis : « Essayer » pouvait valider un autre défi"
+   },
+   {
+    "id": "DR2-01",
+    "app": "decroissance-radioactive",
+    "t": "Activité : la barre touchée n'était pas toujours la bonne"
+   },
+   {
+    "id": "SG2-01",
+    "app": "diagramme-segre",
+    "t": "Double appui sur « Désintégrer » : deux désintégrations identiques comptées"
+   },
+   {
+    "id": "RF2-01",
+    "app": "refraction",
+    "t": "Prisme : la consigne « choisis une seule couleur » restait affichée"
+   },
+   {
+    "id": "CM2-02",
+    "app": "chromatographie",
+    "t": "CCM : « Recommencer » pendant la dissolution des dépôts"
+   },
+   {
+    "id": "DS2-01",
+    "app": "dissolution",
+    "t": "Calculs : « = » devant une valeur arrondie"
+   },
+   {
+    "id": "TC2-01",
+    "app": "titrage-conductimetrique",
+    "t": "Conductimétrie : justification affichée après « Recommencer »"
+   },
+   {
+    "id": "TI2-04",
+    "app": "titrages",
+    "t": "Atelier du schéma : changement d'onglet intempestif"
+   },
+   {
+    "id": "SP2-02",
+    "app": "satellites-planetes",
+    "t": "Onglet Périodes : écart annoncé arrondi au plus proche"
+   },
+   {
+    "id": "PH2-06",
+    "app": "photons",
+    "t": "Expérience de Hallwachs : message faux avec la plaque de verre"
+   },
+   {
+    "id": "FA2-05",
+    "app": "force-acides-bases",
+    "t": "Onglet Tampon : pH faux après plusieurs dilutions"
+   },
+   {
+    "id": "LA2-03",
+    "app": "lunette-astronomique",
+    "t": "Grossissement affiché 99 au lieu de 100"
+   },
+   {
+    "id": "DI2-04",
+    "app": "diffraction-interferences",
+    "t": "Cuve à ondes, fente et franges : valeurs corrigées"
+   },
+   {
+    "id": "DI2-05",
+    "app": "diffraction-interferences",
+    "t": "Différence de marche : parcours guidé après un changement de réglage"
+   },
+   {
+    "id": "OD2-05",
+    "app": "ondes-doppler",
+    "t": "Effet Doppler : valeurs figées en pause"
+   },
+   {
+    "id": "TH2-08",
+    "app": "thermodynamique",
+    "t": "Tasse de thé : ancienne courbe confondue avec la nouvelle"
+   },
+   {
+    "id": "EL2-08",
+    "app": "electrolyse",
+    "t": "Défi « Use la pile » validé sans le faire"
+   },
+   {
+    "id": "AB2-05",
+    "app": "transformations-acide-base",
+    "t": "Schémas de Lewis : le clavier perdait l'atome choisi"
+   },
+   {
+    "id": "CU2-08",
+    "app": "champ-uniforme",
+    "t": "Accélérateur et tir : messages et courbes"
+   },
+   {
+    "id": "LN2-02",
+    "app": "lois-newton",
+    "t": "Atelier et animation d'inertie"
+   },
+   {
+    "id": "LN2-03",
+    "app": "lois-newton",
+    "t": "Atelier : masses incohérentes avec les poids"
+   },
+   {
+    "id": "ET2-04",
+    "app": "energie-travail",
+    "t": "Skieur et balle : mouvements bloqués"
+   },
+   {
+    "id": "IN2-04",
+    "app": "incertitudes",
+    "t": "Répéter une mesure : protocoles bloqués en mode Libre"
+   },
+   {
+    "id": "PD2-03",
+    "app": "principe-dynamique",
+    "t": "Atelier : masses incohérentes avec les poids, message faux"
+   },
+   {
+    "id": "PD2-04",
+    "app": "principe-dynamique",
+    "t": "Atelier inutilisable : la page s'allongeait sans fin"
+   },
+   {
+    "id": "AP2-03",
+    "app": "analyse-physique",
+    "t": "Droite d'étalonnage : point dessiné trop bas"
+   },
+   {
+    "id": "SS2-03",
+    "app": "spectre-signal",
+    "t": "Un simple appui changeait l'amplitude d'une raie"
+   },
+   {
+    "id": "LE2-01",
+    "app": "lewis",
+    "t": "« Recommencer » pendant l'animation laissait la molécule cassée"
+   },
+   {
+    "id": "LE2-02",
+    "app": "lewis",
+    "t": "Une conclusion finissant par « et » était acceptée"
+   },
+   {
+    "id": "LU2-04",
+    "app": "energie-lumiere",
+    "t": "Trait ondulé du photon : la pointe n'était pas dans l'axe"
+   },
+   {
+    "id": "LU2-05",
+    "app": "energie-lumiere",
+    "t": "« h f » sur le trait du niveau du haut"
+   },
+   {
+    "id": "LN2-04",
+    "app": "lois-newton",
+    "t": "Deux pointes au même endroit : la mauvaise force bougeait"
+   },
+   {
+    "id": "PN2-02",
+    "app": "proportionnalite",
+    "t": "Changer de méthode faisait oublier la réponse affichée"
+   },
+   {
+    "id": "OX2-01",
+    "app": "oxydoreduction-spe",
+    "t": "Les aides annonçaient encore un point de moins après la fin"
+   },
+   {
+    "id": "TN2-07",
+    "app": "transformations-nucleaires",
+    "t": "Un double appui sur « Valider » faisait perdre un point dans la lecture de courbe"
+   },
+   {
+    "id": "RA2-05",
+    "app": "radioactivite",
+    "t": "Un double appui sur « Valider » faisait perdre un point dans la lecture de courbe"
+   },
+   {
+    "id": "NO2-02",
+    "app": "nomenclature",
+    "t": "Double appui sur un C à effacer : le message de fin s'affichait deux fois"
+   },
+   {
+    "id": "NU2-05",
+    "app": "energie-nucleaire",
+    "t": "Un bouton « Valider » restait affiché après « Afficher la réponse »"
+   },
+   {
+    "id": "CI2-03",
+    "app": "cinematique",
+    "t": "Le vecteur vitesse était coupé quand le ballon arrive au sol"
+   },
+   {
+    "id": "RCC2-05",
+    "app": "circuit-rc",
+    "t": "« Courbe précédente » : celle du cran d'avant, et non celle d'avant le réglage"
+   },
+   {
+    "id": "DS2-02",
+    "app": "dissolution",
+    "t": "La conclusion contredisait la concentration donnée"
+   }
+  ]
+ }
 }

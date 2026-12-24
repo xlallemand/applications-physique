@@ -6,7 +6,8 @@ window.AUDIT = {
  "resume": "<p>Rien relevé lors du second audit. La relecture ligne à ligne a donné la suite.</p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
-  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",
+  "Code des simulateurs, animations et outils interactifs relu en entier (24 décembre 2026).",
   "<b>Pas contrôlé :</b> téléphone réel, Safari sur iPhone."
  ],
  "props": [
@@ -26,6 +27,24 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "La question porte maintenant sur ce que montre vraiment le chromatogramme (quels médicaments ne contiennent pas d'aspirine) ; la solution ajoute qu'une personne allergique à l'aspirine doit aussi éviter l'ibuprofène et demander l'avis d'un médecin ou d'un pharmacien.",
+   "relecture": true
+  },
+  {
+   "id": "CM2-02",
+   "t": "CCM : « Recommencer » pendant la dissolution des dépôts",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "Éluant trop haut, puis « Recommencer » avant la fin de l'animation : la nouvelle plaque affichait « Les dépôts se sont dissous ». Même chose pendant le tracé automatique du trait.",
+   "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+   "ou": "animation.js",
+   "page": "modules/module_1_simulation.html",
+   "commit": "5aaf3e2",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "L'animation de l'ancienne plaque n'agit plus sur la nouvelle.",
    "relecture": true
   }
  ],

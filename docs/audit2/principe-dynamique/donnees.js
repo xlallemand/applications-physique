@@ -13,8 +13,9 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
-  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
-  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",
+  "Code des simulateurs, animations et outils interactifs relu en entier (24 décembre 2026).",
+  "<b>Pas contrôlé :</b> téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
   {
@@ -50,6 +51,42 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Légende sur deux lignes ; celle de la balle qui tombe, coupée en bas, est corrigée aussi."
+  },
+  {
+   "id": "PD2-03",
+   "t": "Atelier : masses incohérentes avec les poids, message faux",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "Une caisse de 2,0 kg avait un poids de 4 N, une fusée de 2,0 kg un poids de 2 N : ces valeurs ne respectent pas P = m × g. Quand la somme des forces est nulle, l'atelier répondait « même direction et même sens que ΣF ».",
+   "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+   "ou": "atelier.js, situations 4, 6, 7, 8 et 10",
+   "page": "modules/module_4_simulation.html",
+   "commit": "cbb99dc",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Les masses valent P / g avec g ≈ 10 N·kg⁻¹ (0,20 à 0,50 kg), et le message dit que les forces se compensent.",
+   "relecture": true
+  },
+  {
+   "id": "PD2-04",
+   "t": "Atelier inutilisable : la page s'allongeait sans fin",
+   "type": "Erreur",
+   "prio": "haute",
+   "cout": "faible, déjà fait",
+   "constat": "Depuis la correction PD-08 de l'audit 1, un remplacement automatique avait abîmé la feuille de style : l'atelier s'affichait sans sa mise en page, et la page grandissait sans arrêt.",
+   "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+   "ou": "pfd.css",
+   "page": "modules/module_4_simulation.html",
+   "commit": "f1fc94f",
+   "avant": "captures/04.jpg",
+   "apres": "captures/04-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Feuille de style réparée. J'ai vérifié que les 1 142 pages gardent une hauteur stable et s'ouvrent sans erreur.",
+   "relecture": true
   }
  ],
  "phase": "resultat"

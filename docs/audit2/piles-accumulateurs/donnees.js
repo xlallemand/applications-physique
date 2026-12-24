@@ -6,7 +6,8 @@ window.AUDIT = {
  "resume": "<p>Rien relevé lors du second audit. La relecture ligne à ligne a donné la suite.</p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
-  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",
+  "Code des simulateurs, animations et outils interactifs relu en entier (24 décembre 2026).",
   "<b>Pas contrôlé :</b> téléphone réel, Safari sur iPhone."
  ],
  "props": [

@@ -146,7 +146,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, contrôle des pages affichées.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « « l'accélération de le satellite », « sans soucis d'échelle » » (PD2-01). Ce résultat reste valable."
+   "depuis": "Cette modification avait abîmé la mise en page d'un atelier : c'est réparé. Le second audit a aussi retouché les mêmes lignes : « Atelier : masses incohérentes avec les poids, message faux » (PD2-03) ; « Atelier inutilisable : la page s'allongeait sans fin » (PD2-04) ; « Icône calculatrice absente de 23 applications » (GE2-07) ; « « l'accélération de le satellite », « sans soucis d'échelle » » (PD2-01). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

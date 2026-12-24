@@ -114,7 +114,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Cours 3b : l’élève complète lui-même les schémas de Lewis de l’ion éthanoate et de l’ion méthylammonium (doublets et charge). Série 3 : une question sur la formule semi-développée, à la place d’une des deux questions « H acide ». Exercice 17 : question 1 ajoutée (schéma de Lewis de HI).",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La même question deux fois dans une série » (GE2-06) ; « Schémas de Lewis : le clavier perdait l'atome choisi » (AB2-05). Ce résultat reste valable."
   },
   {
    "id": "AB-07",

@@ -13,8 +13,9 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
-  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
-  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",
+  "Code des simulateurs, animations et outils interactifs relu en entier (24 décembre 2026).",
+  "<b>Pas contrôlé :</b> téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
   {
@@ -64,6 +65,42 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Ce cas devient « Lumière (λ = 500 nm) et hublot de 20 cm » : rapport immense, diffraction négligeable, en accord avec la correction.",
+   "relecture": true
+  },
+  {
+   "id": "DI2-04",
+   "t": "Cuve à ondes, fente et franges : valeurs corrigées",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "Dans la cuve à ondes, l'angle affiché était arcsin(λ / a) au lieu de θ ≈ λ / a. En lumière blanche, une seule valeur de θ était donnée. Pour les franges, le point M sortait de la figure quand l'interfrange grandissait.",
+   "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+   "ou": "diffraction.js et interfrange.js",
+   "page": "modules/module_1_simulation.html",
+   "commit": "202389c",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "θ ≈ λ / a partout, un intervalle de θ en lumière blanche, et M reste sur la figure.",
+   "relecture": true
+  },
+  {
+   "id": "DI2-05",
+   "t": "Différence de marche : parcours guidé après un changement de réglage",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "Après un passage en lumière ou un changement de réglage, « Étape suivante » gardait les nouvelles valeurs : le texte de l'étape ne correspondait plus à la figure.",
+   "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+   "ou": "marche.js, parcours guidé",
+   "page": "modules/module_2_simulation.html",
+   "commit": "243c8f0",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« Étape suivante » repart sur la surface de l'eau, avec les valeurs du parcours.",
    "relecture": true
   }
  ]

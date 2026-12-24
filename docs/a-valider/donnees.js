@@ -809,6 +809,22 @@ window.AVALIDER = {
      "relecture": true,
      "serie": "audit2",
      "tour": "resultat"
+    },
+    {
+     "id": "NO2-02",
+     "t": "Double appui sur un C à effacer : le message de fin s'affichait deux fois",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "Pendant le quart de seconde où un C s'efface, un second appui sur le dernier C affichait deux fois « Tous les C sont effacés ». « Afficher la réponse » ou « Recommencer » à ce moment laissait l'effacement agir sur le nouveau dessin.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "L'effacement en cours est ignoré s'il est déjà fait ou si le dessin a changé. Double appui essayé dans la page : un seul message.",
+     "ou": "module 1, atelier « changer d'écriture » (assets/orga-dessin.js, aussi utilisé par Nomenclature de 1re)",
+     "page": "modules/module_1_conversion.html",
+     "commit": "5f5a814",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -1100,6 +1116,24 @@ window.AVALIDER = {
      "relecture": true,
      "serie": "audit2",
      "tour": "choix"
+    },
+    {
+     "id": "AP2-03",
+     "t": "Droite d'étalonnage : point dessiné trop bas",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "La mesure à 40 mmol·L⁻¹ (407,5 mS·m⁻¹) dépassait le haut du graphique, gradué jusqu'à 400 : le point était dessiné à 400.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Le graphique va jusqu'à 450 mS·m⁻¹.",
+     "ou": "sim-etalon.js, conductimétrie",
+     "page": "modules/module_3_simulation.html",
+     "commit": "e4aaa89",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat",
+     "avant": "../audit2/analyse-physique/captures/03.jpg",
+     "apres": "../audit2/analyse-physique/captures/03-apres.jpg"
     }
    ]
   },
@@ -1196,7 +1230,7 @@ window.AVALIDER = {
      "page": "modules/module_3b_cours.html",
      "commit": "96fbb9f",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La même question deux fois dans une série » (GE2-06) ; « Schémas de Lewis : le clavier perdait l'atome choisi » (AB2-05). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/transformations-acide-base/captures/06.jpg",
@@ -1409,6 +1443,22 @@ window.AVALIDER = {
      "relecture": true,
      "serie": "audit2",
      "tour": "resultat"
+    },
+    {
+     "id": "AB2-05",
+     "t": "Schémas de Lewis : le clavier perdait l'atome choisi",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "Au clavier, après avoir choisi un atome, il fallait reprendre la touche Tab depuis le début.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "L'atome choisi reste sélectionné.",
+     "ou": "lewis.js",
+     "page": "modules/module_3b_cours.html",
+     "commit": "af8b992",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -1546,6 +1596,7 @@ window.AVALIDER = {
      "page": "modules/module_4b_cours.html",
      "commit": "887f223",
      "choix": "valider",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Le vecteur vitesse était coupé quand le ballon arrive au sol » (CI2-03). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/cinematique/captures/08.jpg",
@@ -1645,6 +1696,24 @@ window.AVALIDER = {
      "relecture": true,
      "serie": "audit2",
      "tour": "choix"
+    },
+    {
+     "id": "CI2-03",
+     "t": "Le vecteur vitesse était coupé quand le ballon arrive au sol",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "En amenant le curseur t vers 4 s, la flèche de la vitesse, dirigée vers le bas, sortait du dessin : on n'en voyait que le début, sans pointe ni nom.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Le dessin garde de la place sous l'axe des x : la flèche et son nom restent entiers jusqu'à t = 4 s, sur ordinateur et sur téléphone.",
+     "ou": "module 4, cours « Vitesse », figure du ballon",
+     "page": "modules/module_4b_cours.html",
+     "commit": "eb41923",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat",
+     "avant": "../audit2/cinematique/captures/03.jpg",
+     "apres": "../audit2/cinematique/captures/03-apres.jpg"
     }
    ]
   },
@@ -1858,6 +1927,22 @@ window.AVALIDER = {
      "tour": "resultat",
      "avant": "../audit2/titrages/captures/03.jpg",
      "apres": "../audit2/titrages/captures/03-apres.jpg"
+    },
+    {
+     "id": "TI2-04",
+     "t": "Atelier du schéma : changement d'onglet intempestif",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "Après l'équation ou la relation, l'onglet suivant s'ouvre tout seul 0,9 s plus tard. En choisissant une autre situation entre-temps, on se retrouvait sur l'onglet Relation ou Calcul de cette nouvelle situation, sans avoir vu son énoncé.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "L'onglet ne change plus si une autre situation a été choisie.",
+     "ou": "atelier.js, page de l'atelier",
+     "page": "modules/module_1_simulation.html",
+     "commit": "d4ab474",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -2070,6 +2155,22 @@ window.AVALIDER = {
      "relecture": true,
      "serie": "audit2",
      "tour": "resultat"
+    },
+    {
+     "id": "FA2-05",
+     "t": "Onglet Tampon : pH faux après plusieurs dilutions",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "Après beaucoup de dilutions, l'eau acidifiée affichait un pH supérieur à 7 et le tampon restait toujours à 4,8. Le volume ajouté était multiplié par la dilution et le pH se figeait une fois la base épuisée.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Le pH est calculé à partir de l'équilibre complet de la solution, et 1 mL ajouté compte bien pour 1 mL.",
+     "ou": "onglet Tampon",
+     "page": "modules/module_3_simulation.html",
+     "commit": "26b0c67",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -2258,6 +2359,22 @@ window.AVALIDER = {
      "relecture": true,
      "serie": "audit2",
      "tour": "resultat"
+    },
+    {
+     "id": "OD2-05",
+     "t": "Effet Doppler : valeurs figées en pause",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "En pause, le bandeau gardait les anciennes valeurs quand on changeait un réglage. « Passage » avec une vitesse nulle bloquait le bouton.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Le bandeau suit les réglages, et un message demande de donner une vitesse à l'émetteur.",
+     "ou": "doppler.js",
+     "page": "modules/module_3_simulation.html",
+     "commit": "a3dad64",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -2436,6 +2553,38 @@ window.AVALIDER = {
      "ou": "Module 1, cours 1, étape 1, « Diffraction marquée ? »",
      "page": "modules/module_1a_cours.html",
      "commit": "4ba0015",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
+    },
+    {
+     "id": "DI2-04",
+     "t": "Cuve à ondes, fente et franges : valeurs corrigées",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "Dans la cuve à ondes, l'angle affiché était arcsin(λ / a) au lieu de θ ≈ λ / a. En lumière blanche, une seule valeur de θ était donnée. Pour les franges, le point M sortait de la figure quand l'interfrange grandissait.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "θ ≈ λ / a partout, un intervalle de θ en lumière blanche, et M reste sur la figure.",
+     "ou": "diffraction.js et interfrange.js",
+     "page": "modules/module_1_simulation.html",
+     "commit": "202389c",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
+    },
+    {
+     "id": "DI2-05",
+     "t": "Différence de marche : parcours guidé après un changement de réglage",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "Après un passage en lumière ou un changement de réglage, « Étape suivante » gardait les nouvelles valeurs : le texte de l'étape ne correspondait plus à la figure.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "« Étape suivante » repart sur la surface de l'eau, avec les valeurs du parcours.",
+     "ou": "marche.js, parcours guidé",
+     "page": "modules/module_2_simulation.html",
+     "commit": "243c8f0",
      "choix": "valider",
      "relecture": true,
      "serie": "audit2",
@@ -2671,6 +2820,24 @@ window.AVALIDER = {
      "relecture": true,
      "serie": "audit2",
      "tour": "resultat"
+    },
+    {
+     "id": "RCC2-05",
+     "t": "« Courbe précédente » : celle du cran d'avant, et non celle d'avant le réglage",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "En faisant glisser un curseur de plusieurs crans, la courbe gardée en tirets était celle de l'avant-dernier cran (par exemple 9,5 V au lieu de 5 V) : la comparaison avant / après était impossible.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Pendant un glissement, la courbe gardée est celle d'avant le geste. Essayé en passant de 5 V à 10 V.",
+     "ou": "module 3, simulateur de charge et de décharge",
+     "page": "modules/module_3_simulation.html",
+     "commit": "9d3d34a",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat",
+     "avant": "../audit2/circuit-rc/captures/05.jpg",
+     "apres": "../audit2/circuit-rc/captures/05-apres.jpg"
     }
    ]
   },
@@ -3124,6 +3291,22 @@ window.AVALIDER = {
      "relecture": true,
      "serie": "audit2",
      "tour": "resultat"
+    },
+    {
+     "id": "TN2-07",
+     "t": "Un double appui sur « Valider » faisait perdre un point dans la lecture de courbe",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "Une fois N₀/2 bien placé, le bouton « Valider » de l'étape suivante apparaît au même endroit. Un second appui affichait « Le point n'est pas encore sur la courbe » et comptait une erreur, avant tout geste.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Tant que le point n'a pas été déplacé, « Valider » rappelle seulement de le glisser jusqu'à la courbe, sans compter d'erreur. Essayé dans la page.",
+     "ou": "module 3, cours « lire t½ », séries et exercices (outil de lecture de courbe)",
+     "page": "modules/module_3d_cours.html",
+     "commit": "b18a643",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -3371,6 +3554,22 @@ window.AVALIDER = {
      "page": "modules/module_4b_cours.html",
      "serie": "audit2",
      "tour": "choix"
+    },
+    {
+     "id": "TH2-08",
+     "t": "Tasse de thé : ancienne courbe confondue avec la nouvelle",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "La courbe en tirets montrait le réglage du cran précédent du curseur : elle était presque confondue avec la nouvelle.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Elle montre la courbe d'avant le déplacement du curseur : la comparaison se voit.",
+     "ou": "tasse.js",
+     "page": "modules/module_5_simulation.html",
+     "commit": "56126d2",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -3698,6 +3897,22 @@ window.AVALIDER = {
      "page": "modules/module_3_questions.html",
      "commit": "30a35a7",
      "choix": "valider",
+     "serie": "audit2",
+     "tour": "resultat"
+    },
+    {
+     "id": "LA2-03",
+     "t": "Grossissement affiché 99 au lieu de 100",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "Aux grands grossissements, le simulateur affichait G ≈ 99 alors que f′₁ / f′₂ = 100.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Le calcul utilise l'approximation des petits angles, comme le cours.",
+     "ou": "simulateur du module 3",
+     "page": "modules/module_3_simulation.html",
+     "commit": "4743ea0",
+     "choix": "valider",
+     "relecture": true,
      "serie": "audit2",
      "tour": "resultat"
     }
@@ -4244,6 +4459,22 @@ window.AVALIDER = {
      "choix": "valider",
      "serie": "audit2",
      "tour": "resultat"
+    },
+    {
+     "id": "PH2-06",
+     "t": "Expérience de Hallwachs : message faux avec la plaque de verre",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "Avec la lampe UV-C et la plaque de verre, le bandeau disait que des photons arrachent des électrons, alors que le verre arrête les UV.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Le bandeau indique qu'aucun photon qui atteint le métal n'a une énergie suffisante.",
+     "ou": "scène de Hallwachs",
+     "page": "modules/module_1_simulation.html",
+     "commit": "c235472",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -4512,6 +4743,22 @@ window.AVALIDER = {
      "relecture": true,
      "serie": "audit2",
      "tour": "resultat"
+    },
+    {
+     "id": "EL2-08",
+     "t": "Défi « Use la pile » validé sans le faire",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "« Essayer » du défi 2 validait tout seul le défi 1 « Use la pile ». Dans l'atelier, après « Voir la solution », on ne pouvait plus refaire la situation.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Le défi 1 n'est validé que si l'élève use lui-même la pile ; « Essayer » permet de refaire la situation.",
+     "ou": "recharge.js (défis) et atelier.js",
+     "page": "modules/module_1_simulation.html",
+     "commit": "189c004",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -4565,6 +4812,38 @@ window.AVALIDER = {
      "commit": "4fd7fdd",
      "choix": "valider",
      "serie": "audit",
+     "tour": "resultat"
+    },
+    {
+     "id": "LE2-01",
+     "t": "« Recommencer » pendant l'animation laissait la molécule cassée",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "Un appui sur « Recommencer » pendant l'animation « Mettre en forme » laissait les atomes à la place de la molécule finie. Après un refus, le trait choisi restait aussi en surbrillance.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "L'animation s'arrête quand on recommence et la surbrillance s'efface après un refus.",
+     "ou": "module 1, atelier de construction",
+     "page": "modules/module_1_manip.html",
+     "commit": "4110d7c",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
+    },
+    {
+     "id": "LE2-02",
+     "t": "Une conclusion finissant par « et » était acceptée",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "La phrase « … règle de l'octet et » était comptée juste.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Un message demande une raison après « et ».",
+     "ou": "module 2, phrase de conclusion",
+     "page": "modules/module_2_manip.html",
+     "commit": "138d50b",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
      "tour": "resultat"
     }
    ]
@@ -4675,8 +4954,43 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "dfe7e6f",
      "choix": "valider",
+     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Calculs : « = » devant une valeur arrondie » (DS2-01). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
+    },
+    {
+     "id": "DS2-01",
+     "t": "Calculs : « = » devant une valeur arrondie",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "Exemple : [Cl⁻] = 0,050 mol/L avec FeCl₃ : le simulateur écrivait c = 0,050 / 3 = 0,017 mol/L.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "« ≈ » est écrit quand la valeur est arrondie.",
+     "ou": "ds.js, onglet Calculs",
+     "page": "index.html",
+     "commit": "c497bd9",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
+    },
+    {
+     "id": "DS2-02",
+     "t": "La conclusion contredisait la concentration donnée",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "Avec FeCl₃ et [Cl⁻] = 0,10 mol/L donnée au départ, la phrase finale annonçait 0,099 mol d'ions Cl⁻ dans 1 L (3 × 0,033, avec c déjà arrondie).",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "L'ion donné au départ garde sa valeur : 0,10 mol dans 1 L.",
+     "ou": "onglet Calculs, donnée de départ [ion]",
+     "page": "index.html",
+     "commit": "9817385",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat",
+     "avant": "../audit2/dissolution/captures/02.jpg",
+     "apres": "../audit2/dissolution/captures/02-apres.jpg"
     }
    ]
   },
@@ -4822,6 +5136,22 @@ window.AVALIDER = {
      "tour": "resultat",
      "avant": "../audit/titrage-conductimetrique/captures/03.jpg",
      "apres": "../audit/titrage-conductimetrique/captures/03-apres.jpg"
+    },
+    {
+     "id": "TC2-01",
+     "t": "Conductimétrie : justification affichée après « Recommencer »",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "Après la bonne réponse à la dernière question, la justification s'affiche 1,8 s plus tard. En appuyant entre-temps sur « Recommencer » (ou en changeant de titrage), elle s'affichait au début du nouveau titrage, compté comme réussi.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Rien ne s'affiche si le titrage a été recommencé ou changé entre-temps.",
+     "ou": "tc.js, mode « À toi », dernière question",
+     "page": "modules/module_1_animation.html",
+     "commit": "b1a842d",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -5315,6 +5645,22 @@ window.AVALIDER = {
      "tour": "resultat",
      "avant": "../audit/diagramme-segre/captures/05.jpg",
      "apres": "../audit/diagramme-segre/captures/05-apres.jpg"
+    },
+    {
+     "id": "SG2-01",
+     "t": "Double appui sur « Désintégrer » : deux désintégrations identiques comptées",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "Un double appui lançait deux fois la même désintégration : le chemin affichait « 2 désintégrations » avec le même noyau fils écrit deux fois.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Le second appui est ignoré tant que l'animation n'est pas finie.",
+     "ou": "segre.js, désintégration",
+     "page": "index.html",
+     "commit": "5679733",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -5387,6 +5733,22 @@ window.AVALIDER = {
      "commit": "df20f44",
      "choix": "valider",
      "serie": "audit",
+     "tour": "resultat"
+    },
+    {
+     "id": "DR2-01",
+     "t": "Activité : la barre touchée n'était pas toujours la bonne",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "En touchant la moitié gauche d'une barre, le message donnait les valeurs de la barre précédente.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Le message et le repère correspondent à la barre touchée.",
+     "ou": "dr.js, graphique A(t)",
+     "page": "index.html",
+     "commit": "e81c75e",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
      "tour": "resultat"
     }
    ]
@@ -5461,6 +5823,22 @@ window.AVALIDER = {
      "choix": "valider",
      "serie": "audit",
      "tour": "resultat"
+    },
+    {
+     "id": "GP2-01",
+     "t": "Défis : « Essayer » pouvait valider un autre défi",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "La mise en place d'un défi (« Essayer ») était comptée comme un geste de l'élève. Exemple : « Essayer » sur le défi 4, puis sur le défi 2, et le défi « Agrandis l'enceinte » était coché sans rien faire. De même, préparer la montgolfière cochait le volume molaire.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Les défis ne comparent plus que les états obtenus par l'élève après le dernier « Essayer ».",
+     "ou": "simulateur.js, défis",
+     "page": "index.html",
+     "commit": "aae5b1c",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -5533,6 +5911,22 @@ window.AVALIDER = {
      "commit": "5acf40c",
      "choix": "valider",
      "serie": "audit",
+     "tour": "resultat"
+    },
+    {
+     "id": "OX2-01",
+     "t": "Les aides annonçaient encore un point de moins après la fin",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "Une fois la demi-équation terminée, le bouton restait « Afficher les aides (1 point de moins) » alors que le point n'est plus en jeu.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Le bouton devient « Afficher les aides » dès que la demi-équation est terminée.",
+     "ou": "module 3, questions, « Dans le sens de la réaction »",
+     "page": "modules/module_3_questions.html",
+     "commit": "b736855",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
      "tour": "resultat"
     }
    ]
@@ -5829,6 +6223,22 @@ window.AVALIDER = {
      "ou": "Module 3, entraînement : question « Médicaments » avec les trois médicaments",
      "page": "modules/module_3_questions.html",
      "commit": "998dd52",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
+    },
+    {
+     "id": "CM2-02",
+     "t": "CCM : « Recommencer » pendant la dissolution des dépôts",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "Éluant trop haut, puis « Recommencer » avant la fin de l'animation : la nouvelle plaque affichait « Les dépôts se sont dissous ». Même chose pendant le tracé automatique du trait.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "L'animation de l'ancienne plaque n'agit plus sur la nouvelle.",
+     "ou": "animation.js",
+     "page": "modules/module_1_simulation.html",
+     "commit": "5aaf3e2",
      "choix": "valider",
      "relecture": true,
      "serie": "audit2",
@@ -6796,7 +7206,7 @@ window.AVALIDER = {
      "page": "index.html",
      "commit": "52124ab",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « « l'accélération de le satellite », « sans soucis d'échelle » » (PD2-01). Ce résultat reste valable.",
+     "depuis": "Cette modification avait abîmé la mise en page d'un atelier : c'est réparé. Le second audit a aussi retouché les mêmes lignes : « Atelier : masses incohérentes avec les poids, message faux » (PD2-03) ; « Atelier inutilisable : la page s'allongeait sans fin » (PD2-04) ; « Icône calculatrice absente de 23 applications » (GE2-07) ; « « l'accélération de le satellite », « sans soucis d'échelle » » (PD2-01). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat"
     },
@@ -6831,6 +7241,40 @@ window.AVALIDER = {
      "tour": "resultat",
      "avant": "../audit2/principe-dynamique/captures/02.jpg",
      "apres": "../audit2/principe-dynamique/captures/02-apres.jpg"
+    },
+    {
+     "id": "PD2-03",
+     "t": "Atelier : masses incohérentes avec les poids, message faux",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "Une caisse de 2,0 kg avait un poids de 4 N, une fusée de 2,0 kg un poids de 2 N : ces valeurs ne respectent pas P = m × g. Quand la somme des forces est nulle, l'atelier répondait « même direction et même sens que ΣF ».",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Les masses valent P / g avec g ≈ 10 N·kg⁻¹ (0,20 à 0,50 kg), et le message dit que les forces se compensent.",
+     "ou": "atelier.js, situations 4, 6, 7, 8 et 10",
+     "page": "modules/module_4_simulation.html",
+     "commit": "cbb99dc",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
+    },
+    {
+     "id": "PD2-04",
+     "t": "Atelier inutilisable : la page s'allongeait sans fin",
+     "type": "Erreur",
+     "prio": "haute",
+     "constat": "Depuis la correction PD-08 de l'audit 1, un remplacement automatique avait abîmé la feuille de style : l'atelier s'affichait sans sa mise en page, et la page grandissait sans arrêt.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Feuille de style réparée. J'ai vérifié que les 1 142 pages gardent une hauteur stable et s'ouvrent sans erreur.",
+     "ou": "pfd.css",
+     "page": "modules/module_4_simulation.html",
+     "commit": "f1fc94f",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat",
+     "avant": "../audit2/principe-dynamique/captures/04.jpg",
+     "apres": "../audit2/principe-dynamique/captures/04-apres.jpg"
     }
    ]
   },
@@ -7459,6 +7903,42 @@ window.AVALIDER = {
      "page": "modules/module_4_questions.html",
      "serie": "audit2",
      "tour": "choix"
+    },
+    {
+     "id": "LU2-04",
+     "t": "Trait ondulé du photon : la pointe n'était pas dans l'axe",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "Le trait ondulé gardait toute son amplitude jusqu'à la pointe de la flèche.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Le trait s'amortit sur sa fin et arrive dans l'axe de la pointe.",
+     "ou": "module 3, cours « Photons et niveaux d'énergie »",
+     "page": "modules/module_3b_cours.html",
+     "commit": "599783a",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat",
+     "avant": "../audit2/energie-lumiere/captures/04.jpg",
+     "apres": "../audit2/energie-lumiere/captures/04-apres.jpg"
+    },
+    {
+     "id": "LU2-05",
+     "t": "« h f » sur le trait du niveau du haut",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "Quand les deux niveaux sont proches (hydrogène, de 3 vers 2), « h f » chevauchait le trait du niveau du haut.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "« h f » est placé plus haut dans ce cas.",
+     "ou": "module 3, cours « Photons et niveaux d'énergie »",
+     "page": "modules/module_3b_cours.html",
+     "commit": "5b3a53f",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat",
+     "avant": "../audit2/energie-lumiere/captures/05.jpg",
+     "apres": "../audit2/energie-lumiere/captures/05-apres.jpg"
     }
    ]
   },
@@ -7855,6 +8335,22 @@ window.AVALIDER = {
      "choix": "valider",
      "serie": "audit2",
      "tour": "resultat"
+    },
+    {
+     "id": "RA2-05",
+     "t": "Un double appui sur « Valider » faisait perdre un point dans la lecture de courbe",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "Une fois N₀/2 bien placé, le bouton « Valider » de l'étape suivante apparaît au même endroit. Un second appui affichait « Le point n'est pas encore sur la courbe » et comptait une erreur, avant tout geste.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Tant que le point n'a pas été déplacé, « Valider » rappelle seulement de le glisser jusqu'à la courbe, sans compter d'erreur. Essayé dans la page.",
+     "ou": "module 4, cours « lire une demi-vie », séries et exercices (outil de lecture de courbe)",
+     "page": "modules/module_4b_cours.html",
+     "commit": "0648122",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -8027,6 +8523,22 @@ window.AVALIDER = {
      "ou": "module_3a_cours.html",
      "page": "modules/module_3a_cours.html",
      "commit": "ff7cec3",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
+    },
+    {
+     "id": "NU2-05",
+     "t": "Un bouton « Valider » restait affiché après « Afficher la réponse »",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "Quand on affichait la réponse avant la fin du tableau du défaut de masse, un ou deux boutons « Valider » sans effet restaient dans le tableau rempli.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Les boutons des étapes sautées sont retirés avec la réponse. Contrôlé sur les cinq tableaux du cours : il n'en reste aucun.",
+     "ou": "module 2, tableau du défaut de masse (cours, séries, exercices)",
+     "page": "modules/module_2a_cours.html",
+     "commit": "9438ebe",
      "choix": "valider",
      "relecture": true,
      "serie": "audit2",
@@ -8678,6 +9190,22 @@ window.AVALIDER = {
      "page": "modules/module_1_cours.html",
      "commit": "4915c08 ba72d41",
      "choix": "valider",
+     "serie": "audit2",
+     "tour": "resultat"
+    },
+    {
+     "id": "SS2-03",
+     "t": "Un simple appui changeait l'amplitude d'une raie",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "Toucher la poignée d'une raie, sans la faire glisser, changeait déjà son amplitude.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Un appui ne change plus rien ; seul le glissement règle l'amplitude.",
+     "ou": "assets/fourier.js, synthèse d'un signal",
+     "page": "modules/module_1_simulation.html",
+     "commit": "5a8f4c2",
+     "choix": "valider",
+     "relecture": true,
      "serie": "audit2",
      "tour": "resultat"
     }
@@ -10631,7 +11159,7 @@ window.AVALIDER = {
      "page": "modules/fiche_2.html",
      "commit": "43d7c97",
      "choix": "valider",
-     "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
+     "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La même question deux fois dans une série » (GE2-06) ; « Changer de méthode faisait oublier la réponse affichée » (PN2-02). Ce résultat reste valable.",
      "serie": "audit",
      "tour": "resultat",
      "avant": "../audit/proportionnalite/captures/07.jpg",
@@ -10648,6 +11176,22 @@ window.AVALIDER = {
      "page": "modules/module_4.html",
      "serie": "audit2",
      "tour": "choix"
+    },
+    {
+     "id": "PN2-02",
+     "t": "Changer de méthode faisait oublier la réponse affichée",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "L'élève pouvait afficher la réponse de la première étape avec une méthode, changer de méthode, puis avoir quand même 2 points sur 2.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Une réponse affichée compte 0 point, même si l'élève change ensuite de méthode, comme l'annonce le barème.",
+     "ou": "module 2, série « Construire un calcul » (questions où tu choisis la méthode)",
+     "page": "modules/module_6.html",
+     "commit": "8cf35ab",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -10850,6 +11394,22 @@ window.AVALIDER = {
      "choix": "valider",
      "serie": "audit",
      "tour": "resultat"
+    },
+    {
+     "id": "RF2-01",
+     "t": "Prisme : la consigne « choisis une seule couleur » restait affichée",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "Après « rouge, verte et bleue ensemble », la consigne restait au-dessus de la question alors qu'une seule couleur était choisie.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "La consigne s'efface dès que la question s'affiche.",
+     "ou": "prisme.js, simulation",
+     "page": "modules/module_5_simulation.html",
+     "commit": "98404be",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -11048,6 +11608,22 @@ window.AVALIDER = {
      "ou": "montecarlo.js (l. 62)",
      "page": "modules/module_3_simulation.html",
      "commit": "c1ff8e3",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
+    },
+    {
+     "id": "IN2-04",
+     "t": "Répéter une mesure : protocoles bloqués en mode Libre",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "Après le défi 4, les autres protocoles restaient grisés en mode Libre.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Tous les protocoles sont de nouveau disponibles en mode Libre.",
+     "ou": "repeter.js (pages de 2de et de 1re)",
+     "page": "../incertitudes-1re/modules/module_2_simulation.html",
+     "commit": "6dcaec8 1f4f364",
      "choix": "valider",
      "relecture": true,
      "serie": "audit2",
@@ -11277,6 +11853,54 @@ window.AVALIDER = {
      "relecture": true,
      "serie": "audit2",
      "tour": "resultat"
+    },
+    {
+     "id": "LN2-02",
+     "t": "Atelier et animation d'inertie",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "Quand la somme des forces est nulle, l'atelier répondait « même direction et même sens que ΣF » : un vecteur nul n'a ni direction ni sens. Dans l'animation, « Recommencer » pendant la lecture accélérait le mouvement à chaque appui.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Le message dit que les forces se compensent, et l'animation garde sa vitesse.",
+     "ou": "atelier.js et anim-inertie.js",
+     "page": "modules/module_4_simulation.html",
+     "commit": "b093f74",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
+    },
+    {
+     "id": "LN2-03",
+     "t": "Atelier : masses incohérentes avec les poids",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "Une caisse de 2,0 kg avait un poids de 4 N, une fusée de 2,0 kg un poids de 2 N : ces valeurs ne respectent pas P = m × g.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Les masses valent P / g avec g ≈ 10 N·kg⁻¹ : petite caisse et petite luge 0,40 kg (4 N), chute 0,50 kg (5 N), petite fusée 0,20 kg (2 N). Les flèches ne changent pas, seules les accélérations changent.",
+     "ou": "atelier.js, situations 4, 7, 8 et 10",
+     "page": "modules/module_4_simulation.html",
+     "commit": "645242b",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
+    },
+    {
+     "id": "LN2-04",
+     "t": "Deux pointes au même endroit : la mauvaise force bougeait",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "Quand les pointes de deux forces étaient sur le même nœud du quadrillage, c'était toujours la première qui se déplaçait, même si l'autre était choisie.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "La force choisie est celle qui bouge.",
+     "ou": "module 3, animation du principe d'inertie, réglage des forces (sim.js)",
+     "page": "modules/module_3_simulation.html",
+     "commit": "6ca5b20",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -11388,6 +12012,22 @@ window.AVALIDER = {
      "relecture": true,
      "serie": "audit2",
      "tour": "resultat"
+    },
+    {
+     "id": "CU2-08",
+     "t": "Accélérateur et tir : messages et courbes",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "Accélérateur : un défi se validait quand la particule était repoussée dès le départ ; le message conseillait de changer la polarité alors que c'était la fréquence qu'il fallait régler ; avec un seul condensateur, la vitesse de sortie était plus faible que la vitesse attendue, sans explication. Tir (module 3) : sur l'onglet Courbes, le point restait figé pendant le mouvement.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Défi et messages corrigés, explication ajoutée, et le point suit la balle sur les courbes.",
+     "ou": "accelerateur.js et tir.js",
+     "page": "modules/module_5_simulation.html",
+     "commit": "2c00a8b",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -11442,6 +12082,22 @@ window.AVALIDER = {
      "relecture": true,
      "serie": "audit2",
      "tour": "choix"
+    },
+    {
+     "id": "ET2-04",
+     "t": "Skieur et balle : mouvements bloqués",
+     "type": "Erreur",
+     "prio": "moyenne",
+     "constat": "Avec des frottements plus grands que son poids, la balle restait suspendue en l'air et l'animation tournait sans fin. Le skieur qui ne démarre pas était annoncé « arrêté », et le défi 6 pouvait se valider ainsi. Au doigt, l'origine des altitudes se déplaçait mal.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "Un message explique pourquoi le mouvement n'est pas possible, le défi demande un vrai arrêt, et l'origine se déplace au doigt.",
+     "ou": "energies.js",
+     "page": "modules/module_3_simulation.html",
+     "commit": "0d5a690",
+     "choix": "valider",
+     "relecture": true,
+     "serie": "audit2",
+     "tour": "resultat"
     }
    ]
   },
@@ -11462,6 +12118,22 @@ window.AVALIDER = {
      "page": "modules/module_1_questions.html",
      "commit": "0f53b9f",
      "choix": "valider",
+     "serie": "audit2",
+     "tour": "resultat"
+    },
+    {
+     "id": "SP2-02",
+     "t": "Onglet Périodes : écart annoncé arrondi au plus proche",
+     "type": "Erreur",
+     "prio": "basse",
+     "constat": "« T²/a³ varie de moins de X % » arrondissait X au plus proche : l'écart réel pouvait dépasser la valeur annoncée.",
+     "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+     "fait": "X est arrondi par excès : la phrase est toujours vraie.",
+     "ou": "kepler.js, onglet Périodes",
+     "page": "modules/module_2_simulation.html",
+     "commit": "a417640",
+     "choix": "valider",
+     "relecture": true,
      "serie": "audit2",
      "tour": "resultat"
     }

@@ -13,8 +13,9 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
-  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
-  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",
+  "Code des simulateurs, animations et outils interactifs relu en entier (24 décembre 2026).",
+  "<b>Pas contrôlé :</b> téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
   {
@@ -84,6 +85,24 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le calcul garde un chiffre de plus : d ≈ 0,412 m, v ≈ 17,2 m·s⁻¹, puis 17,2 × 3,6 ≈ 62 km·h⁻¹.",
+   "relecture": true
+  },
+  {
+   "id": "RCC2-05",
+   "t": "« Courbe précédente » : celle du cran d'avant, et non celle d'avant le réglage",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "En faisant glisser un curseur de plusieurs crans, la courbe gardée en tirets était celle de l'avant-dernier cran (par exemple 9,5 V au lieu de 5 V) : la comparaison avant / après était impossible.",
+   "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+   "ou": "module 3, simulateur de charge et de décharge",
+   "page": "modules/module_3_simulation.html",
+   "commit": "9d3d34a",
+   "avant": "captures/05.jpg",
+   "apres": "captures/05-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Pendant un glissement, la courbe gardée est celle d'avant le geste. Essayé en passant de 5 V à 10 V.",
    "relecture": true
   }
  ],

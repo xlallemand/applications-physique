@@ -13,8 +13,9 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
-  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
-  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",
+  "Code des simulateurs, animations et outils interactifs relu en entier (24 décembre 2026).",
+  "<b>Pas contrôlé :</b> téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
   {
@@ -64,6 +65,24 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Sur téléphone, la bulle s'ouvre sous la phrase, dans la largeur de l'écran."
+  },
+  {
+   "id": "TI2-04",
+   "t": "Atelier du schéma : changement d'onglet intempestif",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "Après l'équation ou la relation, l'onglet suivant s'ouvre tout seul 0,9 s plus tard. En choisissant une autre situation entre-temps, on se retrouvait sur l'onglet Relation ou Calcul de cette nouvelle situation, sans avoir vu son énoncé.",
+   "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+   "ou": "atelier.js, page de l'atelier",
+   "page": "modules/module_1_simulation.html",
+   "commit": "d4ab474",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "L'onglet ne change plus si une autre situation a été choisie.",
+   "relecture": true
   }
  ]
 };

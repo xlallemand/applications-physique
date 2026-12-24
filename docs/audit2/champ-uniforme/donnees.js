@@ -13,8 +13,9 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
-  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
-  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",
+  "Code des simulateurs, animations et outils interactifs relu en entier (24 décembre 2026).",
+  "<b>Pas contrôlé :</b> téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
   {
@@ -131,6 +132,24 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« Dans un ancien oscilloscope (à tube cathodique), les électrons sont déviés vers l'armature chargée positivement. »",
+   "relecture": true
+  },
+  {
+   "id": "CU2-08",
+   "t": "Accélérateur et tir : messages et courbes",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "Accélérateur : un défi se validait quand la particule était repoussée dès le départ ; le message conseillait de changer la polarité alors que c'était la fréquence qu'il fallait régler ; avec un seul condensateur, la vitesse de sortie était plus faible que la vitesse attendue, sans explication. Tir (module 3) : sur l'onglet Courbes, le point restait figé pendant le mouvement.",
+   "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+   "ou": "accelerateur.js et tir.js",
+   "page": "modules/module_5_simulation.html",
+   "commit": "2c00a8b",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Défi et messages corrigés, explication ajoutée, et le point suit la balle sur les courbes.",
    "relecture": true
   }
  ]

@@ -78,7 +78,8 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "63 espaces corrigées."
+   "fait": "63 espaces corrigées.",
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Calculs : « = » devant une valeur arrondie » (DS2-01). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

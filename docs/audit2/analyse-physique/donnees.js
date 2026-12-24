@@ -7,8 +7,9 @@ window.AUDIT = {
  "verifie": [
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
-  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
-  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone."
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",
+  "Code des simulateurs, animations et outils interactifs relu en entier (24 décembre 2026).",
+  "<b>Pas contrôlé :</b> téléphone réel, Safari sur iPhone."
  ],
  "props": [
   {
@@ -41,6 +42,24 @@ window.AUDIT = {
    "commit": "",
    "avant": "",
    "apres": "",
+   "relecture": true
+  },
+  {
+   "id": "AP2-03",
+   "t": "Droite d'étalonnage : point dessiné trop bas",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible, déjà fait",
+   "constat": "La mesure à 40 mmol·L⁻¹ (407,5 mS·m⁻¹) dépassait le haut du graphique, gradué jusqu'à 400 : le point était dessiné à 400.",
+   "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+   "ou": "sim-etalon.js, conductimétrie",
+   "page": "modules/module_3_simulation.html",
+   "commit": "e4aaa89",
+   "avant": "captures/03.jpg",
+   "apres": "captures/03-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Le graphique va jusqu'à 450 mS·m⁻¹.",
    "relecture": true
   }
  ]

@@ -13,8 +13,9 @@ window.AUDIT = {
   "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
-  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs. Le code des simulateurs n'a pas été relu.",
-  "<b>Pas contrôlé :</b> cours et exercices non relus ligne à ligne ; téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",
+  "Code des simulateurs, animations et outils interactifs relu en entier (24 décembre 2026).",
+  "<b>Pas contrôlé :</b> téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
  ],
  "props": [
   {
@@ -64,6 +65,24 @@ window.AUDIT = {
    "commit": "",
    "avant": "",
    "apres": "",
+   "relecture": true
+  },
+  {
+   "id": "ET2-04",
+   "t": "Skieur et balle : mouvements bloqués",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "cout": "faible, déjà fait",
+   "constat": "Avec des frottements plus grands que son poids, la balle restait suspendue en l'air et l'animation tournait sans fin. Le skieur qui ne démarre pas était annoncé « arrêté », et le défi 6 pouvait se valider ainsi. Au doigt, l'origine des altitudes se déplaçait mal.",
+   "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
+   "ou": "energies.js",
+   "page": "modules/module_3_simulation.html",
+   "commit": "0d5a690",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Un message explique pourquoi le mouvement n'est pas possible, le défi demande un vrai arrêt, et l'origine se déplace au doigt.",
    "relecture": true
   }
  ],
