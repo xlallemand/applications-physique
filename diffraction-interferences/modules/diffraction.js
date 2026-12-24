@@ -63,7 +63,7 @@
     const R = DI.lierReglages(zone, {
       lamC: { aff: v => fmt(v, 2) + NB + 'cm' }, aC: { aff: v => fmt(v, 1) + NB + 'cm' },
       lamL: { aff: v => v + NB + 'nm' }, aL: { aff: v => (cache ? '?' : v + NB + 'µm') }
-    }, v => { lire(v); champ = null; motif = null; dessiner(); verifier(); });
+    }, v => { lire(v); const lc = $('lamCache'); if (lc) lc.textContent = v.lamL; champ = null; motif = null; dessiner(); verifier(); });
     function lire(v) {
       p = { lamC: v.lamC, aC: v.aC, nm: v.lamL, lam: v.lamL * 1e-9, aum: cache || v.aL };
       p.a = p.aum * 1e-6;
@@ -74,7 +74,7 @@
     }
     lire(R.lire());
     $('optTheta').addEventListener('change', () => dessiner());
-    $('optBlanche').addEventListener('change', () => { motif = null; dessiner(); verifier(); });
+    $('optBlanche').addEventListener('change', () => { if (cache && $('optBlanche').checked) finTrouver(); motif = null; dessiner(); verifier(); });
     $('mode').querySelectorAll('button').forEach(b => { b.onclick = () => choisirMode(b.dataset.m); });
     $('obst').querySelectorAll('button').forEach(b => { b.onclick = () => choisirObst(b.dataset.o2); });
     $('obst').hidden = true;   // départ en cuve à ondes : fente seulement
@@ -89,6 +89,7 @@
     }
     function choisirObst(o) {
       if (o !== 'fente' && mode === 'cuve') choisirMode('laser');
+      if (o === 'trou' && cache) finTrouver();   // « a à trouver » : fente ou fil seulement (θ = λ / a)
       obst = o; majObst(); lire(R.lire()); champ = null; motif = null; dessiner(); verifier();
     }
     function majObst() {
@@ -292,13 +293,14 @@
       if (mode === 'cuve') {
         const r = p.aC / p.lamC;
         bande.innerHTML = `<span>${fr('a', 'λ')}${NB}=${NB}<b>${fmt(r, 1)}</b></span>
-          <span>${r > 1 ? `θ${NB}≈${NB}${fr('λ', 'a')}${NB}=${NB}<b>${fmt(Math.asin(1 / r), 2)}${NB}rad</b>` : ''}</span>
+          <span>${r > 1 ? `θ${NB}≈${NB}${fr('λ', 'a')}${NB}=${NB}<b>${fmt(1 / r, 2)}${NB}rad</b>` : ''}</span>
           <span class="di-etat">${r <= 1 ? 'a ≤ λ : l\'onde est diffractée dans presque toutes les directions' : r < 4 ? 'a proche de λ : diffraction très marquée' : r < 10 ? 'diffraction marquée' : 'a grand devant λ : diffraction faible'}</span>`.replace(' : ', NB + ': ');
         return;
       }
-      const th = (obst === 'trou' ? 1.22 : 1) * p.lam / p.a;
+      // en lumière blanche, θ dépend de λ : intervalle de 400 à 750 nm
+      const ang = nm => fmt((obst === 'trou' ? 1.22 : 1) * nm / p.aum, 2), th = $('optBlanche').checked ? `de ${ang(400)} à ${ang(750)}` : ang(p.nm);
       bande.innerHTML = `<span>λ${NB}=${NB}<b>${$('optBlanche').checked ? '400 à 750' : p.nm}${NB}nm</b>, a${NB}=${NB}<b>${cache ? '?' : p.aum + NB + 'µm'}</b></span>
-        ${cache ? '' : `<span>θ${NB}${obst === 'trou' ? '≈' + NB + '1,22' + NB + '×' + NB + fr('λ', 'a') : '=' + NB + fr('λ', 'a')}${NB}=${NB}<b>${fmt(th * 1e3, 2)}${NB}×${NB}10<sup>−3</sup>${NB}rad</b></span>
+        ${cache ? '' : `<span>θ${NB}${obst === 'trou' ? '≈' + NB + '1,22' + NB + '×' + NB + fr('λ', 'a') : '=' + NB + fr('λ', 'a')}${NB}=${NB}<b>${th}${NB}×${NB}10<sup>−3</sup>${NB}rad</b></span>
         <span>ℓ${NB}=${NB}2d${NB}=${NB}<b>${$('optBlanche').checked ? '—' : fmt(2 * dmm(), 1) + NB + 'mm'}</b></span>`}
         <span class="di-etat">${obst === 'fil' ? 'Fil : même figure qu\'une fente de même largeur' : obst === 'trou' ? 'Trou : tache centrale ronde entourée d\'anneaux' : 'Fente verticale : figure étalée perpendiculairement à la fente'}</span>`.replace(/ : /g, NB + ': ');
     }
@@ -317,7 +319,7 @@
     function finTrouver() { cache = null; zone.querySelector('[data-r="aL"]').disabled = false; $('trouver').innerHTML = ''; lire(R.lire()); }
     function champTrouver() {
       const z = $('trouver');
-      z.innerHTML = `<div class="callout-accent di-trouver"><p><b>a est caché.</b> λ${NB}=${NB}${p.nm}${NB}nm, D${NB}=${NB}2,00${NB}m. Mesure ℓ avec A et B, puis calcule a.</p>
+      z.innerHTML = `<div class="callout-accent di-trouver"><p><b>a est caché.</b> λ${NB}=${NB}<span data-a="lamCache">${p.nm}</span>${NB}nm, D${NB}=${NB}2,00${NB}m. Mesure ℓ avec A et B, puis calcule a.</p>
         <div class="ph-valeur"><span class="ph-lab">a${NB}=</span><span data-c="a"></span><span class="ph-unite">µm</span>${DI.CALC}<button type="button" class="btn-small" data-v="a">Valider</button></div>
         <div data-a="retour" aria-live="polite"></div>
         <button type="button" class="btn-small" data-a="fin">Montrer a</button></div>`;

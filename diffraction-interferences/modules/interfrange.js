@@ -89,10 +89,10 @@
       lam: { aff: v => v + NB + 'nm' },
       a: { aff: v => fmt(v, 2) + NB + 'mm' },
       D: { aff: v => fmt(v, 2) + NB + 'm' }
-    }, () => { regler(); dessiner(); });
-    // paramètres : réglages (Simulation, Raisonner) ; valeurs par défaut et grandeur cachée (Mesure)
+    }, () => { regler(); if (geo) { geo = geometrie(); borner(); } dessiner(); });   // M reste sur la figure quand l'interfrange grandit
+    // paramètres : réglages (Simulation) ; valeurs par défaut (Raisonner : les franges k = 0 à 3 restent visibles) ; valeurs par défaut et grandeur cachée (Mesure)
     function regler() {
-      const v = vue() === 'mes' && inco ? Object.assign({}, DEF, { [inco.id]: inco.val }) : R.lire();
+      const v = vue() === 'mes' && inco ? Object.assign({}, DEF, { [inco.id]: inco.val }) : vue() === 'rais' ? DEF : R.lire();
       p = { lam: v.lam * 1e-9, a: v.a * 1e-3, D: v.D, nm: v.lam, amm: v.a };
       motif = null;
     }
@@ -287,7 +287,8 @@
       return cv.toDataURL();
     }
     function borner() {
-      const g = geo || geometrie(), lim = Math.floor(((g.yB - g.yT) / 2 - 12) / g.is * 2) / 2;
+      // dernier arrêt visible : une frange brillante quand M saute de frange brillante en frange brillante
+      const g = geo || geometrie(), pas = vue() === 'rais' ? 0.5 : pasSaut, lim = Math.floor(((g.yB - g.yT) / 2 - 12) / g.is / pas) * pas;
       r = Math.max(-lim, Math.min(lim, r)); rAff = Math.max(-lim, Math.min(lim, rAff));
     }
 
