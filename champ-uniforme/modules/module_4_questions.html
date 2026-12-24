@@ -62,7 +62,7 @@ function force() {
 }
 function acceleration() {
   const p = hasard([['un électron', M_E, '9,11 × 10<sup>−31</sup>'], ['un proton', M_P, '1,67 × 10<sup>−27</sup>']]), E = hasard([1.0e3, 4.0e3, 2.5e4]), a = E_CH * E / p[1];
-  return { theme: 'Accélération', parties: [sciP(`Accélération de ${p[0]} (m = ${p[2]} kg) dans un champ E = ${sci(E, 2)} ${VM}, poids négligé :`, 'a =', a, MS2,
+  return { theme: 'Accélération', parties: [sciP(`Accélération d'${p[0]} (m = ${p[2]} kg) dans un champ E = ${sci(E, 2)} ${VM}, poids négligé :`, 'a =', a, MS2,
     { diag: v => (Math.abs(v / (E_CH * E) - 1) < .05 ? 'C\'est la force : divise par m.' : Math.abs(v / G - 1) < .05 ? 'Le poids est négligé : a = eE / m.' : 'D\'après la seconde loi de Newton, a = eE / m.'), solution: `${CU.demo([`a = ${fr('eE', 'm')} = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 2)}`, p[2])} = ${sci(a, 2)} ${MS2}`])}` })] };
 }
 function equation() {
