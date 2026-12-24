@@ -219,7 +219,7 @@
     const p = photo(), d = H[H.length - 1];
     if (!d || ['gaz', 'theta', 'V', 'n', 'P'].some(k => (typeof p[k] === 'number' ? !proche(p[k], d[k], 1e-6) : p[k] !== d[k])) || d.mode !== p.mode) {
       H.push(p);
-      if (H.length > 80) { H.shift(); S.efface = Math.max(0, S.efface - 1); }
+      if (H.length > 80) { H.shift(); S.efface = Math.max(0, S.efface - 1); debut = Math.max(0, debut - 1); }
     }
     diagnosticCelsius(p);
     verifierDefis();
@@ -238,7 +238,9 @@
     }
   }
   // existe-t-il un état précédent a tel que test(a, actuel) ?
-  const avant = test => { const c = H[H.length - 1]; return H.slice(0, -1).some(a => test(a, c)); };
+  // (depuis le dernier « Essayer » : la situation préparée par un défi n'est pas un geste de l'élève)
+  let debut = 0;
+  const avant = test => { const c = H[H.length - 1]; return H.slice(debut, -1).some(a => test(a, c)); };
   const memes = (a, c, ks) => ks.every(k => proche(a[k], c[k]));
   const rapport = (x, k) => x >= k * 0.985 && x <= k * 1.015;
 
@@ -264,7 +266,7 @@
       bravo: () => `Non${NB}: P n'est multipliée que par ${fmt(313.15 / 293.15, 2)}. La température doit être en kelvins${NB}: 293${NB}K → 313${NB}K.`,
       preparer() { regler({ mode: 'V', theta: 20, V: 2, n: 0.1 }); message(`θ = 20${NB}°C${NB}: chauffe jusqu'à 40${NB}°C et compare les pressions.`); } },
     { id: 'Vm', t: 'Trouve le volume molaire V / n à 20 °C et 1,00 bar.',
-      ok: () => S.theta === 20 && Math.abs(S.P - 1e5) <= 500,
+      ok: () => H.length - 1 > debut && S.theta === 20 && Math.abs(S.P - 1e5) <= 500,
       bravo: () => `V<sub>m</sub> = V / n = ${cs(S.V / S.n, 3)}${NB}L·mol<sup>−1</sup>. Change de gaz ou de quantité de matière${NB}: à 20${NB}°C et 1${NB}bar, V / n vaut toujours 24,4${NB}L·mol<sup>−1</sup> (loi d'Avogadro-Ampère).`,
       preparer() { regler({ mode: 'T', theta: 20, V: 1.5, n: 0.1 }); message('Règle le volume pour que le manomètre indique 1,00 bar, puis calcule V / n.'); } },
     { id: 'zero', t: 'Trouve le zéro absolu : à V constant, relève P à plusieurs températures, puis prolonge la droite P = f(θ).',
@@ -295,7 +297,9 @@
     recalculer();
     ajusterParticules(true);
     majTout();
+    debut = Infinity;                    // aucun défi validé par la mise en place elle-même
     enregistrer();
+    debut = H.length - 1;
   }
   function construireDefis() {
     const s = sec('defis');
