@@ -54,11 +54,11 @@ function etape1(c_) {
     </div>`);
   c_.aToi(carte, [
     { titre: 'Einstein', parties: [
-      versCours({ type: 'choix', q: 'Une lumière rouge très intense n\'arrache aucun électron au zinc. Pour Einstein, c\'est parce que :', melanger: false, colonne: true,
+      versCours({ type: 'choix', q: 'Une lumière rouge très intense n\'arrache aucun électron au zinc. Pour Einstein, c\'est parce que :', colonne: true,
         options: [o('ph', 'chaque photon rouge a une énergie trop faible : leur nombre n\'y change rien'), o('peu', 'il n\'y a pas assez de photons'), o('lent', 'les photons rouges sont trop lents')], bonne: 'ph',
         indices: { peu: 'La lumière est très intense : il y a beaucoup de photons. Mais un photon arrache un électron à lui seul.', lent: 'Tous les photons se déplacent à la même vitesse, c.' },
         solution: '<p>Un photon arrache un électron s\'il a assez d\'énergie : hν doit dépasser l\'énergie d\'extraction.</p>' }),
-      versCours({ type: 'choix', q: 'Pour Einstein, augmenter l\'intensité de la lumière, c\'est augmenter :', melanger: false,
+      versCours({ type: 'choix', q: 'Pour Einstein, augmenter l\'intensité de la lumière, c\'est augmenter :',
         options: [o('nb', 'le nombre de photons'), o('e', 'l\'énergie de chaque photon'), o('v', 'la vitesse des photons')], bonne: 'nb',
         indices: { e: 'L\'énergie d\'un photon, hν, ne dépend que de sa fréquence.', v: 'Tous les photons se déplacent à la vitesse c.' },
         solution: '<p>Plus de photons, donc plus d\'électrons arrachés (observation 4).</p>' }),

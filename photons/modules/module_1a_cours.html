@@ -52,11 +52,11 @@ function etape1(c_) {
     </div>`);
   c_.aToi(carte, [
     { titre: 'L\'effet photoélectrique', parties: [
-      versCours({ type: 'choix', q: 'L\'effet photoélectrique, c\'est :', melanger: false, colonne: true,
+      versCours({ type: 'choix', q: 'L\'effet photoélectrique, c\'est :', colonne: true,
         options: [o('e', 'l\'émission d\'électrons par un métal éclairé par un rayonnement'), o('l', 'l\'émission de lumière par un métal chauffé'), o('c', 'la production d\'un courant par un métal qu\'on chauffe')], bonne: 'e',
         indices: { l: 'C\'est l\'inverse : la lumière arrive sur le métal et en arrache des électrons.', c: 'Il n\'est pas question de chauffer : c\'est la lumière qui arrache des électrons.' },
         solution: '<p>Un rayonnement arrache des électrons au métal.</p>' }),
-      versCours({ type: 'choix', q: 'Expérience de Hallwachs : pourquoi les feuilles de l\'électroscope retombent-elles quand on éclaire la lame de zinc aux UV ?', melanger: false, colonne: true,
+      versCours({ type: 'choix', q: 'Expérience de Hallwachs : pourquoi les feuilles de l\'électroscope retombent-elles quand on éclaire la lame de zinc aux UV ?', colonne: true,
         options: [o('p', 'La lumière arrache des électrons à la lame : l\'électroscope perd sa charge négative.'), o('a', 'La lumière apporte des charges positives à la lame.'), o('ch', 'La lumière chauffe les feuilles, qui se ramollissent.')], bonne: 'p',
         indices: { a: 'Un rayonnement ne transporte pas de charge : il arrache des électrons.', ch: 'Les feuilles sont écartées parce qu\'elles portent des charges de même signe : elles retombent quand ces charges disparaissent.' },
         solution: '<p>Les électrons arrachés quittent la lame : l\'électroscope se décharge.</p>' }),
