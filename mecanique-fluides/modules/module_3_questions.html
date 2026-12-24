@@ -123,9 +123,9 @@ function aileQ() {
 function aileF() {
   const vh = hasard([65, 75, 85]), vb = vh - hasard([10, 12]), S = hasard([15, 25]), dP = .6 * (vh * vh - vb * vb), F = dP * S;
   return { theme: 'Portance d\'une aile', enonce: `<p>L'air (ρ = 1,2 kg·m<sup>−3</sup>) passe à ${vh} ${MS} au-dessus d'une aile et à ${vb} ${MS} dessous. La surface des ailes vaut ${S} m².</p>`,
-    parties: [nb('a) Calcule P<sub>dessous</sub> − P<sub>dessus</sub> (2 chiffres significatifs).', 'ΔP =', dP, 'Pa', { diag: x => (proche(x, .6 * (vh - vb) * (vh - vb), .03) ? 'Différence des carrés.' : proche(x, 1.2 * (vh * vh - vb * vb), .03) ? 'Le ½.' : 'ΔP = ½ ρ (v<sub>dessus</sub>² − v<sub>dessous</sub>²).'),
-        solution: demo(['ΔP = ½ ρ (v<sub>dessus</sub>² − v<sub>dessous</sub>²)', `= 0,5 × 1,2 × (${vh}² − ${vb}²)`, `= ${r2(dP)} Pa`]) }),
-      sc('b) Calcule la force vers le haut qui en résulte.', 'F =', F, 'N', { diag: x => (proche(x, dP / S, .05) ? 'F = ΔP × S.' : 'F = ΔP × S.'), solution: demo(['F = ΔP × S', `= ${fmt(Math.round(dP))} × ${S}`, `≈ ${sci(F, 2)} N`]) })] };
+    parties: [nb('a) Calcule P<sub>dessous</sub> − P<sub>dessus</sub> (2 chiffres significatifs).', 'ΔP =', dP, 'Pa', { affiche: fmt(+dP.toPrecision(2)), diag: x => (proche(x, .6 * (vh - vb) * (vh - vb), .03) ? 'Différence des carrés.' : proche(x, 1.2 * (vh * vh - vb * vb), .03) ? 'Le ½.' : 'ΔP = ½ ρ (v<sub>dessus</sub>² − v<sub>dessous</sub>²).'),
+        solution: demo(['ΔP = ½ ρ (v<sub>dessus</sub>² − v<sub>dessous</sub>²)', `= 0,5 × 1,2 × (${vh}² − ${vb}²)`, `= ${fmt(+dP.toFixed(1))} Pa`, `≈ ${r2(dP)} Pa`]) }),
+      sc('b) Calcule la force vers le haut qui en résulte.', 'F =', F, 'N', { rel: .05, diag: x => (proche(x, dP / S, .05) ? 'F = ΔP × S.' : 'F = ΔP × S.'), solution: demo(['F = ΔP × S', `= ${fmt(Math.round(dP))} × ${S}`, `≈ ${sci(F, 2)} N`]) })] };
 }
 function toit() {
   return { theme: 'Toit soulevé par la tempête', enonce: '<p>Pendant une tempête, le vent souffle très vite au-dessus d\'un toit ; à l\'intérieur de la maison, l\'air est immobile.</p>',
