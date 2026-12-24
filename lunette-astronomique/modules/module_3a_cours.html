@@ -53,9 +53,9 @@ function etape1(c_) {
     </div>`);
   c_.aToi(carte, [
     { titre: 'L\'œil au repos', parties: [
-      versCours({ type: 'choix', q: 'Un œil normal voit net sans accommoder (sans fatigue) un objet :', options: [o('i', 'à l\'infini'), o('p', 'très proche de l\'œil'), o('t', 'à 25 cm')], bonne: 'i', melanger: false,
+      versCours({ type: 'choix', q: 'Un œil normal voit net sans accommoder (sans fatigue) un objet :', options: [o('i', 'à l\'infini'), o('p', 'très proche de l\'œil'), o('t', 'à 25 cm')], bonne: 'i',
         indices: { p: 'Pour voir net un objet proche, l\'œil doit accommoder : il se fatigue.', t: 'À 25 cm (punctum proximum), l\'œil accommode au maximum.' }, solution: '<p>Au repos, l\'œil normal voit net à l\'infini.</p>' }),
-      versCours({ type: 'choix', q: 'Pour qu\'on l\'observe sans fatigue, la lunette donne de l\'astre une image :', options: [o('i', 'à l\'infini (rayons qui sortent parallèles)'), o('f', 'au foyer de l\'oculaire'), o('r', 'réelle, sur un écran')], bonne: 'i', melanger: false,
+      versCours({ type: 'choix', q: 'Pour qu\'on l\'observe sans fatigue, la lunette donne de l\'astre une image :', options: [o('i', 'à l\'infini (rayons qui sortent parallèles)'), o('f', 'au foyer de l\'oculaire'), o('r', 'réelle, sur un écran')], bonne: 'i',
         indices: { f: 'L\'œil ne verrait pas net, sans fatigue, une image placée près de lui.', r: 'On regarde dans l\'oculaire : on ne projette pas l\'image sur un écran.' }, solution: '<p>Image à l\'infini : l\'œil la voit net au repos.</p>' })] },
   ]);
   return carte;

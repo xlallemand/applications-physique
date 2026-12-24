@@ -59,9 +59,9 @@ function etape1(c_) {
       ${demo([`${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}`, `≈ ${fr('1', 'f′')}`, `${OAp} = ${c('f′')}`, '> L\'image d\'un point à l\'infini sur l\'axe est le foyer image F′.'])}`)}`);
   c_.aToi(carte, [
     { titre: 'Reconnaître l\'infini', parties: [
-      versCours({ type: 'choix', q: 'On observe la Lune. Les rayons issus d\'un même point du bord de la Lune arrivent sur la lentille :', options: [o('p', 'parallèles entre eux'), o('c', 'en convergeant vers un point'), o('d', 'en divergeant d\'un point proche')], bonne: 'p', melanger: false,
+      versCours({ type: 'choix', q: 'On observe la Lune. Les rayons issus d\'un même point du bord de la Lune arrivent sur la lentille :', options: [o('p', 'parallèles entre eux'), o('c', 'en convergeant vers un point'), o('d', 'en divergeant d\'un point proche')], bonne: 'p',
         indices: { c: 'La Lune est très loin : elle est à l\'infini.', d: 'La Lune n\'est pas proche : elle est à l\'infini.' }, solution: '<p>La Lune est à l\'infini : les rayons issus d\'un même point arrivent parallèles.</p>' }),
-      versCours({ type: 'choix', q: 'Les rayons issus d\'un point B sortent de la lentille parallèles entre eux. L\'image B′ est :', options: [o('i', 'à l\'infini'), o('f', 'au foyer image F′'), o('o', 'au centre optique O'), o('n', 'il n\'y a pas d\'image')], bonne: 'i', melanger: false,
+      versCours({ type: 'choix', q: 'Les rayons issus d\'un point B sortent de la lentille parallèles entre eux. L\'image B′ est :', options: [o('f', 'au foyer image F′'), o('o', 'au centre optique O'), o('i', 'à l\'infini'), o('n', 'il n\'y a pas d\'image')], bonne: 'i', melanger: false,
         indices: { f: 'Des rayons parallèles ne se croisent pas en F′.', o: 'Les rayons sortent parallèles : ils ne se croisent pas.', n: 'Des rayons parallèles « se croisent à l\'infini » : l\'image est à l\'infini.' }, solution: '<p>Des rayons émergents parallèles : l\'image est à l\'infini.</p>' })] },
   ]);
   return carte;

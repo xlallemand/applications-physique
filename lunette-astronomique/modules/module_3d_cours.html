@@ -53,9 +53,9 @@ function etape1(c_) {
     </div>`);
   c_.aToi(carte, [
     { titre: 'Où placer l\'œil ?', parties: [
-      versCours({ type: 'choix', q: 'Le cercle oculaire est l\'image :', options: [o('a', 'de l\'objectif par l\'oculaire'), o('b', 'de l\'oculaire par l\'objectif'), o('c', 'de l\'astre par la lunette')], bonne: 'a', melanger: false,
+      versCours({ type: 'choix', q: 'Le cercle oculaire est l\'image :', options: [o('a', 'de l\'objectif par l\'oculaire'), o('b', 'de l\'oculaire par l\'objectif'), o('c', 'de l\'astre par la lunette')], bonne: 'a',
         indices: { b: 'La lumière va de l\'objectif vers l\'oculaire : c\'est l\'objectif qui est l\'objet.', c: 'L\'image de l\'astre est à l\'infini.' }, solution: '<p>Image de l\'objectif (monture) par l\'oculaire.</p>' }),
-      versCours({ type: 'choix', q: 'Pour observer, on place la pupille de l\'œil :', options: [o('c', 'sur le cercle oculaire'), o('o', 'contre l\'objectif'), o('f', 'au foyer image F′<sub>1</sub> de l\'objectif')], bonne: 'c', melanger: false,
+      versCours({ type: 'choix', q: 'Pour observer, on place la pupille de l\'œil :', options: [o('c', 'sur le cercle oculaire'), o('o', 'contre l\'objectif'), o('f', 'au foyer image F′<sub>1</sub> de l\'objectif')], bonne: 'c',
         indices: { o: 'L\'œil est du côté de l\'oculaire.', f: 'F′<sub>1</sub> est entre les deux lentilles, dans le tube.' }, solution: '<p>Sur le cercle oculaire : toute la lumière qui sort de la lunette y passe.</p>' })] },
   ]);
   return carte;
