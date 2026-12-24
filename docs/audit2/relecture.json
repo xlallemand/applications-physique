@@ -15,7 +15,19 @@
   "ondes-doppler",
   "diffraction-interferences",
   "circuit-rc",
-  "cinetique-chimique"
+  "cinetique-chimique",
+  "transformations-nucleaires",
+  "equilibre-piles",
+  "lunette-astronomique",
+  "mecanique-fluides",
+  "synthese-organique",
+  "photons",
+  "electrolyse",
+  "lewis",
+  "equilibrer-reactions",
+  "dissolution",
+  "titrage-ph",
+  "titrage-conductimetrique"
  ],
  "corrections": [
   {
@@ -349,6 +361,94 @@
     "cinetique-chimique/modules/exercices.js"
    ],
    "n": 14
+  },
+  {
+   "app": "transformations-nucleaires",
+   "t": "Exercice 6 : calcul avec λ non arrondi",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "La correction de la question 2 (100 ans) remplace λ par 2,3 × 10⁻² mais donne 9,9 × 10¹⁶ : avec cette valeur, la calculatrice affiche 1,0 × 10¹⁷.",
+   "fait": "Le calcul est écrit avec λ = ln 2 / 30, comme à la question suivante (1 000 ans) : on trouve bien 9,9 × 10¹⁶ noyaux.",
+   "ou": "Exercice 6, question 2",
+   "page": "modules/module_5.html",
+   "papier": true,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "'= 10<sup>18</sup> × e<sup>−2,3 × 10<sup>−2</sup> × 100</sup>'",
+     "'= 10<sup>18</sup> × e<sup>−(ln 2 / 30) × 100</sup>'"
+    ]
+   ],
+   "fichiers": [
+    "transformations-nucleaires/modules/exercices.js"
+   ],
+   "n": 15
+  },
+  {
+   "app": "mecanique-fluides",
+   "t": "Exercice 2 : date du premier vol en montgolfière",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "L'énoncé date le premier vol habité captif (Pilâtre de Rozier, faubourg Saint-Antoine) du 19 octobre 1793. C'était en 1783 : Pilâtre de Rozier est mort en 1785.",
+   "fait": "L'énoncé indique le 19 octobre 1783.",
+   "ou": "Exercice 2, énoncé",
+   "page": "modules/module_4.html",
+   "papier": true,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "Le 19 octobre 1793",
+     "Le 19 octobre 1783"
+    ]
+   ],
+   "fichiers": [
+    "mecanique-fluides/modules/exercices.js"
+   ],
+   "n": 16
+  },
+  {
+   "app": "transformations-nucleaires",
+   "t": "Datation : message d'aide qui ne s'affichait jamais",
+   "type": "bug",
+   "prio": "basse",
+   "constat": "Dans « Calcule la date », le message « On divise par λ. » était comparé à une valeur négative : un élève qui multiplie par λ au lieu de diviser recevait le message général.",
+   "fait": "L'élève qui multiplie par λ reçoit maintenant le message « On divise par λ. ».",
+   "ou": "Module 3, cours sur la datation, étape 3, « Calcule la date »",
+   "page": "modules/module_3c_cours.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_3c_cours.html",
+     "proche(x, -Math.log(1 / rap) * l, .05)",
+     "proche(x, Math.log(1 / rap) * l, .05)"
+    ]
+   ],
+   "fichiers": [
+    "transformations-nucleaires/modules/module_3c_cours.html"
+   ],
+   "n": 17
+  },
+  {
+   "app": "electrolyse",
+   "t": "Questions du module 2 : « de argent »",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "Quand le métal tiré est l'argent, les questions « Recouvrir une pièce » et « Même nombre d'électrons » écrivent « une couche de argent » et « Dépôt de argent ».",
+   "fait": "Les questions écrivent « d'argent », comme déjà « d'or ».",
+   "ou": "Questions du module 2, « Recouvrir une pièce » et « Même nombre d'électrons »",
+   "page": "modules/module_2_questions.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_2_questions.html",
+     "const deX = X => (X.nom === 'or' ? 'd\\'or' : 'de ' + X.nom);   // « de nickel », « d'or »",
+     "const deX = X => (/^[aeo]/.test(X.nom) ? 'd\\'' + X.nom : 'de ' + X.nom);   // « de nickel », « d'or », « d'argent »"
+    ]
+   ],
+   "fichiers": [
+    "electrolyse/modules/module_2_questions.html"
+   ],
+   "n": 18
   }
  ],
  "remarques": [
