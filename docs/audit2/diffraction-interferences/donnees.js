@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Diffraction et interférences",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p><p><b>Priorités hautes et moyennes appliquées (1). 1 proposition de priorité basse attend ton choix.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -40,11 +40,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_3d_cours.html",
    "page": "modules/module_3d_cours.html",
-   "commit": "",
+   "commit": "db624e3",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours 3d : mesures gardées avec un chiffre de plus (ℓ au dixième, i au centième de millimètre) ; le calcul écrit donne le résultat affiché."
   }
  ]
 };

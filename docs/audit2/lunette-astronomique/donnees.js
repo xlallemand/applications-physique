@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Lunette astronomique",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p><p><b>Toutes les propositions sont appliquées : vérifie-les ci-dessous.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -26,11 +26,12 @@ window.AUDIT = {
    "prop": "Laisser le mélange par défaut. Quand un ordre logique est utile (augmente, diminue, ne change pas), garder cet ordre mais ne pas toujours commencer par la bonne réponse.",
    "ou": "module_2_cours.html, module_3a_cours.html, module_3d_cours.html",
    "page": "modules/module_2_cours.html",
-   "commit": "",
+   "commit": "1927215",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse."
   },
   {
    "id": "LA2-02",
@@ -42,11 +43,13 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_3_questions.html",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "30a35a7",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Distances données avec trois chiffres : le calcul écrit donne le résultat affiché."
   }
- ]
+ ],
+ "phase": "resultat"
 };

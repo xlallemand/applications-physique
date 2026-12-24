@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Chapitre 10 : Énergie transportée par la lumière",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 1 proposition de plus</b> (LU2-03), aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 1 proposition de plus</b> (LU2-03), aucune de priorité haute.</p><p><b>Priorités hautes et moyennes appliquées (2). 1 proposition de priorité basse attend ton choix.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -26,11 +26,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_5.html, exercice 15 p. 131",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "513f1b7 1b3cfe5",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Exercice 15 : 342 × 223 ≈ 7,6 × 10<sup>4</sup> W. Fiche 3 : dénominateurs entre parenthèses."
   },
   {
    "id": "LU2-02",
@@ -42,11 +43,12 @@ window.AUDIT = {
    "prop": "Laisser le mélange par défaut. Quand un ordre logique est utile (augmente, diminue, ne change pas), garder cet ordre mais ne pas toujours commencer par la bonne réponse.",
    "ou": "module_1_simulation.html, module_3b_simulation.html",
    "page": "modules/module_1_simulation.html",
-   "commit": "",
+   "commit": "ceb7c82 7ea4c8d",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse."
   },
   {
    "id": "LU2-03",

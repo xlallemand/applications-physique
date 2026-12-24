@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Chapitre 5 : Flux et transferts thermiques",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p><p><b>Toutes les propositions sont appliquées : vérifie-les ci-dessous.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -26,11 +26,12 @@ window.AUDIT = {
    "prop": "« au glaçon », « au bol de soupe ».",
    "ou": "module_1_questions.html, lignes 120 et 121",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "ffcdb3a",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« au glaçon », « au bol de soupe »."
   },
   {
    "id": "TR2-02",
@@ -42,11 +43,13 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_5.html, exercice 19 p. 77",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "9232a57",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Q<sub>B</sub> = 67,7 × 24 × 3 600 ≈ 5,8 × 10<sup>6</sup> J : flux gardé avec trois chiffres."
   }
- ]
+ ],
+ "phase": "resultat"
 };

@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Mouvements d'un fluide",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, dont 1 de priorité haute.</p><p>Proposition de priorité haute appliquée. 1 proposition attend ton choix.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, dont 1 de priorité haute.</p><p><b>Toutes les propositions sont appliquées : vérifie-les ci-dessous.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -43,11 +43,13 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_4.html, exercice 5",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "c952b74",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Question 2.c : 2,2 × 10<sup>3</sup> N (2,1 × 10<sup>3</sup> N reste accepté). Question 2.d : 2,2 × 10<sup>3</sup> / 9,81 ≈ 2,2 × 10<sup>2</sup> kg, case « 220 »."
   }
- ]
+ ],
+ "phase": "resultat"
 };

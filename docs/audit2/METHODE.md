@@ -14,4 +14,6 @@ AUDIT=audit2 python3 docs/outils/audit/suivi.py
 - `AUDIT=audit2 node docs/outils/audit/captures.js DOSSIER CHEMIN_AVANT` lit et écrit dans `docs/audit2/DOSSIER/`. Les captures « avant » (`NN.jpg`) sont déjà là pour les défauts de figures.
 - Les 7 priorités hautes ont été appliquées seules (24/12/2026) : leur `fait`, leurs captures et leurs commits sont dans les rapports, qui restent à l'étape `choix` pour les autres propositions.
 - Le moteur des pages (`audit.js`, `audit.css`, `suivi-page.js`) reste dans `docs/audit/`, commun aux deux audits.
-- Audit complémentaire du 24/12/2026 : 24 propositions ajoutées à la suite des premières dans les mêmes rapports (`RA2-03`, `GE2-05`…), signalées dans le résumé de chaque rapport. Rien n'est appliqué.
+- Audit complémentaire du 24/12/2026 : 24 propositions ajoutées à la suite des premières dans les mêmes rapports (`RA2-03`, `GE2-05`…), signalées dans le résumé de chaque rapport.
+- Priorités hautes et moyennes (61 propositions) appliquées le 24/12/2026, commits `a035fee..`. Rapports sans basse restante : étape `a-verifier` ; les autres restent à l'étape `choix` pour leurs basses.
+- Modifications à reporter sur les feuilles : `docs/corrections-papier-audit2.html` (Tle spé et TSTI2D).

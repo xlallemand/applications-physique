@@ -10,9 +10,10 @@ window.SUIVI = {
    "dossier": "commun",
    "titre": "Points communs à plusieurs applications",
    "groupe": "Points communs",
-   "etape": "a-appliquer",
+   "etape": "choix",
    "prefixe": "GE2",
-   "note": "5 priorités haute ou moyenne à appliquer ; 9 basses sans choix"
+   "depart": "a035fee",
+   "note": "Hautes et moyennes appliquées (5) ; 9 basses sans choix"
   },
   {
    "dossier": "lois-newton",
@@ -27,27 +28,28 @@ window.SUIVI = {
    "dossier": "champ-uniforme",
    "titre": "Mouvement dans un champ uniforme",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "choix",
    "prefixe": "CU2",
-   "note": "1 priorité haute ou moyenne à appliquer ; 2 basses sans choix",
-   "depart": "0846f70"
+   "depart": "0846f70",
+   "note": "Hautes et moyennes appliquées (2) ; 2 basses sans choix"
   },
   {
    "dossier": "energie-travail",
    "titre": "Énergie et travail",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "ET2",
-   "note": "1 priorité haute ou moyenne à appliquer",
-   "depart": "0846f70"
+   "depart": "0846f70",
+   "note": "2 propositions appliquées, à vérifier"
   },
   {
    "dossier": "satellites-planetes",
    "titre": "Mouvement des satellites et des planètes",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "SP2",
-   "note": "1 priorité haute ou moyenne à appliquer"
+   "depart": "a035fee",
+   "note": "1 proposition appliquée, à vérifier"
   },
   {
    "dossier": "rappels-chimie",
@@ -70,9 +72,10 @@ window.SUIVI = {
    "dossier": "analyse-physique",
    "titre": "Méthodes physiques d'analyse",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "AP2",
-   "note": "1 priorité haute ou moyenne à appliquer"
+   "depart": "a035fee",
+   "note": "1 proposition appliquée, à vérifier"
   },
   {
    "dossier": "transformations-acide-base",
@@ -87,73 +90,82 @@ window.SUIVI = {
    "dossier": "cinematique",
    "titre": "Cinématique",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "CI2",
-   "note": "1 priorité haute ou moyenne à appliquer"
+   "depart": "a035fee",
+   "note": "1 proposition appliquée, à vérifier"
   },
   {
    "dossier": "titrages",
    "titre": "Titrages",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "choix",
    "prefixe": "TI2",
-   "note": "2 priorités haute ou moyenne à appliquer ; 1 basse sans choix"
+   "depart": "a035fee",
+   "note": "Hautes et moyennes appliquées (2) ; 1 basse sans choix"
   },
   {
    "dossier": "force-acides-bases",
    "titre": "Force des acides et des bases",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "FA2",
-   "note": "2 priorités haute ou moyenne à appliquer"
+   "depart": "a035fee",
+   "note": "2 propositions appliquées, à vérifier"
   },
   {
    "dossier": "ondes-doppler",
    "titre": "Ondes sonores et effet Doppler",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "OD2",
-   "note": "2 priorités haute ou moyenne à appliquer"
+   "depart": "a035fee",
+   "note": "2 propositions appliquées, à vérifier"
   },
   {
    "dossier": "diffraction-interferences",
    "titre": "Diffraction et interférences",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "choix",
    "prefixe": "DI2",
-   "note": "1 priorité haute ou moyenne à appliquer ; 1 basse sans choix"
+   "depart": "a035fee",
+   "note": "Hautes et moyennes appliquées (1) ; 1 basse sans choix"
   },
   {
    "dossier": "circuit-rc",
    "titre": "Circuit RC",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "RCC2",
-   "note": "3 priorités haute ou moyenne à appliquer"
+   "depart": "a035fee",
+   "note": "3 propositions appliquées, à vérifier"
   },
   {
    "dossier": "cinetique-chimique",
    "titre": "Cinétique chimique",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "choix",
    "prefixe": "CC2",
-   "note": "1 priorité haute ou moyenne à appliquer ; 2 basses sans choix"
+   "depart": "a035fee",
+   "note": "Hautes et moyennes appliquées (1) ; 2 basses sans choix"
   },
   {
    "dossier": "transformations-nucleaires",
    "titre": "Transformations nucléaires",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "choix",
    "prefixe": "TN2",
-   "note": "3 priorités haute ou moyenne à appliquer ; 1 basse sans choix"
+   "depart": "a035fee",
+   "note": "Hautes et moyennes appliquées (3) ; 1 basse sans choix"
   },
   {
    "dossier": "thermodynamique",
    "titre": "Thermodynamique",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "choix",
    "prefixe": "TH2",
-   "note": "4 priorités haute ou moyenne à appliquer ; 3 basses sans choix"
+   "depart": "a035fee",
+   "note": "Hautes et moyennes appliquées (4) ; 3 basses sans choix"
   },
   {
    "dossier": "equilibre-piles",
@@ -167,18 +179,19 @@ window.SUIVI = {
    "dossier": "lunette-astronomique",
    "titre": "Lunette astronomique",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "LA2",
-   "note": "2 priorités haute ou moyenne à appliquer"
+   "depart": "a035fee",
+   "note": "2 propositions appliquées, à vérifier"
   },
   {
    "dossier": "mecanique-fluides",
    "titre": "Mouvements d'un fluide",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "MF2",
-   "note": "1 priorité haute ou moyenne à appliquer",
-   "depart": "0846f70"
+   "depart": "0846f70",
+   "note": "2 propositions appliquées, à vérifier"
   },
   {
    "dossier": "synthese-organique",
@@ -193,18 +206,19 @@ window.SUIVI = {
    "dossier": "photons",
    "titre": "Photons et effet photoélectrique",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "choix",
    "prefixe": "PH2",
-   "note": "4 priorités haute ou moyenne à appliquer ; 1 basse sans choix"
+   "depart": "a035fee",
+   "note": "Hautes et moyennes appliquées (4) ; 1 basse sans choix"
   },
   {
    "dossier": "electrolyse",
    "titre": "Électrolyse",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "choix",
    "prefixe": "EL2",
-   "note": "4 priorités haute ou moyenne à appliquer ; 1 basse sans choix",
-   "depart": "0846f70"
+   "depart": "0846f70",
+   "note": "Hautes et moyennes appliquées (5) ; 1 basse sans choix"
   },
   {
    "dossier": "lewis",
@@ -254,9 +268,10 @@ window.SUIVI = {
    "dossier": "bilan-forces",
    "titre": "Bilan des forces",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "choix",
    "prefixe": "BF2",
-   "note": "1 priorité haute ou moyenne à appliquer ; 1 basse sans choix"
+   "depart": "a035fee",
+   "note": "Hautes et moyennes appliquées (1) ; 1 basse sans choix"
   },
   {
    "dossier": "travail-force",
@@ -379,9 +394,10 @@ window.SUIVI = {
    "dossier": "energie-puissance",
    "titre": "Chapitre 1 : Énergie et puissance",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "choix",
    "prefixe": "PU2",
-   "note": "1 priorité haute ou moyenne à appliquer ; 2 basses sans choix"
+   "depart": "a035fee",
+   "note": "Hautes et moyennes appliquées (1) ; 2 basses sans choix"
   },
   {
    "dossier": "piles-accumulateurs",
@@ -413,17 +429,19 @@ window.SUIVI = {
    "dossier": "transferts-thermiques",
    "titre": "Chapitre 5 : Flux et transferts thermiques",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "TR2",
-   "note": "2 priorités haute ou moyenne à appliquer"
+   "depart": "a035fee",
+   "note": "2 propositions appliquées, à vérifier"
   },
   {
    "dossier": "principe-dynamique",
    "titre": "Chapitre 6 : Principe fondamental de la dynamique",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "PD2",
-   "note": "2 priorités haute ou moyenne à appliquer"
+   "depart": "a035fee",
+   "note": "2 propositions appliquées, à vérifier"
   },
   {
    "dossier": "energie-cinetique",
@@ -446,41 +464,46 @@ window.SUIVI = {
    "dossier": "statique-fluides",
    "titre": "Chapitre 9 : Statique des fluides",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "FL2",
-   "note": "2 priorités haute ou moyenne à appliquer"
+   "depart": "a035fee",
+   "note": "2 propositions appliquées, à vérifier"
   },
   {
    "dossier": "energie-lumiere",
    "titre": "Chapitre 10 : Énergie transportée par la lumière",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "choix",
    "prefixe": "LU2",
-   "note": "2 priorités haute ou moyenne à appliquer ; 1 basse sans choix"
+   "depart": "a035fee",
+   "note": "Hautes et moyennes appliquées (2) ; 1 basse sans choix"
   },
   {
    "dossier": "changements-etat",
    "titre": "Chapitre 11 : Changements d'état et transferts thermiques",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "choix",
    "prefixe": "CE2",
-   "note": "1 priorité haute ou moyenne à appliquer ; 1 basse sans choix"
+   "depart": "a035fee",
+   "note": "Hautes et moyennes appliquées (1) ; 1 basse sans choix"
   },
   {
    "dossier": "radioactivite",
    "titre": "Chapitre 12 : Radioactivité",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "RA2",
-   "note": "4 priorités haute ou moyenne à appliquer"
+   "depart": "a035fee",
+   "note": "4 propositions appliquées, à vérifier"
   },
   {
    "dossier": "energie-nucleaire",
    "titre": "Chapitre 13 : Énergie nucléaire",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "choix",
    "prefixe": "NU2",
-   "note": "1 priorité haute ou moyenne à appliquer ; 2 basses sans choix"
+   "depart": "a035fee",
+   "note": "Hautes et moyennes appliquées (1) ; 2 basses sans choix"
   },
   {
    "dossier": "rappels-1ere-sti2d",
@@ -520,26 +543,28 @@ window.SUIVI = {
    "dossier": "spectre-signal",
    "titre": "Chapitre 17 : Spectre d'un signal périodique",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "SS2",
-   "note": "2 priorités haute ou moyenne à appliquer"
+   "depart": "a035fee",
+   "note": "2 propositions appliquées, à vérifier"
   },
   {
    "dossier": "ondes-sonores",
    "titre": "Chapitre 18 : Ondes sonores",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "SN2",
-   "note": "1 priorité haute ou moyenne à appliquer",
-   "depart": "0846f70"
+   "depart": "0846f70",
+   "note": "2 propositions appliquées, à vérifier"
   },
   {
    "dossier": "ondes-electromagnetiques",
    "titre": "Chapitre 19 : Ondes électromagnétiques",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "EM2",
-   "note": "2 priorités haute ou moyenne à appliquer"
+   "depart": "a035fee",
+   "note": "2 propositions appliquées, à vérifier"
   },
   {
    "dossier": "atome-ions",
@@ -731,10 +756,10 @@ window.SUIVI = {
    "dossier": "incertitudes-1re",
    "titre": "Incertitudes de mesure (1re spé)",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "IP2",
-   "note": "1 priorité haute ou moyenne à appliquer",
-   "depart": "0846f70"
+   "depart": "0846f70",
+   "note": "2 propositions appliquées, à vérifier"
   },
   {
    "dossier": "incertitudes-2de",

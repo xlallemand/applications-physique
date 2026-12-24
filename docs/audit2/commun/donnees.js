@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Points communs à plusieurs applications",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Défauts mineurs partagés par plusieurs applications, regroupés ici pour ne pas les répéter dans chaque rapport.</p><p><b>4 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 10 propositions de plus</b> (GE2-05 à GE2-14), aucune de priorité haute.</p>",
+ "resume": "<p>Défauts mineurs partagés par plusieurs applications, regroupés ici pour ne pas les répéter dans chaque rapport.</p><p><b>4 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 10 propositions de plus</b> (GE2-05 à GE2-14), aucune de priorité haute.</p><p><b>Priorités hautes et moyennes appliquées (5). 9 propositions de priorité basse attendent ton choix.</b></p>",
  "verifie": [
   "Mise en page relevée automatiquement à 390 px dans les 85 applications.",
   "Ordre des réponses relevé dans le code (questions dont l'ordre est fixé) et en rejouant les séries.",
@@ -80,11 +80,12 @@ window.AUDIT = {
    "prop": "Écrire dans la case la valeur arrondie de la correction (réglage <code>affiche</code>, déjà utilisé ailleurs).",
    "ou": "Modules ci-dessus",
    "page": "",
-   "commit": "",
+   "commit": "890db90",
    "avant": "captures/05.jpg",
-   "apres": "",
+   "apres": "captures/05-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "La case affiche l'arrondi écrit dans la correction, dans les 13 applications concernées. Vérifié sur 200 tirages par série."
   },
   {
    "id": "GE2-06",
@@ -96,11 +97,12 @@ window.AUDIT = {
    "prop": "Dans le moteur des séries : si une question est identique à une question déjà tirée, la retirer au sort. Une seule règle, sans changer les questions.",
    "ou": "Moteur de série de chaque application",
    "page": "",
-   "commit": "",
+   "commit": "0c27f35",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Règle commune à toutes les séries : une question identique à une question déjà tirée est tirée à nouveau. Plus aucun doublon sur 150 tirages par série."
   },
   {
    "id": "GE2-07",
@@ -112,11 +114,12 @@ window.AUDIT = {
    "prop": "Ajouter l'icône, question par question : seulement quand le calcul ne se fait pas de tête.",
    "ou": "Applications ci-dessus",
    "page": "",
-   "commit": "",
+   "commit": "5ced8e6",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Icône ajoutée dans 20 applications, après examen de chaque question : seulement quand le calcul ne se fait pas de tête. Rien à ajouter dans equations-en-physique, oxydoreduction-spe et rappels-1ere-sti2d (aucun calcul à la calculatrice)."
   },
   {
    "id": "GE2-08",
@@ -128,11 +131,12 @@ window.AUDIT = {
    "prop": "Une feuille de style d'impression commune : pas de bandeau, de sommaire ni de boutons ; une figure ou une formule n'est jamais coupée.",
    "ou": "assets/cours.css et assets/sommaire.css, pour les 228 fiches",
    "page": "",
-   "commit": "",
+   "commit": "c576aef",
    "avant": "captures/08.jpg",
-   "apres": "",
+   "apres": "captures/08-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Ni bandeau, ni sommaire, ni boutons ; figures, formules et encadrés jamais coupés. Les 228 fiches ont été imprimées en PDF et regardées. Les règles sont dans assets/theme.css, seul fichier chargé par toutes les fiches. Seul le tableau des familles de la nomenclature, plus haut qu'une page, continue sur la suivante, entre deux lignes."
   },
   {
    "id": "GE2-09",
@@ -144,11 +148,12 @@ window.AUDIT = {
    "prop": "Ajouter ces mots-clés dans <code>APPS</code> et ne plus tenir compte du « s » final dans la recherche.",
    "ou": "index.html : mots-clés (l. 596 et suivantes) et fonction trouve (l. 982)",
    "page": "",
-   "commit": "",
+   "commit": "77c7b76",
    "avant": "captures/09.jpg",
-   "apres": "",
+   "apres": "captures/09-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Tous les mots signalés donnent un résultat, au singulier comme au pluriel. « Python » mène à « Mesures et incertitudes » (Tle), seule version qui a des programmes Python."
   },
   {
    "id": "GE2-10",

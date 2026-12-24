@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Photons et effet photoélectrique",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>4 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 1 proposition de plus</b> (PH2-05), aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>4 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 1 proposition de plus</b> (PH2-05), aucune de priorité haute.</p><p><b>Priorités hautes et moyennes appliquées (4). 1 proposition de priorité basse attend ton choix.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -26,11 +26,12 @@ window.AUDIT = {
    "prop": "Écrire « photon absorbé » à droite de la flèche ; élargir la figure du cours 1a.",
    "ou": "module_2_questions.html, module_1a_cours.html",
    "page": "modules/module_2_questions.html",
-   "commit": "",
+   "commit": "1d4e589",
    "avant": "captures/01.jpg",
-   "apres": "",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« photon absorbé » écrit à droite de la flèche ; figure du cours 1a élargie."
   },
   {
    "id": "PH2-02",
@@ -42,11 +43,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_2b_cours.html, module_3.html (exercice 4), module_2_questions.html",
    "page": "modules/module_2b_cours.html",
-   "commit": "",
+   "commit": "5a6323c",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Cours 2b : intensité écrite au dixième. Exercice 5 (l'expérience de Lenard) et série 2 : énergie gardée avec un chiffre de plus."
   },
   {
    "id": "PH2-03",
@@ -58,11 +60,12 @@ window.AUDIT = {
    "prop": "Laisser le mélange par défaut. Quand un ordre logique est utile (augmente, diminue, ne change pas), garder cet ordre mais ne pas toujours commencer par la bonne réponse.",
    "ou": "module_1a_cours.html, module_1b_cours.html",
    "page": "modules/module_1a_cours.html",
-   "commit": "",
+   "commit": "e13b3a2",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse."
   },
   {
    "id": "PH2-04",
@@ -88,11 +91,12 @@ window.AUDIT = {
    "prop": "« Les exercices 1 à 5 de la feuille, puis A et B ».",
    "ou": "module_3.html, ligne 30",
    "page": "modules/module_3.html",
-   "commit": "",
+   "commit": "1d323fc",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "L'introduction annonce les exercices 1 à 5, puis A et B. L'ordre de la page n'a pas changé."
   }
  ]
 };

@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Force des acides et des bases",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p><p><b>Toutes les propositions sont appliquées : vérifie-les ci-dessous.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -26,11 +26,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_4_questions.html, module_4b_cours.html",
    "page": "modules/module_4b_cours.html",
-   "commit": "",
+   "commit": "8361392 c840724",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Série 4 : calcul écrit avec 10<sup>−pH</sup>. Cours 4b : 1,93 × 10<sup>−8</sup> dans l'exemple, 10<sup>−3,8</sup> dans « À toi »."
   },
   {
    "id": "FA2-02",
@@ -42,11 +43,13 @@ window.AUDIT = {
    "prop": "Écrire une vraie fraction, ou des parenthèses autour du dénominateur, comme le fait déjà l'application « Ondes électromagnétiques ».",
    "ou": "fiche_1.html, module_1_questions.html, module_2_questions.html, module_4_questions.html, module_5.html",
    "page": "modules/module_4_questions.html",
-   "commit": "",
+   "commit": "ddec6b3 f2e7002",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Dénominateurs entre parenthèses ou en fraction partout où l'écriture prêtait à confusion. Deux logarithmes des exercices compris."
   }
- ]
+ ],
+ "phase": "resultat"
 };

@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Chapitre 6 : Principe fondamental de la dynamique",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p><p><b>Toutes les propositions sont appliquées : vérifie-les ci-dessous.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -26,11 +26,12 @@ window.AUDIT = {
    "prop": "« du satellite » ; « sans souci d'échelle » (à corriger aussi sur la feuille papier si elle porte la même faute).",
    "ou": "module_3_questions.html, ligne 102 ; exercices.js, lignes 153, 188 et 205",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "f94fd04",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« du satellite » dans la série 3 ; « sans souci d'échelle » aux trois endroits (à corriger aussi sur la feuille)."
   },
   {
    "id": "PD2-02",
@@ -42,11 +43,13 @@ window.AUDIT = {
    "prop": "Écrire la légende sur deux lignes.",
    "ou": "module_5.html, voiture qui freine",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "9e516c2 ca80ba3",
    "avant": "captures/02.jpg",
-   "apres": "",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Légende sur deux lignes ; celle de la balle qui tombe, coupée en bas, est corrigée aussi."
   }
- ]
+ ],
+ "phase": "resultat"
 };

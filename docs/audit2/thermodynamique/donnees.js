@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Thermodynamique",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>5 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 2 propositions de plus</b> (TH2-06 à TH2-07), aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>5 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 2 propositions de plus</b> (TH2-06 à TH2-07), aucune de priorité haute.</p><p><b>Priorités hautes et moyennes appliquées (4). 3 propositions de priorité basse attendent ton choix.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -27,11 +27,12 @@ window.AUDIT = {
    "prop": "« l'intérieur du réfrigérateur ».",
    "ou": "module_3_questions.html, ligne 34",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "b7b7d9e",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« l'intérieur du réfrigérateur »."
   },
   {
    "id": "TH2-02",
@@ -43,11 +44,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_6.html, exercice 2",
    "page": "modules/module_6.html",
-   "commit": "",
+   "commit": "bc71b9e",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Δn = 0,133 − 8,88 × 10<sup>−2</sup> = 4,4 × 10<sup>−2</sup> mol, donc 0,18 g : le calcul écrit donne le résultat affiché."
   },
   {
    "id": "TH2-03",
@@ -59,11 +61,12 @@ window.AUDIT = {
    "prop": "Écrire une vraie fraction, ou des parenthèses autour du dénominateur, comme le fait déjà l'application « Ondes électromagnétiques ».",
    "ou": "module_6.html",
    "page": "modules/module_6.html",
-   "commit": "",
+   "commit": "5b51959",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Parenthèses autour des 7 dénominateurs (exercices 1, 3, 8 et 12)."
   },
   {
    "id": "TH2-04",
@@ -103,11 +106,12 @@ window.AUDIT = {
    "prop": "« Les exercices 1 à 14 de la feuille » ; supprimer « Réponse a. » ; « 14 438 / 40 ».",
    "ou": "module_6.html, ligne 32 ; exercices.js, ligne 241",
    "page": "modules/module_6.html",
-   "commit": "",
+   "commit": "e71e76e",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Les exercices 1 à 14 de la feuille » ; « Réponse a. » supprimé ; « 14 438 / 40 »."
   },
   {
    "id": "TH2-07",

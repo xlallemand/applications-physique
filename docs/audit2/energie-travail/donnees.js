@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Énergie et travail",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, dont 1 de priorité haute.</p><p>Proposition de priorité haute appliquée. 1 proposition attend ton choix.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, dont 1 de priorité haute.</p><p><b>Toutes les propositions sont appliquées : vérifie-les ci-dessous.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -43,11 +43,13 @@ window.AUDIT = {
    "prop": "Agrandir la zone de dessin (viewBox) du côté coupé.",
    "ou": "module_2c_cours.html, fiche_2.html, module_4.html, module_1e_cours.html",
    "page": "modules/module_2c_cours.html",
-   "commit": "",
+   "commit": "e729b62 8280def",
    "avant": "captures/02.jpg",
-   "apres": "",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Zone de dessin agrandie : « α = 180° » et le nom du poids sont entiers."
   }
- ]
+ ],
+ "phase": "resultat"
 };

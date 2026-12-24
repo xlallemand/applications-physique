@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Cinétique chimique",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 1 proposition de plus</b> (CC2-03), aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 1 proposition de plus</b> (CC2-03), aucune de priorité haute.</p><p><b>Priorités hautes et moyennes appliquées (1). 2 propositions de priorité basse attendent ton choix.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -54,11 +54,12 @@ window.AUDIT = {
    "prop": "Remplacer les apostrophes par des accents graves autour du texte.",
    "ou": "atelier-courbe.js, ligne 208 ; atelier-meca.js, ligne 113",
    "page": "modules/module_2_simulation.html",
-   "commit": "",
+   "commit": "8d085f5",
    "avant": "captures/03.jpg",
-   "apres": "",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« onglet « Courbes » » et « aide : » s'affichent normalement."
   }
  ]
 };

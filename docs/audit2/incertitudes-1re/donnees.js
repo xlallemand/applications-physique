@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Incertitudes de mesure (1re spé)",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, dont 1 de priorité haute.</p><p>Proposition de priorité haute appliquée. 1 proposition attend ton choix.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, dont 1 de priorité haute.</p><p><b>Toutes les propositions sont appliquées : vérifie-les ci-dessous.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -43,11 +43,13 @@ window.AUDIT = {
    "prop": "« à cause du temps de réaction ».",
    "ou": "incertitudes/modules/banque.js, ligne 160 (fichier commun aux versions 2de et 1re)",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "cb0f4d8",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« à cause du temps de réaction de chacun », dans les versions de 2<sup>de</sup> et de 1<sup>re</sup>."
   }
- ]
+ ],
+ "phase": "resultat"
 };

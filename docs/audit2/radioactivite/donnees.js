@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Chapitre 12 : Radioactivité",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 2 propositions de plus</b> (RA2-03 à RA2-04), dont 1 de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 2 propositions de plus</b> (RA2-03 à RA2-04), dont 1 de priorité haute.</p><p><b>Toutes les propositions sont appliquées : vérifie-les ci-dessous.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -26,11 +26,12 @@ window.AUDIT = {
    "prop": "« L'uranium 235 », « L'azote 12 », « L'iode 131 »…",
    "ou": "module_2_questions.html, ligne 60",
    "page": "modules/module_2_questions.html",
-   "commit": "",
+   "commit": "acb8273",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« L'uranium 235 », « L'azote 12 », « L'iode 131 »…"
   },
   {
    "id": "RA2-02",
@@ -42,11 +43,12 @@ window.AUDIT = {
    "prop": "Laisser le mélange par défaut. Quand un ordre logique est utile (augmente, diminue, ne change pas), garder cet ordre mais ne pas toujours commencer par la bonne réponse.",
    "ou": "module_1_simulation.html, module_2b_cours.html, module_4_questions.html, module_4a_cours.html, module_5b_cours.html",
    "page": "modules/module_1_simulation.html",
-   "commit": "",
+   "commit": "c1b3d68",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse."
   },
   {
    "id": "RA2-03",
@@ -58,11 +60,12 @@ window.AUDIT = {
    "prop": "Ne proposer cette mauvaise réponse que si N est différent de Z, et la remplacer sinon par une autre (A + Z en haut, par exemple).",
    "ou": "module_1_questions.html, lignes 51 à 57 (qSymbole)",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "0dda80d 6a4324d",
    "avant": "captures/03.jpg",
-   "apres": "",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Quand N = Z, la mauvaise réponse « N en bas » est remplacée par « A + Z en haut », avec son indication."
   },
   {
    "id": "RA2-04",
@@ -74,11 +77,13 @@ window.AUDIT = {
    "prop": "Écrire Bq/kg pour ces deux lignes, et dans l'indication « 120 Bq/L, c'est le corps humain ». <b>À vérifier aussi sur le document papier</b> si le tableau en vient.",
    "ou": "module_1_cours.html, lignes 56 et 57 ; module_1_simulation.html, lignes 38, 39 et 117",
    "page": "modules/module_1_cours.html",
-   "commit": "",
+   "commit": "53b276a",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Poisson : 100 Bq/kg ; corps humain : 120 Bq/kg, dans le cours 1, la simulation et l'indication."
   }
- ]
+ ],
+ "phase": "resultat"
 };

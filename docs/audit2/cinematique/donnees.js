@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Cinématique",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>1 proposition</b>, aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>1 proposition</b>, aucune de priorité haute.</p><p><b>Toutes les propositions sont appliquées : vérifie-les ci-dessous.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -26,11 +26,13 @@ window.AUDIT = {
    "prop": "Élargir la zone de dessin à gauche (et en haut pour le quadrillage).",
    "ou": "module_1_cours.html, module_1_questions.html, fiche_1.html, module_4d_questions.html",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "b7dba61 dc2b161 1b3cfe5",
    "avant": "captures/01.jpg",
-   "apres": "",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Le cadre s'élargit quand « départ » ou une flèche dépasse (y compris pour les trajectoires en parabole). Série 4d : quadrillage plus haut d'un carreau, nom du vecteur entier."
   }
- ]
+ ],
+ "phase": "resultat"
 };

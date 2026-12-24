@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Transformations nucléaires",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>3 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 1 proposition de plus</b> (TN2-04), aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>3 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 1 proposition de plus</b> (TN2-04), aucune de priorité haute.</p><p><b>Priorités hautes et moyennes appliquées (3). 1 proposition de priorité basse attend ton choix.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -26,11 +26,12 @@ window.AUDIT = {
    "prop": "Laisser le mélange par défaut. Quand un ordre logique est utile (augmente, diminue, ne change pas), garder cet ordre mais ne pas toujours commencer par la bonne réponse.",
    "ou": "module_2a_cours.html, module_2b_cours.html, module_3b_cours.html, module_3c_cours.html, module_4b_cours.html, module_4c_cours.html",
    "page": "modules/module_2a_cours.html",
-   "commit": "",
+   "commit": "38306e8 a6396e9",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse. Séries comprises."
   },
   {
    "id": "TN2-02",
@@ -42,11 +43,12 @@ window.AUDIT = {
    "prop": "Déplacer le noyau vers la gauche ou élargir la zone de dessin.",
    "ou": "module_1a_cours.html, partie 1",
    "page": "modules/module_1a_cours.html",
-   "commit": "",
+   "commit": "e51402d",
    "avant": "captures/02.jpg",
-   "apres": "",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sur téléphone, le noyau est placé à gauche et la composition s'écrit en entier."
   },
   {
    "id": "TN2-03",
@@ -58,11 +60,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_5.html, exercice 8",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "f14647e",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Exercice 8 : 6,7 × 10<sup>23</sup> noyaux dans la case et dans la correction. Quotients de l'exercice 11 en fraction, du cours 3a entre parenthèses."
   },
   {
    "id": "TN2-04",

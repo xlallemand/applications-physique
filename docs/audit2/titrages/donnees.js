@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Titrages",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 1 proposition de plus</b> (TI2-03), aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p><p><b>Audit complémentaire du 24 décembre 2026 : 1 proposition de plus</b> (TI2-03), aucune de priorité haute.</p><p><b>Priorités hautes et moyennes appliquées (2). 1 proposition de priorité basse attend ton choix.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -26,11 +26,12 @@ window.AUDIT = {
    "prop": "« la phénolphtaléine passe de l'incolore au rose », « la zone de l'hélianthine ».",
    "ou": "module_2_questions.html, lignes 64, 71 et 75",
    "page": "modules/module_2_questions.html",
-   "commit": "",
+   "commit": "059943b",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« la phénolphtaléine passe de l'incolore au rose », « la zone de l'hélianthine »."
   },
   {
    "id": "TI2-02",
@@ -56,11 +57,12 @@ window.AUDIT = {
    "prop": "Ouvrir la bulle sous la ligne, dans la largeur de l'écran.",
    "ou": "modules/ti.js, lignes 845 à 870 ; modules/ti.css, ligne 680",
    "page": "modules/module_1a_cours.html",
-   "commit": "",
+   "commit": "e664ebd",
    "avant": "captures/03.jpg",
-   "apres": "",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Sur téléphone, la bulle s'ouvre sous la phrase, dans la largeur de l'écran."
   }
  ]
 };

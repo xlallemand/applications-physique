@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Électrolyse",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>6 propositions</b>, dont 1 de priorité haute.</p><p>Proposition de priorité haute appliquée. 5 propositions attendent ton choix.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>6 propositions</b>, dont 1 de priorité haute.</p><p><b>Priorités hautes et moyennes appliquées (5). 1 proposition de priorité basse attend ton choix.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -43,11 +43,12 @@ window.AUDIT = {
    "prop": "Afficher « 160 » dans la case, 1,6 × 10<sup>2</sup> dans la correction.",
    "ou": "module_5.html, exercice 10",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "4d37033",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "La case affiche « 160 », la correction garde 1,6 × 10<sup>2</sup> s."
   },
   {
    "id": "EL2-03",
@@ -59,11 +60,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_5.html, module_3_questions.html",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "15217b7",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Quantités de matière gardées avec un chiffre de plus dans les exercices 3, 4, 6 et 7 et dans la série 3 ; c'est signalé à l'élève dans les exercices. Résultats inchangés."
   },
   {
    "id": "EL2-04",
@@ -75,11 +77,12 @@ window.AUDIT = {
    "prop": "Ajouter un indice par mauvais choix, comme dans les autres questions.",
    "ou": "module_5.html",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "d40cd16",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Une explication pour chaque mauvais choix des sept questions."
   },
   {
    "id": "EL2-05",
@@ -91,11 +94,12 @@ window.AUDIT = {
    "prop": "Laisser le mélange par défaut. Quand un ordre logique est utile (augmente, diminue, ne change pas), garder cet ordre mais ne pas toujours commencer par la bonne réponse.",
    "ou": "module_1_questions.html, module_4_questions.html",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "0e207d2 62180a5",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse. Série 1, série 4 et « Une pile est usée quand » comprises."
   },
   {
    "id": "EL2-06",

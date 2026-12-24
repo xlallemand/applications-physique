@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Circuit RC",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>3 propositions</b>, aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>3 propositions</b>, aucune de priorité haute.</p><p><b>Toutes les propositions sont appliquées : vérifie-les ci-dessous.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -26,11 +26,12 @@ window.AUDIT = {
    "prop": "Reprendre dans le moteur de l'application la règle déjà en place dans le moteur commun des cours (<code>bienArrondi</code> dans <code>assets/cours.js</code>) : la valeur affichée par « Afficher la réponse » et tout arrondi correct au nombre de chiffres demandé sont acceptés.",
    "ou": "module_3_questions.html, ligne 82",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "24a8646",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "L'énoncé demande 2 chiffres significatifs ; la case et la correction affichent la même valeur (1 000 ms) et tout arrondi correct est accepté."
   },
   {
    "id": "RCC2-02",
@@ -42,11 +43,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_4.html",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "b3b3413",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Question 1.5 : 0,632 × 5,0. Cartouche d'airbag : 31,4 g dans la case et dans la correction."
   },
   {
    "id": "RCC2-03",
@@ -58,11 +60,13 @@ window.AUDIT = {
    "prop": "Écrire une vraie fraction, ou des parenthèses autour du dénominateur, comme le fait déjà l'application « Ondes électromagnétiques ».",
    "ou": "module_4.html",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "fdc983b",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Parenthèses autour des 6 dénominateurs (exercices 4, 6, 13, 17 et sujet de bac)."
   }
- ]
+ ],
+ "phase": "resultat"
 };

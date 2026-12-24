@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Méthodes physiques d'analyse",
  "date": "24 décembre 2026, branche TSpe",
- "resume": "<p><b>Audit complémentaire du 24 décembre 2026 : 1 proposition de plus</b> (AP2-01), aucune de priorité haute.</p>",
+ "resume": "<p><b>Audit complémentaire du 24 décembre 2026 : 1 proposition de plus</b> (AP2-01), aucune de priorité haute.</p><p><b>Toutes les propositions sont appliquées : vérifie-les ci-dessous.</b></p>",
  "verifie": [
   "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
   "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
@@ -20,11 +20,13 @@ window.AUDIT = {
    "prop": "Réduire la tolérance pour les petits écarts : accepter les arrondis corrects seulement.",
    "ou": "module_4_questions.html (conforme, série « Sérum physiologique »)",
    "page": "modules/module_4_questions.html",
-   "commit": "",
+   "commit": "e54c712",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Pour un écart inférieur à 1 %, la tolérance est de 15 % de la valeur : 0 et l'erreur de facteur 10 sont refusés, avec l'indication « Multiplie par 100 »."
   }
- ]
+ ],
+ "phase": "resultat"
 };

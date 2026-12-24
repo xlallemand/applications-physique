@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Mouvement des satellites et des planètes",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>1 proposition</b>, aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>1 proposition</b>, aucune de priorité haute.</p><p><b>Toutes les propositions sont appliquées : vérifie-les ci-dessous.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -26,11 +26,13 @@ window.AUDIT = {
    "prop": "« d'Uranus », « d'un satellite Sentinel ».",
    "ou": "module_1_questions.html (lignes 57 à 64), module_2_questions.html (lignes 89 et 93), module_2b_cours.html (lignes 101 et 102)",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "0f53b9f",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« d'Uranus », « d'un satellite Sentinel »."
   }
- ]
+ ],
+ "phase": "resultat"
 };

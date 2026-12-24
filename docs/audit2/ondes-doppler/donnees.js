@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Ondes sonores et effet Doppler",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p><p><b>Toutes les propositions sont appliquées : vérifie-les ci-dessous.</b></p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -26,11 +26,12 @@ window.AUDIT = {
    "prop": "Élargir la zone de dessin à gauche ; écrire « Hydrogène au laboratoire » pour le spectre de référence.",
    "ou": "module_1a_cours.html, fiche_1.html, module_3d_cours.html, fiche_3.html",
    "page": "modules/module_1a_cours.html",
-   "commit": "",
+   "commit": "1dbd636",
    "avant": "captures/01.jpg",
-   "apres": "",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« signal en M » et « signal en M′ » entiers ; « Hydrogène au laboratoire » pour le spectre de référence."
   },
   {
    "id": "OD2-02",
@@ -42,11 +43,13 @@ window.AUDIT = {
    "prop": "Placer la légende sous le diagramme.",
    "ou": "module_4.html, diagramme d'émission du haut-parleur",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "6e68764",
    "avant": "captures/02.jpg",
-   "apres": "",
+   "apres": "captures/02-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Légende placée sous le diagramme : toutes les graduations se lisent."
   }
- ]
+ ],
+ "phase": "resultat"
 };
