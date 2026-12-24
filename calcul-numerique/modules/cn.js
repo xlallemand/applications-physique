@@ -656,6 +656,8 @@
       d.id = c.id;
       const t = bouton('cn-fr-t', '<span>' + c.titre + (c.cle ? ' <span class="cn-cle">clé</span>' : '') + ' <span class="cn-niv">niv. ' + c.niveau + '</span></span><span class="cn-chev" aria-hidden="true">▾</span>', () => {
         FI.comp = FI.comp === c.id ? null : c.id;
+        // l'adresse suit la fiche ouverte : un lien vers une fiche déjà ouverte puis refermée marche encore
+        history.replaceState(null, '', '#' + (FI.comp || FI.choix));
         dessiner();
         if (FI.comp) versVue(document.getElementById(c.id));
       });

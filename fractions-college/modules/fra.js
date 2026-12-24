@@ -540,6 +540,8 @@
       d.id = c.id;
       const t = bouton('fra-fr-t', '<span>' + esc(c.titre) + ' <span class="fra-niv">niv. ' + c.niveau + '</span></span><span class="fra-chev" aria-hidden="true">▾</span>', () => {
         FI.comp = FI.comp === c.id ? null : c.id;
+        // l'adresse suit la fiche ouverte : un lien vers une fiche déjà ouverte puis refermée marche encore
+        history.replaceState(null, '', '#' + (FI.comp || FI.choix));
         dessiner();
         if (FI.comp) versVue(document.getElementById(c.id));
       });
