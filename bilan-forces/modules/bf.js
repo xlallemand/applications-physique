@@ -798,10 +798,13 @@
     const f1 = v => v.toFixed(1);
     const S = { x: 180, y: 100, rx: Math.min(112, lgTexte(sys) / 2 + 18), ry: 20 };
     const haut = [], bas = [];
-    objets.forEach((ob, i) => { if (i === 0) haut.push(ob); else if (bas.length < 3) bas.push(ob); else haut.unshift(ob); });
-    const XH = [[], [280], [80, 280]], XB = [[], [180], [92, 268], [62, 180, 298]];
-    const pl = haut.map((ob, k) => ({ ob, x: XH[haut.length][k], y: 32, max: 150 }))
-      .concat(bas.map((ob, k) => ({ ob, x: XB[bas.length][k], y: 170, max: bas.length === 3 ? 114 : 160 })));
+    const nBas = objets.length > 7 ? 4 : 3;                    // l'élève peut dessiner toutes les bulles proposées
+    objets.forEach((ob, i) => { if (i === 0) haut.push(ob); else if (bas.length < nBas) bas.push(ob); else haut.unshift(ob); });
+    const XH = [[], [280], [80, 280], [62, 180, 298]], XB = [[], [180], [92, 268], [62, 180, 298]];
+    // plus de bulles que de places prévues : réparties sur toute la largeur, plus étroites
+    const place = (X, n, k) => (X[n] ? X[n][k] : 48 + k * 264 / (n - 1)), large = (n, max) => (n > 3 ? 264 / (n - 1) - 6 : n === 3 ? 114 : max);
+    const pl = haut.map((ob, k) => ({ ob, x: place(XH, haut.length, k), y: 32, max: large(haut.length, 150) }))
+      .concat(bas.map((ob, k) => ({ ob, x: place(XB, bas.length, k), y: 170, max: large(bas.length, 160) })));
     // point du bord d'une ellipse, dans la direction (dx, dy)
     const bord = (e, dx, dy) => { const l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, t = 1 / Math.hypot(ux / e.rx, uy / e.ry); return [e.x + t * ux, e.y + t * uy]; };
     // nom dans une bulle (resserré s'il est trop long)
