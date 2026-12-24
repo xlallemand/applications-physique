@@ -567,7 +567,7 @@
       const parElement = modeAides === 'element', visible = parElement || aides;
       box.classList.toggle('hidden', !visible);
       b.classList.toggle('hidden', parElement || modeAides === 'aucune');
-      b.textContent = aides ? 'Masquer les aides' : modeAides === 'payant' && !aidesVues ? 'Afficher les aides (1 point de moins)' : 'Afficher les aides';
+      b.textContent = aides ? 'Masquer les aides' : modeAides === 'payant' && !aidesVues && !fini() ? 'Afficher les aides (1 point de moins)' : 'Afficher les aides';
       b.setAttribute('aria-expanded', String(aides));
       if (!visible) return;
       if (!T.length) { box.innerHTML = '<p class="ox-aide-vide">Glisse les espèces : l\'aide compte alors les atomes de chaque côté.</p>'; return; }
@@ -601,7 +601,7 @@
       // aides payantes (séries) : la question ne rapporte plus qu'un point au plus
       if (aides && !aidesVues) {
         aidesVues = true;
-        if (modeAides === 'payant') {
+        if (modeAides === 'payant' && !fini()) {          // demi-équation terminée : les aides ne coûtent plus rien
           if (api && compter) api.compterErreur();
           if (opts.onAide) opts.onAide();
         }
