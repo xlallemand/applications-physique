@@ -205,7 +205,7 @@
         else C_.message('Pas tout à fait. Place la droite de la moitié à mi-chemin entre la valeur initiale et la valeur finale, puis lis la date au pied des tirets.', 'refus');
       });
       const zv = z.querySelector('[data-m="v"]');
-      if (!concentration(c)) { zv.innerHTML = '<p class="cch-p"><b>Vitesse volumique.</b> Choisis une courbe de concentration (onglet «${NB}Courbes${NB}») pour calculer une vitesse volumique.</p>'; return; }
+      if (!concentration(c)) { zv.innerHTML = `<p class="cch-p"><b>Vitesse volumique.</b> Choisis une courbe de concentration (onglet «${NB}Courbes${NB}») pour calculer une vitesse volumique.</p>`; return; }
       const nomV = c.type === 'P' ? 'app' : 'disp';
       zv.innerHTML = `<p class="cch-p"><b>Vitesse volumique.</b> Trace la tangente à la courbe à <b>t${NB}=${NB}${fmt(st.date)}${NB}${c.ut}</b>, puis calcule la vitesse volumique ${c.type === 'P' ? 'd\'apparition' : 'de disparition'} à cette date.</p>`;
       champ(zv, 'v', `v<sub>${nomV}</sub>(${fmt(st.date)}${NB}${c.ut})${NB}=`, uv(c), v => {

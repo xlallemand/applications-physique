@@ -110,7 +110,7 @@
       { t: 'Réussis un acte élémentaire à <b>une seule flèche</b> (par exemple l\'ex.' + NB + '1 du cours).', ok: () => reussi(a => a.fleches.length === 1), preparer: choisirEt('ex1') },
       { t: 'Réussis un acte élémentaire à <b>deux flèches</b> (une liaison se forme, une autre se rompt).', ok: () => reussi(a => a.fleches.length === 2), preparer: choisirEt('ex2b') },
       { t: 'Réussis un acte en indiquant aussi les <b>sites donneurs et accepteurs</b> (consigne «' + NB + 'Sites' + NB + '» cochée).', ok: () => reussi((a, r) => r.sites), preparer: choisirEt('ex3b', { sites: true }) },
-      { t: 'Réussis un acte en plaçant toi-même les <b>charges des produits</b> (outil ⊕' + NB + '⊖, aide${NB}: «' + NB + 'Décompte e<sup>−</sup>' + NB + '»).'.replace('${NB}', NB), ok: () => reussi((a, r) => r.charges), preparer: choisirEt('sn1b', { charges: true }) },
+      { t: 'Réussis un acte en plaçant toi-même les <b>charges des produits</b> (outil ⊕' + NB + '⊖, aide' + NB + ': «' + NB + 'Décompte e<sup>−</sup>' + NB + '»).', ok: () => reussi((a, r) => r.charges), preparer: choisirEt('sn1b', { charges: true }) },
       { t: 'Réussis un acte en plaçant <b>δ+ et δ−</b> sur la liaison polarisée des réactifs.', ok: () => reussi((a, r) => r.deltas), preparer: choisirEt('sn1a', { deltas: true }) },
       { t: `Réussis <b>toutes les étapes d'un même mécanisme</b>${NB}: ${MECANISMES.map(m => m.nom).join(', ')}.`, ok: () => MECANISMES.some(m => m.ids.every(id => st.reussis[id])), preparer: choisirEt('sn1a') },
     ], { bilan: 'Tous les défis sont réussis. Tu sais modéliser un mécanisme par des flèches courbes.' });
