@@ -76,7 +76,7 @@ function qRelation() {
     const [k, mot] = hasard([[2, 'double'], [3, 'est multipliée par 3'], [10, 'est multipliée par 10']]);
     return { theme: 'Relation entre λ et f', parties: [fq.choix(`Si la fréquence d'une onde électromagnétique ${mot}, sa longueur d'onde :`,
       [o('ok', `est divisée par ${k}`), o('x', `est multipliée par ${k}`), o('id', 'ne change pas')], 'ok',
-      { melanger: false, indices: { x: 'λ = c / f : f est au dénominateur. Quand f augmente, λ diminue.', id: 'λ = c / f, et c ne change pas : λ dépend de f.' },
+      { indices: { x: 'λ = c / f : f est au dénominateur. Quand f augmente, λ diminue.', id: 'λ = c / f, et c ne change pas : λ dépend de f.' },
         solution: `<p>λ = c / f : λ et f sont inversement proportionnelles. Si f est multipliée par ${k}, λ est divisée par ${k}.</p>` })] };
   }
   return { theme: 'Relation entre λ et f', parties: [fq.choix('Quelle relation est juste ? (c : célérité, λ : longueur d\'onde, f : fréquence, T : période)',

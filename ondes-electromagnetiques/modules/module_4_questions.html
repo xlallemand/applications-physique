@@ -91,7 +91,7 @@ function qVariation() {
   const [k, mot] = hasard([[2, 'double'], [3, 'est multipliée par 3'], [10, 'est multipliée par 10']]);
   return { theme: 'Fréquence et taille de l\'antenne', parties: [fq.choix(`Si la fréquence ${mot}, la longueur d'une antenne demi-onde :`,
     [o('ok', `est divisée par ${k}`), o('x', `est multipliée par ${k}`), o('id', 'ne change pas')], 'ok',
-    { melanger: false, indices: { x: 'L = λ / 2 = c / (2 f) : f est au dénominateur.', id: 'L dépend de λ, donc de f.' }, solution: `<p>L = ${fr('c', '2 f')} : si f est multipliée par ${k}, L est divisée par ${k}. Les hautes fréquences ont de petites antennes.</p>` })] };
+    { indices: { x: 'L = λ / 2 = c / (2 f) : f est au dénominateur.', id: 'L dépend de λ, donc de f.' }, solution: `<p>L = ${fr('c', '2 f')} : si f est multipliée par ${k}, L est divisée par ${k}. Les hautes fréquences ont de petites antennes.</p>` })] };
 }
 
 // tirage : une question de chaque sorte
