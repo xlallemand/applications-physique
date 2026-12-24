@@ -38,7 +38,7 @@
 
   function simPredo(zone) {
     const E = { couple: COUPLES[0], pH: 3.0, montrer: true, sangOk: false,
-      tampon: { nA: .010, nB: .010, V: .100, acide: 0, base: 0, ajouts: 0, dil: 1 } };
+      tampon: { V: .100, acide: 0, base: 0, ajouts: 0 } };
     const reg = FAB.reglage({ id: 'ph', nom: 'pH', min: 0, max: 14, pas: .1, val: E.pH });
     const C = FAB.cadre(zone, {
       badge: 'MODULE 3 · SIMULATEUR', titre: 'Prédominance et distribution',
@@ -115,12 +115,19 @@
 
     /* ---------- solution tampon ---------- */
     const T = E.tampon;
-    const phTampon = () => 4.8 + Math.log10(T.nB / T.nA);
-    function phEau() {
-      const net = (T.acide - T.base) * 1e-4, V = T.V;
-      if (Math.abs(net) < 1e-12) return 7;
-      return net > 0 ? -Math.log10(net / V) : 14 + Math.log10(-net / V);
+    // pH d'une solution de volume T.V après les ajouts : électroneutralité [Na⁺] + [H₃O⁺] = [Cl⁻] + [HO⁻] + [CH₃COO⁻],
+    // résolue par dichotomie (n : quantité du couple, sel : CH₃COONa au départ, en mol) ; juste aussi très dilué
+    function phSolution(n, sel) {
+      const na = (sel + T.base * 1e-4) / T.V, cl = T.acide * 1e-4 / T.V, c = n / T.V, Ka = Math.pow(10, -4.8);
+      let a = 0, b = 14;
+      for (let k = 0; k < 60; k++) {
+        const m = (a + b) / 2, h = Math.pow(10, -m);
+        if (na + h - cl - 1e-14 / h - c * Ka / (Ka + h) > 0) a = m; else b = m;
+      }
+      return (a + b) / 2;
     }
+    const phTampon = () => phSolution(.020, .010);
+    const phEau = () => phSolution(0, 0);
     function dessinerTampon() {
       const pt = phTampon(), pe = phEau();
       zone.querySelector('[data-a="pht"]').textContent = 'pH = ' + fmt(pt, 2);
@@ -130,11 +137,11 @@
     }
     zone.querySelectorAll('[data-t]').forEach(b => {
       b.onclick = () => {
-        const t = b.dataset.t, n = 1e-4;
-        if (t === 'raz') Object.assign(T, { nA: .010, nB: .010, V: .100, acide: 0, base: 0, ajouts: 0, dil: 1 });
-        if (t === 'acide') { if (T.nB > n) { T.nB -= n; T.nA += n; } T.acide++; T.V += .001 * T.dil; T.ajouts++; }
-        if (t === 'base') { if (T.nA > n) { T.nA -= n; T.nB += n; } T.base++; T.V += .001 * T.dil; T.ajouts++; }
-        if (t === 'dil') { T.V *= 2; T.dil *= 2; T.ajouts++; }
+        const t = b.dataset.t;
+        if (t === 'raz') Object.assign(T, { V: .100, acide: 0, base: 0, ajouts: 0 });
+        if (t === 'acide') { T.acide++; T.V += .001; T.ajouts++; }
+        if (t === 'base') { T.base++; T.V += .001; T.ajouts++; }
+        if (t === 'dil') { T.V *= 2; T.ajouts++; }
         choisir(0, true);
         E.pH = Math.round(phTampon() * 10) / 10;
         dessiner();
