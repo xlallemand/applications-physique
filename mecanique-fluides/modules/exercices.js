@@ -85,7 +85,7 @@
       ] },
 
     { id: '2', groupe: 'archimede', titre: 'La montgolfière', desc: 'Poussée d\'Archimède dans l\'air, équilibre, masse volumique et température de l\'air chaud',
-      contexte: `<p>Le 19 octobre 1793, dans le quartier du faubourg Saint-Antoine à Paris, eut lieu le premier vol habité (captif) à bord d'une montgolfière, réalisation des frères Montgolfier, formée d'une enveloppe de toile de coton et de papier, gonflée à l'air chaud.</p>
+      contexte: `<p>Le 19 octobre 1783, dans le quartier du faubourg Saint-Antoine à Paris, eut lieu le premier vol habité (captif) à bord d'une montgolfière, réalisation des frères Montgolfier, formée d'une enveloppe de toile de coton et de papier, gonflée à l'air chaud.</p>
         <p>Le volume de la montgolfière est estimé à V = 2 200 ${M3}, la masse de l'enveloppe, de la nacelle et de son passager (Jean-François Pilâtre de Rozier) à m = 500 kg. On note m<sub>ac</sub> la masse de l'air chaud qu'elle contient. La montgolfière s'est élevée dans l'air de masse volumique ρ<sub>a</sub> = 1,23 ${KGM3} (g = 9,81 N·kg<sup>−1</sup>).</p>`,
       parties: [
         choix(`a. Direction et sens de la poussée d'Archimède ${V('A')} exercée sur la montgolfière (enveloppe, air chaud, passager) :`, [['ok', 'verticale, vers le haut'], ['b', 'verticale, vers le bas']], 'ok', `<p>${V('A')} est verticale, vers le haut.</p>`, { indices: { b: 'La poussée d\'Archimède est l\'opposé du poids de l\'air déplacé.' } }),
