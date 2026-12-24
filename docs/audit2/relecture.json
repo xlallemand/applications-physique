@@ -1,0 +1,103 @@
+{
+ "relues": [
+  "thermodynamique",
+  "lois-newton",
+  "champ-uniforme",
+  "energie-travail",
+  "satellites-planetes"
+ ],
+ "corrections": [
+  {
+   "app": "lois-newton",
+   "t": "Exercice 20 : incertitude-type sur C_x, le calcul écrit ne donne pas le résultat affiché",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "constat": "Question 5 : la correction écrit « 2 × 5,5 × 10⁻² × (1 / 11) = 9,97 × 10⁻³ ». À la calculatrice, on trouve 1,0 × 10⁻² (9,97 × 10⁻³ vient de C_x non arrondi).",
+   "fait": "« = 1,0 × 10⁻² », puis u(C_x) = 0,01 comme avant.",
+   "ou": "exercices.js, exercice 20, question 5",
+   "page": "modules/module_5.html",
+   "papier": true,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "× (1 / 11) = 9,97 × 10<sup>−3</sup>",
+     "× (1 / 11) = 1,0 × 10<sup>−2</sup>"
+    ],
+    [
+     "modules/exercices.js",
+     "On garde un seul chiffre significatif, arrondi par excès : ",
+     "On garde un seul chiffre significatif : "
+    ]
+   ],
+   "fichiers": [
+    "lois-newton/modules/exercices.js"
+   ],
+   "n": 1
+  },
+  {
+   "app": "champ-uniforme",
+   "t": "Exercice 11 : « près de 10¹⁵ fois plus faible » contredit la correction (1,8 × 10¹⁴)",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "constat": "Question b (suite) : la bonne réponse dit que le poids est « près de 10¹⁵ fois plus faible » ; la correction calcule F_e / P ≈ 1,8 × 10¹⁴.",
+   "fait": "« plus de 10¹⁴ fois plus faible ».",
+   "ou": "exercices.js, exercice 11, question b",
+   "page": "modules/module_6.html",
+   "papier": true,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "près de 10<sup>15</sup> fois plus faible",
+     "plus de 10<sup>14</sup> fois plus faible"
+    ]
+   ],
+   "fichiers": [
+    "champ-uniforme/modules/exercices.js"
+   ],
+   "n": 2
+  },
+  {
+   "app": "champ-uniforme",
+   "t": "Exercice 14 : écart relatif sur la masse de l'électron",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "constat": "(9,14 − 9,11) / 9,11 donne 0,33 %, la correction écrit 0,4 %.",
+   "fait": "« ≈ 0,3 % ».",
+   "ou": "exercices.js, exercice 14, question c",
+   "page": "modules/module_6.html",
+   "papier": true,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "≈ 0,4 %",
+     "≈ 0,3 %"
+    ]
+   ],
+   "fichiers": [
+    "champ-uniforme/modules/exercices.js"
+   ],
+   "n": 3
+  },
+  {
+   "app": "champ-uniforme",
+   "t": "Cours 4a : le tube de télévision dévie les électrons avec un champ magnétique",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "constat": "Partie 3, exemple : « Dans un tube de télévision à écran cathodique, les électrons sont déviés vers l'armature chargée positivement. » Dans un téléviseur, la déviation est magnétique (bobines) ; ce sont les oscilloscopes à tube cathodique qui utilisent des armatures.",
+   "fait": "« Dans un ancien oscilloscope (à tube cathodique), les électrons sont déviés vers l'armature chargée positivement. »",
+   "ou": "module_4a_cours.html, partie 3",
+   "page": "modules/module_4a_cours.html",
+   "edits": [
+    [
+     "modules/module_4a_cours.html",
+     "Dans un tube de télévision à écran cathodique, les",
+     "Dans un ancien oscilloscope (à tube cathodique), les"
+    ]
+   ],
+   "fichiers": [
+    "champ-uniforme/modules/module_4a_cours.html"
+   ],
+   "n": 4
+  }
+ ]
+}
