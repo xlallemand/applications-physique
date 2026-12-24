@@ -245,6 +245,7 @@
     function terminer(pts) {
       if (fini) return;
       fini = true;
+      if (cible.champ) cible.champ.fin();          // solution affichée : le champ n'écoute plus le clavier
       zParts.querySelectorAll('.cn-champ').forEach(x => x.classList.add('cn-fige'));
       zParts.querySelectorAll('button').forEach(b => { b.disabled = true; });
       zPave.hidden = true;
