@@ -255,7 +255,7 @@
   const SON = { f1: 1.06, a: [.297, .105, .389, .041, .016], phi: [-.367, -.665, -2.046, -2.841, -2.853] };
   const son = t => SON.a.reduce((s, a, i) => s + a * Math.sin(2 * Math.PI * (i + 1) * SON.f1 * t + SON.phi[i]), 0);
   const figSon = () => fig(W => window.MOD.svgCourbe({ W, H: W < 480 ? 230 : 270, f: son, tmax: 8, pasT: .2, etiqT: [1, 2, 3, 4, 5, 6, 7], ymin: -1.1, ymax: 1.1, pasY: .1, etiqY: [-1, -.5, 0, .5, 1],
-    titreT: 'Temps (en ms)', titreY: 'Amplitude', aria: 'Portion du signal enregistré pour la note la plus aiguë : signal périodique non sinusoïdal, environ 7 périodes en 6,6 ms' }), 700);
+    titreT: 'Temps (en ms)', titreSous: true, titreY: 'Amplitude', aria: 'Portion du signal enregistré pour la note la plus aiguë : signal périodique non sinusoïdal, environ 7 périodes en 6,6 ms' }), 700);
   const figSpectreSon = () => fig(W => window.MOD.svgRaies({ W, H: 230, fmax: 13.5, pasF: 1, etiqF: [2, 4, 6, 8, 10, 12], amax: .25, pasA: .05, etiqA: [.05, .1, .15, .2],
     raies: SON.a.map((a, i) => ({ f: (i + 1) * SON.f1, a: [.17, .06, .22, .022, .009][i] })), titreF: 'Fréquence (en kHz)', titreA: 'Amplitude',
     aria: 'Spectre d\'amplitude du signal enregistré : raies à 1,06, 2,12, 3,18, 4,24 et 5,3 kHz, d\'amplitudes 0,17, 0,06, 0,22, 0,022 et 0,009' }), 640);

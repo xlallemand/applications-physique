@@ -144,7 +144,7 @@
   // repère : quadrillage, axes, graduations ; renvoie { X, Y, svg, x0, x1, y0, y1 }
   function repere(o) {
     const W = o.W, H = o.H, mg = o.mg != null ? o.mg : 40, md = o.md != null ? o.md : 12;
-    const mh = o.mh != null ? o.mh : 22, mb = o.mb != null ? o.mb : (o.axeT === false ? 8 : 24);
+    const mh = o.mh != null ? o.mh : 22, mb = o.mb != null ? o.mb : (o.axeT === false ? 8 : o.titreSous ? 42 : 24);   // titreSous : titre de l'axe sous les graduations
     const x0 = mg, x1 = W - md, y0 = mh, y1 = H - mb;
     const X = t => x0 + (t - o.tmin) / (o.tmax - o.tmin) * (x1 - x0);
     const Y = v => y1 - (v - o.ymin) / (o.ymax - o.ymin) * (y1 - y0);
@@ -158,7 +158,7 @@
     (o.etiqY || []).forEach(v => { s += `<text class="mod-txt" x="${x0 - 6}" y="${r1(Y(v) + 4)}" text-anchor="end">${fmt(v)}</text>`; });
     if (o.axeT !== false) {
       (o.etiqT || []).filter(t => !o.titreT || t < o.tmax - 1e-9).forEach(t => { s += `<text class="mod-txt" x="${r1(X(t))}" y="${y1 + 16}" text-anchor="middle">${fmt(t)}</text>`; });
-      if (o.titreT) s += `<text class="mod-txt mod-titre-axe" x="${x1 + 8}" y="${y1 + 16}" text-anchor="end">${o.titreT}</text>`;
+      if (o.titreT) s += `<text class="mod-txt mod-titre-axe" x="${x1 + 8}" y="${y1 + (o.titreSous ? 34 : 16)}" text-anchor="end">${o.titreT}</text>`;
     }
     if (o.titre) s += `<text class="mod-titre" x="${x0 + 8}" y="${y0 - 6}">${o.titre}</text>`;
     return { X, Y, svg: s, x0, x1, y0, y1, yAxe };
@@ -237,7 +237,7 @@
   // courbe quelconque y = f(t) (documents des exercices)
   function svgCourbe(o) {
     const W = Math.max(240, Math.round(o.W || 640)), H = o.H || 220;
-    const g = repere({ W, H, tmin: o.tmin || 0, tmax: o.tmax, pasT: o.pasT, etiqT: o.etiqT, titreT: o.titreT, ymin: o.ymin, ymax: o.ymax, pasY: o.pasY, etiqY: o.etiqY,
+    const g = repere({ W, H, tmin: o.tmin || 0, tmax: o.tmax, pasT: o.pasT, etiqT: o.etiqT, titreT: o.titreT, titreSous: o.titreSous, ymin: o.ymin, ymax: o.ymax, pasY: o.pasY, etiqY: o.etiqY,
       titre: o.titreY, mg: o.mg || 44, mh: 26 });
     const n = o.n || 1500, pts = [];
     for (let i = 0; i <= n; i++) { const t = (o.tmin || 0) + (o.tmax - (o.tmin || 0)) * i / n; pts.push([t, o.f(t)]); }
