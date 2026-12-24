@@ -348,7 +348,7 @@
       obs[prise].x = Math.max(5, Math.min(LX - 5, m.x));
       obs[prise].y = Math.max(-ymax, Math.min(ymax, m.y));
       if (Math.abs(obs[prise].y) < 6) obs[prise].y = 0;           // aimanté sur la route
-      if (!E.joue) dessiner();
+      if (!E.joue) { dessiner(); valeurs(); }
     });
     const lacher = () => { prise = null; };
     cv.addEventListener('pointerup', lacher); cv.addEventListener('pointercancel', lacher);
@@ -498,7 +498,7 @@
       if (chg.src && E.trouver) { E.trouver = false; trouverZone(); }
       if (!curseur) regV();
       majBoutons();
-      if (!E.joue) dessiner();
+      if (!E.joue) { dessiner(); valeurs(); }
     }
     function placer(n, ou) {
       const o = obs[n], d = 110;
@@ -506,7 +506,7 @@
       if (ou === 'devant') { if (xs < 0 || xs + d > LX - 10) recommencer(40); o.x = xs + d; o.y = 0; }
       if (ou === 'derriere') { o.x = Math.max(5, xs - d); o.y = 0; }
       if (ou === 'cote') { o.x = Math.max(10, Math.min(LX - 10, xs)); o.y = Math.min(70, H / 2 / K - 12); }
-      if (!E.joue) dessiner();
+      if (!E.joue) { dessiner(); valeurs(); }
     }
     function majBoutons() {
       zone.querySelectorAll('[data-src]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.src === E.src)));
@@ -521,7 +521,7 @@
     }
     function basculer() { E.joue = !E.joue; if (!E.joue) sonVolume(0); majBoutons(); }
     zone.querySelectorAll('[data-src]').forEach(b => { b.onclick = () => regler({ src: b.dataset.src }); });
-    zone.querySelectorAll('[data-ec]').forEach(b => { b.onclick = () => { E.ecoute = b.dataset.ec; majBoutons(); if (!E.joue) dessiner(); }; });
+    zone.querySelectorAll('[data-ec]').forEach(b => { b.onclick = () => { E.ecoute = b.dataset.ec; majBoutons(); if (!E.joue) { dessiner(); valeurs(); } }; });
     zone.querySelectorAll('[data-pl]').forEach(b => { b.onclick = () => placer(E.ecoute, b.dataset.pl); });
     zone.querySelectorAll('[data-f]').forEach(b => { b.onclick = () => { E.facteur = +b.dataset.f; majBoutons(); }; });
     $('mur').onchange = () => { E.mur = $('mur').checked; if (!E.mur && E.vE > 330) E.vE = 330; regV(); };
@@ -546,6 +546,7 @@
     }
     // mode passage : l'observateur écouté au bord de la route, la source passe une fois, en temps réel
     $('passage').onclick = () => {
+      if (vE() === 0) { C.message('La source est immobile : donne-lui une vitesse v<sub>E</sub> pour qu\'elle passe.', 'refus'); return; }
       E.passage = true; E.facteurAvant = E.facteur; E.facteur = 1; E.joue = true;
       fronts = []; recommencer(-30);
       const o = obs[E.ecoute]; o.x = LX / 2; o.y = 12;
