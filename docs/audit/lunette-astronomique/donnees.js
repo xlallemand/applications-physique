@@ -113,7 +113,8 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les phrases passent à la ligne ; plus aucun encadré ne défile à 390 px. Espaces insécables ajoutées."
+   "fait": "Les phrases passent à la ligne ; plus aucun encadré ne défile à 390 px. Espaces insécables ajoutées.",
+   "depuis": "Le second audit a retouché les mêmes lignes : des calculs écrits qui ne donnent pas le résultat affiché (LA2-02). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

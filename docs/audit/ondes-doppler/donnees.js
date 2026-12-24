@@ -113,7 +113,8 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sur téléphone, le schéma de la démonstration montre t = 0, t<sub>2</sub> et t<sub>3</sub> l'un sous l'autre ; les spectres et la figure λ ont aussi une version étroite. Textes à 12 px au moins (les indices sont plus petits). Rien ne change sur ordinateur."
+   "fait": "Sur téléphone, le schéma de la démonstration montre t = 0, t<sub>2</sub> et t<sub>3</sub> l'un sous l'autre ; les spectres et la figure λ ont aussi une version étroite. Textes à 12 px au moins (les indices sont plus petits). Rien ne change sur ordinateur.",
+   "depuis": "Le second audit a retouché les mêmes lignes : textes coupés dans deux figures (OD2-01). Ce résultat reste valable."
   },
   {
    "id": "OD-07",
@@ -130,7 +131,8 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables corrigées, 0 manquante à l'affichage."
+   "fait": "Espaces insécables corrigées, 0 manquante à l'affichage.",
+   "depuis": "Le second audit a retouché les mêmes lignes : exercice 12 : 19,0 × 3,6 = 68,4 (OD2-03) ; série du module 3 : message d'erreur de signe jamais affiché (OD2-04). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

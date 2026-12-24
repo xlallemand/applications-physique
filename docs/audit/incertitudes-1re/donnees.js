@@ -27,7 +27,8 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« La barre a environ 95 % de chances de contenir la vraie valeur » dans le cours, les fiches, les questions et les corrections ; « environ 95 % de chances » sur les barres. Le simulateur, déjà prudent, garde sa phrase."
+   "fait": "« La barre a environ 95 % de chances de contenir la vraie valeur » dans le cours, les fiches, les questions et les corrections ; « environ 95 % de chances » sur les barres. Le simulateur, déjà prudent, garde sa phrase.",
+   "depuis": "Des espaces insécables ont été ajoutées sur les mêmes lignes. Ce résultat reste valable."
   },
   {
    "id": "IP-02",

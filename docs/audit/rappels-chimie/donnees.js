@@ -28,7 +28,8 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Une réponse égale à la valeur arrondie à 2 chiffres significatifs est acceptée dans les séries, le cours 3 et l'exercice 8."
+   "fait": "Réalisée. Une réponse égale à la valeur arrondie à 2 chiffres significatifs est acceptée dans les séries, le cours 3 et l'exercice 8.",
+   "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable."
   },
   {
    "id": "RC-02",
@@ -351,7 +352,8 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Pas de capture : la différence ne se voit qu'aux retours à la ligne. Les espaces ont aussi été corrigées dans trois fichiers communs (dilution, tableau d'avancement, équilibrage)."
+   "fait": "Réalisée. Pas de capture : la différence ne se voit qu'aux retours à la ligne. Les espaces ont aussi été corrigées dans trois fichiers communs (dilution, tableau d'avancement, équilibrage).",
+   "depuis": "Le second audit a retouché les mêmes lignes : « Afficher la réponse » donne trop de chiffres (GE2-05). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

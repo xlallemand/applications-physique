@@ -86,7 +86,21 @@ window.AUDIT = {
    "commentaire": "",
    "fait": "L'indice ne parle plus que des fréquences des grandes raies.",
    "relecture": true
+  },
+  {
+   "id": "SN2-05",
+   "t": "Bac, question 2 : 1 / (2,6 × 10⁻³) donne 385 Hz, pas 384",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "384 Hz vient du corrigé, avec T non arrondie. À la calculatrice, le calcul écrit donne 385 Hz (déjà accepté).",
+   "prop": "Écrire 385 Hz dans la case et la correction, et sur ta feuille.",
+   "ou": "exercices.js, exercice de bac, question 2",
+   "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "",
+   "apres": "",
+   "relecture": true
   }
- ],
- "phase": "resultat"
+ ]
 };

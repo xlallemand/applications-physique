@@ -72,10 +72,10 @@ window.SUIVI = {
    "dossier": "analyse-physique",
    "titre": "Méthodes physiques d'analyse",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "AP2",
    "depart": "a035fee",
-   "note": "1 appliquée, à vérifier"
+   "note": "1 appliquée, à vérifier ; 1 à choisir"
   },
   {
    "dossier": "transformations-acide-base",
@@ -90,10 +90,10 @@ window.SUIVI = {
    "dossier": "cinematique",
    "titre": "Cinématique",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "CI2",
    "depart": "a035fee",
-   "note": "1 appliquée, à vérifier"
+   "note": "1 appliquée, à vérifier ; 1 à choisir"
   },
   {
    "dossier": "titrages",
@@ -427,10 +427,10 @@ window.SUIVI = {
    "dossier": "transferts-thermiques",
    "titre": "Chapitre 5 : Flux et transferts thermiques",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "TR2",
    "depart": "a035fee",
-   "note": "2 appliquées, à vérifier"
+   "note": "2 appliquées, à vérifier ; 1 à choisir"
   },
   {
    "dossier": "principe-dynamique",
@@ -551,10 +551,10 @@ window.SUIVI = {
    "dossier": "ondes-sonores",
    "titre": "Chapitre 18 : Ondes sonores",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "SN2",
    "depart": "0846f70",
-   "note": "4 appliquées, à vérifier"
+   "note": "4 appliquées, à vérifier ; 1 à choisir"
   },
   {
    "dossier": "ondes-electromagnetiques",

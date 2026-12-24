@@ -179,7 +179,8 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables corrigées. Le contrôle signale encore 7 lignes : un « à ? » dans le texte pour lecteur d'écran et une ligne sans valeur, sans effet à l'écran."
+   "fait": "Espaces insécables corrigées. Le contrôle signale encore 7 lignes : un « à ? » dans le texte pour lecteur d'écran et une ligne sans valeur, sans effet à l'écran.",
+   "depuis": "Le second audit a retouché les mêmes lignes : la bonne réponse est toujours en premier (CE2-01) ; icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

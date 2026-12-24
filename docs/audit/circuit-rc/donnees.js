@@ -181,7 +181,8 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables ajoutées partout ; 0 manque sur les pages affichées."
+   "fait": "Espaces insécables ajoutées partout ; 0 manque sur les pages affichées.",
+   "depuis": "Le second audit a retouché les mêmes lignes : une réponse bien arrondie est refusée (RCC2-01) ; quotients de puissances de 10 écrits sans parenthèses (RCC2-03). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

@@ -26,7 +26,8 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« La barre a environ 95 % de chances de contenir la vraie valeur » dans les cours 3 et 4, les fiches 3 et 4, les questions et les corrections ; « environ 95 % de chances » sur les barres."
+   "fait": "« La barre a environ 95 % de chances de contenir la vraie valeur » dans les cours 3 et 4, les fiches 3 et 4, les questions et les corrections ; « environ 95 % de chances » sur les barres.",
+   "depuis": "Des espaces insécables ont été ajoutées sur les mêmes lignes. Ce résultat reste valable."
   },
   {
    "id": "IS-02",
@@ -43,7 +44,8 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Variantes communes avec la 1re, et vrai ou faux tiré parmi 8 phrases (jamais trois fois la même réponse), avec l'explication de chaque phrase dans la réponse."
+   "fait": "Variantes communes avec la 1re, et vrai ou faux tiré parmi 8 phrases (jamais trois fois la même réponse), avec l'explication de chaque phrase dans la réponse.",
+   "depuis": "Des espaces insécables ont été ajoutées sur les mêmes lignes. Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

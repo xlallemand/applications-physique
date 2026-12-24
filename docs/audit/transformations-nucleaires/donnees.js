@@ -164,7 +164,8 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables ajoutées ; le simulateur s'ouvre dans une nouvelle fenêtre."
+   "fait": "Espaces insécables ajoutées ; le simulateur s'ouvre dans une nouvelle fenêtre.",
+   "depuis": "Le second audit a retouché les mêmes lignes : la bonne réponse est toujours en premier (TN2-01) ; des calculs écrits qui ne donnent pas le résultat affiché (TN2-03) ; datation : message d'aide qui ne s'affichait jamais (TN2-06). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

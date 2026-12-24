@@ -64,7 +64,8 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Chaque série compte 10 questions, une par type. Une série interrompue reprend à la question où l'élève s'est arrêté."
+   "fait": "Réalisée. Chaque série compte 10 questions, une par type. Une série interrompue reprend à la question où l'élève s'est arrêté.",
+   "depuis": "Le second audit a retouché les mêmes lignes : la même question deux fois dans une série (GE2-06). Ce résultat reste valable."
   },
   {
    "id": "NO-04",
@@ -284,7 +285,8 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Le contrôle des 31 pages affichées ne signale plus rien."
+   "fait": "Réalisée. Le contrôle des 31 pages affichées ne signale plus rien.",
+   "depuis": "Le second audit a retouché les mêmes lignes : cours 2a : préciser « à chaîne ouverte » (NO2-01). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

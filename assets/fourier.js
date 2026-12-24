@@ -402,9 +402,9 @@
           <button type="button" class="fo-mini" data-a="plus" aria-label="Augmenter de 0,05">+</button></span>
         </div>` : ''}</div>` : ''}
       ${o.commandes && o.reglages ? `<div class="fo-reglages">
-        <label class="fo-reglage"><span class="fo-reglage-nom">Fondamental f<sub>1</sub> = <b data-a="vf1"></b></span>
+        <label class="fo-reglage"><span class="fo-reglage-nom">Fondamental f<sub>1</sub> = <b data-a="vf1"></b></span>
           <input type="range" min="50" max="1000" step="10" data-r="f1" aria-label="Fréquence du fondamental f1, en hertz"></label>
-        <label class="fo-reglage"><span class="fo-reglage-nom">Composante continue a<sub>0</sub> = <b data-a="va0"></b></span>
+        <label class="fo-reglage"><span class="fo-reglage-nom">Composante continue a<sub>0</sub> = <b data-a="va0"></b></span>
           <input type="range" min="-2" max="2" step="0.1" data-r="a0" aria-label="Composante continue a0, en ${o.unite === 'V' ? 'volts' : o.unite}"></label>
       </div>` : ''}
       ${o.predefinis ? `<div class="fo-predef"><p class="fo-petit-t">Signaux prédéfinis</p><div class="fo-predef-l">

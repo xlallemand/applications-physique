@@ -164,7 +164,8 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables ajoutées ; le lien de l'atelier s'ouvre dans une nouvelle fenêtre."
+   "fait": "Espaces insécables ajoutées ; le lien de l'atelier s'ouvre dans une nouvelle fenêtre.",
+   "depuis": "Des espaces insécables ont été ajoutées sur les mêmes lignes. Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

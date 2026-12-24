@@ -197,7 +197,8 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables corrigées, pages affichées recontrôlées."
+   "fait": "Espaces insécables corrigées, pages affichées recontrôlées.",
+   "depuis": "Le second audit a retouché les mêmes lignes : la bonne réponse est toujours en premier (EM2-02) ; icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

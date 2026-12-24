@@ -33,7 +33,21 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le cadre s'élargit quand « départ » ou une flèche dépasse (y compris pour les trajectoires en parabole). Série 4d : quadrillage plus haut d'un carreau, nom du vecteur entier."
+  },
+  {
+   "id": "CI2-02",
+   "t": "Exercice 15 (parachute) : graphique et énoncé ne vont pas ensemble",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "Le graphique (50 m·s<sup>−1</sup> atteints, jusqu'à 50 s) correspond à environ 2 200 m de chute. L'énoncé fait chuter de 4 000 m à 1 000 m, soit 3 000 m.",
+   "prop": "Écrire « de 4 000 m à 1 800 m » dans l'application, et sur ta feuille. « Refuser » garde les données actuelles.",
+   "ou": "exercices.js, exercice 15",
+   "page": "modules/module_6.html",
+   "commit": "",
+   "avant": "",
+   "apres": "",
+   "relecture": true
   }
- ],
- "phase": "resultat"
+ ]
 };

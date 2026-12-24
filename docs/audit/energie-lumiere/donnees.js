@@ -162,7 +162,8 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables corrigées, contrôle sans reste."
+   "fait": "Espaces insécables corrigées, contrôle sans reste.",
+   "depuis": "Le second audit a retouché les mêmes lignes : chronophotographie : « départ » coupé (CI2-01) ; icône calculatrice absente de 23 applications (GE2-07) ; des calculs écrits qui ne donnent pas le résultat affiché (LU2-01) ; la bonne réponse est toujours en premier (LU2-02). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

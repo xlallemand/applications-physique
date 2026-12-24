@@ -179,7 +179,8 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables corrigées, contrôle des pages affichées."
+   "fait": "Espaces insécables corrigées, contrôle des pages affichées.",
+   "depuis": "Le second audit a retouché les mêmes lignes : icône calculatrice absente de 23 applications (GE2-07). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

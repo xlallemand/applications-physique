@@ -112,7 +112,8 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les phrases des exemples passent à la ligne ; indicateurs en bandes colorées (cours 2a et fiche 2)."
+   "fait": "Les phrases des exemples passent à la ligne ; indicateurs en bandes colorées (cours 2a et fiche 2).",
+   "depuis": "Le second audit a retouché les mêmes lignes : phrases mal construites avec les indicateurs colorés (TI2-01). Ce résultat reste valable."
   },
   {
    "id": "TI-07",
@@ -180,7 +181,8 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables corrigées dans toute l’application."
+   "fait": "Espaces insécables corrigées dans toute l’application.",
+   "depuis": "Le second audit a retouché les mêmes lignes : phrases mal construites avec les indicateurs colorés (TI2-01). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

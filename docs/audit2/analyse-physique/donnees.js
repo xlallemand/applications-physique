@@ -27,7 +27,21 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Pour un écart inférieur à 1 %, la tolérance est de 15 % de la valeur : 0 et l'erreur de facteur 10 sont refusés, avec l'indication « Multiplie par 100 »."
+  },
+  {
+   "id": "AP2-02",
+   "t": "Exercice 12 (diiode) : k arrondi à 9,0 × 10⁻⁴ au lieu de 8,95 × 10⁻⁴",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "La régression par l'origine donne k = 8,95 × 10<sup>−4</sup> L·µmol<sup>−1</sup>. Le cours, la fiche 3, le module 4 et l'exercice écrivent 9,0 × 10<sup>−4</sup>. La concentration trouvée change de 0,6 % (571 au lieu de 574 µmol·L<sup>−1</sup>).",
+   "prop": "Écrire 8,95 × 10<sup>−4</sup> partout, et sur ta feuille. « Refuser » garde 9,0 × 10<sup>−4</sup>.",
+   "ou": "exercices.js, fiche_3.html, module_3b_cours.html, module_4_questions.html",
+   "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "",
+   "apres": "",
+   "relecture": true
   }
- ],
- "phase": "resultat"
+ ]
 };

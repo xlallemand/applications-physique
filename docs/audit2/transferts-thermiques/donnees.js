@@ -50,7 +50,21 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Q<sub>B</sub> = 67,7 × 24 × 3 600 ≈ 5,8 × 10<sup>6</sup> J : flux gardé avec trois chiffres."
+  },
+  {
+   "id": "TR2-03",
+   "t": "Exercice 16 (casserole des chefs) : l'aluminium conduit moins bien que l'acier",
+   "type": "Erreur",
+   "prio": "basse",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "Avec R = 2,1 × 10<sup>−2</sup> K·W<sup>−1</sup> (manuel), le flux dans l'aluminium vaut 952 W, contre 2 000 W dans l'acier. C'est l'inverse en réalité.",
+   "prop": "Prendre R = 7,0 × 10<sup>−3</sup> K·W<sup>−1</sup> : le flux devient 2 860 W, entre l'acier et le cuivre (4 900 W). « Refuser » garde les données du manuel.",
+   "ou": "exercices.js, exercice 16",
+   "page": "modules/module_5.html",
+   "commit": "",
+   "avant": "",
+   "apres": "",
+   "relecture": true
   }
- ],
- "phase": "resultat"
+ ]
 };

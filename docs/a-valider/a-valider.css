@@ -1,0 +1,21 @@
+/* Document unique des points à valider : complète docs/audit/audit.css */
+.av { padding-bottom: 150px; }
+.av-filtres { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 14px 0; }
+.av-filtres label { display: flex; flex-direction: column; font-size: .84rem; font-weight: 700; color: var(--ink-2); gap: 3px; flex: 1 1 150px; }
+.av select, .av input[type="search"] { font: inherit; font-weight: 400; color: var(--ink); background: var(--sheet); border: 1px solid var(--ink-3); border-radius: 12px; min-height: 46px; padding: 6px 10px; width: 100%; box-sizing: border-box; }
+.av-groupe { font-size: .95rem; font-weight: 800; color: var(--ink-2); margin: 26px 0 8px; }
+.av-app { background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; margin: 8px 0; }
+.av-app > summary { display: flex; align-items: center; gap: 10px; padding: 12px 16px; min-height: 46px; box-sizing: border-box; cursor: pointer; list-style: none; font-weight: 700; }
+.av-app > summary::-webkit-details-marker { display: none; }
+.av-app > summary::before { content: '›'; font-size: 1.4rem; line-height: 1; color: var(--ink-3); transition: transform .15s; }
+.av-app[open] > summary::before { transform: rotate(90deg); }
+.av-app > summary span:first-of-type { flex: 1; }
+.av-n { font-size: .88rem; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.av-app.fini .av-n { color: var(--success-text); font-weight: 800; }
+.av-dedans { padding: 0 14px 14px; }
+.av-dedans .au-carte { background: var(--paper); }
+.av-dedans .au-carte h2 { margin-top: 4px; }
+.av-depuis { background: var(--cle-bg); border-radius: 12px; padding: 8px 12px; }
+.av-tour { background: var(--ink); color: var(--sheet); }
+.av-tour.choix { background: var(--sheet); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+@media (max-width: 520px) { .av-filtres label { flex-basis: 45%; } .av-dedans { padding: 0 8px 10px; } .av-dedans .au-carte { padding: 14px; } }

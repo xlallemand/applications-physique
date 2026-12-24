@@ -26,7 +26,8 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Quatre variantes tirées au hasard pour le rôle de l'écart-type, trois pour « ce qui change z », quatre expériences pour le tri, quatre grandeurs et quatre formes de graphique (on cherche tantôt le groupe compatible, tantôt celui qui ne l'est pas). La formule du z-score reste fixe."
+   "fait": "Quatre variantes tirées au hasard pour le rôle de l'écart-type, trois pour « ce qui change z », quatre expériences pour le tri, quatre grandeurs et quatre formes de graphique (on cherche tantôt le groupe compatible, tantôt celui qui ne l'est pas). La formule du z-score reste fixe.",
+   "depuis": "Des espaces insécables ont été ajoutées sur les mêmes lignes. Ce résultat reste valable."
   },
   {
    "id": "IN-02",

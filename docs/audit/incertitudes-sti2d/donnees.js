@@ -26,7 +26,8 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espace insécable entre le nombre et l'unité (ou le %) dans les données, les énoncés et l'outil. Contrôlé sur les pages affichées : aucune espace ordinaire restante."
+   "fait": "Espace insécable entre le nombre et l'unité (ou le %) dans les données, les énoncés et l'outil. Contrôlé sur les pages affichées : aucune espace ordinaire restante.",
+   "depuis": "Des espaces insécables ont été ajoutées sur les mêmes lignes. Ce résultat reste valable."
   },
   {
    "id": "IT-02",

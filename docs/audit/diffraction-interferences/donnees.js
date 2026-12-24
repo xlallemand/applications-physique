@@ -147,7 +147,8 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables ajoutées partout, titres du sommaire compris ; 0 manque sur les pages affichées."
+   "fait": "Espaces insécables ajoutées partout, titres du sommaire compris ; 0 manque sur les pages affichées.",
+   "depuis": "Le second audit a retouché les mêmes lignes : des calculs écrits qui ne donnent pas le résultat affiché (DI2-02) ; « Afficher la réponse » donne trop de chiffres (GE2-05). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

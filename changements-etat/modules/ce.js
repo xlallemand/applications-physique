@@ -1608,10 +1608,10 @@
     const val = dn.k ? `${fmt(dn.v / 1000)} × 10<sup>3</sup>` : fmt(dn.v);
     if (et.n === 'temp') {
       return `<p class="ph-calc">${Qn} = m × ${sym} × (T<sub>f</sub> − T<sub>i</sub>) = ${m} × ${val} × (${fmt(et.b.t)} − ${par(et.a.t)})</p>` +
-        `<p class="ph-calc">${Qn} ${aff ? '≈' : '='} <span class="c">${sci(et.Q, 3)} J</span></p>`;
+        `<p class="ph-calc">${Qn} ${aff ? '≈' : '='} <span class="c">${sci(et.Q, 3)} J</span></p>`;
     }
     const neg = et.n === 'sol' || et.n === 'liq';
-    return `<p class="ph-calc">${Qn} = m × ${neg ? `(−${sym})` : sym} = ${m} × ${neg ? `(−${val})` : val}</p><p class="ph-calc">${Qn} ${aff ? '≈' : '='} <span class="c">${sci(et.Q, 3)} J</span></p>` +
+    return `<p class="ph-calc">${Qn} = m × ${neg ? `(−${sym})` : sym} = ${m} × ${neg ? `(−${val})` : val}</p><p class="ph-calc">${Qn} ${aff ? '≈' : '='} <span class="c">${sci(et.Q, 3)} J</span></p>` +
       (neg ? `<p>Pour une ${NOMS_TRANS[et.n]}, L<sub>${NOMS_TRANS[et.n]}</sub> = −${sym} : le système cède de l'énergie.</p>` : '');
   }
   function outilFleche(zone, o, api) {

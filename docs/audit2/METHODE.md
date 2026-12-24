@@ -17,3 +17,5 @@ AUDIT=audit2 python3 docs/outils/audit/suivi.py
 - Audit complémentaire du 24/12/2026 : 24 propositions ajoutées à la suite des premières dans les mêmes rapports (`RA2-03`, `GE2-05`…), signalées dans le résumé de chaque rapport.
 - Priorités hautes et moyennes (61 propositions) appliquées le 24/12/2026, commits `a035fee..`. Rapports sans basse restante : étape `a-verifier` ; les autres restent à l'étape `choix` pour leurs basses.
 - Modifications à reporter sur les feuilles : `docs/corrections-papier-audit2.html` (Tle spé et TSTI2D).
+- Relecture ligne à ligne des 85 applications terminée le 24/12/2026 : 30 erreurs corrigées (`relecture.json`), ajoutées aux rapports comme modifications à valider ; 9 remarques ajoutées comme propositions de priorité basse.
+- **Validation : document unique** `docs/a-valider/` (audits 1 et 2 réunis). Choix collés « Audits 1 et 2 : mes choix » : suivre [docs/a-valider/METHODE.md](../a-valider/METHODE.md).

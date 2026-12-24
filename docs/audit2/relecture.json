@@ -112,7 +112,8 @@
    "fichiers": [
     "lois-newton/modules/exercices.js"
    ],
-   "n": 1
+   "n": 1,
+   "id": "LN2-01"
   },
   {
    "app": "champ-uniforme",
@@ -134,7 +135,8 @@
    "fichiers": [
     "champ-uniforme/modules/exercices.js"
    ],
-   "n": 2
+   "n": 2,
+   "id": "CU2-05"
   },
   {
    "app": "champ-uniforme",
@@ -156,7 +158,8 @@
    "fichiers": [
     "champ-uniforme/modules/exercices.js"
    ],
-   "n": 3
+   "n": 3,
+   "id": "CU2-06"
   },
   {
    "app": "champ-uniforme",
@@ -177,7 +180,8 @@
    "fichiers": [
     "champ-uniforme/modules/module_4a_cours.html"
    ],
-   "n": 4
+   "n": 4,
+   "id": "CU2-07"
   },
   {
    "app": "nomenclature",
@@ -199,7 +203,8 @@
    "fichiers": [
     "nomenclature/modules/module_2a_cours.html"
    ],
-   "n": 5
+   "n": 5,
+   "id": "NO2-01"
   },
   {
    "app": "transformations-acide-base",
@@ -221,7 +226,8 @@
    "fichiers": [
     "transformations-acide-base/modules/module_5_questions.html"
    ],
-   "n": 6
+   "n": 6,
+   "id": "AB2-03"
   },
   {
    "app": "transformations-acide-base",
@@ -253,7 +259,8 @@
    "fichiers": [
     "transformations-acide-base/modules/module_6c_cours.html"
    ],
-   "n": 7
+   "n": 7,
+   "id": "AB2-04"
   },
   {
    "app": "force-acides-bases",
@@ -275,7 +282,8 @@
    "fichiers": [
     "force-acides-bases/modules/exercices.js"
    ],
-   "n": 8
+   "n": 8,
+   "id": "FA2-03"
   },
   {
    "app": "force-acides-bases",
@@ -297,7 +305,8 @@
    "fichiers": [
     "force-acides-bases/modules/module_4a_cours.html"
    ],
-   "n": 9
+   "n": 9,
+   "id": "FA2-04"
   },
   {
    "app": "ondes-doppler",
@@ -319,7 +328,8 @@
    "fichiers": [
     "ondes-doppler/modules/exercices.js"
    ],
-   "n": 10
+   "n": 10,
+   "id": "OD2-03"
   },
   {
    "app": "ondes-doppler",
@@ -341,7 +351,8 @@
    "fichiers": [
     "ondes-doppler/modules/module_3_questions.html"
    ],
-   "n": 11
+   "n": 11,
+   "id": "OD2-04"
   },
   {
    "app": "diffraction-interferences",
@@ -363,7 +374,8 @@
    "fichiers": [
     "diffraction-interferences/modules/module_1a_cours.html"
    ],
-   "n": 12
+   "n": 12,
+   "id": "DI2-03"
   },
   {
    "app": "circuit-rc",
@@ -395,7 +407,8 @@
    "fichiers": [
     "circuit-rc/modules/exercices.js"
    ],
-   "n": 13
+   "n": 13,
+   "id": "RCC2-04"
   },
   {
    "app": "cinetique-chimique",
@@ -417,7 +430,8 @@
    "fichiers": [
     "cinetique-chimique/modules/exercices.js"
    ],
-   "n": 14
+   "n": 14,
+   "id": "CC2-04"
   },
   {
    "app": "transformations-nucleaires",
@@ -439,7 +453,8 @@
    "fichiers": [
     "transformations-nucleaires/modules/exercices.js"
    ],
-   "n": 15
+   "n": 15,
+   "id": "TN2-05"
   },
   {
    "app": "mecanique-fluides",
@@ -461,7 +476,8 @@
    "fichiers": [
     "mecanique-fluides/modules/exercices.js"
    ],
-   "n": 16
+   "n": 16,
+   "id": "MF2-03"
   },
   {
    "app": "transformations-nucleaires",
@@ -483,7 +499,8 @@
    "fichiers": [
     "transformations-nucleaires/modules/module_3c_cours.html"
    ],
-   "n": 17
+   "n": 17,
+   "id": "TN2-06"
   },
   {
    "app": "electrolyse",
@@ -505,7 +522,8 @@
    "fichiers": [
     "electrolyse/modules/module_2_questions.html"
    ],
-   "n": 18
+   "n": 18,
+   "id": "EL2-07"
   },
   {
    "app": "chromatographie",
@@ -547,7 +565,8 @@
    "fichiers": [
     "chromatographie/modules/series.js"
    ],
-   "n": 19
+   "n": 19,
+   "id": "CM2-01"
   },
   {
    "app": "energie-puissance",
@@ -569,7 +588,8 @@
    "fichiers": [
     "energie-puissance/modules/module_1_cours.html"
    ],
-   "n": 20
+   "n": 20,
+   "id": "PU2-04"
   },
   {
    "app": "piles-accumulateurs",
@@ -591,7 +611,8 @@
    "fichiers": [
     "piles-accumulateurs/modules/module_2_cours.html"
    ],
-   "n": 21
+   "n": 21,
+   "id": "PA2-01"
   },
   {
    "app": "energie-nucleaire",
@@ -824,35 +845,43 @@
  "remarques": [
   {
    "app": "energie-travail",
-   "t": "Série du module 2 : le tirage peut donner un électron accéléré sous 5 000 V (v ≈ 14 % de c) ; l'erreur du calcul classique reste d'environ 1 %."
+   "t": "Série du module 2 : le tirage peut donner un électron accéléré sous 5 000 V (v ≈ 14 % de c) ; l'erreur du calcul classique reste d'environ 1 %.",
+   "id": "ET2-03"
   },
   {
    "app": "analyse-physique",
-   "t": "Exercice 12 (diiode) : la régression par l'origine donne k = 8,95 × 10⁻⁴ L·µmol⁻¹, écrit 9,0 × 10⁻⁴ partout (cours, fiche, module 4) ; c = 571 au lieu de 574 µmol·L⁻¹. Écart de 0,6 %, laissé tel quel."
+   "t": "Exercice 12 (diiode) : la régression par l'origine donne k = 8,95 × 10⁻⁴ L·µmol⁻¹, écrit 9,0 × 10⁻⁴ partout (cours, fiche, module 4) ; c = 571 au lieu de 574 µmol·L⁻¹. Écart de 0,6 %, laissé tel quel.",
+   "id": "AP2-02"
   },
   {
    "app": "cinematique",
-   "t": "Exercice 15 (parachute) : le graphique (50 m/s atteints, jusqu'à 50 s) correspond à environ 2 200 m de chute, alors que l'énoncé fait chuter de 4 000 m à 1 000 m. Données de la feuille, laissées telles quelles."
+   "t": "Exercice 15 (parachute) : le graphique (50 m/s atteints, jusqu'à 50 s) correspond à environ 2 200 m de chute, alors que l'énoncé fait chuter de 4 000 m à 1 000 m. Données de la feuille, laissées telles quelles.",
+   "id": "CI2-02"
   },
   {
    "app": "bilan-forces",
-   "t": "Le titre du module écrit « diagramme objets-actions », alors que tous les textes écrivent « diagramme objet-action ». À toi de choisir l'écriture."
+   "t": "Le titre du module écrit « diagramme objets-actions », alors que tous les textes écrivent « diagramme objet-action ». À toi de choisir l'écriture.",
+   "id": "BF2-03"
   },
   {
    "app": "equilibre-piles",
-   "t": "La série du module 3 tire 11 questions au lieu des 10 de la charte."
+   "t": "La série du module 3 tire 11 questions au lieu des 10 de la charte.",
+   "id": "EP2-04"
   },
   {
    "app": "synthese-organique",
-   "t": "La série du module 3 tire 11 questions au lieu des 10 de la charte."
+   "t": "La série du module 3 tire 11 questions au lieu des 10 de la charte.",
+   "id": "SO2-01"
   },
   {
    "app": "transferts-thermiques",
-   "t": "Exercice 16 (casserole des chefs) : les données du manuel ne sont pas réalistes. Avec R = 2,1 × 10⁻² K/W, l'aluminium conduirait moins bien que l'acier (952 W contre 2 000 W), alors que c'est l'inverse en réalité (λ ≈ 200 contre 50 W/m/K). Le résultat de l'application est juste avec ces données ; je n'ai rien changé."
+   "t": "Exercice 16 (casserole des chefs) : les données du manuel ne sont pas réalistes. Avec R = 2,1 × 10⁻² K/W, l'aluminium conduirait moins bien que l'acier (952 W contre 2 000 W), alors que c'est l'inverse en réalité (λ ≈ 200 contre 50 W/m/K). Le résultat de l'application est juste avec ces données ; je n'ai rien changé.",
+   "id": "TR2-03"
   },
   {
    "app": "ondes-sonores",
-   "t": "Exercice de bac, question 2 : f = 1 / (2,6 × 10⁻³) est affiché ≈ 384 Hz (valeur du corrigé, obtenue avec T non arrondie) ; avec T = 2,6 ms, la calculatrice donne 385 Hz (accepté)."
+   "t": "Exercice de bac, question 2 : f = 1 / (2,6 × 10⁻³) est affiché ≈ 384 Hz (valeur du corrigé, obtenue avec T non arrondie) ; avec T = 2,6 ms, la calculatrice donne 385 Hz (accepté).",
+   "id": "SN2-05"
   }
  ]
 }

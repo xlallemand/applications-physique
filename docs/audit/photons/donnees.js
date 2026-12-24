@@ -79,7 +79,8 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté."
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté.",
+   "depuis": "Le second audit a retouché les mêmes lignes : introduction des exercices : nombre et ordre faux (PH2-05). Ce résultat reste valable."
   },
   {
    "id": "PH-05",
@@ -163,7 +164,8 @@ window.AUDIT = {
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sous 520 px, les trois cas sont l'un sous l'autre, textes de 13 px au moins. Corrigé aussi, sur tous les écrans : le premier titre affichait « ν s » au lieu de « ν &lt; ν<sub>s</sub> ». Espaces insécables ajoutées."
+   "fait": "Sous 520 px, les trois cas sont l'un sous l'autre, textes de 13 px au moins. Corrigé aussi, sur tous les écrans : le premier titre affichait « ν s » au lieu de « ν &lt; ν<sub>s</sub> ». Espaces insécables ajoutées.",
+   "depuis": "Le second audit a retouché les mêmes lignes : des calculs écrits qui ne donnent pas le résultat affiché (PH2-02). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"
