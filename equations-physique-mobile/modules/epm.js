@@ -338,8 +338,15 @@
     memo[id] = st;
     return st;
   }
-  // prérequis maîtrisés (ceux de la classe choisie seulement : CO8, proposée en 1re, n'attend pas CO7, de Terminale)
-  function prerequisOk(id, memo) { return R[id].prerequis.every(p => !permise(p) || statut(p, memo) === 'm'); }
+  // prérequis dans la classe choisie : un prérequis d'une classe suivante est remplacé par ses propres prérequis
+  // (CO8, proposée en 1re, n'attend pas CO7, de Terminale, mais CO4, CO5 et CO6)
+  function prerequisDe(id) {
+    const l = [];
+    R[id].prerequis.forEach(p => (permise(p) ? [p] : prerequisDe(p)).forEach(x => { if (l.indexOf(x) < 0) l.push(x); }));
+    return l;
+  }
+  // prérequis maîtrisés
+  function prerequisOk(id, memo) { return prerequisDe(id).every(p => statut(p, memo) === 'm'); }
   const taux = id => stats(id).taux;
   // 3 compétences prioritaires (de la classe choisie) : à travailler ou fragiles, prérequis maîtrisés
   function priorites() {
@@ -526,7 +533,7 @@
         const l = el('div', 'pm-ligne-r' + (s === 'v' ? ' pm-plus-tard' : ''), '<span class="pm-puce pm-s-' + s + '" aria-hidden="true"></span><span>' + x.titre + tagClasse(x) +
           ' <span class="pm-sr">(' + LIBS[s].toLowerCase() + ')</span></span><span class="pm-pct">' + (s === 'v' ? 'plus tard' : s === 'n' ? 'pas encore vue'
           : Math.round(taux(x.id) * 100) + ' % <small>(' + pluriel(stats(x.id).n, 'question') + ')</small>') + '</span>');
-        if (s === 'v') l.title = 'D’abord : ' + x.prerequis.filter(p => st(p) !== 'm').map(p => R[p].titre.replace(/<[^>]+>/g, '')).join(' ; ');
+        if (s === 'v') l.title = 'D’abord : ' + prerequisDe(x.id).filter(p => st(p) !== 'm').map(p => R[p].titre.replace(/<[^>]+>/g, '')).join(' ; ');
         cc.appendChild(l);
       });
       g.appendChild(cc);
