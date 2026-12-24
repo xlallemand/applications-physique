@@ -12,7 +12,10 @@
   "cinematique",
   "titrages",
   "force-acides-bases",
-  "ondes-doppler"
+  "ondes-doppler",
+  "diffraction-interferences",
+  "circuit-rc",
+  "cinetique-chimique"
  ],
  "corrections": [
   {
@@ -270,6 +273,82 @@
     "ondes-doppler/modules/module_3_questions.html"
    ],
    "n": 11
+  },
+  {
+   "app": "diffraction-interferences",
+   "t": "« Diffraction marquée ? » : un cas contredit la correction",
+   "type": "erreur",
+   "prio": "moyenne",
+   "constat": "« Onde de cuve (λ = 1 cm) et ouverture de 50 cm » est attendu « négligeable », alors que la correction dit la diffraction marquée pour un rapport a / λ de 1 à 100 (ici 50) et que « lumière 600 nm et fente de 50 µm » (rapport 83) est attendu « marquée ».",
+   "fait": "Ce cas devient « Lumière (λ = 500 nm) et hublot de 20 cm » : rapport immense, diffraction négligeable, en accord avec la correction.",
+   "ou": "Module 1, cours 1, étape 1, « Diffraction marquée ? »",
+   "page": "modules/module_1a_cours.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_1a_cours.html",
+     "Onde de cuve (λ = 1 cm) et ouverture de 50 cm",
+     "Lumière (λ = 500 nm) et hublot de 20 cm"
+    ]
+   ],
+   "fichiers": [
+    "diffraction-interferences/modules/module_1a_cours.html"
+   ],
+   "n": 12
+  },
+  {
+   "app": "circuit-rc",
+   "t": "Sujet de bac « L'airbag » : vitesse en km/h",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "La correction écrit « v = 17 × 3,6 ≈ 62 km·h⁻¹ » ; 17 × 3,6 = 61,2.",
+   "fait": "Le calcul garde un chiffre de plus : d ≈ 0,412 m, v ≈ 17,2 m·s⁻¹, puis 17,2 × 3,6 ≈ 62 km·h⁻¹.",
+   "ou": "Sujet de bac A, partie 2, question 1",
+   "page": "modules/module_4.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "'d = 1,6 × 2,50 / 9,7', `≈ ${fmt(EA.d, 2)} m`",
+     "'d = 1,6 × 2,50 / 9,7', `≈ ${fmt(EA.d, 3)} m`"
+    ],
+    [
+     "modules/exercices.js",
+     "`= ${fmt(EA.d, 2)} / (24 × 10<sup>−3</sup>)`, `≈ ${fmt(EA.v, 0)} m",
+     "`= ${fmt(EA.d, 3)} / (24 × 10<sup>−3</sup>)`, `≈ ${fmt(EA.v, 1)} m"
+    ],
+    [
+     "modules/exercices.js",
+     "`v = ${fmt(EA.v, 0)} × 3,6`",
+     "`v = ${fmt(EA.v, 1)} × 3,6`"
+    ]
+   ],
+   "fichiers": [
+    "circuit-rc/modules/exercices.js"
+   ],
+   "n": 13
+  },
+  {
+   "app": "cinetique-chimique",
+   "t": "Exercice 1 : indice sur une espèce C qui n'existe pas",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "L'indice de la réponse « mesurer le pH » dit « Ni A, ni B, ni C n'est un acide ou une base » : il n'y a pas d'espèce C dans l'équation, et ClO⁻ est une base.",
+   "fait": "« Aucun ion H⁺ ou HO⁻ dans l'équation : le pH ne permet pas de suivre la réaction. »",
+   "ou": "Exercice 1, question a, indice",
+   "page": "modules/module_4.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "Ni A, ni B, ni C n\\'est un acide ou une base : le pH ne renseigne pas.",
+     "Aucun ion H<sup>+</sup> ou HO<sup>−</sup> dans l\\'équation : le pH ne permet pas de suivre la réaction."
+    ]
+   ],
+   "fichiers": [
+    "cinetique-chimique/modules/exercices.js"
+   ],
+   "n": 14
   }
  ],
  "remarques": [
