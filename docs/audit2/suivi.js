@@ -3,7 +3,7 @@ window.SUIVI = {
  "serie": "audit2",
  "titre": "Suivi du second audit",
  "branche": "TSpe",
- "maj": "23/12/2026",
+ "maj": "24/12/2026",
  "lot": 3,
  "apps": [
   {
@@ -29,7 +29,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "CU2",
-   "note": "3 propositions, dont 1 de priorité haute"
+   "note": "Premier tour : 1 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "energie-travail",
@@ -37,7 +37,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "ET2",
-   "note": "2 propositions, dont 1 de priorité haute"
+   "note": "Premier tour : 1 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "satellites-planetes",
@@ -79,7 +79,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "AB2",
-   "note": "2 propositions, dont 1 de priorité haute"
+   "note": "Premier tour : 1 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "cinematique",
@@ -175,7 +175,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "MF2",
-   "note": "2 propositions, dont 1 de priorité haute"
+   "note": "Premier tour : 1 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "synthese-organique",
@@ -200,7 +200,7 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "EL2",
-   "note": "6 propositions, dont 1 de priorité haute"
+   "note": "Premier tour : 1 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "lewis",
@@ -527,7 +527,7 @@ window.SUIVI = {
    "groupe": "Terminale STI2D",
    "etape": "choix",
    "prefixe": "SN2",
-   "note": "2 propositions, dont 1 de priorité haute"
+   "note": "Premier tour : 1 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "ondes-electromagnetiques",
@@ -729,7 +729,7 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "choix",
    "prefixe": "IP2",
-   "note": "2 propositions, dont 1 de priorité haute"
+   "note": "Premier tour : 1 validées, 0 à modifier, 0 refusées"
   },
   {
    "dossier": "incertitudes-2de",

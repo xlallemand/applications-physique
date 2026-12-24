@@ -26,7 +26,9 @@ window.AUDIT = {
    "page": "modules/module_7.html",
    "commit": "",
    "avant": "captures/01.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "AB2-02",
