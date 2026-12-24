@@ -39,7 +39,7 @@ const DONNEE = `<p class="ph-donnees">Donnée : c<sub>eau</sub> = 4 180 ${UC}
 function qRelation() {
   return { theme: 'La bonne relation', enonce: '<p>On veut calculer l\'énergie thermique Q reçue par une masse m d\'eau qui passe de T<sub>i</sub> à T<sub>f</sub>.</p>',
     parties: [fq.choix('Quelle relation utilises-tu ?', [o('ok', `Q = m × c × (${Tf} − ${Ti})`), o('tf', `Q = m × c × ${Tf}`), o('div', `Q = c × (${Tf} − ${Ti}) / m`), o('som', `Q = m × c × (${Tf} + ${Ti})`)], 'ok',
-      { melanger: false, colonne: true, indices: { tf: 'C\'est l\'<b>écart</b> de température qui compte, pas la température finale.', div: 'Plus il y a d\'eau, plus il faut d\'énergie : Q est proportionnelle à m (on multiplie).', som: 'C\'est la <b>différence</b> T<sub>f</sub> − T<sub>i</sub>.' },
+      { colonne: true, indices: { tf: 'C\'est l\'<b>écart</b> de température qui compte, pas la température finale.', div: 'Plus il y a d\'eau, plus il faut d\'énergie : Q est proportionnelle à m (on multiplie).', som: 'C\'est la <b>différence</b> T<sub>f</sub> − T<sub>i</sub>.' },
         solution: `<p>Q = m × c × (${Tf} − ${Ti}), avec Q en J, m en kg et c en ${UC}.</p>` })] };
 }
 
