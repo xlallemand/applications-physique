@@ -642,6 +642,9 @@ button.bg-slate-700:disabled { background: var(--line-strong); color: #fff; }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='2' width='16' height='20' rx='2.5' fill='none' stroke='black' stroke-width='2'/%3E%3Crect x='7' y='5' width='10' height='4' rx='.8'/%3E%3Ccircle cx='8.5' cy='13' r='1.25'/%3E%3Ccircle cx='12' cy='13' r='1.25'/%3E%3Ccircle cx='15.5' cy='13' r='1.25'/%3E%3Ccircle cx='8.5' cy='17.2' r='1.25'/%3E%3Ccircle cx='12' cy='17.2' r='1.25'/%3E%3Ccircle cx='15.5' cy='17.2' r='1.25'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
+/* case de l'exposant (× 10ⁿ), relevée de 16 px : place gardée au-dessus, pour qu'elle ne morde pas sur le texte de la question */
+.ph-valeur:has(.ph-exposant), .crs-valeur:has(.crs-exposant) { margin-top: 18px; }
+
 /* ---------- Impression (fiches récapitulatives, cours) ----------
    Ni bandeau, ni sommaire, ni boutons ; une figure, une formule ou un tableau n'est jamais coupé entre deux pages.
    Les cartes de révision gardent leur propre mise en page (assets/revisions.css, html.rev-imprimer). */
