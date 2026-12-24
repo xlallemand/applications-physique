@@ -139,7 +139,7 @@
       parties: [
         scient('1. Calcule la constante radioactive λ du césium 137 (en an<sup>−1</sup>).', 'λ =', E6.l, 'an<sup>−1</sup>',
           demo([`N(${T12}) = N<sub>0</sub>/2 = N<sub>0</sub> e<sup>−λ${T12}</sup>`, `⟺ −λ ${T12} = ln(1/2)`, `⟺ λ = ${fr('ln 2', T12)} = ${fr('ln 2', '30')}`, '≈ 2,3 × 10<sup>−2</sup> an<sup>−1</sup>', '> pas la peine de passer en s (voir question 2).'])),
-        scient('2. Nombre de noyaux restants au bout de 100 ans :', 'N =', E6.N100, 'noyaux', demo([`N = N<sub>0</sub> ${ex('−λt')}`, '= 10<sup>18</sup> × e<sup>−2,3 × 10<sup>−2</sup> × 100</sup>', '≈ 9,9 × 10<sup>16</sup> noyaux'])),
+        scient('2. Nombre de noyaux restants au bout de 100 ans :', 'N =', E6.N100, 'noyaux', demo([`N = N<sub>0</sub> ${ex('−λt')}`, '= 10<sup>18</sup> × e<sup>−(ln 2 / 30) × 100</sup>', '≈ 9,9 × 10<sup>16</sup> noyaux'])),
         scient('2. (suite) Au bout de 1 000 ans :', 'N =', E6.N1000, 'noyaux', demo(['N = 10<sup>18</sup> × e<sup>−(ln 2 / 30) × 1 000</sup>', '≈ 9,2 × 10<sup>7</sup> noyaux']),
           { diag: v => (TN.proche(v, 1e18 * Math.exp(-.023 * 1000), .03) ? 'Avec λ arrondi à 2,3 × 10<sup>−2</sup>, l\'erreur est multipliée par 1 000 : garde λ = ln 2 / 30 en mémoire.' : 'N = N<sub>0</sub>e<sup>−λt</sup>.') }),
       ] },
