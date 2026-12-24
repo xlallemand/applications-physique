@@ -111,7 +111,7 @@ const G4 = [
     const f = hasard([100, 200, 250, 500]), T = 1000 / f, n = hasard([2, 3]);
     return { theme: 'Ajouter un harmonique', enonce: `<p>On ajoute un harmonique de rang ${n} à une sinusoïde de fréquence ${f} Hz (période ${fmt(T)} ms).</p>`,
       parties: [fq.choix('Que devient la période du signal obtenu ?', [o('ok', `Elle reste égale à ${fmt(T)} ms`), o('div', `Elle devient ${fmt(+(T / n).toFixed(3))} ms`), o('mul', `Elle devient ${fmt(T * n)} ms`)], 'ok',
-        { melanger: false, indices: { div: `${fmt(+(T / n).toFixed(3))} ms est la période de l'harmonique seul. Le motif complet se répète toujours toutes les ${fmt(T)} ms.`, mul: 'La période ne s\'allonge pas : l\'harmonique se répète exactement plusieurs fois dans une période du fondamental.' },
+        { indices: { div: `${fmt(+(T / n).toFixed(3))} ms est la période de l'harmonique seul. Le motif complet se répète toujours toutes les ${fmt(T)} ms.`, mul: 'La période ne s\'allonge pas : l\'harmonique se répète exactement plusieurs fois dans une période du fondamental.' },
           solution: '<p>La forme change, mais la période reste celle du fondamental : la fréquence du signal est f<sub>1</sub>.</p>' })] };
   },
   function ajoutA0() {
