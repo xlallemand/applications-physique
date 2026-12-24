@@ -44,7 +44,7 @@
     s += `<line x1="130" y1="70" x2="130" y2="170" stroke="${ENCRE3}" stroke-dasharray="4 4"/><line x1="280" y1="150" x2="280" y2="170" stroke="${ENCRE3}" stroke-dasharray="4 4"/>`;
     s += fl(130, 176, 280, 176, COUL.dist, { double: true, ep: 1.8, lt: 8 }) + txt(205, 172, 'τ', { a: 'middle', t: 15, g: 800, c: COUL.dist });
     s += txt(130, 92, 't<tspan dy="3" font-size="9">M</tspan>', { a: 'middle', t: 12, c: ENCRE2 });
-    return svg(W, H, s, `La perturbation arrive en M, puis en M′ un temps τ plus tard${NB}: c’est le retard.`, 'od-fig-moyenne');
+    return svg(W + 40, H, `<g transform="translate(40,0)">${s}</g>`, `La perturbation arrive en M, puis en M′ un temps τ plus tard${NB}: c’est le retard.`, 'od-fig-moyenne');
   }
 
   /* ---------- Écran d'oscilloscope ---------- */
@@ -277,7 +277,7 @@
     const e = petit(), W = e ? 306 : 460, L0 = 400, L1 = 700, x = e ? 14 : 30, w = e ? 278 : 400, h = 30, tt = e ? 13 : 11;
     let s = '';
     let y = 18;
-    if (o.ref) { s += txt(x, y - 4, 'Spectre de référence (hydrogène au laboratoire)', { t: tt, c: ENCRE }) + bandeSpectre(x, y, w, h, RAIES_H, L0, L1); y += h + 26; }
+    if (o.ref) { s += txt(x, y - 4, 'Hydrogène au laboratoire', { t: tt, c: ENCRE }) + bandeSpectre(x, y, w, h, RAIES_H, L0, L1); y += h + 26; }
     s += txt(x, y - 4, 'Spectre de l’astre', { t: tt, c: ENCRE }) + bandeSpectre(x, y, w, h, RAIES_H.map(l => l * o.k), L0, L1);
     y += h;
     for (let l = L0; l <= L1; l += 50) s += `<line x1="${f1(x + (l - L0) / (L1 - L0) * w)}" y1="${y}" x2="${f1(x + (l - L0) / (L1 - L0) * w)}" y2="${y + 5}" stroke="${ENCRE2}"/>` + txt(x + (l - L0) / (L1 - L0) * w, y + 17, l === L1 ? '700 nm' : e && l === 650 ? '' : String(l), { a: l === L1 ? 'end' : 'middle', t: e ? 12.5 : 10 });
