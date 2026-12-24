@@ -399,6 +399,7 @@
 
     /* ----- toucher ailleurs : la saisie se valide d'elle-même ----- */
     function surPointeur(e) {
+      bloquerClic = false;    // nouvel appui : l'appui d'avant n'a pas donné de clic (défilement), rien à bloquer
       if (!saisie) return;
       const t = e.target;
       if (!t.closest || t.closest('.sim-saisie')) return;
