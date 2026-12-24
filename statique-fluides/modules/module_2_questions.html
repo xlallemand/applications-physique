@@ -33,7 +33,7 @@ const pr = (a, b) => proche(a, b, .02);
 const CAS_ABS = [['l\'air d\'un pneu de voiture', 3.2], ['l\'eau d\'une canalisation', 4.5], ['l\'air d\'une bouteille de plongée', 201], ['l\'eau d\'un circuit de chauffage', 2.5], ['l\'air d\'un ballon de basket', 1.6], ['le gaz d\'une bonbonne', 8]];
 function qVersRel(qui, Pa) {
   const r = +(Pa - 1).toFixed(2);
-  return { theme: 'Absolue → relative', enonce: `<p>La pression absolue de ${qui} vaut ${fmt(Pa)} bar.</p>`,
+  return { theme: 'Absolue → relative', enonce: `<p>La pression absolue ${`de ${qui}`.replace('de le ', 'du ')} vaut ${fmt(Pa)} bar.</p>`,
     parties: [fq.nombre('Quelle pression relative indique un manomètre ?', 'P<sub>rel</sub> =', r, 'bar', { signe: false, tol: .05,
       diag: v => (pr(v, Pa + 1) ? 'P<sub>rel</sub> = P<sub>abs</sub> − P<sub>atm</sub> : on <b>retire</b> 1 bar.' : pr(v, Pa) ? 'C\'est la pression absolue : le manomètre indique l\'écart avec P<sub>atm</sub>.' : 'P<sub>rel</sub> = P<sub>abs</sub> − P<sub>atm</sub>, avec P<sub>atm</sub> = 1,0 bar.'),
       solution: calc(`P<sub>rel</sub> = P<sub>abs</sub> − P<sub>atm</sub> = ${fmt(Pa)} − 1,0 = ${c(fmt(r) + ' bar')}`) })] };

@@ -798,7 +798,7 @@
       s += rv(o, 160, yS - 3, 212, 70) + rv(o, 160, yB - 2, 192, Math.min(yB, 260));
       if (o.h !== false) s += coteV(420, yS, yB, o.h || 'h', { de1: 405, de2: yB === yF ? 405 : 160, droite: true, cache: o.cartH });
       return { W, H, svg: s, carts: { A: [214, 4], B: [192, yB === yF ? 196 : Math.max(150, Math.min(220, yB - 50))], h: [432, Math.round((yS + yB) / 2 - 22)] },
-        aria: `${o.nomLiquide ? 'Bassin rempli de ' + o.nomLiquide : 'Piscine'} : point A à la surface libre, point B ${yB === yF ? 'au fond' : 'sous la surface'}, hauteur h entre les deux` };
+        aria: `${o.nomLiquide ? 'Bassin rempli ' + (/^[aeéiouh]/i.test(o.nomLiquide) ? 'd\'' : 'de ') + o.nomLiquide : 'Piscine'} : point A à la surface libre, point B ${yB === yF ? 'au fond' : 'sous la surface'}, hauteur h entre les deux` };
     },
     // Réservoir avec deux liquides : S surface libre, I interface, F fond ; o.etape 1 (S–I) ou 2 (I–F)
     reservoir(o) {
