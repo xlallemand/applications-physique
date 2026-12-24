@@ -779,11 +779,12 @@
     return `<g class="${cls || 'el-f'}"><line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(bx + c)}" y2="${f1(by + s)}"/>` +
       `<path d="M${f1(x2)},${f1(y2)} L${f1(bx - l * s)},${f1(by + l * c)} L${f1(bx + l * s)},${f1(by - l * c)} Z"/></g>`;
   }
-  // onde (photon) : ligne ondulée de (x1, y) à (x2, y) terminée par une pointe, couleur en attribut
+  // onde (photon) : ligne ondulée de (x1, y) à (x2, y) terminée par une pointe, couleur en attribut ;
+  // l'ondulation s'amortit sur la fin du trait, qui arrive dans l'axe de la pointe
   function onde(x1, x2, y, couleur, cls) {
     let d = '';
     const n = 48, L = x2 - 10 - x1;
-    for (let k = 0; k <= n; k++) { const t = k / n; d += (k ? 'L' : 'M') + f1(x1 + t * L) + ',' + f1(y + 6 * Math.sin(t * Math.PI * 2 * 3.5)); }
+    for (let k = 0; k <= n; k++) { const t = k / n; d += (k ? 'L' : 'M') + f1(x1 + t * L) + ',' + f1(y + 6 * Math.min(1, (1 - t) / .22) ** 2 * Math.sin(t * Math.PI * 2 * 3.5)); }
     return `<g class="${cls || 'el-onde'}"><path d="${d}" fill="none" stroke="${couleur}" stroke-width="2.6" stroke-linecap="round"/>` +
       `<path d="M${f1(x2)},${f1(y)} L${f1(x2 - 11)},${f1(y - 5.5)} L${f1(x2 - 11)},${f1(y + 5.5)} Z" fill="${couleur}"/></g>`;
   }
