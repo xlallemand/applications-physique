@@ -484,7 +484,7 @@
     const memo = {}, st = id => statut(id, memo);
     const nb = suivi.notes.length;
     const ctx = document.querySelector('#entete .er-contexte');
-    if (ctx) ctx.innerHTML = nb ? 'Calculé sur tes <b>' + pluriel(nb, 'séance') + '</b> et ta Découverte (les 10 dernières questions de chaque compétence). Une compétence se débloque quand ses prérequis sont maîtrisés.'
+    if (ctx) ctx.innerHTML = nb ? 'Calculé sur tes <b>' + pluriel(nb, 'séance') + '</b> (les 10 dernières questions de chaque compétence). Une compétence se débloque quand ses prérequis sont maîtrisés.'
       : 'Fais la Découverte puis tes premières séances : chaque question est rangée avec sa compétence. Une compétence se débloque quand ses prérequis sont maîtrisés.';
     zone.innerHTML = '';
     // priorités
