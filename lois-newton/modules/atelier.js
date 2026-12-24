@@ -29,17 +29,18 @@
 
   // forces : [nom, indice, coordonnées (carreaux = N)] ; m en kg (s11 et s12 ont remplacé s3 et s9 :
   // quatre forces horizontales ou verticales, dont deux qui se compensent)
+  // quand le poids est une des forces, la masse vaut P / g avec g ≈ 10 N·kg⁻¹ (P = 4 N : m = 0,40 kg)
   const SITUATIONS = [
     { id: 's1', titre: 'Deux forces perpendiculaires', m: 1, mTxt: '1,0 kg', forces: [['F', '1', [3, 0]], ['F', '2', [0, 2]]] },
     { id: 's2', titre: 'Trois forces', m: 2, mTxt: '2,0 kg', forces: [['F', '1', [4, 0]], ['F', '2', [-2, 0]], ['F', '3', [0, 2]]] },
     { id: 's11', titre: 'Quatre forces, dont deux qui se compensent', m: 2, mTxt: '2,0 kg', forces: [['F', '1', [0, 3]], ['F', '2', [5, 0]], ['F', '3', [0, -3]], ['F', '4', [-1, 0]]] },
-    { id: 's4', titre: 'Caisse tirée sur le sol, avec frottements', m: 2, mTxt: '2,0 kg', forces: [['P', '', [0, -4]], ['R', 'N', [0, 4]], ['F', '', [4, 0]], ['f', '', [-2, 0]]] },
+    { id: 's4', titre: 'Petite caisse tirée sur le sol, avec frottements', m: .4, mTxt: '0,40 kg', forces: [['P', '', [0, -4]], ['R', 'N', [0, 4]], ['F', '', [4, 0]], ['f', '', [-2, 0]]] },
     { id: 's5', titre: 'Deux forces obliques', m: 1, mTxt: '1,0 kg', forces: [['F', '1', [2, 3]], ['F', '2', [-4, 1]]] },
     { id: 's6', titre: 'Des forces qui se compensent', m: 4, mTxt: '4,0 kg', forces: [['F', '1', [4, 4]], ['F', '2', [0, -4]], ['F', '3', [-4, 0]]] },
-    { id: 's7', titre: 'Chute avec les frottements de l\'air', m: 1, mTxt: '1,0 kg', forces: [['P', '', [0, -5]], ['f', '', [0, 2]]] },
-    { id: 's8', titre: 'Luge tirée par une corde inclinée', m: 1, mTxt: '1,0 kg', forces: [['P', '', [0, -4]], ['R', 'N', [0, 2]], ['T', '', [4, 2]], ['f', '', [-2, 0]]] },
+    { id: 's7', titre: 'Chute avec les frottements de l\'air', m: .5, mTxt: '0,50 kg', forces: [['P', '', [0, -5]], ['f', '', [0, 2]]] },
+    { id: 's8', titre: 'Petite luge tirée par une corde inclinée', m: .4, mTxt: '0,40 kg', forces: [['P', '', [0, -4]], ['R', 'N', [0, 2]], ['T', '', [4, 2]], ['f', '', [-2, 0]]] },
     { id: 's12', titre: 'Quatre forces sur un système léger', m: .5, mTxt: '0,50 kg', forces: [['F', '1', [2, 0]], ['F', '2', [0, -5]], ['F', '3', [-2, 0]], ['F', '4', [0, 2]]] },
-    { id: 's10', titre: 'Fusée au décollage', m: 2, mTxt: '2,0 kg', forces: [['P', '', [0, -2]], ['F', '', [0, 6]]] },
+    { id: 's10', titre: 'Petite fusée au décollage', m: .2, mTxt: '0,20 kg', forces: [['P', '', [0, -2]], ['F', '', [0, 6]]] },
   ];
   const COULS = { P: BF.COUL.P, R: BF.COUL.RN, f: BF.COUL.f };
   const QUAD = ['#d9480f', '#1971c2', '#5c940d', '#862e9c'];
