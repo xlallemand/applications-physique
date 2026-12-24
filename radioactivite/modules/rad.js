@@ -952,7 +952,8 @@
     const tc = tPour(def, cible);
     const rep = Object.assign({ label: mode === 'demi' ? 't<sub>1/2</sub> =' : 't =', unite: '', facteur: 1 }, def.rep);
     const yNom = mode === 'demi' ? `${sym}<tspan dy="4" font-size="10">0</tspan><tspan dy="-4">/2</tspan>` : `${sym}`;
-    const st = { phase: 1, y: def.y.max * .85, t: def.x.min || 0, drag: null };
+    const departT = def.x.min || 0;   // date de départ du point
+    const st = { phase: 1, y: def.y.max * .85, t: departT, drag: null };
     st.y = Math.round(st.y / def.y.fin) * def.y.fin;
     const box = el('div', 'rad-lect');
     box.innerHTML = `<p class="rad-lect-consigne"></p><div class="rad-lect-fig"></div>
@@ -1078,6 +1079,8 @@
         secouer(figz);
         return;
       }
+      // point jamais déplacé (second appui sur « Valider » compris) : simple rappel, sans erreur comptée
+      if (st.t === departT) { api.message('Fais d\'abord glisser le point jusqu\'à la courbe (ou utilise les flèches ◀ ▶).'); return; }
       if (Math.abs(st.t - tc) <= def.x.fin * .75) { st.phase = 3; st.t = tc; api.effacer(); etape(); return; }
       api.erreur(st.t < tc ? 'Le point n\'est pas encore sur la courbe : continue vers la droite.' : 'Tu as dépassé la courbe : reviens vers la gauche.');
       secouer(figz);
