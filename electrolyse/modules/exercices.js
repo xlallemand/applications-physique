@@ -328,7 +328,7 @@
         ${donnees(['Masse volumique de l\'or : ρ(Au) = 19,3 g·cm<sup>−3</sup>', 'Masse molaire de l\'or : M(Au) = 197,0 g·mol<sup>−1</sup>', 'Couple redox de l\'or : Au<sup>3+</sup>(aq)/Au(s)', FTXT])}`,
       parties: () => [
         complexe({ q: '<b>Problème.</b> En supposant que l\'or se dépose sur l\'anneau de manière uniforme, détermine le temps nécessaire pour que le bijoutier obtienne une bague qui respecte la réglementation permettant de la qualifier en « vermeil ».',
-          label: 'Δt =', unite: 's', valeur: E10.dt, rel: .05, affiche: sci(E10.dt, 2),
+          label: 'Δt =', unite: 's', valeur: E10.dt, rel: .05, affiche: cs(E10.dt, 2),
           diag: v => (proche(v, E10.dt / 3, .05) ? 'Coefficient des électrons oublié : Au<sup>3+</sup> + 3 e<sup>−</sup> = Au.' : proche(v, E10.dt / 2, .06) ? 'L\'épaisseur de 5 µm s\'ajoute de chaque côté : a et b augmentent de 2 × 5 µm.' : proche(v, E10.dt * 1000, .06) || proche(v, E10.dt / 1000, .06) ? 'Attention aux unités de volume : 1 mm³ = 10<sup>−3</sup> cm³.' : ''),
           reflexe: 'calculer le volume d\'or à déposer (volume final, avec a et b augmentés de 2 × 5 µm, moins le volume initial), puis la masse d\'or (ρ × V), la quantité d\'or (m / M), la quantité d\'électrons (demi-équation) et enfin Δt = n(e<sup>−</sup>) × F / I.',
           correction: demo([`V<sub>Au</sub> = ${fr('π<sup>2</sup> D (a + 10 × 10<sup>−3</sup>)(b + 10 × 10<sup>−3</sup>)', '4')} − ${fr('π<sup>2</sup> D a b', '4')}`, `= ${fr('π<sup>2</sup> × 17,5', '4')} × [2,51 × 1,31 − 2,50 × 1,30]`, `≈ ${fmt(E10.V, 2)} mm<sup>3</sup>`, `≈ ${sci(E10.V * 1e-3, 3)} cm<sup>3</sup>`,
