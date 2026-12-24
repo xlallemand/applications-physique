@@ -269,7 +269,7 @@ html.cn-tiroir-ouvert { overflow: hidden; }
 .cn-lettre { font-weight: 800; color: var(--accent-ink); }
 .cn-apres { font-weight: 600; }
 .cn-valider { margin-top: 10px; padding: 9px 18px; font-size: .92rem; }
-.cn-valider[hidden] { display: none; }
+.cn-valider[hidden], .cn-valider:disabled, .cn-partie-ok .cn-valider, .cn-partie-ko .cn-valider { display: none; }   /* partie finie : plus rien à valider */
 .cn-reponse:empty { display: none; }
 .cn-juste { margin: 8px 0 0 !important; font-weight: 800; color: var(--success-text); }
 .cn-ecran {
