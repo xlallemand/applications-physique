@@ -78,10 +78,11 @@ function tauRC() {
   const [Rv, Ru, Cv, Cu] = hasard([[4.7, 'kΩ', 220, 'µF'], [1.0, 'MΩ', 22, 'µF'], [330, 'Ω', 1.0, 'mF'], [10, 'kΩ', 47, 'nF']]);
   const R = Rv * { 'Ω': 1, 'kΩ': 1e3, 'MΩ': 1e6 }[Ru], C = Cv * { 'mF': 1e-3, 'µF': 1e-6, 'nF': 1e-9 }[Cu], tau = R * C;
   const p = v => ({ 'kΩ': '10<sup>3</sup>', 'MΩ': '10<sup>6</sup>', 'mF': '10<sup>−3</sup>', 'µF': '10<sup>−6</sup>', 'nF': '10<sup>−9</sup>' }[v]);
+  const ms = fmt(+(tau * 1e3).toPrecision(2));   // même arrondi dans la case et dans la correction
   return { theme: 'τ = RC', enonce: `<p>R = ${fmt(Rv)} ${Ru} ; C = ${fmt(Cv)} ${Cu}.</p>`,
-    parties: [nb('Calcule le temps caractéristique τ, en millisecondes.', 'τ =', tau * 1e3, 'ms', {
+    parties: [nb('Calcule le temps caractéristique τ, en millisecondes (2 chiffres significatifs).', 'τ =', tau * 1e3, 'ms', { affiche: ms,
       diag: v => (proche(v, tau, .02) ? 'Donne τ en ms (1 s = 1 000 ms).' : proche(v, Rv * Cv, .02) ? 'Convertis R en Ω et C en F.' : 'τ = RC, R en Ω, C en F.'),
-      solution: demo(['τ = RC', `= ${fmt(Rv)}${p(Ru) ? ' × ' + p(Ru) : ''} × ${fmt(Cv)} × ${p(Cu)}`, `≈ ${cs(tau, 2)} s`, `= ${fmt(+(tau * 1e3).toPrecision(3))} ms`]) })] };
+      solution: demo(['τ = RC', `= ${fmt(Rv)}${p(Ru) ? ' × ' + p(Ru) : ''} × ${fmt(Cv)} × ${p(Cu)}`, `≈ ${cs(tau, 2)} s`, `= ${ms} ms`]) })] };
 }
 // courbe u_C(t), t en ms ; o : { charge, E, tau, tangente }
 function courbe(o) {
