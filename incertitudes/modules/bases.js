@@ -53,10 +53,14 @@
   function dessinerBarre(o, W, etat) {
     const L = o.lignes || [{ x: o.x, u: o.u, nom: '' }], R = o.refs || (o.ref != null ? [{ v: o.ref, nom: o.nomRef || `${o.nom}<sub>ref</sub>` }] : []);
     const A = o.min != null ? o : axe(L, R.map(r => r.v), o.k || 2), pct = o.pct !== false && !etat, noms = L.some(l => l.nom);
-    const h = (pct ? 84 : 62) + (noms ? 22 : 0), haut = (R.length ? 30 : 6) + (noms ? 32 : 18), base = haut + L.length * h - (pct ? 0 : 6) + 12, H = base + 28;
+    // noms des valeurs de référence : un second étage si deux noms voisins se touchent
+    const N = R.map(r => { const d = sans(r.nom).length * 4 + 4, X0 = 26 + (r.v - A.min) / (A.max - A.min) * (W - 52); return { r, d, x: Math.min(Math.max(X0, d), W - d), bas: false }; }).sort((p, q) => p.x - q.x);
+    N.forEach((n, i) => { const p = N[i - 1]; n.bas = !!p && !p.bas && n.x - n.d < p.x + p.d; });
+    const etage = N.some(n => n.bas) ? 18 : 0;
+    const h = (pct ? 84 : 62) + (noms ? 22 : 0), haut = (R.length ? 30 : 6) + etage + (noms ? 32 : 18), base = haut + L.length * h - (pct ? 0 : 6) + 12, H = base + 28;
     const ax = dessinerAxe(A, o, W, base, 26), X = ax.X;
     let c = ax.c;
-    R.forEach(r => { c += `<line x1="${f1(X(r.v))}" y1="24" x2="${f1(X(r.v))}" y2="${base}" stroke="${COUL.ref}" stroke-width="2.5" stroke-dasharray="6 4"/>`; });
+    N.forEach(({ r, bas }) => { c += `<line x1="${f1(X(r.v))}" y1="${bas ? 24 + etage : 24}" x2="${f1(X(r.v))}" y2="${base}" stroke="${COUL.ref}" stroke-width="2.5" stroke-dasharray="6 4"/>`; });
     L.forEach((l, i) => {
       const y = haut + i * h, bg = etat ? etat.g : l.x - 2 * l.u, bd = etat ? etat.d : l.x + 2 * l.u, a = X(bg), b = X(bd), xc = X(l.x), nu = svgTxt(`2\u00a0u(${l.gr || o.nom})`, 13), lu = sans(l.gr || o.nom).length * 8 + 36;
       c += `<rect x="${f1(a)}" y="${y - 10}" width="${f1(b - a)}" height="20" fill="${COUL.bande}" fill-opacity=".65"/><path d="M${f1(a)},${y - 10} V${y + 10} M${f1(b)},${y - 10} V${y + 10} M${f1(a)},${y} H${f1(b)}" stroke="${COUL.x}" stroke-width="2.2" fill="none"/><circle cx="${f1(xc)}" cy="${y}" r="5" fill="${COUL.x}"/>`;
@@ -72,8 +76,7 @@
         c += fl(a, yp, b, yp, COUL.x, { double: true, ep: 2, lt: 9 }) + halo(Math.min(Math.max(xc, lt / 2 + 4), W - lt / 2 - 4), yp + 16, t, { t: 13, g: 800, c: COUL.x, a: 'middle' });
       }
     });
-    // noms des valeurs de référence, sur deux étages s'ils sont proches
-    R.forEach((r, i) => { const x = Math.min(Math.max(X(r.v), sans(r.nom).length * 4 + 4), W - sans(r.nom).length * 4 - 4); c += halo(x, 17, svgTxt(r.nom, 14), { t: 14, g: 800, c: COUL.ref, a: 'middle' }); });
+    N.forEach(({ r, x, bas }) => { c += halo(x, bas ? 17 + etage : 17, svgTxt(r.nom, 14), { t: 14, g: 800, c: COUL.ref, a: 'middle' }); });
     return { c, H, X, A, yLigne: haut };
   }
   const ariaBarre = o => `${(o.lignes || [{ x: o.x, u: o.u, nom: '' }]).map(l => `${sans(l.nom || 'Mesure')} : ${fmt(l.x)}, barre de ${fmt(net(l.x - 2 * l.u))} à ${fmt(net(l.x + 2 * l.u))}`).join(' ; ')}${o.ref != null ? `. Valeur de référence : ${fmt(o.ref)}` : ''}${o.pct === false ? '' : `. La barre a ${CHANCES} de contenir la vraie valeur`}`;
