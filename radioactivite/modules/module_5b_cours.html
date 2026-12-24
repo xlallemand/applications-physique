@@ -91,7 +91,7 @@ function etape1(c) {
     </div>
     ${exemple(`<p class="crs-calc">e<sup>x</sup> = 0,50 &nbsp;donne&nbsp; x = ln(0,50) ≈ <span class="c">${M}0,693</span></p>`)}`);
   c.aToi(carte, [
-    { parties: [{ type: 'choix', q: 'Quelle fonction annule e<sup>x</sup> ?', melanger: false,
+    { parties: [{ type: 'choix', q: 'Quelle fonction annule e<sup>x</sup> ?',
       options: [o('ln', 'ln'), o('log', 'log'), o('exp', 'e<sup>x</sup>'), o('p10', '10<sup>x</sup>')], bonne: 'ln',
       indices: { log: 'log annule 10<sup>x</sup> (pH). Pour e<sup>x</sup>, c\'est le logarithme népérien.', exp: 'Appliquer e<sup>x</sup> à une exponentielle ne l\'annule pas : il faut sa fonction réciproque.', p10: '10<sup>x</sup> annule log, pas e<sup>x</sup>.' },
       solution: 'ln, le logarithme népérien : ln(e<sup>a</sup>) = a.' }] },

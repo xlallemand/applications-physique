@@ -59,7 +59,7 @@ function etape1(c) {
         diag: v => (v === 6 ? 'Le positron a Z = +1 : 1 + 7.' : v === 7 ? 'N\'oublie pas le Z du positron, +1.' : 'Additionne les nombres du bas : 1 + 7.'),
         solution: '1 + 7 = 8 : c\'est le Z de l\'oxygène. Z est conservé.' }] },
     { titre: 'Une équation juste ?', enonce: `<p class="crs-calc rad-lisible">${equation([n(60, 27)], [n(60, 28), n(0, 1, 'e')])}</p>`, parties: [
-      { type: 'choix', q: 'Cette équation est-elle juste ?', melanger: false, colonne: true,
+      { type: 'choix', q: 'Cette équation est-elle juste ?', colonne: true,
         options: [o('z', 'Non : Z n\'est pas conservé'), o('a', 'Non : A n\'est pas conservé'), o('ok', 'Oui, elle est juste')], bonne: 'z',
         indices: { a: 'A : 60 = 60 + 0, A est bien conservé. Vérifie Z.', ok: 'Vérifie Z : 28 + 1 = 29, mais 27 à gauche.' },
         solution: 'A : 60 = 60 + 0, conservé ; Z : 27 ≠ 28 + 1 = 29, pas conservé. Le cobalt 60 émet en fait un électron : Z = 28 − 1 = 27.' }] },
@@ -106,7 +106,7 @@ function etape3(c) {
       options: [o('onde', 'une onde électromagnétique'), o('he', 'un noyau d\'hélium'), o('e', 'un électron')], bonne: 'onde',
       indices: { he: 'Le noyau d\'hélium est la particule α (alpha).', e: 'L\'électron est la particule β<sup>−</sup> (bêta moins).' },
       solution: 'Une onde électromagnétique, de très grande énergie, qui accompagne souvent une désintégration.' }] },
-    { enonce: `<p class="crs-calc rad-lisible">${equation([n(234, 90, 'Th*')], [n(234, 90), '…'])}</p>`, parties: [{ type: 'choix', q: 'Qu\'est-ce qui est émis ?', melanger: false,
+    { enonce: `<p class="crs-calc rad-lisible">${equation([n(234, 90, 'Th*')], [n(234, 90), '…'])}</p>`, parties: [{ type: 'choix', q: 'Qu\'est-ce qui est émis ?',
       options: [o('g', 'γ (gamma)'), o('he', L(nuc(4, 2, 'He'))), o('e', L(nuc(0, -1, 'e')))], bonne: 'g',
       indices: { he: 'A et Z ne changent pas (234 et 90 des deux côtés) : aucune particule n\'est émise.', e: 'Z ne change pas : aucun électron n\'est émis.' },
       solution: 'Th* est le noyau excité : il se désexcite en émettant un rayonnement γ (gamma), sans changer A ni Z.' }] },

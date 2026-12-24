@@ -108,7 +108,7 @@ function qDef() {
       options: [o('ok', 'le nombre de noyaux radioactifs est divisé par 2'), o('tout', 'tous les noyaux se sont désintégrés'), o('moitie', 'la moitié de la durée de vie de l\'échantillon est écoulée')], bonne: 'ok',
       indices: { tout: 'Il reste toujours des noyaux : leur nombre est divisé par 2 à chaque demi-vie.', moitie: 'La demi-vie se définit par le nombre de noyaux restants.' },
       solution: '<p>La demi-vie t<sub>1/2</sub> est la durée au bout de laquelle le nombre de noyaux radioactifs est divisé par 2.</p>' }] },
-    { theme: 'Définition', parties: [{ type: 'choix', q: 'Au bout de deux demi-vies, il reste :', melanger: false,
+    { theme: 'Définition', parties: [{ type: 'choix', q: 'Au bout de deux demi-vies, il reste :',
       options: [o('q', 'N<sub>0</sub>/4'), o('z', '0'), o('d', 'N<sub>0</sub>/2')], bonne: 'q',
       indices: { z: 'Une demi-vie de plus divise encore par 2 : il en reste.', d: 'N<sub>0</sub>/2, c\'est après une seule demi-vie.' },
       solution: '<p>N<sub>0</sub>/2, puis N<sub>0</sub>/4.</p>' }] },

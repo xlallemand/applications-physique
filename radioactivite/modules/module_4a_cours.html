@@ -53,7 +53,7 @@ function etape1(c) {
     </div>
     ${exemple('<p>Un échantillon contient N<sub>0</sub> = 10 000 noyaux de radon 220, de demi-vie t<sub>1/2</sub> = 55 s.</p><p class="crs-calc">Au bout de 55 s, il en reste 10 000 / 2 = <span class="c">5 000</span>.</p>')}`);
   c.aToi(carte, [
-    { parties: [{ type: 'choix', q: 'Au bout d\'une demi-vie, le nombre de noyaux radioactifs restants est :', melanger: false,
+    { parties: [{ type: 'choix', q: 'Au bout d\'une demi-vie, le nombre de noyaux radioactifs restants est :',
       options: [o('ok', 'N<sub>0</sub>/2'), o('zero', '0'), o('quart', 'N<sub>0</sub>/4')], bonne: 'ok',
       indices: { zero: 'Une demi-vie ne fait disparaître que la moitié des noyaux.', quart: 'N<sub>0</sub>/4, c\'est au bout de deux demi-vies.' },
       solution: 'N<sub>0</sub>/2 : le nombre de noyaux est divisé par 2.' }] },
