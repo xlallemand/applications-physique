@@ -223,6 +223,8 @@
     else if (k === '^') {
       // « 10^3 » : le 10 tapé est la base de la puissance, pas une mantisse
       if (this.e === null && this.zone === 'm' && this.pos === this.m.length && (this.m === '10' || this.m === '-10')) { this.m = this.m === '10' ? '' : '-'; this.pos = this.m.length; }
+      // « 4,5*10^-3 » : le signe * a déjà ouvert l'exposant, le 10 tapé ensuite est la base de la puissance
+      else if (this.zone === 'e' && this.e === '10' && this.pos === 2) { this.e = ''; this.pos = 0; }
       t = 'p10';
     }
     else if (k === 'Backspace') t = 'eff';
