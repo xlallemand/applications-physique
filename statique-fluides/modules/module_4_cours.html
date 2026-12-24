@@ -99,7 +99,7 @@ function etape2(c_) {
       ${calc(`P<sub>atm</sub> = ρ<sub>Hg</sub> × g × h = 13 600 × 9,81 × 0,750 = 100 062 Pa ≈ ${c('1,0 × 10<sup>5</sup> Pa')}`)}`)}`);
   c_.aToi(carte, [
     { titre: 'En haut du tube',
-      parties: [{ type: 'choix', q: 'Que vaut la pression P<sub>A</sub> en haut de la colonne de mercure ?', options: [o('zero', '0 Pa'), o('atm', 'P<sub>atm</sub>'), o('rgh', 'ρ<sub>Hg</sub> × g × h')], bonne: 'zero', melanger: false,
+      parties: [{ type: 'choix', q: 'Que vaut la pression P<sub>A</sub> en haut de la colonne de mercure ?', options: [o('zero', '0 Pa'), o('atm', 'P<sub>atm</sub>'), o('rgh', 'ρ<sub>Hg</sub> × g × h')], bonne: 'zero',
         indices: { atm: 'Le tube est fermé : l\'air n\'y entre pas. Au-dessus du mercure, il y a du vide.', rgh: 'ρ<sub>Hg</sub> × g × h, c\'est la pression en B, en bas de la colonne.' },
         solution: '<p>Au-dessus du mercure, c\'est le vide : P<sub>A</sub> = 0 Pa (à retenir).</p>' }] },
     { titre: 'Un jour de beau temps', enonce: '<p>La colonne de mercure mesure h = 740 mm.</p>',

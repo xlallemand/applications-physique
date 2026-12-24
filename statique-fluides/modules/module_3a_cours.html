@@ -65,7 +65,7 @@ function etape1(c_) {
         diag: v => (pr(v, 900 * 9.81 * 40) ? 'h doit être en <b>mètres</b> : 40 cm = 0,40 m.' : pr(v, 1000 * 9.81 * 0.4) ? 'Ce n\'est pas de l\'eau : prends ρ = 900 kg·m<sup>−3</sup>.' : pr(v, 900 * 0.4) ? 'Tu as oublié g.' : 'ρ × g × h = 900 × 9,81 × 0,40.'),
         solution: calc(`ρ × g × h = 900 × 9,81 × 0,40 ≈ ${c('3,5 × 10<sup>3</sup> Pa')}`) }] },
     { titre: 'Point haut ou point bas ?', enonce: '<p>Dans un lac, le point A est à 3 m de profondeur, le point B à 1 m de profondeur.</p>',
-      parties: [{ type: 'choix', q: 'Lequel est le point haut ?', options: [o('B', 'B'), o('A', 'A'), o('aucun', 'Aucun : ça dépend de la pression')], bonne: 'B', melanger: false,
+      parties: [{ type: 'choix', q: 'Lequel est le point haut ?', options: [o('A', 'A'), o('B', 'B'), o('aucun', 'Aucun : ça dépend de la pression')], bonne: 'B', melanger: false,
         indices: { A: 'A est plus profond : c\'est le point bas.', aucun: 'Le point haut est simplement le plus haut des deux (le moins profond).' },
         solution: '<p>B est le moins profond : c\'est le point haut. A est le point bas, à la plus grande pression : P<sub>A</sub> = P<sub>B</sub> + ρ × g × 2 m.</p>' }] },
   ]);
@@ -83,15 +83,15 @@ function etape2(c_) {
     </div>`);
   c_.aToi(carte, [
     { titre: 'Un château d\'eau', enonce: '<p>La cuve d\'un château d\'eau est ouverte sur l\'air.</p>',
-      parties: [{ type: 'choix', q: 'Quelle est la pression à la surface de l\'eau de la cuve ?', options: [o('atm', 'P<sub>atm</sub> = 10<sup>5</sup> Pa'), o('zero', '0 Pa'), o('rgh', 'ρ × g × h'), o('rien', 'On ne peut pas savoir')], bonne: 'atm', melanger: false,
+      parties: [{ type: 'choix', q: 'Quelle est la pression à la surface de l\'eau de la cuve ?', options: [o('zero', '0 Pa'), o('rgh', 'ρ × g × h'), o('atm', 'P<sub>atm</sub> = 10<sup>5</sup> Pa'), o('rien', 'On ne peut pas savoir')], bonne: 'atm', melanger: false,
         indices: { zero: '0 Pa, c\'est le vide. Ici, l\'air appuie sur la surface.', rgh: 'Il n\'y a pas de hauteur d\'eau au-dessus de la surface.', rien: 'C\'est une surface libre à l\'air libre : sa pression est connue.' },
         solution: '<p>Surface libre à l\'air libre : P = P<sub>atm</sub> = 10<sup>5</sup> Pa. C\'est souvent la pression connue du point haut.</p>' }] },
     { titre: 'Dans une piscine', enonce: '<p>Dans une piscine, A est à 1,2 m de profondeur près du bord, B à 1,2 m de profondeur au milieu du bassin.</p>',
-      parties: [{ type: 'choix', q: 'Compare les pressions en A et en B.', options: [o('egal', 'P<sub>A</sub> = P<sub>B</sub>'), o('A', 'P<sub>A</sub> > P<sub>B</sub>'), o('B', 'P<sub>B</sub> > P<sub>A</sub>')], bonne: 'egal', melanger: false,
+      parties: [{ type: 'choix', q: 'Compare les pressions en A et en B.', options: [o('A', 'P<sub>A</sub> > P<sub>B</sub>'), o('egal', 'P<sub>A</sub> = P<sub>B</sub>'), o('B', 'P<sub>B</sub> > P<sub>A</sub>')], bonne: 'egal', melanger: false,
         indices: { A: 'Le bord ne change rien : seule compte la profondeur.', B: 'Au milieu, il n\'y a pas plus d\'eau <b>au-dessus</b> de B qu\'au-dessus de A.' },
         solution: '<p>Même liquide, même altitude : P<sub>A</sub> = P<sub>B</sub>.</p>' }] },
     { titre: 'Un baromètre à mercure', enonce: '<p>En haut du tube d\'un baromètre à mercure, au-dessus du mercure, il n\'y a que du vide.</p>',
-      parties: [{ type: 'choix', q: 'Quelle est la pression juste au-dessus du mercure ?', options: [o('zero', '0 Pa'), o('atm', 'P<sub>atm</sub> = 10<sup>5</sup> Pa'), o('mm', '760 mm')], bonne: 'zero', melanger: false,
+      parties: [{ type: 'choix', q: 'Quelle est la pression juste au-dessus du mercure ?', options: [o('zero', '0 Pa'), o('atm', 'P<sub>atm</sub> = 10<sup>5</sup> Pa'), o('mm', '760 mm')], bonne: 'zero',
         indices: { atm: 'Le tube est fermé : l\'air n\'y entre pas. Il n\'y a que du vide.', mm: 'C\'est une hauteur de mercure, pas la pression dans le vide.' },
         solution: '<p>Dans le vide, P = 0 Pa.</p>' }] },
   ]);
