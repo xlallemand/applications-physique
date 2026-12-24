@@ -556,14 +556,16 @@
         const p = e.target.closest('[data-poignee]'), c = e.target.closest('[data-col]');
         if (p && o.commandes) {
           e.preventDefault();
-          glisse = { type: 'raie', n: +p.dataset.poignee, id: e.pointerId };
+          glisse = { type: 'raie', n: +p.dataset.poignee, id: e.pointerId, y: e.clientY, bouge: false };
           gf.setPointerCapture(e.pointerId);
           etat.sel = glisse.n; etat.surligne = true;
-          bouger(e);
+          dessiner(); signaler();                                  // simple appui : la raie est choisie, son amplitude ne change pas
         } else if (c) glisse = { type: 'clic', n: +c.dataset.col, x: e.clientX, y: e.clientY, id: e.pointerId };
       });
       const bouger = e => {
         if (!glisse || glisse.type !== 'raie' || e.pointerId !== glisse.id) return;
+        if (!glisse.bouge && Math.abs(e.clientY - glisse.y) < 4) return;
+        glisse.bouge = true;
         const g = JSON.parse(gf.dataset.g), pt = point(e, gf);
         fixerAmpl(glisse.n, (g.y1 - pt.y) / (g.y1 - g.y0) * etat.amax, true);
         dessiner(); signaler();
