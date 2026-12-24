@@ -45,7 +45,10 @@
   "energie-puissance",
   "piles-accumulateurs",
   "puissance-active",
-  "transport-electricite"
+  "transport-electricite",
+  "transferts-thermiques",
+  "principe-dynamique",
+  "energie-cinetique"
  ],
  "corrections": [
   {
@@ -579,6 +582,10 @@
   {
    "app": "synthese-organique",
    "t": "La série du module 3 tire 11 questions au lieu des 10 de la charte."
+  },
+  {
+   "app": "transferts-thermiques",
+   "t": "Exercice 16 (casserole des chefs) : les données du manuel ne sont pas réalistes. Avec R = 2,1 × 10⁻² K/W, l'aluminium conduirait moins bien que l'acier (952 W contre 2 000 W), alors que c'est l'inverse en réalité (λ ≈ 200 contre 50 W/m/K). Le résultat de l'application est juste avec ces données ; je n'ai rien changé."
   }
  ]
 }
