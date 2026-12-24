@@ -29,7 +29,7 @@
    Expressions qui ne sont pas à connaître : T = 2π √(r³ / (G M)) est donnée, la 3e loi de Kepler ne l'est pas ;
    r = ∛(G M T² / (4π²)) est donnée quand on l'utilise.
    ============================================================ */
-const { o, fq, fmt, cs, sci, proche, fr, rac, rac3, demo, hasard, figEllipse, figAires } = SPL;
+const { o, fq, fmt, cs, sci, proche, fr, rac, rac3, demo, hasard, figEllipse, figAires, de } = SPL;
 const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .015, calc: true, signe: false }, opts);
 const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, rel: .015, calc: true, cs: 3 }, opts);
 const G = 6.67e-11, g6 = '6,67 × 10<sup>−11</sup>', K = 2.97e-19, AN = 3.156e7, S2M3 = 's<sup>2</sup>·m<sup>−3</sup>';
@@ -86,11 +86,11 @@ function demiAxeT() {
 }
 function masseCentrale() {
   const [nom, M] = hasard([['Jupiter', 1.90e27], ['Saturne', 5.68e26], ['la Terre', 5.97e24], ['Uranus', 8.68e25]]), k = +(4 * Math.PI ** 2 / (G * M)).toPrecision(3), Mc = 4 * Math.PI ** 2 / (G * k);
-  return { theme: 'Masse de l\'astre central', enonce: `<p>Pour des satellites de ${nom}, le graphique T<sup>2</sup> = f(a<sup>3</sup>) est une droite passant par l'origine, de coefficient directeur k = ${sci(k, 3)} ${S2M3}. Pour un satellite en orbite circulaire de rayon r : <span class="sp-nobr">${FT}</span>.</p>`,
+  return { theme: 'Masse de l\'astre central', enonce: `<p>Pour des satellites ${de(nom)}, le graphique T<sup>2</sup> = f(a<sup>3</sup>) est une droite passant par l'origine, de coefficient directeur k = ${sci(k, 3)} ${S2M3}. Pour un satellite en orbite circulaire de rayon r : <span class="sp-nobr">${FT}</span>.</p>`,
     parties: [fq.choix('Établis l\'expression de la constante k de la 3<sup>e</sup> loi de Kepler :', [o('ok', 'k = ' + fr('4π<sup>2</sup>', 'G M')), o('2', 'k = ' + fr('2π', 'G M')), o('inv', 'k = ' + fr('G M', '4π<sup>2</sup>'))], 'ok', { 
       indices: { 2: 'Élève T au carré : (2π)<sup>2</sup> = 4π<sup>2</sup>.', inv: `3<sup>e</sup> loi de Kepler : k = ${fr('T<sup>2</sup>', 'a<sup>3</sup>')}, avec T<sup>2</sup> au numérateur.` },
       solution: demo([FT, '⟺ T<sup>2</sup> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M'), '⟺ ' + fr('T<sup>2</sup>', 'r<sup>3</sup>') + ' = ' + fr('4π<sup>2</sup>', 'G M'), '> 3<sup>e</sup> loi de Kepler : ce rapport est la constante k.', 'k = ' + fr('4π<sup>2</sup>', 'G M')]) }),
-      sc(`Calcule la masse de ${nom}.`, 'M =', Mc, 'kg', {
+      sc(`Calcule la masse ${de(nom)}.`, 'M =', Mc, 'kg', {
       diag: x => (proche(x, Mc / (4 * Math.PI ** 2), .03) ? 'N\'oublie pas 4π<sup>2</sup>.' : `k = ${fr('4π<sup>2</sup>', 'G M')}, donc M = ${fr('4π<sup>2</sup>', 'G k')}.`),
       solution: demo(['M = ' + fr('4π<sup>2</sup>', 'G k'), '= ' + fr('4π<sup>2</sup>', `${g6} × ${sci(k, 3)}`), `≈ ${sci(Mc, 3)} kg`]) })] };
 }

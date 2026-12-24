@@ -27,7 +27,7 @@
    7. établir v, T ou M (QCM)          8. démonstration : mouvement uniforme (deux QCM)
    9. vitesse d'un satellite de Jupiter : v = 2π r / T                    10. r doublé : T, v ou a (QCM)
    ============================================================ */
-const { o, fq, fmt, cs, sci, proche, fr, rac, V, demo, hasard, ASTRES, MS, MS2, newton, figSatellite } = SPL;
+const { o, fq, fmt, cs, sci, proche, fr, rac, V, demo, hasard, ASTRES, MS, MS2, newton, figSatellite, de } = SPL;
 const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .015, calc: true, signe: false }, opts);
 const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, rel: .015, calc: true, cs: 3 }, opts);
 const G = 6.67e-11, g6 = '6,67 × 10<sup>−11</sup>', UN = V('u', 'n'), UT = V('u', 't');
@@ -54,14 +54,14 @@ function masse() {
   // [astre, satellite, r (m), T, unité de T, durée de l'unité en s]
   const [nA, nS, r, Tv, uT, f] = hasard([['la Terre', 'la Lune', 3.84e8, 27.3, 'jours', 86400], ['Mars', 'Phobos', 9.38e6, 7.65, 'h', 3600], ['Saturne', 'Titan', 1.222e9, 15.95, 'jours', 86400], ['Uranus', 'Titania', 4.36e8, 8.71, 'jours', 86400]]);
   const T = Tv * f, M = 4 * Math.PI ** 2 * r ** 3 / (G * T * T);
-  return { theme: 'Masse d\'un astre', enonce: `<p>${nS} décrit autour de ${nA} une orbite quasi circulaire de rayon r = ${sci(r, 3)} m, avec une période T = ${fmt(Tv)} ${uT}.${DONNE(FM)}</p>`,
-    parties: [sc(`Calcule la masse de ${nA} (3 chiffres significatifs).`, 'M =', M, 'kg', { rel: .02,
+  return { theme: 'Masse d\'un astre', enonce: `<p>${nS} décrit autour ${de(nA)} une orbite quasi circulaire de rayon r = ${sci(r, 3)} m, avec une période T = ${fmt(Tv)} ${uT}.${DONNE(FM)}</p>`,
+    parties: [sc(`Calcule la masse ${de(nA)} (3 chiffres significatifs).`, 'M =', M, 'kg', { rel: .02,
       diag: x => (proche(x, M * f * f, .04) ? `Convertis T en secondes (1 ${uT === 'h' ? 'h = 3 600' : 'jour = 86 400'} s).` : proche(x, M / (4 * Math.PI ** 2), .04) ? 'N\'oublie pas 4π<sup>2</sup>.' : `M = ${fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>')}, T en s.`),
       solution: demo([`T = ${fmt(Tv)} × ${f === 3600 ? '3 600' : '86 400'}`, `≈ ${sci(T, 3)} s`, '> donc :', 'M = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>'), '= ' + fr(`4π<sup>2</sup> × (${sci(r, 3)})<sup>3</sup>`, `${g6} × (${sci(T, 3)})<sup>2</sup>`), `≈ ${sci(M, 3)} kg`]) })] };
 }
 function force() {
   const [nom, m, h] = hasard([['Hubble', 1.11e4, 540], ['un satellite Sentinel', 1.20e3, 700], ['un satellite GOES', 5.20e3, 35786], ['l\'ISS', 4.20e5, 400]]), A = ASTRES.terre, r = A.R + h * 1e3, F = G * A.M * m / (r * r);
-  return { theme: 'Force de gravitation', enonce: `<p>Masse de ${nom} : m = ${sci(m, 3)} kg ; altitude : h = ${fmt(h)} km. Terre : ${donneesAstre(A)}.</p>`,
+  return { theme: 'Force de gravitation', enonce: `<p>Masse ${de(nom)} : m = ${sci(m, 3)} kg ; altitude : h = ${fmt(h)} km. Terre : ${donneesAstre(A)}.</p>`,
     parties: [sc('Calcule la valeur de la force exercée par la Terre sur ce satellite.', 'F =', F, 'N', {
       diag: x => (proche(x, G * A.M * m / (h * h * 1e6), .03) ? 'r = R + h.' : proche(x, F * r, .03) ? 'r est au carré.' : `F = ${fr('G M m', 'r<sup>2</sup>')}.`),
       solution: demo(['r = R + h', `≈ ${sci(r, 3)} m`, '> donc :', 'F = ' + fr('G M m', 'r<sup>2</sup>'), '= ' + fr(`${g6} × ${sci(A.M, 3)} × ${sci(m, 3)}`, `(${sci(r, 3)})<sup>2</sup>`), `≈ ${sci(F, 3)} N`]) })] };

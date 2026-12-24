@@ -62,6 +62,8 @@
     const [e, d] = (Math.abs(v) < Math.pow(10, -dec) / 2 ? 0 : v).toFixed(dec).replace('-', MOINS).split('.');
     return e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (d ? ',' + d : '');
   }
+  // « de » devant un nom tiré au hasard : de(Jupiter), d'Uranus, d'un satellite, de l'ISS
+  const de = nom => (/^[aeéèiouyh]/i.test(nom) && nom !== 'Hubble' ? 'd\'' : 'de ') + nom;
   // n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
   function cs(v, n) {
     const e = Math.floor(Math.log10(Math.abs(v) || 1));
@@ -818,7 +820,7 @@
   const accueil = zone => window.SOM.accueil(zone);
 
   window.SPL = Object.assign(window.SPL || {}, {
-    MOINS, fmt, cs, sci, lire, proche, fr, rac, rac3, V, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
+    MOINS, fmt, de, cs, sci, lire, proche, fr, rac, rac3, V, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap, fenetre, newton, MS, MS2, GU,
     G, ASTRES, vitesse, periode, rayon, duree,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, fl, txt, svg,

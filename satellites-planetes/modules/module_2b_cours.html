@@ -40,7 +40,7 @@
       « À toi » : rôle d'une ligne, masse du Soleil.
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { fr, rac, rac3, V, o, demo, fmt, cs, sci, proche, CALC, graphe } = SPL;
+const { fr, rac, rac3, V, o, demo, fmt, cs, sci, proche, CALC, graphe, de } = SPL;
 const c = h => `<span class="c">${h}</span>`;
 const g6 = '6,67 × 10<sup>−11</sup>', K = fr('T<sup>2</sup>', 'a<sup>3</sup>'), S2M3 = 's<sup>2</sup>·m<sup>−3</sup>';
 const AN = 3.156e7;
@@ -98,8 +98,8 @@ function etape2(c_) {
         options: [o('ok', 'k = ' + fr('4π<sup>2</sup>', 'G M')), o('2', 'k = ' + fr('2π', 'G M')), o('inv', 'k = ' + fr('G M', '4π<sup>2</sup>')), o('r', 'k = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M'))], bonne: 'ok',
         indices: { 2: 'Élève T au carré : (2π)<sup>2</sup> = 4π<sup>2</sup>.', inv: `La 3<sup>e</sup> loi de Kepler s'écrit ${K} = k : T<sup>2</sup> au numérateur.`, r: `k = ${fr('T<sup>2</sup>', 'r<sup>3</sup>')} : divise T<sup>2</sup> par r<sup>3</sup>, il ne reste plus de r.` },
         solution: demo(['T = 2π ' + rac(fr('r<sup>3</sup>', 'G M')), '⟺ T<sup>2</sup> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M'), '⟺ ' + fr('T<sup>2</sup>', 'r<sup>3</sup>') + ' = ' + fr('4π<sup>2</sup>', 'G M'), '> d\'après la 3<sup>e</sup> loi de Kepler, ce rapport est k :', `k = ${c(fr('4π<sup>2</sup>', 'G M'))}`]) }] },
-    { titre: 'Masse d\'une planète', enonce: `<p>On a tracé T<sup>2</sup> = f(a<sup>3</sup>) pour les principaux satellites de ${nom} : la droite passe par l'origine, de coefficient directeur k = ${sci(k, 3)} ${S2M3}. Pour une orbite circulaire, <span class="sp-nobr">k = ${fr('4π<sup>2</sup>', 'G M')}</span>.</p>`,
-      parties: [{ type: 'sci', q: `Calcule la masse de ${nom} (3 chiffres significatifs).`, label: 'M =', valeur: Mc, rel: .01, cs: 3, unite: 'kg' + CALC,
+    { titre: 'Masse d\'une planète', enonce: `<p>On a tracé T<sup>2</sup> = f(a<sup>3</sup>) pour les principaux satellites ${de(nom)} : la droite passe par l'origine, de coefficient directeur k = ${sci(k, 3)} ${S2M3}. Pour une orbite circulaire, <span class="sp-nobr">k = ${fr('4π<sup>2</sup>', 'G M')}</span>.</p>`,
+      parties: [{ type: 'sci', q: `Calcule la masse ${de(nom)} (3 chiffres significatifs).`, label: 'M =', valeur: Mc, rel: .01, cs: 3, unite: 'kg' + CALC,
         diag: x => (proche(x, 1 / Mc, .05) || proche(x, 6.67e-11 * k / (4 * Math.PI ** 2), .05) ? `M = ${fr('4π<sup>2</sup>', 'G k')} : 4π<sup>2</sup> au numérateur.` : proche(x, Mc / (4 * Math.PI ** 2), .03) ? 'N\'oublie pas 4π<sup>2</sup>.' : `k = ${fr('4π<sup>2</sup>', 'G M')}, donc M = ${fr('4π<sup>2</sup>', 'G k')}.`),
         solution: demo(['M = ' + fr('4π<sup>2</sup>', 'G k'), '= ' + fr('4π<sup>2</sup>', `${g6} × ${sci(k, 3)}`), `≈ ${c(sci(Mc, 3) + ' kg')}`]) }] },
     { titre: 'Une autre constante', parties: [{ type: 'choix', q: 'La constante k de la loi des périodes est-elle la même pour les satellites de la Terre et pour les planètes ?', 
