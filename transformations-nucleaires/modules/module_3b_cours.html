@@ -66,7 +66,7 @@ function etape1(c_) {
       options: [o('ok', `${dd('N')} + λ N = 0`), o('moins', `${dd('N')} − λ N = 0`), o('lam', `${dd('N')} + λ = 0`)], bonne: 'ok',
       indices: { moins: `Avec ${dd('N')} = λN, N augmenterait : or N diminue.`, lam: 'La dérivée est proportionnelle à N lui-même : λ multiplie N.' },
       solution: `${dd('N')} = −λ N, soit ${dd('N')} + λ N = 0.` }] },
-    { parties: [{ type: 'choix', q: `L'équation ${dd('N')} + λ N = 0 est de la forme y′ + a y = 0. Que vaut a ?`, melanger: false,
+    { parties: [{ type: 'choix', q: `L'équation ${dd('N')} + λ N = 0 est de la forme y′ + a y = 0. Que vaut a ?`,
       options: [o('ok', 'a = λ'), o('m', 'a = −λ'), o('n', 'a = N')], bonne: 'ok',
       indices: { m: 'Compare terme à terme : y′ + a y et dN/dt + λN.', n: 'a est la constante qui multiplie y = N.' },
       solution: 'y = N et a = λ.' }] },

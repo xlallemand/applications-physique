@@ -64,11 +64,11 @@ function etape1(c) {
         diag: v => (v[0] === 218 ? 'On additionne les A : 222 + 4.' : v[0] === 88 ? 'Les A sont les nombres du haut, les Z ceux du bas.' : 'A : 222 + 4 ; Z : 86 + 2.'),
         solution: '<p>A : 222 + 4 = 226 ;</p><p>Z : 86 + 2 = 88 :</p><p>ce sont les nombres du radium, à gauche : A et Z sont conservés.</p>' }] },
     { titre: 'Une équation juste ?', enonce: `<p class="crs-calc tn-lisible">${equation([n(60, 27)], [n(60, 28), n(0, 1, 'e')])}</p>`, parties: [
-      { type: 'choix', q: 'Cette équation est-elle juste ?', melanger: false, colonne: true,
+      { type: 'choix', q: 'Cette équation est-elle juste ?', colonne: true,
         options: [o('z', 'Non : Z n\'est pas conservé'), o('a', 'Non : A n\'est pas conservé'), o('ok', 'Oui, elle est juste')], bonne: 'z',
         indices: { a: 'A : 60 = 60 + 0, A est bien conservé. Vérifie Z.', ok: 'Vérifie Z : 28 + 1 = 29, mais 27 à gauche.' },
         solution: '<p>A : 60 = 60 + 0, conservé ;</p><p>Z : 28 + 1 = 29 ≠ 27, pas conservé.</p><p>Le cobalt 60 émet en fait un électron : 28 − 1 = 27.</p>' }] },
-    { titre: 'Particules', parties: [{ type: 'choix', q: `Quelle particule a pour symbole ${L(nuc(1, 0, 'n'))} ?`, melanger: false,
+    { titre: 'Particules', parties: [{ type: 'choix', q: `Quelle particule a pour symbole ${L(nuc(1, 0, 'n'))} ?`,
       options: [o('n', 'le neutron'), o('p', 'le proton'), o('e', 'l\'électron')], bonne: 'n',
       indices: { p: 'Le proton a une charge : Z = 1 (c\'est un noyau d\'hydrogène, ¹₁H).', e: 'L\'électron a A = 0 et Z = −1.' },
       solution: 'Le neutron : un nucléon (A = 1) sans charge (Z = 0).' }] },

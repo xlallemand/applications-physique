@@ -77,11 +77,11 @@ function etape1(c_) {
     </div>
     ${exemple('<p>Au bout d\'une demi-vie, il reste N<sub>0</sub>/2 noyaux ; au bout d\'une deuxième demi-vie, il reste la moitié de N<sub>0</sub>/2, soit N<sub>0</sub>/4.</p>')}`);
   c_.aToi(carte, [
-    { titre: 'Définition', parties: [{ type: 'choix', q: 'Un échantillon contient 8 000 noyaux radioactifs. Combien en reste-t-il au bout d\'une demi-vie ?', melanger: false,
+    { titre: 'Définition', parties: [{ type: 'choix', q: 'Un échantillon contient 8 000 noyaux radioactifs. Combien en reste-t-il au bout d\'une demi-vie ?',
       options: [o('4', '4 000'), o('2', '2 000'), o('0', '0')], bonne: '4',
       indices: { 2: 'C\'est ce qui reste au bout de deux demi-vies.', 0: 'Au bout d\'une demi-vie, la moitié seulement s\'est désintégrée.' },
       solution: 'La moitié : 8 000 / 2 = 4 000 noyaux.' }] },
-    { parties: [{ type: 'choix', q: 'Au bout de deux demi-vies, quelle fraction des noyaux initiaux reste-t-il ?', melanger: false,
+    { parties: [{ type: 'choix', q: 'Au bout de deux demi-vies, quelle fraction des noyaux initiaux reste-t-il ?',
       options: [o('q', 'N<sub>0</sub>/4'), o('z', '0'), o('d', 'N<sub>0</sub>/2')], bonne: 'q',
       indices: { z: 'La décroissance n\'est pas linéaire : on divise encore par 2.', d: 'Ça, c\'est au bout d\'une seule demi-vie.' },
       solution: 'N<sub>0</sub>/2, puis la moitié : N<sub>0</sub>/4.' }] },
