@@ -55,7 +55,10 @@
     const e = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]) || 1, vx = (pts[1][0] - pts[0][0]) / e, vy = (pts[1][1] - pts[0][1]) / e;
     const lx = pts[0][0] - vx * 26, ly = pts[0][1] - vy * 18;
     s += V.texte(lx, ly + 4, 'départ', 11, C.encre3, Math.abs(vx) > .5 ? (vx > 0 ? 'end' : 'start') : 'middle', 600);
-    return svg(310, HAUTEUR[o.forme], s, 'Chronophotographie : positions successives à intervalles de temps égaux', o.cls);
+    // cadre élargi si « départ » (38 px environ) ou la flèche dépassent d'un côté
+    const fin = b[0] + ux * 38, bout = Math.abs(vx) > .5 ? lx - Math.sign(vx) * 38 : lx;
+    const g = Math.floor(Math.min(0, bout - 4, fin - 4)), dr = Math.ceil(Math.max(310, bout + 4, fin + 4));
+    return svg(dr - g, HAUTEUR[o.forme], `<g transform="translate(${-g},0)">${s}</g>`, 'Chronophotographie : positions successives à intervalles de temps égaux', o.cls);
   }
 
   /* ---------- Mouvement rectiligne : positions, v (rouge, sur la trajectoire) et a (vert, au-dessous) ----------
