@@ -59,7 +59,7 @@
         if (proche(u, .2, .02)) return `0,2 mL est la graduation : u(V<sub>0</sub>) = ${fr('graduation', rac('3'))}.`;
         if (proche(u, juste / Math.sqrt(3), .06)) return 'Tu as déjà divisé par √3 : choisis « incertitude-type ».';
         return `u(V<sub>0</sub>) = ${fr('graduation', rac('3'))}, avec une graduation de 0,2 mL.`;
-      }, succes: 'L\'écart-type passe de 0,00042 à 0,00071 : l\'éprouvette dégrade nettement le résultat.' },
+      }, succes: 'L\'écart-type passe de 0,00042 à 0,00070 : l\'éprouvette dégrade nettement le résultat.' },
   ].concat(MONTAGES.map(M => ({ M, titre: M.titre, t: M.consigne, succes: M.succes })));
 
   function simMonteCarlo(zone) {
