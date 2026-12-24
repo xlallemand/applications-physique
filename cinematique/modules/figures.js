@@ -30,7 +30,7 @@
     parabole: t => [30 + 250 * t, 120 - 360 * t * (1 - t)],
     courbe: t => [30 + 250 * t, 80 - 38 * Math.sin(t * Math.PI * 1.6)],
   };
-  const HAUTEUR = { droite: 110, oblique: 130, cercle: 156, parabole: 140, courbe: 140 };
+  const HAUTEUR = { droite: 110, oblique: 130, cercle: 156, parabole: 150, courbe: 140 };
   function chrono(o) {
     o = Object.assign({ forme: 'droite', vitesse: 'uniforme', n: 8, sens: 1 }, o);
     const P0 = CHEMINS[o.forme], P = o.sens === 1 ? P0 : t => P0(1 - t);
