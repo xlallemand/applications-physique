@@ -36,7 +36,7 @@
       // loi de Kohlrausch aux faibles concentrations, écart aux fortes concentrations
       mesure: c => 12.64 * c / (1 + Math.pow(c / 80, 2)),
       etalons: [1, 2, 4, 6, 8, 10, 20, 40], lin: 10,
-      vue: [{ xmax: 12, ymax: 160, pasX: 2, pasY: 20 }, { xmax: 45, ymax: 400, pasX: 5, pasY: 50 }],
+      vue: [{ xmax: 12, ymax: 160, pasX: 2, pasY: 20 }, { xmax: 45, ymax: 450, pasX: 5, pasY: 50 }],
       dec: 1, decX: 0, inc1: hasard([3.6, 5.3, 7.4]), inc2: hasard([28, 36]), k0: 8,
     },
   };
