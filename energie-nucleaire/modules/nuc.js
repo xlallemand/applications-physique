@@ -1173,10 +1173,13 @@
     suivante();
     return {
       montrer() {
+        // les étapes pas encore vues sont ajoutées d'un coup : le bouton « Valider » de la précédente est retiré à chaque fois
+        const fermerV = () => { if (bVal) { bVal.fermer(); bVal = null; } };
+        fermerV();
         champsK.forEach(c => { c.ch.input.value = String(c.l.x.k); c.ch.desactiver(true); c.ch.el.classList.remove('ko'); });
         produits();
         if (double && etapes.includes('simplifier')) {
-          if (!simpl) { phase = 'simplifier'; etapeSimplifier(); }
+          if (!simpl) { phase = 'simplifier'; etapeSimplifier(); fermerV(); }
           simpl.ch.input.value = signe(double.x.k - doubleG.x.k); simpl.ch.desactiver(true); montrerExpr();
         }
         if (etapes.includes('dm')) {
@@ -1188,7 +1191,7 @@
           } else chDm.c.input.value = fmt(dm, Math.round(-Math.log10(Math.min(P.g, P.d))));
           chDm.desactiver();
         }
-        if (bVal) { bVal.fermer(); bVal = null; }
+        fermerV();
         phase = 'fin';
         resultat();
       },
