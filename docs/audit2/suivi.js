@@ -29,7 +29,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "CU2",
-   "note": "Premier tour : 1 validées, 0 à modifier, 0 refusées"
+   "note": "Priorité haute appliquée ; 2 propositions en attente de ton choix",
+   "depart": "0846f70"
   },
   {
    "dossier": "energie-travail",
@@ -37,7 +38,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "ET2",
-   "note": "Premier tour : 1 validées, 0 à modifier, 0 refusées"
+   "note": "Priorité haute appliquée ; 1 proposition en attente de ton choix",
+   "depart": "0846f70"
   },
   {
    "dossier": "satellites-planetes",
@@ -79,7 +81,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "AB2",
-   "note": "Premier tour : 1 validées, 0 à modifier, 0 refusées"
+   "note": "Priorité haute appliquée ; 1 proposition en attente de ton choix",
+   "depart": "0846f70"
   },
   {
    "dossier": "cinematique",
@@ -175,7 +178,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "MF2",
-   "note": "Premier tour : 1 validées, 0 à modifier, 0 refusées"
+   "note": "Priorité haute appliquée ; 1 proposition en attente de ton choix",
+   "depart": "0846f70"
   },
   {
    "dossier": "synthese-organique",
@@ -200,7 +204,8 @@ window.SUIVI = {
    "groupe": "Terminale spécialité",
    "etape": "choix",
    "prefixe": "EL2",
-   "note": "Premier tour : 1 validées, 0 à modifier, 0 refusées"
+   "note": "Priorité haute appliquée ; 5 propositions en attente de ton choix",
+   "depart": "0846f70"
   },
   {
    "dossier": "lewis",
@@ -527,7 +532,8 @@ window.SUIVI = {
    "groupe": "Terminale STI2D",
    "etape": "choix",
    "prefixe": "SN2",
-   "note": "Premier tour : 1 validées, 0 à modifier, 0 refusées"
+   "note": "Priorité haute appliquée ; 1 proposition en attente de ton choix",
+   "depart": "0846f70"
   },
   {
    "dossier": "ondes-electromagnetiques",
@@ -729,7 +735,8 @@ window.SUIVI = {
    "groupe": "Autres applications",
    "etape": "choix",
    "prefixe": "IP2",
-   "note": "Premier tour : 1 validées, 0 à modifier, 0 refusées"
+   "note": "Priorité haute appliquée ; 1 proposition en attente de ton choix",
+   "depart": "0846f70"
   },
   {
    "dossier": "incertitudes-2de",

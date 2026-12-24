@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Transformations acide-base",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, dont 1 de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, dont 1 de priorité haute.</p><p>Proposition de priorité haute appliquée. 1 proposition attend ton choix.</p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -24,11 +24,12 @@ window.AUDIT = {
    "prop": "Dans <code>partieGeste</code>, ne plus appeler <code>reussi()</code> quand c'est la correction qui joue l'animation, et ignorer dans le moteur une partie déjà terminée.",
    "ou": "proton.js, lignes 586 à 606 ; tab.js, fonction terminer (ligne 422)",
    "page": "modules/module_7.html",
-   "commit": "",
+   "commit": "4c51b28",
    "avant": "captures/01.jpg",
-   "apres": "",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Le geste joué par la correction ne compte plus comme une réussite, et une partie ne peut plus compter deux fois. Série 4 : 0 / 20 quand tout est affiché. Exercice 6 : la dernière question répond de nouveau. Le cours 1a de « Force des acides et des bases » est corrigé aussi."
   },
   {
    "id": "AB2-02",

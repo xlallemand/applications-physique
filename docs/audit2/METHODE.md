@@ -11,5 +11,6 @@ AUDIT=audit2 python3 docs/outils/audit/suivi.py
 - Identifiants : préfixe du premier audit suivi de 2 (`CU2-01`), pour que les commits des deux audits ne se confondent pas.
 - `commun/` : propositions qui touchent plusieurs applications (`GE2-01`…). Pas de dossier d'application derrière ce nom.
 - Applications sans rapport : aucun défaut relevé (`"rapport": false` dans `suivi.js`).
-- `docs/outils/audit/captures.js` écrit dans `docs/audit/` : pour le second audit, déplacer les images dans `docs/audit2/DOSSIER/captures/`. Les captures « avant » (`NN.jpg`) sont déjà là pour les défauts de figures.
+- `AUDIT=audit2 node docs/outils/audit/captures.js DOSSIER CHEMIN_AVANT` lit et écrit dans `docs/audit2/DOSSIER/`. Les captures « avant » (`NN.jpg`) sont déjà là pour les défauts de figures.
+- Les 7 priorités hautes ont été appliquées seules (24/12/2026) : leur `fait`, leurs captures et leurs commits sont dans les rapports, qui restent à l'étape `choix` pour les autres propositions.
 - Le moteur des pages (`audit.js`, `audit.css`, `suivi-page.js`) reste dans `docs/audit/`, commun aux deux audits.

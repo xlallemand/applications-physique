@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Incertitudes de mesure (1re spé)",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, dont 1 de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, dont 1 de priorité haute.</p><p>Proposition de priorité haute appliquée. 1 proposition attend ton choix.</p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -24,11 +24,12 @@ window.AUDIT = {
    "prop": "Décaler un des deux noms sur une seconde ligne.",
    "ou": "module_5.html, barre d'incertitude sur la température de fusion",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "6a1917e",
    "avant": "captures/01.jpg",
-   "apres": "",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« acide benzoïque » passe sur une seconde ligne. La règle vaut pour toutes les barres d'incertitude : deux noms de référence qui se touchent sont écrits sur deux étages, ce qui sert aussi à l'exercice sur le métal de la clé en 2de, sur téléphone. Les autres figures ne changent pas."
   },
   {
    "id": "IP2-02",

@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Mouvements d'un fluide",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, dont 1 de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, dont 1 de priorité haute.</p><p>Proposition de priorité haute appliquée. 1 proposition attend ton choix.</p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -24,11 +24,12 @@ window.AUDIT = {
    "prop": "Reprendre dans le moteur de l'application la règle déjà en place dans le moteur commun des cours (<code>bienArrondi</code> dans <code>assets/cours.js</code>) : la valeur affichée par « Afficher la réponse » et tout arrondi correct au nombre de chiffres demandé sont acceptés.",
    "ou": "module_3_questions.html, ligne 126",
    "page": "modules/module_3_questions.html",
-   "commit": "",
-   "avant": "",
-   "apres": "",
+   "commit": "8d3d8e2",
+   "avant": "captures/01.jpg",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "1 100 est accepté et la case affiche 1 100. La correction écrit « = 1 137,6 Pa », puis « ≈ 1 100 Pa ». La force de la question b) accepte aussi le résultat obtenu avec 1 100 Pa (écart toléré : 5 % au lieu de 3 %)."
   },
   {
    "id": "MF2-02",

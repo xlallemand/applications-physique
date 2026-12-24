@@ -10,9 +10,10 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const [dossier, avant, ...seuls] = process.argv.slice(2), racine = path.resolve(__dirname, '../../..');
-const sortie = path.join(racine, 'docs/audit', dossier, 'captures');
+const AUDIT = 'docs/' + (process.env.AUDIT || 'audit');          // second audit : AUDIT=audit2 node …
+const sortie = path.join(racine, AUDIT, dossier, 'captures');
 (async () => {
-  const scenes = require(path.join(racine, 'docs/audit', dossier, 'captures.js')).filter(s => !seuls.length || seuls.includes(s.n));
+  const scenes = require(path.join(racine, AUDIT, dossier, 'captures.js')).filter(s => !seuls.length || seuls.includes(s.n));
   fs.mkdirSync(sortie, { recursive: true });
   const nav = await chromium.launch(), taches = scenes.flatMap(s => [['avant', path.resolve(avant)], ['apres', racine]].map(v => [s, ...v]));
   let rate = 0;

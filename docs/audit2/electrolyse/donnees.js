@@ -3,7 +3,7 @@ window.AUDIT = {
  "serie": "audit2",
  "titre": "Second audit : Électrolyse",
  "date": "23 décembre 2026, branche TSpe",
- "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>6 propositions</b>, dont 1 de priorité haute.</p>",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>6 propositions</b>, dont 1 de priorité haute.</p><p>Proposition de priorité haute appliquée. 5 propositions attendent ton choix.</p>",
  "verifie": [
   "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
   "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
@@ -24,11 +24,12 @@ window.AUDIT = {
    "prop": "Écrire les demi-équations sous les cases, sur une ligne à part.",
    "ou": "module_5.html, exercices 2 et 7 (« Schéma de l'électrolyseur à compléter »)",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "a807ba1",
    "avant": "captures/01.jpg",
-   "apres": "",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les demi-équations des exercices 2 et 7 sont écrites sous les cases « anode » et « cathode »."
   },
   {
    "id": "EL2-02",
