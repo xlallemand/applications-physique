@@ -16,6 +16,7 @@
 <script src="la.js"></script>
 <script src="construction.js"></script>
 <script src="figures.js"></script>
+<script src="algebrique.js"></script>
 <script src="../../assets/cours.js"></script>
 <script src="../../assets/bulle.js"></script>
 </head>
@@ -25,7 +26,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 1 · COURS</span>
     <h2 class="er-titre">Lentille convergente : rappels</h2>
-    <p class="er-contexte">La lunette astronomique est faite de deux lentilles convergentes. Rappels de première : foyers, rayons particuliers, construction de l'image, relation de conjugaison, grandissement et vergence.</p>
+    <p class="er-contexte">La lunette astronomique est faite de deux lentilles convergentes. Rappels de première : foyers, rayons particuliers, construction de l'image, <b>grandeurs algébriques</b>, relation de conjugaison, grandissement et vergence.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -35,7 +36,8 @@
    Cours 1 : lentille convergente (rappels).
    1. Foyers, rayons particuliers, construction de l'image (exemple : f′ = 3,0 cm,
       AB = 2,0 cm à 8,0 cm de la lentille → OA′ = 4,8 cm, γ = −0,60)
-   2. Relation de conjugaison, grandissement, vergence
+   2. Grandeurs algébriques : signe de OA, OA′, OF, OF′, AB, A′B′ (figures et questions : algebrique.js)
+   3. Relation de conjugaison, grandissement, vergence
    ============================================================ */
 const { exemple, hasard } = COURS;
 const { o, demo, fmt, cs, fr, proche, bar, versCours } = LA;
@@ -73,13 +75,45 @@ function etape1(c_) {
   return carte;
 }
 
-/* ---------- 2. Conjugaison, grandissement, vergence ---------- */
+/* ---------- 2. Grandeurs algébriques ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Grandeurs algébriques : une longueur et un signe');
+  // même lentille que l'exemple de l'étape 1
+  const ex = LA.sitAlg({ f: 3, a: -8, h: 2 }), TOUS = ['OA', 'OAp', 'OF', 'OFp', 'AB', 'ApBp'];
+  const TRAJET = { OA: 'gauche', OAp: 'droite', OF: 'gauche', OFp: 'droite', AB: 'haut', ApBp: 'bas' };
+  const ligne = id => { const g = LA.gAlg(id), v = g.v(ex); return `<tr><td>${bar(g.nom)}</td><td>${g.de} → ${g.vers}</td><td>${TRAJET[id]}</td><td><b>${LA.signe(v, 1)} cm</b></td></tr>`; };
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Dire « A est à 8 cm de O » ne suffit pas : A est-il avant ou après la lentille ? Une <b>grandeur algébrique</b> donne la longueur <b>et</b> le sens. On la note avec une <b>barre</b> : ${OA}.</p>
+      <div class="cle"><p><b class="cle-titre">Lire une grandeur algébrique.</b></p>
+        <ul class="er-liste"><li>Pars de la <b>première</b> lettre, va vers la <b>seconde</b> : pour ${OA}, de O vers A.</li>
+          <li>Tu vas <b>vers la droite</b> (sens de la lumière) ou <b>vers le haut</b> : signe <b>+</b>.</li>
+          <li>Tu vas <b>vers la gauche</b> ou <b>vers le bas</b> : signe <b>−</b>.</li></ul></div>
+      <div class="cle"><p><b class="cle-titre">L'ordre des lettres compte.</b> ${bar('AO')} = −${OA} : même longueur, sens opposé. Sans barre, OA est une longueur, toujours positive.</p></div>
+    </div>
+    ${exemple(`<p>La lentille de l'étape 1 : f′ = 3,0 cm. Chaque flèche va de la première lettre à la seconde (trait plein : signe + ; tirets : signe −).</p>
+      ${LA.figAlg(ex, { cotes: TOUS, valeurs: 'valeur', dec: 1, largeurMax: 640, aria: 'Lentille de distance focale 3 cm : OA = −8 cm, OA′ = +4,8 cm, OF = −3 cm, OF′ = +3 cm, AB = +2 cm, A′B′ = −1,2 cm' })}
+      <div class="crs-defile"><table class="crs-tab"><thead><tr><th>Grandeur</th><th>Trajet</th><th>Sens</th><th>Valeur</th></tr></thead>
+        <tbody>${TOUS.map(ligne).join('')}</tbody></table></div>`)}`);
+  // image réelle à lire, puis image virtuelle (loupe) : les signes de OA′ et A′B′ changent
+  const [reelle, lue, place] = LA.melanger(LA.SIT_REELLES).slice(0, 3).map(s => LA.tirerSit([s])), loupe = LA.tirerSit(LA.SIT_LOUPES);
+  c_.aToi(carte, [
+    { titre: 'Le signe', enonce: LA.figAlg(reelle), parties: [versCours(LA.algSignes(reelle, TOUS))] },
+    { titre: 'Le signe et la valeur : sur l\'axe', enonce: LA.figAlg(lue), parties: ['OA', 'OAp'].map(id => versCours(LA.algValeur(lue, id))) },
+    { titre: 'Le signe et la valeur : perpendiculairement à l\'axe', enonce: LA.figAlg(lue), parties: ['AB', 'ApBp'].map(id => versCours(LA.algValeur(lue, id))) },
+    { titre: 'Une image du même côté que l\'objet', enonce: `<p>L'objet est entre F et O (loupe) : l'image n'est plus au même endroit.</p>${LA.figAlg(loupe)}`, parties: ['OAp', 'ApBp'].map(id => versCours(LA.algValeur(loupe, id))) },
+    { titre: 'De la phrase à la valeur', parties: ['objet', 'ecran', 'renversee', 'retour'].map(k => versCours(LA.algPhrase(k))) },
+    { titre: 'De la valeur à la figure', parties: [versCours(LA.algPlacer(place))] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Conjugaison, grandissement, vergence ---------- */
 // cas tirés au hasard : f′ (cm), OA (cm)
 const CAS = [[2.0, -6.0], [4.0, -12], [5.0, -10], [5.0, -20], [10, -15], [10, -30], [4.0, -6.0], [2.0, -10]];
-function etape2(c_) {
-  const carte = c_.carte('2. Relation de conjugaison, grandissement, vergence');
+function etape3(c_) {
+  const carte = c_.carte('3. Relation de conjugaison, grandissement, vergence');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Les distances sont <b>algébriques</b> (surmontées d'une barre), comptées à partir de O, positives dans le sens de la lumière.</p>
+      <p>Dans ces relations, les distances sont <b>algébriques</b> : comptées à partir de O, positives dans le sens de la lumière.</p>
       <div class="cle"><p><b class="cle-titre">Relation de conjugaison.</b></p>
         <p class="crs-formule">${fr('1', OAp)} − ${fr('1', OA)} = ${fr('1', 'f′')}</p></div>
       <div class="cle"><p><b class="cle-titre">Grandissement.</b></p>
@@ -111,6 +145,7 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Rayon par O : non dévié. Rayon parallèle à l'axe : ressort par F′. Rayon par F : ressort parallèle à l'axe.</p></div>
+    <div class="cle"><p>Grandeur algébrique ${OA} : on va de O vers A. Signe + vers la droite et vers le haut, signe − vers la gauche et vers le bas.</p></div>
     <div class="cle"><p class="crs-formule">${fr('1', OAp)} − ${fr('1', OA)} = ${fr('1', 'f′')}</p>
       <p class="crs-formule">γ = ${fr(ApBp, AB)} = ${fr(OAp, OA)}</p>
       <p>C = 1 / f′ (δ, f′ en m).</p></div>
@@ -119,7 +154,7 @@ function aRetenir(c_) {
   return carte;
 }
 
-new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
 LA.menu('module_1_cours');
 </script>
 </body>

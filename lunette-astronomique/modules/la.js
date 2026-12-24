@@ -330,9 +330,10 @@
   /* Grille de choix : une ligne par élément, un choix par ligne, toutes validées ensemble
      (« Entoure l'adjectif qui convient », angle α de chaque force…)
      p.lignes [{ id, label (HTML), bonne (id d'option), indices { id d'option: diagnostic }, apres (HTML affiché une fois réussi) }]
-     p.options [{ id, label }] : les mêmes pour chaque ligne ; p.diag(fausses) → diagnostic d'ensemble (facultatif) */
+     p.options [{ id, label }] : les mêmes pour chaque ligne ; p.diag(fausses) → diagnostic d'ensemble (facultatif) ;
+     p.cls : 'la-grille-ligne' (nom et boutons sur la même ligne) */
   function pGrille(zone, p, api) {
-    const g = el('div', 'la-grille');
+    const g = el('div', 'la-grille' + (p.cls ? ' ' + p.cls : ''));
     g.innerHTML = p.lignes.map(l => `<div class="la-grille-l" data-l="${l.id}">
         <div class="la-grille-nom">${l.label}</div>
         <div class="la-grille-ch" role="group" aria-label="${String(l.label).replace(/<[^>]+>/g, '').replace(/"/g, '')}">

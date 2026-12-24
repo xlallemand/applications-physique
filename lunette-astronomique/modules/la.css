@@ -606,7 +606,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 
 
 /* écriture algébrique : barre au-dessus (OA′, A′B′) */
-.la-bar { display: inline-block; border-top: .08em solid currentColor; padding-top: .04em; line-height: 1.1; }
+.la-bar { text-decoration: overline; text-decoration-thickness: .08em; white-space: nowrap; }  /* pas d'inline-block : la ligne se couperait entre la barre et la ponctuation */
+.fr .la-bar { display: inline-block; text-decoration: none; border-top: .08em solid currentColor; padding-top: .04em; line-height: 1.1; }  /* dans une fraction : la barre reste à l'écart du trait */
 
 /* ---------- Constructions sur quadrillage (modules/construction.js, outil OPT) ---------- */
 .la-cons-fig { margin: 4px 0 10px; }
@@ -686,3 +687,17 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
 .ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
 .ph-faites[open] summary { margin-bottom: 8px; }
+
+/* ---------- grandeurs algébriques (algebrique.js) : une flèche du premier point au second ---------- */
+.la-cote .opt-fl-trait { stroke-width: 2.2; }
+.la-cote-pos .opt-fl-trait { stroke: var(--accent); }
+.la-cote-pos .opt-fl-pointe { fill: var(--accent); }
+.la-cote-neg .opt-fl-trait { stroke: var(--ink-2); stroke-dasharray: 6 4; stroke-linecap: butt; }
+.la-cote-neg .opt-fl-pointe { fill: var(--ink-2); }
+.la-cote-guide { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 4; }
+.la-cote-txt { fill: var(--ink); font-size: 14px; font-weight: 700; paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.la-cote-plus { fill: var(--ink); font-size: 16px; font-weight: 800; }
+.la-grille-ligne .la-grille-l { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.la-grille-ligne .la-grille-nom { min-width: 3.2em; margin: 0; }
+.la-grille-ligne .la-grille-apres { flex: 1 1 100%; margin-top: 2px; }
+.la-grille-ligne .la-grille-apres[hidden] { display: none; }

@@ -1,0 +1,28 @@
+/* ============================================================
+   Styles propres à l'application « Images et couleurs » (Première spécialité).
+   Le reste vient de lunette-astronomique/modules/la.css (questions, écritures,
+   figures d'optique), assets/optique.css, assets/cours.css et assets/sommaire.css.
+   ============================================================ */
+
+/* figures d'une construction pas à pas, ou d'un rayon particulier : une par case */
+.ic-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin: 10px 0; }
+.ic-figs > div { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 8px 10px; }
+.ic-figs .la-dessin { margin: 0 auto 6px; }
+.ic-figs p { margin: 0; font-size: .95rem; }
+
+/* écran posé sur le banc */
+.ic-ecran { stroke: var(--ink-2); stroke-width: 5; stroke-linecap: butt; }
+
+/* tableaux : phrases à la ligne */
+.crs-tab.ic-tab-txt td { white-space: normal; }
+@media (max-width: 480px) { .crs-tab.ic-tab-txt th, .crs-tab.ic-tab-txt td { padding: 6px 6px; font-size: .88rem; } }
+
+/* figure à compléter : elle reste en haut de l'écran (sous le bandeau du téléphone, 54 px) pendant que les étapes défilent */
+.ic-collee { position: sticky; top: 0; z-index: 4; background: var(--sheet); padding: 6px 0 2px; box-shadow: 0 8px 8px -8px var(--ink-3); }
+.ic-collee .la-cons-fig { margin: 0; }
+.ic-collee .la-cons-fig svg { max-height: 44vh; }
+.ic-collee ~ * .ph-partie, .ic-collee ~ .crs-partie { scroll-margin-top: 48vh; }
+@media (max-width: 899px) {
+  .ic-collee { top: 54px; }
+  .ic-collee ~ * .ph-partie, .ic-collee ~ .crs-partie { scroll-margin-top: calc(48vh + 54px); }
+}

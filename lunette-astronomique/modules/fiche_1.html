@@ -14,6 +14,7 @@
 <script src="la.js"></script>
 <script src="construction.js"></script>
 <script src="figures.js"></script>
+<script src="algebrique.js"></script>
 </head>
 <body>
 <div id="app-nav"></div>
@@ -31,6 +32,14 @@ document.getElementById('fiche').innerHTML = `
     <div class="cle"><p>Centre optique O ; foyer objet F et foyer image F′, symétriques par rapport à O ; distance focale f′ = ${bar('OF′')} > 0.</p>
       <p>Rayon par O : non dévié. Rayon parallèle à l'axe : ressort par F′. Rayon par F : ressort parallèle à l'axe.</p></div>
     ${LA.figImageLentille()}
+  </section>
+
+  <section class="er-card" id="algebrique">
+    <h3 class="cours-titre">Grandeurs algébriques</h3>
+    <div class="cle"><p>${OA} : longueur OA <b>et</b> sens du trajet de O vers A.</p>
+      <p>Vers la droite (sens de la lumière) ou vers le haut : signe +. Vers la gauche ou vers le bas : signe −.</p>
+      <p>${bar('AO')} = −${OA}.</p></div>
+    ${LA.figAlg(LA.sitAlg({ f: 3, a: -8, h: 2 }), { cotes: ['OA', 'OAp', 'OF', 'OFp', 'AB', 'ApBp'], valeurs: 'valeur', dec: 1, largeurMax: 640 })}
   </section>
 
   <section class="er-card" id="relations">

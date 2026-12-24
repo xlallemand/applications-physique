@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : grandeurs algébriques — Images et couleurs</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="ic.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="ic.js"></script>
+<script src="../../lunette-astronomique/modules/construction.js"></script>
+<script src="../../lunette-astronomique/modules/figures.js"></script>
+<script src="../../lunette-astronomique/modules/algebrique.js"></script>
+<script src="construction-image.js"></script>
+<script src="relations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 1 / 3</span>
+    <h2 class="er-titre">Grandeurs algébriques</h2>
+    <p class="er-contexte">Avant ou après la lentille ? Vers le haut ou vers le bas ? Une longueur ne le dit pas. On ajoute un <b>signe</b> : c'est une <b>grandeur algébrique</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2a : grandeurs algébriques.
+   1. Le long de l'axe : OA, OA′, OF, OF′
+   2. Perpendiculairement à l'axe : AB, A′B′
+   3. L'ordre des lettres ; de la phrase à la valeur, de la valeur à la figure
+   (figures et questions : lunette-astronomique/modules/algebrique.js)
+   ============================================================ */
+const { exemple } = COURS;
+const { bar, versCours, tirerSit, sitAlg, melanger, signe } = LA, B = IC.B;
+const EX = sitAlg({ f: 2, a: -6, h: 2 }), EX_LOUPE = sitAlg({ f: 4, a: -2, h: 1 });
+// un tableau « grandeur, trajet, sens, valeur »
+const SENS = { h: ['gauche', 'droite'], v: ['bas', 'haut'] };
+const ligne = (sit, id) => { const g = LA.gAlg(id), v = g.v(sit); return `<tr><td>${bar(g.nom)}</td><td>${g.de} → ${g.vers}</td><td>${SENS[g.axe][v > 0 ? 1 : 0]}</td><td><b>${signe(v)} cm</b></td></tr>`; };
+const tableau = (sit, ids) => `<div class="crs-defile"><table class="crs-tab"><thead><tr><th>Grandeur</th><th>Trajet</th><th>Sens</th><th>Valeur</th></tr></thead><tbody>${ids.map(id => ligne(sit, id)).join('')}</tbody></table></div>`;
+// situations toutes différentes dans la page
+const SITS = melanger(LA.SIT_REELLES).map(s => tirerSit([s])), LOUPES = melanger(LA.SIT_LOUPES).map(s => tirerSit([s]));
+
+/* ---------- 1. Le long de l'axe ---------- */
+function etape1(c) {
+  const carte = c.carte('1. Le long de l\'axe : avant ou après la lentille ?');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>« A est à 6 cm de O » : de quel côté ? Pour le dire, on écrit une <b>barre</b> au-dessus des lettres et on ajoute un <b>signe</b>.</p>
+      <div class="cle"><p><b class="cle-titre">Lire ${B.OA}.</b></p>
+        <ul class="er-liste"><li>Mets ton doigt sur la <b>première lettre</b> : O.</li>
+          <li>Va jusqu'à la <b>seconde lettre</b> : A.</li>
+          <li>Tu vas <b>vers la droite</b>, comme la lumière : signe <b>+</b>.</li>
+          <li>Tu vas <b>vers la gauche</b> : signe <b>−</b>.</li></ul></div>
+    </div>
+    ${exemple(`<p>1 carreau = 1 cm. Chaque flèche va de la première lettre à la seconde.</p>
+      ${LA.figAlg(EX, { cotes: ['OA', 'OAp', 'OF', 'OFp'], valeurs: 'valeur' })}
+      ${tableau(EX, ['OA', 'OAp', 'OF', 'OFp'])}
+      <p>La distance focale f′ est ${B.OFp} : elle est positive. ${B.OF} = −f′.</p>`)}`);
+  c.aToi(carte, [
+    { titre: 'Le signe', enonce: LA.figAlg(SITS[0]), parties: [versCours(LA.algSignes(SITS[0], ['OA', 'OAp', 'OF', 'OFp']))] },
+    { titre: 'Le signe et la valeur', enonce: LA.figAlg(SITS[1]), parties: ['OA', 'OAp', 'OF'].map(id => versCours(LA.algValeur(SITS[1], id))) },
+    { titre: 'Avec une loupe', enonce: `<p>L'image est maintenant du même côté que l'objet.</p>${LA.figAlg(LOUPES[0])}`, parties: ['OA', 'OAp'].map(id => versCours(LA.algValeur(LOUPES[0], id))) },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Perpendiculairement à l'axe ---------- */
+function etape2(c) {
+  const carte = c.carte('2. Perpendiculairement à l\'axe : vers le haut ou vers le bas ?');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Même méthode pour la taille de l'objet et celle de l'image : pars de la première lettre, va vers la seconde.</p>
+      <div class="cle"><p><b class="cle-titre">Lire ${B.AB} et ${B.ApBp}.</b></p>
+        <ul class="er-liste"><li>Tu montes : signe <b>+</b>.</li><li>Tu descends : signe <b>−</b>.</li></ul>
+        <p>Une image <b>renversée</b> a donc une taille algébrique <b>négative</b> : ${B.ApBp} < 0.</p></div>
+    </div>
+    ${exemple(`<p><b>Image renversée</b> (1 carreau = 1 cm).</p>
+      ${LA.figAlg(EX, { cotes: ['AB', 'ApBp'], valeurs: 'valeur' })}
+      ${tableau(EX, ['AB', 'ApBp'])}
+      <p><b>Image droite</b>, avec une loupe.</p>
+      ${LA.figAlg(EX_LOUPE, { cotes: ['AB', 'ApBp'], valeurs: 'valeur' })}
+      ${tableau(EX_LOUPE, ['AB', 'ApBp'])}`)}`);
+  c.aToi(carte, [
+    { titre: 'Une première figure', enonce: LA.figAlg(SITS[2]), parties: ['AB', 'ApBp'].map(id => versCours(LA.algValeur(SITS[2], id))) },
+    { titre: 'Une seconde figure', enonce: LA.figAlg(LOUPES[1]), parties: ['AB', 'ApBp'].map(id => versCours(LA.algValeur(LOUPES[1], id))) },
+    { titre: 'Les six grandeurs', enonce: LA.figAlg(SITS[3]), parties: [versCours(LA.algSignes(SITS[3], ['OA', 'OAp', 'OF', 'OFp', 'AB', 'ApBp']))] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. L'ordre des lettres ---------- */
+function etape3(c) {
+  const carte = c.carte('3. L\'ordre des lettres compte');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Échanger les lettres change le signe.</b></p>
+        <p class="crs-formule">${bar('AO')} = −${B.OA}</p>
+        <p>Sans barre, OA est une <b>longueur</b> : elle est toujours positive.</p></div>
+    </div>
+    ${exemple(`<p>Un objet est à 6 cm devant la lentille.</p>
+      ${LA.demo(['Longueur : OA = 6 cm', `De O vers A, vers la gauche : ${B.OA} = −6 cm`, `De A vers O, vers la droite : ${bar('AO')} = +6 cm`])}`)}`);
+  c.aToi(carte, [
+    { titre: 'Attention à l\'ordre', enonce: LA.figAlg(SITS[4]), parties: ['AO', 'ApO', 'BA'].map(id => versCours(LA.algValeur(SITS[4], id))) },
+    { titre: 'De la phrase à la valeur', parties: ['objet', 'ecran', 'virtuelle', 'renversee', 'droite', 'foyerObjet'].map(k => versCours(LA.algPhrase(k))) },
+    { titre: 'De la valeur à la figure', parties: [versCours(LA.algPlacer(SITS[5])), versCours(LA.algPlacer(LOUPES[2]))] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p>${B.OA} : de O vers A. Vers la droite ou vers le haut : +. Vers la gauche ou vers le bas : −.</p></div>
+    <div class="cle"><p>Objet devant la lentille : ${B.OA} < 0.</p>
+      <p>Image réelle, après la lentille : ${B.OAp} > 0. Image virtuelle, avant la lentille : ${B.OAp} < 0.</p>
+      <p>Image droite : ${B.ApBp} > 0. Image renversée : ${B.ApBp} < 0 (avec ${B.AB} > 0).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours suivant : grandissement →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#algebrique">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+IC.menu('module_2a_cours');
+</script>
+</body>
+</html>

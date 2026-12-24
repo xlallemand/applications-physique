@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions, relations — Images et couleurs</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="ic.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="ic.js"></script>
+<script src="../../lunette-astronomique/modules/construction.js"></script>
+<script src="../../lunette-astronomique/modules/figures.js"></script>
+<script src="../../lunette-astronomique/modules/algebrique.js"></script>
+<script src="construction-image.js"></script>
+<script src="relations.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 2 : 10 questions sur les relations (valeurs tirées au hasard).
+   1. lire OA′ et A′B′ sur une figure     2. de la phrase à la grandeur algébrique
+   3. |γ| avec les longueurs              4. interpréter γ
+   5. A′B′ à partir de γ                  6. OA′ d'une image réelle
+   7. OA′ d'une loupe                     8. distance focale
+   9. les deux relations : décrire l'image
+   10. les deux relations : retrouver f′ à partir de γ
+   (parties de question : relations.js et lunette-astronomique/modules/algebrique.js)
+   ============================================================ */
+const { fr, fmt, demo, proche, hasard, melanger, tirerSit } = LA, B = IC.B, n = IC.n;
+
+function lecture() {
+  const sit = tirerSit(hasard([LA.SIT_REELLES, LA.SIT_LOUPES]), hasard([1, 2, 5]));
+  return { theme: 'Lire une grandeur algébrique', figure: z => { z.insertAdjacentHTML('beforeend', LA.figAlg(sit)); }, parties: [LA.algValeur(sit, 'OAp'), LA.algValeur(sit, 'ApBp')] };
+}
+function phrases() {
+  const [a, b] = melanger(['objet', 'ecran', 'virtuelle', 'renversee', 'droite', 'retour']);
+  return { theme: 'De la phrase à la valeur', parties: [LA.algPhrase(a), LA.algPhrase(b)] };
+}
+function longueurs(k) {
+  const g = Math.abs(k.g);
+  return { theme: 'Comparer les longueurs', enonce: `<p>Un objet de ${n(k.h)} cm a une image de ${n(Math.abs(k.hp))} cm.</p>`, parties: [{ type: 'nombre', q: 'Calcule |γ|, la valeur du grandissement sans son signe.', label: '|γ| =', valeur: g, rel: .02, calc: true, signe: false, affiche: n(g),
+    diag: v => (proche(v, 1 / g, .02) ? 'Tu as inversé le quotient : l\'image est en haut, l\'objet en bas.' : `|γ| = ${fr('A′B′', 'AB')}.`), solution: demo([`|γ| = ${fr('A′B′', 'AB')}`, `= ${fr(n(Math.abs(k.hp)), n(k.h))}`, `= ${IC.cal(n(g))}`]) }] };
+}
+function interpreter() {
+  const [g1, g2] = melanger([hasard([-3, -2.5, -1.5]), hasard([-.2, -.4, -.8]), hasard([1.2, 2.5, 4])]);
+  return { theme: 'Interpréter le grandissement', parties: [g1, g2].map(g => Object.assign(IC.qSensTaille({ g }), { q: `γ = ${fmt(g)}. L'image est :` })) };
+}
+const taille = k => ({ theme: 'Taille de l\'image', enonce: `<p>${IC.donnees(k, ['g', 'h'])}</p>`, parties: [IC.qTaille(k)] });
+const position = k => ({ theme: 'Position de l\'image', enonce: `<p>${IC.donnees(k, ['f', 'a'])}</p>`, parties: [IC.qConj(k)] });
+const loupe = k => ({ theme: 'Une loupe', enonce: `<p>Un timbre est à ${n(-k.a)} cm devant une loupe de distance focale f′ = ${n(k.f)} cm.</p>`, parties: [IC.qConj(k), IC.qReelle(k)] });
+const focale = k => ({ theme: 'Distance focale', enonce: `<p>Un objet est à ${n(-k.a)} cm devant une lentille. Son image est nette sur un écran, à ${n(k.ap)} cm après la lentille.</p>`, parties: [IC.qFocale(k)] });
+const ensemble = k => ({ theme: 'Les deux relations', enonce: `<p>${IC.donnees(k, ['f', 'a', 'h'])}</p>`, parties: [IC.qConj(k), IC.qGamma(k, 'distances'), IC.qSensTaille(k), IC.qTaille(k)] });
+const inverse = k => ({ theme: 'De γ à la distance focale', enonce: `<p>${IC.donnees(k, ['a', 'g'])}</p>`, parties: [IC.qOAp(k), IC.qFocale(k)] });
+
+LA.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 2 · QUESTIONS', titre: 'Grandissement et relation de conjugaison',
+  intro: '<p class="er-contexte">Grandeurs algébriques, grandissement, relation de conjugaison, puis les deux relations ensemble. Les valeurs changent à chaque série.</p>',
+  questions() {
+    // un cas différent par question
+    const r = melanger(IC.CAS_REELS).map(x => IC.cas([x])), l = melanger(IC.CAS_LOUPES).map(x => IC.cas([x]));
+    return [lecture(), phrases(), longueurs(r[0]), interpreter(), taille(hasard([r[1], l[1]])), position(r[2]), loupe(l[0]), focale(r[3]), ensemble(hasard([r[4], l[2]])), inverse(r[5])];
+  },
+  revoir: { href: 'module_2c_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_3_questions.html', label: 'Module 3 : constructions et relations →' },
+});
+IC.menu('module_2_questions');
+</script>
+</body>
+</html>

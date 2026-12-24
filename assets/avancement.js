@@ -126,6 +126,11 @@
     'electrolyse': { ex: 11, pages: [
       'module_1_cours', 'module_1_simulation', 'module_1_questions', 'module_2_cours', 'module_2_simulation', 'module_2_questions',
       'module_3_cours', 'module_3_questions', 'module_4_cours', 'module_4_questions'] },
+    'images-couleurs': { pages: [
+      'module_1_cours', 'module_1_questions',
+      'module_2a_cours', 'module_2b_cours', 'module_2c_cours', 'module_2_questions',
+      'module_3_questions',
+      'module_4_cours', '↗lunette-astronomique/module_2_cours'] },
     'forces-vitesse': { pages: ['↗bilan-forces/module_6_simulation', 'module_2_cours', 'module_2_questions'] },
     'principe-dynamique': { ex: 11, pages: [
       'module_1_cours', 'module_1_questions', '↗bilan-forces/module_6_simulation',

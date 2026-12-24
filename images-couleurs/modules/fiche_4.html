@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : fiche récapitulative — Images et couleurs</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="ic.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="ic.js"></script>
+<script src="../../lunette-astronomique/modules/construction.js"></script>
+<script src="../../lunette-astronomique/modules/figures.js"></script>
+<script src="../../lunette-astronomique/modules/algebrique.js"></script>
+<script src="construction-image.js"></script>
+<script src="relations.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 4 */
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 4 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">L'infini et le plan focal sont conjugués</h2></div>
+
+  <section class="er-card" id="infini">
+    <h3 class="cours-titre">Objet à l'infini</h3>
+    <div class="cle"><p>Objet très éloigné : les rayons issus d'un de ses points arrivent parallèles entre eux.</p>
+      <p>L'image est dans le <b>plan focal image</b>, perpendiculaire à l'axe en F′.</p></div>
+    ${LA.figCas('axe')}
+  </section>
+
+  <section class="er-card" id="foyer">
+    <h3 class="cours-titre">Objet dans le plan focal objet</h3>
+    <div class="cle"><p>Les rayons issus d'un point du plan focal objet ressortent parallèles entre eux.</p>
+      <p>L'image est <b>à l'infini</b>.</p></div>
+    ${LA.figCas('foyer')}
+  </section>
+
+  <section class="er-card" id="terminale">
+    <h3 class="cours-titre">En terminale : la lunette astronomique</h3>
+    <div class="cle"><p>Première lentille : astre à l'infini → image dans son plan focal image.</p>
+      <p>Seconde lentille : cette image est dans son plan focal objet → image finale à l'infini.</p></div>
+    <div class="ph-lien-app"><p>Pour t'entraîner : application Lunette astronomique (nouvel onglet).</p>
+      <a class="btn-small" href="../../lunette-astronomique/modules/module_2_cours.html" target="_blank" rel="noopener">L'infini et le plan focal sont conjugués ↗</a></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_4_cours.html">Revoir le cours</a></div>`;
+IC.menu('fiche_4');
+</script>
+</body>
+</html>

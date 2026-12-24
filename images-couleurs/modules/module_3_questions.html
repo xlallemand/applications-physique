@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : questions, constructions et relations — Images et couleurs</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="ic.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="ic.js"></script>
+<script src="../../lunette-astronomique/modules/construction.js"></script>
+<script src="../../lunette-astronomique/modules/figures.js"></script>
+<script src="../../lunette-astronomique/modules/algebrique.js"></script>
+<script src="construction-image.js"></script>
+<script src="relations.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 3 : 6 questions qui mêlent constructions et relations.
+   1. image réelle réduite : construire, lire OA′, retrouver OA′ par le calcul, γ
+   2. image réelle agrandie : calculer OA′, γ, A′B′, placer l'image, vérifier avec un rayon
+   3. loupe : construire, calculer OA′ et γ
+   4. figure à l'échelle (1 carreau ↔ 2, 5 ou 10 cm) : construire, lire, calculer
+   5. γ et OA donnés : OA′, f′, puis F′ sur la figure
+   6. un écran où l'image est nette : rayon parallèle à l'axe, F′, f′ par le calcul
+   (figure : construction-image.js ; calculs : relations.js ; lecture : algebrique.js)
+   ============================================================ */
+const { fr, fmt, melanger, hasard, tirerSit } = LA, B = IC.B, n = IC.n;
+const cm = e => (e === 1 ? '1 carreau = 1 cm' : `1 carreau ↔ ${fmt(e)} cm`);
+// valeurs en cm d'une situation en carreaux
+const enCm = s => ({ f: s.f * s.ech, a: s.a * s.ech, ap: s.ap * s.ech, h: s.h * s.ech, hp: s.hp * s.ech, g: s.g });
+const donnees = (s, ids) => `<p>${IC.donnees(enCm(s), ids)} (${cm(s.ech)}).</p>`;
+const q = (theme, pl, enonce, parties) => ({ theme, enonce, figure: z => pl.monter(z), parties });
+
+function reduite(sit) {
+  const pl = IC.Planche(sit), k = enCm(sit);
+  return q('Construire puis calculer', pl, donnees(sit, ['f', 'a', 'h']), pl.construction(['parallele', 'centre']).concat([
+    LA.algValeur(sit, 'OAp'), Object.assign(IC.qConj(k), { q: `Vérifie par le calcul : que donne la relation de conjugaison pour ${B.OAp} ?` }), IC.qGamma(k, 'distances')]));
+}
+function agrandie(sit) {
+  const pl = IC.Planche(sit), k = enCm(sit);
+  return q('Calculer puis construire', pl, donnees(sit, ['f', 'a', 'h']), [IC.qConj(k), IC.qGamma(k, 'distances'), IC.qTaille(k), pl.imageCalculee(),
+    pl.rayonVersImage(sit.h, 'Vérifie : trace la suite du rayon issu de B <b>parallèle à l\'axe optique</b>.')]);
+}
+function loupe(sit) {
+  const pl = IC.Planche(sit), k = enCm(sit);
+  return q('Une loupe', pl, donnees(sit, ['f', 'a', 'h']), pl.construction(['parallele', 'centre']).concat([LA.algValeur(sit, 'OAp'), Object.assign(IC.qConj(k), { q: `Vérifie par le calcul : que donne la relation de conjugaison pour ${B.OAp} ?` }), IC.qGamma(k, 'distances'), IC.qSensTaille(k)]));
+}
+function echelle(sit) {
+  const pl = IC.Planche(sit), k = enCm(sit);
+  return q('Une figure à l\'échelle', pl, donnees(sit, ['f', 'a', 'h']), pl.construction(['foyer', 'centre']).concat([LA.algValeur(sit, 'OAp'), LA.algValeur(sit, 'ApBp'), IC.qGamma(k, 'tailles')]));
+}
+function retrouver(sit) {
+  const pl = IC.Planche(sit, { sansFoyers: true }), k = enCm(sit);
+  return q('Retrouver le foyer image', pl, `${donnees(sit, ['a', 'h', 'g'])}<p>Les foyers ne sont pas placés sur la figure.</p>`, [IC.qOAp(k), IC.qTaille(k), pl.imageCalculee(),
+    pl.rayonVersImage(sit.h, 'Trace la suite du rayon issu de B <b>parallèle à l\'axe optique</b>.'), pl.foyer(1, { lire: true }), Object.assign(IC.qFocale(k), { q: 'Vérifie par le calcul : que vaut f′ ?' })]);
+}
+function ecran(sit) {
+  const pl = IC.Planche(sit, { sansFoyers: true, ecran: true }), k = enCm(sit);
+  return q('Une image nette sur un écran', pl, `<p>L'image de AB est nette sur l'écran (${cm(sit.ech)}). La distance focale de la lentille est inconnue.</p>`, [pl.rayon('centre'), pl.pointBEcran(),
+    pl.rayonVersImage(sit.h, 'Trace la suite du rayon issu de B <b>parallèle à l\'axe optique</b>.'), pl.foyer(1, { lire: true }), LA.algValeur(sit, 'OA'), LA.algValeur(sit, 'OAp'), Object.assign(IC.qFocale(k), { q: 'Vérifie par le calcul : que vaut f′ ?' })]);
+}
+
+LA.serie({
+  app: document.getElementById('app'), nombre: 6,
+  badge: 'MODULE 3 · QUESTIONS', titre: 'Constructions et relations',
+  intro: '<p class="er-contexte">Une même lentille, deux méthodes : la construction sur la figure et le calcul. Les deux doivent donner le même résultat. Les situations changent à chaque série.</p>',
+  questions() {
+    // situations toutes différentes : images réduites (p), agrandies (g)
+    const p = melanger(IC.PETITES), g = melanger(IC.GRANDES);
+    return [reduite(tirerSit([p[0]], 1)), agrandie(tirerSit([g[0]], 1)), loupe(tirerSit(IC.LOUPES, 1)), echelle(tirerSit([p[1]], hasard([2, 5, 10]))), retrouver(tirerSit([p[2]], hasard([2, 5]))), ecran(tirerSit([g[1]], hasard([1, 2, 10])))];
+  },
+  revoir: { href: 'module_2c_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_4_cours.html', label: 'Module 4 : l\'infini et le plan focal →' },
+});
+IC.menu('module_3_questions');
+</script>
+</body>
+</html>

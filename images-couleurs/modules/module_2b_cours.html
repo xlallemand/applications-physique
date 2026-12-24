@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : grandissement — Images et couleurs</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="ic.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="ic.js"></script>
+<script src="../../lunette-astronomique/modules/construction.js"></script>
+<script src="../../lunette-astronomique/modules/figures.js"></script>
+<script src="../../lunette-astronomique/modules/algebrique.js"></script>
+<script src="construction-image.js"></script>
+<script src="relations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 2 / 3</span>
+    <h2 class="er-titre">Grandissement</h2>
+    <p class="er-contexte">Combien de fois l'image est-elle plus grande que l'objet ? Est-elle à l'endroit ou renversée ? Un seul nombre répond aux deux questions : le <b>grandissement γ</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2b : grandissement.
+   1. Avec les longueurs : |γ| = A′B′ / AB = OA′ / OA (sans signe)
+   2. Avec les grandeurs algébriques : le signe de γ dit si l'image est retournée
+   3. γ à partir des positions, taille de l'image
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, fr, demo, fmt, versCours, sitAlg, melanger, proche } = LA, B = IC.B, n = IC.n, cal = IC.cal;
+const EX = sitAlg({ f: 2, a: -6, h: 2 }), LOUPE = sitAlg({ f: 4, a: -2, h: 1 });
+const FORMULE = `γ = ${fr(B.ApBp, B.AB)} = ${fr(B.OAp, B.OA)}`;
+
+/* ---------- 1. Avec les longueurs ---------- */
+function etape1(c) {
+  const carte = c.carte('1. Comparer les longueurs');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Pour comparer l'image à l'objet, on <b>divise</b> la taille de l'image par celle de l'objet. On utilise d'abord des <b>longueurs</b> (sans barre, toutes positives).</p>
+      <div class="cle"><p class="crs-formule">|γ| = ${fr('A′B′', 'AB')} = ${fr('OA′', 'OA')}</p>
+        <p>|γ| se lit « valeur de gamma sans son signe ». C'est un nombre <b>sans unité</b>.</p>
+        <ul class="er-liste"><li>|γ| > 1 : image <b>plus grande</b> que l'objet.</li>
+          <li>|γ| = 1 : image de <b>même taille</b>.</li>
+          <li>|γ| < 1 : image <b>plus petite</b> que l'objet.</li></ul></div>
+      <p>Les deux quotients sont égaux : le rayon qui passe par O forme deux triangles, OAB et OA′B′, de mêmes angles (théorème de Thalès).</p>
+    </div>
+    ${exemple(`<p>1 carreau = 1 cm. On compte : AB = 2 cm, A′B′ = 1 cm, OA = 6 cm, OA′ = 3 cm.</p>
+      ${LA.figAlg(EX, { rayons: true })}
+      ${demo([`|γ| = ${fr('A′B′', 'AB')}`, `= ${fr('1', '2')}`, `= ${cal('0,5')}`, `|γ| = ${fr('OA′', 'OA')}`, `= ${fr('3', '6')}`, `= ${cal('0,5')}`, '> L\'image est deux fois plus petite que l\'objet.'])}`)}`);
+  // longueurs seulement : aucun signe à donner
+  const [k1, k2] = melanger(IC.CAS_REELS).slice(0, 2).map(x => IC.cas([x])), g1 = -k1.g, g2 = -k2.g;
+  c.aToi(carte, [
+    { titre: 'Avec les tailles', enonce: `<p>Un objet mesure ${n(k1.h)} cm ; son image mesure ${n(-k1.hp)} cm.</p>`, parties: [
+      versCours({ type: 'nombre', q: 'Calcule |γ|.', label: '|γ| =', valeur: g1, rel: .02, calc: true, signe: false, affiche: n(g1),
+        diag: v => (proche(v, 1 / g1, .02) ? 'Tu as inversé le quotient : l\'image est en haut, l\'objet en bas.' : `|γ| = ${fr('A′B′', 'AB')} : taille de l'image divisée par taille de l'objet.`),
+        solution: demo([`|γ| = ${fr('A′B′', 'AB')}`, `= ${fr(n(-k1.hp), n(k1.h))}`, `= ${cal(n(g1))}`]) }),
+      versCours({ type: 'choix', q: 'L\'image est donc :', bonne: g1 > 1 ? 'g' : 'p', options: [o('g', 'plus grande que l\'objet'), o('p', 'plus petite que l\'objet')], indice: 'Compare |γ| à 1.', solution: `<p>|γ| = ${n(g1)} ${g1 > 1 ? '> 1 : image plus grande' : '< 1 : image plus petite'} que l'objet.</p>` })] },
+    { titre: 'Avec les distances', enonce: `<p>Un objet de ${n(k2.h)} cm est à ${n(-k2.a)} cm de la lentille ; son image est à ${n(k2.ap)} cm de la lentille.</p>`, parties: [
+      versCours({ type: 'nombre', q: 'Calcule |γ|.', label: '|γ| =', valeur: g2, rel: .02, calc: true, signe: false, affiche: n(g2),
+        diag: v => (proche(v, 1 / g2, .02) ? 'Tu as inversé le quotient : la distance de l\'image est en haut, celle de l\'objet en bas.' : `|γ| = ${fr('OA′', 'OA')}.`),
+        solution: demo([`|γ| = ${fr('OA′', 'OA')}`, `= ${fr(n(k2.ap), n(-k2.a))}`, `= ${cal(n(g2))}`]) }),
+      versCours({ type: 'nombre', q: 'Déduis-en la taille A′B′ de l\'image.', label: 'A′B′ =', unite: 'cm', valeur: -k2.hp, rel: .02, calc: true, signe: false, affiche: n(-k2.hp),
+        diag: v => (proche(v, k2.h / g2, .02) ? 'A′B′ = |γ| × AB : multiplie au lieu de diviser.' : 'A′B′ = |γ| × AB.'),
+        solution: demo(['A′B′ = |γ| × AB', `= ${n(g2)} × ${n(k2.h)}`, `= ${cal(n(-k2.hp) + ' cm')}`]) })] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Le signe de γ ---------- */
+// l'objet et ses images pour plusieurs valeurs de γ (flèches côte à côte sur l'axe)
+function figGamma() {
+  const C = LA.COUL, { fl, txt } = LA, y0 = 112, u = 42, cas = [[2, '2'], [1, '1'], [.5, '0,5'], [-.5, '−0,5'], [-1, '−1'], [-2, '−2']];
+  let s = `<line x1="8" y1="${y0}" x2="392" y2="${y0}" stroke="${C.objet}" stroke-width="1.5"/>`;
+  s += fl(38, y0, 38, y0 - u, C.objet, { ep: 3, lt: 11 }) + txt(38, 20, 'objet', { a: 'middle', t: 14, g: 800, c: C.objet });
+  cas.forEach(([g, t], i) => {
+    const x = 96 + i * 53;
+    s += fl(x, y0, x, y0 - g * u, C.image, { ep: 3, lt: 11 }) + txt(x, 20, t, { a: 'middle', t: 15, g: 800, c: C.image });
+  });
+  s += `<line x1="66" y1="6" x2="66" y2="206" stroke="${C.grille}" stroke-width="1.5"/><line x1="228" y1="6" x2="228" y2="206" stroke="${C.grille}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  s += txt(147, 204, 'γ > 0 : droite', { a: 'middle', t: 14, g: 700 }) + txt(312, 226, 'γ < 0 : renversée', { a: 'middle', t: 14, g: 700 });
+  return LA.svg(400, 234, s, 'Un objet AB et ses images pour γ = 2 ; 1 ; 0,5 (images droites) et γ = −0,5 ; −1 ; −2 (images renversées)');
+}
+function etape2(c) {
+  const carte = c.carte('2. Le signe de γ : l\'image est-elle retournée ?');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>|γ| = 2 dit que l'image est deux fois plus grande. Mais est-elle à l'endroit ? On remplace les longueurs par des <b>grandeurs algébriques</b> : γ prend un <b>signe</b>.</p>
+      <div class="cle"><p class="crs-formule">γ = ${fr(B.ApBp, B.AB)}</p>
+        <p>L'objet est dressé vers le haut : ${B.AB} > 0. Le signe de γ est donc celui de ${B.ApBp}.</p>
+        <ul class="er-liste"><li>Image <b>droite</b> : ${B.ApBp} > 0, donc <b>γ > 0</b>.</li>
+          <li>Image <b>renversée</b> : ${B.ApBp} < 0, donc <b>γ < 0</b>.</li></ul></div>
+      <div class="cle"><p><b class="cle-titre">Deux informations dans γ.</b></p>
+        <ul class="er-liste"><li>Son <b>signe</b> donne le <b>sens</b> : + droite, − renversée.</li>
+          <li>Sa <b>valeur sans le signe</b> donne la <b>taille</b> : on la compare à 1.</li></ul></div>
+    </div>
+    ${exemple(`<p>Le même objet et ses images pour six valeurs de γ (écrites au-dessus).</p>
+      ${figGamma()}
+      <p>γ = −0,5 : le signe − dit « renversée », 0,5 dit « deux fois plus petite ».</p>
+      <p>Attention : −2 est plus petit que 1, mais l'image est <b>plus grande</b> que l'objet. C'est |γ| = 2 que l'on compare à 1.</p>`)}`);
+  const gs = [hasard([-3, -2.5, -4]), hasard([-.2, -.4, -.25]), hasard([1.5, 3, 4])].map(g => ({ g }));
+  const t = hasard([2, 3, 4]), h = hasard([1.5, 2, 2.5]), k = IC.cas(IC.CAS_REELS);
+  const phrase = (q, valeur, mot) => versCours({ type: 'nombre', q: `${q} Que vaut γ ?`, label: 'γ =', valeur, rel: .02, affiche: fmt(+valeur.toPrecision(2)),
+    diag: v => (proche(v, -valeur, .03) ? `La valeur est bonne, pas le signe : une image ${mot} a un grandissement ${valeur > 0 ? 'positif' : 'négatif'}.` : proche(Math.abs(v), Math.abs(1 / valeur), .03) ? 'Compare à 1 : plus grande, |γ| > 1 ; plus petite, |γ| < 1.' : 'Trouve d\'abord |γ| avec la taille, puis ajoute le signe avec le sens.'),
+    solution: `<p>Image ${mot} : γ ${valeur > 0 ? '> 0' : '< 0'}.</p><p>γ = <b>${fmt(+valeur.toPrecision(2))}</b></p>` });
+  c.aToi(carte, [
+    { titre: 'De γ à l\'image', parties: melanger(gs).map(k => versCours(Object.assign(IC.qSensTaille(k), { q: `γ = ${fmt(k.g)}. L'image est :` }))) },
+    { titre: 'De l\'image à γ', parties: [
+      phrase(`L'image est renversée et ${t} fois plus grande que l'objet.`, -t, 'renversée'),
+      phrase('L\'image est droite et 5 fois plus grande que l\'objet.', 5, 'droite'),
+      phrase('L\'image est renversée et 2 fois plus petite que l\'objet.', -.5, 'renversée')] },
+    { titre: 'Avec les tailles algébriques', enonce: `<p>${IC.donnees(k, ['h', 'hp'])}</p>`, parties: [versCours(IC.qGamma(k, 'tailles'))] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Avec les positions ---------- */
+function etape3(c) {
+  const carte = c.carte('3. γ avec la position de l\'image');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p class="crs-formule">${FORMULE}</p></div>
+      <p>L'objet est avant la lentille : ${B.OA} < 0, toujours. C'est donc la place de l'image qui donne le signe de γ.</p>
+      <div class="cle"><ul class="er-liste"><li>Image <b>réelle</b> (après la lentille) : ${B.OAp} > 0, donc γ < 0 : image <b>renversée</b>.</li>
+          <li>Image <b>virtuelle</b> (avant la lentille) : ${B.OAp} < 0, donc γ > 0 : image <b>droite</b>.</li></ul></div>
+      <p>Si tu connais γ, tu obtiens la taille de l'image : ${B.ApBp} = γ × ${B.AB}.</p>
+    </div>
+    ${exemple(`<p><b>Image réelle</b> (1 carreau = 1 cm).</p>
+      ${LA.figAlg(EX, { cotes: ['OA', 'OAp', 'AB', 'ApBp'], valeurs: 'valeur' })}
+      ${demo([`γ = ${fr(B.OAp, B.OA)}`, `= ${fr('+3', '−6')}`, `= ${cal('−0,5')}`, `${B.ApBp} = γ × ${B.AB}`, '= −0,5 × 2', `= ${cal('−1 cm')}`])}
+      <p><b>Image virtuelle</b>, avec une loupe.</p>
+      ${LA.figAlg(LOUPE, { cotes: ['OA', 'OAp', 'AB', 'ApBp'], valeurs: 'valeur' })}
+      ${demo([`γ = ${fr(B.OAp, B.OA)}`, `= ${fr('−4', '−2')}`, `= ${cal('+2')}`, `${B.ApBp} = γ × ${B.AB}`, '= 2 × 1', `= ${cal('+2 cm')}`])}`)}`);
+  const k1 = IC.cas(IC.CAS_REELS), k2 = IC.cas(IC.CAS_LOUPES);
+  c.aToi(carte, [
+    { titre: 'Une image sur un écran', enonce: `<p>${IC.donnees(k1, ['a', 'ap', 'h'])}</p>`, parties: [IC.qGamma(k1, 'distances'), IC.qSensTaille(k1), IC.qTaille(k1)].map(versCours) },
+    { titre: 'Une loupe', enonce: `<p>${IC.donnees(k2, ['a', 'ap', 'h'])}</p>`, parties: [IC.qGamma(k2, 'distances'), IC.qSensTaille(k2), IC.qTaille(k2)].map(versCours) },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p class="crs-formule">${FORMULE}</p><p>γ n'a pas d'unité.</p></div>
+    <div class="cle"><p><b>Signe de γ : le sens.</b> γ > 0 : image droite. γ < 0 : image renversée.</p>
+      <p><b>|γ| : la taille.</b> |γ| > 1 : plus grande. |γ| < 1 : plus petite.</p></div>
+    <div class="cle"><p>${B.ApBp} = γ × ${B.AB}</p><p>${B.OAp} = γ × ${B.OA}</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2c_cours.html">Cours suivant : relation de conjugaison →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#grandissement">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+IC.menu('module_2b_cours');
+</script>
+</body>
+</html>

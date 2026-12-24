@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Images et couleurs</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="ic.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="ic.js"></script>
+<script src="../../lunette-astronomique/modules/construction.js"></script>
+<script src="../../lunette-astronomique/modules/figures.js"></script>
+<script src="../../lunette-astronomique/modules/algebrique.js"></script>
+<script src="construction-image.js"></script>
+<script src="relations.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 */
+const { sitAlg } = LA;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Construire l'image d'un objet</h2></div>
+
+  <section class="er-card" id="rayons">
+    <h3 class="cours-titre">Trois rayons particuliers</h3>
+    <div class="cle"><p>O : centre optique ; F : foyer objet (avant la lentille) ; F′ : foyer image (après la lentille) ; F et F′ sont à la distance f′ de O.</p></div>
+    <div class="ic-figs">
+      <div>${IC.figRayon('centre')}<p>Par O : non dévié.</p></div>
+      <div>${IC.figRayon('parallele')}<p>Parallèle à l'axe : ressort par F′.</p></div>
+      <div>${IC.figRayon('foyer')}<p>Par F : ressort parallèle à l'axe.</p></div></div>
+  </section>
+
+  <section class="er-card" id="reelle">
+    <h3 class="cours-titre">Image réelle</h3>
+    <div class="cle"><p>Deux rayons issus de B se croisent en B′. A′ est sur l'axe, à la verticale de B′.</p>
+      <p>On peut recueillir l'image sur un écran.</p></div>
+    ${IC.figImage(sitAlg({ f: 2, a: -6, h: 2 }), { types: ['parallele', 'centre', 'foyer'] })}
+  </section>
+
+  <section class="er-card" id="virtuelle">
+    <h3 class="cours-titre">Image virtuelle : la loupe</h3>
+    <div class="cle"><p>Objet entre F et O : les rayons s'écartent. Leurs <b>prolongements</b>, vers l'arrière, se croisent en B′.</p>
+      <p>On voit l'image en regardant à travers la lentille.</p></div>
+    ${IC.figImage(sitAlg({ f: 4, a: -2, h: 1 }))}
+  </section>
+
+  <section class="er-card" id="place">
+    <h3 class="cours-titre">Selon la place de l'objet</h3>
+    <div class="cle"><p>OA > 2f′ : image réelle, renversée, plus petite.</p>
+      <p>f′ < OA < 2f′ : image réelle, renversée, plus grande.</p>
+      <p>OA < f′ : image virtuelle, droite, plus grande.</p>
+      <p>(OA : distance entre l'objet et la lentille.)</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions : constructions</a></div>`;
+IC.menu('fiche_1');
+</script>
+</body>
+</html>
