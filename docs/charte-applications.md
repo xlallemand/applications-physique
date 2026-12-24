@@ -442,6 +442,17 @@ Avec Playwright / Chromium (déjà installé, ne pas relancer `playwright instal
 
 Limite connue : Safari iOS n'est pas testable dans cet environnement ; le dire explicitement dans le compte rendu.
 
+### Audit de fin de développement (obligatoire)
+
+À la fin de **chaque développement** (nouvelle application, module ajouté, modification d'une application), quand tout est codé, auditer en profondeur **toutes les pages créées ou modifiées**, une par une, sans attendre qu'on le demande :
+
+- faire les vérifications 1 à 9 ci-dessus **et** les contrôles de l'étape « 1. Auditer » de [audit/METHODE.md](audit/METHODE.md) (exactitude scientifique, réponse fausse acceptée ou juste refusée, tolérances, diagnostics, chiffres significatifs, notions manquantes…) ;
+- plusieurs tirages de chaque série (questions en double, valeurs aberrantes, noms qui se chevauchent sur les figures), largeurs de 320 à 1920 px et téléphone en paysage, stockage du navigateur refusé ;
+- **regarder** des captures de chaque page, à 1280 px et 390 px ;
+- code partagé modifié (`assets/`, moteur chargé par une autre application) : tester aussi les applications qui l'utilisent.
+
+**Corriger directement** tout ce qui est trouvé, puis refaire les contrôles touchés par les corrections, jusqu'à ce qu'il ne reste rien. Pas de validation à demander, pas de rapport ni de liste des défauts dans un fichier, pas d'étape dans `docs/audit/suivi.js` : cette procédure-là est réservée aux audits demandés par l'enseignant (`docs/audit/METHODE.md`).
+
 ## 11. Mettre une application existante à la charte
 
 À faire dans cet ordre, application par application, sans toucher au contenu scientifique ni perdre de fonctionnalité :

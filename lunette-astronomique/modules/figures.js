@@ -7,7 +7,8 @@
    LA.figImageLentille()       exemple du cours : f′ = 3,0 cm, AB = 2,0 cm à 8,0 cm de la lentille
    LA.figInfini(cote)          'objet' (rayons parallèles qui arrivent : objet à l'infini),
                                'image' (rayons parallèles qui sortent : image à l'infini)
-   LA.figCas(type)             un des quatre cas construit ('foyer', 'axe', 'plan', 'incline')
+   LA.figCas(type, place)      un des quatre cas construit ('foyer', 'axe', 'plan', 'incline') ;
+                               place (facultatif) : décalage du nom de l'image, en carreaux
    LA.figOeil()                œil au repos : rayons parallèles, image sur la rétine
    LA.figDiametre(mode)        diamètre apparent : 'objet' (AB vu sous l'angle α), 'infini' (rayons
                                parallèles inclinés de α sur l'axe : objet à l'infini)
@@ -33,7 +34,7 @@
   /* ---------- exemple du cours : image d'un objet par une lentille convergente ---------- */
   function figImageLentille() {
     const B = [-8, 2], Ai = [4.8, 0], Bi = [4.8, -1.2];
-    return LA.dessin({ lentilles: [{ x: 0, f: 3, h: 3 }], xmin: -9.5, xmax: 8, ymax: 3.6, pas: 24, largeurMax: 640,
+    return LA.dessin({ lentilles: [{ x: 0, f: 3, h: 3 }], xmin: -9.5, xmax: 8, ymax: 3.6, pas: petit() ? 18 : 24, largeurMax: 640, places: { 'F′': [3.55, 0.6] },
       aria: 'Construction de l\'image A′B′ d\'un objet AB par une lentille convergente de distance focale 3,0 cm' }, F => {
       F.fleche('textes', [-8, 0], B, 'opt-objet');
       F.texte('textes', [-8.45, -0.45], 'A', { cls: 'opt-nom-pt' });
@@ -47,7 +48,7 @@
       });
       F.fleche('textes', Ai, Bi, 'opt-image');
       F.texte('textes', [5.2, 0.45], 'A′', { cls: 'opt-nom-pt la-opt-image' });
-      F.texte('textes', [5.3, -1.6], 'B′', { cls: 'opt-nom-pt la-opt-image' });
+      F.texte('textes', [5.45, -0.7], 'B′', { cls: 'opt-nom-pt la-opt-image' });
     });
   }
 
@@ -75,8 +76,9 @@
     plan: { f: 3, x: 0, a: 2, hb: 1.5 },
     incline: { f: 3, x: 0, a: 2, yp: -1.5 },
   };
-  function figCas(type) {
+  function figCas(type, placeImage) {
     const sit = LA.situation(type, Object.assign({ cadre: { xmin: -6, xmax: 6, ymax: 3.6 }, hL: 3 }, CAS_FIG[type]));
+    if (placeImage) sit.placeImage = placeImage;
     return LA.dessinSituation(sit, { pas: 22, sens: false, largeurMax: 360, aria: LA.CAS[type].regle });
   }
 

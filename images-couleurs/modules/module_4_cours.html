@@ -26,7 +26,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 4 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 4 · COURS</span>
     <h2 class="er-titre">L'infini et le plan focal sont conjugués</h2>
     <p class="er-contexte">Deux points sont <b>conjugués</b> quand l'un est l'image de l'autre. Que se passe-t-il quand l'objet est très loin, puis quand il est exactement au foyer objet ?</p>
   </div>
@@ -53,8 +53,9 @@ function etape1(c) {
     ${exemple(`<p>Lentille de distance focale f′ = 10,0 cm. L'objet s'éloigne ; la relation de conjugaison donne :</p>
       <div class="crs-defile"><table class="crs-tab"><thead><tr><th>${B.OA}</th><th>${B.OAp}</th></tr></thead><tbody>
         <tr><td>−1,00 m</td><td>11,1 cm</td></tr><tr><td>−10,0 m</td><td>10,1 cm</td></tr><tr><td>−100 m</td><td>10,0 cm</td></tr></tbody></table></div>
-      <p>${fr('1', B.OA)} devient presque nul, donc ${fr('1', B.OAp)} ≈ ${fr('1', 'f′')} : l'image se place à la distance f′ de la lentille.</p>
-      ${LA.figCas('axe')}`)}`);
+      <p>${fr('1', B.OA)} devient presque nul, donc <span style="white-space:nowrap">${fr('1', B.OAp)} ≈ ${fr('1', 'f′')}.</span></p>
+      <p>L'image se place à la distance f′ de la lentille.</p>
+      ${LA.figCas('axe', [0.5, 1])}`)}`);
   const f = hasard([5, 8, 20, 25]);
   c.aToi(carte, [
     { titre: 'Photographier la Lune', enonce: `<p>L'objectif d'un appareil photo est une lentille de distance focale f′ = ${f} cm. On photographie la Lune.</p>`, parties: [

@@ -40,12 +40,12 @@
   };
   const REELLES = [
     { f: 2, a: -6, h: [2, 3] }, { f: 2, a: -4, h: [1.5, 2] }, { f: 3, a: -6, h: [1.5, 2] }, { f: 2, a: -3, h: [1, 1.5] },
-    { f: 1.5, a: -6, h: [3] }, { f: 2.5, a: -5, h: [1.5, 2] }, { f: 3, a: -4.5, h: [1, 1.5] }, { f: 3, a: -9, h: [2, 3] },
+    { f: 3, a: -7.5, h: [1.5, 3] }, { f: 2.5, a: -5, h: [1.5, 2] }, { f: 3, a: -4.5, h: [1, 1.5] }, { f: 3, a: -9, h: [2, 3] },
   ];
   // image réelle plus petite, plus grande
   const PETITES = REELLES.filter(s => -s.a > 2 * s.f), GRANDES = REELLES.filter(s => -s.a < 2 * s.f);
   const LOUPES = [
-    { f: 4, a: -2, h: [1, 1.5] }, { f: 3, a: -1.5, h: [1, 1.5] }, { f: 3, a: -2, h: [1] }, { f: 5, a: -2.5, h: [1, 1.5] }, { f: 6, a: -2, h: [1, 2] },
+    { f: 4, a: -2, h: [1, 1.5] }, { f: 3, a: -1.5, h: [1, 1.5] }, { f: 3, a: -2, h: [1] }, { f: 5, a: -2.5, h: [1, 1.5] }, { f: 6, a: -3, h: [1, 1.5] },
   ];
 
   function rayon(sit, type) {
@@ -68,7 +68,7 @@
     const H = Math.max(Math.abs(sit.h), Math.abs(sit.hp), 1.6) + 0.5, k = 24 / (o.pas || LA.pasFigure() + 2);
     // F′ écrit au-dessus de l'axe, à droite du foyer : les rayons qui sortent passent en dessous
     return { places: { 'F′': [sit.f + 0.42 * k, 0.5 * k] }, lentilles: [{ x: 0, f: sit.f, h: H, foyers: !o.sansFoyers }], xmin: Math.min(sit.a, sit.ap, -sit.f) - 1.4,
-      xmax: Math.max(sit.ap, sit.f, 2.5) + (sit.ap > 0 ? 1.7 : 2.2), ymax: H + 0.6, pas: o.pas || LA.pasFigure() + 2, largeurMax: o.largeurMax || 640,
+      xmax: Math.max(sit.ap, sit.f, 2.5) + (sit.ap > 0 ? 1.7 : 2.2), ymax: H + (o.ecran ? 1.2 : 0.6), pas: o.pas || LA.pasFigure() + 2, largeurMax: o.largeurMax || 640,
       aria: o.aria || 'Lentille convergente et objet AB sur un quadrillage' };
   }
   // rayon issu de B jusqu'à la lentille (dans la loupe, le rayon « par F » semble venir de F : pointillés de F à B)
@@ -104,7 +104,7 @@
   function nommerB(F, sit) {
     const k = 24 / F.pas;
     F.S.cercle('textes', F.c([sit.ap, sit.hp]), 4.5, 'opt-pose');
-    F.texte('textes', [sit.ap + (sit.ap < 0 ? -0.5 : 0.55) * k, sit.hp - 0.15 * Math.sign(sit.hp)], 'B′', { cls: 'opt-nom-pt la-opt-image' });
+    F.texte('textes', sit.ap < 0 ? [sit.ap - 0.5 * k, sit.hp - 0.15] : [sit.ap + 0.55 * k, sit.hp + 0.42 * k], 'B′', { cls: 'opt-nom-pt la-opt-image' });
   }
 
   /* ============================================================
@@ -127,7 +127,8 @@
     // la figure reste visible en haut de l'écran pendant toutes les étapes (styles : ic.css)
     const bloc = zone.closest('.crs-enonce, [data-a="fig"]');
     if (bloc) bloc.classList.add('ic-collee');
-    const F = this.F = LA.grille(div, options(sit, o));
+    const F = this.F = LA.grille(div, options(sit, o)), vb = F.S.svg.viewBox.baseVal;
+    div.style.setProperty('--ic-ratio', (vb.width / vb.height).toFixed(3));   // largeur limitée par la hauteur disponible (ic.css)
     if (o.ecran) {
       const h = Math.abs(sit.hp) + 0.6;
       F.S.ligne('deco', F.c([sit.ap, -h]), F.c([sit.ap, h]), 'ic-ecran');
@@ -265,7 +266,7 @@
     }, F => {
       const k = 24 / F.pas;
       F.fleche('textes', [sit.ap, 0], [sit.ap, sit.hp], 'opt-image');
-      F.texte('textes', sit.ap < 0 ? [sit.ap - 0.5 * k, 0.45 * k] : [sit.ap + 0.05, sit.hp > 0 ? -0.5 * k : 0.5 * k], 'A′', { cls: 'opt-nom-pt la-opt-image' });
+      F.texte('textes', sit.ap < 0 ? [sit.ap - 0.5 * k, 0.45 * k] : [sit.ap + 0.5 * k, 0.5 * k], 'A′', { cls: 'opt-nom-pt la-opt-image' });
     });
   };
   // image placée à partir des valeurs calculées (OA′ et A′B′ en cm)
@@ -294,7 +295,8 @@
         return o.lire ? 'Suis le rayon qui était parallèle à l\'axe : après la lentille, il coupe l\'axe optique en F′.' : `${nom} est à ${fmt(sit.f)} carreaux de O${e === 1 ? '' : ` (${fmt(sit.f * e)} cm)`}.`;
       }, F => {
         F.S.ligne('deco', F.c([x, -0.25]), F.c([x, 0.25]), 'opt-foyer');
-        F.texte('deco', [x, -0.62], nom, { cls: 'opt-nom-pt' });
+        const k = 24 / F.pas;
+        F.texte('deco', s > 0 ? [x + 0.42 * k, 0.5 * k] : [x, -0.62], nom, { cls: 'opt-nom-pt' });
       });
   };
 

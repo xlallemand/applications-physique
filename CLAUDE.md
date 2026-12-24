@@ -26,4 +26,5 @@ Elle décrit le style, la présentation des pages, la navigation (sommaire de to
 - Après une validation, jamais besoin de remonter dans la page pour répondre à la question suivante (défilement automatique, charte §8).
 - Portail : après l'ajout d'une application ou tout changement d'un `PLAN`, relancer `python3 docs/outils/index-recherche.py` (index de recherche `assets/recherche-index.js`, jamais modifié à la main) ; une nouvelle application reçoit aussi ses mots-clés `mots` dans `APPS` (charte §2 et §4).
 - Progression du portail : une nouvelle application qui correspond à un chapitre (Tle spé, Tle STI2D…) est rattachée à son chapitre dans `PROGRESSIONS` de `index.html` (`app: '<dossier>'`, charte §2 et §4).
+- **Audit à la fin de chaque développement** : quand tout est codé, auditer en profondeur toutes les pages créées ou modifiées et faire directement toutes les corrections, sans validation et sans les noter dans un fichier (charte §10, « Audit de fin de développement »).
 - Ne modifier que ce qui est demandé.

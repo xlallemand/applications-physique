@@ -83,15 +83,15 @@ function etape1(c) {
 // l'objet et ses images pour plusieurs valeurs de γ (flèches côte à côte sur l'axe)
 function figGamma() {
   const C = LA.COUL, { fl, txt } = LA, y0 = 112, u = 42, cas = [[2, '2'], [1, '1'], [.5, '0,5'], [-.5, '−0,5'], [-1, '−1'], [-2, '−2']];
-  let s = `<line x1="8" y1="${y0}" x2="392" y2="${y0}" stroke="${C.objet}" stroke-width="1.5"/>`;
-  s += fl(38, y0, 38, y0 - u, C.objet, { ep: 3, lt: 11 }) + txt(38, 20, 'objet', { a: 'middle', t: 14, g: 800, c: C.objet });
+  let s = `<line x1="4" y1="${y0}" x2="336" y2="${y0}" stroke="${C.objet}" stroke-width="1.5"/>`;
+  s += fl(28, y0, 28, y0 - u, C.objet, { ep: 3, lt: 11 }) + txt(28, 20, 'objet', { a: 'middle', t: 14, g: 800, c: C.objet });
   cas.forEach(([g, t], i) => {
-    const x = 96 + i * 53;
+    const x = 78 + i * 47;
     s += fl(x, y0, x, y0 - g * u, C.image, { ep: 3, lt: 11 }) + txt(x, 20, t, { a: 'middle', t: 15, g: 800, c: C.image });
   });
-  s += `<line x1="66" y1="6" x2="66" y2="206" stroke="${C.grille}" stroke-width="1.5"/><line x1="228" y1="6" x2="228" y2="206" stroke="${C.grille}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
-  s += txt(147, 204, 'γ > 0 : droite', { a: 'middle', t: 14, g: 700 }) + txt(312, 226, 'γ < 0 : renversée', { a: 'middle', t: 14, g: 700 });
-  return LA.svg(400, 234, s, 'Un objet AB et ses images pour γ = 2 ; 1 ; 0,5 (images droites) et γ = −0,5 ; −1 ; −2 (images renversées)');
+  s += `<line x1="53" y1="6" x2="53" y2="226" stroke="${C.grille}" stroke-width="1.5"/><line x1="195" y1="6" x2="195" y2="226" stroke="${C.grille}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  s += txt(124, 222, 'γ > 0 : droite'.replace('>', '&gt;'), { a: 'middle', t: 14, g: 700 }) + txt(268, 222, 'γ < 0 : renversée'.replace('<', '&lt;'), { a: 'middle', t: 14, g: 700 });
+  return LA.svg(340, 232, s, 'Un objet AB et ses images pour γ = 2 ; 1 ; 0,5 (images droites) et γ = −0,5 ; −1 ; −2 (images renversées)');
 }
 function etape2(c) {
   const carte = c.carte('2. Le signe de γ : l\'image est-elle retournée ?');

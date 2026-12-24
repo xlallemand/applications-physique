@@ -693,11 +693,13 @@
   /* ============================================================
      PAS DE RETOUR À LA LIGNE AUTOUR DE « = » ET DE « / »
      (comme transformations-acide-base/modules/tab.js) : les espaces qui entourent
-     = et / dans les textes affichés (y compris ceux produits pendant les réponses,
+     =, /, <, > et ↔, et celle qui sépare un nombre de son unité (6 cm),
+     dans les textes affichés (y compris ceux produits pendant les réponses,
      et les textes des figures SVG) deviennent des espaces insécables.
      ============================================================ */
-  const R_TEST = / [=\/]|[=\/] /;
-  const corriger = t => t.replace(/ (?=[=\/])/g, '\u00a0').replace(/([=\/]) /g, '$1\u00a0');
+  const R_TEST = / [=\/<>↔]|[=\/<>↔] |\|\u00a0|\d (?:cm|mm|m|km|δ|carreaux?)(?![\wà-ü])/;
+  const corriger = t => t.replace(/ (?=[=\/<>↔])/g, '\u00a0').replace(/([=\/<>↔]) /g, '$1\u00a0').replace(/(\d) (?=(?:cm|mm|m|km|δ|carreaux?)(?![\wà-ü]))/g, '$1\u00a0')
+    .replace(/\|\u00a0/g, '|\u2060\u00a0');
   function insecables(racine) {
     if (!racine) return;
     if (racine.nodeType === 3) {

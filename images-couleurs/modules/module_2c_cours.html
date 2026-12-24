@@ -61,7 +61,7 @@ function etape1(c) {
     ${exemple(`<p>Un objet est à 8,0 cm devant une lentille de distance focale f′ = 3,0 cm. L'objet est avant la lentille : ${B.OA} = −8,0 cm.</p>
       ${IC.demoConj(k)}
       <p>La construction donne le même résultat (1 carreau = 1 cm).</p>
-      ${LA.figImageLentille()}`)}`);
+      ${IC.figImage(LA.sitAlg({ f: 3, a: -8, h: 2 }))}`)}`);
   c.aToi(carte, [
     { titre: 'Le bon calcul', enonce: `<p>${IC.donnees(REELS[0], ['f', 'a'])}</p>`, parties: [
       versCours({ type: 'choix', colonne: true, q: `Quel calcul donne ${fr('1', B.OAp)} ?`, bonne: 'ok',

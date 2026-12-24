@@ -32,13 +32,15 @@
   // calcul intermédiaire à quatre chiffres significatifs, précédé de = (exact) ou ≈ (arrondi)
   const c4 = v => `${Math.abs(v - +v.toPrecision(4)) < 1e-9 ? '=' : '≈'} ${cs(v, 4)} cm<sup>−1</sup>`;
   const inv = x => fr('1', x);
+  // résultat x de l'inverse d'une valeur écrite à quatre chiffres : = s'il tombe juste, ≈ sinon
+  const fin = x => `${Math.abs(1 / +(1 / x).toPrecision(4) - x) < 1e-9 ? '=' : '≈'} ${c(n(x) + ' cm')}`;
 
   /* ---------- calculs rédigés ---------- */
   const demoConj = k => demo([`${inv(B.OAp)} − ${inv(B.OA)} = ${inv('f′')}`, `⟺ ${inv(B.OAp)} = ${inv('f′')} + ${inv(B.OA)}`, `${inv(B.OAp)} = ${inv(n(k.f))} + ${inv(n(k.a))}`,
-    c4(1 / k.ap), `${B.OAp} = ${inv(cs(1 / k.ap, 4))}`, `≈ ${c(n(k.ap) + ' cm')}`,
+    c4(1 / k.ap), `${B.OAp} = ${inv(cs(1 / k.ap, 4))}`, fin(k.ap),
     k.ap > 0 ? `> ${B.OAp} > 0 : l'image est après la lentille, elle est réelle.` : `> ${B.OAp} < 0 : l'image est avant la lentille, elle est virtuelle.`]);
-  const demoFocale = k => demo([`${inv('f′')} = ${inv(B.OAp)} − ${inv(B.OA)}`, `= ${inv(n(k.ap))} − ${inv(n(k.a))}`, c4(1 / k.f), `f′ = ${inv(cs(1 / k.f, 4))}`, `≈ ${c(n(k.f) + ' cm')}`]);
-  const demoObjet = k => demo([`${inv(B.OAp)} − ${inv(B.OA)} = ${inv('f′')}`, `⟺ ${inv(B.OA)} = ${inv(B.OAp)} − ${inv('f′')}`, `${inv(B.OA)} = ${inv(n(k.ap))} − ${inv(n(k.f))}`, c4(1 / k.a), `${B.OA} = ${inv(cs(1 / k.a, 4))}`, `≈ ${c(n(k.a) + ' cm')}`, `> ${B.OA} < 0 : l'objet est bien avant la lentille.`]);
+  const demoFocale = k => demo([`${inv('f′')} = ${inv(B.OAp)} − ${inv(B.OA)}`, `= ${inv(n(k.ap))} − ${inv(n(k.a))}`, c4(1 / k.f), `f′ = ${inv(cs(1 / k.f, 4))}`, fin(k.f)]);
+  const demoObjet = k => demo([`${inv(B.OAp)} − ${inv(B.OA)} = ${inv('f′')}`, `⟺ ${inv(B.OA)} = ${inv(B.OAp)} − ${inv('f′')}`, `${inv(B.OA)} = ${inv(n(k.ap))} − ${inv(n(k.f))}`, c4(1 / k.a), `${B.OA} = ${inv(cs(1 / k.a, 4))}`, fin(k.a), `> ${B.OA} < 0 : l'objet est bien avant la lentille.`]);
   const demoGamma = (k, par) => demo([`γ = ${par === 'tailles' ? fr(B.ApBp, B.AB) : fr(B.OAp, B.OA)}`, `= ${par === 'tailles' ? fr(n(k.hp), n(k.h)) : fr(n(k.ap), n(k.a))}`, `= ${c(n(k.g))}`]);
   const demoTaille = k => demo([`γ = ${fr(B.ApBp, B.AB)}`, `⟺ ${B.ApBp} = γ × ${B.AB}`, `${B.ApBp} = ${n(k.g)} × ${par_(k.h)}`, `= ${c(n(k.hp) + ' cm')}`]);
 

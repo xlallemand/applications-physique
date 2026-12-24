@@ -48,7 +48,7 @@
     { f: 1.5, a: -6, h: [3] }, { f: 2.5, a: -5, h: [1.5, 2] },
   ];
   const SIT_LOUPES = [
-    { f: 4, a: -2, h: [1, 1.5] }, { f: 3, a: -1.5, h: [1, 1.5] }, { f: 3, a: -2, h: [1] }, { f: 5, a: -2.5, h: [1, 1.5] }, { f: 6, a: -2, h: [1, 2] },
+    { f: 4, a: -2, h: [1, 1.5] }, { f: 3, a: -1.5, h: [1, 1.5] }, { f: 3, a: -2, h: [1] }, { f: 5, a: -2.5, h: [1, 1.5] }, { f: 6, a: -3, h: [1, 1.5] },
   ];
 
   /* ============================================================
@@ -99,7 +99,9 @@
     };
     const pas = pasFigure(), k = 24 / pas;      // k : décalages des textes, en carreaux
     // flèches horizontales sous la figure : une ligne de plus quand la place est prise du même côté de O
-    const lignes = [], base = Math.min(bas - (cotes.includes('ApBp') || cotes.includes('AB') ? 1.15 * k + .45 : 1.1), -1.7);
+    // image virtuelle : le nom de AB passe sous l'axe (au-dessus, il couvrirait la flèche A′B′)
+    const sousAxe = sit.ap < 0 && cotes.includes('AB') && cotes.includes('ApBp');
+    const lignes = [], base = sousAxe ? -2.1 * k : Math.min(bas - (cotes.includes('ApBp') || cotes.includes('AB') ? 1.15 * k + .45 : 1.1), -1.7);
     cotes.filter(id => G[id].axe === 'h').forEach(id => {
       const cote = G[id].v(sit) > 0 === (G[id].de === 'O') ? 1 : -1;
       let r = 0;
@@ -108,7 +110,7 @@
     });
     const nb = lignes.length ? Math.max.apply(null, lignes.map(l => l.r)) + 1 : 0;
     const xmin = Math.min(sit.a, sit.ap, -sit.f) - 2.1 * k, xmax = Math.max(sit.ap, sit.f, 3) + 2.1 * k;
-    const ymax = Math.max(haut + 1.1 * k, 3.1), ymin = nb ? base - nb * 1.35 * k + 0.35 * k : Math.min(bas - 1.1, -1.5);
+    const ymax = Math.max(haut + 1.25 * k, 3.1), ymin = nb ? base - nb * 1.35 * k + 0.35 * k : sousAxe ? -2 * k : Math.min(bas - (cotes.includes('ApBp') ? 1.25 * k : 1.1), -1.5);
     const hL = Math.max(haut, -bas, 1.6) + 0.4;
     return LA.dessin({ lentilles: [{ x: 0, f: sit.f, h: Math.min(hL, -ymin - 0.3, ymax - 0.3) }], xmin, xmax, ymin, ymax, pas, largeurMax: o.largeurMax || 600,
       aria: o.aria || `Lentille convergente, objet AB et image A′B′ sur un quadrillage${cotes.length ? ', avec les flèches des grandeurs algébriques' : ''}` }, F => {
@@ -123,7 +125,8 @@
       });
       cotes.filter(id => G[id].axe === 'v').forEach(id => {
         const v = G[id].v(sit), x = /p/.test(id) ? sit.ap : sit.a, y = /p/.test(id) ? sit.hp : sit.h;
-        nomBarre(F, [x, y + (y > 0 ? 0.6 * k : -0.65 * k)], G[id].nom, texteDe(id), 'middle');
+        if (sousAxe && id === 'AB') nomBarre(F, [x - 0.3 * k, -1.4 * k], G[id].nom, texteDe(id), 'middle');
+        else nomBarre(F, [x, y + (y > 0 ? 0.6 * k : -0.65 * k)], G[id].nom, texteDe(id), 'middle');
       });
     });
   }
@@ -138,8 +141,9 @@
     }
     if (o.image !== false) {
       F.fleche('textes', [sit.ap, 0], [sit.ap, sit.hp], 'opt-image');
-      F.texte('textes', sit.ap < 0 ? [sit.ap - 0.5 * k, 0.45 * k] : [sit.ap + 0.05, sit.hp > 0 ? -0.5 * k : 0.5 * k], 'A′', { cls: 'opt-nom-pt la-opt-image' });
-      F.texte('textes', [sit.ap + (sit.ap < 0 ? -0.5 : 0.55) * k, sit.hp - 0.15 * Math.sign(sit.hp)], 'B′', { cls: 'opt-nom-pt la-opt-image' });
+      F.texte('textes', sit.ap < 0 ? [sit.ap - 0.5 * k, 0.45 * k] : [sit.ap + 0.5 * k, 0.5 * k], 'A′', { cls: 'opt-nom-pt la-opt-image' });
+      // image réelle : B′ écrit un peu au-dessus de la pointe, où aucun rayon ne passe
+      F.texte('textes', sit.ap < 0 ? [sit.ap - 0.5 * k, sit.hp - 0.15] : [sit.ap + 0.55 * k, sit.hp + 0.42 * k], 'B′', { cls: 'opt-nom-pt la-opt-image' });
     }
   }
   // deux rayons issus de B (parallèle à l'axe, par O), prolongés en pointillés si l'image est virtuelle
