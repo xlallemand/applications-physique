@@ -561,6 +561,29 @@
     if (mode === 'cours' && window.TE.tout) inst.deplier();
   }
 
+  /* ---------- Séries : jamais deux fois la même question ----------
+     tirer() → liste de questions. Une question identique à une autre de la série (même énoncé, mêmes figures,
+     mêmes valeurs, mêmes choix) est remplacée par une question du même thème d'un nouveau tirage ;
+     au bout de 30 tirages sans question différente (réserve trop petite), elle est gardée. */
+  function sansDoublon(tirer) {
+    const cle = q => {
+      try {
+        return JSON.stringify(q, (k, v) => (Array.isArray(v) && k === 'options' ? v.map(x => JSON.stringify(x)).sort() : v))
+          .replace(/(id=\\?["']|#)[\w-]+/g, '$1');            // numéros d'éléments des figures : sans importance
+      } catch (e) { return q; }
+    };
+    const L = tirer(), vues = new Set();
+    for (let i = 0; i < L.length; i++) {
+      const autres = new Set(L.slice(i + 1).map(cle));
+      for (let n = 0; n < 30 && vues.has(cle(L[i])); n++) {
+        const q = tirer().find(x => x.theme === L[i].theme && !vues.has(cle(x)) && !autres.has(cle(x)));
+        if (q) L[i] = q;
+      }
+      vues.add(cle(L[i]));
+    }
+    return L;
+  }
+
   /* ============================================================
      SÉRIE DE QUESTIONS NOTÉE SUR 20
      opts = { app, badge, titre, intro, questions: () => [q], revoir, suite }
@@ -579,7 +602,7 @@
       app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = sansDoublon(opts.questions); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();

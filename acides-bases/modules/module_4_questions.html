@@ -115,7 +115,7 @@ function qVolume() {
 }
 
 function tirage() {
-  return [hasard([qFormule, qConversion])(), qNH3O(), qNH3O(), qNm(), qRelation(), qAcideEau(), qMasse(), qmnM(), qVolume(), hasard([qFormule, qConversion, qRelation])()];
+  return [hasard([qFormule, qConversion])(), qNH3O(), qNH3O(), qNm(), qRelation(), qAcideEau(), qMasse(), qmnM(), qVolume(), hasard([qConversion, qRelation])()];
 }
 
 AB.serie({

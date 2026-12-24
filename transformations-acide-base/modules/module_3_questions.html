@@ -70,8 +70,7 @@ function justifBase() {
     indices: { a: 'Libérer H<sup>+</sup>, c\'est le caractère acide. Une amine capte H<sup>+</sup>.', b: 'Le carbone n\'y est pour rien : c\'est l\'azote et son doublet non liant.' },
     solution: '<p>CH<sub>3</sub>–NH<sub>2</sub> + H<sup>+</sup> → CH<sub>3</sub>–NH<sub>3</sub><sup>+</sup> : le doublet non liant de N forme la liaison avec H<sup>+</sup>.</p>' }] };
 }
-function lewisIon() {
-  const carbo = Math.random() < .5;
+function lewisIon(carbo) {
   const sansCharge = m => ({ atomes: m.atomes.map(a => Object.assign({}, a, { q: null })), liaisons: m.liaisons });
   if (carbo) {
     const m = hasard([LEWIS.ethanoate, LEWIS.palmitate]);
@@ -108,7 +107,7 @@ function doubletsAtome() {
 }
 
 function tirage() {
-  return [doubletsAtome(), plusElectro(), polarite(), polarite(), hAcide(), semiDev(), justifAcide(), justifBase(), lewisIon(), lewisIon()];
+  return [doubletsAtome(), plusElectro(), polarite(), polarite(), hAcide(), semiDev(), justifAcide(), justifBase(), lewisIon(true), lewisIon(false)];
 }
 TAB.serie({
   app: document.getElementById('app'),

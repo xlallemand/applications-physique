@@ -547,7 +547,7 @@
       app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions().map(accepterDeuxCS); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(opts.questions).map(accepterDeuxCS); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (window.DragDrop) window.DragDrop.cleanupGhosts();

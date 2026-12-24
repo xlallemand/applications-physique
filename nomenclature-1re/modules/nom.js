@@ -310,7 +310,7 @@
     function intro() {
       // série commencée et pas finie : on refait le même tirage
       let deja = lireSerie();
-      if (deja) { qs = avecGraine(deja.g, opts.questions); if (deja.r.length >= qs.length) deja = null; }
+      if (deja) { qs = avecGraine(deja.g, () => SOM.sansDoublon(opts.questions)); if (deja.r.length >= qs.length) deja = null; }
       app.innerHTML = `<div class="er-card"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">${opts.titre}</h2>${opts.intro || ''}
         <div class="cle" style="margin:14px 0"><p><b class="cle-titre">Barème</b> · ${opts.nombre || 10} questions, notées sur 20 :</p>
           <ul class="er-liste"><li><b>2 points</b> si tout est juste du premier coup ;</li><li><b>1 point</b> si tu y arrives après au moins une erreur ;</li><li><b>0 point</b> si tu affiches la réponse.</li></ul></div>
@@ -330,7 +330,7 @@
     function demarrer() {
       garderSerie(null);
       graine = Math.floor(Math.random() * 4294967296);
-      qs = avecGraine(graine, opts.questions);
+      qs = avecGraine(graine, () => SOM.sansDoublon(opts.questions));
       idx = 0; score = 0; recap = []; afficher();
     }
 

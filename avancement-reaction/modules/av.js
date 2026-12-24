@@ -780,7 +780,7 @@
       app.querySelector('[data-a="go"]').onclick = demarrer;
       if (s) app.querySelector('[data-a="reprendre"]').onclick = () => { ({ qs, idx, score, recap } = s); afficher(); };
     }
-    function demarrer() { oublier(); qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { oublier(); qs = SOM.sansDoublon(opts.questions); idx = 0; score = 0; recap = []; afficher(); }
     function afficher() {
       if (idx >= qs.length) return fin();
       const q = qs[idx];

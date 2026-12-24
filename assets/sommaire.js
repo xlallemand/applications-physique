@@ -26,6 +26,7 @@
                           adresse index.html#module-N (résultat de recherche du portail) : module N déplié
      SOM.marquer(info)    { fait: true } (cours terminé…) ou { note } (note sur 20, on garde la meilleure)
      SOM.flashcards(fn)   (application avec flashcards) charge assets/revisions.js et les cartes, puis fn(REV, app)
+     SOM.sansDoublon(tirer) tirage d'une série notée, sans question identique à une autre
      SOM.contexte()       { id, nom, spa, racine, adresse(cle), nomPage(cle) } : chemins depuis la page en cours
 
    PLAN = [{ n, titre, desc, fiche,          fiche : clé de la fiche récapitulative (s'il y a un cours)
@@ -418,8 +419,31 @@
     });
   }
 
+  /* ---------- Séries : jamais deux fois la même question ----------
+     tirer() → liste de questions. Une question identique à une autre de la série (même énoncé, mêmes figures,
+     mêmes valeurs, mêmes choix) est remplacée par une question du même thème d'un nouveau tirage ;
+     au bout de 30 tirages sans question différente (réserve trop petite), elle est gardée. */
+  function sansDoublon(tirer) {
+    const cle = q => {
+      try {
+        return JSON.stringify(q, (k, v) => (Array.isArray(v) && k === 'options' ? v.map(x => JSON.stringify(x)).sort() : v))
+          .replace(/(id=\\?["']|#)[\w-]+/g, '$1');            // numéros d'éléments des figures : sans importance
+      } catch (e) { return q; }
+    };
+    const L = tirer(), vues = new Set();
+    for (let i = 0; i < L.length; i++) {
+      const autres = new Set(L.slice(i + 1).map(cle));
+      for (let n = 0; n < 30 && vues.has(cle(L[i])); n++) {
+        const q = tirer().find(x => x.theme === L[i].theme && !vues.has(cle(x)) && !autres.has(cle(x)));
+        if (q) L[i] = q;
+      }
+      vues.add(cle(L[i]));
+    }
+    return L;
+  }
+
   // (chaque appel remplace toute la configuration : une page qui charge le moteur d'une autre application la reconfigure)
   function init(opts) { Object.assign(C, { nom: '', id: 'app', cleEx: null, spa: false, coches: true, liensDirects: false, flashcards: false, plan: [] }, opts); compteFc = ''; return window.SOM; }
 
-  window.SOM = { init, menu, accueil, marquer, situer, libelle, lireProg, NOMS, contexte, flashcards };
+  window.SOM = { init, menu, accueil, marquer, situer, libelle, lireProg, NOMS, contexte, flashcards, sansDoublon };
 })();
