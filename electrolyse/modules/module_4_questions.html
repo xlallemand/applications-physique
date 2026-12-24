@@ -106,7 +106,7 @@ function stockageH2() {
       { id: 'e', label: 'L\'électrolyse de l\'eau.', bonne: 'f', indices: { s: 'Elle nécessite un générateur : elle est forcée.' } },
       { id: 'p', label: 'Le fonctionnement de la pile à combustible.', bonne: 's', indices: { f: 'La pile fournit de l\'énergie électrique : elle est spontanée.' } }],
       solution: '<p>L\'électrolyse stocke l\'énergie (forcée) ; la pile à combustible la restitue (spontanée).</p>' },
-    fq.choix('Pendant l\'électrolyse, l\'énergie électrique est convertie en énergie :', [o('c', 'chimique'), o('t', 'thermique'), o('l', 'lumineuse')], 'c', { melanger: false,
+    fq.choix('Pendant l\'électrolyse, l\'énergie électrique est convertie en énergie :', [o('c', 'chimique'), o('t', 'thermique'), o('l', 'lumineuse')], 'c', { 
       indice: 'Elle est stockée dans le dihydrogène formé.', solution: '<p>E électrique → E chimique (stockée dans H<sub>2</sub>), avec des pertes thermiques.</p>' })] };
 }
 
