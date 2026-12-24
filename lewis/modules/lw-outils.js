@@ -236,6 +236,8 @@
       if (!nCar) return ko('Relie la conclusion et la raison par « car ».');
       if (nCar > 1) return ko('Un seul « car » suffit : relie ensuite les raisons par « et ».');
       if (toks[1].id !== 'car') return ko('« car » se place juste après la conclusion.');
+      // « et » relie deux raisons : ni au début, ni à la fin, ni deux fois de suite
+      if (toks.some((t, k) => t.id === 'et' && (!toks[k - 1].r || !(toks[k + 1] && toks[k + 1].r)))) return ko('« et » se place entre deux raisons : retire celui qui est en trop, ou ajoute une raison.');
       const fausse = rs.find(t => !t.r.vraie);
       if (fausse) return ko(`« ${fausse.r.t} » : ${fausse.r.diag}`);
       const hors = rs.find(t => (dit === 'faux' ? t.r.sorte !== 'defaut' : t.r.sorte !== 'regle'));
