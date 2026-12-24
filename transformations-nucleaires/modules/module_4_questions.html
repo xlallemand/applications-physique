@@ -143,7 +143,7 @@ function qPenetration() {
     { theme: 'Rayonnements', parties: [choix('Classe les rayonnements du moins pénétrant au plus pénétrant :', [o('ok', 'α, β, γ'), o('g', 'γ, β, α'), o('b', 'β, α, γ')], 'ok',
       { melanger: false, indices: { g: 'γ est le plus pénétrant : il faut du plomb.', b: 'α est arrêté par une feuille de papier : c\'est le moins pénétrant.' }, solution: '<p>α (papier), β (aluminium), γ (plomb).</p>' })] },
     { theme: 'Dose efficace', parties: [choix('Les effets des rayonnements sur l\'organisme s\'expriment en :', [o('sv', 'sievert (Sv)'), o('bq', 'becquerel (Bq)'), o('j', 'joule (J)')], 'sv',
-      { melanger: false, indices: { bq: 'Le becquerel mesure l\'activité de la source.', j: 'On parle de dose efficace, en sievert.' }, solution: '<p>La dose efficace, en sievert (souvent en mSv).</p>' })] },
+      { indices: { bq: 'Le becquerel mesure l\'activité de la source.', j: 'On parle de dose efficace, en sievert.' }, solution: '<p>La dose efficace, en sievert (souvent en mSv).</p>' })] },
   ]);
 }
 function qAlara() {
