@@ -117,11 +117,11 @@ function qConvG() {
 function qPalier() {
   return hasard([
     () => ({ theme: 'Température pendant un changement d\'état', enonce: '<p>On chauffe de la glace pilée à 0 °C sous 1 bar. Tant qu\'il reste de la glace…</p>',
-      parties: [fq.choix('… la température du mélange glace + eau :', [o('cst', 'reste à 0 °C'), o('monte', 'monte régulièrement'), o('baisse', 'baisse')], 'cst', { melanger: false,
+      parties: [fq.choix('… la température du mélange glace + eau :', [o('cst', 'reste à 0 °C'), o('monte', 'monte régulièrement'), o('baisse', 'baisse')], 'cst', { 
         indices: { monte: 'Pendant la fusion d\'un corps pur, l\'énergie reçue sert à changer d\'état : la température reste constante.', baisse: 'On chauffe : la température ne baisse pas.' },
         solution: '<p>Pendant la fusion, la température <b>reste à 0 °C</b> (palier).</p>' })] }),
     () => ({ theme: 'Température pendant un changement d\'état', enonce: CE.dessin('palier', { sans: true }),
-      parties: [fq.choix('Que se passe-t-il pendant le palier à 100 °C ?', [o('vap', 'l\'eau bout (vaporisation)'), o('fus', 'la glace fond'), o('temp', 'la vapeur se réchauffe')], 'vap', { melanger: false,
+      parties: [fq.choix('Que se passe-t-il pendant le palier à 100 °C ?', [o('vap', 'l\'eau bout (vaporisation)'), o('fus', 'la glace fond'), o('temp', 'la vapeur se réchauffe')], 'vap', { 
         indices: { fus: 'La fusion se fait à 0 °C : c\'est le premier palier.', temp: 'Quand la vapeur se réchauffe, sa température monte : ce n\'est pas un palier.' },
         solution: '<p>Le palier à 100 °C est l\'<b>ébullition</b> (vaporisation) : eau liquide et vapeur coexistent.</p>' })] }),
   ])();

@@ -60,11 +60,11 @@ function qPoints() {
   return hasard([
     () => ({ theme: 'Point triple', enonce: figDiag({}),
       parties: [fq.choix('Que représente le point triple ?', [o('ok', 'le seul point où les trois états coexistent'), o('crit', 'le point où s\'arrête la courbe de vaporisation'), o('atm', 'la fusion de la glace à la pression atmosphérique')], 'ok',
-        { melanger: false, colonne: true, indices: { crit: 'Ça, c\'est le point critique.', atm: 'À la pression atmosphérique, la glace fond à 0 °C ; le point triple est à 0,006 bar.' },
+        { colonne: true, indices: { crit: 'Ça, c\'est le point critique.', atm: 'À la pression atmosphérique, la glace fond à 0 °C ; le point triple est à 0,006 bar.' },
           solution: '<p>Au point triple (eau : proche de 0 bar et de 0 °C), les trois états <b>coexistent</b>.</p>' })] }),
     () => ({ theme: 'Point critique', enonce: figDiag({}),
       parties: [fq.choix('Que se passe-t-il au-delà du point critique ?', [o('ok', 'on ne distingue plus le liquide du gaz'), o('tri', 'les trois états coexistent'), o('sol', 'l\'eau ne peut plus être liquide')], 'ok',
-        { melanger: false, colonne: true, indices: { tri: 'Ça, c\'est le point triple.', sol: 'Le point critique est la fin de la courbe de vaporisation : au-delà, plus de frontière entre liquide et gaz.' },
+        { colonne: true, indices: { tri: 'Ça, c\'est le point triple.', sol: 'Le point critique est la fin de la courbe de vaporisation : au-delà, plus de frontière entre liquide et gaz.' },
           solution: '<p>Le point critique est la fin de la courbe de vaporisation : au-delà, plus de distinction liquide / gaz.</p>' })] }),
     () => ({ theme: 'Point triple', enonce: '<p>Le point triple de l\'eau est à 611 Pa et 0,01 °C.</p>',
       // 0,01 + 273 ≈ 273 K (273,01 ; 273,15 et 273,16 K acceptés)
@@ -154,7 +154,7 @@ function qLectureR22() {
 }
 function qPression() {
   return { theme: 'Influence de la pression', enonce: '<p>Sur une courbe de vaporisation P(T), la pression augmente quand la température augmente.</p>',
-    parties: [fq.choix('Quand la pression augmente, la température de vaporisation…', [o('aug', 'augmente'), o('dim', 'diminue'), o('cst', 'ne change pas')], 'aug', { melanger: false,
+    parties: [fq.choix('Quand la pression augmente, la température de vaporisation…', [o('aug', 'augmente'), o('dim', 'diminue'), o('cst', 'ne change pas')], 'aug', { 
       indices: { dim: 'La courbe monte : à une pression plus grande correspond une température plus grande.', cst: 'L\'eau bout à 100 °C à 1 bar, mais vers 120 °C à 2 bar : la température change.' },
       solution: '<p>La température de vaporisation <b>augmente</b> avec la pression (cocotte-minute : l\'eau bout au-dessus de 100 °C).</p>' })] };
 }
