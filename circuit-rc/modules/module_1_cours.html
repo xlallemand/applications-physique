@@ -101,7 +101,7 @@ function etape2(c_) {
       ${demo([`${uR} = R i`, '= 100 × 0,050', '= 5,0 V', '> puissance reçue :', `p = ${uR} × i`, '= 5,0 × 0,050', `= ${c('0,25 W')}`])}`)}`);
   // un schéma au hasard : convention à reconnaître
   const cas = hasard([['resistance', 'recepteur', false], ['resistance', 'generateur', true], ['condensateur', 'recepteur', true], ['source', 'generateur', false]]);
-  const [U, I] = hasard([[6.0, 0.10], [12, 0.25], [4.5, 0.30]]);
+  const [U, I] = hasard([[6.0, 0.10], [12, 0.25], [4.5, 0.20]]);
   c_.aToi(carte, [
     { titre: 'Quelle convention ?', enonce: CRC.schema(CRC.dipole(cas[0], cas[1], { gauche: cas[2], nom: cas[0] === 'source' ? 'G' : cas[0] === 'condensateur' ? 'C' : 'R' }), { aria: 'Dipôle fléché' }),
       parties: [{ type: 'choix', q: 'Ce dipôle est fléché en convention :', melanger: false,
@@ -109,7 +109,7 @@ function etape2(c_) {
         indices: { recepteur: 'Compare le sens des deux flèches : ici, u et i sont de même sens.', generateur: 'Compare le sens des deux flèches : ici, u et i sont de sens opposés.' },
         solution: `<p>Les flèches de u et de i sont ${cas[1] === 'recepteur' ? 'de sens opposés : convention récepteur' : 'de même sens : convention générateur'}.</p>` }] },
     { titre: 'Puissance reçue', enonce: `<p>Un dipôle fléché en convention récepteur a une tension u = ${cs(U, 2)} V à ses bornes et est traversé par i = ${cs(I, 2)} A.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule la puissance qu\'il reçoit.', label: 'p =', valeur: U * I, rel: .01, unite: 'W' + CALC, signe: false,
+      parties: [{ type: 'nombre', q: 'Calcule la puissance qu\'il reçoit.', label: 'p =', valeur: U * I, rel: .01, affiche: cs(U * I, 2), unite: 'W' + CALC, signe: false,
         diag: v => (proche(v, U / I, .02) ? 'p = u × i : on multiplie.' : 'p = u × i.'),
         solution: demo(['p = u × i', `= ${cs(U, 2)} × ${cs(I, 2)}`, `= ${c(cs(U * I, 2) + ' W')}`]) }] },
   ]);
@@ -134,7 +134,7 @@ function etape3(c_) {
   const I = U / R * 1e3;
   c_.aToi(carte, [
     { titre: 'Calcule une intensité', enonce: `<p>On mesure ${uR} = ${fmt(U, 1)} V aux bornes d'une résistance R = ${fmt(R)} Ω.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule l\'intensité du courant qui la traverse, en milliampères.', label: 'i =', valeur: I, rel: .02, unite: 'mA' + CALC, signe: false,
+      parties: [{ type: 'nombre', q: 'Calcule l\'intensité du courant qui la traverse, en milliampères.', label: 'i =', valeur: I, rel: .03, affiche: cs(I, 2), unite: 'mA' + CALC, signe: false,
         diag: v => (proche(v, I / 1e3, .03) ? 'Donne le résultat en milliampères : 1 A = 1 000 mA.' : proche(v, U * R, .03) || proche(v, U * R * 1e3, .03) ? `${uR} = R i donne i = ${uR} / R : on divise.` : `i = ${uR} / R.`),
         solution: demo([`${uR} = R i`, `⟺ i = ${fr(uR, 'R')}`, '= ' + fr(fmt(U, 1), fmt(R)), `≈ ${cs(I / 1e3, 2)} A`, `= ${c(cs(I, 2) + ' mA')}`]) }] },
   ]);
