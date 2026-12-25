@@ -198,7 +198,7 @@
   const EXERCICES = [
     /* ---------- Bilans des forces ---------- */
     { id: '1', groupe: 'bilan', titre: 'Bilans des forces', desc: 'Valise portée, valise posée, lancer du poids, bateau à voile, caravane',
-      contexte: '<p>Faire le bilan des forces qui s\'exercent sur les objets et les représenter : valise portée ; valise posée sur le sol ; poids qui va être lancé ; poids qui vient d\'être lancé ; bateau à voile qui avance ; caravane tractée par une voiture qui freine.</p><p class="er-petit">Pour chaque objet : diagramme objet-action, puis tracé et noms des forces (outil de l\'application « Bilan des forces »).</p>',
+      contexte: '<p>Faire le bilan des forces qui s\'exercent sur les objets et les représenter : valise portée ; valise posée sur le sol ; poids qui va être lancé ; poids qui vient d\'être lancé ; bateau à voile qui avance ; caravane tractée par une voiture qui freine.</p><p class="er-petit">Pour chaque objet : diagramme objet-interaction, puis tracé et noms des forces (outil de l\'application « Bilan des forces »).</p>',
       sous: situations([S.valisePortee, S.valisePosee, S.poidsAvant, S.poidsLance, S.bateau, S.caravane]) },
     { id: '2', groupe: 'bilan', titre: 'Deux skieurs', desc: 'Skieur qui descend une piste, skieur tiré par un téléski',
       contexte: '<p>Faire le bilan des forces qui s\'exercent sur les skieurs et les représenter. Dans les deux cas, on néglige les frottements de l\'air ; si on néglige les frottements du sol, la réaction est perpendiculaire au sol.</p>',

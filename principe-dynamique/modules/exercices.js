@@ -9,7 +9,7 @@
    parties: [p] ou une fonction qui les fabrique (ex. 2 : le bilan des forces garde son état) } ; chaque partie suit le format de PFD.PARTIES avec
    p.q (question) et p.correction (correction détaillée : formule,
    grandeur isolée, application numérique avec les unités).
-   Bilans des forces avec la méthode du diagramme objet-action (outil
+   Bilans des forces avec la méthode du diagramme objet-interaction (outil
    PFD.bilan) : complet pour l'ex. 2, arrêté au diagramme pour les ex. 11
    et 5 (la figure est dans l'énoncé) ; les résultantes de l'ex. 9 b) se
    tracent dans le quadrillage (cinematique/modules/vecteurs.js).
@@ -73,7 +73,7 @@
       { acteur: 'herbe', type: 'contact', lib: 'frottement de l\'herbe', pts: ['A'], angs: [180], noms: ['f'], diagDir: 'les frottements s\'opposent au mouvement de la balle vers la droite : <b>vers la gauche</b>.', indNom: `Les frottements se notent ${nomV('f')}.` }],
     nomsProposes: ['P', 'RN', 'R', 'f', 'T', 'Farchi'] };
 
-  /* ---------- diagrammes objet-action des ex. 11 et 5 (sans dessin : la figure est dans l'énoncé) ---------- */
+  /* ---------- diagrammes objet-interaction des ex. 11 et 5 (sans dessin : la figure est dans l'énoncé) ---------- */
   const [TERRE, , AIR] = GOLF.acteurs;
   const terre = nom => Object.assign({}, TERRE, { pourquoi: `elle attire ${nom}, à distance (le poids)` });   // nom du système de l'exercice
   const BLOC = { id: 'bloc', titre: 'Bloc tiré par une corde', systeme: 'le bloc',
@@ -181,12 +181,12 @@
       ] },
 
     /* ============================ EXERCICE 11 ============================ */
-    { id: '11', groupe: 'direction', titre: 'Exercice 11 p. 86 : un bloc tiré', desc: 'Résultante, bilan des forces (diagramme objet-action), force de traction.',
+    { id: '11', groupe: 'direction', titre: 'Exercice 11 p. 86 : un bloc tiré', desc: 'Résultante, bilan des forces (diagramme objet-interaction), force de traction.',
       contexte: `<p class="er-contexte">Le bloc ci-dessous glisse le long du sol sans frottement.</p>
         ${svg(300, 110, `<rect x="10" y="88" width="280" height="10" class="pfd-sc-obj"/><rect x="60" y="44" width="56" height="44" class="pfd-sc-sys"/><circle cx="88" cy="66" r="3" class="pfd-pt-m"/><text x="76" y="62" class="pfd-pt-t">G</text>` +
           `<line x1="116" y1="66" x2="246" y2="66" class="pfd-sc-fil"/><path d="M246,58 q 10,-4 18,2 q 6,6 0,12 q -8,6 -18,2 z" class="pfd-sc-obj"/>${fl(92, 30, 150, 30)}${etiq(121, 22, 'a', '')}`, 'Bloc tiré par une corde horizontale, accélération vers la droite')}
         <ul class="pfd-donnees"><li>a) Tracer, sans souci d'échelle, la résultante des forces s'exerçant sur le bloc.</li><li>b) Faire le bilan des forces s'exerçant sur le bloc.</li><li>c) En déduire le sens et la direction de la force de traction <span class="vec-nom">F</span>.</li></ul>`,
-      // (le diagramme objet-action garde son état : les parties sont refaites à chaque fois)
+      // (le diagramme objet-interaction garde son état : les parties sont refaites à chaque fois)
       parties: () => { const dia = etapes(bilan(BLOC, { jusqua: 'diagramme' }), k => `b) ${k + 1}. `); return [
         choix('a) Comment est dirigée la résultante des forces ?', [o('ok', 'horizontale, vers la droite, comme <span class="vec-nom">a</span>'), o('a', 'verticale, vers le bas'), o('b', 'elle est nulle')], 'ok',
           '<p>Σ <span class="vec-nom">F</span> a la même direction et le même sens que <span class="vec-nom">a</span> : horizontale, vers la droite.</p>', { indices: { a: 'Σ <span class="vec-nom">F</span> a le sens de <span class="vec-nom">a</span>.', b: 'Le bloc accélère : <span class="vec-nom">a</span> ≠ <span class="vec-nom">0</span>.' } }),
@@ -199,12 +199,12 @@
       ]; } },
 
     /* ============================ EXERCICE 5 ============================ */
-    { id: '5', groupe: 'pfd', titre: 'Exercice 5 p. 84 : démarrage au feu vert', desc: 'Bilan (diagramme objet-action), poids, résultante, puis la force motrice.',
+    { id: '5', groupe: 'pfd', titre: 'Exercice 5 p. 84 : démarrage au feu vert', desc: 'Bilan (diagramme objet-interaction), poids, résultante, puis la force motrice.',
       contexte: `<p class="er-contexte">Une automobile de masse m = 850 kg est à l'arrêt à un feu rouge. Quand le feu passe au vert, la voiture a une accélération constante a = 2,50 m·s<sup>−2</sup>, suivant une trajectoire rectiligne. On évalue les forces de frottement à f = 250 N. On note <span class="vec-nom">F</span><sub>m</sub> la force motrice de la voiture.</p>
         <ol class="pfd-donnees"><li>Faire le bilan des forces s'exerçant sur la voiture.</li><li>Calculer la valeur du poids P de l'automobile.</li><li>Exprimer la résultante des forces Σ <span class="vec-nom">F</span> s'exerçant sur la voiture.</li>
         <li>Représenter, sans souci d'échelle, le vecteur accélération <span class="vec-nom">a</span> puis la résultante des forces Σ <span class="vec-nom">F</span> sur un même schéma.</li><li>Quelle relation peut-on écrire entre m, a, f et F<sub>m</sub> ?</li><li>En déduire la valeur de la force motrice F<sub>m</sub> de la voiture.</li></ol>
         <p class="pfd-donnees"><b>Donnée</b> : g = 9,81 m·s<sup>−2</sup>.</p>`,
-      // (le diagramme objet-action garde son état : les parties sont refaites à chaque fois)
+      // (le diagramme objet-interaction garde son état : les parties sont refaites à chaque fois)
       parties: () => { const dia = etapes(bilan(AUTO, { jusqua: 'diagramme' }), k => `1. ${'abcdef'[k]}) `); return [
         ...dia,
         choix(`1. ${'abcdef'[dia.length]}) D'après ton diagramme, quelles forces s'exercent sur la voiture ?`, [o('ok', 'le poids <span class="vec-nom">P</span>, la réaction de la route <span class="vec-nom">N</span>, les frottements <span class="vec-nom">f</span> et la force motrice <span class="vec-nom">F</span><sub>m</sub>'), o('a', 'le poids <span class="vec-nom">P</span>, la force motrice <span class="vec-nom">F</span><sub>m</sub> et la force du moteur'), o('b', 'le poids <span class="vec-nom">P</span> et la force motrice <span class="vec-nom">F</span><sub>m</sub>')], 'ok',

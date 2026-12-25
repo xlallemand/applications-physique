@@ -29,7 +29,7 @@
 /* ============================================================
    Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
    Sous-module 2 du module 4 : Σ F⃗ = 0⃗ ⇔ immobile ou mouvement rectiligne uniforme ; exemple du
-   parachutiste (diagramme objet-action et forces qui se compensent).
+   parachutiste (diagramme objet-interaction et forces qui se compensent).
    ============================================================ */
 const { fmt, sci, hasard, melanger, exemple } = COURS;
 const { o, fr, proche, nomV, sceneRemplie, diagrammeDe, partieResultante, partieAcc, SITUATIONS } = PFD;
@@ -43,7 +43,7 @@ function etape1(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Principe d'inertie.</b> Σ <span class="vec-nom">F</span><sub>ext</sub> = <span class="vec-nom">0</span> ⇔ le système est <b>immobile</b> ou en <b>mouvement rectiligne uniforme</b> (<span class="vec-nom">a</span> = <span class="vec-nom">0</span>).</p></div>
     </div>
-    ${exemple(`<div class="pfd-noms-figs"><div class="pfd-do-cadre">${diagrammeDe(SITUATIONS.parachute)}</div><div class="pfd-sc-cadre">${sceneRemplie(SITUATIONS.parachute)}</div></div><p>Bilan des forces avec le diagramme objet-action : la Terre (${nomV('P')}) et l'air (${nomV('Fair')}). Le parachutiste descend en ligne droite à vitesse constante : <span class="vec-nom">a</span> = <span class="vec-nom">0</span>, donc ${nomV('P')} + ${nomV('Fair')} = <span class="vec-nom">0</span>. La force de l'air (ses frottements) compense exactement le poids.</p>`)}`);
+    ${exemple(`<div class="pfd-noms-figs"><div class="pfd-do-cadre">${diagrammeDe(SITUATIONS.parachute)}</div><div class="pfd-sc-cadre">${sceneRemplie(SITUATIONS.parachute)}</div></div><p>Bilan des forces avec le diagramme objet-interaction : la Terre (${nomV('P')}) et l'air (${nomV('Fair')}). Le parachutiste descend en ligne droite à vitesse constante : <span class="vec-nom">a</span> = <span class="vec-nom">0</span>, donc ${nomV('P')} + ${nomV('Fair')} = <span class="vec-nom">0</span>. La force de l'air (ses frottements) compense exactement le poids.</p>`)}`);
   const q = (titre, enonce, opts, bonne, ind, sol) => ({ titre, enonce: `<p>${enonce}</p>`, parties: [{ type: 'choix', q: 'Que peut-on dire de la résultante des forces ?', options: opts, bonne, melanger: false, indices: ind, solution: `<p>${sol}</p>` }] });
   const OPTS = [o('nul', 'Σ <span class="vec-nom">F</span> = <span class="vec-nom">0</span> : les forces se compensent'), o('pas', 'Σ <span class="vec-nom">F</span> ≠ <span class="vec-nom">0</span>')];
   c_.aToi(carte, melanger([

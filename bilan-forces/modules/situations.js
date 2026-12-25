@@ -11,10 +11,10 @@
    BF.SITUATIONS : { id: situation }, BF.PARCOURS : ordre de l'atelier
    (par niveau, puis du plus simple au plus difficile), BF.NIVEAUX : les
    niveaux de l'atelier, BF.BALLON : les trois dessins de l'exemple traité,
-   BF.ballonHTML() : l'exemple traité (diagramme objet-action au-dessus
+   BF.ballonHTML() : l'exemple traité (diagramme objet-interaction au-dessus
    de chaque dessin).
    Une situation :
-     { id, titre, niv ('2de' | 'sup' : 1re et Tle), systeme ('la brique'), sysCourt (nom dans le diagramme objet-action, facultatif),
+     { id, titre, niv ('2de' | 'sup' : 1re et Tle), systeme ('la brique'), sysCourt (nom dans le diagramme objet-interaction, facultatif),
        enonce, dessin (SVG, repère 360 × 240),
        points: { G: [x, y], A: […] }, nomsPts: { G: 'centre…' }, lf (longueur des flèches, facultatif),
        acteurs: [{ id, nom, pourquoi, manque, court }] (les actions à distance, puis les objets qui touchent),
@@ -376,7 +376,7 @@
       forces: [P_B, { acteur: 'air', type: 'contact', pts: ['G'], angs: [225], noms: ['Fair'] }],
       texte: `Le pied et le sol ne touchent plus le ballon. Il reste le poids ${nomV('P')} et la force de l'air ${nomV('Fair')} : le ballon va vite, les frottements de l'air ne sont pas négligeables. ${nomV('Fair')} s'oppose au mouvement.` },
   ];
-  // l'exemple traité : pour chaque moment, le diagramme objet-action au-dessus du dessin
+  // l'exemple traité : pour chaque moment, le diagramme objet-interaction au-dessus du dessin
   function ballonHTML() {
     const dos = window.BF.diagrammesDe(BALLON);
     return `<div class="bf-ballon">${BALLON.map((b, k) => `<figure><p class="bf-ballon-t">${b.titre}</p>${dos[k]}` +

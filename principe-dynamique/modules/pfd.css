@@ -482,7 +482,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .crs-atoi .vec-cadre, .ph-question .vec-cadre { margin-top: 6px; }
 
 /* ============================================================
-   DIAGRAMME OBJET-ACTION (PFD.diagramme)
+   DIAGRAMME OBJET-INTERACTION (PFD.diagramme)
    ============================================================ */
 .pfd-do-cadre { display: flex; justify-content: center; margin: 4px 0 10px; }
 .pfd-do-cadre[hidden] { display: none; }

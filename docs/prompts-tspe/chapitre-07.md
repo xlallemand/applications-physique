@@ -24,7 +24,7 @@ Lis d'abord `docs/prompts-tspe/00-commun.md` (sources, charte, structure, outils
 
 ## Contenu du cours (résumé)
 
-- **I. Bilan des forces** (voir `bilan-forces.md`, « Sources ») : système, centre de masse, vecteur force, forces à distance et de contact, diagramme objets-actions, frottements solides. Ici : un résumé d'une page.
+- **I. Bilan des forces** (voir `bilan-forces.md`, « Sources ») : système, centre de masse, vecteur force, forces à distance et de contact, diagramme objet-interaction, frottements solides. Ici : un résumé d'une page.
 - **II. Lois de Newton**
   - **Troisième loi** (actions réciproques) : F⃗<sub>A/B</sub> = −F⃗<sub>B/A</sub> ; personne qui pousse un mur ; Terre et Lune.
   - **Référentiel galiléen** : un référentiel où le principe d'inertie est vérifié ; un référentiel qui tourne, ralentit ou accélère par rapport à un référentiel galiléen ne l'est pas ; héliocentrique (galiléen), géocentrique (galiléen si l'étude ne dépasse pas quelques jours), terrestre (si elle ne dépasse pas quelques minutes).
@@ -40,7 +40,7 @@ Lis d'abord `docs/prompts-tspe/00-commun.md` (sources, charte, structure, outils
 
 ### Module 1 : Bilan des forces (succinct)
 
-- Un cours d'**une étape** : système, centre de masse, forces à distance et de contact, diagramme objets-actions, frottements, en résumé (une `cle` par notion, figures), puis « À toi » court (2 bilans).
+- Un cours d'**une étape** : système, centre de masse, forces à distance et de contact, diagramme objet-interaction, frottements, en résumé (une `cle` par notion, figures), puis « À toi » court (2 bilans).
 - **Page externe ↗** (`00-commun.md` §6, type 2, obligatoire) : `bilan-forces/` : son atelier (« Atelier : bilan des forces », niveau Terminale). Le lien remplace tout ce qui serait refait ici.
 - Pas de série dans ce module (elle est dans `bilan-forces/`) ; fiche d'une page.
 

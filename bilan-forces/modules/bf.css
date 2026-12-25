@@ -2,7 +2,7 @@
    Styles de l'application « Bilan des forces » (repris de
    principe-dynamique/modules/pfd.css : questions, écritures vectorielles
    et repère, scènes des situations, bilan des forces, diagramme
-   objet-action) ; en fin de fichier : pastilles de niveau, centre de
+   objet-interaction) ; en fin de fichier : pastilles de niveau, centre de
    masse, réaction R⃗ = R⃗ₙ + f⃗ et atelier sur un seul écran.
    Complète assets/theme.css, le fichier er.css de l'application
    « Équilibrer une réaction » (cartes, boutons, écran de fin) et
@@ -441,7 +441,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .crs-atoi .vec-cadre, .ph-question .vec-cadre { margin-top: 6px; }
 
 /* ============================================================
-   DIAGRAMME OBJET-ACTION (BF.diagramme)
+   DIAGRAMME OBJET-INTERACTION (BF.diagramme)
    ============================================================ */
 .bf-do-cadre { display: flex; justify-content: center; margin: 4px 0 10px; }
 .bf-do-cadre[hidden] { display: none; }

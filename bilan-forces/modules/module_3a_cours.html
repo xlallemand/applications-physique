@@ -19,7 +19,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 3 · COURS 1 / 6</span>
     <h2 class="er-titre">Poids</h2>
-    <p class="er-contexte">La Terre est <b>toujours</b> dans le diagramme objet-action : le <b>poids</b> est dans tous les bilans des forces. Tu vas calculer sa valeur avec <b>P = m × g</b>.</p>
+    <p class="er-contexte">La Terre est <b>toujours</b> dans le diagramme objet-interaction : le <b>poids</b> est dans tous les bilans des forces. Tu vas calculer sa valeur avec <b>P = m × g</b>.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -45,7 +45,7 @@ function etape1(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Le poids est l'attraction gravitationnelle exercée par la Terre sur un système proche d'elle.</p>
       <div class="cle"><p class="crs-formule">P = m × g</p><p>P en <b>newtons</b> (N), m en <b>kg</b>, g = 9,81 N/kg (intensité de la pesanteur). Dans certains sujets, g n'est pas donné : on peut prendre g = 10 N/kg.</p>
-        <p>Le poids ${nomV('P')} est <b>vertical</b>, <b>vers le bas</b>, et part du centre de masse G du système. Dans le diagramme objet-action, c'est la force de la bulle « Terre » (trait en pointillés).</p></div>
+        <p>Le poids ${nomV('P')} est <b>vertical</b>, <b>vers le bas</b>, et part du centre de masse G du système. Dans le diagramme objet-interaction, c'est la force de la bulle « Terre » (trait en pointillés).</p></div>
     </div>
     ${exemple(`<p class="crs-calc">Voiture de 850 kg : P = m × g = 850 kg × 9,81 N/kg ≈ <span class="c">8,34 × 10<sup>3</sup> N</span></p>`)}`);
   const m1 = hasard([60, 75, 1200, 2.5]), mg = hasard([46, 400, 250, 58]), P3 = hasard([981, 4905, 196.2, 1962]);
@@ -84,7 +84,7 @@ function etape2(c_) {
 /* ---------- À retenir ---------- */
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">P = m × g</p><p>P en N, m en kg, g = 9,81 N/kg sur Terre ; vertical, vers le bas, depuis le centre de masse G. La Terre est toujours dans le diagramme objet-action : le poids est dans tous les bilans. La masse ne dépend pas du lieu, le poids si.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">P = m × g</p><p>P en N, m en kg, g = 9,81 N/kg sur Terre ; vertical, vers le bas, depuis le centre de masse G. La Terre est toujours dans le diagramme objet-interaction : le poids est dans tous les bilans. La masse ne dépend pas du lieu, le poids si.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours : réaction du support sans frottements →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#poids">Fiche récapitulative</a></div>`);
   return carte;
