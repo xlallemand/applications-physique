@@ -91,7 +91,7 @@ function etape3(c_) {
     ${TH.paroiCouches({ couches: [{ nom: 'béton', motif: 'beton', R: '0,013' }, { nom: 'laine', motif: 'isolant', R: '0,125' }, { nom: 'plâtre', motif: 'platre', R: '0,039' }], chaud: 'd', Tc: '20 °C', Tf: '5 °C', aria: 'Mur de 20 m² : béton, laine de verre, plâtre ; intérieur à 20 °C, extérieur à 5 °C ; flux de l\'intérieur vers l\'extérieur' })}
     ${exemple(`<p>Mur de 20 m<sup>2</sup> (résistances en ${UNITES.Rth}), intérieur à 20 °C, extérieur à 5 °C.</p>${demo([`${Rth} = 0,013 + 0,125 + 0,039`, '= 0,177 K·W<sup>−1</sup>', `Φ = ${fr('20 − 5', '0,177')}`, `≈ ${c('84,7 W')}`, `> avec le béton seul : ${fr('15', '0,013')} ≈ 1,2 × 10<sup>3</sup> W, 14 fois plus`])}`)}
     <div class="ph-lien-app"><p>Pour aller plus loin (parois composées, double vitrage) :</p>
-      <span class="er-actions" style="margin:0"><a class="btn-small" href="../../transferts-thermiques/index.html">Transferts thermiques ↗</a></span></div>`);
+      <span class="er-actions" style="margin:0"><a class="btn-small" href="../../transferts-thermiques/index.html" target="_blank" rel="noopener">Transferts thermiques ↗</a></span></div>`);
   const [r1, r2, ti, te] = hasard([[0.010, 0.090, 20, 0], [0.020, 0.18, 19, 4], [0.0060, 0.044, 21, -4]]);
   const Rt = r1 + r2, phi = (ti - te) / Rt;
   c_.aToi(carte, [
