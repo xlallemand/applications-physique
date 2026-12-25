@@ -59,7 +59,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les quatre aides sont sur une ligne, l'équation n'apparaît dans « Ta résolution » qu'après la première étape juste, l'en-tête et la consigne sont plus courts. « Vérifier l'étape » reste collé en bas de l'écran tant que l'éditeur dépasse : le bouton est visible dès que l'éditeur l'est, pour les 24 compétences (360 à 1 280 px de large), questions à plusieurs équations comprises."
+   "fait": "Les quatre aides sont sur une ligne, l'équation n'apparaît dans « Ta résolution » qu'après la première étape juste, l'en-tête et la consigne sont plus courts. « Vérifier l'étape » reste collé en bas de l'écran tant que l'éditeur dépasse : le bouton est visible dès que l'éditeur l'est, pour les 24 compétences (360 à 1 280 px de large), questions à plusieurs équations comprises.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

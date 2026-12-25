@@ -30,7 +30,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Dans les séries 2 et 3 et les exercices 6 et 7, le nom de la molécule dessinée ne s'affiche qu'après une première erreur. Rien ne change dans le cours et l'atelier."
+   "fait": "Réalisée. Dans les séries 2 et 3 et les exercices 6 et 7, le nom de la molécule dessinée ne s'affiche qu'après une première erreur. Rien ne change dans le cours et l'atelier.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NO-02",
@@ -47,7 +49,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. En série et en exercice, le cadre n'apparaît qu'après « Valider ». Dans le cours, il reste immédiat. Nomenclature 1re n'est pas modifiée."
+   "fait": "Réalisée. En série et en exercice, le cadre n'apparaît qu'après « Valider ». Dans le cours, il reste immédiat. Nomenclature 1re n'est pas modifiée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NO-03",
@@ -65,7 +69,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Réalisée. Chaque série compte 10 questions, une par type. Une série interrompue reprend à la question où l'élève s'est arrêté.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NO-04",
@@ -82,7 +88,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée : cours 1d « Isomères de constitution », atelier de neuf formules brutes, deux questions dans la série 1, une section de fiche et l'exercice 8. L'énoncé de l'exercice 8 de ta feuille n'est pas dans le dépôt : j'en ai écrit un (C₅H₁₂, C₃H₇Cl, C₄H₁₀O avec –OH, C₄H₈O avec C=O). Envoie-moi le tien si tu préfères. Pour rester à 10 questions, « formule impossible » alterne avec les questions sur les liaisons."
+   "fait": "Réalisée : cours 1d « Isomères de constitution », atelier de neuf formules brutes, deux questions dans la série 1, une section de fiche et l'exercice 8. L'énoncé de l'exercice 8 de ta feuille n'est pas dans le dépôt : j'en ai écrit un (C₅H₁₂, C₃H₇Cl, C₄H₁₀O avec –OH, C₄H₈O avec C=O). Envoie-moi le tien si tu préfères. Pour rester à 10 questions, « formule impossible » alterne avec les questions sur les liaisons.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NO-05",
@@ -99,7 +107,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Le cas « alphabétique » dont les numéros sont aussi faux est rangé en erreur de numérotation."
+   "fait": "Réalisée. Le cas « alphabétique » dont les numéros sont aussi faux est rangé en erreur de numérotation.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NO-06",
@@ -116,7 +126,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. La règle (à longueur égale, la chaîne qui porte le plus de ramifications) est dans le cours 2b, avec un exemple, et dans la fiche 2."
+   "fait": "Réalisée. La règle (à longueur égale, la chaîne qui porte le plus de ramifications) est dans le cours 2b, avec un exemple, et dans la fiche 2.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NO-07",
@@ -133,7 +145,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Une tâche dont la réponse est affichée ne compte plus pour terminer un atelier."
+   "fait": "Réalisée. Une tâche dont la réponse est affichée ne compte plus pour terminer un atelier.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NO-08",
@@ -150,7 +164,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. 400 tirages de chaque série : aucune molécule en double."
+   "fait": "Réalisée. 400 tirages de chaque série : aucune molécule en double.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NO-09",
@@ -167,7 +183,9 @@ window.AUDIT = {
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. « Développée (schéma de Lewis) » dans le cours 1b, la fiche 1 et la flashcard."
+   "fait": "Réalisée. « Développée (schéma de Lewis) » dans le cours 1b, la fiche 1 et la flashcard.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NO-10",
@@ -184,7 +202,9 @@ window.AUDIT = {
    "apres": "captures/10-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. La formule CₙH₂ₙ des alcanes cycliques est dans le cours 2d, avec un exemple et une question, et dans la fiche 2."
+   "fait": "Réalisée. La formule CₙH₂ₙ des alcanes cycliques est dans le cours 2d, avec un exemple et une question, et dans la fiche 2.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NO-11",
@@ -217,7 +237,9 @@ window.AUDIT = {
    "apres": "captures/12-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Un exercice interrompu reprend à la même lettre et les lettres terminées se replient."
+   "fait": "Réalisée. Un exercice interrompu reprend à la même lettre et les lettres terminées se replient.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NO-13",
@@ -234,7 +256,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Quatre choix au lieu de deux."
+   "fait": "Réalisée. Quatre choix au lieu de deux.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NO-14",
@@ -251,7 +275,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée dans la série 3, les ateliers et l'exercice 9 (« nom donné »)."
+   "fait": "Réalisée dans la série 3, les ateliers et l'exercice 9 (« nom donné »).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NO-15",
@@ -268,7 +294,9 @@ window.AUDIT = {
    "apres": "captures/15-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Les numéros font au moins 11 px ; les longues molécules défilent dans leur cadre. Nomenclature 1re en profite aussi."
+   "fait": "Réalisée. Les numéros font au moins 11 px ; les longues molécules défilent dans leur cadre. Nomenclature 1re en profite aussi.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NO-16",
@@ -286,7 +314,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Réalisée. Le contrôle des 31 pages affichées ne signale plus rien.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Cours 2a : préciser à chaîne ouverte » (NO2-01). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Cours 2a : préciser à chaîne ouverte » (NO2-01). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

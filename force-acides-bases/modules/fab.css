@@ -39,7 +39,7 @@
 .av-tab thead th.av-op-fleche::before { content: '→'; }
 .av-tab thead th.av-esp + th.av-esp { border-left: none; }
 .av-tete-mol { display: flex; justify-content: center; margin-bottom: 4px; --er-k: .95; }
-.av-tab-unite { font-size: .85rem; color: var(--ink-3); margin-top: 4px !important; text-align: right; }
+.av-tab-unite { font-size: .85rem; color: var(--ink-2); margin-top: 4px !important; text-align: right; }
 .av-court { display: none; }
 @media (max-width: 560px) {
   .av-tab { font-size: .82rem; }

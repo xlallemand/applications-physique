@@ -108,10 +108,10 @@ function etape3(c_) {
       ${demo(['Mélange équimolaire (1 mol d\'alcool) :', '> x<sub>f</sub> = 0,67 mol, r = 67 %.', 'Alcool en excès (3 mol d\'alcool) :', '> x<sub>f</sub> = 0,90 mol, r = 90 %.', 'L\'excès d\'alcool diminue Q<sub>r</sub> :', '> la réaction avance plus loin dans le sens direct.'])}`)}`);
   c_.aToi(carte, [
     { titre: 'Déplacer l\'équilibre', parties: [
-      { type: 'choix', q: 'On ajoute un excès d\'acide éthanoïque. À l\'instant de l\'ajout :', options: [o('d', 'Q<sub>r</sub> diminue : Q<sub>r</sub> < K'), o('a', 'Q<sub>r</sub> augmente : Q<sub>r</sub> > K'), o('k', 'K augmente')], bonne: 'd', melanger: false,
+      { type: 'choix', q: 'On ajoute un excès d\'acide éthanoïque. À l\'instant de l\'ajout :', options: [o('d', 'Q<sub>r</sub> diminue : Q<sub>r</sub> < K'), o('a', 'Q<sub>r</sub> augmente : Q<sub>r</sub> > K'), o('k', 'K augmente')], bonne: 'd',
         indices: { a: 'L\'acide est au dénominateur de Q<sub>r</sub>.', k: 'K ne dépend que de la température.' },
         solution: '<p>L\'acide est au dénominateur : Q<sub>r</sub> diminue et devient inférieur à K.</p>' },
-      { type: 'choix', q: 'Le système évolue alors :', options: [o('dir', 'dans le sens direct : il se forme plus d\'ester'), o('ind', 'dans le sens indirect'), o('non', 'il n\'évolue plus')], bonne: 'dir', colonne: true, melanger: false,
+      { type: 'choix', q: 'Le système évolue alors :', options: [o('dir', 'dans le sens direct : il se forme plus d\'ester'), o('ind', 'dans le sens indirect'), o('non', 'il n\'évolue plus')], bonne: 'dir', colonne: true,
         indices: { ind: 'Q<sub>r</sub> < K : Q<sub>r</sub> doit augmenter, donc les produits se forment.', non: 'Q<sub>r</sub> ≠ K : le système n\'est plus à l\'équilibre.' },
         solution: '<p>Q<sub>r</sub> < K : évolution dans le sens direct, le rendement augmente.</p>' },
       { type: 'choix', q: 'Lequel de ces gestes augmente aussi le rendement ?', options: [o('el', 'éliminer l\'eau au fur et à mesure (Dean-Stark)'), o('cat', 'ajouter plus d\'acide sulfurique'), o('ch', 'chauffer plus longtemps à l\'équilibre')], bonne: 'el', colonne: true,

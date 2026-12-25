@@ -946,8 +946,8 @@
       s += fl(xR - 30, 152, xR - 30, 98, 'ce-f-fin', 9) + txt(xR - 38, 130, 'U', 'ce-t-a', 'end');
       s += fl(xR, 58, xR, 82, 'ce-f-fin', 9) + txt(xR + 8, 76, 'I', 'ce-t-a');
       // appareils M₁ et M₂
-      s += ligne(216, yh, 264, yh, 'ce-fil-cache') + `<circle cx="240" cy="${yh}" r="24" class="ce-app"/>` + txt(240, yh + 6, 'M<tspan dy="4" font-size="11">1</tspan>', 'ce-t-app', 'middle');
-      s += ligne(xM, 96, xM, 144, 'ce-fil-cache') + `<circle cx="${xM}" cy="120" r="24" class="ce-app"/>` + txt(xM, 126, 'M<tspan dy="4" font-size="11">2</tspan>', 'ce-t-app', 'middle');
+      s += ligne(216, yh, 264, yh, 'ce-fil-cache') + `<circle cx="240" cy="${yh}" r="24" class="ce-app"/>` + txt(240, yh + 6, 'M<tspan dy="4" font-size="13">1</tspan>', 'ce-t-app', 'middle');
+      s += ligne(xM, 96, xM, 144, 'ce-fil-cache') + `<circle cx="${xM}" cy="120" r="24" class="ce-app"/>` + txt(xM, 126, 'M<tspan dy="4" font-size="13">2</tspan>', 'ce-t-app', 'middle');
       // bornes
       [[216, yh], [264, yh], [xM, 96], [xM, 144]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="3.6" class="ce-borne"/>`; });
       if (o.com) s += txt(268, yh - 10, 'COM', 'ce-t-com') + txt(xM - 8, 162, 'COM', 'ce-t-com', 'end');
@@ -1494,7 +1494,7 @@
         : `<div class="${cls}">${dedans}</div>`}</div>`;
     });
     const min = bulles.length * 116 + (bulles.length - 1) * 70 + 16;
-    const aria = 'Schéma des étapes : ' + bulles.map(b => (b.e == null ? '?' : pb.noms[b.e]) + ' à ' + (b.t == null ? '?' : fmt(b.t)) + ' °C').join(', puis ');
+    const aria = 'Schéma des étapes : ' + bulles.map(b => (b.e == null ? 'inconnu' : pb.noms[b.e]) + ' à ' + (b.t == null ? 'température inconnue' : fmt(b.t) + '\u00a0°C')).join(', puis ');
     return `<div class="ce-ligne-cont"><div class="ce-sch" data-min="${min}" role="${o.edit ? 'group' : 'img'}" aria-label="${aria}">${h}</div></div>`;
   }
   // schéma juste du problème, avec les énergies déjà trouvées
@@ -1710,12 +1710,14 @@
   function partieSomme(pb, o) {
     const Qs = pb.etapes.map(e => e.Q), abs = Qs.reduce((s, x) => s + Math.abs(x), 0), Qn = pb.nomQ;
     const nom = pb.etapes.map(e => nomQ(pb, e.k)).join(' + ');
+    // somme écrite : un chiffre de plus (ou deux) si les énergies arrondies ne redonnent pas le total affiché
+    const k3 = [3, 4, 5].find(k => +Qs.reduce((s, x) => s + +x.toPrecision(k), 0).toPrecision(3) === +pb.Q.toPrecision(3)) || 6;
     return Object.assign({ type: 'sci', calc: true, q: `Calcule l'énergie totale ${Qn} = ${nom} (3 chiffres significatifs).`, label: `${Qn} =`, valeur: pb.Q, unite: 'J', cs: 3, rel: .01,
       figure: z => { z.innerHTML = schemaPb(pb); },
       diag: v => (Qs.some(x => x < 0) && Qs.some(x => x > 0) && proche(v, abs, .01) ? 'Additionne les énergies avec leur signe : une énergie négative se retranche.'
         : Qs.some((x, k) => proche(v, pb.Q - x, .01)) ? `Il manque une flèche : ${Qn} = ${nom}.`
           : `${Qn} = ${nom}, chaque énergie avec son signe.`),
-      solution: `<p class="ph-calc">${Qn} = ${nom}</p><p class="ph-calc">${Qn} = ${Qs.map(x => sci(x, 3)).join(' + ').replace(/\+ −/g, '− ')} ≈ <span class="c">${sci(pb.Q, 3)} J</span></p>` }, o);
+      solution: `<p class="ph-calc">${Qn} = ${nom}</p><p class="ph-calc">${Qn} = ${Qs.map(x => sci(x, k3)).join(' + ').replace(/\+ −/g, '− ')} ≈ <span class="c">${sci(pb.Q, 3)} J</span></p>` }, o);
   }
   function partieSens(pb, o) {
     const Qn = pb.nomQ, recoit = pb.Q > 0;

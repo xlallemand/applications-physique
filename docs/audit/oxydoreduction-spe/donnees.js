@@ -27,7 +27,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Signe = partout dans le cours 1c : formules, exemples, questions, choix et corrections. Un encadré explique pourquoi il n'y a pas de flèche, et que l'espèce qui réagit s'écrit à gauche."
+   "fait": "Signe = partout dans le cours 1c : formules, exemples, questions, choix et corrections. Un encadré explique pourquoi il n'y a pas de flèche, et que l'espèce qui réagit s'écrit à gauche.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "OX-02",
@@ -44,7 +46,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "À moins de 560 px de large, chaque étape est écrite au-dessus de sa demi-équation. Plus rien ne dépasse à 360 et 390 px."
+   "fait": "À moins de 560 px de large, chaque étape est écrite au-dessus de sa demi-équation. Plus rien ne dépasse à 360 et 390 px.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "OX-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Range la carte de ce cours », « Ajouter la carte à mes révisions », « Cette carte est dans tes révisions ». Corrigé dans le fichier commun <code>assets/revisions.js</code>, donc pour toutes les applications avec des flashcards."
+   "fait": "« Range la carte de ce cours », « Ajouter la carte à mes révisions », « Cette carte est dans tes révisions ». Corrigé dans le fichier commun <code>assets/revisions.js</code>, donc pour toutes les applications avec des flashcards.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "OX-04",
@@ -78,7 +84,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Environ 430 espaces corrigées dans 16 fichiers ; contrôle des pages affichées : 0 manque."
+   "fait": "Environ 430 espaces corrigées dans 16 fichiers ; contrôle des pages affichées : 0 manque.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

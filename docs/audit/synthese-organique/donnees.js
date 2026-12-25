@@ -27,7 +27,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les phrases des exemples et des corrections passent à la ligne ; un calcul trop long passe à la ligne avant le signe = ou la flèche."
+   "fait": "Les phrases des exemples et des corrections passent à la ligne ; un calcul trop long passe à la ligne avant le signe = ou la flèche.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SO-02",
@@ -44,7 +46,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le volume recueilli est choisi selon l'ester : le rendement va de 54 à 87 %."
+   "fait": "Le volume recueilli est choisi selon l'ester : le rendement va de 54 à 87 %.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SO-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Choix mélangés partout. L'ordre reste fixe pour les catégories de réactions, oui / non, haut / bas et les sens d'évolution."
+   "fait": "Choix mélangés partout. L'ordre reste fixe pour les catégories de réactions, oui / non, haut / bas et les sens d'évolution.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SO-04",
@@ -78,7 +84,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une explication propre à chacun des mauvais choix des 12 exercices."
+   "fait": "Une explication propre à chacun des mauvais choix des 12 exercices.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SO-05",
@@ -95,7 +103,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté."
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SO-06",
@@ -112,7 +122,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 3b : nouvelle partie « Modifier la chaîne carbonée » (R–Cl + CN<sup>−</sup> → R–CN + Cl<sup>−</sup>), avec un exemple et un « À toi ». Série 3 : une question « groupe, chaîne ou polymérisation » ; la série passe à 11 questions."
+   "fait": "Cours 3b : nouvelle partie « Modifier la chaîne carbonée » (R–Cl + CN<sup>−</sup> → R–CN + Cl<sup>−</sup>), avec un exemple et un « À toi ». Série 3 : une question « groupe, chaîne ou polymérisation » ; la série passe à 11 questions.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SO-07",
@@ -129,7 +141,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 1a, fiche 1 et série 1 : l'estérification est athermique, sa constante K ne varie pas quand on chauffe."
+   "fait": "Cours 1a, fiche 1 et série 1 : l'estérification est athermique, sa constante K ne varie pas quand on chauffe.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SO-08",
@@ -146,7 +160,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« d'éthanoate de butyle », « d'un savon », « du support élévateur » : l'élision et la contraction sont automatiques."
+   "fait": "« d'éthanoate de butyle », « d'un savon », « du support élévateur » : l'élision et la contraction sont automatiques.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SO-09",
@@ -163,7 +179,9 @@ window.AUDIT = {
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sous 520 px de large, les 11 figures portent des numéros et les légendes sont écrites dessous en taille normale. Écran large inchangé."
+   "fait": "Sous 520 px de large, les 11 figures portent des numéros et les légendes sont écrites dessous en taille normale. Écran large inchangé.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SO-10",
@@ -180,7 +198,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables ajoutées."
+   "fait": "Espaces insécables ajoutées.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

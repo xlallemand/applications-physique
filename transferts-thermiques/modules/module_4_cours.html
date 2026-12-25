@@ -139,7 +139,7 @@ function etape3(c_) {
           diag: v => proche(v, Ra2 * 1000, .03) ? `Convertis : ${ea} mm = ${fmt(ea / 1000)} m.` : 'R<sub>air</sub> = e / (λ<sub>air</sub> × S).', solution: `<p class="crs-calc">R<sub>air</sub> = ${fr(ea + ' × 10<sup>−3</sup>', '0,025 × 2,0')} = ${c(cs(Ra2, 2) + ' ' + KW)}</p>` },
         { type: 'nombre', calc: true, q: 'Calcule la résistance du double vitrage (2 chiffres significatifs).', label: 'R =', valeur: R, unite: KW, signe: false, rel: .03, affiche: cs(R, 2),
           diag: v => proche(v, Rv + Ra2, .01) ? 'Il y a <b>deux</b> verres.' : 'R = R<sub>verre</sub> + R<sub>air</sub> + R<sub>verre</sub>.', solution: `<p class="crs-calc">R = 2 × 2,47 × 10<sup>−3</sup> + ${cs(Ra2, 2)} ≈ ${c(cs(R, 2) + ' ' + KW)}</p>` },
-        { type: 'choix', q: 'Qu\'est-ce qui isole surtout dans un double vitrage ?', options: [o('air', 'la lame d\'air immobile'), o('verre', 'les deux verres'), o('cadre', 'le cadre de la fenêtre')], bonne: 'air', melanger: false,
+        { type: 'choix', q: 'Qu\'est-ce qui isole surtout dans un double vitrage ?', options: [o('air', 'la lame d\'air immobile'), o('verre', 'les deux verres'), o('cadre', 'le cadre de la fenêtre')], bonne: 'air',
           indices: { verre: 'Compare R<sub>verre</sub> ≈ 0,0025 et R<sub>air</sub> : le verre conduit bien l\'énergie (λ ≈ 1).', cadre: 'Le calcul porte sur le vitrage seul : compare les résistances des couches.' },
           solution: '<p>La lame d\'air a une résistance environ 100 fois plus grande que celle d\'un verre : c\'est elle qui isole.</p>' }] },
   ]);

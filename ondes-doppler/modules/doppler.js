@@ -120,6 +120,7 @@
     /* ---------- Les trois figures ---------- */
     const cv = document.createElement('canvas');
     cv.setAttribute('role', 'img');
+    cv.setAttribute('aria-label', 'Une source sonore émet des ondes circulaires ; les observateurs A et B les reçoivent. Quand la source se déplace, les ondes sont plus serrées devant elle et plus espacées derrière.');
     cv.style.touchAction = 'none';                    // glisser les observateurs sans faire défiler la page
     const demoFig = document.createElement('div'), fizFig = document.createElement('div');
     demoFig.className = fizFig.className = 'od-dop-svg';

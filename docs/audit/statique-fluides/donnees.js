@@ -26,7 +26,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Module 3 : « pression absolue » dans les énoncés (cours, série, fiche) et un encadré sur le manomètre (3 bar absolus = 2 bar lus). Exercice 20 : remarque dans la correction, énoncé inchangé."
+   "fait": "Module 3 : « pression absolue » dans les énoncés (cours, série, fiche) et un encadré sur le manomètre (3 bar absolus = 2 bar lus). Exercice 20 : remarque dans la correction, énoncé inchangé.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "FL-02",
@@ -43,7 +45,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Encadré « La force est multipliée, pas l'énergie » : F₁ × d₁ = F₂ × d₂, 100 cm contre 1 cm (cours 4 et fiche 4)."
+   "fait": "Encadré « La force est multipliée, pas l'énergie » : F₁ × d₁ = F₂ × d₂, 100 cm contre 1 cm (cours 4 et fiche 4).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "FL-03",
@@ -60,7 +64,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les choix sont mélangés, sauf les listes de formules."
+   "fait": "Les choix sont mélangés, sauf les listes de formules.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "FL-04",
@@ -77,7 +83,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'exercice commencé est gardé : « Reprendre à la question n »."
+   "fait": "L'exercice commencé est gardé : « Reprendre à la question n ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "FL-05",
@@ -94,7 +102,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'exercice 20 s'ouvre sur deux parties : la pression (a à e) et la consommation (f à h)."
+   "fait": "L'exercice 20 s'ouvre sur deux parties : la pression (a à e) et la consommation (f à h).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "FL-06",
@@ -111,7 +121,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "g = 9,81 N·kg⁻¹ partout, valeurs recalculées. Mer : « même masse volumique que l'eau douce »."
+   "fait": "g = 9,81 N·kg⁻¹ partout, valeurs recalculées. Mer : « même masse volumique que l'eau douce ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "FL-07",
@@ -129,7 +141,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, contrôle sans reste.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La bonne réponse est toujours en premier » (FL2-02) ; « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La bonne réponse est toujours en premier » (FL2-02) ; « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

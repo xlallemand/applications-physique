@@ -26,7 +26,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Animation, légende du schéma et question notée disent maintenant : la cuve fermée reste saturée en vapeur d'éluant, l'élution est régulière, et on ne respire pas l'éluant, toxique."
+   "fait": "Animation, légende du schéma et question notée disent maintenant : la cuve fermée reste saturée en vapeur d'éluant, l'élution est régulière, et on ne respire pas l'éluant, toxique.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CM-02",
@@ -43,7 +45,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Question ajoutée à la série du module 3 : mesurer h et H à la règle, calculer le rapport frontal, trouver l'espèce dans la table (26 cas possibles). Pour rester à 10 questions, la série compte 5 chromatogrammes au lieu de 6. Tous les élèves la rencontrent, y compris en seconde : dis-moi si tu préfères une série à part."
+   "fait": "Question ajoutée à la série du module 3 : mesurer h et H à la règle, calculer le rapport frontal, trouver l'espèce dans la table (26 cas possibles). Pour rester à 10 questions, la série compte 5 chromatogrammes au lieu de 6. Tous les élèves la rencontrent, y compris en seconde : dis-moi si tu préfères une série à part.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CM-03",
@@ -60,7 +64,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Icône calculatrice à côté de chaque case du rapport frontal ; les deux calculs de la comparaison et la conclusion sont chacun sur leur ligne."
+   "fait": "Icône calculatrice à côté de chaque case du rapport frontal ; les deux calculs de la comparaison et la conclusion sont chacun sur leur ligne.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CM-04",
@@ -77,7 +83,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "108 espaces corrigées ; contrôle des pages affichées : 0 manque."
+   "fait": "108 espaces corrigées ; contrôle des pages affichées : 0 manque.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

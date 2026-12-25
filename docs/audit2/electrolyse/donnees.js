@@ -28,12 +28,14 @@ window.AUDIT = {
    "prop": "Écrire les demi-équations sous les cases, sur une ligne à part.",
    "ou": "module_5.html, exercices 2 et 7 (« Schéma de l'électrolyseur à compléter »)",
    "page": "modules/module_5.html",
-   "commit": "a807ba1",
+   "commit": "a807ba10",
    "avant": "captures/01.jpg",
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les demi-équations des exercices 2 et 7 sont écrites sous les cases « anode » et « cathode »."
+   "fait": "Les demi-équations des exercices 2 et 7 sont écrites sous les cases « anode » et « cathode ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL2-02",
@@ -45,12 +47,14 @@ window.AUDIT = {
    "prop": "Afficher « 160 » dans la case, 1,6 × 10<sup>2</sup> dans la correction.",
    "ou": "module_5.html, exercice 10",
    "page": "modules/module_5.html",
-   "commit": "4d37033",
+   "commit": "4d37033d",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La case affiche « 160 », la correction garde 1,6 × 10<sup>2</sup> s."
+   "fait": "La case affiche « 160 », la correction garde 1,6 × 10<sup>2</sup> s.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL2-03",
@@ -62,12 +66,14 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_5.html, module_3_questions.html",
    "page": "modules/module_5.html",
-   "commit": "15217b7",
+   "commit": "15217b7e",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Quantités de matière gardées avec un chiffre de plus dans les exercices 3, 4, 6 et 7 et dans la série 3 ; c'est signalé à l'élève dans les exercices. Résultats inchangés."
+   "fait": "Quantités de matière gardées avec un chiffre de plus dans les exercices 3, 4, 6 et 7 et dans la série 3 ; c'est signalé à l'élève dans les exercices. Résultats inchangés.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL2-04",
@@ -79,12 +85,14 @@ window.AUDIT = {
    "prop": "Ajouter un indice par mauvais choix, comme dans les autres questions.",
    "ou": "module_5.html",
    "page": "modules/module_5.html",
-   "commit": "d40cd16",
+   "commit": "d40cd162",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une explication pour chaque mauvais choix des sept questions."
+   "fait": "Une explication pour chaque mauvais choix des sept questions.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL2-05",
@@ -96,12 +104,14 @@ window.AUDIT = {
    "prop": "Laisser le mélange par défaut. Quand un ordre logique est utile (augmente, diminue, ne change pas), garder cet ordre mais ne pas toujours commencer par la bonne réponse.",
    "ou": "module_1_questions.html, module_4_questions.html",
    "page": "modules/module_1_questions.html",
-   "commit": "0e207d2 62180a5",
+   "commit": "0e207d2c 62180a5c",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse. Série 1, série 4 et « Une pile est usée quand » comprises."
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse. Série 1, série 4 et « Une pile est usée quand » comprises.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL2-06",
@@ -113,9 +123,12 @@ window.AUDIT = {
    "prop": "« Dépôt d'argent », « 1 électron d'un côté ».",
    "ou": "module_2_questions.html, ligne 105 pour le second",
    "page": "modules/module_2_questions.html",
-   "commit": "",
+   "commit": "03d135b1",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« 1 électron d'un côté », « Dépôt d'argent »."
   },
   {
    "id": "EL2-07",
@@ -127,13 +140,15 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
    "ou": "Questions du module 2, « Recouvrir une pièce » et « Même nombre d'électrons »",
    "page": "modules/module_2_questions.html",
-   "commit": "7bc2d2c",
+   "commit": "7bc2d2c6",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Les questions écrivent « d'argent », comme déjà « d'or ».",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL2-08",
@@ -145,13 +160,15 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "recharge.js (défis) et atelier.js",
    "page": "modules/module_1_simulation.html",
-   "commit": "189c004",
+   "commit": "189c0047",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Le défi 1 n'est validé que si l'élève use lui-même la pile ; « Essayer » permet de refaire la situation.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

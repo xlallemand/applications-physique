@@ -1058,8 +1058,17 @@
     const barres = o.barres || SURVIE;
     return figure(W => {
       const w = Math.max(300, W), g = 14, d = 14, x = p => g + (7.5 - p) / 4 * (w - g - d);
-      const yA = 34, rang = 44, y0 = yA + 22;
-      const H = y0 + barres.length * rang + 6;
+      const yA = 34, rang = 44, y0 = yA + 22, taille = w < 420 ? 11 : 12;
+      // légende trop longue pour la figure : coupée en deux lignes, à l'espace le plus proche du milieu
+      const lignes = barres.map(b => {
+        if (b.t.length * taille * .54 <= w - g - 8) return [b.t];
+        const mots = b.t.split(' '), coupe = k => Math.abs(mots.slice(0, k).join(' ').length - b.t.length / 2);
+        let k = 1; for (let j = 2; j < mots.length; j++) if (coupe(j) < coupe(k)) k = j;
+        return [mots.slice(0, k).join(' '), mots.slice(k).join(' ')];
+      });
+      const ys = []; let yB = y0;
+      lignes.forEach(l => { yB += (l.length - 1) * 14; ys.push(yB); yB += rang; });
+      const H = yB + 6;
       let s = '';
       // quadrillage tous les 0,5 et graduations tous les 0,1
       for (let k = 0; k <= 40; k++) {
@@ -1074,8 +1083,8 @@
       // seuils du manuel : 6,5 et 5
       [6.5, 5].forEach(p => { s += `<line x1="${x(p)}" y1="${yA}" x2="${x(p)}" y2="${H - 4}" stroke="${COUL.INK2}" stroke-width="1.5" stroke-dasharray="6 4"/>`; });
       barres.forEach((b, i) => {
-        const y = y0 + i * rang;
-        s += T(x(7.5) + 4, y + 2, b.t, { a: 'start', s: w < 420 ? 11 : 12, w: 600 });
+        const y = ys[i];
+        lignes[i].forEach((t, j) => { s += T(x(7.5) + 4, y + 2 - 14 * (lignes[i].length - 1 - j), t, { a: 'start', s: taille, w: 600 }); });
         s += `<rect x="${x(7.5)}" y="${y + 8}" width="${x(b.fin) - x(7.5)}" height="20" fill="${COUL.CLE}" stroke="${COUL.ACC}" stroke-width="1"/>`;
         s += `<line x1="${x(b.fin)}" y1="${y + 5}" x2="${x(b.fin)}" y2="${y + 31}" stroke="${COUL.ACC}" stroke-width="3"/>`;
       });

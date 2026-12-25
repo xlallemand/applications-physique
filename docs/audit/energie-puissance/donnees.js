@@ -27,7 +27,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Séries 1 et 3, exercices 13 et 16 : l'arrondi à 2 chiffres est accepté quand les données en ont 2 (« 130 mW », « 3 800 W », « 1 600 J »).",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PU-02",
@@ -44,7 +46,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La place des cotes est calculée d'après leur texte : « 24 000 W » et « ΔE = 10 000 J » sont entiers. « 14 000 W » est dans le rectangle, « × 7,2 → 4,7 W » sous le palier."
+   "fait": "La place des cotes est calculée d'après leur texte : « 24 000 W » et « ΔE = 10 000 J » sont entiers. « 14 000 W » est dans le rectangle, « × 7,2 → 4,7 W » sous le palier.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PU-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Choix mélangés à chaque ouverture d'un exercice."
+   "fait": "Choix mélangés à chaque ouverture d'un exercice.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PU-04",
@@ -78,7 +84,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé se reprend à la question où l'élève s'est arrêté."
+   "fait": "Un exercice commencé se reprend à la question où l'élève s'est arrêté.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PU-05",
@@ -95,7 +103,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« 0,60 », « 0,80 », « 93,3 % », « −60,1 W ». La règle est dans le moteur commun des cours : les autres applications en profitent."
+   "fait": "« 0,60 », « 0,80 », « 93,3 % », « −60,1 W ». La règle est dans le moteur commun des cours : les autres applications en profitent.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PU-06",
@@ -112,7 +122,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« d'une lampe », « d'un moteur » dans le cours et la série 1."
+   "fait": "« d'une lampe », « d'un moteur » dans le cours et la série 1.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PU-07",
@@ -130,7 +142,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, contrôle des pages affichées : plus aucune à corriger.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

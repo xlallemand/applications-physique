@@ -73,7 +73,7 @@ function qVide() {
   return { theme: 'Tension à vide', enonce: `<p>Voici la caractéristique I = f(U) d'un panneau photovoltaïque.</p>${figCarac(p.def)}`,
     parties: [fq.nombre('Lis la tension à vide du panneau.', 'U =', p.def.uv, 'V', { signe: false, tol: p.tu * .8, affiche: fmt(Math.round(p.def.uv * 2) / 2),
       diag: v => (Math.abs(v - p.u) < p.tu ? 'Ça, c\'est la tension au coude (point de fonctionnement). À vide, I = 0 : lis où la courbe coupe l\'axe des U.' : v < p.u ? 'À vide, le panneau ne débite pas : I = 0. Lis l\'abscisse du point où la courbe rejoint l\'axe des U.' : 'Lis l\'abscisse du point où la courbe coupe l\'axe des U.'),
-      solution: `<p>La tension à vide est la tension pour I = 0 : U ≈ ${fmt(p.def.uv, 1)} V.</p>` })] };
+      solution: `<p>La tension à vide est la tension pour I = 0 : U ≈ ${fmt(Math.round(p.def.uv * 2) / 2)} V.</p>` })] };
 }
 function qPU() {
   const p = panneau(), P = p.u * p.i;

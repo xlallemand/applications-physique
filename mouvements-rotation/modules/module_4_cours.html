@@ -144,7 +144,7 @@ function etape3(c_) {
           diag: v => (proche(v, 8, .2) ? 'C\'est le couple : la fréquence se lit sur l\'axe <b>horizontal</b>.' : 'Suis les pointillés jusqu\'à l\'axe horizontal.'), solution: '<p>n = 800 tr/min.</p>' },
         { type: 'nombre', q: 'Lis le couple du moteur.', label: `${Tu} =`, valeur: 8, unite: 'N·m', signe: false, tol: .6,
           diag: v => (proche(v, 800, .1) ? 'C\'est la fréquence : le couple se lit sur l\'axe <b>vertical</b>.' : 'Suis les pointillés jusqu\'à l\'axe vertical.'), solution: '<p>T<sub>u</sub> = 8 N·m.</p>' },
-        { type: 'choix', q: 'Que vaut le couple résistant de la pompe au point de fonctionnement ?', options: [o('ok', `${Tr} = 8 N·m`), o('zero', `${Tr} = 0`), o('max', `${Tr} = 18 N·m`)], bonne: 'ok', melanger: false,
+        { type: 'choix', q: 'Que vaut le couple résistant de la pompe au point de fonctionnement ?', options: [o('ok', `${Tr} = 8 N·m`), o('zero', `${Tr} = 0`), o('max', `${Tr} = 18 N·m`)], bonne: 'ok',
           indices: { zero: 'La pompe freine le moteur : son couple résistant n\'est pas nul.', max: '18 N·m, c\'est le couple maximal du moteur.' },
           solution: `<p>Au point de fonctionnement, ${Tu} = ${Tr} : le couple résistant vaut aussi 8 N·m.</p>` },
       ] },

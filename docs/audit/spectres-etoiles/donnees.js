@@ -26,7 +26,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un cours en trois étapes (notion, exemple, « À toi ») et une fiche pour les modules 1, 2 et 3, avec les spectres et les textes des aides. Les « À toi » reprennent les outils des séries, sans points. « Revoir le cours » est proposé à la fin des séries."
+   "fait": "Un cours en trois étapes (notion, exemple, « À toi ») et une fiche pour les modules 1, 2 et 3, avec les spectres et les textes des aides. Les « À toi » reprennent les outils des séries, sans points. « Revoir le cours » est proposé à la fin des séries.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SE-02",
@@ -43,7 +45,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« du Soleil », « d'Antarès », « d'Aldébaran », « d'Arcturus », « de Véga ». Même correction pour les éléments : « de l'hydrogène », « vapeur d'hélium »."
+   "fait": "« du Soleil », « d'Antarès », « d'Aldébaran », « d'Arcturus », « de Véga ». Même correction pour les éléments : « de l'hydrogène », « vapeur d'hélium ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SE-03",
@@ -60,7 +64,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'énoncé parle maintenant de la lumière rouge d'une enseigne au néon."
+   "fait": "L'énoncé parle maintenant de la lumière rouge d'une enseigne au néon.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SE-04",
@@ -77,7 +83,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Échelle réservée aux étoiles, de 2 500 °C à 22 000 °C."
+   "fait": "Échelle réservée aux étoiles, de 2 500 °C à 22 000 °C.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SE-05",
@@ -94,7 +102,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "10 questions : 2 émission / absorption, 2 continu / raies, 2 types, 2 sources, 2 correspondances. Pour les deux premiers thèmes : un spectre, puis une situation."
+   "fait": "10 questions : 2 émission / absorption, 2 continu / raies, 2 types, 2 sources, 2 correspondances. Pour les deux premiers thèmes : un spectre, puis une situation.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SE-06",
@@ -111,7 +121,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« L'étoile contient l'élément Y : toutes ses raies se retrouvent… », et le pluriel seulement quand il y a plusieurs éléments."
+   "fait": "« L'étoile contient l'élément Y : toutes ses raies se retrouvent… », et le pluriel seulement quand il y a plusieurs éléments.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

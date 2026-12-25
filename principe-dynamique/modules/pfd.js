@@ -15,9 +15,9 @@
    PFD.couleurs(noms)                   une couleur différente pour chaque force d'un dessin
    PFD.scene(s, o), PFD.sceneRemplie(s) dessin d'une situation (SVG), avec ses forces (flèches superposées décalées)
    PFD.diagramme(sys, objets), PFD.diagrammeDe(s, etat)
-                                        diagramme objet-action (SVG)
+                                        diagramme objet-interaction (SVG)
    PFD.bilan(s, opts)                   bilan des forces étape par étape (situations : modules/situations.js),
-                                        méthode du diagramme objet-action : actions à distance, objets qui
+                                        méthode du diagramme objet-interaction : actions à distance, objets qui
                                         touchent le système, force de l'air négligeable ou non, puis tracé
                                         des forces sur le schéma, noms, compensation
    PFD.infoForces()                     infographie : forces à distance, forces de contact
@@ -884,7 +884,7 @@
   }
 
   /* ============================================================
-     DIAGRAMME OBJET-ACTION (SVG, repère 360 × 200)
+     DIAGRAMME OBJET-INTERACTION (SVG, repère 360 × 200)
      Le système au centre ; autour, chaque objet qui agit sur lui, relié
      par un trait en pointillés (action à distance) ou plein (action de
      contact) ; trait barré : force négligeable. Le nom des forces est
@@ -959,7 +959,7 @@
       });
       if (ob.note) noms += `<text x="${f1(x + 6)}" y="${f1(yb)}" class="pfd-do-neg">${ob.note}</text>`;
     });
-    const aria = o.aria || `Diagramme objet-action du système ${sys} : ` + objets.map(ob => `${ob.nom}, ${ob.type === 'distance' ? 'action à distance' : ob.type === 'contact' ? 'action de contact' : 'type à choisir'}${ob.neglige ? ', force négligeable' : ''}`).join(' ; ');
+    const aria = o.aria || `Diagramme objet-interaction du système ${sys} : ` + objets.map(ob => `${ob.nom}, ${ob.type === 'distance' ? 'action à distance' : ob.type === 'contact' ? 'action de contact' : 'type à choisir'}${ob.neglige ? ', force négligeable' : ''}`).join(' ; ');
     // o.cadre = [x0, x1] : cadre imposé (diagrammes côte à côte, à la même échelle)
     const x0 = o.cadre ? o.cadre[0] : Math.max(0, Math.floor(xmin - 8)), x1 = o.cadre ? o.cadre[1] : Math.min(360, Math.ceil(xmax + 8));
     return `<svg viewBox="${x0} 0 ${x1 - x0} ${HD}" class="pfd-do" style="max-width:${Math.round(440 * (x1 - x0) / 360)}px" role="img" aria-label="${aria}">${traits}${bulles}${noms}</svg>`;
@@ -1004,7 +1004,7 @@
   /* ============================================================
      BILAN DES FORCES : une situation, étape par étape
      PFD.bilan(s, opts) → { enonce, parties } : question pour PFD.question ou COURS
-     Méthode du diagramme objet-action : on dessine d'abord le diagramme, bulle par bulle,
+     Méthode du diagramme objet-interaction : on dessine d'abord le diagramme, bulle par bulle,
      puis les forces sur le schéma.
        1. les actions à distance : parmi les trois possibles (la Terre, toujours ; un aimant ;
           un objet électrisé), lesquelles ? (trait en pointillés)
@@ -1023,7 +1023,7 @@
      Format d'une situation : voir modules/situations.js.
      ============================================================ */
   const MANQUE = 'Il manque un objet : cherche <b>chaque objet qui touche</b> le système (l\'air aussi).';
-  // diagramme objet-action d'une étape : il remplace celui des étapes déjà finies
+  // diagramme objet-interaction d'une étape : il remplace celui des étapes déjà finies
   function figDo(zone, st) {
     const fig = el('div', 'pfd-do-cadre');
     zone.appendChild(fig);
@@ -1058,7 +1058,7 @@
   // 1. les actions à distance : il n'y en a que trois possibles
   function partieDistance(s, st, distants) {
     const presentes = distants.map(a => sorteDist(s, a));
-    return { type: 'perso', q: `Dessine le <b>diagramme objet-action</b>. D'abord les actions <b>à distance</b> : il n'y en a que trois possibles. Lesquelles s'exercent sur ${s.systeme} ? Sélectionne-les, puis valide.`,
+    return { type: 'perso', q: `Dessine le <b>diagramme objet-interaction</b>. D'abord les actions <b>à distance</b> : il n'y en a que trois possibles. Lesquelles s'exercent sur ${s.systeme} ? Sélectionne-les, puis valide.`,
       solution: `<p>${distants.map(a => `${cap(a.nom)} : ${a.pourquoi}`).join(' ; ')}. Dans le diagramme : trait en <b>pointillés</b>.</p>`,
       monter(zone, api) {
         const fig = figDo(zone, st);
@@ -1255,7 +1255,7 @@
   }
   function partieNoms(s, st) {
     const cands = s.nomsProposes, cols = couleursForces(s.forces);
-    return { type: 'perso', q: 'Donne le <b>nom</b> de chaque vecteur force (il s\'écrit aussi sur le diagramme objet-action).',
+    return { type: 'perso', q: 'Donne le <b>nom</b> de chaque vecteur force (il s\'écrit aussi sur le diagramme objet-interaction).',
       solution: `<p>${s.forces.map((f, i) => `${i + 1}. ${cap(f.lib)} : ${nomV(f.noms[0])}`).join(' ; ')}.</p>`,
       monter(zone, api) {
         const d = el('div', 'pfd-noms');
@@ -1356,7 +1356,7 @@
      PFD.infoForces() → HTML : deux colonnes (une seule sur téléphone),
      dans l'ordre de la méthode : d'abord les forces à distance (trois
      possibles, flèche depuis le centre, pointillés dans le diagramme
-     objet-action), puis les forces de contact (chaque objet qui touche,
+     objet-interaction), puis les forces de contact (chaque objet qui touche,
      l'air compris ; flèche depuis le point de contact, trait plein).
      ============================================================ */
   function infoForces() {
@@ -1366,8 +1366,8 @@
         <rect x="48" y="36" width="54" height="30" class="pfd-sc-sys"/>
         ${dist ? fleche(75, 51, 270, '', 0, 46, COUL.P).svg + '<circle cx="75" cy="51" r="3.5" class="pfd-pt-m"/><text x="81" y="47" class="pfd-pt-t">G</text>'
     : fleche(75, 66, 90, '', 0, 52, COUL.RN).svg + '<circle cx="75" cy="66" r="3.5" class="pfd-pt-m"/><text x="81" y="82" class="pfd-pt-t">A</text>'}</svg>`;
-    // petit diagramme objet-action : un objet relié au système
-    const mini = (obj, dist) => `<svg viewBox="0 0 170 38" class="pfd-info-do" role="img" aria-label="Diagramme objet-action : ${obj} relié au système par un trait ${dist ? 'en pointillés' : 'plein'}">
+    // petit diagramme objet-interaction : un objet relié au système
+    const mini = (obj, dist) => `<svg viewBox="0 0 170 38" class="pfd-info-do" role="img" aria-label="Diagramme objet-interaction : ${obj} relié au système par un trait ${dist ? 'en pointillés' : 'plein'}">
         <line x1="58" y1="19" x2="104" y2="19" class="pfd-do-l${dist ? ' dist' : ''}"/>
         <ellipse cx="32" cy="19" rx="28" ry="14" class="pfd-do-obj"/><text x="32" y="23" text-anchor="middle" class="pfd-do-t">${obj}</text>
         <ellipse cx="134" cy="19" rx="32" ry="15" class="pfd-do-sys"/><text x="134" y="23" text-anchor="middle" class="pfd-do-t">système</text></svg>`;
@@ -1386,14 +1386,14 @@
           <li>${ic.aimant}<span><b>la force magnétique</b> ${nomV('Fmag')}<small>s'il y a des aimants</small></span></li>
           <li>${ic.charges}<span><b>la force électrique</b> ${nomV('Felec')}<small>s'il y a des charges + ou −</small></span></li></ul>
         <div class="pfd-info-fig">${bloc(true)}<p>La flèche part du <b>centre</b> G du système.</p></div>
-        <div class="pfd-info-fig">${mini('Terre', true)}<p>Diagramme objet-action : trait en <b>pointillés</b>.</p></div>
+        <div class="pfd-info-fig">${mini('Terre', true)}<p>Diagramme objet-interaction : trait en <b>pointillés</b>.</p></div>
       </section>
       <section class="pfd-info-c" aria-label="Puis les forces de contact">
         <p class="pfd-info-t"><span class="pfd-info-n">2</span><span>Puis : les forces <b>de contact</b></span></p>
         <p class="pfd-info-s"><b>Chaque objet qui touche</b> le système exerce une force :</p>
         <ul class="pfd-info-chips"><li>le support (sol, table…)</li><li>un fil, une corde, un ressort</li><li>une main, un pied</li><li>un liquide (eau, huile…)</li><li><b>l'air</b>, toujours</li></ul>
         <div class="pfd-info-fig">${bloc(false)}<p>La flèche part du <b>point de contact</b> A.</p></div>
-        <div class="pfd-info-fig">${mini('sol', false)}<p>Diagramme objet-action : trait <b>plein</b>.</p></div>
+        <div class="pfd-info-fig">${mini('sol', false)}<p>Diagramme objet-interaction : trait <b>plein</b>.</p></div>
       </section>
     </div>`;
   }
@@ -1635,7 +1635,7 @@
   const PLAN = [
     { n: 1, titre: 'Référentiel et nature du mouvement', desc: 'Référentiel galiléen, décrire un mouvement en deux mots (trajectoire, vitesse)', fiche: 'fiche_1',
       parties: [{ nom: 'Référentiel et nature du mouvement', cours: 'module_1_cours', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Faire un bilan des forces', desc: 'À savoir faire : le diagramme objet-action (actions à distance, objets qui touchent le système, force de l\'air négligeable ou non), puis chaque force sur le schéma (point de départ, direction, sens, nom : poids, réaction du support, frottements…), enfin : les forces se compensent-elles ?',
+    { n: 2, titre: 'Faire un bilan des forces', desc: 'À savoir faire : le diagramme objet-interaction (actions à distance, objets qui touchent le système, force de l\'air négligeable ou non), puis chaque force sur le schéma (point de départ, direction, sens, nom : poids, réaction du support, frottements…), enfin : les forces se compensent-elles ?',
       // page externe ↗ : l'atelier de l'application « Bilan des forces » (qui reprend et complète l'ancien module 2)
       parties: [{ nom: 'Bilan des forces', externe: { app: 'bilan-forces', page: 'module_6_simulation', nom: 'Atelier : bilan des forces', appNom: 'Bilan des forces' } }] },
     { n: 3, titre: 'Accélération', desc: 'a = dv/dt ; a = Δv / Δt en m·s<sup>−2</sup>', fiche: 'fiche_3',

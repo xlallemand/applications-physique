@@ -91,7 +91,7 @@ function attenuation() {
   return { theme: 'Atténuation géométrique', enonce: `<p>Près d'un moteur, I<sub>proche</sub> = ${sciH(k1, e1)} ${WM2} ; plus loin, I<sub>éloigné</sub> = ${sciH(k2, e2)} ${WM2}.</p>`,
     parties: [nb('Calcule l\'atténuation géométrique.', 'A =', A, 'dB', {
       diag: x => (proche(x, -A, .02) ? 'A = L<sub>proche</sub> − L<sub>éloigné</sub> : positive.' : proche(x, A / 10, .03) ? 'N\'oublie pas le 10 devant log.' : 'Calcule les deux niveaux, puis A = L<sub>proche</sub> − L<sub>éloigné</sub> (ou A = 10 log(I<sub>proche</sub> / I<sub>éloigné</sub>)).'),
-      solution: demo([`L<sub>proche</sub> = 10 log${fr(sciH(k1, e1), '10<sup>−12</sup>')} ≈ ${r1(L(i1))} dB`, `L<sub>éloigné</sub> = 10 log${fr(sciH(k2, e2), '10<sup>−12</sup>')} ≈ ${r1(L(i2))} dB`, `A = ${r1(L(i1))} − ${r1(L(i2))} ≈ ${r1(A)} dB`]) })] };
+      solution: demo([`L<sub>proche</sub> = 10 log${fr(sciH(k1, e1), '10<sup>−12</sup>')} ≈ ${fmt(L(i1), 2)} dB`, `L<sub>éloigné</sub> = 10 log${fr(sciH(k2, e2), '10<sup>−12</sup>')} ≈ ${fmt(L(i2), 2)} dB`, `A = L<sub>proche</sub> − L<sub>éloigné</sub>`, `= ${fmt(L(i1), 2)} − ${fmt(L(i2), 2)}`, `≈ ${r1(A)} dB`]) })] };
 }
 function distanceDoublee() {
   const l = hasard([88, 94, 101]);

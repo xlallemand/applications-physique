@@ -26,7 +26,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Nouvelle page « Questions » après le simulateur : 6 questions, note ramenée sur 20, un message par erreur. Place de l'image, défaut à reconnaître sur un schéma, type de verre, objet qui se rapproche, distance focale, presbytie. Myope et hypermétrope changent d'un tirage à l'autre. La page compte dans l'avancement du portail : un élève qui avait tout fait passe de 2/2 à 2/3."
+   "fait": "Nouvelle page « Questions » après le simulateur : 6 questions, note ramenée sur 20, un message par erreur. Place de l'image, défaut à reconnaître sur un schéma, type de verre, objet qui se rapproche, distance focale, presbytie. Myope et hypermétrope changent d'un tirage à l'autre. La page compte dans l'avancement du portail : un élève qui avait tout fait passe de 2/2 à 2/3.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "MO-02",
@@ -43,7 +45,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Chaque essai réussi reste coché à la visite suivante ; la page est faite quand les quatre le sont, même en plusieurs fois."
+   "fait": "Chaque essai réussi reste coché à la visite suivante ; la page est faite quand les quatre le sont, même en plusieurs fois.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "MO-03",
@@ -60,7 +64,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Simulateur : accommoder, corriger » tient dans le bandeau à 390 px. L'ancien titre reste dans le menu de « Lentille convergente », qui renvoie vers cette page."
+   "fait": "« Simulateur : accommoder, corriger » tient dans le bandeau à 390 px. L'ancien titre reste dans le menu de « Lentille convergente », qui renvoie vers cette page.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

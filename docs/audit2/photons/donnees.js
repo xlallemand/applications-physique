@@ -28,12 +28,14 @@ window.AUDIT = {
    "prop": "Écrire « photon absorbé » à droite de la flèche ; élargir la figure du cours 1a.",
    "ou": "module_2_questions.html, module_1a_cours.html",
    "page": "modules/module_2_questions.html",
-   "commit": "1d4e589",
+   "commit": "1d4e5899",
    "avant": "captures/01.jpg",
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« photon absorbé » écrit à droite de la flèche ; figure du cours 1a élargie."
+   "fait": "« photon absorbé » écrit à droite de la flèche ; figure du cours 1a élargie.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PH2-02",
@@ -45,12 +47,14 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_2b_cours.html, module_3.html (exercice 4), module_2_questions.html",
    "page": "modules/module_2b_cours.html",
-   "commit": "5a6323c",
+   "commit": "5a6323cf",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 2b : intensité écrite au dixième. Exercice 5 (l'expérience de Lenard) et série 2 : énergie gardée avec un chiffre de plus."
+   "fait": "Cours 2b : intensité écrite au dixième. Exercice 5 (l'expérience de Lenard) et série 2 : énergie gardée avec un chiffre de plus.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PH2-03",
@@ -62,12 +66,14 @@ window.AUDIT = {
    "prop": "Laisser le mélange par défaut. Quand un ordre logique est utile (augmente, diminue, ne change pas), garder cet ordre mais ne pas toujours commencer par la bonne réponse.",
    "ou": "module_1a_cours.html, module_1b_cours.html",
    "page": "modules/module_1a_cours.html",
-   "commit": "e13b3a2",
+   "commit": "e13b3a2b",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse."
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PH2-04",
@@ -79,9 +85,12 @@ window.AUDIT = {
    "prop": "Ajouter <code>target=\"_blank\" rel=\"noopener\"</code>.",
    "ou": "modules/module_2b_cours.html",
    "page": "modules/module_2b_cours.html",
-   "commit": "",
+   "commit": "32d34119",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Le lien s'ouvre dans un nouvel onglet."
   },
   {
    "id": "PH2-05",
@@ -93,12 +102,14 @@ window.AUDIT = {
    "prop": "« Les exercices 1 à 5 de la feuille, puis A et B ».",
    "ou": "module_3.html, ligne 30",
    "page": "modules/module_3.html",
-   "commit": "1d323fc",
+   "commit": "1d323fc6",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'introduction annonce les exercices 1 à 5, puis A et B. L'ordre de la page n'a pas changé."
+   "fait": "L'introduction annonce les exercices 1 à 5, puis A et B. L'ordre de la page n'a pas changé.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PH2-06",
@@ -110,13 +121,15 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "scène de Hallwachs",
    "page": "modules/module_1_simulation.html",
-   "commit": "c235472",
+   "commit": "c2354726",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Le bandeau indique qu'aucun photon qui atteint le métal n'a une énergie suffisante.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

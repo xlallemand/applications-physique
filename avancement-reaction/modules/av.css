@@ -142,7 +142,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .av-tab thead th.av-op-fleche::before { content: '→'; }
 .av-tab thead th.av-esp + th.av-esp { border-left: none; }
 .av-tete-mol { display: flex; justify-content: center; margin-bottom: 4px; --er-k: .95; }
-.av-tab-unite { font-size: .85rem; color: var(--ink-3); margin-top: 4px !important; text-align: right; }
+.av-tab-unite { font-size: .85rem; color: var(--ink-2); margin-top: 4px !important; text-align: right; }
 .av-court { display: none; }
 @media (max-width: 560px) {
   .av-tab { font-size: .82rem; }
@@ -314,7 +314,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte .er-contexte + .er-contexte { margin-top: 8px; }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 .ph-bilan { margin-top: 16px; }
 /* fiches : hypothèses, un calcul par ligne */

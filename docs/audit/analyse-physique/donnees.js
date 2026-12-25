@@ -28,7 +28,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Série 1 : propanone liquide (1 715 cm⁻¹) sans « C=O d’un acide » dans les choix ; ester annoncé à 1 745."
+   "fait": "Série 1 : propanone liquide (1 715 cm⁻¹) sans « C=O d’un acide » dans les choix ; ester annoncé à 1 745.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP-02",
@@ -45,7 +47,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tout arrondi correct (2 chiffres significatifs au moins) est accepté, dans l’application et dans tous les cours du portail (moteur commun)."
+   "fait": "Tout arrondi correct (2 chiffres significatifs au moins) est accepté, dans l’application et dans tous les cours du portail (moteur commun).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP-03",
@@ -62,7 +66,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Série 4 et cours 4 : comparer les absorbances est montré comme une deuxième méthode juste."
+   "fait": "Série 4 et cours 4 : comparer les absorbances est montré comme une deuxième méthode juste.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP-04",
@@ -79,7 +85,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Série 4 : calcul, écart relatif, puis « conforme ou non ? » choisi par l’élève. Un sérum non conforme peut être tiré."
+   "fait": "Série 4 : calcul, écart relatif, puis « conforme ou non ? » choisi par l’élève. Un sérum non conforme peut être tiré.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP-05",
@@ -96,7 +104,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Diiode : A = 0,60 au lieu de 0,63."
+   "fait": "Diiode : A = 0,60 au lieu de 0,63.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP-06",
@@ -113,7 +123,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercices 16, 19 et 20 : 0 point et « Correction » dès qu’une étape a été affichée."
+   "fait": "Exercices 16, 19 et 20 : 0 point et « Correction » dès qu’une étape a été affichée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP-07",
@@ -130,7 +142,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Choix mélangés dans les exercices et la série 1. Ordre gardé pour les phrases à deux choix et le QCM de l’exercice 11."
+   "fait": "Choix mélangés dans les exercices et la série 1. Ordre gardé pour les phrases à deux choix et le QCM de l’exercice 11.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP-08",
@@ -147,7 +161,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Page cochée à partir de 4 défis réussis. Droite à la main refusée si « Modéliser » a servi (il faut effacer les points). Inconnues : une bande utile à attribuer avant de choisir."
+   "fait": "Page cochée à partir de 4 défis réussis. Droite à la main refusée si « Modéliser » a servi (il faut effacer les points). Inconnues : une bande utile à attribuer avant de choisir.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP-09",
@@ -164,7 +180,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La bulle ne recouvre plus les onglets et se ferme quand on la touche."
+   "fait": "La bulle ne recouvre plus les onglets et se ferme quand on la touche.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP-10",
@@ -181,7 +199,9 @@ window.AUDIT = {
    "apres": "captures/10-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Inconnue C (propan-1-amine, propanamide, hex-1-ène) et huitième défi ; mêmes molécules dans la série 1. Bilan complété (N–H, C=C)."
+   "fait": "Inconnue C (propan-1-amine, propanamide, hex-1-ène) et huitième défi ; mêmes molécules dans la série 1. Bilan complété (N–H, C=C).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP-11",
@@ -198,7 +218,9 @@ window.AUDIT = {
    "apres": "captures/11-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 2b, étape 1 : λmax comparée à un tableau de quatre colorants. Question du même type dans la série 2, ligne ajoutée à la fiche 2."
+   "fait": "Cours 2b, étape 1 : λmax comparée à un tableau de quatre colorants. Question du même type dans la série 2, ligne ajoutée à la fiche 2.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP-12",
@@ -231,7 +253,9 @@ window.AUDIT = {
    "apres": "captures/13-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 1a, 1b, 2b, 3b, 3c et fiches 1 à 4 : une étape par ligne, tableaux qui passent à la ligne. Seule la table IR complète, à cinq colonnes, défile encore."
+   "fait": "Cours 1a, 1b, 2b, 3b, 3c et fiches 1 à 4 : une étape par ligne, tableaux qui passent à la ligne. Seule la table IR complète, à cinq colonnes, défile encore.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP-14",
@@ -248,7 +272,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« le spectre IR de l’éthanol », « de la butanone »…"
+   "fait": "« le spectre IR de l’éthanol », « de la butanone »…",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP-15",
@@ -265,7 +291,9 @@ window.AUDIT = {
    "apres": "captures/15-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Titre de l’axe au-dessus du cadre, sur tous les spectres IR."
+   "fait": "Titre de l’axe au-dessus du cadre, sur tous les spectres IR.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP-16",
@@ -283,7 +311,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Exercices et séries : « Reprendre à la question n » après un rechargement.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP-17",
@@ -317,7 +347,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, y compris dans les nombres à milliers.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Sérum physiologique : l'écart relatif accepte 0 » (AP2-01). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Sérum physiologique : l'écart relatif accepte 0 » (AP2-01). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

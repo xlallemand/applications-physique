@@ -66,7 +66,7 @@ function etape1(c) {
   c.aToi(carte, [
     { titre: 'Chaîne principale', parties: [ORGA.partieChaine(a, { q: 'Touche les C de la chaîne la plus longue, puis valide.' })] },
     { titre: 'Chaîne principale', parties: [ORGA.partieChaine(b, { q: 'Touche les C de la chaîne la plus longue (elle n\'est pas forcément en ligne droite), puis valide.' })] },
-    { titre: 'Nom d\'une ramification', parties: [{ type: 'choix', q: 'Comment s\'appelle la ramification –CH₂–CH₂–CH₃ ?', options: [o('propyl', 'propyl'), o('propane', 'propane'), o('ethyl', 'éthyl'), o('butyl', 'butyl')], bonne: 'propyl', melanger: false,
+    { titre: 'Nom d\'une ramification', parties: [{ type: 'choix', q: 'Comment s\'appelle la ramification –CH₂–CH₂–CH₃ ?', options: [o('propyl', 'propyl'), o('propane', 'propane'), o('ethyl', 'éthyl'), o('butyl', 'butyl')], bonne: 'propyl',
       indices: { propane: 'Une ramification : « ane » devient « yl ».', ethyl: 'Compte les C : il y en a 3.', butyl: 'Compte les C : il y en a 3 (prop).' }, solution: '<p>3 C : prop + yl, <b>propyl</b>.</p>' }] },
   ]);
   return carte;

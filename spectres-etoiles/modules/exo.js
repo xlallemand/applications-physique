@@ -281,6 +281,7 @@
     zone.appendChild(g);
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'sp-svg');
+    svg.setAttribute('aria-hidden', 'true');   // pointillés posés par-dessus les spectres, déjà décrits
     g.appendChild(svg);
     const regle = el('div', 'sp-regle', '<div class="sp-poignee" role="slider" aria-label="Règle"></div>');
     if (avecRegle) g.appendChild(regle);

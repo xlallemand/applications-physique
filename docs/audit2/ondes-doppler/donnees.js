@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« signal en M » et « signal en M′ » entiers ; « Hydrogène au laboratoire » pour le spectre de référence."
+   "fait": "« signal en M » et « signal en M′ » entiers ; « Hydrogène au laboratoire » pour le spectre de référence.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "OD2-02",
@@ -50,7 +52,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Légende placée sous le diagramme : toutes les graduations se lisent."
+   "fait": "Légende placée sous le diagramme : toutes les graduations se lisent.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "OD2-03",
@@ -68,7 +72,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« soit 19,0 × 3,6 ≈ 68,4 km·h⁻¹ ».",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "OD2-04",
@@ -86,7 +92,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le test reconnaît l'erreur de signe et affiche le bon message (« La source se rapproche : v − v_E au dénominateur » ou « La source s'éloigne : v + v_E au dénominateur »).",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "OD2-05",
@@ -104,7 +112,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le bandeau suit les réglages, et un message demande de donner une vitesse à l'émetteur.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

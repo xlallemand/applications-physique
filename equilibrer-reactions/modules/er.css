@@ -112,7 +112,7 @@ sub { font-size: .7em; line-height: 0; }
 
 /* ---------- Tableau bilan des atomes ---------- */
 .er-bilan { border-collapse: separate; border-spacing: 0 4px; margin: 10px auto 0; font-size: 1rem; }
-.er-bilan th { font-size: .78rem; font-weight: 700; color: var(--ink-3); padding: 0 12px; text-align: center; }
+.er-bilan th { font-size: .78rem; font-weight: 700; color: var(--ink-2); padding: 0 12px; text-align: center; }
 .er-bilan td { padding: 5px 14px; text-align: center; background: var(--paper); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .er-bilan td:first-child { border-radius: 999px 0 0 999px; text-align: left; }
 .er-bilan td:last-child { border-radius: 0 999px 999px 0; }

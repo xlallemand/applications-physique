@@ -28,9 +28,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_4_exercices.html",
    "page": "modules/module_4_exercices.html",
-   "commit": "",
+   "commit": "447d827e",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Une décimale de plus sur la puissance utile : le calcul écrit redonne la puissance perdue."
   }
  ]
 };

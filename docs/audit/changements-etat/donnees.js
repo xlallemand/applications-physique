@@ -21,12 +21,14 @@ window.AUDIT = {
    "prop": "« L<sub>liquéfaction</sub> = −L<sub>vap</sub> = −233,7 kJ·kg<sup>−1</sup> », et nommer la donnée L<sub>vap</sub> dans la correction.",
    "ou": "module_5c_cours.html, exercices.js, fichier commun",
    "page": "modules/module_5c_cours.html",
-   "commit": "12be39d",
+   "commit": "12be39d8",
    "avant": "captures/01.jpg",
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« L_liquéfaction = −L_vap » et « L_solidification = −L_fus » dans le cours 5c, les corrections et les messages."
+   "fait": "« L_liquéfaction = −L_vap » et « L_solidification = −L_fus » dans le cours 5c, les corrections et les messages.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-02",
@@ -38,12 +40,14 @@ window.AUDIT = {
    "prop": "Un seul arrondi, calculé au même endroit pour la case, le schéma et la correction.",
    "ou": "fichier JavaScript commun, module_3_cours.html, fiche_5.html",
    "page": "modules/module_3_cours.html",
-   "commit": "42e9fcb",
+   "commit": "42e9fcb2",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un seul arrondi pour la case, le schéma et la correction : 9,41 ; −3,14 ; 1,05."
+   "fait": "Un seul arrondi pour la case, le schéma et la correction : 9,41 ; −3,14 ; 1,05.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-03",
@@ -55,12 +59,14 @@ window.AUDIT = {
    "prop": "Un message par type d'erreur : « Les deux bulles ont le même état : c'est la température qui change », « De eau à glace, c'est le sens inverse de la fusion ».",
    "ou": "fichier JavaScript commun (question « Nature des flèches »)",
    "page": "modules/module_5_questions.html",
-   "commit": "59c559b",
+   "commit": "59c559bd",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un message par erreur : sens inverse, même état (« c'est la température qui change »), autre changement d'état."
+   "fait": "Un message par erreur : sens inverse, même état (« c'est la température qui change »), autre changement d'état.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-04",
@@ -72,12 +78,14 @@ window.AUDIT = {
    "prop": "Garder les questions déjà faites dans le navigateur et proposer « Reprendre à la question n », comme dans « Mouvement dans un champ uniforme ».",
    "ou": "modules/module_6.html, moteur de questions",
    "page": "modules/module_6.html",
-   "commit": "81c0b04",
+   "commit": "81c0b044",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'exercice commencé est gardé : « Reprendre à la question n »."
+   "fait": "L'exercice commencé est gardé : « Reprendre à la question n ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-05",
@@ -89,12 +97,12 @@ window.AUDIT = {
    "prop": "Une remarque dans le cours 1 et la fiche 1 : « on dit aussi condensation pour gaz → liquide : regarde toujours l'état final ».",
    "ou": "module_1_cours.html, fiche_1.html",
    "page": "modules/module_1_cours.html",
-   "commit": "8a30900",
+   "commit": "8a309002 7f7acdef",
    "avant": "captures/05.jpg",
    "apres": "captures/05-apres.jpg",
    "choix": "modifier",
-   "commentaire": "ajouter que condensation pour gaz → liquide est un terme courant",
-   "fait": "Encadré dans le cours 1 et la fiche 1 : « condensation » est aussi un terme courant pour gaz → liquide (buée, condenseur), regarder l'état final."
+   "commentaire": "remplace \"c'est la liquéfaction\" par \". Le terme juste scientifiquement est liquéfaction. On peut également l'appeler condensation liquide.\"",
+   "fait": "Retouche : ton texte est dans le cours 1 et la fiche 1. « Condensation est aussi un terme courant pour gaz → liquide (buée, condenseur). Le terme juste scientifiquement est liquéfaction. On peut également l'appeler condensation liquide. »"
   },
   {
    "id": "CE-06",
@@ -106,12 +114,14 @@ window.AUDIT = {
    "prop": "Un exemple et une question « à toi » dans le module 3 (bouilloire de 2 000 W), et un modèle de question dans la série 3.",
    "ou": "module_3_cours.html, module_3_questions.html, fiche_3.html",
    "page": "modules/module_3_cours.html",
-   "commit": "b8d8f90",
+   "commit": "b8d8f90b",
    "avant": "captures/06.jpg",
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Δt = Q / P : étape 4 du module 3 (bouilloire, puis « À toi »), une question de la série, la fiche."
+   "fait": "Δt = Q / P : étape 4 du module 3 (bouilloire, puis « À toi »), une question de la série, la fiche.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-07",
@@ -123,12 +133,14 @@ window.AUDIT = {
    "prop": "Mélanger les choix.",
    "ou": "modules/exercices.js",
    "page": "modules/module_6.html",
-   "commit": "ad0aa48",
+   "commit": "ad0aa486",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les choix sont mélangés, sauf les listes ordonnées."
+   "fait": "Les choix sont mélangés, sauf les listes ordonnées.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-08",
@@ -140,12 +152,14 @@ window.AUDIT = {
    "prop": "Agrandir la courbe de chauffage sur téléphone et décaler les étiquettes du diagramme.",
    "ou": "module_4_cours.html, module_2a_cours.html, module_2b_cours.html, fiche_4.html",
    "page": "modules/module_4_cours.html",
-   "commit": "6f290d1",
+   "commit": "6f290d14",
    "avant": "captures/08.jpg",
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Courbe de chauffage redessinée pour le téléphone ; « pression » et « sublimation » ne sont plus sur les courbes."
+   "fait": "Courbe de chauffage redessinée pour le téléphone ; « pression » et « sublimation » ne sont plus sur les courbes.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-09",
@@ -157,12 +171,14 @@ window.AUDIT = {
    "prop": "« 1,5 kg d'éthanol liquide », et relire les autres corps de la question.",
    "ou": "module_3_questions.html",
    "page": "modules/module_3_questions.html",
-   "commit": "e3e8bd0",
+   "commit": "e3e8bd09",
    "avant": "captures/09.jpg",
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« 1,5 kg d'éthanol liquide », « d'huile », « de cuivre »."
+   "fait": "« 1,5 kg d'éthanol liquide », « d'huile », « de cuivre ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-10",
@@ -174,13 +190,15 @@ window.AUDIT = {
    "prop": "Correction automatique avec l'outil du dépôt, puis nouveau contrôle des pages affichées.",
    "ou": "fichier JavaScript commun, pages des modules",
    "page": "index.html",
-   "commit": "e8e191d 25ee609",
+   "commit": "e8e191dc 25ee6091",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées. Le contrôle signale encore 7 lignes : un « à ? » dans le texte pour lecteur d'écran et une ligne sans valeur, sans effet à l'écran.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La bonne réponse est toujours en premier » (CE2-01) ; « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La bonne réponse est toujours en premier » (CE2-01) ; « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

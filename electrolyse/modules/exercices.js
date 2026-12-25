@@ -1,6 +1,6 @@
 /* ============================================================
    Exercices du module 5 (application « Électrolyse ») : les exercices 1 à 11 de la feuille
-   du chapitre 23, même ordre, même numérotation, guidés à partir des corrections.
+   du chapitre 23, regroupés par thème, même numérotation, guidés à partir des corrections.
 
    Chaque exercice : { id, groupe, titre, desc, contexte (HTML), parties: () => [p] } ;
    chaque partie suit le format de ELY.PARTIES (modules/ely.js) avec p.q (question)

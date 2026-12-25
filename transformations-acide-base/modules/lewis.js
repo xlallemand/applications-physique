@@ -104,7 +104,7 @@
       s += `<path d="${fl.trait}" class="tab-lw-fl"/>`;
       s += `<path d="${fl.pointe}" class="tab-lw-flp"/>`;
     });
-    const lab = o.label || 'Schéma de Lewis';
+    const lab = String(o.label || 'Schéma de Lewis').replace(/<[^>]+>/g, '');   // sans balises : texte lu à voix haute
     return `<svg viewBox="0 0 ${W} ${H}" class="tab-lw${o.classe ? ' ' + o.classe : ''}" role="img" aria-label="${lab}" style="max-width:${Math.round(W * (o.echelle || 1))}px">${s}</svg>`;
   }
 

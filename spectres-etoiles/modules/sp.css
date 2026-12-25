@@ -41,7 +41,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .sp-ligne { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; align-items: start; }
 .sp-ligne + .sp-ligne { margin-top: 6px; }
 .sp-nom { font-weight: 800; font-size: .9rem; color: var(--ink); padding-top: 14px; line-height: 1.2; }
-.sp-nom small { display: block; font-weight: 600; color: var(--ink-3); font-size: .78rem; }
+.sp-nom small { display: block; font-weight: 600; color: var(--ink-2); font-size: .78rem; }
 @media (max-width: 480px) {
   .sp-ligne { grid-template-columns: 1fr; gap: 2px; }
   .sp-nom { padding: 0 0 0 16px; }

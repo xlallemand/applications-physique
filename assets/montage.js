@@ -386,7 +386,7 @@
         <rect class="mt-face" x="8" y="8" width="${w - 16}" height="${h - 16}" rx="13"/>
         <rect class="mt-ecran" x="20" y="18" width="130" height="48" rx="6"/>
         ${afficheur(40, 27, 30, o.position === 'OFF' ? '' : (o.affiche == null ? '0.00' : o.affiche), 4, true)}
-        ${cadran(85, 142, 24, 48, 65, 6.5, o.position || 'OFF')}
+        ${cadran(85, 142, 24, 48.5, 66, 7.2, o.position || 'OFF')}
         <text class="mt-b-nom" x="19" y="216" text-anchor="middle">10A</text>
         <text class="mt-b-nom" x="63" y="216" text-anchor="middle">mA</text>
         <rect class="mt-com-cadre" x="91" y="206" width="32" height="13" rx="3"/>

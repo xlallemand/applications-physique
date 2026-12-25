@@ -217,20 +217,20 @@
     { id: '16', groupe: 'parois', titre: 'Exercice 16 p. 76 : la casserole des chefs', desc: 'Cuivre, aluminium, acier : quel métal transfère le plus vite ?',
       contexte: `<p class="er-contexte">Pourquoi la batterie de cuisine des grands chefs n'est pas en acier inoxydable ou en aluminium mais en cuivre ? On soumet trois plaques de surface 100 cm<sup>2</sup> et de 5 mm d'épaisseur de métaux différents (cuivre, acier et aluminium) à une différence de température constante de 20 °C pendant 10 min.</p>
         <ul class="tt-donnees"><li>a) Calculer le flux thermique traversant la plaque de cuivre sachant que la quantité de chaleur transférée est de 2,94 MJ.</li>
-        <li>b) Calculer le flux thermique traversant la plaque d'aluminium dont la résistance thermique est de 2,1 × 10<sup>−2</sup> ${KW}.</li>
+        <li>b) Calculer le flux thermique traversant la plaque d'aluminium dont la résistance thermique est de 7,0 × 10<sup>−3</sup> ${KW}.</li>
         <li>c) Calculer la résistance thermique de la plaque d'acier, sachant que le flux thermique qui traverse cette surface est de 2 kW.</li>
         <li>d) Quel est le matériau qui transfère le plus rapidement la chaleur ? Justifier le choix des grands chefs.</li></ul>`,
       parties: [
         nombre('a) Convertis la durée en secondes.', 'Δt =', 600, 's', calc(`Δt = 10 × 60 = ${c('600 s')}`), { diag: () => '1 min = 60 s.' }),
         nombre('a) Calcule le flux thermique à travers la plaque de cuivre.', 'Φ<sub>Cu</sub> =', 4900, 'W', calc(`Φ<sub>Cu</sub> = ${fr('Q', 'Δt')} = ${fr('2,94 × 10<sup>6</sup> J', '10 × 60 s')} = ${c('4 900 W')}`),
           { calc: true, signe: true, aussi: neg(4900), rel: .01, diag: v => proche(v, 2.94e6 / 10) ? 'La durée doit être en secondes : 10 min = 600 s.' : proche(v, 2.94 / 600, .02) ? 'Convertis : 2,94 MJ = 2,94 × 10<sup>6</sup> J.' : 'Φ = Q / Δt.' }),
-        nombre('b) Calcule le flux thermique à travers la plaque d\'aluminium (3 chiffres significatifs).', 'Φ<sub>Al</sub> =', 20 / .021, 'W', calc(`Φ<sub>Al</sub> = ${fr('ΔT', 'R')} = ${fr('20', '2,1 × 10<sup>−2</sup>')} ≈ ${c('952 W')}`),
-          { calc: true, signe: true, aussi: neg(20 / .021), rel: .01, affiche: '952', diag: v => dPhi(v, 20, .021) }),
+        nombre('b) Calcule le flux thermique à travers la plaque d\'aluminium (3 chiffres significatifs).', 'Φ<sub>Al</sub> =', 20 / .007, 'W', calc(`Φ<sub>Al</sub> = ${fr('ΔT', 'R')} = ${fr('20', '7,0 × 10<sup>−3</sup>')} ≈ ${c('2 860 W')}`),
+          { calc: true, signe: true, aussi: neg(20 / .007), rel: .01, affiche: '2 860', diag: v => dPhi(v, 20, .007) }),
         nombre('c) Calcule la résistance thermique de la plaque d\'acier.', 'R<sub>ac</sub> =', .01, KW, calc(`Φ<sub>ac</sub> = ${fr('ΔT', 'R')} ⇔ R = ${fr('ΔT', 'Φ<sub>ac</sub>')} = ${fr('20', '2 × 10<sup>3</sup>')} = ${c('0,01 ' + KW)}`),
           { rel: .01, diag: v => proche(v, 10) ? 'Convertis : 2 kW = 2 000 W.' : proche(v, 100) ? 'Rapport inversé : R = ΔT / Φ.' : 'R = ΔT / Φ.' }),
         choix('d) Quel matériau transfère le plus rapidement la chaleur ?', [o('cu', 'le cuivre'), o('al', 'l\'aluminium'), o('ac', 'l\'acier')], 'cu',
-          '<p>Le matériau qui transfère le plus rapidement la chaleur est celui qui a le flux thermique le plus élevé : le <b>cuivre</b> (4 900 W, contre 2 000 W pour l\'acier et 952 W pour l\'aluminium). D\'où le choix des grands chefs : il chauffe plus rapidement les aliments.</p>',
-          { indices: { al: 'Compare les trois flux : 4 900 W, 952 W et 2 000 W.', ac: 'Compare les trois flux : le plus grand flux transfère le plus vite.' } }),
+          '<p>Le matériau qui transfère le plus rapidement la chaleur est celui qui a le flux thermique le plus élevé : le <b>cuivre</b> (4 900 W, contre 2 860 W pour l\'aluminium et 2 000 W pour l\'acier). D\'où le choix des grands chefs : il chauffe plus rapidement les aliments.</p>',
+          { indices: { al: 'Compare les trois flux : 4 900 W, 2 860 W et 2 000 W.', ac: 'Compare les trois flux : le plus grand flux transfère le plus vite.' } }),
       ] },
 
     /* ============================ EXERCICE 17 ============================ */

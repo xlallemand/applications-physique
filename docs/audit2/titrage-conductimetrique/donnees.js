@@ -27,7 +27,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Rien ne s'affiche si le titrage a été recommencé ou changé entre-temps.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

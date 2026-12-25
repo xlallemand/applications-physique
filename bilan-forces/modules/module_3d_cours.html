@@ -55,7 +55,7 @@ function etape1(c_) {
   const cas = hasard(CAS);
   // la goutte : l'huile exerce une seule action, dont la force se décompose en deux
   const goutte = bilan(SITUATIONS.goutte, { jusqua: 'noms' });
-  goutte.enonce = `<div class="cle"><p>L'huile touche la goutte : <b>une seule action</b> de contact. La force de l'huile sur la goutte se <b>décompose</b> en deux forces : la poussée d'Archimède ${nomV('Farchi')} et une force de frottement ${nomV('f')} (l'huile freine la goutte). Dans le diagramme objet-action, la bulle « huile » porte donc deux noms : ${nomV('Farchi')} + ${nomV('f')}.</p></div>` + (goutte.enonce || '');
+  goutte.enonce = `<div class="cle"><p>L'huile touche la goutte : <b>une seule action</b> de contact. La force de l'huile sur la goutte se <b>décompose</b> en deux forces : la poussée d'Archimède ${nomV('Farchi')} et une force de frottement ${nomV('f')} (l'huile freine la goutte). Dans le diagramme objet-interaction, la bulle « huile » porte donc deux noms : ${nomV('Farchi')} + ${nomV('f')}.</p></div>` + (goutte.enonce || '');
   c_.aToi(carte, [Object.assign({ titre: 'La goutte dans l\'huile' }, goutte),
     { titre: 'Monter, flotter ou couler', enonce: `<p>${cas[0]}</p>`, parties: [{ type: 'choix', q: 'Compare la valeur de la poussée d\'Archimède à celle du poids :', options: [o('plus', 'F<sub>archi</sub> &gt; P'), o('egal', 'F<sub>archi</sub> = P'), o('moins', 'F<sub>archi</sub> &lt; P')], bonne: cas[1], melanger: false,
       indice: 'Le système monte, reste immobile ou coule ?', solution: `<p>${cas[2]}</p>` }] }]);

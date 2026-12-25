@@ -90,7 +90,7 @@ function produit() {
         solution: demo([`V<sub>${f(cas.p)}</sub> = n<sub>${f(cas.p)}</sub> × V<sub>m</sub> = ${cs(n, 2)} × 24 ${RC.egal(n * Vm, 2)} <span class="c">${cs(n * Vm, 2)} L</span>`]) }] };
   const M = +RC.M(cas.p).toPrecision(4);
   return { theme: 'Masse de produit', enonce: `<p class="av-equation">${cas.eq}</p><p>À l'état final, x<sub>max</sub> = ${cs(xmax, 2)} mol. M<sub>${f(cas.p)}</sub> = ${fmt(M, 1)} g/mol.</p>`,
-    parties: [{ type: 'nombre', q: `Masse de ${cas.nom} formé :`, label: `m<sub>${f(cas.p)}</sub> =`, valeur: n * M, cs: 3, unite: `g ${CALC}`, rel: .015,
+    parties: [{ type: 'nombre', q: `Masse ${/^[aeiouyéèh]/i.test(cas.nom) ? 'd\'' : 'de '}${cas.nom} formé :`, label: `m<sub>${f(cas.p)}</sub> =`, valeur: n * M, cs: 3, unite: `g ${CALC}`, rel: .015,
       diag: v => diag(v, [[xmax * M, `n<sub>${f(cas.p)}</sub> = ${cas.cp} × x<sub>max</sub> : le nombre stœchiométrique compte.`], [n / M, 'm = n × M : on multiplie.']]),
       solution: demo([`n<sub>${f(cas.p)}</sub> = ${cas.cp > 1 ? cas.cp + ' × ' : ''}x<sub>max</sub> = ${cs(n, 2)} mol`, `m<sub>${f(cas.p)}</sub> = n × M = ${cs(n, 2)} × ${fmt(M, 1)} ≈ <span class="c">${cs(n * M, 3)} g</span>`, RC.deuxCS(n * M, 'g')]) }] };
 }

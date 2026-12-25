@@ -28,12 +28,14 @@ window.AUDIT = {
    "prop": "« L'uranium 235 », « L'azote 12 », « L'iode 131 »…",
    "ou": "module_2_questions.html, ligne 60",
    "page": "modules/module_2_questions.html",
-   "commit": "acb8273",
+   "commit": "acb8273c",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« L'uranium 235 », « L'azote 12 », « L'iode 131 »…"
+   "fait": "« L'uranium 235 », « L'azote 12 », « L'iode 131 »…",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RA2-02",
@@ -45,12 +47,14 @@ window.AUDIT = {
    "prop": "Laisser le mélange par défaut. Quand un ordre logique est utile (augmente, diminue, ne change pas), garder cet ordre mais ne pas toujours commencer par la bonne réponse.",
    "ou": "module_1_simulation.html, module_2b_cours.html, module_4_questions.html, module_4a_cours.html, module_5b_cours.html",
    "page": "modules/module_1_simulation.html",
-   "commit": "c1b3d68",
+   "commit": "c1b3d684",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse."
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RA2-03",
@@ -62,12 +66,14 @@ window.AUDIT = {
    "prop": "Ne proposer cette mauvaise réponse que si N est différent de Z, et la remplacer sinon par une autre (A + Z en haut, par exemple).",
    "ou": "module_1_questions.html, lignes 51 à 57 (qSymbole)",
    "page": "modules/module_1_questions.html",
-   "commit": "0dda80d 6a4324d",
+   "commit": "0dda80de 6a4324d3",
    "avant": "captures/03.jpg",
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Quand N = Z, la mauvaise réponse « N en bas » est remplacée par « A + Z en haut », avec son indication."
+   "fait": "Quand N = Z, la mauvaise réponse « N en bas » est remplacée par « A + Z en haut », avec son indication.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RA2-04",
@@ -79,12 +85,12 @@ window.AUDIT = {
    "prop": "Écrire Bq/kg pour ces deux lignes, et dans l'indication « 120 Bq/L, c'est le corps humain ». <b>À vérifier aussi sur le document papier</b> si le tableau en vient.",
    "ou": "module_1_cours.html, lignes 56 et 57 ; module_1_simulation.html, lignes 38, 39 et 117",
    "page": "modules/module_1_cours.html",
-   "commit": "53b276a",
+   "commit": "53b276aa",
    "avant": "",
    "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Poisson : 100 Bq/kg ; corps humain : 120 Bq/kg, dans le cours 1, la simulation et l'indication."
+   "choix": "modifier",
+   "commentaire": "Le noter dans un fichier sur les documents papier.",
+   "fait": "Poisson : 100 Bq/kg ; corps humain : 120 Bq/kg, dans le cours 1, la simulation et l'indication. Noté dans les corrections papier (docs/corrections-papier-audit2.html, TSTI2D, chapitre 12)."
   },
   {
    "id": "RA2-05",
@@ -96,13 +102,15 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "module 4, cours « lire une demi-vie », séries et exercices (outil de lecture de courbe)",
    "page": "modules/module_4b_cours.html",
-   "commit": "0648122",
+   "commit": "06481228",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Tant que le point n'a pas été déplacé, « Valider » rappelle seulement de le glisser jusqu'à la courbe, sans compter d'erreur. Essayé dans la page.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

@@ -97,12 +97,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
 .ph-exposant { margin-top: -16px; }
 .ph-exposant .ph-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
-.ph-exposant .ph-pm { width: 30px; height: 34px; font-size: .95rem; }
+.ph-exposant .ph-pm { width: 32px; height: 38px; font-size: .95rem; }
 @media (max-width: 400px) {
   .ph-champ-box.petit .ph-champ, .ph-sci .ph-champ-box.petit .ph-champ { width: 64px; }
   .ph-exposant .ph-champ { width: 48px; }
-  .ph-champ-box.petit .ph-pm { width: 28px; }
-  .ph-exposant .ph-pm { width: 26px; }
   .ph-x10 { font-size: 1.05rem; }
 }
 
@@ -124,7 +122,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte .er-contexte { color: var(--ink); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 /* tableaux (séries, exercices, corrections : repris de cinematique/modules/cin.css) */
 .ph-tableau { border-collapse: collapse; margin: 10px auto; font-variant-numeric: tabular-nums; }
@@ -260,9 +258,11 @@ sub, sup { font-size: .7em; line-height: 0; }
 .os-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 6px auto; font-family: var(--font-sans); }
 .os-svg text { font-family: var(--font-sans); }
 .os-txt-fig { font-size: 15px; font-weight: 800; fill: var(--ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.os-sphere { fill: none; stroke: var(--accent); stroke-width: 1.4; opacity: .55; }   /* contour d'une sphère centrée sur la source */
+.os-rappel { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 4; }
 .os-rayon { stroke: var(--ink-3); stroke-width: 1.4; stroke-dasharray: 6 4; }
-.os-carre { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 2; }
-.os-case { stroke: var(--accent); stroke-width: 1; opacity: .7; }
+.os-carre { fill: var(--cle-bg); fill-opacity: .82; stroke-linejoin: round; stroke: var(--accent); stroke-width: 2; }
+.os-case { fill: none; stroke: var(--accent); stroke-width: 1; opacity: .7; }
 .os-cote { stroke: var(--ink-2); stroke-width: 1.4; }
 .os-source { fill: var(--accent); }
 /* paroi */
@@ -344,7 +344,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .os-reussi { font-weight: 800; color: var(--success-text); }
 /* outil « mesurer une période » */
 .os-mesure-n { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
-.os-mesure-n .ph-lab { font-size: 1.05rem; }
+.os-mesure-n .ph-lab { font-size: 1.05rem; white-space: normal; }
 /* bouton « Écouter dans le simulateur » (exercices) */
 .os-voir { margin: 10px 0 0; }
 .os-voir-l { display: flex; flex-wrap: wrap; gap: 8px; }

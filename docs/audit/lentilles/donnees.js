@@ -27,7 +27,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La page reste en haut à l'ouverture ; elle défile seulement après une validation."
+   "fait": "La page reste en haut à l'ouverture ; elle défile seulement après une validation.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LC-02",
@@ -44,7 +46,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours en quatre étapes : foyers, trois rayons, construction pas à pas, grandissement. Dans les « À toi », l'élève place un foyer, trace un rayon ou place B′ avec l'outil de la série. Fiche d'une page avec la construction terminée."
+   "fait": "Cours en quatre étapes : foyers, trois rayons, construction pas à pas, grandissement. Dans les « À toi », l'élève place un foyer, trace un rayon ou place B′ avec l'outil de la série. Fiche d'une page avec la construction terminée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LC-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Trois constructions complètes : l'image de AB, l'objet à retrouver, γ donné. Sept questions d'une ou deux étapes : placer les foyers, tracer un rayon, choisir le bon rayon émergent parmi trois, lire une image construite, trois calculs. Le barème de 2 points par question est inchangé."
+   "fait": "Trois constructions complètes : l'image de AB, l'objet à retrouver, γ donné. Sept questions d'une ou deux étapes : placer les foyers, tracer un rayon, choisir le bon rayon émergent parmi trois, lire une image construite, trois calculs. Le barème de 2 points par question est inchangé.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LC-04",
@@ -78,7 +84,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "À 390 px, tout le banc tient dans la largeur : une graduation tous les 5 cm, un nombre tous les 20 cm. Le schéma « Afficher la construction » suit, avec des hauteurs agrandies 5 fois au lieu de 3. L'échelle change si l'élève tourne son téléphone."
+   "fait": "À 390 px, tout le banc tient dans la largeur : une graduation tous les 5 cm, un nombre tous les 20 cm. Le schéma « Afficher la construction » suit, avec des hauteurs agrandies 5 fois au lieu de 3. L'échelle change si l'élève tourne son téléphone.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

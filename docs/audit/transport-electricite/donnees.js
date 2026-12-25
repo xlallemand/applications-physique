@@ -26,7 +26,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice 12 d : « oui : Ieff = 11,3 A est inférieure au calibre 16 A ». Comparer Imax est devenu un mauvais choix expliqué."
+   "fait": "Exercice 12 d : « oui : Ieff = 11,3 A est inférieure au calibre 16 A ». Comparer Imax est devenu un mauvais choix expliqué.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TE-02",
@@ -43,7 +45,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« adaptée aux appareils domestiques » ; la correction rappelle que 230 V reste mortel."
+   "fait": "« adaptée aux appareils domestiques » ; la correction rappelle que 230 V reste mortel.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TE-03",
@@ -60,7 +64,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice 14, cours 3 et fiche 3 : 50 V est la limite haute, 25 V ou 12 V quand la peau est mouillée."
+   "fait": "Exercice 14, cours 3 et fiche 3 : 50 V est la limite haute, 25 V ou 12 V quand la peau est mouillée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TE-04",
@@ -77,7 +83,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "S en kVA (exercice 8, cours 2, fiche 2, série 2) et transformateur « considéré parfait : pertes de l'ordre du pour cent, négligées »."
+   "fait": "S en kVA (exercice 8, cours 2, fiche 2, série 2) et transformateur « considéré parfait : pertes de l'ordre du pour cent, négligées ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TE-05",
@@ -94,7 +102,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Le gestionnaire du réseau impose cos φ ≥ 0,93 » ; S est « fournie par le réseau »."
+   "fait": "« Le gestionnaire du réseau impose cos φ ≥ 0,93 » ; S est « fournie par le réseau ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TE-06",
@@ -111,7 +121,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Séries 1 à 3 : une explication par mauvais choix. Corrigé en plus : pour « intensité × 2 », le choix « multipliées par 4 » apparaissait deux fois, une fois compté faux."
+   "fait": "Séries 1 à 3 : une explication par mauvais choix. Corrigé en plus : pour « intensité × 2 », le choix « multipliées par 4 » apparaissait deux fois, une fois compté faux.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TE-07",
@@ -128,7 +140,9 @@ window.AUDIT = {
    "apres": "captures/07-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé se reprend à la question où l'élève s'est arrêté."
+   "fait": "Un exercice commencé se reprend à la question où l'élève s'est arrêté.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TE-08",
@@ -145,7 +159,9 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercices 9, 11, 12, C et D : arrondi à 2 chiffres accepté pour les intensités."
+   "fait": "Exercices 9, 11, 12, C et D : arrondi à 2 chiffres accepté pour les intensités.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TE-09",
@@ -162,7 +178,9 @@ window.AUDIT = {
    "apres": "captures/09-apres.jpg",
    "choix": "modifier",
    "commentaire": "annoncer « fais glisser le tableau »",
-   "fait": "Sur téléphone, « Fais glisser le tableau pour voir tous les circuits » au-dessus du tableau électrique."
+   "fait": "Sur téléphone, « Fais glisser le tableau pour voir tous les circuits » au-dessus du tableau électrique.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TE-10",
@@ -180,7 +198,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, contrôle des pages affichées.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

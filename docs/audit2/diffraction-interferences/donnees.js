@@ -28,9 +28,12 @@ window.AUDIT = {
    "prop": "Décaler les deux légendes.",
    "ou": "module_3a_cours.html, fiche_3.html, module_3c_cours.html, module_4.html",
    "page": "modules/module_3a_cours.html",
-   "commit": "",
+   "commit": "da6824c7",
    "avant": "captures/01.jpg",
-   "apres": ""
+   "apres": "captures/01-apres.jpg",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Légendes de l'interfrange et des rayons réfléchis décalées : tout est entier."
   },
   {
    "id": "DI2-02",
@@ -42,12 +45,14 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_3d_cours.html",
    "page": "modules/module_3d_cours.html",
-   "commit": "db624e3",
+   "commit": "db624e37",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 3d : mesures gardées avec un chiffre de plus (ℓ au dixième, i au centième de millimètre) ; le calcul écrit donne le résultat affiché."
+   "fait": "Cours 3d : mesures gardées avec un chiffre de plus (ℓ au dixième, i au centième de millimètre) ; le calcul écrit donne le résultat affiché.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DI2-03",
@@ -59,13 +64,15 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
    "ou": "Module 1, cours 1, étape 1, « Diffraction marquée ? »",
    "page": "modules/module_1a_cours.html",
-   "commit": "4ba0015",
+   "commit": "4ba0015a",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Ce cas devient « Lumière (λ = 500 nm) et hublot de 20 cm » : rapport immense, diffraction négligeable, en accord avec la correction.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DI2-04",
@@ -77,13 +84,15 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "diffraction.js et interfrange.js",
    "page": "modules/module_1_simulation.html",
-   "commit": "202389c",
+   "commit": "202389c2",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "θ ≈ λ / a partout, un intervalle de θ en lumière blanche, et M reste sur la figure.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DI2-05",
@@ -95,13 +104,15 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "marche.js, parcours guidé",
    "page": "modules/module_2_simulation.html",
-   "commit": "243c8f0",
+   "commit": "243c8f02",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "« Étape suivante » repart sur la surface de l'eau, avec les valeurs du parcours.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

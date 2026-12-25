@@ -21,12 +21,12 @@ window.AUDIT = {
    "prop": "Une phrase par erreur, tirée du cours : « les électrons partent de l'anode, borne − », « les anions vont vers l'anode, dans le même sens que les électrons ». Distinguer « à compléter » et « à corriger ».",
    "ou": "pile.js (vérification du schéma)",
    "page": "modules/module_1_pile.html",
-   "commit": "ba27ce4",
+   "commit": "ba27ce48 16f77bd4",
    "avant": "captures/01.jpg",
    "apres": "captures/01-apres.jpg",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Deux listes : « À corriger », avec une phrase du cours par erreur, et « À compléter » pour les cases vides. Les deux polarités comptent maintenant pour une seule erreur. Les demi-piles ont aussi les deux listes, mais sans explication. Une case vide coûte toujours le point de la première vérification, comme avant."
+   "choix": "modifier",
+   "commentaire": "dans la capture d'écran \"après\", il n'y a pas la liste \"à corriger\". Vérifier qu'elle est bien générée.",
+   "fait": "Deux listes : « À corriger », avec une phrase du cours par erreur, et « À compléter » pour les cases vides. Retouche : la liste « À corriger » existait, mais la capture n'avait que des cases vides. Un défaut a été trouvé en vérifiant : une étiquette mal placée passait dans « À compléter » quand l'autre case de la paire était vide. Corrigé. Capture refaite avec des étiquettes fausses."
   },
   {
    "id": "PI-02",
@@ -38,12 +38,14 @@ window.AUDIT = {
    "prop": "Consignes ouvertes à la première question, repliées sur une ligne « Consignes » ensuite.",
    "ou": "pile.js, pile.css",
    "page": "modules/module_1_pile.html",
-   "commit": "09d206e",
+   "commit": "09d206ec",
    "avant": "captures/02.jpg",
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Consignes ouvertes à la question 1, repliées sur une ligne de 64 px ensuite ; un toucher les rouvre."
+   "fait": "Consignes ouvertes à la question 1, repliées sur une ligne de 64 px ensuite ; un toucher les rouvre.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PI-03",
@@ -55,12 +57,14 @@ window.AUDIT = {
    "prop": "Reprendre pour le cours et la fiche la mise en page étroite du schéma de l'entraînement.",
    "ou": "oxydoreduction-STI2D/modules/ox.js (figPile)",
    "page": "modules/module_1_cours.html",
-   "commit": "656b9da",
+   "commit": "656b9daa",
    "avant": "captures/03.jpg",
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Dessin étroit à la place du dessin large sous 560 px : plus petit texte 10 px (au lieu de 4,6). Le dessin large est inchangé. Vaut aussi pour les pages du chapitre 15 de STI2D, qui utilisent la même figure."
+   "fait": "Dessin étroit à la place du dessin large sous 560 px : plus petit texte 10 px (au lieu de 4,6). Le dessin large est inchangé. Vaut aussi pour les pages du chapitre 15 de STI2D, qui utilisent la même figure.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PI-04",
@@ -72,12 +76,14 @@ window.AUDIT = {
    "prop": "Refuser au tirage les couples dont les potentiels diffèrent de moins de 0,2 V.",
    "ou": "pile.js (tirage)",
    "page": "modules/module_1_pile.html",
-   "commit": "c330995",
+   "commit": "c3309956",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Écart d'au moins 0,2 V : étain-plomb, nickel-plomb, nickel-étain et zinc-chrome ne sortent plus. Une même pile ne revient plus deux fois dans une série."
+   "fait": "Écart d'au moins 0,2 V : étain-plomb, nickel-plomb, nickel-étain et zinc-chrome ne sortent plus. Une même pile ne revient plus deux fois dans une série.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PI-05",
@@ -89,13 +95,15 @@ window.AUDIT = {
    "prop": "Corriger avec l'outil du dépôt puis relancer le contrôle des pages affichées.",
    "ou": "pile.js et cours",
    "page": "modules/module_1_pile.html",
-   "commit": "d2b7138",
+   "commit": "d2b71387",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "86 espaces corrigées dans l'application, et 193 dans le fichier de figures partagé avec STI2D ; contrôle des pages affichées : 0 manque.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

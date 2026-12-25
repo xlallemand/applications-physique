@@ -41,6 +41,8 @@ const NOYAUX = [
 const MASSES = [[1, '1,00 g'], [2, '2,00 g'], [5, '5,00 g'], [10, '10,0 g'], [500, '500 g'], [1000, '1,00 kg']];
 const sci = (q, label, valeur, unite, diag, correction, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, diag, solution: correction, rel: .01, cs: 3 }, opts);
 const nombre = (q, label, valeur, unite, diag, correction, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, diag, solution: correction, rel: .01, signe: false, cs: 3 }, opts);
+// N écrit dans la correction : un chiffre de plus si N arrondi × E ne redonne pas le résultat affiché
+const ecrN = (N, E) => sciTxt(N, +(+N.toPrecision(3) * E).toPrecision(3) === +(N * E).toPrecision(3) ? 3 : 4);
 const enKg = mg => (mg >= 1000 ? `${fmt(mg / 1000)} kg` : `${fmt(mg)} × 10<sup>−3</sup> kg`);
 // partie : nombre de noyaux
 const partieN = (x, mg, mt, q) => sci(q || 'Combien de noyaux contient cet échantillon ?', 'N =', mg * 1e-3 / x.m, 'noyaux', v => diagN(v, mg, x.m, mt),
@@ -87,7 +89,7 @@ function qChaine() {
   const x = hasard(NOYAUX), [mg, mt] = hasard(MASSES.slice(0, 4)), N = mg * 1e-3 / x.m;
   return { theme: 'Énergie d\'un échantillon', enonce: `<p>Un échantillon de ${mt} ; masse d'un noyau ${x.nom} : ${x.mt} kg. Chaque ${x.reac} libère ${sciTxt(x.E, 3)} J.</p>`,
     parties: [partieN(x, mg, mt, 'a) Combien de noyaux contient l\'échantillon ?'),
-      sci('b) Quelle énergie libèrent-ils ?', 'E =', N * x.E, 'J', v => diagEtot(v, N, x.E), `<p class="ph-calc">E = ${sciTxt(N, 3)} × ${sciTxt(x.E, 3)} = ${sciTxt(N * x.E, 3)} J</p>`, { calc: true })] };
+      sci('b) Quelle énergie libèrent-ils ?', 'E =', N * x.E, 'J', v => diagEtot(v, N, x.E), `<p class="ph-calc">E = ${ecrN(N, x.E)} × ${sciTxt(x.E, 3)} = ${sciTxt(N * x.E, 3)} J</p>`, { calc: true })] };
 }
 
 function tirage() {

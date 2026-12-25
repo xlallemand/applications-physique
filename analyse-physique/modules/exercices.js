@@ -118,7 +118,7 @@
   const V9 = { A: .25, k: 2.5e4 }; V9.c = V9.A / V9.k;
   const V12 = { c: [50, 250, 750, 1000], A: [.041, .220, .703, .872] };
   V12.k = V12.c.reduce((s, x, i) => s + x * V12.A[i], 0) / V12.c.reduce((s, x) => s + x * x, 0);   // 8,95 × 10⁻⁴
-  V12.cx = .514 / 9.0e-4;
+  V12.cx = .514 / 8.95e-4;
   const V13 = { na: 4.8, so4: 2.4 }; V13.s = 5.01e-3 * V13.na + 16.0e-3 * V13.so4;
   const V14 = { ki: (7.35 + 7.70) * 2.00, cu: (10.7 + 2 * 7.63) * 2.00 };
   const V15 = { c: 12.9e-3 / (10.6e-3 + 2 * 7.6e-3) };
@@ -278,12 +278,12 @@
         choix(`1. Les mesures ont été obtenues à λ = 470 nm, longueur d'onde pour laquelle la molécule de diiode présente une absorbance maximale. Déduis-en la couleur de la solution de diiode.
           <div class="ap-cercle-zone">${fig(W => svgCercle(Math.min(W, 300)))}</div>${AP.indicesCouleur()}`, [['j', 'jaune'], ['b', 'bleue'], ['o', 'orange'], ['vi', 'violette']], 'j',
           '<p>470 nm : le diiode absorbe le bleu. Sa couleur est la complémentaire, diamétralement opposée sur le cercle chromatique : <b>jaune</b> (vert + rouge). Plus concentrée, la solution devient marron.</p>', { indices: { b: 'Elle <b>absorbe</b> le bleu : elle a la couleur complémentaire.', o: 'Le complémentaire du bleu est juste en face sur le cercle.', vi: 'Le violet est voisin du bleu : il est absorbé lui aussi.' } }),
-        scient('2. À l\'aide de la calculatrice (régression linéaire, droite passant par l\'origine), détermine le coefficient directeur k de la droite A = k × c (c en ' + UMOLL + ').', 'k =', 9.0e-4, 'L·µmol<sup>−1</sup>',
-          demo(['> les points sont alignés avec l\'origine : A = k × c', '> régression linéaire (droite par l\'origine) :', 'k ≈ 9,0 × 10<sup>−4</sup> L·µmol<sup>−1</sup>', '> vérification avec un point : 0,703 / 750 = 9,4 × 10<sup>−4</sup>', `A = ${c_('9,0 × 10<sup>−4</sup> × c')} (c en µmol·L<sup>−1</sup>)`]),
-          { rel: .05, diag: v => (proche(v, 1 / 9.0e-4, .1) ? 'k = A / c, pas c / A.' : 'k ≈ A / c pour chaque point, ou régression linéaire.') }),
+        scient('2. À l\'aide de la calculatrice (régression linéaire, droite passant par l\'origine), détermine le coefficient directeur k de la droite A = k × c (c en ' + UMOLL + ').', 'k =', 8.95e-4, 'L·µmol<sup>−1</sup>',
+          demo(['> les points sont alignés avec l\'origine : A = k × c', '> régression linéaire (droite par l\'origine) :', 'k ≈ 8,95 × 10<sup>−4</sup> L·µmol<sup>−1</sup>', '> vérification avec un point : 0,703 / 750 = 9,4 × 10<sup>−4</sup>', `A = ${c_('8,95 × 10<sup>−4</sup> × c')} (c en µmol·L<sup>−1</sup>)`]),
+          { cs: 3, rel: .05, diag: v => (proche(v, 1 / 8.95e-4, .1) ? 'k = A / c, pas c / A.' : 'k ≈ A / c pour chaque point, ou régression linéaire.') }),
         nombre('3. La solution de diiode analysée présente une absorbance A = 0,514. Détermine sa concentration en quantité de matière.', 'c =', V12.cx, UMOLL,
-          demo(['A = k × c', `⟺ c = ${fr('A', 'k')}`, `= ${fr('0,514', '9,0 × 10<sup>−4</sup>')}`, `≈ ${c_('571 ' + UMOLL)}`]),
-          { cs: 3, diag: v => (proche(v, .514 * 9.0e-4, .1) ? 'c = A / k : on divise.' : 'c = A / k avec k = 9,0 × 10<sup>−4</sup> L·µmol<sup>−1</sup>.') }),
+          demo(['A = k × c', `⟺ c = ${fr('A', 'k')}`, `= ${fr('0,514', '8,95 × 10<sup>−4</sup>')}`, `≈ ${c_('574 ' + UMOLL)}`]),
+          { cs: 3, diag: v => (proche(v, .514 * 8.95e-4, .1) ? 'c = A / k : on divise.' : 'c = A / k avec k = 8,95 × 10<sup>−4</sup> L·µmol<sup>−1</sup>.') }),
       ] },
 
     { id: '13', groupe: 'dosages', titre: 'Conductivité d\'une solution de sulfate de sodium', desc: 'Loi de Kohlrausch, conversion en mol·m<sup>−3</sup>',

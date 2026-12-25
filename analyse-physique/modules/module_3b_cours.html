@@ -31,7 +31,7 @@
    Cours 3b : loi de Beer-Lambert.
    1. A = k × c ; la droite A = f(c) EST la loi ; k = coefficient directeur ;
       ⚠ unité de k : 1 / (mol·L⁻¹) = L·mol⁻¹ ; mesures à λmax ;
-      exemple : diiode (ex. 12), k = 9,0 × 10⁻⁴ L·µmol⁻¹, A = 0,514 → c = 571 µmol·L⁻¹ ;
+      exemple : diiode (ex. 12), k = 8,95 × 10⁻⁴ L·µmol⁻¹, A = 0,514 → c = 574 µmol·L⁻¹ ;
       « À toi » : k avec son unité à partir d'un étalon (au hasard), c = A / k, unité de k
    2. Autre forme A = ε × ℓ × c (ε en L·mol⁻¹·m⁻¹ ou L·mol⁻¹·cm⁻¹, ℓ largeur de la cuve) ;
       « À toi » : ε à partir de A, ℓ, c ; unité de ε
@@ -56,9 +56,9 @@ function etape1(c_) {
     ${exemple(`<p>Étalonnage d'une solution de diiode à 470 nm :</p>
       <div class="som-defile"><table class="som-tab"><thead><tr><th>c (${UMOLL})</th><td>50</td><td>250</td><td>750</td><td>1 000</td></tr></thead>
         <tbody><tr><th>A</th><td>0,041</td><td>0,220</td><td>0,703</td><td>0,872</td></tr></tbody></table></div>
-      ${figDroite({ points: [[50, .041], [250, .22], [750, .703], [1000, .872]], k: 9.0e-4, xmax: 1200, ymax: 1.2, pasX: 200, pasY: .2, xlab: `c (${UMOLL})`, ylab: 'A', lecture: { y: .514, x: .514 / 9e-4, ty: 'A = 0,514', tx: '571' }, titre: 'Droite d\'étalonnage du diiode : A = 9,0 × 10−4 × c' })}
-      ${demo(['> le tableur modélise les points par une droite passant par l\'origine :', `A = ${ck('9,0 × 10<sup>−4</sup>')} × c`, `${ck('k')} = 9,0 × 10<sup>−4</sup> ${LUMOL}`,
-        '> une solution inconnue a une absorbance A = 0,514 :', `c = ${fr('A', ck('k'))}`, `= ${fr('0,514', '9,0 × 10<sup>−4</sup>')}`, `≈ ${c('571 ' + UMOLL)}`])}`)}`);
+      ${figDroite({ points: [[50, .041], [250, .22], [750, .703], [1000, .872]], k: 8.95e-4, xmax: 1200, ymax: 1.2, pasX: 200, pasY: .2, xlab: `c (${UMOLL})`, ylab: 'A', lecture: { y: .514, x: .514 / 8.95e-4, ty: 'A = 0,514', tx: '574' }, titre: 'Droite d\'étalonnage du diiode : A = 8,95 × 10−4 × c' })}
+      ${demo(['> le tableur modélise les points par une droite passant par l\'origine :', `A = ${ck('8,95 × 10<sup>−4</sup>')} × c`, `${ck('k')} = 8,95 × 10<sup>−4</sup> ${LUMOL}`,
+        '> une solution inconnue a une absorbance A = 0,514 :', `c = ${fr('A', ck('k'))}`, `= ${fr('0,514', '8,95 × 10<sup>−4</sup>')}`, `≈ ${c('574 ' + UMOLL)}`])}`)}`);
   const [cE, AE] = hasard([[2.0e-4, .36], [5.0e-4, .62], [1.5e-4, .45], [4.0e-4, .88]]), k = AE / cE, A = hasard([.3, .5, .25]), cx = A / k;
   c_.aToi(carte, [
     { titre: 'Coefficient k et concentration', enonce: `<p>Une solution étalon de concentration c = ${sci(cE, 2)} ${MOLL} a une absorbance A = ${fmt(AE)}. La loi de Beer-Lambert est vérifiée.</p>`,

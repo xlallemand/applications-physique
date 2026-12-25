@@ -28,12 +28,14 @@ window.AUDIT = {
    "prop": "Reprendre dans le moteur de l'application la règle déjà en place dans le moteur commun des cours (<code>bienArrondi</code> dans <code>assets/cours.js</code>) : la valeur affichée par « Afficher la réponse » et tout arrondi correct au nombre de chiffres demandé sont acceptés.",
    "ou": "module_3_questions.html, lignes 64, 66, 73, 84, 102 et 134",
    "page": "modules/module_3_questions.html",
-   "commit": "b4fa772",
+   "commit": "b4fa772e",
    "avant": "captures/01.jpg",
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tout arrondi correct est accepté (au moins 2 chiffres significatifs), ainsi que la valeur affichée par l'application. La correction vaut pour les cinq séries et pour les exercices. Contrôlé sur 150 tirages de chaque série : plus aucun refus."
+   "fait": "Tout arrondi correct est accepté (au moins 2 chiffres significatifs), ainsi que la valeur affichée par l'application. La correction vaut pour les cinq séries et pour les exercices. Contrôlé sur 150 tirages de chaque série : plus aucun refus.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU2-02",
@@ -45,9 +47,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_3b_cours.html",
    "page": "modules/module_3b_cours.html",
-   "commit": "",
+   "commit": "eb918642",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "La distance est calculée avec la durée écrite : le calcul écrit redonne le résultat affiché."
   },
   {
    "id": "CU2-03",
@@ -59,12 +64,14 @@ window.AUDIT = {
    "prop": "« d'un électron », « d'un proton ».",
    "ou": "module_4_questions.html, ligne 65",
    "page": "modules/module_4_questions.html",
-   "commit": "3255424",
+   "commit": "32554245",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Accélération d'un électron », « Accélération d'un proton »."
+   "fait": "« Accélération d'un électron », « Accélération d'un proton ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU2-04",
@@ -76,9 +83,12 @@ window.AUDIT = {
    "prop": "Écrire « x(t) = 0 » et « y(t) = −4,91 t² ».",
    "ou": "module_3_simulation.html",
    "page": "modules/module_3_simulation.html",
-   "commit": "",
+   "commit": "54f324c7",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Les termes nuls ne sont plus écrits : « x(t) = 0 », « y(t) = −4,91 t² »."
   },
   {
    "id": "CU2-05",
@@ -90,13 +100,15 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
    "ou": "exercices.js, exercice 11, question b",
    "page": "modules/module_6.html",
-   "commit": "51c9213",
+   "commit": "51c92132",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "« plus de 10¹⁴ fois plus faible ».",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU2-06",
@@ -108,13 +120,15 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
    "ou": "exercices.js, exercice 14, question c",
    "page": "modules/module_6.html",
-   "commit": "51c9213",
+   "commit": "51c92132",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "« ≈ 0,3 % ».",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU2-07",
@@ -126,13 +140,15 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
    "ou": "module_4a_cours.html, partie 3",
    "page": "modules/module_4a_cours.html",
-   "commit": "51c9213",
+   "commit": "51c92132",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "« Dans un ancien oscilloscope (à tube cathodique), les électrons sont déviés vers l'armature chargée positivement. »",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU2-08",
@@ -144,13 +160,15 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "accelerateur.js et tir.js",
    "page": "modules/module_5_simulation.html",
-   "commit": "2c00a8b",
+   "commit": "2c00a8bd",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Défi et messages corrigés, explication ajoutée, et le point suit la balle sur les courbes.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

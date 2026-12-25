@@ -39,12 +39,12 @@ function angle() {
 function largeurA() {
   const [nm, th] = hasard([[650, 6.5e-3], [532, 1.33e-2], [633, 4.22e-3], [450, 9.0e-3]]), a = nm * 1e-9 / th * 1e6;
   return { theme: 'Largeur de la fente', enonce: `<p>Avec un laser de longueur d'onde λ = ${nm} nm, l'angle de diffraction vaut θ = ${sci(th, 3)} rad.</p>`,
-    parties: [nb('Calcule la largeur a de la fente, en µm.', 'a =', a, 'µm', { rel: .02,
+    parties: [nb('Calcule la largeur a de la fente, en µm.', 'a =', a, 'µm', { rel: .02, affiche: fmt(Math.round(a)),
       diag: x => (proche(x, a * 1e-6, .03) ? 'Ce résultat est en mètres : donne a en µm.' : 'θ = λ / a ⟺ a = λ / θ.'),
       solution: demo(['a = ' + fr('λ', 'θ'), '= ' + fr(`${nm} × ${P9}`, sci(th, 3)), `≈ ${sci(a * 1e-6, 2)} m = ${fmt(Math.round(a))} µm`]) })] };
 }
 function tache() {
-  const [nm, aum, D] = hasard([[650, 100, 2.0], [633, 120, 1.5], [532, 80, 2.0], [650, 200, 3.0]]), ell = 2 * nm * 1e-9 * D / (aum * 1e-6) * 1e3;
+  const [nm, aum, D] = hasard([[650, 100, 2.0], [633, 120, 1.5], [532, 80, 2.0], [650, 200, 2.5]]), ell = 2 * nm * 1e-9 * D / (aum * 1e-6) * 1e3;
   return { theme: 'Largeur de la tache centrale', enonce: `<p>Un laser (λ = ${nm} nm) éclaire une fente de largeur a = ${aum} µm${' '}; l'écran est à D = ${fmt(D, 2)} m.</p>`,
     parties: [nb('Calcule la largeur ℓ de la tache centrale, en mm (2 chiffres significatifs).', 'ℓ =', ell, 'mm', { rel: .03, affiche: fmt(+ell.toPrecision(2)),
       diag: x => (proche(x, ell / 2, .03) ? 'C\'est la demi-largeur d : ℓ = 2d.' : proche(x, ell / 1000, .03) ? 'Ce résultat est en mètres : donne ℓ en mm.' : 'tan θ = (ℓ / 2) / D et θ = tan θ (petit angle) ; avec θ = λ / a : ℓ = 2λD / a.'),
@@ -58,7 +58,7 @@ function fenteTache() {
       fq.choix('Dans le triangle rectangle formé par D et la demi-largeur ℓ / 2, puis pour un petit angle en radian :', [o('ok', 'θ = tan θ = (ℓ / 2) / D = ℓ / (2D)'), o('b', 'θ = tan θ = ℓ / D'), o('c', 'θ = tan θ = D / (ℓ / 2)')], 'ok', { colonne: true,
         indices: { b: 'Le côté opposé à θ est la demi-largeur ℓ / 2, pas ℓ.', c: 'tan θ = côté opposé / côté adjacent.' },
         solution: figTriangle({ ell: true }) + demo(lignesTan('ℓ')) }),
-      nb('Calcule la largeur a de la fente, en µm (2 chiffres significatifs).', 'a =', a, 'µm', { rel: .03,
+      nb('Calcule la largeur a de la fente, en µm (2 chiffres significatifs).', 'a =', a, 'µm', { rel: .03, affiche: fmt(+a.toPrecision(2)),
         diag: x => (proche(x, a / 2, .04) ? 'tan θ = (ℓ / 2) / D : n\'oublie pas le 2.' : proche(x, a * 1e-6, .04) ? 'Ce résultat est en mètres : donne a en µm.' : 'θ = ℓ / (2D), puis θ = λ / a donne a = λ / θ.'),
         solution: demo(['θ = ' + fr('ℓ', '2D'), '= ' + fr(`${fmt(l)} × ${P3}`, `2 × ${fmt(D, 2)}`), `≈ ${sci(l * 1e-3 / (2 * D), 3)} rad`, '> θ = λ / a, donc :', 'a = ' + fr('λ', 'θ'), `≈ ${fmt(+a.toPrecision(2))} µm`]) })] };
 }

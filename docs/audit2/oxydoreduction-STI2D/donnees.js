@@ -28,9 +28,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_3b_cours.html",
    "page": "modules/module_3b_cours.html",
-   "commit": "",
+   "commit": "0a972ba1",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Un chiffre de plus dans les calculs intermédiaires du cours 3b."
   },
   {
    "id": "OR2-02",
@@ -42,13 +45,15 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
    "ou": "module_2_reactions.html",
    "page": "modules/module_2_reactions.html",
-   "commit": "1447d3f",
+   "commit": "1447d3f9",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "La question 14 fait réagir Sn²⁺ avec I₂ et la question 18 fait réagir Fe²⁺ avec Br₂. Les demi-équations données, la difficulté et le barème ne changent pas ; la solution et les indices sont calculés à partir des réactifs.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

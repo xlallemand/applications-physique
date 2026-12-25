@@ -165,7 +165,7 @@
       if (!opts.mini) gridLines += `<text x="${padL - 6}" y="${sy(y) + 3}" font-size="9" fill="var(--ink-3)" text-anchor="end">${ptFmt(y, 2)}</text>`;
     }
 
-    let curve = '';
+    let curve = '', xd0 = xMin, xd1 = xMax;   // bouts visibles de la droite
     if (opts.curved) {
       let d = '';
       const n = 40;
@@ -184,6 +184,7 @@
         if (yAt(x0) < yMin) x0 = xAt(yMin); else if (yAt(x0) > yMax) x0 = xAt(yMax);
         if (yAt(x1) < yMin) x1 = xAt(yMin); else if (yAt(x1) > yMax) x1 = xAt(yMax);
       }
+      xd0 = x0; xd1 = x1;
       curve = `<line x1="${sx(x0)}" y1="${sy(yAt(x0))}" x2="${sx(x1)}" y2="${sy(yAt(x1))}" stroke="var(--accent)" stroke-width="2.5"/>`;
     }
 
@@ -196,14 +197,20 @@
       pts += `<circle cx="${sx(bx)}" cy="${sy(by)}" r="4.5" fill="var(--accent)"/><text x="${sx(bx)+7}" y="${sy(by)-8}" font-size="11" font-weight="700" fill="var(--accent-ink)">B</text>`;
     }
 
-    return `<svg viewBox="0 0 ${W} ${H}" class="pt-graph">
+    // description lue par les lecteurs d'écran : axes, allure du tracé, points repérés (sans leurs coordonnées)
+    const pt = (x, y) => `(${ptFmt(x, 2)} ; ${ptFmt(y, 2)})`;
+    const yFin = opts.curved ? Math.min(opts.curveFn(xMax), yMax) : 0;
+    const aria = `Graphique de ${opts.yLabel} en fonction de ${opts.xLabel} : ` +
+      (opts.curved ? `courbe de ${pt(xMin, opts.curveFn(xMin))} à ${pt(xMax, yFin)}` : `droite de ${pt(xd0, opts.k * xd0 + (opts.intercept || 0))} à ${pt(xd1, opts.k * xd1 + (opts.intercept || 0))}`) +
+      (opts.showPoints && opts.pointA && opts.pointB ? ' ; deux points A et B repérés sur le tracé' : '');
+    return `<svg viewBox="0 0 ${W} ${H}" class="pt-graph" role="img" aria-label="${aria.replace(/<[^>]+>/g, '').replace(/"/g, '&quot;')}">
       ${gridLines}
       <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="var(--ink)" stroke-width="1.5"/>
       <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--ink)" stroke-width="1.5"/>
       ${curve}
       ${pts}
-      <text x="${padL + plotW}" y="${padT + plotH + (opts.mini ? 22 : 28)}" font-size="${opts.mini ? 17 : 10}" fill="var(--ink)" text-anchor="end" font-weight="700">${opts.xLabel}</text>
-      <text x="${opts.mini ? padL - 4 : padL - 38}" y="${padT - (opts.mini ? 8 : 12)}" font-size="${opts.mini ? 17 : 10}" fill="var(--ink)" text-anchor="start" font-weight="700">${opts.yLabel}</text>
+      <text x="${padL + plotW}" y="${padT + plotH + (opts.mini ? 24 : 28)}" font-size="${opts.mini ? 21 : 10}" fill="var(--ink)" text-anchor="end" font-weight="700">${opts.xLabel}</text>
+      <text x="${opts.mini ? padL - 4 : padL - 38}" y="${padT - (opts.mini ? 8 : 12)}" font-size="${opts.mini ? 21 : 10}" fill="var(--ink)" text-anchor="start" font-weight="700">${opts.yLabel}</text>
     </svg>`;
   }
 
@@ -215,7 +222,7 @@
     return `<polygon points="${p(x, y)} ${p(bx - 5 * uy, by + 5 * ux)} ${p(bx + 5 * uy, by - 5 * ux)}" fill="#f59e0b"/>`;
   }
   function ptCrossDiagramSvg() {
-    return `<svg viewBox="0 0 260 150" class="pt-diagram">
+    return `<svg viewBox="0 0 260 150" class="pt-diagram" role="img" aria-label="Tableau de proportionnalité : a et b sur la première ligne, c et la valeur cherchée sur la seconde ; la flèche va de b à c, puis de c à a, puis de a à la valeur cherchée">
       <rect x="10" y="10" width="120" height="35" fill="var(--paper)" stroke="var(--paper-3)" stroke-width="1.5"/>
       <rect x="130" y="10" width="120" height="35" fill="var(--paper)" stroke="var(--paper-3)" stroke-width="1.5"/>
       <text x="70" y="32" text-anchor="middle" fill="var(--ink)" font-weight="800" font-size="14">Grandeur A</text>
@@ -233,7 +240,7 @@
     </svg>`;
   }
   function ptCrossDiagramInverseSvg() {
-    return `<svg viewBox="0 0 260 150" class="pt-diagram">
+    return `<svg viewBox="0 0 260 150" class="pt-diagram" role="img" aria-label="Grandeurs inversement proportionnelles : a et b sur la première ligne, c et la valeur cherchée sur la seconde ; on multiplie a par b, puis on divise par c">
       <rect x="10" y="10" width="120" height="35" fill="var(--paper)" stroke="var(--paper-3)" stroke-width="1.5"/>
       <rect x="130" y="10" width="120" height="35" fill="var(--paper)" stroke="var(--paper-3)" stroke-width="1.5"/>
       <text x="70" y="32" text-anchor="middle" fill="var(--ink)" font-weight="800" font-size="14">Grandeur A</text>

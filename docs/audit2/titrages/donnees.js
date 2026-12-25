@@ -28,12 +28,14 @@ window.AUDIT = {
    "prop": "« la phénolphtaléine passe de l'incolore au rose », « la zone de l'hélianthine ».",
    "ou": "module_2_questions.html, lignes 64, 71 et 75",
    "page": "modules/module_2_questions.html",
-   "commit": "059943b",
+   "commit": "059943b7",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« la phénolphtaléine passe de l'incolore au rose », « la zone de l'hélianthine »."
+   "fait": "« la phénolphtaléine passe de l'incolore au rose », « la zone de l'hélianthine ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TI2-02",
@@ -45,9 +47,12 @@ window.AUDIT = {
    "prop": "Ajouter <code>target=\"_blank\" rel=\"noopener\"</code>.",
    "ou": "modules/module_2b_cours.html",
    "page": "modules/module_2b_cours.html",
-   "commit": "",
+   "commit": "0c506f47",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Les liens s'ouvrent dans un nouvel onglet."
   },
   {
    "id": "TI2-03",
@@ -59,12 +64,14 @@ window.AUDIT = {
    "prop": "Ouvrir la bulle sous la ligne, dans la largeur de l'écran.",
    "ou": "modules/ti.js, lignes 845 à 870 ; modules/ti.css, ligne 680",
    "page": "modules/module_1a_cours.html",
-   "commit": "e664ebd",
+   "commit": "e664ebdc",
    "avant": "captures/03.jpg",
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sur téléphone, la bulle s'ouvre sous la phrase, dans la largeur de l'écran."
+   "fait": "Sur téléphone, la bulle s'ouvre sous la phrase, dans la largeur de l'écran.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TI2-04",
@@ -76,13 +83,15 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "atelier.js, page de l'atelier",
    "page": "modules/module_1_simulation.html",
-   "commit": "d4ab474",
+   "commit": "d4ab4749",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "L'onglet ne change plus si une autre situation a été choisie.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

@@ -26,7 +26,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Mouvement rectiligne uniforme : a = 0 » dans les cours 3, la fiche, les cartes et le sommaire ; encadré « Attention aux virages », un « À toi » dans le cours et une question dans la série (virage, satellite, nacelle ou ligne droite)."
+   "fait": "« Mouvement rectiligne uniforme : a = 0 » dans les cours 3, la fiche, les cartes et le sommaire ; encadré « Attention aux virages », un « À toi » dans le cours et une question dans la série (virage, satellite, nacelle ou ligne droite).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PD-02",
@@ -43,7 +45,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Nouvelle page « Lire l'accélération sur un graphique » après « Accélération constante » : pente avec deux points, puis montée, palier, descente. Deux questions dans la série 3 et une figure dans la fiche 3. La série garde 10 questions."
+   "fait": "Nouvelle page « Lire l'accélération sur un graphique » après « Accélération constante » : pente avec deux points, puis montée, palier, descente. Deux questions dans la série 3 et une figure dans la fiche 3. La série garde 10 questions.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PD-03",
@@ -60,7 +64,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« La Terre attire la voiture » (exercice 5), « attire le bloc » (exercice 11)."
+   "fait": "« La Terre attire la voiture » (exercice 5), « attire le bloc » (exercice 11).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PD-04",
@@ -77,7 +83,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Choix mélangés dans les exercices et la série 4."
+   "fait": "Choix mélangés dans les exercices et la série 4.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PD-05",
@@ -94,7 +102,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé se reprend à la question où l'élève s'est arrêté."
+   "fait": "Un exercice commencé se reprend à la question où l'élève s'est arrêté.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PD-06",
@@ -111,7 +121,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« a = 0 », « = » quand le résultat tombe juste, « d'un camion »."
+   "fait": "« a = 0 », « = » quand le résultat tombe juste, « d'un camion ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PD-07",
@@ -128,7 +140,9 @@ window.AUDIT = {
    "apres": "captures/07-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« départ » à 11 px au moins à 390 px ; le tableau devient deux blocs sur téléphone (cours 4 et fiche 4)."
+   "fait": "« départ » à 11 px au moins à 390 px ; le tableau devient deux blocs sur téléphone (cours 4 et fiche 4).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PD-08",
@@ -146,7 +160,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, contrôle des pages affichées.",
-   "depuis": "Cette modification avait abîmé la mise en page d'un atelier : c'est réparé. Le second audit a aussi retouché les mêmes lignes : « Atelier : masses incohérentes avec les poids, message faux » (PD2-03) ; « Atelier inutilisable : la page s'allongeait sans fin » (PD2-04) ; « Icône calculatrice absente de 23 applications » (GE2-07) ; « « l'accélération de le satellite », « sans soucis d'échelle » » (PD2-01). Ce résultat reste valable."
+   "depuis": "Cette modification avait abîmé la mise en page d'un atelier : c'est réparé. Le second audit a aussi retouché les mêmes lignes : « Atelier : masses incohérentes avec les poids, message faux » (PD2-03) ; « Atelier inutilisable : la page s'allongeait sans fin » (PD2-04) ; « Icône calculatrice absente de 23 applications » (GE2-07) ; « « l'accélération de le satellite », « sans soucis d'échelle » » (PD2-01). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

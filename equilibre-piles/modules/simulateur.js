@@ -235,7 +235,7 @@
         s += `<circle cx="${f1(xQ)}" cy="${y}" r="8" fill="${COUL.Q}" stroke="#fff" stroke-width="2"/>`;
         s += tg(Math.min(W - 40, Math.max(40, xQ)), y + 42, `${lab} ${hors}`, { a: 'middle', t: 13, c: COUL.Q, g: 800 });
       }
-      fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="ep-sim-svg" role="img" aria-label="Jauge logarithmique des valeurs de ${QR.replace(/<[^>]+>/g, '')} : K = ${R().Ktxt.replace(/<sup>/g, '^').replace(/<[^>]+>/g, '')} ; ${isNaN(lq) ? 'Q_r non défini' : 'Q_r = 10^' + fmt(lq, 1)}">${s}</svg>`;
+      fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="ep-sim-svg" role="img" aria-label="Jauge logarithmique des valeurs de ${QR.replace(/<[^>]+>/g, '')} : K = ${R().Ktxt.replace(/<sup>/g, '^').replace(/<[^>]+>/g, '')} ; ${isNaN(lq) ? 'Q_r non défini' : lq === -Infinity ? 'Q_r = 0' : lq === Infinity ? 'Q_r infini' : 'Q_r = 10^' + fmt(lq, 1)}">${s}</svg>`;
     }
 
     /* ---------- bande des valeurs et tableau d'avancement ---------- */

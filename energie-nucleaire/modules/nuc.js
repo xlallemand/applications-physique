@@ -1326,7 +1326,7 @@
     s += amas(232, 176, 10, 14, r) + txt(232, 176 + rayonAmas(24, r) + 13, 'xénon 140');
     s += fleche(326, 92, 366, 66) + `<circle cx="376" cy="60" r="6" class="nuc-neutron"/>`;
     s += fleche(326, 132, 366, 158) + `<circle cx="376" cy="164" r="6" class="nuc-neutron"/>` + txt(376, 116, 'neutrons');
-    return svgFig(400, 228, s, 'Fission : un neutron percute un noyau d\'uranium 235, qui se scinde en strontium 94 et xénon 140 en libérant deux neutrons et de l\'énergie');
+    return svgFig(424, 228, `<g transform="translate(8 0)">${s}</g>`, 'Fission : un neutron percute un noyau d\'uranium 235, qui se scinde en strontium 94 et xénon 140 en libérant deux neutrons et de l\'énergie');
   }
   // fusion : ²H + ³H → ⁴He + n + énergie
   function dessinFusion() {

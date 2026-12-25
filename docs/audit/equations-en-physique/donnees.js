@@ -26,7 +26,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Afficher la solution » dans les quatre entraînements : une étape à la fois, avec l'opération faite des deux côtés (flèches des fiches), puis « Question suivante ». Toujours 0 point. Les 55 résolutions ont été contrôlées par le calcul."
+   "fait": "« Afficher la solution » dans les quatre entraînements : une étape à la fois, avec l'opération faite des deux côtés (flèches des fiches), puis « Question suivante ». Toujours 0 point. Les 55 résolutions ont été contrôlées par le calcul.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EQ-02",
@@ -59,7 +61,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Éléments réduits quand l'équation est trop large, puis équation écrite sur deux lignes pour les plus longues ; ⇄ sous l'équation. Plus de défilement à l'horizontale à 390 px."
+   "fait": "Éléments réduits quand l'équation est trop large, puis équation écrite sur deux lignes pour les plus longues ; ⇄ sous l'équation. Plus de défilement à l'horizontale à 390 px.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EQ-04",
@@ -76,7 +80,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "modifier",
    "commentaire": "garder 3 points. Corriger seulement un membre vide donne juste le message.",
-   "fait": "Les 3 points restent. Un membre vide donne juste le message, dans les quatre entraînements."
+   "fait": "Les 3 points restent. Un membre vide donne juste le message, dans les quatre entraînements.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EQ-05",
@@ -93,7 +99,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« tu remportes 3 points » et espaces insécables corrigées dans toute l'application."
+   "fait": "« tu remportes 3 points » et espaces insécables corrigées dans toute l'application.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

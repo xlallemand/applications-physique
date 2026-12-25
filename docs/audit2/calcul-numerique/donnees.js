@@ -27,7 +27,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "La séance prend les 5 compétences vues le moins récemment : les autres viennent aux séances suivantes.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CN2-02",
@@ -45,7 +47,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "La séance proposée se refait dès qu'une compétence change. Une fois la séance commencée, le changement vaut pour la suivante ; le texte des réglages le dit dans les deux cas.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CN2-03",
@@ -63,7 +67,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "L'adresse suit la fiche ouverte : le lien marche à chaque fois.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CN2-04",
@@ -81,7 +87,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« 4,5*10^-3 » et « 4,5x10^-3 » donnent bien 4,5 × 10⁻³.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CN2-05",
@@ -99,7 +107,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Les zéros à garder ne sont demandés que pour un nombre à virgule (0,004 050). Pour un entier, toute écriture scientifique juste est acceptée.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CN2-06",
@@ -117,7 +127,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Les corrections écrivent 3,5 × 10² et 1,22 × 10³. La réponse « 350 » reste acceptée.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CN2-07",
@@ -135,7 +147,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le champ se fige dès que la solution est affichée.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CN2-08",
@@ -153,7 +167,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Il disparaît quand la partie est finie.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CN2-09",
@@ -171,7 +187,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "L'accord est fait : « 1 zéro ».",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

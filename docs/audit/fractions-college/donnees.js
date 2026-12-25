@@ -27,7 +27,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Huit images supprimées (1,5 Mo)."
+   "fait": "Huit images supprimées (1,5 Mo).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "FR-02",
@@ -44,7 +46,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Comme dans « Équations du 1er degré » : les aides s'ouvrent sous le calcul ; le pavé se replie et laisse la dernière ligne visible, avec un bouton « Continuer »."
+   "fait": "Comme dans « Équations du 1er degré » : les aides s'ouvrent sous le calcul ; le pavé se replie et laisse la dernière ligne visible, avec un bouton « Continuer ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "FR-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Nouvelle compétence de niveau 1 : « Prendre une fraction d'une quantité » (volumes, masses, distances, énergies). Dès le niveau de nombres 2, elle demande aussi la part que représente une quantité (5 sur 20). Messages propres : une seule part trouvée, division oubliée, fraction inversée, reste au lieu de la part."
+   "fait": "Nouvelle compétence de niveau 1 : « Prendre une fraction d'une quantité » (volumes, masses, distances, énergies). Dès le niveau de nombres 2, elle demande aussi la part que représente une quantité (5 sur 20). Messages propres : une seule part trouvée, division oubliée, fraction inversée, reste au lieu de la part.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "FR-04",
@@ -78,7 +84,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Consigne réduite à « Calcule en simplifiant avant de multiplier. » ; le mode d'emploi est dans le premier indice et dans le rappel."
+   "fait": "Consigne réduite à « Calcule en simplifiant avant de multiplier. » ; le mode d'emploi est dans le premier indice et dans le rappel.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

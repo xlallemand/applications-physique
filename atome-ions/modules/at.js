@@ -27,11 +27,11 @@
   const PLAN = [
     { n: 1, titre: 'Construire un atome', desc: 'Noyau et écriture conventionnelle, électrons placés un à un sur les couches et dans les cases, configuration électronique, électrons de valence', fiche: 'fiche_1',
       parties: [{ nom: 'Construire un atome', simulation: 'module_1_simulation', noms: { simulation: 'Simulateur : construire un atome' } }] },
-    { n: 2, titre: 'Configuration électronique', desc: 'Série notée sur 20 : composition du noyau, configuration électronique, électrons de valence',
+    { n: 2, titre: 'Configuration électronique', desc: 'Série notée sur 20 : composition du noyau, configuration électronique, électrons de valence', fiche: 'fiche_2',
       parties: [{ nom: 'Configuration électronique', questions: 'module_2_questions', noms: { questions: 'Entraînement : configuration électronique' } }] },
     { n: 3, titre: 'Former un ion', desc: 'Perdre ou gagner des électrons : charge, cation et anion, configuration d\'un gaz noble (règles du duet et de l\'octet)', fiche: 'fiche_3',
       parties: [{ nom: 'Former un ion', simulation: 'module_3_simulation', noms: { simulation: 'Simulateur : former un ion' } }] },
-    { n: 4, titre: 'Ions et composés ioniques', desc: 'Série notée sur 20 : ion stable, charge, nom des ions, atome, molécule, cation ou anion, formule des composés ioniques',
+    { n: 4, titre: 'Ions et composés ioniques', desc: 'Série notée sur 20 : ion stable, charge, nom des ions, atome, molécule, cation ou anion, formule des composés ioniques', fiche: 'fiche_4',
       parties: [{ nom: 'Ions et composés ioniques', questions: 'module_4_questions', noms: { questions: 'Entraînement : ions et composés ioniques' } }] },
   ];
   SOM.init({ nom: 'Atome et ions', id: 'atome-ions', plan: PLAN });

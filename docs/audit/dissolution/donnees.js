@@ -27,7 +27,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Titres au-dessus de chaque ligne, cases plus serrées : l'équation tient entière dès 360 px pour les 16 solides."
+   "fait": "Titres au-dessus de chaque ligne, cases plus serrées : l'équation tient entière dès 360 px pour les 16 solides.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DS-02",
@@ -44,7 +46,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Équations justes sans aide : 3 / 16 » sous la liste, ✓ devant chaque solide réussi. « Afficher la réponse » ne compte pas. Le compte est gardé avec la progression."
+   "fait": "« Équations justes sans aide : 3 / 16 » sous la liste, ✓ devant chaque solide réussi. « Afficher la réponse » ne compte pas. Le compte est gardé avec la progression.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DS-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sur téléphone, titre « Dissolution » ; bécher dessiné 1,6 fois plus gros, avec 3 ou 4 unités de solide au lieu de 4 à 6. Il est aussi plus haut qu'avant (environ 270 px au lieu de 170) : moins haut, les ions se seraient chevauchés."
+   "fait": "Sur téléphone, titre « Dissolution » ; bécher dessiné 1,6 fois plus gros, avec 3 ou 4 unités de solide au lieu de 4 à 6. Il est aussi plus haut qu'avant (environ 270 px au lieu de 170) : moins haut, les ions se seraient chevauchés.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DS-04",
@@ -79,7 +85,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "63 espaces corrigées.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Calculs : « = » devant une valeur arrondie » (DS2-01). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Calculs : « = » devant une valeur arrondie » (DS2-01). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

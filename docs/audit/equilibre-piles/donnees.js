@@ -28,7 +28,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Nitrate d'argent (Ag<sup>+</sup> + NO<sub>3</sub><sup>−</sup>) dans l'énoncé."
+   "fait": "Nitrate d'argent (Ag<sup>+</sup> + NO<sub>3</sub><sup>−</sup>) dans l'énoncé.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EP-02",
@@ -45,7 +47,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sous 520 px de large, la pile, l'expérience zinc-cuivre, l'équilibre dynamique et l'axe de Q<sub>r</sub> sont redessinés : textes à 11 px environ, indices et exposants à 8 px. Rôles et demi-équations passent dans une légende sous le schéma."
+   "fait": "Sous 520 px de large, la pile, l'expérience zinc-cuivre, l'équilibre dynamique et l'axe de Q<sub>r</sub> sont redessinés : textes à 11 px environ, indices et exposants à 8 px. Rôles et demi-équations passent dans une légende sous le schéma.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EP-03",
@@ -62,7 +66,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté."
+   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EP-04",
@@ -79,7 +85,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Encadré « Pile usée » au cours 3d et une 11<sup>e</sup> question en série 3, avec une explication par mauvais choix."
+   "fait": "Encadré « Pile usée » au cours 3d et une 11<sup>e</sup> question en série 3, avec une explication par mauvais choix.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EP-05",
@@ -96,7 +104,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté."
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EP-06",
@@ -113,7 +123,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Choix mélangés. L'ordre reste fixe pour sens direct / sens indirect et pour les électrodes de gauche et de droite."
+   "fait": "Choix mélangés. L'ordre reste fixe pour sens direct / sens indirect et pour les électrodes de gauche et de droite.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EP-07",
@@ -130,7 +142,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une explication par mauvais choix."
+   "fait": "Une explication par mauvais choix.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EP-08",
@@ -147,7 +161,9 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une place est réservée à la flèche, la colonne du solvant est réduite et une valeur peut passer sur deux lignes. Plus rien ne déborde à 390 ni à 360 px, à l'état initial comme à l'équilibre."
+   "fait": "Une place est réservée à la flèche, la colonne du solvant est réduite et une valeur peut passer sur deux lignes. Plus rien ne déborde à 390 ni à 360 px, à l'état initial comme à l'équilibre.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EP-09",
@@ -164,7 +180,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Données à 2 chiffres significatifs dans les séries 1 et 3 et les cours 1a, 1b, 1c, 3a et 3d ; espaces insécables ajoutées."
+   "fait": "Données à 2 chiffres significatifs dans les séries 1 et 3 et les cours 1a, 1b, 1c, 3a et 3d ; espaces insécables ajoutées.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

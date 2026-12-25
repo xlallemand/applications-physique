@@ -141,7 +141,7 @@ function etape3(c_) {
     ${exemple(`<p>Une voiture passe de 50 km/h à 100 km/h : sa vitesse double, donc la traînée est multipliée par 4. C'est pourquoi la consommation augmente beaucoup sur autoroute.</p>`)}`);
   c_.aToi(carte, [qFacteur(FACT[1]), qFacteur(FACT[2]),
     { titre: 'La meilleure forme', parties: [{ type: 'choix', q: `Quelle forme a le plus petit coefficient de traînée ${CX} (voir les formes ci-dessus) ?`,
-      options: [o('prof', 'le corps profilé'), o('semi', 'le corps semi-profilé'), o('sphere', 'la sphère'), o('cube', 'le cube')], bonne: 'prof', melanger: false,
+      options: [o('prof', 'le corps profilé'), o('semi', 'le corps semi-profilé'), o('sphere', 'la sphère'), o('cube', 'le cube')], bonne: 'prof',
       indices: { semi: `Le corps semi-profilé (${CX} = 0,09) est bien placé, mais il y a encore plus petit.`, sphere: `La sphère a ${CX} = 0,47 : plus de dix fois le corps profilé.`, cube: `Le cube a le plus grand ${CX} (1,05).` },
       solution: `<p>Le corps profilé : ${CX} = 0,04, la forme d'une goutte d'eau couchée.</p>` }] }]);
   return carte;
@@ -162,7 +162,7 @@ function etape4(c_) {
       options: [o('ok', 'à la différence de pression entre le dessous et le dessus de l\'aile'), o('mot', 'à la poussée des moteurs'), o('fr', 'aux frottements de l\'air sur l\'aile')], bonne: 'ok',
       indices: { mot: 'Les moteurs font avancer l\'avion vers l\'avant, pas vers le haut.', fr: 'Les frottements de l\'air donnent la traînée, opposée au mouvement.' },
       solution: '<p>La pression plus forte sous l\'aile (air lent) que dessus (air rapide) pousse l\'aile vers le haut.</p>' }] },
-    { titre: 'La traînée', parties: [{ type: 'choix', q: 'L\'avion vole vers la droite. La traînée est dirigée :', melanger: false,
+    { titre: 'La traînée', parties: [{ type: 'choix', q: 'L\'avion vole vers la droite. La traînée est dirigée :',
       options: [o('g', 'vers la gauche'), o('d', 'vers la droite'), o('h', 'vers le haut'), o('b', 'vers le bas')], bonne: 'g',
       indices: { d: 'La traînée freine l\'avion : elle est opposée au mouvement.', h: 'Vers le haut, c\'est la portance.', b: 'Vers le bas, c\'est le poids.' },
       solution: '<p>La traînée est opposée au mouvement : vers la gauche.</p>' }] },

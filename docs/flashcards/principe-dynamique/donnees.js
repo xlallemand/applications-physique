@@ -84,7 +84,7 @@
     cours: [
       { cle: 'module_1_cours', nom: 'Cours (module 1)' },
       { cle: 'module_2a_cours', nom: 'Cours : forces à distance, forces de contact' },
-      { cle: 'module_2b_cours', nom: 'Cours : méthode du diagramme objet-action' },
+      { cle: 'module_2b_cours', nom: 'Cours : méthode du diagramme objet-interaction' },
       { cle: 'module_2c_cours', nom: 'Cours : force de l\'air' },
       { cle: 'module_2d_cours', nom: 'Cours : poids' },
       { cle: 'module_2e_cours', nom: 'Cours : réaction du support' },
@@ -136,17 +136,17 @@
         cartes: [
           { id: 'pfd-2a-distance', type: 'definition', competence: 'c1', statut: 'validee', faces: [
             { q: '<p>Qu\'est-ce qu\'une force à distance ? D\'où part sa flèche ?</p>',
-              r: '<p>Une force exercée par un objet qui <b>ne touche pas</b> le système.</p><p>Sa flèche part du <b>centre G</b> du système. Diagramme objet-action : trait en pointillés.</p>' }] },
+              r: '<p>Une force exercée par un objet qui <b>ne touche pas</b> le système.</p><p>Sa flèche part du <b>centre G</b> du système. Diagramme objet-interaction : trait en pointillés.</p>' }] },
           { id: 'pfd-2a-contact', type: 'definition', competence: 'c2', statut: 'validee', faces: [
             { q: '<p>Qu\'est-ce qu\'une force de contact ? D\'où part sa flèche ?</p>',
-              r: '<p>Une force exercée par un objet qui <b>touche</b> le système : support, fil, main, liquide… et <b>l\'air</b>, toujours.</p><p>Sa flèche part du <b>point de contact</b>. Diagramme objet-action : trait plein.</p>' }] },
+              r: '<p>Une force exercée par un objet qui <b>touche</b> le système : support, fil, main, liquide… et <b>l\'air</b>, toujours.</p><p>Sa flèche part du <b>point de contact</b>. Diagramme objet-interaction : trait plein.</p>' }] },
           { id: 'pfd-2a-trois', type: 'savoir', competence: 'c3', statut: 'validee', faces: [
             { q: '<p>Quelles sont les trois seules forces à distance ? Qui les exerce ?</p>',
               r: `<ul><li>Le <b>poids</b> ${V('P')} : la Terre (toujours).</li><li>La <b>force magnétique</b> ${V('F', 'mag')} : un aimant.</li><li>La <b>force électrique</b> ${V('F', 'élec')} : un objet électrisé (frotté, chargé + ou −).</li></ul>` }] },
         ] },
 
-      /* ---------- Module 2 · Méthode du diagramme objet-action (plus de carte : pfd-2b-diagramme supprimée) ---------- */
-      { id: 'm2b', module: 2, titre: 'Méthode du diagramme objet-action', apres: ['module_2b_cours'],
+      /* ---------- Module 2 · Méthode du diagramme objet-interaction (plus de carte : pfd-2b-diagramme supprimée) ---------- */
+      { id: 'm2b', module: 2, titre: 'Méthode du diagramme objet-interaction', apres: ['module_2b_cours'],
         competences: [],
         cartes: [] },
 

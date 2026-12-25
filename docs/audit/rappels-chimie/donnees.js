@@ -23,13 +23,15 @@ window.AUDIT = {
    "prop": "Accepter toute réponse égale à la valeur arrondie à 2 chiffres significatifs, en plus de la tolérance actuelle, dans les séries, le cours 3 et l'exercice 8. Dire dans la correction que l'on garde 2 chiffres significatifs, comme les données.",
    "ou": "modules/rc.js (justeNombre), séries 2 à 4, exercice 8, cours 3",
    "page": "modules/module_2_questions.html",
-   "commit": "6201966",
+   "commit": "62019660",
    "avant": "captures/01.jpg",
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
    "fait": "Réalisée. Une réponse égale à la valeur arrondie à 2 chiffres significatifs est acceptée dans les séries, le cours 3 et l'exercice 8.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-02",
@@ -41,12 +43,14 @@ window.AUDIT = {
    "prop": "Ajouter au cours 4 et à la fiche 4 un encadré « Solution commerciale concentrée » : blouse, lunettes, gants, hotte ; on met d'abord de l'eau dans la fiole, puis l'acide, puis on complète. Ajouter à la question une partie : « Que mets-tu d'abord dans la fiole ? ».",
    "ou": "module_4_cours.html, fiche_4.html, module_4_questions.html (commerciale)",
    "page": "modules/module_4_questions.html",
-   "commit": "3da9dea",
+   "commit": "3da9dea6",
    "avant": "captures/02.jpg",
    "apres": "captures/02-apres.jpg",
    "choix": "modifier",
    "commentaire": "Ne pas faire diluer de solutions commerciales. Uniquement des solutions suffisamment diluées pour que le protocole du cours ne soit pas dangereux.",
-   "fait": "Réalisée selon ta consigne : la question « Diluer une solution commerciale » devient « Diluer une solution du laboratoire », avec des solutions à 0,50 mol/L au plus (acide chlorhydrique, hydroxyde de sodium…). Plus aucune solution commerciale concentrée n'est à diluer, donc pas d'encadré de sécurité."
+   "fait": "Réalisée selon ta consigne : la question « Diluer une solution commerciale » devient « Diluer une solution du laboratoire », avec des solutions à 0,50 mol/L au plus (acide chlorhydrique, hydroxyde de sodium…). Plus aucune solution commerciale concentrée n'est à diluer, donc pas d'encadré de sécurité.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-03",
@@ -58,12 +62,14 @@ window.AUDIT = {
    "prop": "Retirer l'acide éthanoïque des deux questions « concentration → titre massique », et garder les cinq autres solutions.",
    "ou": "module_3_questions.html (cVersPourcent, cmVersPourcent)",
    "page": "modules/module_3_questions.html",
-   "commit": "db37d9b",
+   "commit": "db37d9bf",
    "avant": "captures/03.jpg",
    "apres": "captures/03-apres.jpg",
    "choix": "modifier",
    "commentaire": "Mettre en remarque à la validation que c a été arrondie  et que ce n'est pas exactement 100% mais 99,8%",
-   "fait": "Réalisée selon ta consigne : l'acide éthanoïque reste, et la correction ajoute la remarque « Ce n'est pas exactement 100 %, mais 99,8 % : la concentration a été arrondie »."
+   "fait": "Réalisée selon ta consigne : l'acide éthanoïque reste, et la correction ajoute la remarque « Ce n'est pas exactement 100 %, mais 99,8 % : la concentration a été arrondie ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-04",
@@ -75,12 +81,14 @@ window.AUDIT = {
    "prop": "Tirer les solutions sans remise, et ajouter trois ou quatre solutions : soude à 30 % (d = 1,33), éthanol à 70 %, acide phosphorique à 85 % (d = 1,69).",
    "ou": "module_3_questions.html (COMM, questions)",
    "page": "modules/module_3_questions.html",
-   "commit": "2b70364",
+   "commit": "2b70364d",
    "avant": "",
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Trois solutions ajoutées : hydroxyde de sodium à 30 %, éthanol à 70 %, acide phosphorique à 85 %."
+   "fait": "Réalisée. Trois solutions ajoutées : hydroxyde de sodium à 30 %, éthanol à 70 %, acide phosphorique à 85 %.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-05",
@@ -92,12 +100,12 @@ window.AUDIT = {
    "prop": "Faire défiler le tableau dans son cadre. Sur téléphone, laisser la carte à une taille lisible dans un cadre qui défile, comme sur la page du module 1.",
    "ou": "fiche_1.html, rc.css",
    "page": "modules/fiche_1.html",
-   "commit": "2e68103",
+   "commit": "2e681034 bfc6ea6b",
    "avant": "captures/05.jpg",
    "apres": "captures/05-apres.jpg",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Réalisée."
+   "choix": "modifier",
+   "commentaire": "Annuler la modification pour la carte. Conserver celle pour le tableau.",
+   "fait": "Retouche : la carte est de nouveau entière à l'écran, comme avant l'audit. Le tableau des formules reste dans son cadre et défile dedans."
   },
   {
    "id": "RC-06",
@@ -109,12 +117,14 @@ window.AUDIT = {
    "prop": "Déplacer la phrase du tableau 4 dans la correction. Mélanger les choix des questions sur le réactif limitant, et remettre « Oui / Non » dans l'ordre habituel.",
    "ou": "exercices.js (partiesEx1, exercice A), module_6_cours.html, carte.js",
    "page": "modules/module_7.html",
-   "commit": "3ed7b00",
+   "commit": "3ed7b00f",
    "avant": "captures/06.jpg",
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. En plus : pour un mélange stœchiométrique, le tableau accepte les deux réactifs comme limitants et le dit. Cette partie du code est commune avec « Avancement d'une réaction »."
+   "fait": "Réalisée. En plus : pour un mélange stœchiométrique, le tableau accepte les deux réactifs comme limitants et le dit. Cette partie du code est commune avec « Avancement d'une réaction ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-07",
@@ -126,12 +136,14 @@ window.AUDIT = {
    "prop": "Cours 5 et fiche 5 : 3,0 g dans 100 mL (c = 0,21 mol/L ; [Na<sup>+</sup>] = 0,42 mol/L), ainsi que la carte, qui reprend la valeur 2,1 mol/L. Séries : limiter les masses de sulfate de cuivre et la concentration du permanganate.",
    "ou": "module_5_cours.html, fiche_5.html, carte.js (cion), module_2 et 3_questions.html",
    "page": "modules/module_5_cours.html",
-   "commit": "2781cee",
+   "commit": "2781cee0",
    "avant": "captures/07.jpg",
    "apres": "captures/07-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée."
+   "fait": "Réalisée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-08",
@@ -143,12 +155,14 @@ window.AUDIT = {
    "prop": "Utiliser la fonction d'accord qui existe déjà dans l'application (de l'éthanol, de l'huile…), écrire « De l'ion au soluté » et retirer l'éthanol de la question sur la pesée.",
    "ou": "module_2_questions.html (densite, peser), module_5_questions.html (versSolute)",
    "page": "modules/module_2_questions.html",
-   "commit": "70a35b1",
+   "commit": "70a35b11",
    "avant": "captures/08.jpg",
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée."
+   "fait": "Réalisée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-09",
@@ -160,12 +174,14 @@ window.AUDIT = {
    "prop": "Passer la page d'exercices au moteur commun de la charte (<code>assets/exercices-feuille.js</code>), qui reprend à la question où l'élève s'est arrêté, et découper l'exercice 1 en cinq parties, une par réaction.",
    "ou": "module_7.html, exercices.js",
    "page": "modules/module_7.html",
-   "commit": "fb081ee 977b266",
+   "commit": "fb081eea 977b266c",
    "avant": "captures/09.jpg",
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Les résultats déjà enregistrés par les élèves sont conservés."
+   "fait": "Réalisée. Les résultats déjà enregistrés par les élèves sont conservés.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-10",
@@ -177,12 +193,14 @@ window.AUDIT = {
    "prop": "Dans deux questions de la série 2 (quantité de matière, masse à peser), donner seulement les masses molaires atomiques et ajouter une première partie : « Calcule M ». Le calcul s'affiche dans la correction.",
    "ou": "module_2_questions.html (nmM, peser)",
    "page": "modules/module_2_questions.html",
-   "commit": "80ed776",
+   "commit": "80ed776c",
    "avant": "captures/10.jpg",
    "apres": "captures/10-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée."
+   "fait": "Réalisée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-11",
@@ -194,12 +212,14 @@ window.AUDIT = {
    "prop": "Ajouter une phrase au cours 6 et à la fiche 6 : « Ici la transformation est totale : x<sub>f</sub> = x<sub>max</sub>. Si elle ne l'est pas, x<sub>f</sub> < x<sub>max</sub> : voir Transformations acide-base et Équilibre chimique. » Ajouter une question de vocabulaire à la série.",
    "ou": "module_6_cours.html, fiche_6.html, module_6_questions.html",
    "page": "modules/module_6_cours.html",
-   "commit": "42e7006",
+   "commit": "42e70065",
    "avant": "captures/11.jpg",
    "apres": "captures/11-apres.jpg",
    "choix": "modifier",
    "commentaire": "ajouter un lien vers le cours sur transformation totale",
-   "fait": "Réalisée, avec le lien demandé vers le cours « Transformation totale ou non totale » (application « Équilibre chimique et piles »), dans le cours 6 et dans la fiche 6. Question de vocabulaire ajoutée à la série."
+   "fait": "Réalisée, avec le lien demandé vers le cours « Transformation totale ou non totale » (application « Équilibre chimique et piles »), dans le cours 6 et dans la fiche 6. Question de vocabulaire ajoutée à la série.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-12",
@@ -211,12 +231,14 @@ window.AUDIT = {
    "prop": "Dans cette application, remplacer ces deux réactions par Fe + 2 H<sup>+</sup> → Fe<sup>2+</sup> + H<sub>2</sub> et Zn + 2 H<sup>+</sup> → Zn<sup>2+</sup> + H<sub>2</sub>. La banque partagée avec « Avancement d'une réaction » ne change pas.",
    "ou": "module_6_questions.html (reaction)",
    "page": "modules/module_6_questions.html",
-   "commit": "c0bb6b8",
+   "commit": "c0bb6b81",
    "avant": "captures/12.jpg",
    "apres": "captures/12-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée."
+   "fait": "Réalisée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-13",
@@ -228,12 +250,14 @@ window.AUDIT = {
    "prop": "Supprimer la parenthèse de la carte. Donner une fois l'équivalence dans la carte, le cours 2 et la fiche 2 : concentration molaire = concentration en quantité de matière, concentration massique = concentration en masse.",
    "ou": "carte.js (mcm, fiches c et cm), module_2_cours.html, fiche_2.html",
    "page": "modules/module_1_carte.html",
-   "commit": "8047e25",
+   "commit": "8047e257",
    "avant": "captures/13.jpg",
    "apres": "captures/13-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée."
+   "fait": "Réalisée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-14",
@@ -245,12 +269,14 @@ window.AUDIT = {
    "prop": "Cours 6 : tableau resserré sur téléphone (« Av. », « interm. ») pour voir les réactifs, flèches recalculées au défilement et tracées sous l'énoncé. Cours 4 et 5 : une méthode par ligne sous 640 px.",
    "ou": "module_6_cours.html (fleches), module_4_cours.html, module_5_cours.html, rc.css",
    "page": "modules/module_6_cours.html",
-   "commit": "f222d6f",
+   "commit": "f222d6ff",
    "avant": "captures/14.jpg",
    "apres": "captures/14-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Le tableau tient en entier à partir de 390 px de large ; à 360 px, il défile de 15 px dans son cadre."
+   "fait": "Réalisée. Le tableau tient en entier à partir de 390 px de large ; à 360 px, il défile de 15 px dans son cadre.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-15",
@@ -262,12 +288,14 @@ window.AUDIT = {
    "prop": "Porter les formules à 12 px au moins et leurs indices à 9 px au moins, en élargissant les pastilles. Placer les boutons de zoom au-dessus de la carte.",
    "ou": "carte.js (TP, pastille), rc.css",
    "page": "modules/module_1_carte.html",
-   "commit": "e569cb9",
+   "commit": "e569cb9c",
    "avant": "captures/15.jpg",
    "apres": "captures/15-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Formules à 12,6 px, indices à 9,5 px ; les étiquettes « dissolution » et « proportions stœchiométriques » restent à 10,6 px. Sous 1240 px de large, le panneau passe sous la carte."
+   "fait": "Réalisée. Formules à 12,6 px, indices à 9,5 px ; les étiquettes « dissolution » et « proportions stœchiométriques » restent à 10,6 px. Sous 1240 px de large, le panneau passe sous la carte.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-16",
@@ -279,12 +307,14 @@ window.AUDIT = {
    "prop": "Écrire les données avec leurs zéros, et donner dans le champ la même valeur arrondie que dans la correction.",
    "ou": "séries 3, 5 et 6, rc.js (affichage)",
    "page": "modules/module_5_questions.html",
-   "commit": "4974926 b180ab7",
+   "commit": "49749269 b180ab71",
    "avant": "captures/16.jpg",
    "apres": "captures/16-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée dans les séries, les cours, la carte et les exercices. Écart : dans les tableaux d'avancement (code commun avec « Avancement d'une réaction »), les nombres restent écrits « 1 » et non « 1,0 »."
+   "fait": "Réalisée dans les séries, les cours, la carte et les exercices. Écart : dans les tableaux d'avancement (code commun avec « Avancement d'une réaction »), les nombres restent écrits « 1 » et non « 1,0 ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-17",
@@ -296,12 +326,14 @@ window.AUDIT = {
    "prop": "Donner 0 point si une étape a été corrigée, avec le titre « Correction », et valider avec Entrée.",
    "ou": "exercices.js (complexe)",
    "page": "modules/module_7.html",
-   "commit": "f82d6af",
+   "commit": "f82d6af7",
    "avant": "captures/17.jpg",
    "apres": "captures/17-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée."
+   "fait": "Réalisée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-18",
@@ -313,12 +345,14 @@ window.AUDIT = {
    "prop": "Tirer sans remise, et ajouter une réaction qui forme 2 ou 3 moles de gaz pour une mole d'avancement (combustion du propane : 3 CO<sub>2</sub>).",
    "ou": "module_5_questions.html, module_6_questions.html",
    "page": "modules/module_6_questions.html",
-   "commit": "e0d7bf2",
+   "commit": "e0d7bf28",
    "avant": "",
    "apres": "captures/18-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée : sur 1 000 séries des modules 5 et 6, plus aucun doublon."
+   "fait": "Réalisée : sur 1 000 séries des modules 5 et 6, plus aucun doublon.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-19",
@@ -330,12 +364,14 @@ window.AUDIT = {
    "prop": "Découper ces corrections avec la mise en forme déjà utilisée ailleurs : relation, application numérique, résultat.",
    "ou": "module_4_cours.html, module_5_cours.html, séries 2, 5 et 6, exercices.js",
    "page": "modules/module_4_cours.html",
-   "commit": "0d1c565 13e04d2",
+   "commit": "0d1c565c 13e04d28",
    "avant": "captures/19.jpg",
    "apres": "captures/19-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée partout, pas seulement dans les corrections citées : les suites d'égalités sont coupées automatiquement. Les corrections sont donc plus longues à faire défiler. Au passage, des valeurs intermédiaires trop arrondies ont été corrigées."
+   "fait": "Réalisée partout, pas seulement dans les corrections citées : les suites d'égalités sont coupées automatiquement. Les corrections sont donc plus longues à faire défiler. Au passage, des valeurs intermédiaires trop arrondies ont été corrigées.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-20",
@@ -347,13 +383,15 @@ window.AUDIT = {
    "prop": "Passer l'outil de correction du dépôt, puis contrôler les pages affichées.",
    "ou": "toute l'application",
    "page": "modules/fiche_1.html",
-   "commit": "c635fd0",
+   "commit": "c635fd08",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Réalisée. Pas de capture : la différence ne se voit qu'aux retours à la ligne. Les espaces ont aussi été corrigées dans trois fichiers communs (dilution, tableau d'avancement, équilibrage).",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « « Afficher la réponse » donne trop de chiffres » (GE2-05). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « « Afficher la réponse » donne trop de chiffres » (GE2-05). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

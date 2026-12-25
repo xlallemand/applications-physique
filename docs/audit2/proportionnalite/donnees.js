@@ -28,9 +28,12 @@ window.AUDIT = {
    "prop": "« Un morceau d'aluminium ».",
    "ou": "module_4.html, ligne 215",
    "page": "modules/module_4.html",
-   "commit": "",
+   "commit": "61d6bbbe",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« Un morceau d'aluminium »."
   },
   {
    "id": "PN2-02",
@@ -42,13 +45,15 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "module 2, série « Construire un calcul » (questions où tu choisis la méthode)",
    "page": "modules/module_6.html",
-   "commit": "8cf35ab",
+   "commit": "8cf35ab6",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Une réponse affichée compte 0 point, même si l'élève change ensuite de méthode, comme l'annonce le barème.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

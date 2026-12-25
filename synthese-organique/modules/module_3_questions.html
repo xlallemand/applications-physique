@@ -23,10 +23,11 @@
    Série du module 3 : 10 questions (tirées au hasard).
    1. catégorie : substitution ou addition          2. catégorie : élimination ou addition
    3. catégorie : oxydoréduction ou acide-base      4. catégorie d'une étape de synthèse (groupes)
-   5. pourquoi protéger un groupe                   6. groupe à protéger dans une synthèse
+   5. groupe, chaîne carbonée ou polymérisation
+   6. protection : pourquoi, ou quel groupe (tirage au sort)
    7. ordre des étapes (protection, réaction, déprotection)
    8. utilisation atomique (calcul)                 9. monomère et motif
-   10. procédé le plus « vert »        11. groupe, chaîne carbonée ou polymérisation
+   10. procédé le plus « vert »
    ============================================================ */
 const { o, fq, fmt, cs, fr, demo, proche, hasard, GMOL, reaction: R, optionsCat } = SOR;
 const NB = '\u00a0';
@@ -144,7 +145,7 @@ SOR.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 3 · QUESTIONS', titre: 'Stratégies de synthèse',
   intro: '<p class="er-contexte">Catégories de réactions, protection d\'un groupe, synthèse multi-étapes, polymères et chimie verte. Les questions changent à chaque série.</p>',
-  questions: () => [cat1(), cat2(), cat3(), etape(), modification(), pourquoi(), quelGroupe(), ordre(), ua(), motif(), vert()],
+  questions: () => [cat1(), cat2(), cat3(), etape(), modification(), hasard([pourquoi, quelGroupe])(), ordre(), ua(), motif(), vert()],
   revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' },
   suite: { href: 'fiche_3.html', label: 'Fiche récapitulative →' },
 });
