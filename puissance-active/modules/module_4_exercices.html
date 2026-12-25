@@ -149,7 +149,7 @@ const C = {
   Pu: m => ({ q: `Calcule la puissance utile ${PU}.`, label: `${PU} =`, valeur: m.P * m.eta / 100, unite: 'W', rel: .01, indice: `${PU} = η × P, avec η = ${fmt(m.eta / 100, 2)}.`,
     diag: v => Math.abs(v - m.P * m.eta) < 1 ? `Le rendement ${m.eta} % s'écrit ${fmt(m.eta / 100, 2)} dans le calcul.` : null, solution: `${PU} = η × P = ${fmt(m.eta / 100, 2)} × ${fmt(m.P)} ≈ ${n3(m.P * m.eta / 100)} W` }),
   Pp: m => ({ q: `Calcule la puissance perdue ${PP}.`, label: `${PP} =`, valeur: m.P - m.P * m.eta / 100, unite: 'W', rel: .01, indice: `${PP} = P − ${PU}.`,
-    solution: `${PP} = P − ${PU} ≈ ${fmt(m.P)} − ${n3(m.P * m.eta / 100)} ≈ ${n3(m.P - m.P * m.eta / 100)} W` }),
+    solution: `${PP} = P − ${PU}<br>${PP} = ${fmt(m.P)} − ${fmt(m.P * m.eta / 100, 1)}<br>${PP} ≈ ${n3(m.P - m.P * m.eta / 100)} W` }),
   eta: m => ({ q: 'Calcule le rendement η (sous forme décimale, 2 chiffres significatifs).', label: 'η =', valeur: m.Pu / m.P, tol: .006, indice: `${PU} = η × P, donc η = ${PU} / P.`,
     diag: v => Math.abs(v - 100 * m.Pu / m.P) < 1 ? `Donne η sous forme décimale : par exemple 0,75 (et non 75).` : Math.abs(v - m.P / m.Pu) < .01 ? `Tu as calculé P / ${PU} : η = ${PU} / P (il est inférieur à 1).` : null,
     solution: `η = ${PU} / P = ${fmt(m.Pu)} / ${fmt(m.P)} ≈ ${fmt(m.Pu / m.P, 2)}` }),
