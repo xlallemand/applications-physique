@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une réponse bien arrondie est toujours acceptée. La correction est dans le moteur partagé avec « Transformations acide-base » : elle a été faite et poussée avec cette application, il n'y a pas de commit propre ici.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Une réponse bien arrondie est toujours acceptée. La correction est dans le moteur partagé avec « Transformations acide-base » : elle a été faite et poussée avec cette application, il n'y a pas de commit propre ici."
   },
   {
    "id": "FA-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les choix sont mélangés dans les exercices et les cours. L'ordre est gardé seulement pour les listes ordonnées (diagrammes, valeurs croissantes).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Les choix sont mélangés dans les exercices et les cours. L'ordre est gardé seulement pour les listes ordonnées (diagrammes, valeurs croissantes)."
   },
   {
    "id": "FA-03",
@@ -65,9 +61,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Chaque mauvais choix des exercices affiche une explication courte (33 ajoutées).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Chaque mauvais choix des exercices affiche une explication courte (33 ajoutées)."
   },
   {
    "id": "FA-04",
@@ -84,9 +78,7 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé propose « Reprendre à la question … » ; les questions déjà faites sont repliées avec leur correction.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Un exercice commencé propose « Reprendre à la question … » ; les questions déjà faites sont repliées avec leur correction."
   },
   {
    "id": "FA-05",
@@ -103,9 +95,7 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 1b, 3d, 4a, 4b : un calcul par ligne, divisions en fractions ; indicateurs en bandes colorées ; taux d'avancement en deux cartes.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Cours 1b, 3d, 4a, 4b : un calcul par ligne, divisions en fractions ; indicateurs en bandes colorées ; taux d'avancement en deux cartes."
   },
   {
    "id": "FA-06",
@@ -122,9 +112,7 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sur téléphone, le diagramme est dessiné à la largeur de l'écran : graduations de 14 px au lieu de 6, marges resserrées ; un nombre sur deux si l'axe est trop serré, quadrillage complet.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Sur téléphone, le diagramme est dessiné à la largeur de l'écran : graduations de 14 px au lieu de 6, marges resserrées ; un nombre sur deux si l'axe est trop serré, quadrillage complet."
   },
   {
    "id": "FA-07",
@@ -141,9 +129,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La dernière question ne reprend jamais l'énoncé de la première : 0 doublon sur 200 séries.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "La dernière question ne reprend jamais l'énoncé de la première : 0 doublon sur 200 séries."
   },
   {
    "id": "FA-08",
@@ -160,9 +146,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Mentions de la correction manuscrite retirées, « Déduis-en le pourcentage », pK<sub>a</sub> de HClO à 7,4 partout.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Mentions de la correction manuscrite retirées, « Déduis-en le pourcentage », pK<sub>a</sub> de HClO à 7,4 partout."
   },
   {
    "id": "FA-09",
@@ -180,9 +164,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées dans toute l'application, 0 manquante à l'affichage.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Des calculs écrits qui ne donnent pas le résultat affiché » (FA2-01) ; « Quotients de puissances de 10 écrits sans parenthèses » (FA2-02). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Des calculs écrits qui ne donnent pas le résultat affiché » (FA2-01) ; « Quotients de puissances de 10 écrits sans parenthèses » (FA2-02). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

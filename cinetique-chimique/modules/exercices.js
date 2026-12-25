@@ -1,6 +1,6 @@
 /* ============================================================
    Exercices du module 5 (application « Cinétique chimique ») : les exercices 1 à 28
-   de la feuille, regroupés par thème, même numérotation, et un exercice P (programme Python), guidés question par question avec la
+   de la feuille, même ordre, même numérotation, et un exercice P (programme Python), guidés question par question avec la
    correction du professeur (toujours disponible).
 
    Chaque exercice : { id, groupe, titre, desc, contexte (HTML), parties: [p] ou () => [p] } ;
@@ -36,14 +36,7 @@
   const sx = h => h.replace(/([A-Za-z)\]])(\d+)/g, '$1<sub>$2</sub>');
   // fabriques de parties
   const choix = (q, options, bonne, correction, opts) => Object.assign({ type: 'choix', q, options: options.map(x => o(x[0], x[1])), bonne, correction, colonne: options.some(x => sans(x[1]).length > 22) }, opts);
-  // réponse affichée dans la case : la valeur écrite dans la correction (la dernière à moins de 5 % de la valeur exacte)
-  const ecrite = (valeur, correction) => {
-    const t = String(correction || '').replace(/<sup>/g, '^').replace(/<[^>]+>|\u202f/g, '').replace(/\u00a0/g, ' ').replace(/−/g, '-');
-    const L = [...t.matchAll(/(\d{1,3}(?: \d{3})+|\d+)(,\d+)?(?: × 10\^(-?\d+))?/g)].map(m => ({ x: +(m[1].replace(/ /g, '') + (m[2] || '').replace(',', '.') + 'e' + (m[3] || 0)), t: m[3] ? null : (m[1] + (m[2] || '')) }));
-    const v = L.filter(a => valeur > 0 && Math.abs(a.x / valeur - 1) <= .05).pop();
-    return v ? { affiche: v.t || fmt(+v.x.toPrecision(3)) } : {};
-  };
-  const nombre = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, correction, signe: false, rel: .03, calc: true }, valeur !== +valeur.toPrecision(4) && { affiche: fmt(+valeur.toPrecision(3)) }, ecrite(valeur, correction), opts);   // réponse affichée : 3 chiffres significatifs au plus si le résultat ne tombe pas juste
+  const nombre = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, correction, signe: false, rel: .03, calc: true }, valeur !== +valeur.toPrecision(4) && { affiche: fmt(+valeur.toPrecision(3)) }, opts);   // réponse affichée : 3 chiffres significatifs au plus si le résultat ne tombe pas juste
   const lecture = (q, label, valeur, unite, tol, correction, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, correction, signe: false, rel: null, tol }, opts);
   const scient = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, correction, cs: 2, rel: .03, calc: true }, opts);
   const grille = (q, lignes, options, correction, opts) => Object.assign({ type: 'grille', q, lignes, options: options.map(x => o(x[0], x[1])), correction }, opts);
@@ -58,8 +51,7 @@
     const p = (p2[1] - p1[1]) / (p2[0] - p1[0]), L = 1e3;
     d.traits = (d.traits || []).concat([{ x1: p1[0] - L, y1: p1[1] - L * p, x2: p2[0] + L, y2: p2[1] + L * p, coul: COUL.tangente, ep: 1.5 }]);
     d.points = (d.points || []).concat([{ x: p1[0], y: p1[1], coul: COUL.tangente }, { x: p2[0], y: p2[1], coul: COUL.tangente }]);
-    d.textes = (d.textes || []).concat([{ x: p1[0], y: p1[1], t: noms[0], dx: d.dA ? d.dA[0] : 7, dy: d.dA ? d.dA[1] : -7 }, { x: p2[0], y: p2[1], t: noms[1], dx: 7, dy: -7 }]);
-    delete d.dA;   // décalage du premier point (A) seulement
+    d.textes = (d.textes || []).concat([{ x: p1[0], y: p1[1], t: noms[0], dx: 7, dy: -7 }, { x: p2[0], y: p2[1], t: noms[1], dx: 7, dy: -7 }]);
     return d;
   }
   const courbeEx = id => CCH.COURBES.find(c => c.id === id);
@@ -118,7 +110,7 @@
   const fig9 = () => G({ x: [0, 30, 5, 't (min)'], y: [0, 9, 2, 'σ (mS/cm)'], sous: [5, 4], courbes: [{ f: E9.s, coul: COUL.mesure }], aria: 'Conductivité : de 0 à 8,4 mS/cm en 30 min' });
   const fig9b = () => G({ x: [0, 30, 5, 't (min)'], y: [0, 20, 2, '[RCl] (mmol/L)'], sous: [5, 2], courbes: [{ f: t => 18 * (1 - E9.s(t) / E9.sInf), coul: COUL.R }], aria: 'Concentration en RCl : de 18 mmol/L vers 0' });
   const fig10 = () => G(tangente(tangente({ x: [0, 30, 10, 't (min)'], y: [0, 7, 2, '[I_2] (mmol/L)'], sous: [5, 4], courbes: [{ f: E10.f, coul: COUL.P }], aria: 'Concentration en diiode et deux tangentes, à 0 et à 10 min' }, E10.A, E10.B, ['A', 'B']), E10.C, E10.D, ['C', 'D']));
-  const fig11 = () => G(tangente(tangente({ x: [0, 60, 10, 't (min)'], y: [0, 25, 5, '[Fe^3+] (mmol/L)'], sous: [5, 5], courbes: [{ f: E11.f, coul: COUL.R }], aria: 'Concentration en ions fer(III) et deux tangentes, à 0 et à 30 min', dA: [13, 5] }, E11.A, E11.B, ['A', 'B']), E11.C, E11.D, ['C', 'D']));
+  const fig11 = () => G(tangente(tangente({ x: [0, 60, 10, 't (min)'], y: [0, 25, 5, '[Fe^3+] (mmol/L)'], sous: [5, 5], courbes: [{ f: E11.f, coul: COUL.R }], aria: 'Concentration en ions fer(III) et deux tangentes, à 0 et à 30 min' }, E11.A, E11.B, ['A', 'B']), E11.C, E11.D, ['C', 'D']));
   function fig12() {
     const c = E12.c, f = CCH.fonctionCourbe(c), p = CCH.deriveeCourbe(c)(5), y5 = f(5);
     E12.A = [0, Math.round(y5 - 5 * p)]; E12.B = [Math.round(-E12.A[1] / p * 10) / 10, 0]; E12.v = E12.A[1] / E12.B[0];

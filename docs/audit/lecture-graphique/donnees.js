@@ -26,9 +26,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Afficher la solution » remplace « Passer » et reste proposé aux étapes 2 et 3 : règle placée pour l'échelle, puis pour la grandeur, tableau rempli, un calcul par ligne, « Question suivante ». La question rapporte 0 point.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« Afficher la solution » remplace « Passer » et reste proposé aux étapes 2 et 3 : règle placée pour l'échelle, puis pour la grandeur, tableau rempli, un calcul par ligne, « Question suivante ». La question rapporte 0 point."
   },
   {
    "id": "LG-02",
@@ -45,9 +43,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Entraînement 1 : pic d'émission d'une DEL sur un axe de 400 à 700 nm. Entraînement 2 : eau chauffée, axe de 20 à 100 °C. Le tableau donne un écart, puis une étape 3 demande la valeur ; répondre l'écart seul a son propre message. Cours : une règle et un « À toi » (salle chauffée, axe de 12 à 22 °C) ; la règle est aussi dans « À retenir » et sur la fiche.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Entraînement 1 : pic d'émission d'une DEL sur un axe de 400 à 700 nm. Entraînement 2 : eau chauffée, axe de 20 à 100 °C. Le tableau donne un écart, puis une étape 3 demande la valeur ; répondre l'écart seul a son propre message. Cours : une règle et un « À toi » (salle chauffée, axe de 12 à 22 °C) ; la règle est aussi dans « À retenir » et sur la fiche."
   },
   {
    "id": "LG-03",
@@ -80,9 +76,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Période, amplitude, décalage et point à lire sont tirés dans une plage propre à chaque situation, et l'ordre est mélangé à chaque partie. Il n'y a donc plus de difficulté progressive à l'intérieur d'un entraînement.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Période, amplitude, décalage et point à lire sont tirés dans une plage propre à chaque situation, et l'ordre est mélangé à chaque partie. Il n'y a donc plus de difficulté progressive à l'intérieur d'un entraînement."
   },
   {
    "id": "LG-05",
@@ -99,9 +93,7 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Deux lignes de calcul avec de vraies fractions, et insécables corrigées.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Deux lignes de calcul avec de vraies fractions, et insécables corrigées."
   }
  ],
  "phase": "resultat"

@@ -27,9 +27,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Énoncé complété : « Un alcane à chaîne ouverte a pour formule brute… ».",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "NO2-02",
@@ -47,9 +45,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "L'effacement en cours est ignoré s'il est déjà fait ou si le dessin a changé. Double appui essayé dans la page : un seul message.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ],
  "phase": "resultat"

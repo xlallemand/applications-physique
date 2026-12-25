@@ -3,232 +3,229 @@ window.SUIVI = {
  "serie": "audit2",
  "titre": "Suivi du second audit",
  "branche": "TSpe",
- "maj": "25/12/2026",
+ "maj": "24/12/2026",
  "lot": 3,
  "apps": [
   {
    "dossier": "commun",
    "titre": "Points communs à plusieurs applications",
    "groupe": "Points communs",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "GE2",
    "depart": "a035fee",
-   "note": "Encore 10 à valider"
+   "note": "Hautes et moyennes appliquées (5) ; 9 basses sans choix"
   },
   {
    "dossier": "lois-newton",
    "titre": "Forces et mouvement : lois de Newton",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "LN2",
-   "note": "Tout est validé",
+   "note": "4 appliquées, à vérifier",
    "depart": "c083779"
   },
   {
    "dossier": "champ-uniforme",
    "titre": "Mouvement dans un champ uniforme",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "CU2",
    "depart": "0846f70",
-   "note": "Encore 2 à valider"
+   "note": "6 appliquées, à vérifier ; 2 basses à choisir"
   },
   {
    "dossier": "energie-travail",
    "titre": "Énergie et travail",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "ET2",
    "depart": "0846f70",
-   "note": "Encore 1 à valider"
+   "note": "4 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "satellites-planetes",
    "titre": "Mouvement des satellites et des planètes",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "SP2",
    "depart": "a035fee",
-   "note": "Tout est validé"
+   "note": "2 appliquées, à vérifier"
   },
   {
    "dossier": "rappels-chimie",
    "titre": "Rappels de chimie",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "RC2",
-   "note": "Encore 1 à valider",
-   "depart": "a035fee"
+   "note": "1 à choisir"
   },
   {
    "dossier": "nomenclature",
    "titre": "Nomenclature",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "NO2",
-   "note": "Tout est validé",
+   "note": "2 appliquées, à vérifier",
    "depart": "c083779"
   },
   {
    "dossier": "analyse-physique",
    "titre": "Méthodes physiques d'analyse",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "AP2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "3 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "transformations-acide-base",
    "titre": "Transformations acide-base",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "AB2",
-   "note": "Encore 1 à valider",
+   "note": "4 appliquées, à vérifier ; 1 basse à choisir",
    "depart": "0846f70"
   },
   {
    "dossier": "cinematique",
    "titre": "Cinématique",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "CI2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "3 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "titrages",
    "titre": "Titrages",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "TI2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "3 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "force-acides-bases",
    "titre": "Force des acides et des bases",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "FA2",
    "depart": "a035fee",
-   "note": "Tout est validé"
+   "note": "5 appliquées, à vérifier"
   },
   {
    "dossier": "ondes-doppler",
    "titre": "Ondes sonores et effet Doppler",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "OD2",
    "depart": "a035fee",
-   "note": "Tout est validé"
+   "note": "5 appliquées, à vérifier"
   },
   {
    "dossier": "diffraction-interferences",
    "titre": "Diffraction et interférences",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "DI2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "4 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "circuit-rc",
    "titre": "Circuit RC",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "RCC2",
    "depart": "a035fee",
-   "note": "Tout est validé"
+   "note": "5 appliquées, à vérifier"
   },
   {
    "dossier": "cinetique-chimique",
    "titre": "Cinétique chimique",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "CC2",
    "depart": "a035fee",
-   "note": "Encore 2 à valider"
+   "note": "2 appliquées, à vérifier ; 2 basses à choisir"
   },
   {
    "dossier": "transformations-nucleaires",
    "titre": "Transformations nucléaires",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "TN2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "6 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "thermodynamique",
    "titre": "Thermodynamique",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "TH2",
    "depart": "a035fee",
-   "note": "Encore 3 à valider"
+   "note": "5 appliquées, à vérifier ; 3 basses à choisir"
   },
   {
    "dossier": "equilibre-piles",
    "titre": "Équilibre chimique et piles",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "EP2",
-   "note": "Encore 4 à valider",
-   "depart": "a035fee"
+   "note": "1 appliquée, à vérifier ; 4 basses à choisir"
   },
   {
    "dossier": "lunette-astronomique",
    "titre": "Lunette astronomique",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "LA2",
    "depart": "a035fee",
-   "note": "Tout est validé"
+   "note": "3 appliquées, à vérifier"
   },
   {
    "dossier": "mecanique-fluides",
    "titre": "Mouvements d'un fluide",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "MF2",
    "depart": "0846f70",
-   "note": "Tout est validé"
+   "note": "3 appliquées, à vérifier"
   },
   {
    "dossier": "synthese-organique",
    "titre": "Synthèse organique",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "SO2",
-   "note": "Encore 1 à valider",
-   "depart": "a035fee"
+   "note": "1 appliquée, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "photons",
    "titre": "Photons et effet photoélectrique",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "PH2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "5 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "electrolyse",
    "titre": "Électrolyse",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "EL2",
    "depart": "0846f70",
-   "note": "Encore 1 à valider"
+   "note": "7 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "lewis",
    "titre": "Schémas de Lewis",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "LE2",
-   "note": "Tout est validé",
+   "note": "2 appliquées, à vérifier",
    "depart": "681d0ce"
   },
   {
@@ -244,37 +241,36 @@ window.SUIVI = {
    "dossier": "dissolution",
    "titre": "Dissolution d'un solide ionique",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "DS2",
-   "note": "Tout est validé",
+   "note": "2 appliquées, à vérifier",
    "depart": "681d0ce"
   },
   {
    "dossier": "titrage-ph",
    "titre": "TP : titrage pH-métrique du Destop",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "TP2",
-   "note": "Encore 1 à valider",
-   "depart": "a035fee"
+   "note": "1 à choisir"
   },
   {
    "dossier": "titrage-conductimetrique",
    "titre": "Titrage conductimétrique",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "TC2",
-   "note": "Tout est validé",
+   "note": "1 appliquée, à vérifier",
    "depart": "681d0ce"
   },
   {
    "dossier": "bilan-forces",
    "titre": "Bilan des forces",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "BF2",
    "depart": "a035fee",
-   "note": "Encore 2 à valider"
+   "note": "2 appliquées, à vérifier ; 2 basses à choisir"
   },
   {
    "dossier": "travail-force",
@@ -325,36 +321,36 @@ window.SUIVI = {
    "dossier": "diagramme-segre",
    "titre": "Diagramme de Segré",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "SG2",
-   "note": "Tout est validé",
+   "note": "1 appliquée, à vérifier",
    "depart": "681d0ce"
   },
   {
    "dossier": "decroissance-radioactive",
    "titre": "Désintégration radioactive",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "DR2",
-   "note": "Tout est validé",
+   "note": "1 appliquée, à vérifier",
    "depart": "681d0ce"
   },
   {
    "dossier": "gaz-parfait",
    "titre": "Gaz parfait : PV = nRT",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "GP2",
-   "note": "Tout est validé",
+   "note": "1 appliquée, à vérifier",
    "depart": "681d0ce"
   },
   {
    "dossier": "oxydoreduction-spe",
    "titre": "Oxydoréduction",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "OX2",
-   "note": "Tout est validé",
+   "note": "1 appliquée, à vérifier",
    "depart": "681d0ce"
   },
   {
@@ -388,72 +384,70 @@ window.SUIVI = {
    "dossier": "chromatographie",
    "titre": "Chromatographie sur couche mince",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "CM2",
-   "note": "Tout est validé",
+   "note": "2 appliquées, à vérifier",
    "depart": "c083779"
   },
   {
    "dossier": "energie-puissance",
    "titre": "Chapitre 1 : Énergie et puissance",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "PU2",
    "depart": "a035fee",
-   "note": "Encore 2 à valider"
+   "note": "2 appliquées, à vérifier ; 2 basses à choisir"
   },
   {
    "dossier": "piles-accumulateurs",
    "titre": "Chapitre 2 : Piles et accumulateurs",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "PA2",
-   "note": "Tout est validé",
+   "note": "1 appliquée, à vérifier",
    "depart": "c083779"
   },
   {
    "dossier": "puissance-active",
    "titre": "Chapitre 3 : Puissances active et apparente",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "PT2",
-   "note": "Encore 1 à valider",
-   "depart": "a035fee"
+   "note": "1 à choisir"
   },
   {
    "dossier": "transport-electricite",
    "titre": "Chapitre 4 : Transport et distribution de l'électricité",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "choix",
    "prefixe": "TE2",
-   "note": "Tout est validé"
+   "note": "1 appliquée, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "transferts-thermiques",
    "titre": "Chapitre 5 : Flux et transferts thermiques",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "TR2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "3 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "principe-dynamique",
    "titre": "Chapitre 6 : Principe fondamental de la dynamique",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "PD2",
    "depart": "a035fee",
-   "note": "Tout est validé"
+   "note": "4 appliquées, à vérifier"
   },
   {
    "dossier": "energie-cinetique",
    "titre": "Chapitre 7 : Théorème de l'énergie cinétique",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "EC2",
-   "note": "Encore 1 à valider",
-   "depart": "a035fee"
+   "note": "1 à choisir"
   },
   {
    "dossier": "mouvements-rotation",
@@ -468,28 +462,28 @@ window.SUIVI = {
    "dossier": "statique-fluides",
    "titre": "Chapitre 9 : Statique des fluides",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "FL2",
    "depart": "a035fee",
-   "note": "Tout est validé"
+   "note": "2 appliquées, à vérifier"
   },
   {
    "dossier": "energie-lumiere",
    "titre": "Chapitre 10 : Énergie transportée par la lumière",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "LU2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "4 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "changements-etat",
    "titre": "Chapitre 11 : Changements d'état et transferts thermiques",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "CE2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "1 appliquée, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "radioactivite",
@@ -498,16 +492,16 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "RA2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "5 appliquées, à vérifier"
   },
   {
    "dossier": "energie-nucleaire",
    "titre": "Chapitre 13 : Énergie nucléaire",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "NU2",
    "depart": "a035fee",
-   "note": "Encore 2 à valider"
+   "note": "3 appliquées, à vérifier ; 2 basses à choisir"
   },
   {
    "dossier": "rappels-1ere-sti2d",
@@ -531,46 +525,45 @@ window.SUIVI = {
    "dossier": "oxydoreduction-STI2D",
    "titre": "Chapitre 15 : Oxydoréduction (piles et accumulateurs)",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "OR2",
-   "note": "Encore 1 à valider",
+   "note": "1 appliquée, à vérifier ; 1 basse à choisir",
    "depart": "c083779"
   },
   {
    "dossier": "acides-bases",
    "titre": "Chapitre 16 : Acides et bases",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "AC2",
-   "note": "Encore 1 à valider",
-   "depart": "a035fee"
+   "note": "1 à choisir"
   },
   {
    "dossier": "spectre-signal",
    "titre": "Chapitre 17 : Spectre d'un signal périodique",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "SS2",
    "depart": "a035fee",
-   "note": "Tout est validé"
+   "note": "3 appliquées, à vérifier"
   },
   {
    "dossier": "ondes-sonores",
    "titre": "Chapitre 18 : Ondes sonores",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "SN2",
    "depart": "0846f70",
-   "note": "Encore 1 à valider"
+   "note": "5 appliquées, à vérifier ; 1 basse à choisir"
   },
   {
    "dossier": "ondes-electromagnetiques",
    "titre": "Chapitre 19 : Ondes électromagnétiques",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "EM2",
    "depart": "a035fee",
-   "note": "Tout est validé"
+   "note": "3 appliquées, à vérifier"
   },
   {
    "dossier": "atome-ions",
@@ -594,9 +587,9 @@ window.SUIVI = {
    "dossier": "calcul-numerique",
    "titre": "Calcul numérique",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "CN2",
-   "note": "Tout est validé",
+   "note": "9 appliquées, à vérifier",
    "depart": "681d0ce"
   },
   {
@@ -630,27 +623,27 @@ window.SUIVI = {
    "dossier": "equations-college",
    "titre": "Équations du 1er degré",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "EG2",
-   "note": "Tout est validé",
+   "note": "3 appliquées, à vérifier",
    "depart": "681d0ce"
   },
   {
    "dossier": "equations-en-physique",
    "titre": "Équations en physique",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "EQ2",
-   "note": "Tout est validé",
+   "note": "2 appliquées, à vérifier",
    "depart": "c083779"
   },
   {
    "dossier": "equations-physique-mobile",
    "titre": "Équations en physique (smartphone)",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "EPM2",
-   "note": "Tout est validé",
+   "note": "6 appliquées, à vérifier",
    "depart": "681d0ce"
   },
   {
@@ -666,9 +659,9 @@ window.SUIVI = {
    "dossier": "fractions-college",
    "titre": "Fractions",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "FR2",
-   "note": "Tout est validé",
+   "note": "5 appliquées, à vérifier",
    "depart": "681d0ce"
   },
   {
@@ -693,10 +686,9 @@ window.SUIVI = {
    "dossier": "nomenclature-1re",
    "titre": "Nomenclature (Structure des entités organiques)",
    "groupe": "Autres applications",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "NP2",
-   "note": "Encore 1 à valider",
-   "depart": "a035fee"
+   "note": "1 à choisir"
   },
   {
    "dossier": "periode-frequence",
@@ -711,9 +703,9 @@ window.SUIVI = {
    "dossier": "proportionnalite",
    "titre": "Proportionnalité",
    "groupe": "Autres applications",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "PN2",
-   "note": "Encore 1 à valider",
+   "note": "1 appliquée, à vérifier ; 1 basse à choisir",
    "depart": "681d0ce"
   },
   {
@@ -729,9 +721,9 @@ window.SUIVI = {
    "dossier": "refraction",
    "titre": "Réfraction et loi de Snell-Descartes",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "RF2",
-   "note": "Tout est validé",
+   "note": "1 appliquée, à vérifier",
    "depart": "681d0ce"
   },
   {
@@ -747,9 +739,9 @@ window.SUIVI = {
    "dossier": "incertitudes",
    "titre": "Incertitudes de mesure",
    "groupe": "Autres applications",
-   "etape": "a-verifier",
+   "etape": "choix",
    "prefixe": "IN2",
-   "note": "Encore 1 à valider",
+   "note": "3 appliquées, à vérifier ; 1 basse à choisir",
    "depart": "c083779"
   },
   {
@@ -765,10 +757,10 @@ window.SUIVI = {
    "dossier": "incertitudes-1re",
    "titre": "Incertitudes de mesure (1re spé)",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "IP2",
    "depart": "0846f70",
-   "note": "Tout est validé"
+   "note": "2 appliquées, à vérifier"
   },
   {
    "dossier": "incertitudes-2de",

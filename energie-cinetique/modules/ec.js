@@ -915,7 +915,7 @@
       return `<div class="ec-sch ec-sch-h" ${role} aria-label="${aria}">
         <div class="ec-sch-haut"><div class="ec-sch-col"><p class="ec-sch-pt">A : départ</p>${ligneDonnee('m', vals.m)}${ligneDonnee('v<sub>A</sub>', vals.vA)}</div>
           <div class="ec-sch-col"><p class="ec-sch-pt">B : arrivée</p>${ligneDonnee('v<sub>B</sub>', vals.vB)}</div></div>
-        <svg viewBox="0 0 360 160" class="ec-sc" aria-hidden="true">${g}</svg>
+        <svg viewBox="0 0 360 148" class="ec-sc" aria-hidden="true">${g}</svg>
         <div class="ec-sch-bas">${ligneDonnee(d, vals.d)}${autres}</div></div>`;
     }
     if (o.sens === 'pente') {

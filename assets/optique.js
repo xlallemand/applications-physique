@@ -294,8 +294,7 @@
         premier = false;
         if (mode) { ts.setAttribute('class', 'opt-' + mode); ts.setAttribute('baseline-shift', mode === 'sub' ? '-25%' : '40%'); ts.setAttribute('font-size', '72%'); }
         if (gras) ts.setAttribute('font-weight', '800');
-        // « = » entre deux espaces insécables, même quand l'indice coupe la ligne en morceaux
-        ts.textContent = m.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/ ?= ?/g, '\u00a0=\u00a0');
+        ts.textContent = m.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
         // après un indice, l'espace qui suit reprend la ligne de base
       });
     });

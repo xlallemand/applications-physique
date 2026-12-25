@@ -27,9 +27,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "La séance prend les 5 compétences vues le moins récemment : les autres viennent aux séances suivantes.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "EG2-02",
@@ -47,9 +45,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "La séance proposée se refait dès qu'une compétence change. Une fois la séance commencée, le changement vaut pour la suivante ; le texte des réglages le dit dans les deux cas.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "EG2-03",
@@ -67,9 +63,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "L'adresse suit la fiche ouverte : le lien marche à chaque fois.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ],
  "phase": "resultat"

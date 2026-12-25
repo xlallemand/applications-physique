@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'hélium 2 n'apparaît plus, ni ici ni dans « Transformations nucléaires ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "L'hélium 2 n'apparaît plus, ni ici ni dans « Transformations nucléaires »."
   },
   {
    "id": "SG-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le béryllium 7 n'apparaît plus. Les réglages précisent que quelques noyaux orange (fer 55, vanadium 49, iode 125…) se transforment par capture électronique, hors programme.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Le béryllium 7 n'apparaît plus. Les réglages précisent que quelques noyaux orange (fer 55, vanadium 49, iode 125…) se transforment par capture électronique, hors programme."
   },
   {
    "id": "SG-03",
@@ -65,9 +61,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Défi 1 : après avoir touché le carbone 14, l'élève répond « stable » ou « radioactif ». Défi 3 : après la désintégration, il choisit où va le noyau fils parmi trois réponses. Le défi est coché seulement si la réponse est juste ; une réponse fausse est barrée et expliquée.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Défi 1 : après avoir touché le carbone 14, l'élève répond « stable » ou « radioactif ». Défi 3 : après la désintégration, il choisit où va le noyau fils parmi trois réponses. Le défi est coché seulement si la réponse est juste ; une réponse fausse est barrée et expliquée."
   },
   {
    "id": "SG-04",
@@ -84,9 +78,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La légende est sous le diagramme avec tous les onglets. La case grise « type à trouver » s'y ajoute seulement dans ce mode. Sur les petits téléphones, la page est un peu plus haute (elle défile) pour que le bouton « Désintégrer » reste entier.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "La légende est sous le diagramme avec tous les onglets. La case grise « type à trouver » s'y ajoute seulement dans ce mode. Sur les petits téléphones, la page est un peu plus haute (elle défile) pour que le bouton « Désintégrer » reste entier."
   },
   {
    "id": "SG-05",
@@ -103,9 +95,7 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réponses des défis 3, 7 et 8 mélangées à chaque ouverture. Les espaces insécables autour de « = » et « / », absentes à cause d'un défaut du code, sont rétablies.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Réponses des défis 3, 7 et 8 mélangées à chaque ouverture. Les espaces insécables autour de « = » et « / », absentes à cause d'un défaut du code, sont rétablies."
   }
  ],
  "phase": "resultat"

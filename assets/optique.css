@@ -19,7 +19,6 @@
 .opt-milieu-nom { fill: var(--ink-2); font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .opt-texte { fill: var(--ink); font-size: 14px; font-weight: 700; }
 .opt-sub, .opt-sup { font-size: 72%; }
-@media (max-width: 480px) { .opt-sub, .opt-sup { font-size: 82%; } }   /* téléphone : indices encore lisibles (au moins 7 px) */
 
 /* surface de séparation, normale, angle droit, arcs */
 .opt-surface { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; fill: none; }

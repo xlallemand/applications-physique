@@ -280,7 +280,7 @@
   function choixRelation(o, opts) {
     const A = o.especes[o.depart.k], B = o.especes[o.cible.k];
     const a = A.coef, b = B.coef;
-    const rel = (x, y) => `${frac(nDe(A.f), x)} = ${frac(nDe(B.f), y)}`;
+    const rel = (x, y) => `${frac(nDe(A.f), x)} = ${frac(nDe(B.f), y)}`;
     const cands = [{ id: 'ok', x: a, y: b }, { id: 'inv', x: b, y: a }, { id: 'egal', x: 1, y: 1 }];
     if (a === b) cands.push({ id: 'double', x: 1, y: 2 }, { id: 'demi', x: 2, y: 1 });
     // pas deux fois la même relation (ex. : a = b rend « inversée » identique à la bonne)
@@ -291,7 +291,7 @@
       vus.add(cle);
       options.push({ id: c.id, label: rel(c.x, c.y) });
     });
-    const conclusion = b === a ? `${nDe(B.f)} = ${nDe(A.f)}` : `${nDe(B.f)} = ${b === 1 ? '' : b + ' × '}${nDe(A.f)}${a === 1 ? '' : ' / ' + a}`;
+    const conclusion = b === a ? `${nDe(B.f)} = ${nDe(A.f)}` : `${nDe(B.f)} = ${b === 1 ? '' : b + ' × '}${nDe(A.f)}${a === 1 ? '' : ' / ' + a}`;
     return Object.assign({
       type: 'choix', colonne: true, melanger: true,
       q: `Quelle relation stœchiométrique relie ${nDe(A.f)} et ${nDe(B.f)} ?`,

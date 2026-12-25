@@ -42,7 +42,7 @@
   <section class="er-card">
     <h3 class="cours-titre">Deux erreurs à éviter</h3>
     <div class="som-fiche-figs deux">
-      <div><div id="figCourt"></div><p><b>Trop court</b> : entre deux intersections consécutives avec l'axe des abscisses, il n'y a qu'une demi-période. Le signal monte au début et descend à la fin : les deux points ne se correspondent pas.</p></div>
+      <div><div id="figCourt"></div><p><b>Trop court</b> : la valeur est la même aux deux bouts, mais le signal monte au début et descend à la fin.</p></div>
       <div><div id="figLong"></div><p><b>Trop long</b> : ce morceau contient deux motifs. Sa durée est 2T, pas T.</p></div>
     </div>
   </section>
@@ -66,7 +66,7 @@ const sinus = { axeX: X.axe(12, 2), axeY: X.AY, signal: { forme: 'sinus', period
 $('figPer').innerHTML = PF.figureSignal(clarinette);
 $('figNon').innerHTML = PF.figureSignal({ axeX: X.axe(10, 1), axeY: X.AY, f: X.bruit(11) });
 $('figMotif').innerHTML = PF.figureMotif(clarinette, 3, 5.9, 'T');
-$('figCourt').innerHTML = PF.figureMotif(sinus, 1, 3);
+$('figCourt').innerHTML = PF.figureMotif(sinus, 1.4, 2.6);
 $('figLong').innerHTML = PF.figureMotif(sinus, 1.4, 9.4);
 </script>
 </body>

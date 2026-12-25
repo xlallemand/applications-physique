@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Angle d'incidence limité à 38° du verre vers l'air et à 45° de l'eau vers l'air. 1 500 questions tirées et dessinées sans erreur.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Angle d'incidence limité à 38° du verre vers l'air et à 45° de l'eau vers l'air. 1 500 questions tirées et dessinées sans erreur."
   },
   {
    "id": "RF-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Chaque milieu a sa forme : « de l'air », « de l'eau », « du verre », « du plexiglas », « du milieu inconnu ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Chaque milieu a sa forme : « de l'air », « de l'eau », « du verre », « du plexiglas », « du milieu inconnu »."
   },
   {
    "id": "RF-03",
@@ -65,9 +61,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Quand les sept cases ne tiennent pas, le second membre passe à la ligne après la case du signe =.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Quand les sept cases ne tiennent pas, le second membre passe à la ligne après la case du signe =."
   },
   {
    "id": "RF-04",
@@ -84,9 +78,7 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Encart facultatif dans le parcours 2, sous la situation du prisme (sortie du verre vers l'air) : avec 50°, sin(i₂) ≈ 1,15, donc pas de rayon réfracté.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Encart facultatif dans le parcours 2, sous la situation du prisme (sortie du verre vers l'air) : avec 50°, sin(i₂) ≈ 1,15, donc pas de rayon réfracté."
   },
   {
    "id": "RF-05",
@@ -103,9 +95,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "133 espaces insécables ajoutées. Il reste quatre textes de figures signalés par l'outil, sans effet : le texte d'un schéma ne passe jamais à la ligne.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "133 espaces insécables ajoutées. Il reste quatre textes de figures signalés par l'outil, sans effet : le texte d'un schéma ne passe jamais à la ligne."
   }
  ],
  "phase": "resultat"

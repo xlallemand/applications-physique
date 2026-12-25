@@ -1,7 +1,7 @@
 // Suivi des audits : seule source de l'avancement (étapes : docs/audit/METHODE.md). Modifier avec docs/outils/audit/suivi.py
 window.SUIVI = {
  "branche": "TSpe",
- "maj": "25/12/2026",
+ "maj": "23/12/2026",
  "lot": 3,
  "apps": [
   {
@@ -47,304 +47,304 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "RC",
    "depart": "cd4c069",
-   "note": "Encore 1 à valider"
+   "note": "20 modifications réalisées, dont 3 selon les consignes"
   },
   {
    "dossier": "nomenclature",
    "titre": "Nomenclature",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "NO",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "Exercice 8 : les 8 isomères de C4H11N puis 6 isomères de C4H8O2, comme sur la feuille"
   },
   {
    "dossier": "analyse-physique",
    "titre": "Méthodes physiques d'analyse",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "AP",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "16 modifications faites"
   },
   {
    "dossier": "transformations-acide-base",
    "titre": "Transformations acide-base",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "AB",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "15 modifications"
   },
   {
    "dossier": "cinematique",
    "titre": "Cinématique",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "CI",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "12 modifications"
   },
   {
    "dossier": "titrages",
    "titre": "Titrages",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "TI",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "10 modifications"
   },
   {
    "dossier": "force-acides-bases",
    "titre": "Force des acides et des bases",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "FA",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "9 modifications"
   },
   {
    "dossier": "ondes-doppler",
    "titre": "Ondes sonores et effet Doppler",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "OD",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "7 modifications"
   },
   {
    "dossier": "diffraction-interferences",
    "titre": "Diffraction et interférences",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "DI",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "8 modifications"
   },
   {
    "dossier": "circuit-rc",
    "titre": "Circuit RC",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "RCC",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "10 modifications"
   },
   {
    "dossier": "cinetique-chimique",
    "titre": "Cinétique chimique",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "CC",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "9 modifications"
   },
   {
    "dossier": "transformations-nucleaires",
    "titre": "Transformations nucléaires",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "TN",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "9 modifications"
   },
   {
    "dossier": "thermodynamique",
    "titre": "Thermodynamique",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "TH",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "9 modifications"
   },
   {
    "dossier": "equilibre-piles",
    "titre": "Équilibre chimique et piles",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "EP",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "9 modifications"
   },
   {
    "dossier": "lunette-astronomique",
    "titre": "Lunette astronomique",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "LA",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "6 modifications"
   },
   {
    "dossier": "mecanique-fluides",
    "titre": "Mouvements d'un fluide",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "MF",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "7 modifications"
   },
   {
    "dossier": "synthese-organique",
    "titre": "Synthèse organique",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "SO",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "10 modifications"
   },
   {
    "dossier": "photons",
    "titre": "Photons et effet photoélectrique",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "PH",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "8 modifications"
   },
   {
    "dossier": "electrolyse",
    "titre": "Électrolyse",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "EL",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "10 modifications"
   },
   {
    "dossier": "lewis",
    "titre": "Schémas de Lewis",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "LE",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "3 modifications"
   },
   {
    "dossier": "equilibrer-reactions",
    "titre": "Équilibrer une réaction",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "ER",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "2 modifications"
   },
   {
    "dossier": "dissolution",
    "titre": "Dissolution d'un solide ionique",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "DS",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "4 modifications"
   },
   {
    "dossier": "titrage-ph",
    "titre": "TP : titrage pH-métrique du Destop",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "TP",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "5 modifications"
   },
   {
    "dossier": "titrage-conductimetrique",
    "titre": "Titrage conductimétrique",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "TC",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "2 modifications"
   },
   {
    "dossier": "bilan-forces",
    "titre": "Bilan des forces",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "BF",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "5 modifications"
   },
   {
    "dossier": "travail-force",
    "titre": "Travail d'une force",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "TF",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "3 modifications"
   },
   {
    "dossier": "double-periodicite",
    "titre": "Double périodicité d'une onde",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "DP",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "3 modifications"
   },
   {
    "dossier": "audiogramme",
    "titre": "Passer un audiogramme",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "AU",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "2 modifications"
   },
   {
    "dossier": "oscilloscope",
    "titre": "Oscilloscope",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "OS",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "3 modifications"
   },
   {
    "dossier": "montage-electrique",
    "titre": "Réaliser un montage électrique",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "ME",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "3 propositions appliquées ; fils au doigt non testés"
   },
   {
    "dossier": "diagramme-segre",
    "titre": "Diagramme de Segré",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "SG",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "5 propositions appliquées ; défi 6 non refait"
   },
   {
    "dossier": "decroissance-radioactive",
    "titre": "Désintégration radioactive",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "DR",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "4 propositions appliquées, défi 6 réparé"
   },
   {
    "dossier": "gaz-parfait",
    "titre": "Gaz parfait : PV = nRT",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "GP",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "4 propositions appliquées"
   },
   {
    "dossier": "oxydoreduction-spe",
    "titre": "Oxydoréduction",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "OX",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "4 propositions appliquées"
   },
   {
    "dossier": "pile",
@@ -353,124 +353,124 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "PI",
    "depart": "3a014a6",
-   "note": "Encore 1 à valider"
+   "note": "5 propositions appliquées"
   },
   {
    "dossier": "banc-optique",
    "titre": "Banc d'optique",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "BO",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "4 propositions appliquées"
   },
   {
    "dossier": "modele-oeil",
    "titre": "Modèle de l'œil",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "MO",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "3 propositions appliquées"
   },
   {
    "dossier": "chromatographie",
    "titre": "Chromatographie sur couche mince",
    "groupe": "Terminale spécialité",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "CM",
    "depart": "3a014a6",
-   "note": "Tout est validé"
+   "note": "4 propositions appliquées"
   },
   {
    "dossier": "energie-puissance",
    "titre": "Chapitre 1 : Énergie et puissance",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "PU",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "7 modifications"
   },
   {
    "dossier": "piles-accumulateurs",
    "titre": "Chapitre 2 : Piles et accumulateurs",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "PA",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "7 modifications"
   },
   {
    "dossier": "puissance-active",
    "titre": "Chapitre 3 : Puissances active et apparente",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "PT",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "7 modifications"
   },
   {
    "dossier": "transport-electricite",
    "titre": "Chapitre 4 : Transport et distribution de l'électricité",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "TE",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "10 modifications"
   },
   {
    "dossier": "transferts-thermiques",
    "titre": "Chapitre 5 : Flux et transferts thermiques",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "TR",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "8 modifications"
   },
   {
    "dossier": "principe-dynamique",
    "titre": "Chapitre 6 : Principe fondamental de la dynamique",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "PD",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "8 modifications"
   },
   {
    "dossier": "energie-cinetique",
    "titre": "Chapitre 7 : Théorème de l'énergie cinétique",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "EC",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "9 modifications"
   },
   {
    "dossier": "mouvements-rotation",
    "titre": "Chapitre 8 : Mouvements de rotation",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "MR",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "7 modifications"
   },
   {
    "dossier": "statique-fluides",
    "titre": "Chapitre 9 : Statique des fluides",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "FL",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "7 modifications"
   },
   {
    "dossier": "energie-lumiere",
    "titre": "Chapitre 10 : Énergie transportée par la lumière",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "LU",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "9 modifications"
   },
   {
    "dossier": "changements-etat",
@@ -479,70 +479,70 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "CE",
    "depart": "929a1ba",
-   "note": "Encore 1 à valider"
+   "note": "10 modifications"
   },
   {
    "dossier": "radioactivite",
    "titre": "Chapitre 12 : Radioactivité",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "RA",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "8 modifications"
   },
   {
    "dossier": "energie-nucleaire",
    "titre": "Chapitre 13 : Énergie nucléaire",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "NU",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "7 modifications"
   },
   {
    "dossier": "rappels-1ere-sti2d",
    "titre": "Rappels de 1ère STI2D",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "RP",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "5 modifications"
   },
   {
    "dossier": "combustions",
    "titre": "Chapitre 14 : Combustions",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "CO",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "8 modifications"
   },
   {
    "dossier": "oxydoreduction-STI2D",
    "titre": "Chapitre 15 : Oxydoréduction (piles et accumulateurs)",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "OR",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "8 modifications"
   },
   {
    "dossier": "acides-bases",
    "titre": "Chapitre 16 : Acides et bases",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "AC",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "7 modifications"
   },
   {
    "dossier": "spectre-signal",
    "titre": "Chapitre 17 : Spectre d'un signal périodique",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "SS",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "6 modifications"
   },
   {
    "dossier": "ondes-sonores",
@@ -551,16 +551,16 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "SN",
    "depart": "929a1ba",
-   "note": "Encore 1 à valider"
+   "note": "8 modifications"
   },
   {
    "dossier": "ondes-electromagnetiques",
    "titre": "Chapitre 19 : Ondes électromagnétiques",
    "groupe": "Terminale STI2D",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "EM",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "11 modifications"
   },
   {
    "dossier": "atome-ions",
@@ -569,34 +569,34 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "AI",
    "depart": "929a1ba",
-   "note": "Encore 1 à valider"
+   "note": "7 modifications"
   },
   {
    "dossier": "avancement-reaction",
    "titre": "Avancement d'une réaction",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "AV",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "8 modifications"
   },
   {
    "dossier": "calcul-numerique",
    "titre": "Calcul numérique",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "CN",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "8 modifications"
   },
   {
    "dossier": "classification-periodique",
    "titre": "Classification périodique",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "CL",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "6 modifications"
   },
   {
    "dossier": "conversions",
@@ -605,88 +605,88 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "CV",
    "depart": "929a1ba",
-   "note": "Encore 1 à valider"
+   "note": "8 modifications"
   },
   {
    "dossier": "dilution",
    "titre": "Dilution d'une solution",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "DL",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "5 modifications"
   },
   {
    "dossier": "equations-college",
    "titre": "Équations du 1er degré",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "EG",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "4 modifications"
   },
   {
    "dossier": "equations-en-physique",
    "titre": "Équations en physique",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "EQ",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "4 modifications"
   },
   {
    "dossier": "equations-physique-mobile",
    "titre": "Équations en physique (smartphone)",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "EPM",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "1 modifications"
   },
   {
    "dossier": "forces-vitesse",
    "titre": "Somme des forces et variation de la vitesse",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "FV",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "4 modifications"
   },
   {
    "dossier": "fractions-college",
    "titre": "Fractions",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "FR",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "4 modifications"
   },
   {
    "dossier": "lecture-graphique",
    "titre": "Lecture graphique",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "LG",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "4 modifications"
   },
   {
    "dossier": "lentilles",
    "titre": "Image par une lentille convergente",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "LC",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "4 modifications"
   },
   {
    "dossier": "nomenclature-1re",
    "titre": "Nomenclature (Structure des entités organiques)",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "NP",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "5 modifications"
   },
   {
    "dossier": "periode-frequence",
@@ -695,79 +695,79 @@ window.SUIVI = {
    "etape": "a-verifier",
    "prefixe": "PF",
    "depart": "929a1ba",
-   "note": "Encore 1 à valider"
+   "note": "5 modifications"
   },
   {
    "dossier": "proportionnalite",
    "titre": "Proportionnalité",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "PN",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "7 modifications"
   },
   {
    "dossier": "puissances-10",
    "titre": "Puissances de 10",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "PX",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "7 modifications"
   },
   {
    "dossier": "refraction",
    "titre": "Réfraction et loi de Snell-Descartes",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "RF",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "5 modifications"
   },
   {
    "dossier": "spectres-etoiles",
    "titre": "Spectres et étoiles",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "SE",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "6 modifications"
   },
   {
    "dossier": "incertitudes",
    "titre": "Incertitudes de mesure",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "IN",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "3 modifications"
   },
   {
    "dossier": "incertitudes-sti2d",
    "titre": "Incertitudes de mesure (STI2D)",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "IT",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "4 modifications"
   },
   {
    "dossier": "incertitudes-1re",
    "titre": "Incertitudes de mesure (1re spé)",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "IP",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "3 modifications"
   },
   {
    "dossier": "incertitudes-2de",
    "titre": "Incertitudes de mesure (2de)",
    "groupe": "Autres applications",
-   "etape": "termine",
+   "etape": "a-verifier",
    "prefixe": "IS",
    "depart": "929a1ba",
-   "note": "Tout est validé"
+   "note": "2 modifications"
   }
  ],
  "jauge": [

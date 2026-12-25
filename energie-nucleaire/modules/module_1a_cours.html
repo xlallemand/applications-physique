@@ -55,7 +55,7 @@ function etape1(c) {
       indices: { fus: 'Ça, c\'est la fusion (étape suivante).', radio: 'Ça, c\'est la radioactivité (chapitre 12) : dans une fission, un neutron percute le noyau.' },
       solution: 'Un noyau lourd, percuté par un neutron, se scinde en deux noyaux plus légers.' }] },
     { titre: 'Une fission du plutonium', enonce: `<p class="crs-calc">${L(equation(pu, puD))}</p>`, parties: [
-      { type: 'choix', q: 'Quel est le noyau lourd qui se scinde ?',
+      { type: 'choix', q: 'Quel est le noyau lourd qui se scinde ?', melanger: false,
         options: [o('pu', L(noyau(239, 94, 'Pu'))), o('mo', L(noyau(102, 42, 'Mo'))), o('te', L(noyau(135, 52, 'Te'))), o('n', L(noyau(1, 0, 'n')))], bonne: 'pu',
         indices: { mo: 'Le molybdène 102 est formé (à droite de la flèche) : c\'est un des noyaux plus légers.', te: 'Le tellure 135 est formé (à droite) : c\'est un des noyaux plus légers.', n: 'Le neutron est le projectile qui percute le noyau lourd.' },
         solution: 'Le plutonium 239 (239 nucléons) se scinde en molybdène 102 et tellure 135, plus légers.' },
@@ -81,7 +81,7 @@ function etape2(c) {
       indices: { fis: 'Ça, c\'est la fission.', chim: 'Ça, c\'est une réaction chimique : les noyaux n\'y changent pas.' },
       solution: 'Deux noyaux légers s\'associent pour former un noyau plus lourd.' }] },
     { titre: 'Une fusion dans le Soleil', enonce: `<p class="crs-calc">${L(equation([esp(1, 1), esp(2, 1)], [esp(3, 2)]))}</p>`, parties: [
-      { type: 'choix', q: 'Quel noyau est formé ?',
+      { type: 'choix', q: 'Quel noyau est formé ?', melanger: false,
         options: [o('he', L(noyau(3, 2, 'He'))), o('h1', L(noyau(1, 1, 'H'))), o('h2', L(noyau(2, 1, 'H')))], bonne: 'he',
         indices: { h1: 'L\'hydrogène 1 est un réactif (à gauche de la flèche).', h2: 'Le deutérium est un réactif (à gauche de la flèche).' },
         solution: 'L\'hélium 3 (3 nucléons), plus lourd que chacun des deux réactifs.' },

@@ -91,10 +91,10 @@
     { id: 'm2a', module: 2, titre: 'Forces à distance, forces de contact', apres: ['module_1_cours'], cartes: [
           { id: 'pfd-2a-distance', type: 'definition', competence: 'Définir une force à distance (les objets ne se touchent pas ; la flèche part du centre G)', faces: [
             { q: '<p>Qu\'est-ce qu\'une force à distance ? D\'où part sa flèche ?</p>',
-              r: '<p>Une force exercée par un objet qui <b>ne touche pas</b> le système.</p><p>Sa flèche part du <b>centre G</b> du système. Diagramme objet-interaction : trait en pointillés.</p>' }] },
+              r: '<p>Une force exercée par un objet qui <b>ne touche pas</b> le système.</p><p>Sa flèche part du <b>centre G</b> du système. Diagramme objet-action : trait en pointillés.</p>' }] },
           { id: 'pfd-2a-contact', type: 'definition', competence: 'Définir une force de contact (chaque objet qui touche le système, l\'air compris ; la flèche part du point de contact)', faces: [
             { q: '<p>Qu\'est-ce qu\'une force de contact ? D\'où part sa flèche ?</p>',
-              r: '<p>Une force exercée par un objet qui <b>touche</b> le système : support, fil, main, liquide… et <b>l\'air</b>, toujours.</p><p>Sa flèche part du <b>point de contact</b>. Diagramme objet-interaction : trait plein.</p>' }] },
+              r: '<p>Une force exercée par un objet qui <b>touche</b> le système : support, fil, main, liquide… et <b>l\'air</b>, toujours.</p><p>Sa flèche part du <b>point de contact</b>. Diagramme objet-action : trait plein.</p>' }] },
           { id: 'pfd-2a-trois', type: 'savoir', competence: 'Citer les trois seules forces à distance : poids P⃗ (toujours), force magnétique F⃗mag, force électrique F⃗élec', faces: [
             { q: '<p>Quelles sont les trois seules forces à distance ? Qui les exerce ?</p>',
               r: `<ul><li>Le <b>poids</b> ${V('P')} : la Terre (toujours).</li><li>La <b>force magnétique</b> ${V('F', 'mag')} : un aimant.</li><li>La <b>force électrique</b> ${V('F', 'élec')} : un objet électrisé (frotté, chargé + ou −).</li></ul>` }] },

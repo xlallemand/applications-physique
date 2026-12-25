@@ -21,10 +21,9 @@
    Série du module 3 : 10 questions (piles et valeurs tirées au hasard).
    1. anode et cathode                   2. borne − d'une pile
    3. sens des électrons                 4. ions du pont salin
-   5. polarité lue au voltmètre ou à l'ampèremètre (tirage au sort)
-   6. équation de fonctionnement         7. Q = I × Δt
-   8. n(e⁻) à partir de x_max            9. capacité et durée de fonctionnement
-   10. pile usée
+   5. polarité lue au voltmètre          6. polarité lue à l'ampèremètre
+   7. équation de fonctionnement         8. Q = I × Δt
+   9. n(e⁻) à partir de x_max            10. capacité et durée de fonctionnement
    ============================================================ */
 const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, E, COUL, figPile } = EP;
 const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .02, calc: true, signe: false, cs: 2 }, opts);
@@ -37,7 +36,6 @@ const PILES = [
   { a: 'Al', b: 'Cu', ox: `Al = Al<sup>3+</sup> + 3 ${E}`, red: `Cu<sup>2+</sup> + 2 ${E} = Cu`, eq: '2 Al + 3 Cu<sup>2+</sup> → 2 Al<sup>3+</sup> + 3 Cu', f1: 'Al + Cu<sup>2+</sup> → Al<sup>3+</sup> + Cu', f2: '3 Al + 2 Cu<sup>2+</sup> → 3 Al<sup>3+</sup> + 2 Cu' },
   { a: 'Fe', b: 'Ag', ox: `Fe = Fe<sup>2+</sup> + 2 ${E}`, red: `Ag<sup>+</sup> + ${E} = Ag`, eq: 'Fe + 2 Ag<sup>+</sup> → Fe<sup>2+</sup> + 2 Ag', f1: 'Fe + Ag<sup>+</sup> → Fe<sup>2+</sup> + Ag', f2: 'Fe<sup>2+</sup> + 2 Ag → Fe + 2 Ag<sup>+</sup>' },
 ];
-const DE = { Cu: 'de cuivre', Zn: 'de zinc', Ag: 'd\'argent' };   // « électrode d'argent »
 const DEMI = m => ({ electrode: m, sol: { Zn: 'Zn<sup>2+</sup>', Cu: 'Cu<sup>2+</sup>', Ag: 'Ag<sup>+</sup>', Al: 'Al<sup>3+</sup>', Fe: 'Fe<sup>2+</sup>', Ni: 'Ni<sup>2+</sup>' }[m],
   couleur: m === 'Cu' ? COUL.bleu : COUL.solution, metal: m === 'Cu' ? COUL.cuivre : m === 'Ag' ? COUL.argent : COUL.zinc });
 
@@ -73,7 +71,7 @@ function pont() {
 }
 function voltmetre() {
   const [g, d, com, val, moins] = hasard([['Zn', 'Cu', 'g', '+1,10 V', 'Zn'], ['Zn', 'Cu', 'd', '−1,10 V', 'Zn'], ['Cu', 'Ag', 'g', '+0,46 V', 'Cu'], ['Cu', 'Ag', 'd', '−0,46 V', 'Cu']]);
-  return { theme: 'Polarité au voltmètre', enonce: `<p>La borne COM du voltmètre est reliée à l'électrode ${DE[com === 'g' ? g : d]} ; il affiche ${val}.</p>`,
+  return { theme: 'Polarité au voltmètre', enonce: `<p>La borne COM du voltmètre est reliée à l'électrode de ${com === 'g' ? g : d} ; il affiche ${val}.</p>`,
     figure: z => { z.innerHTML = figPile({ g: DEMI(g), d: DEMI(d), appareil: 'V', com, anode: null }); },
     parties: [fq.choix('La borne − de la pile est l\'électrode de :', [o(g, g), o(d, d)], moins, { melanger: false,
       indice: 'U = V<sub>borne V</sub> − V<sub>COM</sub> : valeur positive, COM est relié à la borne − ; valeur négative, à la borne +.',
@@ -81,7 +79,7 @@ function voltmetre() {
 }
 function amperemetre() {
   const [g, d, com, val, moins] = hasard([['Cu', 'Ag', 'g', '+25 mA', 'Cu'], ['Cu', 'Ag', 'd', '−25 mA', 'Cu'], ['Zn', 'Cu', 'g', '+40 mA', 'Zn'], ['Zn', 'Cu', 'd', '−40 mA', 'Zn']]);
-  return { theme: 'Polarité à l\'ampèremètre', enonce: `<p>La borne COM de l'ampèremètre est reliée à l'électrode ${DE[com === 'g' ? g : d]} ; il affiche ${val}.</p>`,
+  return { theme: 'Polarité à l\'ampèremètre', enonce: `<p>La borne COM de l'ampèremètre est reliée à l'électrode de ${com === 'g' ? g : d} ; il affiche ${val}.</p>`,
     figure: z => { z.innerHTML = figPile({ g: DEMI(g), d: DEMI(d), appareil: 'mA', com, R: true, anode: null }); },
     parties: [fq.choix('La borne − de la pile est l\'électrode de :', [o(g, g), o(d, d)], moins, { melanger: false,
       indice: 'Valeur positive : le courant entre par mA et sort par COM. Le courant va de la borne + vers la borne − dans le circuit extérieur.',
@@ -133,7 +131,7 @@ EP.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 3 · QUESTIONS', titre: 'Piles',
   intro: '<p class="er-contexte">Anode et cathode, sens des électrons et des ions, polarité mesurée, équation de fonctionnement, capacité et durée de fonctionnement, pile usée. Les piles et les valeurs changent à chaque série.</p>',
-  questions: () => [anode(), borne(), electrons(), pont(), hasard([voltmetre, amperemetre])(), equation(), charge(), electronsEchanges(), capacite(), usee()],
+  questions: () => [anode(), borne(), electrons(), pont(), voltmetre(), amperemetre(), equation(), charge(), electronsEchanges(), capacite(), usee()],
   revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_4.html', label: 'Exercices 1 à 10 →' },
 });

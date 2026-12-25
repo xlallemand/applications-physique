@@ -41,7 +41,7 @@
     /* ---------------- Produits et quotients ---------------- */
     { id: 'MU1', famille: 'MU', niveau: 1, prerequis: [], classe: '2de', titre: 'Une grandeur qui multiplie',
       regle: 'Une égalité reste vraie si on <b>divise les deux membres</b> par le même terme. Raccourci : un terme qui <b>multiplie</b> (en haut) passe <b>en bas</b>, de l’autre côté.',
-      illus: duo(op(calc(lg('P', 'U × I', '÷ U'), lg(fr('P', 'U'), '<span class="fi-zero">' + fr('U × I', 'U') + '</span>', '', 'U ÷ U = 1'), lg(fr('P', 'U'), 'I'))),
+      illus: duo(op(calc(lg('P', 'U × I', '÷ U'), lg(fr('P', 'U'), '<span class="fi-zero">' + fr('U × I', 'U') + '</span>', '', 'U ÷ U = 1'), lg(fr('P', 'U'), 'I'))),
         dep(calc(lg(vers('a', 'P', 'bas'), de('a', 'U') + ' × I'), lg(fr('P', 'U'), 'I')))),
       methode: 'Repère ce qui multiplie la grandeur cherchée. Fais-le passer en bas, de l’autre côté (on divise les deux membres), puis échange les deux membres avec ⇄ pour avoir la grandeur à gauche.',
       piege: 'Un terme qui multiplie ne change pas de signe, il change de <b>place</b> : ' + m('P = U × I') + ' donne ' + m('I = ' + fr('P', 'U')) + ', pas ' + m('I = P − U') + '.' },

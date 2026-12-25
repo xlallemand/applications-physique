@@ -26,9 +26,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Quatre figures dans le cours et la fiche : forces opposées, forces perpendiculaires (bout à bout et rectangle), construction de Δv dans un virage, skieur avec P, R_N, Σ F et Δv.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Quatre figures dans le cours et la fiche : forces opposées, forces perpendiculaires (bout à bout et rectangle), construction de Δv dans un virage, skieur avec P, R_N, Σ F et Δv."
   },
   {
    "id": "FV-02",
@@ -45,9 +43,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Nouveau « À toi » et nouvelle question (à la place du second « Tracer Δv ») : v₁ et v₂ sur la trajectoire, puis reportés sur un quadrillage ; l'élève trace Δv et en déduit le sens de Σ F. Cinq mouvements : virage, bille au bout d'un fil, ballon qui monte, ballon qui descend, rebond.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Nouveau « À toi » et nouvelle question (à la place du second « Tracer Δv ») : v₁ et v₂ sur la trajectoire, puis reportés sur un quadrillage ; l'élève trace Δv et en déduit le sens de Σ F. Cinq mouvements : virage, bille au bout d'un fil, ballon qui monte, ballon qui descend, rebond."
   },
   {
    "id": "FV-03",
@@ -64,9 +60,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« La force n'indique pas le sens du mouvement, mais celui de la variation de vitesse » pour ce choix, dans les deux types de questions ; explications propres aussi pour « aucune » et « verticale » sur la pente. Choix « horizontale, vers la droite » ajouté pour la voiture qui freine.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« La force n'indique pas le sens du mouvement, mais celui de la variation de vitesse » pour ce choix, dans les deux types de questions ; explications propres aussi pour « aucune » et « verticale » sur la pente. Choix « horizontale, vers la droite » ajouté pour la voiture qui freine."
   },
   {
    "id": "FV-04",
@@ -83,9 +77,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables corrigées.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Espaces insécables corrigées."
   }
  ],
  "phase": "resultat"

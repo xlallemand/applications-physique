@@ -33,9 +33,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse. Séries comprises.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse. Séries comprises."
   },
   {
    "id": "TN2-02",
@@ -52,9 +50,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sur téléphone, le noyau est placé à gauche et la composition s'écrit en entier.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Sur téléphone, le noyau est placé à gauche et la composition s'écrit en entier."
   },
   {
    "id": "TN2-03",
@@ -71,9 +67,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice 8 : 6,7 × 10<sup>23</sup> noyaux dans la case et dans la correction. Quotients de l'exercice 11 en fraction, du cours 3a entre parenthèses.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Exercice 8 : 6,7 × 10<sup>23</sup> noyaux dans la case et dans la correction. Quotients de l'exercice 11 en fraction, du cours 3a entre parenthèses."
   },
   {
    "id": "TN2-04",
@@ -87,10 +81,7 @@ window.AUDIT = {
    "page": "modules/module_1b_cours.html",
    "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "« Diagramme de Segrè » dans l'atelier, le cours et le portail. « Segré » reste dans les mots-clés de la recherche."
+   "apres": ""
   },
   {
    "id": "TN2-05",
@@ -108,9 +99,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le calcul est écrit avec λ = ln 2 / 30, comme à la question suivante (1 000 ans) : on trouve bien 9,9 × 10¹⁶ noyaux.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "TN2-06",
@@ -128,9 +117,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "L'élève qui multiplie par λ reçoit maintenant le message « On divise par λ. ».",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "TN2-07",
@@ -148,9 +135,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Tant que le point n'a pas été déplacé, « Valider » rappelle seulement de le glisser jusqu'à la courbe, sans compter d'erreur. Essayé dans la page.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ]
 };

@@ -28,14 +28,12 @@ window.AUDIT = {
    "prop": "« au glaçon », « au bol de soupe ».",
    "ou": "module_1_questions.html, lignes 120 et 121",
    "page": "modules/module_1_questions.html",
-   "commit": "ffcdb3af",
+   "commit": "ffcdb3a",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« au glaçon », « au bol de soupe ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« au glaçon », « au bol de soupe »."
   },
   {
    "id": "TR2-02",
@@ -47,14 +45,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_5.html, exercice 19 p. 77",
    "page": "modules/module_5.html",
-   "commit": "9232a576",
+   "commit": "9232a57",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Q<sub>B</sub> = 67,7 × 24 × 3 600 ≈ 5,8 × 10<sup>6</sup> J : flux gardé avec trois chiffres.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Q<sub>B</sub> = 67,7 × 24 × 3 600 ≈ 5,8 × 10<sup>6</sup> J : flux gardé avec trois chiffres."
   },
   {
    "id": "TR2-03",
@@ -66,13 +62,10 @@ window.AUDIT = {
    "prop": "Prendre R = 7,0 × 10<sup>−3</sup> K·W<sup>−1</sup> : le flux devient 2 860 W, entre l'acier et le cuivre (4 900 W). « Refuser » garde les données du manuel.",
    "ou": "exercices.js, exercice 16",
    "page": "modules/module_5.html",
-   "commit": "2e4bcf98 99b8ff85",
+   "commit": "",
    "avant": "",
    "apres": "",
-   "relecture": true,
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "R = 7,0 × 10⁻³ K·W⁻¹ : le flux est de 2 860 W, entre l'acier (2 000 W) et le cuivre (4 900 W). Reporté dans les corrections papier."
+   "relecture": true
   }
  ]
 };

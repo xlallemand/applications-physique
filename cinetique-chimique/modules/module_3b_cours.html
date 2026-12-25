@@ -87,7 +87,7 @@ function etape1(c_) {
   const v = c0 * Math.exp(-k * t);
   c_.aToi(carte, [
     { titre: 'Concentration à une date', enonce: `<p>Ordre 1 : ${R0} = ${fmt(c0)} mmol·L<sup>−1</sup> et k = ${fmt(k)} ${u}<sup>−1</sup>.</p>`,
-      parties: [{ type: 'nombre', q: `Calcule ${R} à t = ${t} ${u}.`, label: `${R} =`, valeur: v, rel: .02, affiche: cs(v, 2), unite: 'mmol·L<sup>−1</sup>' + CALC, signe: false,
+      parties: [{ type: 'nombre', q: `Calcule ${R} à t = ${t} ${u}.`, label: `${R} =`, valeur: v, rel: .02, unite: 'mmol·L<sup>−1</sup>' + CALC, signe: false,
         diag: x => (proche(x, c0 * Math.exp(k * t), .03) ? 'L\'exposant est négatif : e<sup>−kt</sup>.' : proche(x, c0 * (1 - k * t), .03) ? 'Utilise la touche e<sup>x</sup> de la calculatrice.' : `${R} = ${R0} e<sup>−kt</sup>.`),
         solution: demo([`${R} = ${R0} e<sup>−kt</sup>`, `= ${fmt(c0)} × e<sup>−${fmt(k)} × ${t}</sup>`, `≈ ${c(cs(v, 2) + ' mmol·L<sup>−1</sup>')}`]) }] },
   ]);
@@ -135,11 +135,11 @@ function etape3(c_) {
       const k2 = Math.log(2) / th2;
       c_.aToi(carte, [
         { titre: `Calcule ${T12}`, enonce: `<p>${n ? `Ex. ${n} : ` : ''}une transformation d'ordre 1 a pour constante de vitesse k = ${fmt(k)} ${u}<sup>−1</sup>.</p>`,
-          parties: [{ type: 'nombre', q: `Calcule le temps de demi-réaction (en ${u}).`, label: `${T12} =`, valeur: th, rel: .02, affiche: cs(th, 3), unite: u + CALC, signe: false,
+          parties: [{ type: 'nombre', q: `Calcule le temps de demi-réaction (en ${u}).`, label: `${T12} =`, valeur: th, rel: .02, unite: u + CALC, signe: false,
             diag: x => (proche(x, k / Math.log(2), .03) ? `${T12} = ln 2 / k, pas k / ln 2.` : proche(x, Math.log10(2) / k, .03) ? 'Utilise ln, pas log.' : proche(x, .5 / k, .03) ? 'C\'est ln 2, pas 1/2.' : `${T12} = ln 2 / k.`),
             solution: demo([`${T12} = ${fr('ln 2', 'k')}`, `= ${fr('ln 2', fmt(k))}`, `≈ ${c(cs(th, 3) + ' ' + u)}`]) }] },
         { titre: 'Calcule k', enonce: `<p>Une transformation d'ordre 1 a pour temps de demi-réaction ${T12} = ${fmt(th2)} ${u2}.</p>`,
-          parties: [{ type: 'nombre', q: `Calcule la constante de vitesse k (en ${u2}<sup>−1</sup>).`, label: 'k =', valeur: k2, rel: .02, affiche: cs(k2, 2), unite: `${u2}<sup>−1</sup>` + CALC, signe: false,
+          parties: [{ type: 'nombre', q: `Calcule la constante de vitesse k (en ${u2}<sup>−1</sup>).`, label: 'k =', valeur: k2, rel: .02, unite: `${u2}<sup>−1</sup>` + CALC, signe: false,
             diag: x => (proche(x, th2 / Math.log(2), .03) ? 'k = ln 2 / t<sub>1/2</sub>.' : proche(x, 1 / th2, .03) ? 'N\'oublie pas ln 2 : k = ln 2 / t<sub>1/2</sub>.' : `k = ln 2 / ${T12}.`),
             solution: demo([`k = ${fr('ln 2', T12)}`, `= ${fr('ln 2', fmt(th2))}`, `≈ ${c(cs(k2, 2) + ' ' + u2 + '<sup>−1</sup>')}`]) }] },
       ], 'Ce qu\'il faut retenir →');

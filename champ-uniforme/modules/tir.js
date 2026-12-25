@@ -122,11 +122,8 @@
         (facteur(m) > 1.01 ? ` <span class="cu-petit">(animation accélérée × ${n3(facteur(m))})</span>` : '');
       const vx = m.vx, vy = m.vy, G = m.G, sg = k => (k < 0 ? ' − ' : ' + ');
       const k2 = G / (2 * vx * vx);
-      // terme « + k u » (rien si k est nul à l'affichage) ; membre sans terme : 0
-      const nul = k => !(Math.abs(k) > 1e-9), terme = (k, u) => (nul(k) ? '' : `${sg(k)}${n3(Math.abs(k))}${u}`);
-      const xt = nul(vx) ? '0' : `${n3(vx)} t`;
-      $('eqs').innerHTML = `x(t) = ${xt} &nbsp;·&nbsp; y(t) = −${n3(G / 2)} t<sup>2</sup>${terme(vy, ' t')}${terme(st.h, '')}` +
-        (Math.abs(vx) > 1e-9 ? ` &nbsp;·&nbsp; trajectoire : y = −${n3(k2)} x<sup>2</sup>${terme(vy / vx, ' x')}${terme(st.h, '')}` : ` &nbsp;·&nbsp; ${nul(vy) ? 'chute verticale' : 'tir vertical'} : x = 0`);
+      $('eqs').innerHTML = `x(t) = ${n3(vx)} t &nbsp;·&nbsp; y(t) = −${n3(G / 2)} t<sup>2</sup>${sg(vy)}${n3(Math.abs(vy))} t + ${n3(st.h)}` +
+        (Math.abs(vx) > 1e-9 ? ` &nbsp;·&nbsp; trajectoire : y = −${n3(k2)} x<sup>2</sup>${sg(vy / vx)}${n3(Math.abs(vy / vx))} x + ${n3(st.h)}` : ' &nbsp;·&nbsp; tir vertical : x = 0');
     }
     function courbe() {
       const m = modele(), sv = $('graphe'), W = 300, H = 170, mg = 34;

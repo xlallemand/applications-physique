@@ -29,9 +29,3 @@
   .ic-collee { top: 54px; }
   .ic-collee ~ * .ph-partie, .ic-collee ~ .crs-partie { scroll-margin-top: calc(48vh + 54px); }
 }
-
-/* fiches imprimées : figures plus petites (la fiche 1 tient sur deux pages) */
-@media print {
-  .som-fiche .ic-figs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .som-fiche .er-card > .la-dessin, .som-fiche .er-card > svg { width: 68% !important; margin: 8px auto; }
-}

@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "407 kg ≈ 4,1 × 10² kg ; 396 kg (n arrondi) donne 4,0 × 10² kg : les deux réponses sont acceptées.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "407 kg ≈ 4,1 × 10² kg ; 396 kg (n arrondi) donne 4,0 × 10² kg : les deux réponses sont acceptées."
   },
   {
    "id": "CO-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Combustion complète : assez de dioxygène », encadré sur le monoxyde de carbone et la suie, question « Un chauffage mal réglé », fiche 2.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« Combustion complète : assez de dioxygène », encadré sur le monoxyde de carbone et la suie, question « Un chauffage mal réglé », fiche 2."
   },
   {
    "id": "CO-03",
@@ -65,9 +61,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La page des exercices utilise la liste commune à tes autres applications : « Reprendre à la question n », anciens scores conservés.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "La page des exercices utilise la liste commune à tes autres applications : « Reprendre à la question n », anciens scores conservés."
   },
   {
    "id": "CO-04",
@@ -84,9 +78,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La case affiche le résultat arrondi de la correction ; chaque question dont le résultat est arrondi précise le nombre de chiffres significatifs.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "La case affiche le résultat arrondi de la correction ; chaque question dont le résultat est arrondi précise le nombre de chiffres significatifs."
   },
   {
    "id": "CO-05",
@@ -103,9 +95,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Nombre stœchiométrique oublié, rapport inversé, masse en g au lieu de kg, multiplication au lieu de division : un message chacun. L'aide de la série 4 ne donne plus la relation.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Nombre stœchiométrique oublié, rapport inversé, masse en g au lieu de kg, multiplication au lieu de division : un message chacun. L'aide de la série 4 ne donne plus la relation."
   },
   {
    "id": "CO-06",
@@ -122,9 +112,7 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 4 : « dans l'air, le dioxygène est en excès ». Exemple traité (2 mol de propane, 8 mol de dioxygène) dans l'énoncé de l'exercice 15.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Cours 4 : « dans l'air, le dioxygène est en excès ». Exemple traité (2 mol de propane, 8 mol de dioxygène) dans l'énoncé de l'exercice 15."
   },
   {
    "id": "CO-07",
@@ -141,9 +129,7 @@ window.AUDIT = {
    "apres": "captures/07-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Déduis-en la quantité de matière… » ; molécules agrandies dans le cours 1.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« Déduis-en la quantité de matière… » ; molécules agrandies dans le cours 1."
   },
   {
    "id": "CO-08",
@@ -161,9 +147,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, contrôle sans reste.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

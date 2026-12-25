@@ -28,7 +28,6 @@
     <div class="tph-inc">
       <div class="tph-inc-tab">
         <div class="tph-groupes-boite" id="groupes"></div>
-        <p class="tph-refus" id="refus" role="status"></p>
         <div class="tph-actions" style="margin-top:6px">
           <button type="button" class="btn-small" id="plus">+ Groupe</button><button type="button" class="btn-small" id="moins">− Groupe</button>
           <button type="button" class="btn-small" id="simul">Revenir aux valeurs simulées</button>
@@ -58,13 +57,8 @@ function groupes() {
     g = { simules: sim, veq: sim.slice(), n: 9 };
     TPH.tpEcrire({ groupes: g });
   }
-  // une valeur trop éloignée gardée d'une ancienne visite est remplacée par la valeur simulée
-  g.veq = g.veq.map((v, i) => veqPlausible(v) ? v : g.simules[i]);
   return g;
 }
-// volumes acceptés pour un groupe : de la moitié au double du volume équivalent attendu (environ 9 mL)
-const VEQ_MIN = 4.5, VEQ_MAX = 18;
-const veqPlausible = v => isFinite(v) && v >= VEQ_MIN && v <= VEQ_MAX;
 const veqToi = () => TPH.veqEleve();
 function liste() { const g = groupes(); return [veqToi(), ...g.veq.slice(0, g.n - 1)]; }
 // valeur affichée d'un titre (3 chiffres significatifs, comme dans le tableau)
@@ -81,13 +75,9 @@ function tableau() {
     ? `Au module 3, tu as écrit t = ${cs(titre(veqToi()), 2)}${NB}% (2 chiffres significatifs). Ici, on garde un chiffre de plus pour les calculs statistiques${NB}: on arrondit à la fin.`
     : 'On garde 3 chiffres significatifs pour les calculs statistiques' + NB + ': on arrondit à la fin.';
   z.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => {
-    const v = TITRAGE.ui.lire(inp.value), gg = groupes(), ok = veqPlausible(v), saisi = inp.value.trim();
-    if (ok) { gg.veq[+inp.dataset.g - 1] = v; TPH.tpEcrire({ groupes: gg }); }
+    const v = TITRAGE.ui.lire(inp.value), gg = groupes();
+    if (isFinite(v) && v > 0 && v < 25) { gg.veq[+inp.dataset.g - 1] = v; TPH.tpEcrire({ groupes: gg }); }
     construire();
-    // valeur refusée : l'ancienne revient dans la case, un message dit pourquoi
-    document.getElementById('refus').textContent = ok ? '' : isFinite(v)
-      ? `${saisi} mL est trop éloigné du volume équivalent attendu${NB}: écris une valeur entre ${fmt(VEQ_MIN)} et ${fmt(VEQ_MAX)} mL.`
-      : 'Écris un volume en mL, avec des chiffres seulement.';
   }));
 }
 // t_i écrits comme dans le tableau ; somme détaillée (toutes les valeurs) et écarts (les trois premiers, …, le dernier)

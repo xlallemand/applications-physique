@@ -32,7 +32,7 @@
 
   /* PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js) */
   const PLAN = [
-    { n: 1, titre: 'Bilan des forces', desc: 'À savoir faire : le diagramme objet-interaction, puis chaque force sur le schéma (point d\'application, direction, sens), la réaction du support décomposée en <span class="vec-nom">R</span><sub>N</sub> + <span class="vec-nom">f</span>', fiche: 'fiche_1',
+    { n: 1, titre: 'Bilan des forces', desc: 'À savoir faire : le diagramme objet-action, puis chaque force sur le schéma (point d\'application, direction, sens), la réaction du support décomposée en <span class="vec-nom">R</span><sub>N</sub> + <span class="vec-nom">f</span>', fiche: 'fiche_1',
       // un cours très court, puis l'atelier de l'application « Bilan des forces » (page externe ↗)
       sousModules: true,
       parties: [

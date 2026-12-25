@@ -224,7 +224,7 @@
 
     /* ============================ EXERCICE 15 ============================ */
     { id: '15', groupe: 'mvt', titre: 'Exercice 15 : le saut en parachute', desc: 'Cinq phases d\'un saut : mouvements et vecteurs.',
-      contexte: '<p class="er-contexte">Voici la représentation graphique de la vitesse de chute d\'un parachutiste lors d\'un saut complet. Le saut se déroule ainsi : le parachutiste sort de l\'avion et effectue une chute libre de 4&nbsp;000 m à 1&nbsp;800 m. À cette altitude, il ouvre son parachute et continue sa descente. À la fin de la descente, à quelques mètres du sol, il effectue une manœuvre de ses commandes afin d\'atterrir en douceur.</p><p class="er-petit">« Chute libre » est ici le mot des parachutistes. En physique, une chute libre se fait sans frottements : seul le poids agit.</p>',
+      contexte: '<p class="er-contexte">Voici la représentation graphique de la vitesse de chute d\'un parachutiste lors d\'un saut complet. Le saut se déroule ainsi : le parachutiste sort de l\'avion et effectue une chute libre de 4&nbsp;000 m à 1&nbsp;000 m. À cette altitude, il ouvre son parachute et continue sa descente. À la fin de la descente, à quelques mètres du sol, il effectue une manœuvre de ses commandes afin d\'atterrir en douceur.</p><p class="er-petit">« Chute libre » est ici le mot des parachutistes. En physique, une chute libre se fait sans frottements : seul le poids agit.</p>',
       figure: z => { z.innerHTML = window.FIG.parachute(); },
       parties: [
         choix('1. Repère les 5 phases sur le graphique. L\'ouverture du parachute (phase 3) correspond à l\'intervalle :', [o('ok', 'de 50 s à 55 s'), o('a', 'de 0 à 15 s environ'), o('b', 'de 55 s à 350 s'), o('c', 'à partir de 350 s')], 'ok',

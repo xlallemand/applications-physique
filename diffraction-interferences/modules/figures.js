@@ -377,7 +377,7 @@
       // i au-dessus entre deux franges brillantes (k = 1 et 2), au-dessous entre deux franges sombres
       const h = 50, b = `<g transform="translate(0 ${h})">${s}</g>`;
       let m = ligne(xk(1), 14, xk(1), h + 14, ENCRE2, 1.2, '3 3') + ligne(xk(2), 14, xk(2), h + 14, ENCRE2, 1.2, '3 3') + fl(xk(1), 22, xk(2), 22, ENCRE, { double: true, ep: 1.6, lt: 7 });
-      m += txt((xk(1) + xk(2)) / 2, 14, 'i', { a: 'middle', t: 17, g: 800, c: ENCRE }) + (e ? txt(xk(1) - 8, 17, 'entre deux', { a: 'end', t: 12.5, c: ENCRE }) + txt(xk(1) - 8, 32, 'franges brillantes', { a: 'end', t: 12.5, c: ENCRE }) : txt(xk(2) + 10, 27, 'entre deux franges brillantes', { t: 12, c: ENCRE }));
+      m += txt((xk(1) + xk(2)) / 2, 14, 'i', { a: 'middle', t: 17, g: 800, c: ENCRE }) + (e ? txt(xk(1) - 8, 27, 'entre deux franges brillantes', { a: 'end', t: 12.5, c: ENCRE }) : txt(xk(2) + 10, 27, 'entre deux franges brillantes', { t: 12, c: ENCRE }));
       m += ligne(xk(-2.5), h + 46, xk(-2.5), h + 86, ENCRE2, 1.2, '3 3') + ligne(xk(-1.5), h + 46, xk(-1.5), h + 86, ENCRE2, 1.2, '3 3') + fl(xk(-2.5), h + 78, xk(-1.5), h + 78, ENCRE, { double: true, ep: 1.6, lt: 7 });
       m += txt((xk(-2.5) + xk(-1.5)) / 2, h + 100, 'i', { a: 'middle', t: 17, g: 800, c: ENCRE }) + txt(xk(-1.5) + 10, h + 83, 'entre deux franges sombres', { t: e ? 12.5 : 12, c: ENCRE });
       return svg(W, h + 106, b + m, 'Écran vu de face : franges brillantes et sombres régulièrement espacées, à l’intérieur de la tache de diffraction (taches latérales plus faibles de part et d’autre) ; l’interfrange i sépare deux franges brillantes consécutives, et aussi deux franges sombres consécutives.', 'di-fig-large');
@@ -568,8 +568,7 @@
     s += fl(A[0], A[1], A[0] + dx, y1 - dy, ENCRE, { ep: 2, lt: 9 });                            // rayon 1 : réfléchi en A
     s += ligne(A[0], A[1], B[0], B[1], ENCRE, 2) + ligne(B[0], B[1], C[0], C[1], ENCRE, 2);       // aller-retour dans le film
     s += fl(C[0], C[1], C[0] + dx, y1 - dy, ENCRE, { ep: 2, lt: 9 });                            // rayon 2 : réfracté en sortie, parallèle au rayon 1
-    // numéros à droite des rayons, sous la légende « rayons réfléchis »
-    s += txt(A[0] + dx * .72 + 9, y1 - dy * .72 + 7, '1', { t: 15 * g, g: 800, c: ENCRE }) + txt(C[0] + dx * .72 + 9, y1 - dy * .72 + 7, '2', { t: 15 * g, g: 800, c: ENCRE });
+    s += txt(A[0] + dx + 6, y1 - dy + 6, '1', { t: 15 * g, g: 800, c: ENCRE }) + txt(C[0] + dx + 6, y1 - dy + 6, '2', { t: 15 * g, g: 800, c: ENCRE });
     s += txt(A[0] - dx - 4, y1 - dy - 8, 'lumière incidente', { t: 12 * g, c: ENCRE2 }) + txt((A[0] + C[0]) / 2 + dx, g > 1 ? 14 : 12, g > 1 ? 'rayons réfléchis' : 'rayons réfléchis parallèles', { a: 'middle', t: 12 * g, c: ENCRE2 });
     s += fl(W - 40, y1, W - 40, y2, ENCRE, { double: true, ep: 1.4, lt: 6 }) + txt(W - 32, (y1 + y2) / 2 + 6, 'e', { t: 16 * g, g: 800, c: ENCRE });
     return svg(W, H, s, 'Film de savon d’épaisseur e et d’indice n entre deux couches d’air : le rayon 1 est réfléchi sur la face supérieure ; le rayon 2 entre dans le film, se réfléchit sur la face inférieure et ressort par réfraction, parallèle au rayon 1. Le rayon 2 a parcouru un chemin plus long : les deux rayons interfèrent.', 'di-fig-moyenne');

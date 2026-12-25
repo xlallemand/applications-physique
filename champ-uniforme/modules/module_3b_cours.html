@@ -97,7 +97,7 @@ function etape2(c) {
         diag: v => (Math.abs(v - Math.sqrt(h / G)) < .02 * tc ? 'Repars de y(t<sub>chute</sub>) = 0 : −½ g t² + h = 0 donne t² = 2h / g.' : aide6('le point de chute', 'le sol est à y = 0, donc y(t<sub>chute</sub>) = 0')),
         solution: `${CU.demo(`y(t<sub>chute</sub>) = 0 ⟺ t<sub>chute</sub> = ${rac(fr(`2 × ${don(h)}`, '9,81'))} = ${cs(tc, 2)} s`)}` },
       { type: 'nombre', q: 'Distance d du point de chute (2 chiffres significatifs) :', label: 'd =', valeur: v0 * tc, rel: .02, unite: 'm' + CALC, signe: false,
-        diag: () => aide6('le point de chute', 'd est son abscisse, d = x(t<sub>chute</sub>) = v<sub>0</sub> t<sub>chute</sub>'), solution: `${CU.demo(`d = x(t<sub>chute</sub>) = ${don(v0)} × ${cs(tc, 3)} = ${cs(v0 * tc, 2)} m`)}` }] },
+        diag: () => aide6('le point de chute', 'd est son abscisse, d = x(t<sub>chute</sub>) = v<sub>0</sub> t<sub>chute</sub>'), solution: `${CU.demo(`d = x(t<sub>chute</sub>) = ${don(v0)} × ${cs(tc, 2)} = ${cs(v0 * tc, 2)} m`)}` }] },
   ]);
   return carte;
 }

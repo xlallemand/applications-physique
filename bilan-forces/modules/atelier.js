@@ -7,7 +7,7 @@
    niveau : 2de, 1re et Tle), sans points.
 
    Écran (ordinateur) : à gauche, la situation (titre, énoncé), le schéma
-   et le diagramme objet-interaction côte à côte (l'un sous l'autre si la place
+   et le diagramme objet-action côte à côte (l'un sous l'autre si la place
    est plus haute que large), puis les messages ; à droite, un panneau à
    onglets : « Étapes » (l'étape en cours du bilan), « Situations »
    (pastilles, filtre de niveau), « Bilan » (ce qu'il faut retenir).
@@ -17,7 +17,7 @@
    Les étapes forment la méthode du cours : elles restent dans l'ordre
    (refus expliqué si l'on touche une étape suivante) :
      1. actions à distance, 2. objets qui touchent le système (diagramme
-     objet-interaction), 3. force de l'air négligeable ou non (si l'air touche
+     objet-action), 3. force de l'air négligeable ou non (si l'air touche
      le système), 4. tracé de chaque force (point de départ : sur le
      schéma ou par un bouton ; direction et sens : flèches, directions
      propres, ou glisser depuis le point), 5. noms, 6. compensation.
@@ -102,7 +102,7 @@
 
     /* ---------- Bilan (ce qu'il faut retenir) ---------- */
     blocBilan.innerHTML = `<div class="bf-at-retenir">
-      <p><b>Diagramme objet-interaction</b> : le système au centre ; la Terre (toujours), plus rarement un aimant ou un objet électrisé : trait en pointillés ; une bulle pour <b>chaque objet qui touche</b> le système, l'air compris : trait plein ; trait barré : force négligeable.</p>
+      <p><b>Diagramme objet-action</b> : le système au centre ; la Terre (toujours), plus rarement un aimant ou un objet électrisé : trait en pointillés ; une bulle pour <b>chaque objet qui touche</b> le système, l'air compris : trait plein ; trait barré : force négligeable.</p>
       <p><b>Tracé</b> : une force à distance part du centre G ; une force de contact, du point de contact. Pour chacune : direction, sens, nom.</p>
       <p><b>Air</b> : force négligée, sauf frottements (${nomV('Fair')}) ou poussée d'Archimède (${nomV('Farchi')}) non négligeables.</p>
       <p><b>Support</b> : sans frottement, réaction perpendiculaire au support ; ${nomV('R')} = ${nomV('RN')} + ${nomV('f')}, ${nomV('f')} opposée au glissement qu'il y aurait sans frottement.</p>
@@ -129,7 +129,7 @@
       return apres.find(k => !faits[ORDRE[k]] && k !== courant) ?? apres[0];
     }
 
-    /* ---------- figure : schéma et diagramme objet-interaction ---------- */
+    /* ---------- figure : schéma et diagramme objet-action ---------- */
     const figs = $('figs'), scZ = $('sc'), doZ = $('do');
     let vue = 'schema', vueChoisie = false;
     function montrerVue() {
@@ -446,7 +446,7 @@
       });
       const finir = vue => {
         if (vue) s.forces.forEach((f, i) => { if (f.noms.indexOf(st.noms[i]) === -1) st.noms[i] = f.noms[0]; });
-        reussie(`<p>${s.forces.length <= 3 ? s.forces.map((f, i) => `${cap(f.lib)} : ${nomV(st.noms[i])}`).join(' ; ') + '.' : 'Les noms sont écrits sur le schéma et sur le diagramme objet-interaction.'}</p>`, vue);
+        reussie(`<p>${s.forces.length <= 3 ? s.forces.map((f, i) => `${cap(f.lib)} : ${nomV(st.noms[i])}`).join(' ; ') + '.' : 'Les noms sont écrits sur le schéma et sur le diagramme objet-action.'}</p>`, vue);
       };
       actions(() => {
         const sans = st.noms.findIndex(k => !k);
@@ -479,7 +479,7 @@
     function finie(z) {
       const k = suivante(), tous = ORDRE.every(id => lireFaits()[id]);
       z.innerHTML = `<p class="bf-at-bravo">✓ Situation réussie${tous ? ' : toutes les situations sont réussies !' : '.'}</p>
-        <p class="bf-at-q">Le diagramme objet-interaction et toutes les forces sont dessinés.${reactions(s).length ? ` En 1re et en Terminale, touche « ${nomV('R')} = ${nomV('RN')} + ${nomV('f')} » pour voir la réaction de chaque support.` : ''}</p>`;
+        <p class="bf-at-q">Le diagramme objet-action et toutes les forces sont dessinés.${reactions(s).length ? ` En 1re et en Terminale, touche « ${nomV('R')} = ${nomV('RN')} + ${nomV('f')} » pour voir la réaction de chaque support.` : ''}</p>`;
       const a = blocEtapes.querySelector('[data-a="actions"]');
       a.innerHTML = `<button type="button" class="btn-primary" data-b="suite">Situation ${k + 1} →</button><button type="button" class="btn-small" data-b="re">↺ Refaire</button>`;
       a.querySelector('[data-b="suite"]').onclick = () => charger(k);

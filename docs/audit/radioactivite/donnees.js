@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "modifier",
    "commentaire": "Ajouter également partout les noms en toutes lettres des lettres grecques (alpha, béta, gamma)",
-   "fait": "γ accompagne « souvent » une désintégration (cours, activité, fiche, sujet de bac). Les noms alpha, bêta, bêta moins, bêta plus et gamma sont écrits partout à côté des lettres.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "γ accompagne « souvent » une désintégration (cours, activité, fiche, sujet de bac). Les noms alpha, bêta, bêta moins, bêta plus et gamma sont écrits partout à côté des lettres."
   },
   {
    "id": "RA-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Radium 226 parmi les sources naturelles (37 TBq/kg), uranium 238 à 12 MBq/kg, « ≈ 24 000 ans ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Radium 226 parmi les sources naturelles (37 TBq/kg), uranium 238 à 12 MBq/kg, « ≈ 24 000 ans »."
   },
   {
    "id": "RA-03",
@@ -81,9 +77,7 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "modifier",
    "commentaire": "ajouter une définition rapide du sievert",
-   "fait": "Étape 4 du cours 2 : schéma papier, aluminium, plomb ; distance, écran, durée ; gray et sievert définis. Une question dans la série 2, la fiche, et le gray expliqué dans l'exercice 17.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Étape 4 du cours 2 : schéma papier, aluminium, plomb ; distance, écran, durée ; gray et sievert définis. Une question dans la série 2, la fiche, et le gray expliqué dans l'exercice 17."
   },
   {
    "id": "RA-05",
@@ -100,9 +94,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La case affiche la valeur à 3 chiffres de la correction.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "La case affiche la valeur à 3 chiffres de la correction."
   },
   {
    "id": "RA-06",
@@ -119,9 +111,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'exercice commencé est gardé : « Reprendre à la question n ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "L'exercice commencé est gardé : « Reprendre à la question n »."
   },
   {
    "id": "RA-07",
@@ -138,9 +128,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Remarque dans la correction : l'iridium 192 est surtout β⁻ (vers le platine 192).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Remarque dans la correction : l'iridium 192 est surtout β⁻ (vers le platine 192)."
   },
   {
    "id": "RA-08",
@@ -157,9 +145,7 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« d'oxygène », « de l'oxygène » ; étiquettes à côté de la courbe ; poignée à côté de l'axe ; l'équation à manipuler tient sur le téléphone.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« d'oxygène », « de l'oxygène » ; étiquettes à côté de la courbe ; poignée à côté de l'axe ; l'équation à manipuler tient sur le téléphone."
   },
   {
    "id": "RA-09",
@@ -177,9 +163,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, contrôle sans reste.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

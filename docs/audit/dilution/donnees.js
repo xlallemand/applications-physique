@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le schéma du Bilan écrit « ? » pour ce qui n'a pas encore été trouvé, avec une phrase qui l'explique ; les règles restent visibles.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Le schéma du Bilan écrit « ? » pour ce qui n'a pas encore été trouvé, avec une phrase qui l'explique ; les règles restent visibles."
   },
   {
    "id": "DL-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Situations commencées et réussies gardées dans le navigateur ; « Tout remettre à zéro » dans l'onglet Bilan, en deux appuis.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Situations commencées et réussies gardées dans le navigateur ; « Tout remettre à zéro » dans l'onglet Bilan, en deux appuis."
   },
   {
    "id": "DL-03",
@@ -65,9 +61,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Bouton « Autre situation » au bout des pastilles et dans le message de réussite.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Bouton « Autre situation » au bout des pastilles et dans le message de réussite."
   },
   {
    "id": "DL-04",
@@ -84,9 +78,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Deux nouveaux cas au tirage : « diluer f fois » et « obtenir une concentration donnée », avec pipette et fiole à choisir.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Deux nouveaux cas au tirage : « diluer f fois » et « obtenir une concentration donnée », avec pipette et fiole à choisir."
   },
   {
    "id": "DL-05",
@@ -103,9 +95,7 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Afficher la réponse » après deux essais faux dans Matériel et dans Protocole.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« Afficher la réponse » après deux essais faux dans Matériel et dans Protocole."
   }
  ],
  "phase": "resultat"

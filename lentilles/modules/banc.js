@@ -40,9 +40,9 @@
     for (let mm = -55; mm <= 55; mm++) {
       const y = mm * U / 10, k = mm % 10 === 0 ? 12 : mm % 5 === 0 ? 8 : 4;
       S.ligne('deco', [xr, y], [xr + k, y], 'lt-regle-g');
-      if (mm % 10 === 0) S.texte('deco', [xr - 16, y], String(Math.abs(mm / 10)), { taille: 17, cls: 'lt-g-txt' });
+      if (mm % 10 === 0) S.texte('deco', [xr - 14, y], String(Math.abs(mm / 10)), { taille: 11, cls: 'lt-g-txt' });
     }
-    S.texte('deco', [xr + 32, -117], 'cm', { taille: 16, cls: 'lt-g-txt' });
+    S.texte('deco', [xr + 22, -121], 'cm', { taille: 11, cls: 'lt-g-txt' });
     S.ligne('deco', [xr - 4, 0], [118, 0], 'lt-axe-vue');
     return { S, U };
   }
@@ -74,7 +74,7 @@
       <div class="lt-banc-cadre"><div class="lt-banc-int">
         <div class="lt-banc-vues" data-a="vues">
           <figure class="lt-vue lt-vue-banc" data-a="fObj"><figcaption>Objet (sur la lanterne)</figcaption><div data-a="vObj"></div></figure>
-          <figure class="lt-vue lt-vue-banc" data-a="fEcr"><figcaption>Écran : <span data-a="etatEcran"></span></figcaption><div data-a="vEcr"></div></figure>
+          <figure class="lt-vue lt-vue-banc" data-a="fEcr"><figcaption>Écran <span data-a="etatEcran"></span></figcaption><div data-a="vEcr"></div></figure>
           <span class="lt-vue-pointe" data-a="ptObj" aria-hidden="true"></span><span class="lt-vue-pointe" data-a="ptEcr" aria-hidden="true"></span>
         </div>
         <div class="lt-fig lt-fig-banc"></div>
@@ -103,7 +103,7 @@
       S.ligne('fond', [X(c), -62], [X(c), -62 + k], 'lt-rail-g');
       if (c % M.nombre === 0) S.texte('fond', [X(c), -92], String(c), { taille: 14, cls: 'lt-g-txt' });
     }
-    S.texte('fond', [M === PETIT ? 199 : X(103.5), -91], 'cm', { taille: 12, cls: 'lt-g-txt', ancre: M === PETIT ? 'end' : 'start' });   // téléphone : contre le bord droit, sans être coupé
+    S.texte('fond', [X(M === PETIT ? 106 : 103.5), -90], 'cm', { taille: 11, cls: 'lt-g-txt', ancre: 'start' });
     // lanterne et objet au zéro
     S.poly('fond', [[X(-6.5), -62], [X(-0.6), -62], [X(-0.6), 95], [X(-6.5), 95]], 'lt-lanterne');
     S.texte('fond', [M === PETIT ? -M.largeur / 2 + 2 : X(-6.5), 110], 'lanterne', { taille: 13, cls: 'lt-g-txt', ancre: 'start' });
@@ -180,7 +180,7 @@
         flou.setAttribute('stdDeviation', 14);
         OPT.svgEl('ellipse', { cx: 6, cy: 0, rx: 70, ry: 70, class: 'lt-tache' }, gImg);
         // la bulle n'est écrite qu'une fois (une bulle ouverte reste attachée à son bouton)
-        const h = im.virtuelle ? `aucune image nette ${BULLE.info('<b>Hors programme.</b> L\'objet est entre F et O : l\'image est virtuelle. On ne peut pas la recueillir sur un écran ; on la voit en regardant à travers la lentille, comme avec une loupe.', 'Hors programme : objet entre F et O')}` : 'aucune image nette';
+        const h = im.virtuelle ? `: aucune image nette ${BULLE.info('<b>Hors programme.</b> L\'objet est entre F et O : l\'image est virtuelle. On ne peut pas la recueillir sur un écran ; on la voit en regardant à travers la lentille, comme avec une loupe.', 'Hors programme : objet entre F et O')}` : ': aucune image nette';
         if ($et.dataset.h !== h) { $et.innerHTML = h; $et.dataset.h = h; }
         bulleMise = im.virtuelle;
         return;
@@ -194,7 +194,7 @@
       const r = Math.max(AB * im.g, tache / 2) * vEcr.U;
       if (s > 0) OPT.svgEl('ellipse', { cx: -6 * im.g, cy: AB * im.g * vEcr.U / 2, rx: r * 0.8, ry: r * 0.8, class: 'lt-tache' }, gImg);
       lettre(gImg, -6 * im.g, 0, AB * im.g * vEcr.U, true, 'lt-lettre');
-      $et.textContent = dlt <= NET + 1e-9 ? 'image nette' : 'image floue';
+      $et.textContent = dlt <= NET + 1e-9 ? ': image nette' : ': image floue';
       $et.dataset.h = '';
     }
 

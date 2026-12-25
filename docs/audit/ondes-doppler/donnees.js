@@ -28,9 +28,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice 13 : la réponse attendue est Δf = f<sub>E</sub> × (v<sub>R</sub> + v<sub>E</sub>) / (c − v<sub>E</sub>), démontrée sans approximation, une étape par ligne ; la remarque fausse est retirée et la correction renvoie à la relation de l'exercice 11. Attention : la correction papier donne encore l'ancienne formule.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Exercice 13 : la réponse attendue est Δf = f<sub>E</sub> × (v<sub>R</sub> + v<sub>E</sub>) / (c − v<sub>E</sub>), démontrée sans approximation, une étape par ligne ; la remarque fausse est retirée et la correction renvoie à la relation de l'exercice 11. Attention : la correction papier donne encore l'ancienne formule."
   },
   {
    "id": "OD-02",
@@ -47,9 +45,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les choix sont mélangés à chaque ouverture dans les exercices et les cours, sauf oui / non et infrason / audible / ultrason.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Les choix sont mélangés à chaque ouverture dans les exercices et les cours, sauf oui / non et infrason / audible / ultrason."
   },
   {
    "id": "OD-03",
@@ -66,9 +62,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Chaque mauvais choix des exercices affiche une explication courte.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Chaque mauvais choix des exercices affiche une explication courte."
   },
   {
    "id": "OD-04",
@@ -85,9 +79,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 1b : T = 2,0 µs, donc λ = 3,0 × 10<sup>−3</sup> m, soit 3,0 mm.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Cours 1b : T = 2,0 µs, donc λ = 3,0 × 10<sup>−3</sup> m, soit 3,0 mm."
   },
   {
    "id": "OD-05",
@@ -104,9 +96,7 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé propose « Reprendre à la question … » ; les questions déjà faites sont repliées avec leur correction.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Un exercice commencé propose « Reprendre à la question … » ; les questions déjà faites sont repliées avec leur correction."
   },
   {
    "id": "OD-06",
@@ -124,9 +114,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Sur téléphone, le schéma de la démonstration montre t = 0, t<sub>2</sub> et t<sub>3</sub> l'un sous l'autre ; les spectres et la figure λ ont aussi une version étroite. Textes à 12 px au moins (les indices sont plus petits). Rien ne change sur ordinateur.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Textes coupés dans deux figures » (OD2-01). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Textes coupés dans deux figures » (OD2-01). Ce résultat reste valable."
   },
   {
    "id": "OD-07",
@@ -144,9 +132,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, 0 manquante à l'affichage.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Exercice 12 : 19,0 × 3,6 = 68,4 » (OD2-03) ; « Série du module 3 : message d'erreur de signe jamais affiché » (OD2-04). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Exercice 12 : 19,0 × 3,6 = 68,4 » (OD2-03) ; « Série du module 3 : message d'erreur de signe jamais affiché » (OD2-04). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

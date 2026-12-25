@@ -27,9 +27,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Les défis ne comparent plus que les états obtenus par l'élève après le dernier « Essayer ».",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ],
  "phase": "resultat"

@@ -90,9 +90,10 @@
   .np-pref-label { font-size: .85rem; }
   .np-pref-hint { display: none; }
   .np-switch { transform: scale(.8); transform-origin: right center; }
-  /* message sous les cases, corrections des séries */
+  /* message sous les cases, corrections des séries (même écriture que les cours) */
   .cv-message:not(:empty) { margin: 8px 0; }
   .cv-correction p { margin: 0 0 6px; line-height: 1.6; }
+  .cv-correction .crs-calc { line-height: 1.9; }
 
   /* ===== Cours des modules 1, 3 et 4 (moteur commun assets/cours.js) ===== */
   .er-etape .cv-regle { text-align: center; font-size: 1.05rem; font-weight: 800; margin: 10px 0; line-height: 1.5; color: var(--ink); }
@@ -910,51 +911,9 @@ function montrer(debut, fin) {
     else fin.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, 60);
 }
-// étapes numérotées de la correction (une carte par étape), puis le résultat (fond gris)
-const nbS = n => String(n).replace('-', '−');                 // vrai signe moins
-const parS = n => n < 0 ? `(${nbS(n)})` : nbS(n);              // nombre négatif entre parenthèses
-const fortS = n => `<strong class="text-cyan-700">${nbS(n)}</strong>`;
-const etapeS = (titre, html) => `<div class="bg-white rounded-xl p-4 mb-3 border border-gray-100 text-sm"><span class="font-bold text-cyan-700">${titre}</span><br>${html}</div>`;
-const resultatS = html => `<div class="bg-cyan-100 rounded-xl p-4 border border-cyan-200 font-mono text-sm leading-relaxed">${html}</div>`;
-const nombreS = q => q.powIn ? `${fmtCoeff(q.coeff)} × ${p10(q.powIn)}` : fmtCoeff(q.coeff);
-
-// module 2 : préfixes seuls
-function etapesSimple(q) {
-  const e = q.from.exp - q.to.exp, fin = q.powIn + e, x = fmtCoeff(q.coeff), de = unitLabel(q.from, q.unit), vers = unitLabel(q.to, q.unit);
-  const milieu = q.powIn ? `${x} × ${p10(q.powIn)} × ${p10(e)} = ${x} × ${p10(fin)}` : `${x} × ${p10(e)}`;
-  return etapeS('① Exposant de conversion', `Départ − Arrivée = ${nbS(q.from.exp)} − (${nbS(q.to.exp)}) = ${fortS(e)}`) +
-    (q.powIn && (exM.n===6 || exM.n===8) ? etapeS('② Addition des puissances de 10', `La puissance du nombre (${p10(q.powIn)}) + exposant de conversion (${p10(e)}) = ${p10(fin)}`) : '') +
-    resultatS(`<strong>${nombreS(q)} ${de}</strong> = ${milieu} ${vers} = <strong class="text-cyan-700 text-base">${x} × ${p10(fin)} ${vers}</strong>`);
-}
-// module 3 : surfaces et volumes (préfixe puis puissance de l'unité), ou volume converti en litres
-function etapesSurface(q) {
-  const x = fmtCoeff(q.coeff);
-  if (q.type === 'pow') {
-    const base = q.from.exp - q.to.exp, e = base * q.from.pow, fin = q.powIn + e;
-    return etapeS('① Différence des exposants (préfixe)', `Départ (${q.from.label} → préfixe exp = ${nbS(q.from.exp)}) − Arrivée (${q.to.label} → préfixe exp = ${nbS(q.to.exp)}) = ${nbS(base)}`) +
-      etapeS(`② Multiplier par la puissance de l'unité (${q.from.pow})`, `Exposant de conversion = ${nbS(base)} × ${q.from.pow} = ${fortS(e)}<br><span class="text-gray-400 text-xs">(car (10<sup>${nbS(base)}</sup>)<sup>${q.from.pow}</sup> = 10<sup>${nbS(e)}</sup>)</span>`) +
-      (q.powIn ? etapeS('③ Addition des exposants', `Puissance initiale (${nbS(q.powIn)}) + exposant de conversion (${nbS(e)}) = ${fortS(fin)}`) : '') +
-      resultatS(`<strong>${nombreS(q)} ${q.from.label}</strong> = ${x} × ${p10(fin)} ${q.to.label}`);
-  }
-  const f = q.expL, c = -q.toLExp, equiv = f ? `${p10(f)} L` : '1 L', litres = f ? `${x} × ${p10(f)} L` : `${x} L`;
-  return etapeS('① Équivalence mémorisée', `1 ${q.fromUnit} = ${equiv}`) +
-    etapeS('② Valeur en litres', `${x} ${q.fromUnit} = ${x} × ${equiv} = <strong>${litres}</strong>`) +
-    (c ? etapeS(`③ Conversion L → ${q.toUnit}`, `1 L = ${p10(c)} ${q.toUnit} (exposant de conversion : 0 − ${parS(q.toLExp)} = ${nbS(c)})<br>
-      ${litres} = ${x} × ${p10(f)} × ${p10(c)} ${q.toUnit} = <strong>${x} × ${p10(f + c)} ${q.toUnit}</strong>`) : '') +
-    resultatS(`<strong>${x} ${q.fromUnit}</strong> = <strong class="text-cyan-700">${x} × ${p10(f + c)} ${q.toUnit}</strong>`);
-}
-// module 4 : unités composées
-function etapesComposee(q) {
-  const fin = q.powIn + q.expConv;
-  return etapeS(`① Unité au numérateur (${q.numUnit})`, `Départ − Arrivée = ${nbS(q.numFrom.exp)} − (${nbS(q.numTo.exp)}) = ${fortS(q.expNumPart)}`) +
-    etapeS(`② Unité au dénominateur (${q.denUnit}${sup(q.denPow)})`, `(Départ − Arrivée) × ${parS(q.denPow)} = (${nbS(q.denFrom.exp)} − (${nbS(q.denTo.exp)})) × ${parS(q.denPow)} = ${fortS(q.expDenPart)}`) +
-    etapeS('③ Exposant total', `${nbS(q.expNumPart)} + (${nbS(q.expDenPart)}) = ${fortS(q.expConv)}${q.powIn ? ` ; puis + puissance initiale (${nbS(q.powIn)}) = ${fortS(fin)}` : ''}`) +
-    resultatS(`<strong>${nombreS(q)} ${compLabelHTML(q.numFrom, q.numUnit, q.denFrom, q.denUnit, q.denPow)}</strong> = ${fmtCoeff(q.coeff)} × ${p10(fin)} ${compLabelHTML(q.numTo, q.numUnit, q.denTo, q.denUnit, q.denPow)}`);
-}
-
-// conv : question du cours (CV.simple, CV.puissance, CV.volume, CV.composee) avec valeur et diag(v) ; etapes : correction en étapes numérotées
+// conv : question du cours (CV.simple, CV.puissance, CV.volume, CV.composee) avec valeur, diag(v) et solution
 // renvoie true / false (juste ou faux), ou null si la réponse n'est pas lisible
-function corriger(cont, idC, idE, idBouton, conv, etapes, bouton) {
+function corriger(cont, idC, idE, idBouton, conv, bouton) {
   const v = lireReponse(cont, idC, idE);
   if (v === null) return null;
   const ok = Math.abs(v - conv.valeur) < Math.abs(conv.valeur) * 1e-9 + 1e-30;
@@ -963,7 +922,7 @@ function corriger(cont, idC, idE, idBouton, conv, etapes, bouton) {
   const fb = document.createElement('div');
   fb.className = (ok ? 'callout-success' : 'callout-danger') + ' mt-4';
   fb.innerHTML = `<p class="font-black text-lg mb-2">${ok ? 'Bonne réponse !' : 'Pas tout à fait…'}</p>${ok ? '' : `<p class="mb-3">${conv.diag(v)}</p>`}
-    <div class="cv-correction"><p class="font-bold">Correction :</p>${etapes}</div>`;
+    <div class="cv-correction"><p class="font-bold">Correction :</p>${conv.solution}</div>`;
   cont.appendChild(fb);
   const btnDiv = document.createElement('div');
   btnDiv.className = 'mt-5 text-center';
@@ -1045,7 +1004,7 @@ function renderEx() {
 
 function verifyEx() {
   const q = exM.qs[exM.q];
-  const ok = corriger(document.querySelector('#ex-container .bg-cyan-50'), 'inp-coeff', 'inp-exp', 'verify-btn', CV.simple(q), etapesSimple(q),
+  const ok = corriger(document.querySelector('#ex-container .bg-cyan-50'), 'inp-coeff', 'inp-exp', 'verify-btn', CV.simple(q),
     exM.q<exM.total-1 ? '<button class="btn-primary" onclick="exNext()">Question suivante →</button>' : '<button class="btn-primary" onclick="exEnd()">Voir mes résultats</button>');
   if (ok) exM.score++;
 }
@@ -1202,7 +1161,7 @@ function renderExSq() {
 
 function verifyExSq() {
   const q = exSq.qs[exSq.q];
-  const ok = corriger(document.querySelector('#exsq-container .bg-cyan-50'), 'sq-coeff', 'sq-exp', 'sq-verify-btn', q.type==='pow' ? CV.puissance(q) : CV.volume(q), etapesSurface(q),
+  const ok = corriger(document.querySelector('#exsq-container .bg-cyan-50'), 'sq-coeff', 'sq-exp', 'sq-verify-btn', q.type==='pow' ? CV.puissance(q) : CV.volume(q),
     exSq.q<exSq.total-1 ? '<button class="btn-primary" onclick="exSqNext()">Question suivante →</button>' : '<button class="btn-primary" onclick="exSqEnd()">Voir mes résultats</button>');
   if (ok) exSq.score++;
 }
@@ -1359,7 +1318,7 @@ function renderExComp() {
 
 function verifyExComp() {
   const q = exComp.qs[exComp.q];
-  const ok = corriger(document.querySelector('#excomp-container .bg-cyan-50'), 'comp-coeff', 'comp-exp', 'comp-verify-btn', CV.composee(q), etapesComposee(q),
+  const ok = corriger(document.querySelector('#excomp-container .bg-cyan-50'), 'comp-coeff', 'comp-exp', 'comp-verify-btn', CV.composee(q),
     exComp.q<exComp.total-1 ? '<button class="btn-primary" onclick="exCompNext()">Question suivante →</button>' : '<button class="btn-primary" onclick="exCompEnd()">Voir mes résultats</button>');
   if (ok) exComp.score++;
 }
@@ -1918,8 +1877,8 @@ const CV = (function () {
     new COURS.Cours(zone, def.etapes, { cle });
   }
 
-  /* ================= SÉRIES : même diagnostic que dans les cours ================= */
-  const partie = q => q.parties[0];                                   // { valeur, diag(v) }
+  /* ================= SÉRIES : même diagnostic et même correction que dans les cours ================= */
+  const partie = q => q.parties[0];                                   // { valeur, diag(v), solution }
   const prefixeDe = s => PR(s.slice(0, -1));                          // 'cm' → c
   // volume en m³, dm³ ou cm³ à écrire en L, dL, cL… : q.expL (1 unité = 10^expL L), q.toLExp (préfixe d'arrivée)
   function volume(q) {
@@ -1931,7 +1890,9 @@ const CV = (function () {
     erreurs.push([E - 3, 'Le litre n\'est pas le m³ : 1&nbsp;L = 1&nbsp;dm³.']);
     return conversion({ x, de: q.fromUnit, vers: q.toUnit, termes: [{ a: f, b: e, k: 1 }], erreurs,
       aide: `Écris d'abord le volume en litres (${equiv}), puis convertis les L en ${q.toUnit}.`,
-      solution: () => '' });
+      solution: () => `<p>Correspondance : ${equiv}.</p>
+        ${e ? `<p>Des L aux ${q.toUnit} : 0 − ${par(e)} = ${ent(-e)}</p><p>Exposant de conversion : ${ent(f)} + ${par(-e)} = <b>${ent(E)}</b></p>` : ''}
+        <p class="crs-calc">${nb(x)}&nbsp;${q.fromUnit}${e && f ? `<br>= ${ecr(x, f)}&nbsp;L<br>` : ' '}= <span class="c">${ecr(x, E)}&nbsp;${q.toUnit}</span>${E ? simple(x * Math.pow(10, E), q.toUnit) : ''}</p>` });
   }
   return { lancer,
     simple: q => partie(conv1(q.coeff, q.powIn, q.from, q.to, q.unit)),

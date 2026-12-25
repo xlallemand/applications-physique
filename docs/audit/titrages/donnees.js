@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La valeur arrondie affichée est toujours acceptée, dans les cours, les séries et les exercices.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "La valeur arrondie affichée est toujours acceptée, dans les cours, les séries et les exercices."
   },
   {
    "id": "TI-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« 5 × 2,0 × 10⁻² × 17,4 » et « 2 × 20,0 » : signe × devant tout nombre. Même correction dans la composition du système (série 3), où le défaut existait aussi.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« 5 × 2,0 × 10⁻² × 17,4 » et « 2 × 20,0 » : signe × devant tout nombre. Même correction dans la composition du système (série 3), où le défaut existait aussi."
   },
   {
    "id": "TI-03",
@@ -65,9 +61,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice 12 : la conversion des mmol a sa ligne, puis (2,0 × 10⁻² × 11,4) / 20,0.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Exercice 12 : la conversion des mmol a sa ligne, puis (2,0 × 10⁻² × 11,4) / 20,0."
   },
   {
    "id": "TI-04",
@@ -84,9 +78,7 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé se reprend à la question où l’élève s’est arrêté.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Un exercice commencé se reprend à la question où l’élève s’est arrêté."
   },
   {
    "id": "TI-05",
@@ -103,9 +95,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 1c : un acide titré et une base titrée, dans un ordre au hasard.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Cours 1c : un acide titré et une base titrée, dans un ordre au hasard."
   },
   {
    "id": "TI-06",
@@ -123,9 +113,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Les phrases des exemples passent à la ligne ; indicateurs en bandes colorées (cours 2a et fiche 2).",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Phrases mal construites avec les indicateurs colorés » (TI2-01). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Phrases mal construites avec les indicateurs colorés » (TI2-01). Ce résultat reste valable."
   },
   {
    "id": "TI-07",
@@ -142,9 +130,7 @@ window.AUDIT = {
    "apres": "captures/07-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le graphique des droites est dessiné à la taille de l’écran : textes de 12 px sur téléphone (cours 2c, série 2, exercices 11 et 12).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Le graphique des droites est dessiné à la taille de l’écran : textes de 12 px sur téléphone (cours 2c, série 2, exercices 11 et 12)."
   },
   {
    "id": "TI-08",
@@ -161,9 +147,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "4,05 s’arrondit à 4,1 dans toute l’application.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "4,05 s’arrondit à 4,1 dans toute l’application."
   },
   {
    "id": "TI-09",
@@ -180,9 +164,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« un comprimé d’aspirine », « La soude est une base forte », « L’acide nitrique est un acide fort » ; mauvais choix HNO₃ et NO₃⁻ pour l’acide nitrique.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« un comprimé d’aspirine », « La soude est une base forte », « L’acide nitrique est un acide fort » ; mauvais choix HNO₃ et NO₃⁻ pour l’acide nitrique."
   },
   {
    "id": "TI-10",
@@ -200,9 +182,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées dans toute l’application.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Phrases mal construites avec les indicateurs colorés » (TI2-01). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Phrases mal construites avec les indicateurs colorés » (TI2-01). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

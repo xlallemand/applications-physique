@@ -24,12 +24,9 @@ window.AUDIT = {
    "prop": "Même règle : mélange par défaut.",
    "ou": "Pages et lignes ci-dessus",
    "page": "",
-   "commit": "d2d41d6f",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Les 26 questions concernées sont mélangées : la bonne réponse n'est plus toujours en premier."
+   "apres": ""
   },
   {
    "id": "GE2-02",
@@ -41,12 +38,9 @@ window.AUDIT = {
    "prop": "Remettre 32 px de large au bouton ±, et une zone tactile de 46 px de haut à « ← Liste des exercices » sans changer le texte. Les styles sont copiés dans chaque application : même modification partout.",
    "ou": "Feuilles de style de chaque application (.ph-pm, .ph-retour-liste)",
    "page": "",
-   "commit": "859bcc5a",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Bouton ± de 32 px de large et zone tactile de 46 px de haut pour « ← Liste des exercices », dans toutes les applications. Le texte ne change pas."
+   "apres": ""
   },
   {
    "id": "GE2-03",
@@ -58,12 +52,9 @@ window.AUDIT = {
    "prop": "Commencer par la règle graduée : à cette taille, n'écrire qu'un chiffre sur deux ou sur cinq, en plus gros. Pour les autres, grossir le texte quand la figure est étroite.",
    "ou": "Figures citées ci-dessus",
    "page": "",
-   "commit": "811ab769",
+   "commit": "",
    "avant": "captures/03.jpg",
-   "apres": "captures/03-apres.jpg",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Règle graduée, écran d'oscilloscope, banc optique, transformateur, multimètre et graphiques : textes d'au moins 7 px sur téléphone."
+   "apres": ""
   },
   {
    "id": "GE2-04",
@@ -75,12 +66,9 @@ window.AUDIT = {
    "prop": "Ajouter les espaces insécables.",
    "ou": "Pages citées ci-dessus",
    "page": "",
-   "commit": "bbcbb569 3037f986",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Espaces insécables ajoutées dans les six applications."
+   "apres": ""
   },
   {
    "id": "GE2-05",
@@ -92,14 +80,12 @@ window.AUDIT = {
    "prop": "Écrire dans la case la valeur arrondie de la correction (réglage <code>affiche</code>, déjà utilisé ailleurs).",
    "ou": "Modules ci-dessus",
    "page": "",
-   "commit": "890db901",
+   "commit": "890db90",
    "avant": "captures/05.jpg",
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La case affiche l'arrondi écrit dans la correction, dans les 13 applications concernées. Vérifié sur 200 tirages par série.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "La case affiche l'arrondi écrit dans la correction, dans les 13 applications concernées. Vérifié sur 200 tirages par série."
   },
   {
    "id": "GE2-06",
@@ -111,14 +97,12 @@ window.AUDIT = {
    "prop": "Dans le moteur des séries : si une question est identique à une question déjà tirée, la retirer au sort. Une seule règle, sans changer les questions.",
    "ou": "Moteur de série de chaque application",
    "page": "",
-   "commit": "0c27f353",
+   "commit": "0c27f35",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Règle commune à toutes les séries : une question identique à une question déjà tirée est tirée à nouveau. Plus aucun doublon sur 150 tirages par série.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Règle commune à toutes les séries : une question identique à une question déjà tirée est tirée à nouveau. Plus aucun doublon sur 150 tirages par série."
   },
   {
    "id": "GE2-07",
@@ -130,14 +114,12 @@ window.AUDIT = {
    "prop": "Ajouter l'icône, question par question : seulement quand le calcul ne se fait pas de tête.",
    "ou": "Applications ci-dessus",
    "page": "",
-   "commit": "5ced8e60",
+   "commit": "5ced8e6",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Icône ajoutée dans 20 applications, après examen de chaque question : seulement quand le calcul ne se fait pas de tête. Rien à ajouter dans equations-en-physique, oxydoreduction-spe et rappels-1ere-sti2d (aucun calcul à la calculatrice).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Icône ajoutée dans 20 applications, après examen de chaque question : seulement quand le calcul ne se fait pas de tête. Rien à ajouter dans equations-en-physique, oxydoreduction-spe et rappels-1ere-sti2d (aucun calcul à la calculatrice)."
   },
   {
    "id": "GE2-08",
@@ -149,12 +131,12 @@ window.AUDIT = {
    "prop": "Une feuille de style d'impression commune : pas de bandeau, de sommaire ni de boutons ; une figure ou une formule n'est jamais coupée.",
    "ou": "assets/cours.css et assets/sommaire.css, pour les 228 fiches",
    "page": "",
-   "commit": "c576aefd dab72b2c",
+   "commit": "c576aef",
    "avant": "captures/08.jpg",
    "apres": "captures/08-apres.jpg",
-   "choix": "modifier",
-   "commentaire": "Ajouter la règle dans un fichier .md pour que ce soit fait dans chaque nouvelle application. Vérifier les applications lunette astronomique de TSpé qui a été modifiée depuis l'audit et celle de 1ère sur les lentilles qui a été développée après l'audit.",
-   "fait": "Ni bandeau, ni sommaire, ni boutons ; figures, formules et encadrés jamais coupés, dans toutes les applications (règles dans assets/theme.css). Retouche : la règle est écrite dans CLAUDE.md et dans la charte (§4 et §10), pour toute nouvelle application. Fiches de « Lunette astronomique » et d'« Images et couleurs » imprimées en PDF et regardées : boutons vers une autre application masqués, « |γ| < 1 » jamais coupé, figures réduites pour que la fiche 1 d'« Images et couleurs » tienne sur deux pages."
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Ni bandeau, ni sommaire, ni boutons ; figures, formules et encadrés jamais coupés. Les 228 fiches ont été imprimées en PDF et regardées. Les règles sont dans assets/theme.css, seul fichier chargé par toutes les fiches. Seul le tableau des familles de la nomenclature, plus haut qu'une page, continue sur la suivante, entre deux lignes."
   },
   {
    "id": "GE2-09",
@@ -166,14 +148,12 @@ window.AUDIT = {
    "prop": "Ajouter ces mots-clés dans <code>APPS</code> et ne plus tenir compte du « s » final dans la recherche.",
    "ou": "index.html : mots-clés (l. 596 et suivantes) et fonction trouve (l. 982)",
    "page": "",
-   "commit": "77c7b769",
+   "commit": "77c7b76",
    "avant": "captures/09.jpg",
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tous les mots signalés donnent un résultat, au singulier comme au pluriel. « Python » mène à « Mesures et incertitudes » (Tle), seule version qui a des programmes Python.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Tous les mots signalés donnent un résultat, au singulier comme au pluriel. « Python » mène à « Mesures et incertitudes » (Tle), seule version qui a des programmes Python."
   },
   {
    "id": "GE2-10",
@@ -185,12 +165,9 @@ window.AUDIT = {
    "prop": "Laisser ces textes passer à la ligne.",
    "ou": "Pages ci-dessus",
    "page": "",
-   "commit": "2c01bf0a",
+   "commit": "",
    "avant": "captures/10.jpg",
-   "apres": "captures/10-apres.jpg",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Plus aucun débordement à 360 px : les textes passent à la ligne."
+   "apres": ""
   },
   {
    "id": "GE2-11",
@@ -202,12 +179,9 @@ window.AUDIT = {
    "prop": "Écrire « avec la même numérotation » et retirer « dans le même ordre ».",
    "ou": "electrolyse, lois-newton et cinetique-chimique : module_5.html",
    "page": "",
-   "commit": "8fcbf9f2",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "« avec la même numérotation » partout où la page regroupe les exercices par thème ; « dans le même ordre » est retiré."
+   "apres": ""
   },
   {
    "id": "GE2-12",
@@ -219,12 +193,9 @@ window.AUDIT = {
    "prop": "Afficher la valeur de la correction, et garder un chiffre de plus dans les calculs intermédiaires. <b>Modifie des corrigés</b> : à reporter sur le papier.",
    "ou": "Pages ci-dessus",
    "page": "",
-   "commit": "c23a3c95",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "La case affiche la valeur de la correction, et les calculs intermédiaires ont un chiffre de plus. Contrôlé sur les cours, les séries et les feuilles d'exercices. Les corrections papier des chapitres 14 et 15 ne changent pas."
+   "apres": ""
   },
   {
    "id": "GE2-13",
@@ -236,12 +207,9 @@ window.AUDIT = {
    "prop": "Utiliser le gris plus foncé du thème pour ces textes.",
    "ou": "assets : classe som-ligne-n (couleur --ink-3)",
    "page": "",
-   "commit": "9737b70c a585c9ff",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Compteurs, unités et titres de tableaux en gris plus foncé, dans toutes les applications concernées."
+   "apres": ""
   },
   {
    "id": "GE2-14",
@@ -253,12 +221,9 @@ window.AUDIT = {
    "prop": "Ajouter une courte description à chaque figure et un nom à chaque champ.",
    "ou": "Pages ci-dessus",
    "page": "",
-   "commit": "e113e1f8 3037f986",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Chaque figure signalée a une description et chaque champ a un nom, y compris dans les séries."
+   "apres": ""
   }
  ]
 };

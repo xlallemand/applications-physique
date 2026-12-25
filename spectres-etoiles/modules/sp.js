@@ -135,17 +135,6 @@
     return L1;
   }
 
-  // descriptions lues par les lecteurs d'écran (nombre de raies, sans leur longueur d'onde)
-  const pluriel = (n, s, p) => `${n} ${n > 1 ? p : s}`;
-  function decrireSpectre(o) {
-    const em = (o.emission || []).length, ab = (o.absorption || []).length, ba = (o.bandes || []).length;
-    const fond = o.fond === 'noir' ? 'fond noir' : 'fond coloré continu';
-    const raies = [em && pluriel(em, 'raie colorée', 'raies colorées'), ab && pluriel(ab, 'raie noire', 'raies noires'), ba && pluriel(ba, 'bande sombre', 'bandes sombres')].filter(Boolean);
-    return `Spectre de ${L0} à ${L1} nm : ${fond}${raies.length ? ', ' + raies.join(', ') : ''}`;
-  }
-  const decrireProfil = o => `Courbe de l'intensité lumineuse en fonction de la longueur d'onde${o.echelle === false ? '' : ', avec une échelle de température'}${o.max === false ? '' : ' ; le maximum est repéré par des pointillés'}`;
-  const nommer = (cv, t) => { cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', t); };
-
   function spectre(el, o) {
     const cv = document.createElement('canvas');
     cv.className = 'sp-canvas';
@@ -153,7 +142,7 @@
     let opts = Object.assign({}, o), w = 0;
     const tracer = force => {
       const nw = el.clientWidth;
-      if (nw > 0 && (force || nw !== w)) { w = nw; dessiner(cv, opts, w); nommer(cv, decrireSpectre(opts)); }
+      if (nw > 0 && (force || nw !== w)) { w = nw; dessiner(cv, opts, w); }
     };
     if (window.ResizeObserver) new ResizeObserver(() => tracer(false)).observe(el);
     else window.addEventListener('resize', () => tracer(false));
@@ -253,7 +242,7 @@
     let opts = Object.assign({}, o), w = 0;
     const tracer = force => {
       const nw = el.clientWidth;
-      if (nw > 0 && (force || nw !== w)) { w = nw; dessinerProfil(cv, opts, w); nommer(cv, decrireProfil(opts)); }
+      if (nw > 0 && (force || nw !== w)) { w = nw; dessinerProfil(cv, opts, w); }
     };
     if (window.ResizeObserver) new ResizeObserver(() => tracer(false)).observe(el);
     else window.addEventListener('resize', () => tracer(false));

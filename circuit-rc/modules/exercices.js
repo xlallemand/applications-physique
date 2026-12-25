@@ -31,14 +31,7 @@
   const sans = h => String(h).replace(/<[^>]+>/g, '');
   // fabriques de parties
   const choix = (q, options, bonne, correction, opts) => Object.assign({ type: 'choix', q, options: options.map(x => o(x[0], x[1])), bonne, correction, colonne: options.some(x => sans(x[1]).length > 22) }, opts);
-  // réponse affichée dans la case : la valeur écrite dans la correction (la dernière à moins de 5 % de la valeur exacte)
-  const ecrite = (valeur, correction) => {
-    const t = String(correction || '').replace(/<sup>/g, '^').replace(/<[^>]+>|\u202f/g, '').replace(/\u00a0/g, ' ').replace(/−/g, '-');
-    const L = [...t.matchAll(/(\d{1,3}(?: \d{3})+|\d+)(,\d+)?(?: × 10\^(-?\d+))?/g)].map(m => ({ x: +(m[1].replace(/ /g, '') + (m[2] || '').replace(',', '.') + 'e' + (m[3] || 0)), t: m[3] ? null : (m[1] + (m[2] || '')) }));
-    const v = L.filter(a => valeur > 0 && Math.abs(a.x / valeur - 1) <= .05).pop();
-    return v ? { affiche: v.t || fmt(+v.x.toPrecision(3)) } : {};
-  };
-  const nombre = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, correction, signe: false, rel: .03, calc: true, cs: 2 }, ecrite(valeur, correction), opts);
+  const nombre = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, correction, signe: false, rel: .03, calc: true, cs: 2 }, opts);
   const scient = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, correction, cs: 2, rel: .03, calc: true }, opts);
   const grille = (q, lignes, options, correction, opts) => Object.assign({ type: 'grille', q, lignes, options: options.map(x => o(x[0], x[1])), correction }, opts);
   const proche = (a, b, r) => Math.abs(a - b) <= r * Math.abs(b);

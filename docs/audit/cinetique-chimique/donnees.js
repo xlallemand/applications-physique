@@ -28,9 +28,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le calcul est remis en place : [RCl] ≈ 4,9 mmol·L<sup>−1</sup>, accepté et affiché.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Le calcul est remis en place : [RCl] ≈ 4,9 mmol·L<sup>−1</sup>, accepté et affiché."
   },
   {
    "id": "CC-02",
@@ -47,9 +45,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les choix des exercices sont mélangés à chaque ouverture.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Les choix des exercices sont mélangés à chaque ouverture."
   },
   {
    "id": "CC-03",
@@ -66,9 +62,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une phrase pour chaque mauvais choix des 55 questions à choix.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Une phrase pour chaque mauvais choix des 55 questions à choix."
   },
   {
    "id": "CC-04",
@@ -85,9 +79,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté ; les questions déjà faites restent consultables.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté ; les questions déjà faites restent consultables."
   },
   {
    "id": "CC-05",
@@ -104,9 +96,7 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Nouvel exercice P (8 questions) sur les mesures de N<sub>2</sub>O<sub>5</sub> : lire les listes, compléter la ligne de la vitesse, choisir ce qu'on trace, lire le graphique, calculer k.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Nouvel exercice P (8 questions) sur les mesures de N<sub>2</sub>O<sub>5</sub> : lire les listes, compléter la ligne de la vitesse, choisir ce qu'on trace, lire le graphique, calculer k."
   },
   {
    "id": "CC-06",
@@ -123,9 +113,7 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Phrases à la ligne ; équations coupées avant la flèche quand la place manque. Plus aucun encadré ne défile à 390 px, cours et corrections des exercices.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Phrases à la ligne ; équations coupées avant la flèche quand la place manque. Plus aucun encadré ne défile à 390 px, cours et corrections des exercices."
   },
   {
    "id": "CC-07",
@@ -142,9 +130,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "modifier",
    "commentaire": "ne pas mettre les unités dans les coordonnées des points (laisser A(10 ; 62)",
-   "fait": "« à la date t = 15 h » ; coordonnées laissées sans unité, A(10 ; 62), comme demandé. Quantités à 2 décimales (0,45 et 0,20 mol, résultat 0,33 mol) ; mêmes réglages dans les questions sur l'absorbance et la conductivité.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« à la date t = 15 h » ; coordonnées laissées sans unité, A(10 ; 62), comme demandé. Quantités à 2 décimales (0,45 et 0,20 mol, résultat 0,33 mol) ; mêmes réglages dans les questions sur l'absorbance et la conductivité."
   },
   {
    "id": "CC-08",
@@ -161,9 +147,7 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "modifier",
    "commentaire": "remplacer",
-   "fait": "« Selon la tangente tracée, on trouve entre 1,2 et 1,7 mmol·L<sup>−1</sup>·min<sup>−1</sup> » (exercice 10) et « entre 2,2 × 10<sup>−4</sup> et 2,5 × 10<sup>−4</sup> mol·L<sup>−1</sup>·s<sup>−1</sup> » (exercice 16). Ces valeurs sont acceptées.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« Selon la tangente tracée, on trouve entre 1,2 et 1,7 mmol·L<sup>−1</sup>·min<sup>−1</sup> » (exercice 10) et « entre 2,2 × 10<sup>−4</sup> et 2,5 × 10<sup>−4</sup> mol·L<sup>−1</sup>·s<sup>−1</sup> » (exercice 16). Ces valeurs sont acceptées."
   },
   {
    "id": "CC-09",
@@ -181,9 +165,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables ajoutées ; le lien de l'atelier s'ouvre dans une nouvelle fenêtre.",
-   "depuis": "Des espaces insécables ont été ajoutées sur les mêmes lignes. Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Des espaces insécables ont été ajoutées sur les mêmes lignes. Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

@@ -250,7 +250,7 @@
       s.push(`<path d="${chemin(g, t => composante(spec, sur, ms(t)), sur === 0 ? 2 : n)}" fill="none" stroke="${coulDe(sur)}" stroke-width="3"/>`);
     }
     s.push('</g>');
-    if (o.moyenne) s.push(`<text class="fo-txt fo-txt-moy" x="${g.x0 + 6}" y="${g.Y(spec.a0 || 0) - 6}">valeur moyenne\u00a0=\u00a0${sub('a', 0, `\u00a0=\u00a0${fmt(spec.a0 || 0)}\u00a0${o.unite}`)}</text>`);
+    if (o.moyenne) s.push(`<text class="fo-txt fo-txt-moy" x="${g.x0 + 6}" y="${g.Y(spec.a0 || 0) - 6}">valeur moyenne = ${sub('a', 0, ` = ${fmt(spec.a0 || 0)} ${o.unite}`)}</text>`);
     if (o.mesure) s.push(svgMesure(g, o.mesure));
     return `<svg class="fo-svg" viewBox="0 0 ${o.W} ${g.H}" width="${o.W}" height="${g.H}" role="img" aria-label="${o.aria || `Graphique de ${o.nom}(t) en fonction du temps, de 0 à ${etiq(ax.tmax)} ms`}">${s.join('')}</svg>`;
   }

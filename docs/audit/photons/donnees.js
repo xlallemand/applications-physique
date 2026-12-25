@@ -28,9 +28,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice 2 avec 4,31 eV : ν<sub>s</sub> = 1,04 × 10<sup>15</sup> Hz, E<sub>c</sub> = 1,30 × 10<sup>−18</sup> J ≈ 8,12 eV, v = 1,69 × 10<sup>6</sup> m·s<sup>−1</sup>. L'énoncé diffère donc de la feuille papier (9,41 eV).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Exercice 2 avec 4,31 eV : ν<sub>s</sub> = 1,04 × 10<sup>15</sup> Hz, E<sub>c</sub> = 1,30 × 10<sup>−18</sup> J ≈ 8,12 eV, v = 1,69 × 10<sup>6</sup> m·s<sup>−1</sup>. L'énoncé diffère donc de la feuille papier (9,41 eV)."
   },
   {
    "id": "PH-02",
@@ -47,9 +45,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les 14 questions à choix des exercices sont mélangées.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Les 14 questions à choix des exercices sont mélangées."
   },
   {
    "id": "PH-03",
@@ -66,9 +62,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une explication pour chacun des 15 mauvais choix qui n'en avaient pas.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Une explication pour chacun des 15 mauvais choix qui n'en avaient pas."
   },
   {
    "id": "PH-04",
@@ -86,9 +80,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Introduction des exercices : nombre et ordre faux » (PH2-05). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Introduction des exercices : nombre et ordre faux » (PH2-05). Ce résultat reste valable."
   },
   {
    "id": "PH-05",
@@ -121,9 +113,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« 3,0 eV » et « ≈ 0,20 », puis « = 20 % » sur la ligne suivante.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« 3,0 eV » et « ≈ 0,20 », puis « = 20 % » sur la ligne suivante."
   },
   {
    "id": "PH-07",
@@ -140,9 +130,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Notes supprimées.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Notes supprimées."
   },
   {
    "id": "PH-08",
@@ -159,9 +147,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le lien s'ouvre dans une nouvelle fenêtre (flèche ↗).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Le lien s'ouvre dans une nouvelle fenêtre (flèche ↗)."
   },
   {
    "id": "PH-09",
@@ -179,9 +165,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Sous 520 px, les trois cas sont l'un sous l'autre, textes de 13 px au moins. Corrigé aussi, sur tous les écrans : le premier titre affichait « ν s » au lieu de « ν &lt; ν<sub>s</sub> ». Espaces insécables ajoutées.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Des calculs écrits qui ne donnent pas le résultat affiché » (PH2-02). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Des calculs écrits qui ne donnent pas le résultat affiché » (PH2-02). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

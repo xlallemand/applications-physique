@@ -26,9 +26,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La règle « puissance marquée = P » est limitée aux appareils domestiques ; un encadré prévient pour la plaque d'un moteur (cours, bilan, fiche). Les énoncés de moteurs disent maintenant « absorbe » ou « utiles ». Micro-ondes retiré.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "La règle « puissance marquée = P » est limitée aux appareils domestiques ; un encadré prévient pour la plaque d'un moteur (cours, bilan, fiche). Les énoncés de moteurs disent maintenant « absorbe » ou « utiles ». Micro-ondes retiré."
   },
   {
    "id": "PT-02",
@@ -45,9 +43,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sur téléphone, tous les textes des graphiques et de la règle font au moins 10 px ; une graduation sur deux quand elles sont serrées.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Sur téléphone, tous les textes des graphiques et de la règle font au moins 10 px ; une graduation sur deux quand elles sont serrées."
   },
   {
    "id": "PT-03",
@@ -64,9 +60,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "S est en VA dans le cours, la fiche et la série ; une phrase signale que certains énoncés écrivent W.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "S est en VA dans le cours, la fiche et la série ; une phrase signale que certains énoncés écrivent W."
   },
   {
    "id": "PT-04",
@@ -83,9 +77,7 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« S = 230 × 4,5 = 1 035 VA », « 4,00 A » ; k et η demandés à 2 chiffres significatifs.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« S = 230 × 4,5 = 1 035 VA », « 4,00 A » ; k et η demandés à 2 chiffres significatifs."
   },
   {
    "id": "PT-05",
@@ -102,9 +94,7 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Condensateurs : un encadré dans le bilan de l'activité 2 et la fiche 2, une question dans la série 4.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Condensateurs : un encadré dans le bilan de l'activité 2 et la fiche 2, une question dans la série 4."
   },
   {
    "id": "PT-06",
@@ -121,9 +111,7 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Chaque mauvais résultat des questions « Calcul » a son explication.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Chaque mauvais résultat des questions « Calcul » a son explication."
   },
   {
    "id": "PT-07",
@@ -141,9 +129,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, contrôle des pages affichées.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

@@ -27,9 +27,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "L'animation s'arrête quand on recommence et la surbrillance s'efface après un refus.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "LE2-02",
@@ -47,9 +45,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Un message demande une raison après « et ».",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ],
  "phase": "resultat"

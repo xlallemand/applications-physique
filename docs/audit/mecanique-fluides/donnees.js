@@ -28,9 +28,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Choix mélangés dans les cours, les séries et les exercices. L'ordre reste fixe pour augmente / diminue, remonte / coule et oui / non.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Choix mélangés dans les cours, les séries et les exercices. L'ordre reste fixe pour augmente / diminue, remonte / coule et oui / non."
   },
   {
    "id": "MF-02",
@@ -47,9 +45,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté."
   },
   {
    "id": "MF-03",
@@ -66,9 +62,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté."
   },
   {
    "id": "MF-04",
@@ -85,9 +79,7 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Données et résultats écrits avec 2 chiffres au moins, y compris les durées de la baignoire (cours 2a). Couronne : V₂ − V₁ calculé avec un chiffre de plus (1,123 et 1,036 × 10<sup>−1</sup> L), soit 8,7 mL ≈ 9 mL ; 8 à 10 mL acceptés.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Données et résultats écrits avec 2 chiffres au moins, y compris les durées de la baignoire (cours 2a). Couronne : V₂ − V₁ calculé avec un chiffre de plus (1,123 et 1,036 × 10<sup>−1</sup> L), soit 8,7 mL ≈ 9 mL ; 8 à 10 mL acceptés."
   },
   {
    "id": "MF-05",
@@ -104,9 +96,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Un bloc de chêne sec », « un récipient d'huile », « Déduis-en » ; accord fait aussi pour une brique, une bille et une bûche : « immergée », « elle coule ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« Un bloc de chêne sec », « un récipient d'huile », « Déduis-en » ; accord fait aussi pour une brique, une bille et une bûche : « immergée », « elle coule »."
   },
   {
    "id": "MF-06",
@@ -123,9 +113,7 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les textes des deux tableaux passent à la ligne. Un calcul trop long pour l'écran passe à la ligne avant le signe = ; plus aucun encadré ne défile à 390 px, dans les cours comme dans les corrections.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Les textes des deux tableaux passent à la ligne. Un calcul trop long pour l'écran passe à la ligne avant le signe = ; plus aucun encadré ne défile à 390 px, dans les cours comme dans les corrections."
   },
   {
    "id": "MF-07",
@@ -143,9 +131,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables ajoutées, y compris dans les textes de la simulation du tube de Venturi.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Une réponse bien arrondie est refusée » (MF2-01) ; « Des calculs écrits qui ne donnent pas le résultat affiché » (MF2-02). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Une réponse bien arrondie est refusée » (MF2-01) ; « Des calculs écrits qui ne donnent pas le résultat affiché » (MF2-02). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "H₃O⁺ + HO⁻ → 2 H₂O s'affiche avec ses deux réactifs.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "H₃O⁺ + HO⁻ → 2 H₂O s'affiche avec ses deux réactifs."
   },
   {
    "id": "AC-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Avec quelle espèce… » : bonne réponse tirée parmi NH₃, CH₃NH₂, HO⁻, CO₃²⁻, et CH₃COO⁻ avec un acide fort. Cl⁻ et NO₃⁻ retirés de « acide ou base ? ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« Avec quelle espèce… » : bonne réponse tirée parmi NH₃, CH₃NH₂, HO⁻, CO₃²⁻, et CH₃COO⁻ avec un acide fort. Cl⁻ et NO₃⁻ retirés de « acide ou base ? »."
   },
   {
    "id": "AC-03",
@@ -65,9 +61,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Remarque ajoutée à la fin de la correction de l'exercice 20 ; les 6,3 mL attendus ne changent pas.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Remarque ajoutée à la fin de la correction de l'exercice 20 ; les 6,3 mL attendus ne changent pas."
   },
   {
    "id": "AC-04",
@@ -84,9 +78,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice repris à la question où il avait été laissé.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Exercice repris à la question où il avait été laissé."
   },
   {
    "id": "AC-05",
@@ -103,9 +95,7 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Résultats arrondis à 2 chiffres : 0,054 mol.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Résultats arrondis à 2 chiffres : 0,054 mol."
   },
   {
    "id": "AC-06",
@@ -138,9 +128,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« d'acide méthanoïque », « disparaissent-elles » pour les anguilles et les crevettes.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« d'acide méthanoïque », « disparaissent-elles » pour les anguilles et les crevettes."
   },
   {
    "id": "AC-08",
@@ -158,9 +146,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, pages affichées recontrôlées.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

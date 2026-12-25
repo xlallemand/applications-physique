@@ -652,7 +652,7 @@ button.bg-slate-700:disabled { background: var(--line-strong); color: #fff; }
   @page { size: A4; margin: 12mm; }
   .app-topbar, .app-navmenu, .app-navmenu-overlay,
   .som-barre, .som-barre-esp, .som-voile, .som-som, .cin-barre, .cin-barre-esp, .cin-voile, .cin-som, .te-barre, .te-barre-esp, .te-voile, .te-som,
-  .inc-volet-b, .inc-volet, .som-fiche .ph-lien-app, .som-fiche-liens, .cin-fiche-liens, .te-fiche-liens,
+  .inc-volet-b, .inc-volet, .som-fiche-liens, .cin-fiche-liens, .te-fiche-liens,
   .som-fiche button, .som-fiche .btn, .cin-fiche button, .cin-fiche .btn, .te-fiche button, .te-fiche .btn { display: none !important; }
   html:not(.rev-imprimer) body { padding: 0 !important; background: #fff; }
   .er-page.som-fiche, .er-page.cin-fiche, .er-page.te-fiche { max-width: none; padding: 0; margin: 0; }

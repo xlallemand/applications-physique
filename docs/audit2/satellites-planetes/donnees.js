@@ -33,9 +33,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« d'Uranus », « d'un satellite Sentinel ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« d'Uranus », « d'un satellite Sentinel »."
   },
   {
    "id": "SP2-02",
@@ -53,9 +51,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "X est arrondi par excès : la phrase est toujours vraie.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ],
  "phase": "resultat"

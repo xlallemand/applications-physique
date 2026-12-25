@@ -28,9 +28,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Séries 1 et 4 : les couples sont inversés à partir des deux espèces ; plus aucun choix en double.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Séries 1 et 4 : les couples sont inversés à partir des deux espèces ; plus aucun choix en double."
   },
   {
    "id": "AB-02",
@@ -47,9 +45,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Fins des séries 5 et 6 : les boutons ouvrent les bonnes pages (même commit que AB-01).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Fins des séries 5 et 6 : les boutons ouvrent les bonnes pages (même commit que AB-01)."
   },
   {
    "id": "AB-03",
@@ -66,9 +62,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tout arrondi correct est accepté (2 chiffres significatifs au moins), tableaux compris. Le moteur est commun avec Force des acides et des bases, qui en profite.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Tout arrondi correct est accepté (2 chiffres significatifs au moins), tableaux compris. Le moteur est commun avec Force des acides et des bases, qui en profite."
   },
   {
    "id": "AB-04",
@@ -85,9 +79,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 1a, 1b, 3a, 3b, 6a, 6c : la bonne réponse n’est plus toujours la première.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Cours 1a, 1b, 3a, 3b, 6a, 6c : la bonne réponse n’est plus toujours la première."
   },
   {
    "id": "AB-05",
@@ -104,9 +96,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "16 questions : chaque mauvais choix a son explication.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "16 questions : chaque mauvais choix a son explication."
   },
   {
    "id": "AB-06",
@@ -124,9 +114,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Cours 3b : l’élève complète lui-même les schémas de Lewis de l’ion éthanoate et de l’ion méthylammonium (doublets et charge). Série 3 : une question sur la formule semi-développée, à la place d’une des deux questions « H acide ». Exercice 17 : question 1 ajoutée (schéma de Lewis de HI).",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La même question deux fois dans une série » (GE2-06) ; « Schémas de Lewis : le clavier perdait l'atome choisi » (AB2-05). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La même question deux fois dans une série » (GE2-06) ; « Schémas de Lewis : le clavier perdait l'atome choisi » (AB2-05). Ce résultat reste valable."
   },
   {
    "id": "AB-07",
@@ -143,9 +131,7 @@ window.AUDIT = {
    "apres": "captures/07-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé se reprend à la question où l’élève s’est arrêté ; les questions déjà faites restent consultables.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Un exercice commencé se reprend à la question où l’élève s’est arrêté ; les questions déjà faites restent consultables."
   },
   {
    "id": "AB-08",
@@ -162,9 +148,7 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Manipulation : la consigne « Glisse le H sur l’atome qui le capte » n’apparaît que si une espèce capte. La page est cochée après une réussite dans chacune des trois situations, plus à l’ouverture du bilan.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Manipulation : la consigne « Glisse le H sur l’atome qui le capte » n’apparaît que si une espèce capte. La page est cochée après une réussite dans chacune des trois situations, plus à l’ouverture du bilan."
   },
   {
    "id": "AB-09",
@@ -181,9 +165,7 @@ window.AUDIT = {
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Dans toutes les corrections, une suite d’égalités est écrite une étape par ligne (assets/calcul-lignes.js) ; fiches 5 et 6 réécrites.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Dans toutes les corrections, une suite d’égalités est écrite une étape par ligne (assets/calcul-lignes.js) ; fiches 5 et 6 réécrites."
   },
   {
    "id": "AB-10",
@@ -200,9 +182,7 @@ window.AUDIT = {
    "apres": "captures/10-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Échelle logarithmique et graphique du pH redessinés à la largeur du téléphone, textes de 12 px au moins.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Échelle logarithmique et graphique du pH redessinés à la largeur du téléphone, textes de 12 px au moins."
   },
   {
    "id": "AB-11",
@@ -219,9 +199,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Série 3 : les électronégativités sont données dans l’explication ; les atomes proposés sont ceux que l’élève doit savoir comparer. Exercice 18 : l’indice ne donne plus 0,301.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Série 3 : les électronégativités sont données dans l’explication ; les atomes proposés sont ceux que l’élève doit savoir comparer. Exercice 18 : l’indice ne donne plus 0,301."
   },
   {
    "id": "AB-12",
@@ -238,9 +216,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Série 5 : l’aide et la correction changent quand le nombre est déjà une puissance de 10 ; « 1 » au lieu de « 1,00 ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Série 5 : l’aide et la correction changent quand le nombre est déjà une puissance de 10 ; « 1 » au lieu de « 1,00 »."
   },
   {
    "id": "AB-13",
@@ -257,9 +233,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "modifier",
    "commentaire": "Conserver pipette jaugée de 40mL et mettre \"une pipette jaugée de 20,0 mL, utilisée deux fois\" dans une remarque en expliquant que 40mL n'existe pas dans le matériel courant",
-   "fait": "Remarque ajoutée sur la pipette de 40 mL.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Remarque ajoutée sur la pipette de 40 mL."
   },
   {
    "id": "AB-14",
@@ -276,9 +250,7 @@ window.AUDIT = {
    "apres": "captures/14-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L’exercice 18 porte l’étiquette « EXERCICE 18 ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "L’exercice 18 porte l’étiquette « EXERCICE 18 »."
   },
   {
    "id": "AB-15",
@@ -296,9 +268,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées dans toute l’application ; AB-01 revérifiée ensuite.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Aide : log 3 + −5 remplacé par log 3 − 5 » (AB2-03) ; « Dilution : pH + 1 réservé aux acides forts » (AB2-04). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Aide : log 3 + −5 remplacé par log 3 − 5 » (AB2-03) ; « Dilution : pH + 1 réservé aux acides forts » (AB2-04). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

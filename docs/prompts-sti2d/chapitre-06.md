@@ -32,7 +32,7 @@ Lis d'abord `docs/prompts-sti2d/00-commun.md` (sources, charte, structure, livra
 
 **Cours** (notion → exemple → « À toi ») :
 
-- **Méthode du diagramme objet-interaction** :
+- **Méthode du diagramme objet-action** :
   1. d'abord les **forces à distance**. Il n'y en a que trois : **poids** (force gravitationnelle), **force magnétique** (aimants), **force électrique** (charges). La flèche part du **centre** du système ;
   2. puis les **forces de contact** : **chaque objet qui touche le système** exerce une force. La flèche part du **point de contact**.
 - **Poids** : P = m × g (P en N, m en kg, g = 9,81 N/kg).

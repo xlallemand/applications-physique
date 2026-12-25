@@ -84,7 +84,7 @@
 
   /* Symbole avec indice : « U_max » → U<sub>max</sub> (HTML) ou tspan (SVG) */
   function symH(s) { const i = s.indexOf('_'); return i < 0 ? s : s.slice(0, i) + '<sub>' + s.slice(i + 1) + '</sub>'; }
-  function symS(s) { const i = s.indexOf('_'); return i < 0 ? s : s.slice(0, i) + `<tspan dy="1.2" font-size="3.9">${s.slice(i + 1)}</tspan>`; }
+  function symS(s) { const i = s.indexOf('_'); return i < 0 ? s : s.slice(0, i) + `<tspan dy="1.2" font-size="3.2">${s.slice(i + 1)}</tspan>`; }
 
   /* ============================================================
      GRAPHIQUE
@@ -254,16 +254,16 @@
       const v = ax.min + i * ax.pas, x = R.sx(v);
       h += `<line x1="${x}" y1="${yAxe - 1.2}" x2="${x}" y2="${yAxe + 1.2}" stroke="#16181d" stroke-width=".4"/>`;
       // graduations serrées : une sur deux porte la classe « lg-impair », pour pouvoir la masquer sur téléphone
-      h += `<text x="${x}" y="${P.yBot + 5.8}" font-size="4.4" text-anchor="middle" fill="#55585f"${nX > 12 && i % 2 ? ' class="lg-impair"' : ''}>${fmt(v, 4)}</text>`;
+      h += `<text x="${x}" y="${P.yBot + 5.5}" font-size="3.8" text-anchor="middle" fill="#55585f"${nX > 12 && i % 2 ? ' class="lg-impair"' : ''}>${fmt(v, 4)}</text>`;
     }
     for (let i = 0; i <= nY; i++) {
       const v = ay.min + i * ay.pas, y = R.sy(v);
       h += `<line x1="${P.x0 - 1.2}" y1="${y}" x2="${P.x0 + 1.2}" y2="${y}" stroke="#16181d" stroke-width=".4"/>`;
-      h += `<text x="${P.x0 - 2}" y="${y + 1.5}" font-size="4.4" text-anchor="end" fill="#55585f">${fmt(v, 4)}</text>`;
+      h += `<text x="${P.x0 - 2}" y="${y + 1.3}" font-size="3.8" text-anchor="end" fill="#55585f">${fmt(v, 4)}</text>`;
     }
-    h += `<text x="${P.x1 + 6}" y="${P.yBot + 11.3}" font-size="4.6" text-anchor="end" font-weight="700" fill="#16181d">${ax.nom} (${ax.unite})</text>`;
+    h += `<text x="${P.x1 + 6}" y="${P.yBot + 11}" font-size="4" text-anchor="end" font-weight="700" fill="#16181d">${ax.nom} (${ax.unite})</text>`;
     // nom de l'axe vertical (def.titreY : texte SVG libre, par exemple deux grandeurs de couleurs différentes)
-    h += `<text x="${P.x0 + 2.5}" y="${P.yTop - 3}" font-size="4.6" font-weight="700" fill="#16181d">${def.titreY || `${ay.nom} (${ay.unite})`}</text>`;
+    h += `<text x="${P.x0 + 2.5}" y="${P.yTop - 3}" font-size="4" font-weight="700" fill="#16181d">${def.titreY || `${ay.nom} (${ay.unite})`}</text>`;
     // courbe(s) rognée(s) au cadre : courbe principale, ou def.courbes [{ f, couleur, largeur }]
     const trace = (f, couleur, largeur) => {
       let d = '';
@@ -292,10 +292,10 @@
   }
   const tirets = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ORANGE}" stroke-width=".35" stroke-dasharray="1,.8"/>`;
   function etiq(x, y, txt, ancre) {
-    const w = Math.max(6, txt.replace(/<[^>]+>/g, '').length * 2.9 + 2.4);
+    const w = Math.max(6, txt.replace(/<[^>]+>/g, '').length * 2.6 + 2.4);
     const x0 = ancre === 'start' ? x : (ancre === 'end' ? x - w : x - w / 2);
-    return `<rect x="${x0}" y="${y - 4.2}" width="${w}" height="5.4" rx="1" fill="#fff" opacity=".9"/>
-      <text x="${x0 + w / 2}" y="${y}" font-size="4.7" font-weight="800" text-anchor="middle" fill="#9a5305">${txt}</text>`;
+    return `<rect x="${x0}" y="${y - 3.9}" width="${w}" height="5" rx="1" fill="#fff" opacity=".9"/>
+      <text x="${x0 + w / 2}" y="${y}" font-size="4.2" font-weight="800" text-anchor="middle" fill="#9a5305">${txt}</text>`;
   }
   function reperageCible(def, R, A) {
     const P = R.P, f = A.f, sym = symS((def.grandeur && def.grandeur.symbole) || '');
@@ -317,7 +317,7 @@
       h += `<line x1="${P.x0}" y1="${ym}" x2="${P.x1}" y2="${ym}" stroke="${ORANGE}" stroke-width=".35" stroke-dasharray="2.5,1.5"/>`;
       // niveaux du maximum et du minimum, pour mesurer l'écart crête à crête
       h += tirets(P.x0, y1, P.x1, y1) + tirets(P.x0, R.sy(A.min), P.x1, R.sy(A.min));
-      h += `<text x="${P.x1}" y="${ym - 1.2}" font-size="4.2" text-anchor="end" fill="#9a5305">valeur moyenne</text>`;
+      h += `<text x="${P.x1}" y="${ym - 1.2}" font-size="3" text-anchor="end" fill="#9a5305">valeur moyenne</text>`;
       h += fleche(x, ym, x, y1) + etiq(x + 2, (ym + y1) / 2 + 1.5, sym, 'start');
     } else if (def.type === 'lectureY') {
       const x = R.sx(def.x0), y0 = R.sy(A.base), y1 = R.sy(A.exact);
@@ -348,9 +348,9 @@
     for (let mm = 0; mm <= L; mm++) {
       const l = mm % 10 === 0 ? 4.5 : (mm % 5 === 0 ? 3.2 : 2);
       c += `<line x1="${mm}" y1="0" x2="${mm}" y2="${l}" stroke="#3a3522" stroke-width="${mm % 10 ? .15 : .25}"/>`;
-      if (mm % 10 === 0) c += `<text x="${mm}" y="8.9" font-size="4.6" text-anchor="middle" fill="#3a3522">${mm / 10}</text>`;
+      if (mm % 10 === 0) c += `<text x="${mm}" y="8.4" font-size="3" text-anchor="middle" fill="#3a3522">${mm / 10}</text>`;
     }
-    return c + `<text x="${L + 2}" y="12.6" font-size="4" text-anchor="end" fill="#8a7b3a">cm</text>`;
+    return c + `<text x="${L + 2}" y="11.8" font-size="2.2" text-anchor="end" fill="#8a7b3a">cm</text>`;
   }
 
   // règle touchée en dernier : la seule que déplacent les flèches du clavier
@@ -376,8 +376,8 @@
           <path d="M0,-1.8 l-1.6,-2.6 h3.2z" fill="#16181d"/>
           <circle class="lg-r-bouton" cx="0" cy="10.2" r="2.4" fill="#16181d" stroke="#fff" stroke-width=".5"/>
         </g>
-        <g class="lg-r-etiq" pointer-events="none"><g class="lg-mesure"><rect x="-10" y="-4.2" width="20" height="6" rx="1" fill="#fff" stroke="${ROSE}" stroke-width=".35"/>
-          <text x="0" y=".6" font-size="4.6" font-weight="800" text-anchor="middle" fill="${ROSE}"></text></g></g>
+        <g class="lg-r-etiq" pointer-events="none"><g class="lg-mesure"><rect x="-8" y="-3.2" width="16" height="4.8" rx="1" fill="#fff" stroke="${ROSE}" stroke-width=".35"/>
+          <text x="0" y=".4" font-size="3.3" font-weight="800" text-anchor="middle" fill="${ROSE}"></text></g></g>
       </g>`;
     const gR = outil.querySelector('.lg-r'), bande = outil.querySelector('.lg-r-bande');
     const gCorps = outil.querySelector('.lg-r-corps'), gCur = outil.querySelector('.lg-r-cur');
@@ -406,7 +406,7 @@
       gR.setAttribute('transform', `translate(${st.ox},${st.oy}) rotate(${st.rot})`);
       gCur.setAttribute('transform', `translate(${st.cur},0)`);
       bande.setAttribute('width', st.cur);
-      gEtiq.setAttribute('transform', `translate(${Math.max(10, st.cur / 2)},-4.2) rotate(${-st.rot})`);
+      gEtiq.setAttribute('transform', `translate(${Math.max(8, st.cur / 2)},-4.2) rotate(${-st.rot})`);
       tEtiq.textContent = fmt(st.cur / 10, 1) + ' cm';
       selRect.style.display = st.sel === 'regle' ? '' : 'none';
       bouton.setAttribute('fill', st.sel === 'curseur' ? 'var(--accent)' : '#16181d');
@@ -515,19 +515,10 @@
     return { st: st, tourner: tourner, pas: pas, lecture: () => st.cur, detruire: detruire, vertical: () => st.rot !== 0 };
   }
 
-  // description lue par les lecteurs d'écran : grandeurs et étendue des axes, règles posées
-  function decrire(def, regles) {
-    const net = t => String(t == null ? '' : t).replace(/<[^>]+>/g, '').replace(/"/g, '&quot;');
-    const axe = a => `${net(a.nom)}${a.unite ? ` (${net(a.unite)})` : ''}`, de = a => `de ${fmt(a.min, 4)} à ${fmt(a.max, 4)}`;
-    if (!def.axeX || !def.axeY) return 'Graphique à lire';
-    return `Graphique de ${def.titreY ? net(def.titreY) : axe(def.axeY)} en fonction de ${axe(def.axeX)} ; axe horizontal ${de(def.axeX)}, axe vertical ${de(def.axeY)}` +
-      (regles && regles.length ? ` ; ${regles.length > 1 ? regles.length + ' règles posées' : 'règle posée'} sur le graphique, lecture : ${regles.map(r => fmt(r.cur / 10, 1) + ' cm').join(' et ')}` : '');
-  }
-
   let nGraphe = 0;
   function svgGraphique(def, R, A) {
     const k = ++nGraphe;
-    return `<svg class="lg-svg" role="img" aria-label="${decrire(def)}" viewBox="0 0 ${W} ${H}" xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink">
+    return `<svg class="lg-svg" viewBox="0 0 ${W} ${H}" xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink">
       <defs><clipPath id="lgClipLoupe${k}" class="lg-clip-loupe"><circle cx="0" cy="0" r="16"/></clipPath></defs>
       <g id="lgScene${k}" class="lg-scene"><rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>
         <g class="lg-graphe">${dessinerGraphe(def, R, A)}</g>
@@ -600,9 +591,9 @@
         h += `<line x1="${x}" y1="${yAxe - 1.8}" x2="${x}" y2="${yAxe + 1.8}" stroke="${c}" stroke-width=".6"/>`;
         if (i === sel && !verrou) h += `<circle cx="${x}" cy="${y}" r="2.6" fill="none" stroke="var(--accent)" stroke-width=".6"/>`;
         h += `<circle cx="${x}" cy="${y}" r="1.35" fill="${c}" stroke="#fff" stroke-width=".4"/>`;
-        const nom = o.noms[i] || '', w = nom.length * 2.7 + 2.4, yt = Math.max(P.yTop - 1, y - 4);
-        h += `<rect x="${x - w / 2}" y="${yt - 3.9}" width="${w}" height="5" rx="1" fill="#fff" opacity=".9"/>
-          <text x="${x}" y="${yt}" font-size="4.4" font-weight="800" text-anchor="middle" fill="${c}">${nom}</text>`;
+        const nom = o.noms[i] || '', w = nom.length * 2.1 + 2.4, yt = Math.max(P.yTop - 1, y - 4);
+        h += `<rect x="${x - w / 2}" y="${yt - 3.4}" width="${w}" height="4.4" rx="1" fill="#fff" opacity=".9"/>
+          <text x="${x}" y="${yt}" font-size="3.4" font-weight="800" text-anchor="middle" fill="${c}">${nom}</text>`;
       });
       traces.innerHTML = h;
     }
@@ -663,9 +654,9 @@
           <line x1="${x1 + 1}" y1="${yF}" x2="${x2 - 1}" y2="${yF}" stroke="var(--accent-ink)" stroke-width=".6"/>
           <path d="${pointe(x1, 1)} ${pointe(x2, -1)}" fill="var(--accent-ink)"/>`;
         if (texte) {
-          const w = texte.replace(/<[^>]+>/g, '').length * 2.9 + 3;
+          const w = texte.replace(/<[^>]+>/g, '').length * 2.6 + 3;
           h += `<rect x="${(x1 + x2) / 2 - w / 2}" y="${yF - 5.6}" width="${w}" height="5" rx="1" fill="#fff" opacity=".92"/>
-            <text x="${(x1 + x2) / 2}" y="${yF - 1.7}" font-size="4.7" font-weight="800" text-anchor="middle" fill="var(--accent-ink)">${texte}</text>`;
+            <text x="${(x1 + x2) / 2}" y="${yF - 1.7}" font-size="4.2" font-weight="800" text-anchor="middle" fill="var(--accent-ink)">${texte}</text>`;
         }
         motif.innerHTML = h;
       },
@@ -713,9 +704,9 @@
         <rect x="0" y="-1.8" width="${r.cur}" height="1.8" fill="${ROSE}" opacity=".7"/>${corpsRegle()}
         <line x1="${r.cur}" y1="-5" x2="${r.cur}" y2="13" stroke="#16181d" stroke-width=".35"/>
         <path d="M${r.cur},-1.8 l-1.6,-2.6 h3.2z" fill="#16181d"/><circle cx="${r.cur}" cy="10.2" r="2.4" fill="#16181d" stroke="#fff" stroke-width=".5"/>
-        <g transform="translate(${Math.max(10, r.cur / 2)},-4.2) rotate(${-(r.rot || 0)})"><g class="lg-mesure"><rect x="-10" y="-4.2" width="20" height="6" rx="1" fill="#fff" stroke="${ROSE}" stroke-width=".35"/>
-        <text x="0" y=".6" font-size="4.6" font-weight="800" text-anchor="middle" fill="${ROSE}">${fmt(r.cur / 10, 1)} cm</text></g></g></g>`).join('');
-    return `<div class="lg-graph-box lg-figure"><svg role="img" aria-label="${decrire(def, regles)}" viewBox="0 0 ${W} ${H}" xmlns="${NS}"><rect width="${W}" height="${H}" fill="#fff"/>${graphe}${rg}</svg></div>`;
+        <g transform="translate(${Math.max(8, r.cur / 2)},-4.2) rotate(${-(r.rot || 0)})"><g class="lg-mesure"><rect x="-8" y="-3.2" width="16" height="4.8" rx="1" fill="#fff" stroke="${ROSE}" stroke-width=".35"/>
+        <text x="0" y=".4" font-size="3.3" font-weight="800" text-anchor="middle" fill="${ROSE}">${fmt(r.cur / 10, 1)} cm</text></g></g></g>`).join('');
+    return `<div class="lg-graph-box lg-figure"><svg viewBox="0 0 ${W} ${H}" xmlns="${NS}"><rect width="${W}" height="${H}" fill="#fff"/>${graphe}${rg}</svg></div>`;
   }
 
   /* ============================================================
@@ -892,8 +883,7 @@
     }
     const btnSolution = opts.boutonSolution === false ? '' : '<button type="button" class="btn-small lg-voir-solution">Afficher la solution</button>';
     // case du tableau : saisie au clavier ou au pavé numérique
-    const NOMS_CASES = { ED: 'Échelle : distance mesurée', EV: 'Échelle : valeur correspondante sur l\'axe', MD: 'Mesure : distance' };
-    const saisie = (id, ph) => `<input type="text" id="${u + id}" aria-label="${NOMS_CASES[id] || ph}" class="lg-input lg-cell" inputmode="decimal" autocomplete="off" placeholder="${ph}" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">`;
+    const saisie = (id, ph) => `<input type="text" id="${u + id}" class="lg-input lg-cell" inputmode="decimal" autocomplete="off" placeholder="${ph}" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">`;
 
     root.innerHTML = `
       ${def.contexte ? `<p class="lg-contexte">${def.contexte}</p>` : ''}
@@ -1119,7 +1109,7 @@
         <p>${T3.texte}</p>
         <div class="lg-formule"><span>${sym} =</span>
           <span class="lg-frac"><span class="lg-frac-val">${fmtSig(res.r2, 3)} ${ax.unite}</span><span class="lg-frac-ligne" style="min-width:90px"></span>
-            <input type="text" id="${u}N" aria-label="${amp ? 'Nombre d\'amplitudes dans l\'écart mesuré' : `Nombre de ${g.noms || 'périodes'} mesurées`}" class="lg-input lg-cell" inputmode="numeric" autocomplete="off" placeholder="?" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)"></span>
+            <input type="text" id="${u}N" class="lg-input lg-cell" inputmode="numeric" autocomplete="off" placeholder="?" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)"></span>
           <span class="lg-egal">= <span class="lg-live" data-a="live3">?</span> ${ax.unite}</span></div>
         ${window.numpadWidget ? numpadWidget(false, { decimal: false }) : ''}
         <div class="lg-actions">${btnSolution}<button type="button" class="btn-primary" data-a="verif3">Vérifier</button></div>

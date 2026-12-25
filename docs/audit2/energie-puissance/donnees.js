@@ -28,14 +28,12 @@ window.AUDIT = {
    "prop": "Écrire le titre au-dessus du graphique, aligné à gauche.",
    "ou": "module_4.html, énergie électrique en fonction du temps",
    "page": "modules/module_4.html",
-   "commit": "06345c9a",
+   "commit": "06345c9",
    "avant": "captures/01.jpg",
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Titre de l'axe écrit au-dessus du graphique, aligné à gauche.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Titre de l'axe écrit au-dessus du graphique, aligné à gauche."
   },
   {
    "id": "PU2-02",
@@ -47,12 +45,9 @@ window.AUDIT = {
    "prop": "Indice : « Aucune réaction chimique dans un ventilateur : regarde ce que font les pales. »",
    "ou": "module_1_cours.html, ligne 94",
    "page": "modules/module_1_cours.html",
-   "commit": "6b4de37f",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Indice : « Aucune réaction chimique dans un ventilateur : regarde ce que font les pales. »"
+   "apres": ""
   },
   {
    "id": "PU2-03",
@@ -64,12 +59,9 @@ window.AUDIT = {
    "prop": "« 10 000 J », « 4 000 J ».",
    "ou": "module_2_questions.html",
    "page": "modules/module_2_questions.html",
-   "commit": "19871270",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "« 10 000 J », « 4 000 J » dans la description du graphique."
+   "apres": ""
   },
   {
    "id": "PU2-04",
@@ -81,15 +73,13 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
    "ou": "Cours du module 1, étape 5, « Un résultat impossible »",
    "page": "modules/module_1_cours.html",
-   "commit": "0cd6a0fb",
+   "commit": "0cd6a0f",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Le pourcentage est calculé à partir des valeurs tirées au sort.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ]
 };

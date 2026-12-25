@@ -82,7 +82,7 @@ function etape2(c_) {
     ${exemple(`<p>Cas d'une orbite <b>circulaire</b> de rayon r : tous les secteurs ont le même rayon r.</p>
       ${demo(['> des aires égales pendant des durées égales correspondent à des arcs égaux :', 'la planète parcourt la même distance pendant des durées égales', `> le mouvement est ${c('circulaire uniforme')}, comme pour un satellite.`])}`)}`);
   c_.aToi(carte, [
-    { titre: 'Où va-t-elle le plus vite ?', parties: [{ type: 'choix', q: 'Sur son orbite elliptique, une comète va le plus vite :',
+    { titre: 'Où va-t-elle le plus vite ?', parties: [{ type: 'choix', q: 'Sur son orbite elliptique, une comète va le plus vite :', melanger: false,
         options: [o('ok', 'au périhélie'), o('a', 'à l\'aphélie'), o('m', 'partout à la même vitesse')], bonne: 'ok',
         indices: { a: 'À l\'aphélie, le secteur est long et étroit : l\'arc parcouru est court.', m: 'Seule l\'aire balayée par unité de temps est constante, pas la vitesse.' },
         solution: '<p>Au périhélie, le segment Soleil-comète est court : pour balayer la même aire, l\'arc parcouru est plus long. La vitesse y est maximale.</p>' }] },

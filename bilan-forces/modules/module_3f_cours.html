@@ -49,7 +49,7 @@ function etape1(c_) {
         <p class="crs-formule">${nomV('R')} = ${nomV('RN')} + ${nomV('f')}</p>
         <ul class="er-liste"><li>${nomV('RN')} : perpendiculaire au support ;</li>
         <li>${nomV('f')} : parallèle au support, <b>opposée au mouvement qu'il y aurait si le solide glissait sans frottement</b> (opposée au glissement).</li></ul>
-        <p>Dans le diagramme objet-interaction, le support garde <b>une seule bulle</b> : on écrit ${nomV('RN')} + ${nomV('f')} sur son trait.</p></div>
+        <p>Dans le diagramme objet-action, le support garde <b>une seule bulle</b> : on écrit ${nomV('RN')} + ${nomV('f')} sur son trait.</p></div>
     </div>
     ${exemple(`<p>${SITUATIONS.livreIncline.enonce}</p>${figs(SITUATIONS.livreIncline, { reaction: true })}
       <p>Sans frottement, le livre glisserait vers le bas de la pente : ${nomV('f')} est donc dirigée vers le haut de la pente. Le plan donne une seule force, ${nomV('R')} (en noir), décomposée en ${nomV('RN')} et ${nomV('f')}. Le livre est immobile : ${nomV('P')} + ${nomV('RN')} + ${nomV('f')} = <span class="vec-nom">0</span>.</p>`)}`);

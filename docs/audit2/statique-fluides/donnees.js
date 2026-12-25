@@ -33,9 +33,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« du gaz d'une bonbonne », « rempli d'eau ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« du gaz d'une bonbonne », « rempli d'eau »."
   },
   {
    "id": "FL2-02",
@@ -52,9 +50,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse."
   }
  ],
  "phase": "resultat"

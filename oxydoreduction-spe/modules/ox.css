@@ -386,7 +386,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ox-info-r small { font-weight: 600; color: var(--ink-2); }
 .ox-info-x { font-size: 1.04rem; line-height: 1.8; font-variant-numeric: tabular-nums; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .ox-info-x .c { color: var(--accent-ink); font-weight: 800; background: var(--cle-bg); border-radius: 6px; padding: 0 3px; }
-.ox-info-x .ox-barre-e { color: var(--ink-2); }
+.ox-info-x .ox-barre-e { color: var(--ink-3); }
 .ox-info-fin { margin-top: 8px; text-align: center; font-size: 1.15rem; font-weight: 800; line-height: 1.7; background: var(--cle-bg); color: var(--ink); border-radius: 14px; padding: 10px 12px; overflow-x: auto; }
 .ox-info-pieges { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
 .ox-info-pieges li { position: relative; padding-left: 22px; line-height: 1.45; }

@@ -26,9 +26,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Après u(t) : « Écris le résultat : combien de décimales garder pour t ? », trois écritures mélangées. Règle suivie : u(t) à 2 chiffres significatifs (comme dans l'application « Incertitudes »), t au même nombre de décimales, par exemple t = 5,92 % avec u(t) = 0,14 %. Le résultat est ajouté au compte rendu.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Après u(t) : « Écris le résultat : combien de décimales garder pour t ? », trois écritures mélangées. Règle suivie : u(t) à 2 chiffres significatifs (comme dans l'application « Incertitudes »), t au même nombre de décimales, par exemple t = 5,92 % avec u(t) = 0,14 %. Le résultat est ajouté au compte rendu."
   },
   {
    "id": "TP-02",
@@ -45,9 +43,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Phrase sous le tableau, avec le titre que l'élève a écrit au module 3.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Phrase sous le tableau, avec le titre que l'élève a écrit au module 3."
   },
   {
    "id": "TP-03",
@@ -64,9 +60,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tous les choix du module 1 sont mélangés. « Compatible / non compatible » (module 4) garde son ordre.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Tous les choix du module 1 sont mélangés. « Compatible / non compatible » (module 4) garde son ordre."
   },
   {
    "id": "TP-04",
@@ -83,9 +77,7 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sur téléphone, seules les graduations 0, 10 et 20 mL sont chiffrées, en gros. Verrerie agrandie.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Sur téléphone, seules les graduations 0, 10 et 20 mL sont chiffrées, en gros. Verrerie agrandie."
   },
   {
    "id": "TP-05",
@@ -102,9 +94,7 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "199 espaces corrigées, plus les « V = … mL » du montage partagé.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "199 espaces corrigées, plus les « V = … mL » du montage partagé."
   }
  ],
  "phase": "resultat"

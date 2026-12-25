@@ -121,7 +121,7 @@ const G2 = [
 function droite(P, E0, tx) {
   const tmax = tx * 1.5, ymax = Math.ceil((E0 + P * tmax) / 2000) * 2000 + 2000;
   return { xmax: tmax, ymax, pasX: tx / 4, pasY: 2000, nomX: 't (s)', nomY: 'E (J)', mg: 62, courbes: [[[0, E0], [tmax, E0 + P * tmax]]], points: [[tx, E0 + P * tx]],
-    traits: [[tx, 0, tx, E0 + P * tx], [0, E0 + P * tx, tx, E0 + P * tx]], aria: `Énergie en fonction du temps : droite passant par (0 s ; ${fmt(E0)} J) et (${tx} s ; ${fmt(E0 + P * tx)} J)` };
+    traits: [[tx, 0, tx, E0 + P * tx], [0, E0 + P * tx, tx, E0 + P * tx]], aria: `Énergie en fonction du temps : droite passant par (0 s ; ${E0} J) et (${tx} s ; ${E0 + P * tx} J)` };
 }
 const G3 = [
   function coefficient() {

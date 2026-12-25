@@ -26,9 +26,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les choix sont tirés dans un ordre au hasard à chaque ouverture ; seule la liste « Personnage 1, 2, 3, 4 » reste dans l'ordre. Les questions à lignes (angles, signes) et les menus dans les phrases ne changent pas.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Les choix sont tirés dans un ordre au hasard à chaque ouverture ; seule la liste « Personnage 1, 2, 3, 4 » reste dans l'ordre. Les questions à lignes (angles, signes) et les menus dans les phrases ne changent pas."
   },
   {
    "id": "TF-02",
@@ -45,9 +43,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Nouvel exercice 9 : un skieur, f = 35,0 N sur AB = 120 m, W = −4,20 × 10<sup>3</sup> J, avec un message pour le signe oublié et un pour α = 90°.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Nouvel exercice 9 : un skieur, f = 35,0 N sur AB = 120 m, W = −4,20 × 10<sup>3</sup> J, avec un message pour le signe oublié et un pour α = 90°."
   },
   {
    "id": "TF-03",
@@ -64,9 +60,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sur téléphone, z<sub>A</sub> et z<sub>B</sub> sans valeur, écrits à côté des points ; l'axe des altitudes est écarté de A pour que rien ne se chevauche.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Sur téléphone, z<sub>A</sub> et z<sub>B</sub> sans valeur, écrits à côté des points ; l'axe des altitudes est écarté de A pour que rien ne se chevauche."
   }
  ],
  "phase": "resultat"

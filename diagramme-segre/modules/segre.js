@@ -1,5 +1,5 @@
 /* ============================================================
-   Atelier « diagramme de Segrè » (application d'un seul écran) : TN.atelierSegre(zone)
+   Atelier « diagramme de Segré » (application d'un seul écran) : TN.atelierSegre(zone)
    Moteur, données et figures : ../transformations-nucleaires/modules/ (tn.js, noyaux.js, figures.js).
 
    Figure (à gauche) : le diagramme (N, Z) des données simplifiées (noyaux.js), vu de près
@@ -12,7 +12,7 @@
    (cases grises : l'élève choisit le type de la désintégration, avec diagnostic).
    Panneau à onglets : Noyau, Défis, Réglages, Bilan. Huit défis « À essayer », cochés tout
    seuls dans n'importe quel ordre (TN.defis de modules/sim.js).
-   Bandeau : lien vers la vidéo sur l'origine des éléments et le diagramme de Segrè.
+   Bandeau : lien vers la vidéo sur l'origine des éléments et le diagramme de Segré.
    Clé de stockage : diagramme-segre-progression (ouverture, enregistrée par SOM.menu).
    ============================================================ */
 (function () {
@@ -25,7 +25,7 @@
   const cle = (Z, N) => `${Z}-${N}`;
 
   // lien vers la vidéo : bandeau de l'atelier sur ordinateur, au-dessus de la figure sur téléphone
-  const VIDEO = `<a class="segre-video" href="https://youtu.be/VZHpAwSGYZE" target="_blank" rel="noopener">▶ Vidéo : l'origine des éléments dans l'univers et le diagramme de Segrè</a>`;
+  const VIDEO = `<a class="segre-video" href="https://youtu.be/VZHpAwSGYZE" target="_blank" rel="noopener">▶ Vidéo : l'origine des éléments dans l'univers et le diagramme de Segré</a>`;
 
   function atelierSegre(zone) {
     const reglages = `
@@ -41,7 +41,7 @@
       <div class="cle"><p>Les isotopes d'un élément sont sur une même ligne ; ses isotopes radioactifs sont les cases qui ne sont pas noires.</p></div>
       <div class="cle"><p>De désintégration en désintégration, un noyau rejoint la vallée : l'uranium 238 devient du plomb 206 stable après 8 désintégrations α et 6 désintégrations β<sup>−</sup>.</p></div></div>`;
     const C = TN.cadre(zone, {
-      badge: 'ATELIER', titre: 'Diagramme de Segrè', cls: 'tn-segre', lien: VIDEO,
+      badge: 'ATELIER', titre: 'Diagramme de Segré', cls: 'tn-segre', lien: VIDEO,
       bande: VIDEO + '<span data-a="bande"></span>',
       bas: `<div class="segre-legende" data-a="legende"></div><div class="tn-segre-nav"><span class="tn-segre-fl"><button type="button" class="btn-secondary" data-d="g" aria-label="Vers la gauche (moins de neutrons)">◀</button><button type="button" class="btn-secondary" data-d="h" aria-label="Vers le haut (plus de protons)">▲</button><button type="button" class="btn-secondary" data-d="b" aria-label="Vers le bas (moins de protons)">▼</button><button type="button" class="btn-secondary" data-d="d" aria-label="Vers la droite (plus de neutrons)">▶</button></span>
         <span class="tn-segre-act" data-a="act"></span>

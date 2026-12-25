@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "25 cm = 2,5 × 10⁻¹ m.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "25 cm = 2,5 × 10⁻¹ m."
   },
   {
    "id": "EM-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Module 3 : les fréquences de la voix sont trop basses pour être émises (antennes de plusieurs kilomètres). Phrase de liaison dans le cours et la fiche : parmi les ondes radio, les plus basses portent le plus loin.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Module 3 : les fréquences de la voix sont trop basses pour être émises (antennes de plusieurs kilomètres). Phrase de liaison dans le cours et la fiche : parmi les ondes radio, les plus basses portent le plus loin."
   },
   {
    "id": "EM-03",
@@ -65,9 +61,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice repris à la question où il avait été laissé.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Exercice repris à la question où il avait été laissé."
   },
   {
    "id": "EM-04",
@@ -84,9 +78,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "12,5 kHz en réponse principale ; 25 kHz reste accepté, avec une explication.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "12,5 kHz en réponse principale ; 25 kHz reste accepté, avec une explication."
   },
   {
    "id": "EM-05",
@@ -103,9 +95,7 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« En modulation d'amplitude » dans le cours, la fiche, le simulateur et la série ; le cours donne environ 200 kHz pour une station FM.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« En modulation d'amplitude » dans le cours, la fiche, le simulateur et la série ; le cours donne environ 200 kHz pour une station FM."
   },
   {
    "id": "EM-06",
@@ -122,9 +112,7 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sur téléphone, une bande par ligne avec ses bornes et son nom ; plus de défilement.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Sur téléphone, une bande par ligne avec ses bornes et son nom ; plus de défilement."
   },
   {
    "id": "EM-07",
@@ -141,9 +129,7 @@ window.AUDIT = {
    "apres": "captures/07-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une explication propre à chaque domaine, à chaque bande voisine et à chaque note du talkie-walkie.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Une explication propre à chaque domaine, à chaque bande voisine et à chaque note du talkie-walkie."
   },
   {
    "id": "EM-08",
@@ -160,9 +146,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« du visible », « des infrarouges », « des ultraviolets ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« du visible », « des infrarouges », « des ultraviolets »."
   },
   {
    "id": "EM-09",
@@ -179,9 +163,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Remarque dans le cours : France Inter a arrêté fin 2016, RTL début 2023 (dates vérifiées) ; l'AM sert encore dans l'aviation. L'énoncé de l'exercice 17 reste celui du manuel.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Remarque dans le cours : France Inter a arrêté fin 2016, RTL début 2023 (dates vérifiées) ; l'AM sert encore dans l'aviation. L'énoncé de l'exercice 17 reste celui du manuel."
   },
   {
    "id": "EM-10",
@@ -198,9 +180,7 @@ window.AUDIT = {
    "apres": "captures/10-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Légende sous l'axe, graduations écrites tous les 1, 2, 5 ou 10 traits selon la place, 205 canaux sans zéros.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Légende sous l'axe, graduations écrites tous les 1, 2, 5 ou 10 traits selon la place, 205 canaux sans zéros."
   },
   {
    "id": "EM-11",
@@ -218,9 +198,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, pages affichées recontrôlées.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La bonne réponse est toujours en premier » (EM2-02) ; « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La bonne réponse est toujours en premier » (EM2-02) ; « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

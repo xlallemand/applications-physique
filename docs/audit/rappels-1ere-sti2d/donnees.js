@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La question porte sur le danger « comburant » ; le bilan précise qu'une bouteille de dioxygène porte aussi « gaz sous pression ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "La question porte sur le danger « comburant » ; le bilan précise qu'une bouteille de dioxygène porte aussi « gaz sous pression »."
   },
   {
    "id": "RP-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'acétone (un =O sans OH) dans le cours 1, la fiche et la série 1 : « ce n'est pas un groupe carboxyle », sans nommer le groupe.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "L'acétone (un =O sans OH) dans le cours 1, la fiche et la série 1 : « ce n'est pas un groupe carboxyle », sans nommer le groupe."
   },
   {
    "id": "RP-03",
@@ -65,9 +61,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un message par nombre faux ; quand il en manque, les groupes déjà comptés sont entourés sur la molécule.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Un message par nombre faux ; quand il en manque, les groupes déjà comptés sont entourés sur la molécule."
   },
   {
    "id": "RP-04",
@@ -84,9 +78,7 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "5 situations (kérosène, soude, white-spirit, butane, eau oxygénée), deux tirées à chaque série.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "5 situations (kérosène, soude, white-spirit, butane, eau oxygénée), deux tirées à chaque série."
   },
   {
    "id": "RP-05",
@@ -103,9 +95,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'exercice commencé est gardé : « Reprendre à la question n ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "L'exercice commencé est gardé : « Reprendre à la question n »."
   }
  ],
  "phase": "resultat"

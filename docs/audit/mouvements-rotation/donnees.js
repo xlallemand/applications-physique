@@ -26,9 +26,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Plaque du moteur : puissance utile nominale et fréquence de rotation nominale (cours 4, fiche 4, question de la série 4).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Plaque du moteur : puissance utile nominale et fréquence de rotation nominale (cours 4, fiche 4, question de la série 4)."
   },
   {
    "id": "MR-02",
@@ -61,9 +59,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice 16 : toute valeur de 500 à 540 tr/min est acceptée. Exercice 17 : la case affiche 25,5 N·m, comme la correction.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Exercice 16 : toute valeur de 500 à 540 tr/min est acceptée. Exercice 17 : la case affiche 25,5 N·m, comme la correction."
   },
   {
    "id": "MR-04",
@@ -80,9 +76,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les deux phrases destinées au professeur sont supprimées.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Les deux phrases destinées au professeur sont supprimées."
   },
   {
    "id": "MR-05",
@@ -99,9 +93,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les choix sont mélangés.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Les choix sont mélangés."
   },
   {
    "id": "MR-06",
@@ -118,9 +110,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'exercice commencé est gardé : « Reprendre à la question n ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "L'exercice commencé est gardé : « Reprendre à la question n »."
   },
   {
    "id": "MR-07",
@@ -138,9 +128,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« D = 30 cm » ne sort plus du cadre, P ne recouvre plus « départ », le « 10 » n'est plus sur la courbe ; « 1 100 tr/min » avec l'espace.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
   },
   {
    "id": "MR-08",
@@ -158,9 +146,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, contrôle sans reste.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

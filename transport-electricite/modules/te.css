@@ -104,10 +104,12 @@ html.te-nav { scroll-padding-top: 66px; }
 .ph-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
 .ph-exposant { margin-top: -16px; }
 .ph-exposant .ph-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
-.ph-exposant .ph-pm { width: 32px; height: 38px; font-size: .95rem; }
+.ph-exposant .ph-pm { width: 30px; height: 34px; font-size: .95rem; }
 @media (max-width: 400px) {
   .ph-champ-box.petit .ph-champ, .ph-sci .ph-champ-box.petit .ph-champ { width: 64px; }
   .ph-exposant .ph-champ { width: 48px; }
+  .ph-champ-box.petit .ph-pm { width: 28px; }
+  .ph-exposant .ph-pm { width: 26px; }
   .ph-x10 { font-size: 1.05rem; }
 }
 
@@ -152,7 +154,7 @@ html.te-nav { scroll-padding-top: 66px; }
 .ph-contexte .er-contexte { color: var(--ink); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 /* ---------- Saisies propres à l'application ---------- */
 .ph-partie-fig:empty, .ph-atoi-fig:empty { display: none; }
@@ -247,7 +249,7 @@ html.te-nav { scroll-padding-top: 66px; }
 .te-som-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px; }
 .te-som-app { font-weight: 800; font-size: 1.12rem; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
 .te-som-tete .te-pilule { padding: 7px 12px; font-size: .8rem; }
-.te-som-lab { margin: 0; padding: 0 6px; font-size: .66rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.te-som-lab { margin: 0; padding: 0 6px; font-size: .66rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
 .te-som-arbre { display: flex; flex-direction: column; gap: 2px; }
 .te-smod { border-radius: 14px; }
 .te-smod.ici { background: var(--cle-bg); }
@@ -262,7 +264,7 @@ html.te-nav { scroll-padding-top: 66px; }
 .te-smod.ici .te-snum:not(.fait), .te-ou .te-snum { background: var(--accent); color: #fff; }
 .te-st { flex: 1; min-width: 0; font-size: .86rem; font-weight: 700; line-height: 1.2; }
 .te-smod.ici .te-st { color: var(--accent-ink); font-weight: 800; }
-.te-sn { font-size: .7rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.te-sn { font-size: .7rem; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .te-sligne[aria-expanded="true"] .te-chev, .te-spt[aria-expanded="true"] .te-chev { transform: rotate(90deg); }
 .te-senf { margin: 0 8px 6px 20px; padding-left: 12px; border-left: 2px solid var(--cle-line); display: flex; flex-direction: column; gap: 1px; }
 .te-senf[hidden], .te-spages[hidden] { display: none; }
@@ -324,7 +326,7 @@ html.te-nav { scroll-padding-top: 66px; }
 .te-ligne-t { flex: 1; min-width: 0; font-weight: 800; font-size: 1.02rem; line-height: 1.25; letter-spacing: -.01em; }
 .te-ligne-t small { display: block; margin-top: 2px; font-size: .82rem; font-weight: 600; letter-spacing: 0; color: var(--ink-2); }
 @media (max-width: 640px) { .te-ligne-t small { display: none; } }
-.te-ligne-n { font-size: .78rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.te-ligne-n { font-size: .78rem; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .te-chev { color: var(--ink-3); font-weight: 800; font-size: 1.1rem; transition: transform .15s; }
 .te-ligne[aria-expanded="true"] .te-chev { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { .te-chev { transition: none; } }
@@ -527,7 +529,7 @@ html.te-nav { scroll-padding-top: 66px; }
 .sch.vert .sch-fleche-p { display: none; }
 
 /* ---------- cases et étiquettes à placer sur un schéma ---------- */
-.sc-ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 3px 0; }
+.sc-ligne { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 3px 0; }
 .sc-nom { font-weight: 800; font-size: .95rem; white-space: nowrap; }
 .sc-val { display: inline-block; min-width: 54px; padding: 4px 9px; border-radius: 10px; background: var(--cle-bg); color: var(--accent-ink); font-weight: 800; font-size: .95rem; white-space: nowrap; text-align: center; font-variant-numeric: tabular-nums; }
 .sc-val.inconnue { background: var(--sheet); color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }

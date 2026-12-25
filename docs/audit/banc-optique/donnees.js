@@ -26,9 +26,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le panneau reste en haut à l'ouverture de chacune des 19 étapes ; il ne défile qu'après une réponse.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Le panneau reste en haut à l'ouverture de chacune des 19 étapes ; il ne défile qu'après une réponse."
   },
   {
    "id": "BO-02",
@@ -45,9 +43,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Étape, étapes faites, mesures, position des composants et focale mystère retrouvées à l'identique après rechargement, même au milieu d'une série de mesures. « Recommencer » efface tout. Au milieu d'une étape, les questions de cette étape sont à refaire. Le banc libre n'est pas gardé.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Étape, étapes faites, mesures, position des composants et focale mystère retrouvées à l'identique après rechargement, même au milieu d'une série de mesures. « Recommencer » efface tout. Au milieu d'une étape, les questions de cette étape sont à refaire. Le banc libre n'est pas gardé."
   },
   {
    "id": "BO-03",
@@ -64,9 +60,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "TP ouvert à droite, banc à gauche ; Faisceau et Rayons juste après le choix du TP. Étapes réduites à leur numéro. Le banc étant deux fois plus étroit, la position n'est écrite au-dessus d'un composant que s'il y a la place : sinon, elle se lit en le touchant (barre du haut).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "TP ouvert à droite, banc à gauche ; Faisceau et Rayons juste après le choix du TP. Étapes réduites à leur numéro. Le banc étant deux fois plus étroit, la position n'est écrite au-dessus d'un composant que s'il y a la place : sinon, elle se lit en le touchant (barre du haut)."
   },
   {
    "id": "BO-04",
@@ -83,9 +77,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réponses mélangées dans les quatre TP (12 questions), à ta demande pour les trois autres. Les 4 questions à réponse Oui / Non restent dans l'ordre.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Réponses mélangées dans les quatre TP (12 questions), à ta demande pour les trois autres. Les 4 questions à réponse Oui / Non restent dans l'ordre."
   }
  ],
  "phase": "resultat"

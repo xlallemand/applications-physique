@@ -27,9 +27,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« = 1,0 × 10⁻² », puis u(C_x) = 0,01 comme avant.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "LN2-02",
@@ -47,9 +45,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le message dit que les forces se compensent, et l'animation garde sa vitesse.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "LN2-03",
@@ -67,9 +63,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Les masses valent P / g avec g ≈ 10 N·kg⁻¹ : petite caisse et petite luge 0,40 kg (4 N), chute 0,50 kg (5 N), petite fusée 0,20 kg (2 N). Les flèches ne changent pas, seules les accélérations changent.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "LN2-04",
@@ -87,9 +81,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "La force choisie est celle qui bouge.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ],
  "phase": "resultat"

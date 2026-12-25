@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 4c, partie 5 « Reconnaître un mouvement » : quatre cas rectilignes avec schéma, deux « À toi » ; une question dans la série (à la place d’une question de cours) et la règle dans la fiche 4.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Cours 4c, partie 5 « Reconnaître un mouvement » : quatre cas rectilignes avec schéma, deux « À toi » ; une question dans la série (à la place d’une question de cours) et la règle dans la fiche 4."
   },
   {
    "id": "CI-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tout arrondi correct est accepté ; −12,5 est affiché avec trois chiffres.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Tout arrondi correct est accepté ; −12,5 est affiché avec trois chiffres."
   },
   {
    "id": "CI-03",
@@ -65,9 +61,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice 15 : la vitesse monte en une quinzaine de secondes, avec une pente g au départ ; phrase ajoutée sur le sens de « chute libre » ; dates des phases 1 et 2 adaptées.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Exercice 15 : la vitesse monte en une quinzaine de secondes, avec une pente g au départ ; phrase ajoutée sur le sens de « chute libre » ; dates des phases 1 et 2 adaptées."
   },
   {
    "id": "CI-04",
@@ -84,9 +78,7 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé se reprend à la question où l’élève s’est arrêté.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Un exercice commencé se reprend à la question où l’élève s’est arrêté."
   },
   {
    "id": "CI-05",
@@ -103,9 +95,7 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Séries 4a, 4b, 4c et 5 : « (−6t + 2)i − 4j », « i », jamais « + −4j » ni « 1i ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Séries 4a, 4b, 4c et 5 : « (−6t + 2)i − 4j », « i », jamais « + −4j » ni « 1i »."
   },
   {
    "id": "CI-06",
@@ -122,9 +112,7 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Corrections et exemples du cours : une étape par ligne, avec le même outil que dans Transformations acide-base.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Corrections et exemples du cours : une étape par ligne, avec le même outil que dans Transformations acide-base."
   },
   {
    "id": "CI-07",
@@ -141,9 +129,7 @@ window.AUDIT = {
    "apres": "captures/07-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercices 13 et 14 : 20,94² / 8,0 = 54,8 ; 10,47² / 4,0 = 27,4 ; 4,02 × 10⁷ / (24 × 3600) = 465, avec les unités.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Exercices 13 et 14 : 20,94² / 8,0 = 54,8 ; 10,47² / 4,0 = 27,4 ; 4,02 × 10⁷ / (24 × 3600) = 465, avec les unités."
   },
   {
    "id": "CI-08",
@@ -161,9 +147,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Ballon, tangente et référentiels redessinés pour le téléphone, textes de 12 px.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Le vecteur vitesse était coupé quand le ballon arrive au sol » (CI2-03). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Le vecteur vitesse était coupé quand le ballon arrive au sol » (CI2-03). Ce résultat reste valable."
   },
   {
    "id": "CI-09",
@@ -180,9 +164,7 @@ window.AUDIT = {
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« étoile fixe 1 » est écrit au bout de l’axe du référentiel héliocentrique.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« étoile fixe 1 » est écrit au bout de l’axe du référentiel héliocentrique."
   },
   {
    "id": "CI-10",
@@ -199,9 +181,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Série 3 : la variable ne porte plus jamais le nom de la fonction.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Série 3 : la variable ne porte plus jamais le nom de la fonction."
   },
   {
    "id": "CI-11",
@@ -218,9 +198,7 @@ window.AUDIT = {
    "apres": "captures/11-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Module 3 en deux cours : « Notation et sens de d/dt » et « Dériver en physique ». Une seule série, après le deuxième.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Module 3 en deux cours : « Notation et sens de d/dt » et « Dériver en physique ». Une seule série, après le deuxième."
   },
   {
    "id": "CI-12",
@@ -238,9 +216,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées dans toute l’application.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

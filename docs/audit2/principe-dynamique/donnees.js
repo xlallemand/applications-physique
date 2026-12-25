@@ -33,9 +33,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« du satellite » dans la série 3 ; « sans souci d'échelle » aux trois endroits (à corriger aussi sur la feuille).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« du satellite » dans la série 3 ; « sans souci d'échelle » aux trois endroits (à corriger aussi sur la feuille)."
   },
   {
    "id": "PD2-02",
@@ -52,9 +50,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Légende sur deux lignes ; celle de la balle qui tombe, coupée en bas, est corrigée aussi.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Légende sur deux lignes ; celle de la balle qui tombe, coupée en bas, est corrigée aussi."
   },
   {
    "id": "PD2-03",
@@ -72,9 +68,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Les masses valent P / g avec g ≈ 10 N·kg⁻¹ (0,20 à 0,50 kg), et le message dit que les forces se compensent.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "PD2-04",
@@ -92,9 +86,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Feuille de style réparée. J'ai vérifié que les 1 142 pages gardent une hauteur stable et s'ouvrent sans erreur.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ],
  "phase": "resultat"

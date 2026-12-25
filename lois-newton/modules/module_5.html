@@ -21,7 +21,7 @@
 
 <script>
 /* ============================================================
-   Liste des exercices de la feuille (regroupés par thème, même numérotation),
+   Liste des exercices de la feuille (même ordre, même numérotation),
    puis un exercice à la fois : énoncé, puis questions successives.
    La correction détaillée de chaque question est toujours disponible
    (0 point pour cette question).
@@ -57,7 +57,7 @@ function bilanSous(e) {
 function liste() {
   const res = lireResultats();
   app.innerHTML = `<div class="er-card"><span class="er-badge">MODULE 5 · EXERCICES</span><h2 class="er-titre">Les exercices de la feuille</h2>
-      <p class="er-contexte">Les exercices 1 à 20 de la feuille, avec la même numérotation. Chaque exercice est guidé question par question ; la <b>correction détaillée</b> est toujours disponible. Garde ta calculatrice à portée de main.</p>
+      <p class="er-contexte">Les exercices 1 à 20 de la feuille, dans le même ordre et avec la même numérotation. Chaque exercice est guidé question par question ; la <b>correction détaillée</b> est toujours disponible. Garde ta calculatrice à portée de main.</p>
       <p class="er-petit" style="margin-top:8px">Barème de chaque question : 2 points juste du premier coup, 1 point après une erreur, 0 point si tu regardes la correction.</p></div>
     ${LN.GROUPES_EX.map(g => `<div class="er-card ph-ex-groupe"><h3 class="cours-titre">${g.titre}</h3><div class="ph-ex-liste">
       ${EX.filter(e => e.groupe === g.id).map(e => {

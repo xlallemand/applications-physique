@@ -79,7 +79,7 @@ function arretDetail() {
         solution: demo([`0 − ½ m ${v2(vA)} = −f × AB`, `⟺ AB = ${fr(`m ${v2(vA)}`, '2 f')}`, `= ${fr(`${don(m)} × ${don(v)}<sup>2</sup>`, `2 × ${don(f)}`)}`, `= ${r3(d)} m`]) })] };
 }
 function sortieDetail() {
-  const p = hasard([['un proton', M_P, '1,67 × 10<sup>−27</sup>', 'p'], ['un électron', M_E, '9,11 × 10<sup>−31</sup>', 'e']]), U = hasard(p[3] === 'e' ? [100, 1000, 2500] : [100, 1000, 5000])   /* électron : v reste sous 10 % de c */, v = Math.sqrt(2 * E_CH * U / p[1]);
+  const p = hasard([['un proton', M_P, '1,67 × 10<sup>−27</sup>', 'p'], ['un électron', M_E, '9,11 × 10<sup>−31</sup>', 'e']]), U = hasard([100, 1000, 5000]), v = Math.sqrt(2 * E_CH * U / p[1]);
   const WE = `W<sub>AB</sub>(${V('F', 'él')})`;
   return { theme: 'Méthode : accélérateur linéaire', enonce: `<p>${p[0][0].toUpperCase() + p[0].slice(1)} (m = ${p[2]} kg, |q| = e = 1,60 × 10<sup>−19</sup> C) entre en A sans vitesse initiale dans un condensateur soumis à U = ${fmt(U)} V, qui l'accélère jusqu'en B. Le poids est négligeable.</p>`,
     parties: [fq.choix(`Le travail ${WE} de la force électrique vaut :`, [o('p', '+e U'), o('m', '−e U'), o('0', '0')], 'p', {

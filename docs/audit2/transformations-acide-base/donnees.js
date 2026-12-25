@@ -28,14 +28,12 @@ window.AUDIT = {
    "prop": "Dans <code>partieGeste</code>, ne plus appeler <code>reussi()</code> quand c'est la correction qui joue l'animation, et ignorer dans le moteur une partie déjà terminée.",
    "ou": "proton.js, lignes 586 à 606 ; tab.js, fonction terminer (ligne 422)",
    "page": "modules/module_7.html",
-   "commit": "4c51b287",
+   "commit": "4c51b28",
    "avant": "captures/01.jpg",
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le geste joué par la correction ne compte plus comme une réussite, et une partie ne peut plus compter deux fois. Série 4 : 0 / 20 quand tout est affiché. Exercice 6 : la dernière question répond de nouveau. Le cours 1a de « Force des acides et des bases » est corrigé aussi.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Le geste joué par la correction ne compte plus comme une réussite, et une partie ne peut plus compter deux fois. Série 4 : 0 / 20 quand tout est affiché. Exercice 6 : la dernière question répond de nouveau. Le cours 1a de « Force des acides et des bases » est corrigé aussi."
   },
   {
    "id": "AB2-02",
@@ -47,12 +45,9 @@ window.AUDIT = {
    "prop": "Retirer les balises de la description.",
    "ou": "module_3a_cours.html, module_3b_cours.html",
    "page": "modules/module_3a_cours.html",
-   "commit": "a12d1aa2",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Les descriptions des schémas de Lewis n'ont plus de balises."
+   "apres": ""
   },
   {
    "id": "AB2-03",
@@ -64,15 +59,13 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
    "ou": "Module 5, questions",
    "page": "modules/module_5_questions.html",
-   "commit": "f367b938",
+   "commit": "f367b93",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Le signe est maintenant écrit une seule fois (« log 3 − 5 »).",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "AB2-04",
@@ -84,15 +77,13 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
    "ou": "Module 6, cours 3",
    "page": "modules/module_6c_cours.html",
-   "commit": "f367b938 cc761760",
+   "commit": "f367b93 cc76176",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Les deux phrases à retenir et la question sur la dilution par 100 précisent « acide fort ». Même précision dans la fiche 6.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "AB2-05",
@@ -104,15 +95,13 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "lewis.js",
    "page": "modules/module_3b_cours.html",
-   "commit": "af8b992a",
+   "commit": "af8b992",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "L'atome choisi reste sélectionné.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ]
 };

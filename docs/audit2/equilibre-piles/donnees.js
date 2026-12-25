@@ -28,12 +28,9 @@ window.AUDIT = {
    "prop": "« de l'ampèremètre », « électrode d'argent ».",
    "ou": "module_3c_cours.html, ligne 111",
    "page": "modules/module_3c_cours.html",
-   "commit": "06c7cc77 7c3ae219",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "« de l'ampèremètre », « électrode d'argent », « électrode de nickel »."
+   "apres": ""
   },
   {
    "id": "EP2-02",
@@ -45,12 +42,9 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_4.html, exercice 9",
    "page": "modules/module_4.html",
-   "commit": "19e740f7 99b8ff85",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Exercice 9 : n(e⁻) = 1,706 × 10⁻² mol et Q ≈ 1,643 × 10³ C dans les calculs intermédiaires. Les résultats ne changent pas. Reporté dans les corrections papier."
+   "apres": ""
   },
   {
    "id": "EP2-03",
@@ -62,12 +56,9 @@ window.AUDIT = {
    "prop": "Annoncer « Q<sub>r</sub> = 0 ».",
    "ou": "module_1_simulation.html, jauge logarithmique",
    "page": "modules/module_1_simulation.html",
-   "commit": "a18d2f37",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "La description de la jauge annonce « Q_r = 0 »."
+   "apres": ""
   },
   {
    "id": "EP2-04",
@@ -79,13 +70,10 @@ window.AUDIT = {
    "prop": "Retirer une question : une des deux qui portent sur la même notion.",
    "ou": "module_3_questions.html",
    "page": "modules/module_3_questions.html",
-   "commit": "7ccd5824",
+   "commit": "",
    "avant": "",
    "apres": "",
-   "relecture": true,
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "10 questions : une seule des deux sur la polarité mesurée, tirée au sort (voltmètre ou ampèremètre)."
+   "relecture": true
   }
  ]
 };

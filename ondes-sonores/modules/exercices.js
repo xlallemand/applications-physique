@@ -33,7 +33,7 @@
        34 dB ; 500 Hz : 52,5 et 26,5 dB ;
      ex. A : perte de 35 dB à 4 000 Hz (entre les courbes 40 et 60 ans) ;
      ex. 16 : T = 0,008 s, f = 125 Hz ; 250, 375, 500 Hz ; 750, 875 Hz ;
-     bac : 7 motifs en 18,25 ms, T ≈ 2,6 ms, f ≈ 385 Hz ≈ 390 Hz ;
+     bac : 7 motifs en 18,25 ms, T ≈ 2,6 ms, f ≈ 384 Hz ≈ 390 Hz ;
        770 / 390 ≈ 1,97 ≈ 2 ; 1 160 / 390 ≈ 2,97 ≈ 3.
    Écart avec la correction :
      bac 5) la correction écrit « fC / f1 = 770 / 390 » : c'est
@@ -350,8 +350,8 @@
         { tol: .3, affiche: '18,25', diag: v => (proche(v, 18.25 / 7, .05) ? 'C\'est la durée d\'un seul motif : lis celle de 7 motifs.' : 'Prends le premier et le dernier des sommets les plus hauts du document : ils sont séparés de 7 motifs.') }),
       nombre('En déduire la période T.', 'T =', 18.25 / 7, 'ms', calc(`T = ${fr('18,25 ms', '7')} ≈ ${c('2,6 ms')}`),
         { calc: true, tol: .05, affiche: '2,6', diag: v => (proche(v, 18.25 * 7, .02) ? 'On <b>divise</b> par 7.' : 'T = durée de 7 motifs / 7.') }),
-      nombre('2. Vérifie que la fréquence du son émis par le violon est voisine de 390 Hz : calcule f.', 'f =', 1 / 2.6e-3, 'Hz', calc(`f = ${fr('1', 'T')} = ${fr('1', '2,6 × 10<sup>−3</sup> s')} ≈ ${c('385 Hz')}`) + '<p>La fréquence trouvée avoisine bien les 390 Hz, aux incertitudes de mesure près.</p>',
-        { calc: true, rel: .03, affiche: '385', diag: v => (proche(v, 1 / 2.6, .04) ? 'T doit être en secondes : 2,6 ms = 2,6 × 10<sup>−3</sup> s.' : 'f = 1 / T avec T en s.') }),
+      nombre('2. Vérifie que la fréquence du son émis par le violon est voisine de 390 Hz : calcule f.', 'f =', fBac, 'Hz', calc(`f = ${fr('1', 'T')} = ${fr('1', '2,6 × 10<sup>−3</sup> s')} ≈ ${c('384 Hz')}`) + '<p>La fréquence trouvée avoisine bien les 390 Hz, aux incertitudes de mesure près.</p>',
+        { calc: true, rel: .03, affiche: '384', diag: v => (proche(v, fBac / 1000, .04) ? 'T doit être en secondes : 2,6 ms = 2,6 × 10<sup>−3</sup> s.' : 'f = 1 / T avec T en s.') }),
       choix('3. Justifie que le pic A correspond au fondamental du signal enregistré.', [o('ok', 'C\'est le pic de plus petite fréquence, à la fréquence du signal (≈ 390 Hz)'), o('haut', 'C\'est le pic le plus haut'), o('prem', 'C\'est le premier pic nommé sur le graphique')], 'ok',
         '<p>Le pic A est le ' + c('plus petit pic en fréquence') + '. Il est situé autour de 390 Hz, qui est bien la fréquence émise par le violon : c\'est le ' + c('fondamental') + '.</p>',
         { indices: { haut: 'Le plus haut est le pic B. Le fondamental n\'est pas forcément le plus grand.', prem: 'Ce qui compte, c\'est sa fréquence : la plus petite, égale à celle du signal.' } }),

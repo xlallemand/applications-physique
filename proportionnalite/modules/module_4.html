@@ -212,7 +212,7 @@ function etape3(c) {
           solution: `<p class="crs-calc">E = 30 × 15 = <span class="c">450 J</span></p>` },
       ] },
     { titre: 'La masse volumique',
-      enonce: `<p>Un morceau ${met[0] === 'aluminium' ? 'd\'' : 'de '}${met[0]} de ${V1} cm<sup>3</sup> a une masse de ${fmt(m1)} g. La masse d'un métal est proportionnelle à son volume.</p>`,
+      enonce: `<p>Un morceau de ${met[0]} de ${V1} cm<sup>3</sup> a une masse de ${fmt(m1)} g. La masse d'un métal est proportionnelle à son volume.</p>`,
       parties: [
         { type: 'nombre', q: 'Calcule le coefficient de proportionnalité : la masse volumique ρ.', label: 'ρ =', unite: 'g/cm<sup>3</sup>', valeur: rho, signe: false,
           diag: v => (proche(v, V1 / m1) ? 'Tu as calculé V / m. La masse volumique est ρ = m / V (en g/cm<sup>3</sup>, « g par cm<sup>3</sup> ») : la masse divisée par le volume.'

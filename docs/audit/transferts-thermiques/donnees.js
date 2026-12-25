@@ -26,9 +26,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercices 8 et 19 : le calcul du manuel est gardé, suivi d'un « Attention » qui donne le flux réel (150 W et 250 W environ) et sa raison.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Exercices 8 et 19 : le calcul du manuel est gardé, suivi d'un « Attention » qui donne le flux réel (150 W et 250 W environ) et sa raison."
   },
   {
    "id": "TR-02",
@@ -45,9 +43,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le pouce a la même couleur que la main.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Le pouce a la même couleur que la main."
   },
   {
    "id": "TR-03",
@@ -64,9 +60,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 4, étape 5 « Lire l'étiquette d'un isolant » (étiquette dessinée, exemple, « À toi »), une question dans la série 4 et une ligne dans la fiche 4. La série garde 10 questions : les deux additions de résistances déjà données alternent.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Cours 4, étape 5 « Lire l'étiquette d'un isolant » (étiquette dessinée, exemple, « À toi »), une question dans la série 4 et une ligne dans la fiche 4. La série garde 10 questions : les deux additions de résistances déjà données alternent."
   },
   {
    "id": "TR-04",
@@ -83,9 +77,7 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Le rayonnement », « d'acier », « la tasse de café », « PMMA », « −248 K ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« Le rayonnement », « d'acier », « la tasse de café », « PMMA », « −248 K »."
   },
   {
    "id": "TR-05",
@@ -102,9 +94,7 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« 14 », « 25 » et « 3,0 » dans « Afficher la réponse », y compris dans les cours (moteur commun).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« 14 », « 25 » et « 3,0 » dans « Afficher la réponse », y compris dans les cours (moteur commun)."
   },
   {
    "id": "TR-06",
@@ -121,9 +111,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Choix mélangés, sauf les listes ordonnées.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Choix mélangés, sauf les listes ordonnées."
   },
   {
    "id": "TR-07",
@@ -140,9 +128,7 @@ window.AUDIT = {
    "apres": "captures/07-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé se reprend à la question où l'élève s'est arrêté.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Un exercice commencé se reprend à la question où l'élève s'est arrêté."
   },
   {
    "id": "TR-08",
@@ -160,9 +146,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, contrôle des pages affichées.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

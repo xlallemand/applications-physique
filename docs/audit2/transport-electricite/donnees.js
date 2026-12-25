@@ -23,9 +23,7 @@ window.AUDIT = {
    "commit": "",
    "avant": "",
    "apres": "",
-   "relecture": true,
-   "choix": "refuser",
-   "commentaire": ""
+   "relecture": true
   }
  ]
 };

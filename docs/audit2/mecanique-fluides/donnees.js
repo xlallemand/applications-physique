@@ -33,9 +33,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "1 100 est accepté et la case affiche 1 100. La correction écrit « = 1 137,6 Pa », puis « ≈ 1 100 Pa ». La force de la question b) accepte aussi le résultat obtenu avec 1 100 Pa (écart toléré : 5 % au lieu de 3 %).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "1 100 est accepté et la case affiche 1 100. La correction écrit « = 1 137,6 Pa », puis « ≈ 1 100 Pa ». La force de la question b) accepte aussi le résultat obtenu avec 1 100 Pa (écart toléré : 5 % au lieu de 3 %)."
   },
   {
    "id": "MF2-02",
@@ -52,9 +50,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Question 2.c : 2,2 × 10<sup>3</sup> N (2,1 × 10<sup>3</sup> N reste accepté). Question 2.d : 2,2 × 10<sup>3</sup> / 9,81 ≈ 2,2 × 10<sup>2</sup> kg, case « 220 ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Question 2.c : 2,2 × 10<sup>3</sup> N (2,1 × 10<sup>3</sup> N reste accepté). Question 2.d : 2,2 × 10<sup>3</sup> / 9,81 ≈ 2,2 × 10<sup>2</sup> kg, case « 220 »."
   },
   {
    "id": "MF2-03",
@@ -72,9 +68,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "L'énoncé indique le 19 octobre 1783.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ],
  "phase": "resultat"

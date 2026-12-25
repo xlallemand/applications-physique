@@ -33,9 +33,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« d'une ligne téléphonique », « d'un petit haut-parleur ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« d'une ligne téléphonique », « d'un petit haut-parleur »."
   },
   {
    "id": "SS2-02",
@@ -52,9 +50,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse. Séries comprises.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse. Séries comprises."
   },
   {
    "id": "SS2-03",
@@ -72,9 +68,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Un appui ne change plus rien ; seul le glissement règle l'amplitude.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ],
  "phase": "resultat"

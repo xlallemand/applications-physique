@@ -28,12 +28,9 @@ window.AUDIT = {
    "prop": "Placer la légende sous le manche.",
    "ou": "module_4_questions.html, marteau",
    "page": "modules/module_4_questions.html",
-   "commit": "726ade5f",
+   "commit": "",
    "avant": "captures/01.jpg",
-   "apres": "captures/01-apres.jpg",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "La légende « manche en bois » est sous le manche."
+   "apres": ""
   },
   {
    "id": "BF2-02",
@@ -45,14 +42,12 @@ window.AUDIT = {
    "prop": "Prévoir trois places en haut du diagramme (le code n'en a que deux).",
    "ou": "modules/bf.js, ligne 802 (XH)",
    "page": "modules/module_2_cours.html",
-   "commit": "8d536207",
+   "commit": "8d53620",
    "avant": "captures/02.jpg",
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le diagramme montre toutes les bulles cochées, même si l'élève coche tout : au-delà de trois par rangée, elles sont réparties sur la largeur.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Le diagramme montre toutes les bulles cochées, même si l'élève coche tout : au-delà de trois par rangée, elles sont réparties sur la largeur."
   },
   {
    "id": "BF2-03",
@@ -64,13 +59,10 @@ window.AUDIT = {
    "prop": "Écrire « objets-actions » partout. Si tu préfères « objet-action », choisis « Modifier » et écris-le.",
    "ou": "titre du module et textes",
    "page": "index.html",
-   "commit": "b49d6018",
+   "commit": "",
    "avant": "",
    "apres": "",
-   "relecture": true,
-   "choix": "modifier",
-   "commentaire": "Ecrire partout \"diagramme objet-interaction\"",
-   "fait": "« diagramme objet-interaction » partout : applications, portail, charte et consignes. La recherche du portail trouve aussi « objet-action », « DOI » et « DOA »."
+   "relecture": true
   }
  ]
 };

@@ -20,7 +20,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 3 · COURS 5 / 6</span>
     <h2 class="er-titre">Force de l'air</h2>
-    <p class="er-contexte">L'air <b>touche toujours</b> le système : il a toujours sa bulle dans le diagramme objet-interaction. Sa force est souvent <b>négligeable</b>, mais pas toujours : <b>frottements</b> de l'air ou <b>poussée d'Archimède</b>.</p>
+    <p class="er-contexte">L'air <b>touche toujours</b> le système : il a toujours sa bulle dans le diagramme objet-action. Sa force est souvent <b>négligeable</b>, mais pas toujours : <b>frottements</b> de l'air ou <b>poussée d'Archimède</b>.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -31,7 +31,7 @@
    Sous-module 5 du module 3 (2de, repris de principe-dynamique, module 2,
    cours 3) : l'air touche toujours le système ; sa force est souvent
    négligée, sauf frottements (<span class="vec-nom">F</span>air) ou poussée d'Archimède (<span class="vec-nom">F</span>archi).
-   Puis la force de l'air dans le diagramme objet-interaction (trait barré ou
+   Puis la force de l'air dans le diagramme objet-action (trait barré ou
    nom de la force) : ballon avant et après la frappe, BF.bilan
    (parachutiste) arrêté au tracé.
    ============================================================ */
@@ -71,9 +71,9 @@ function etape1(c_) {
   return carte;
 }
 
-/* ---------- 2. La force de l'air dans le diagramme objet-interaction ---------- */
+/* ---------- 2. La force de l'air dans le diagramme objet-action ---------- */
 function etape2(c_) {
-  const carte = c_.carte('2. La force de l\'air dans le diagramme objet-interaction');
+  const carte = c_.carte('2. La force de l\'air dans le diagramme objet-action');
   const deux = [BALLON[0], BALLON[2]], dos = diagrammesDe(deux);
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Méthode.</b> L'air est un objet en contact : il a <b>toujours sa bulle</b> dans le diagramme, reliée au système par un trait plein.</p>
@@ -90,7 +90,7 @@ function etape2(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>L'<b>air</b> touche toujours le système : on néglige sa force, sauf si ses frottements (${nomV('Fair')}) ou sa poussée d'Archimède (${nomV('Farchi')}, verticale vers le haut) ne sont pas négligeables.</p></div>
-    <div class="cle"><p>Dans le diagramme objet-interaction, l'air a toujours sa bulle : trait barré si sa force est négligeable, sinon le nom de sa force sur le trait.</p></div>
+    <div class="cle"><p>Dans le diagramme objet-action, l'air a toujours sa bulle : trait barré si sa force est négligeable, sinon le nom de sa force sur le trait.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3d_cours.html">Cours : poussée d'Archimède →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#air">Fiche récapitulative</a></div>`);
   return carte;

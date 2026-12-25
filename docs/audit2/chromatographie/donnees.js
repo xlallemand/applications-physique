@@ -27,9 +27,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Question conservée : « Je suis allergique à l'aspirine. D'après le chromatogramme, quel(s) médicament(s) puis-je utiliser ? » Réponse juste : le Brufen 400 (ibuprofène) et le Doliprane 500. La correction ajoute une remarque : l'ibuprofène est quand même à éviter, car il agit de la même façon et peut provoquer la même réaction.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "CM2-02",
@@ -47,9 +45,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "L'animation de l'ancienne plaque n'agit plus sur la nouvelle.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ],
  "phase": "resultat"

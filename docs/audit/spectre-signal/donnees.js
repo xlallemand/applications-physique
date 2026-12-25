@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice repris à la question où il avait été laissé.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Exercice repris à la question où il avait été laissé."
   },
   {
    "id": "SS-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice 11 : la question porte sur « les rangs des raies (fondamental compris) » ; la correction distingue le rang 1 et les harmoniques. La question c parle du fondamental et des harmoniques jusqu'au rang 7.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Exercice 11 : la question porte sur « les rangs des raies (fondamental compris) » ; la correction distingue le rang 1 et les harmoniques. La question c parle du fondamental et des harmoniques jusqu'au rang 7."
   },
   {
    "id": "SS-03",
@@ -81,9 +77,7 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« 750 / 300 = 2,5 : ce n'est pas un nombre entier » ; pour la raie impossible, le rang de chaque raie possible est donné.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« 750 / 300 = 2,5 : ce n'est pas un nombre entier » ; pour la raie impossible, le rang de chaque raie possible est donné."
   },
   {
    "id": "SS-05",
@@ -100,9 +94,7 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Marge au-dessus de la plus haute raie ; « bande passante » à droite de a₁.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Marge au-dessus de la plus haute raie ; « bande passante » à droite de a₁."
   },
   {
    "id": "SS-06",
@@ -119,9 +111,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Le rang 5 » ; parenthèses seulement pour un nombre négatif.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« Le rang 5 » ; parenthèses seulement pour un nombre négatif."
   },
   {
    "id": "SS-07",
@@ -139,9 +129,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, y compris dans le simulateur commun avec « Ondes sonores ».",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « La bonne réponse est toujours en premier » (SS2-02). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « La bonne réponse est toujours en premier » (SS2-02). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

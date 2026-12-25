@@ -28,14 +28,12 @@ window.AUDIT = {
    "prop": "« l'intérieur du réfrigérateur ».",
    "ou": "module_3_questions.html, ligne 34",
    "page": "modules/module_3_questions.html",
-   "commit": "b7b7d9e9",
+   "commit": "b7b7d9e",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« l'intérieur du réfrigérateur ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« l'intérieur du réfrigérateur »."
   },
   {
    "id": "TH2-02",
@@ -47,14 +45,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_6.html, exercice 2",
    "page": "modules/module_6.html",
-   "commit": "bc71b9ec",
+   "commit": "bc71b9e",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Δn = 0,133 − 8,88 × 10<sup>−2</sup> = 4,4 × 10<sup>−2</sup> mol, donc 0,18 g : le calcul écrit donne le résultat affiché.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Δn = 0,133 − 8,88 × 10<sup>−2</sup> = 4,4 × 10<sup>−2</sup> mol, donc 0,18 g : le calcul écrit donne le résultat affiché."
   },
   {
    "id": "TH2-03",
@@ -66,14 +62,12 @@ window.AUDIT = {
    "prop": "Écrire une vraie fraction, ou des parenthèses autour du dénominateur, comme le fait déjà l'application « Ondes électromagnétiques ».",
    "ou": "module_6.html",
    "page": "modules/module_6.html",
-   "commit": "5b51959c",
+   "commit": "5b51959",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Parenthèses autour des 7 dénominateurs (exercices 1, 3, 8 et 12).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Parenthèses autour des 7 dénominateurs (exercices 1, 3, 8 et 12)."
   },
   {
    "id": "TH2-04",
@@ -85,12 +79,9 @@ window.AUDIT = {
    "prop": "Écrire la légende sur deux lignes.",
    "ou": "module_1a_cours.html, partie 1",
    "page": "modules/module_1a_cours.html",
-   "commit": "68a411b8",
+   "commit": "",
    "avant": "captures/04.jpg",
-   "apres": "captures/04-apres.jpg",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Légende sur deux lignes : « agitation forte, chocs violents »."
+   "apres": ""
   },
   {
    "id": "TH2-05",
@@ -102,12 +93,9 @@ window.AUDIT = {
    "prop": "Ajouter <code>target=\"_blank\" rel=\"noopener\"</code>.",
    "ou": "modules/module_1b_cours.html",
    "page": "modules/module_1b_cours.html",
-   "commit": "31105104",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Les liens des cours 1b et 3 s'ouvrent dans un nouvel onglet."
+   "apres": ""
   },
   {
    "id": "TH2-06",
@@ -119,14 +107,12 @@ window.AUDIT = {
    "prop": "« Les exercices 1 à 14 de la feuille » ; supprimer « Réponse a. » ; « 14 438 / 40 ».",
    "ou": "module_6.html, ligne 32 ; exercices.js, ligne 241",
    "page": "modules/module_6.html",
-   "commit": "e71e76ec",
+   "commit": "e71e76e",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Les exercices 1 à 14 de la feuille » ; « Réponse a. » supprimé ; « 14 438 / 40 ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« Les exercices 1 à 14 de la feuille » ; « Réponse a. » supprimé ; « 14 438 / 40 »."
   },
   {
    "id": "TH2-07",
@@ -138,12 +124,9 @@ window.AUDIT = {
    "prop": "Afficher −18 (et continuer à accepter −19).",
    "ou": "module_4b_cours.html, ligne 76",
    "page": "modules/module_4b_cours.html",
-   "commit": "43bed37a",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "La réponse affichée est −18 °C, comme la correction ; −19 reste accepté."
+   "apres": ""
   },
   {
    "id": "TH2-08",
@@ -155,15 +138,13 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "tasse.js",
    "page": "modules/module_5_simulation.html",
-   "commit": "56126d23",
+   "commit": "56126d2",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Elle montre la courbe d'avant le déplacement du curseur : la comparaison se voit.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ]
 };

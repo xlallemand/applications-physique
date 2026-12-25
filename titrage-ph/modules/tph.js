@@ -660,7 +660,7 @@
       const g = courante, z = zoneEtape(), cz = z.querySelector('[data-r="choix"]');
       if (g.imposee) { choisirFormule(juste(g)); return; }
       const cs_ = g.formules.map((f, i) => ({ f, i })).sort(() => Math.random() - 0.5);
-      cz.innerHTML = `${o.mode === 'ligne' ? `<span class="tph-calc-n">${tete(g)}</span>` : ''}<div class="tph-formules">${cs_.map(c => `<button type="button" class="tph-formule" data-f="${c.i}"><span>${o.mode === 'ligne' ? '' : tete(g) + '\u00a0'}${c.f.html}</span></button>`).join('')}</div>`;
+      cz.innerHTML = `${o.mode === 'ligne' ? `<span class="tph-calc-n">${tete(g)}</span>` : ''}<div class="tph-formules">${cs_.map(c => `<button type="button" class="tph-formule" data-f="${c.i}"><span>${o.mode === 'ligne' ? '' : tete(g) + ' '}${c.f.html}</span></button>`).join('')}</div>`;
       cz.querySelector('.tph-formules').addEventListener('click', e => {
         const b = e.target.closest('[data-f]');
         if (!b || formule) return;

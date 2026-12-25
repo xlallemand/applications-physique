@@ -26,9 +26,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "modifier",
    "commentaire": "les écrire sous l'écran",
-   "fait": "Sur téléphone, CH1, CH2 et Time sont écrits sous l'écran à 16 px, dans les simulateurs et dans les fiches ; ils ne sont plus dans le dessin. Les repères 1 ▸ et 2 ▸ sont agrandis (environ 10 px). Le menu à droite de l'écran (Mode, Type, Source…) n'a pas changé : ses textes restent à 7 px. Sur ordinateur, rien ne change.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Sur téléphone, CH1, CH2 et Time sont écrits sous l'écran à 16 px, dans les simulateurs et dans les fiches ; ils ne sont plus dans le dessin. Les repères 1 ▸ et 2 ▸ sont agrandis (environ 10 px). Le menu à droite de l'écran (Mode, Type, Source…) n'a pas changé : ses textes restent à 7 px. Sur ordinateur, rien ne change."
   },
   {
    "id": "OS-02",
@@ -61,9 +59,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le mot, le bouton « i » et le point restent ensemble, sans blanc avant le point.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Le mot, le bouton « i » et le point restent ensemble, sans blanc avant le point."
   },
   {
    "id": "OS-04",
@@ -80,9 +76,7 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Plus de 400 espaces corrigées, code compris ; contrôle des pages affichées : 0 manque.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Plus de 400 espaces corrigées, code compris ; contrôle des pages affichées : 0 manque."
   }
  ],
  "phase": "resultat"

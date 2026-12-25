@@ -169,7 +169,7 @@
   // ligne i du menu : titre, case (valeur ou flèche ↻ des curseurs)
   function ligneMenu(i, nom, val, coul) {
     const y = Y0 + i * ME, choisi = val === 'sel';
-    let h = `<text x="${MX + MW / 2}" y="${y + 6}" font-size="4.3" font-weight="700" text-anchor="middle" fill="var(--paper-3)">${nom}</text>`;
+    let h = `<text x="${MX + MW / 2}" y="${y + 6}" font-size="4" font-weight="700" text-anchor="middle" fill="var(--paper-3)">${nom}</text>`;
     h += `<rect x="${MX + 2}" y="${y + 8}" width="${MW - 4}" height="8.4" rx="1.4" fill="${choisi ? 'var(--sheet)' : 'var(--ink)'}" stroke="${choisi ? 'var(--sheet)' : 'var(--ink-3)'}" stroke-width=".4"/>`;
     if (val === 'sel' || val === 'non') h += `<g color="${choisi ? 'var(--ink)' : 'var(--paper-3)'}">${fleche(MX + MW / 2, y + 13.6)}</g>`;
     else h += `<text x="${MX + MW / 2}" y="${y + 13.8}" font-size="4.2" font-weight="800" text-anchor="middle" fill="${coul || 'var(--sheet)'}">${val}</text>`;
@@ -232,7 +232,7 @@
       // deux repères qui se superposeraient : le repère 2 à droite du repère 1, à la même hauteur
       const dx = k && Math.abs(y - yRep(o.voies[0])) < 5.6 ? 4.4 : 0;
       h += `<g class="osc-rep${dx ? ' osc-rep-d' : ''}"><path d="M${.9 + dx},${y - 2.6} h1.6 l2.2,2.6 l-2.2,2.6 h-1.6z" fill="${COUL[k]}"/>
-        <text x="${2 + dx}" y="${y + 1.55}" font-size="4.2" font-weight="800" text-anchor="middle" fill="${k ? 'var(--sheet)' : 'var(--ink)'}">${k + 1}</text></g>`;
+        <text x="${2 + dx}" y="${y + 1.3}" font-size="3.4" font-weight="800" text-anchor="middle" fill="${k ? 'var(--sheet)' : 'var(--ink)'}">${k + 1}</text></g>`;
     });
     // en bas de l'écran : sensibilités verticales (CH1, CH2) à gauche, base de temps (Time) à droite
     // (cachées sur téléphone, où elles sont écrites sous l'écran : voir reglagesHTML)

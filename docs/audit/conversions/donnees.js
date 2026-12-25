@@ -22,14 +22,12 @@ window.AUDIT = {
    "prop": "Réutiliser le diagnostic du cours dans les séries, en une phrase avant la correction.",
    "ou": "index.html (verifyEx, verifyExSq, verifyExComp ; diagConv existe déjà)",
    "page": "index.html#niveau-1",
-   "commit": "2e6edd9a",
+   "commit": "2e6edd9",
    "avant": "captures/01.jpg",
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Même diagnostic que dans les cours, dans les six séries (à l'envers, oubli du × 2 ou × 3, signe, puissance du nombre oubliée, litres confondus avec les m³).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Même diagnostic que dans les cours, dans les six séries (à l'envers, oubli du × 2 ou × 3, signe, puissance du nombre oubliée, litres confondus avec les m³)."
   },
   {
    "id": "CV-02",
@@ -41,14 +39,12 @@ window.AUDIT = {
    "prop": "Tirer dans la liste d'unités courantes déjà écrite pour le cours (km, µA, MHz, hPa, cL…).",
    "ou": "index.html (genQ5, genQ6, genQ8 ; listes COURANTS et PAIRES)",
    "page": "index.html#niveau-4",
-   "commit": "45ce87b0",
+   "commit": "45ce87b",
    "avant": "",
    "apres": "",
    "choix": "modifier",
    "commentaire": "il faut quand même être sûr de couvrir tous les préfixes",
-   "fait": "Unités courantes pour chaque préfixe. Niveaux 1 à 3 : dix préfixes différents par série, le onzième passe en tête de la série suivante. Niveau 4 : les 11 préfixes sont dans chaque série.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Unités courantes pour chaque préfixe. Niveaux 1 à 3 : dix préfixes différents par série, le onzième passe en tête de la série suivante. Niveau 4 : les 11 préfixes sont dans chaque série."
   },
   {
    "id": "CV-03",
@@ -60,14 +56,12 @@ window.AUDIT = {
    "prop": "Afficher l'étape aussi au niveau 3.",
    "ou": "index.html (showExFeedback, condition n===6||n===8)",
    "page": "index.html#niveau-3",
-   "commit": "2e6edd9a",
+   "commit": "2e6edd9",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'étape d'addition des puissances de 10 est affichée à tous les niveaux.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "L'étape d'addition des puissances de 10 est affichée à tous les niveaux."
   },
   {
    "id": "CV-04",
@@ -79,14 +73,12 @@ window.AUDIT = {
    "prop": "Bouton grisé tant que les cinq cases ne sont pas remplies.",
    "ou": "index.html (checkDrag3)",
    "page": "index.html#prefixes",
-   "commit": "9750b40f",
+   "commit": "9750b40",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Bouton grisé et phrase « Place les cinq préfixes pour vérifier. »",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Bouton grisé et phrase « Place les cinq préfixes pour vérifier. »"
   },
   {
    "id": "CV-05",
@@ -98,12 +90,12 @@ window.AUDIT = {
    "prop": "Reprendre l'écriture du cours : (−2) entre parenthèses, vrai signe moins, une égalité par ligne, police du site.",
    "ou": "index.html (p10, showExFeedback, showExSqFeedback, showExCompFeedback)",
    "page": "index.html#ex-sq",
-   "commit": "2e6edd9a afd390dd",
+   "commit": "2e6edd9",
    "avant": "captures/05.jpg",
    "apres": "captures/05-apres.jpg",
-   "choix": "modifier",
-   "commentaire": "modifier uniquement le --3, pas les étapes numérotées.",
-   "fait": "Retouche : seule l'écriture change, « 0 − (−3) = 3 » au lieu de « 0 − -3 = 3 ». Les étapes numérotées sont comme avant l'audit."
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Correction du cours : (−2) entre parenthèses, vrai signe moins, une égalité par ligne, police du site."
   },
   {
    "id": "CV-06",
@@ -115,14 +107,12 @@ window.AUDIT = {
    "prop": "Défilement automatique jusqu'à la correction ; pavé masqué une fois la réponse validée ; interrupteur réduit à une petite ligne.",
    "ou": "index.html, assets (pavé numérique)",
    "page": "index.html#niveau-1",
-   "commit": "292d4e3a",
+   "commit": "292d4e3",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Défilement jusqu'à la correction, pavé retiré après la réponse, interrupteur sur une petite ligne.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Défilement jusqu'à la correction, pavé retiré après la réponse, interrupteur sur une petite ligne."
   },
   {
    "id": "CV-07",
@@ -134,14 +124,12 @@ window.AUDIT = {
    "prop": "Utiliser la lecture de nombre du cours et un message sous les cases, sans compter la question.",
    "ou": "index.html (verifyEx, verifyExSq, verifyExComp)",
    "page": "index.html#niveau-2",
-   "commit": "2e6edd9a",
+   "commit": "2e6edd9",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« 1 200 » est lu 1200 ; « 3,7 » en exposant et les cases vides donnent un message sous les cases, la question n'est pas comptée.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« 1 200 » est lu 1200 ; « 3,7 » en exposant et les cases vides donnent un message sous les cases, la question n'est pas comptée."
   },
   {
    "id": "CV-08",
@@ -153,14 +141,12 @@ window.AUDIT = {
    "prop": "Guillemets « », lettres clés mises en couleur sans espace dans le mot, et correction automatique des espaces.",
    "ou": "index.html (astuces)",
    "page": "index.html#astuces",
-   "commit": "9057d2da fd8bf072 569900d7",
+   "commit": "9057d2d fd8bf07 569900d",
    "avant": "captures/08.jpg",
    "apres": "captures/08-apres.jpg",
    "choix": "modifier",
    "commentaire": "Pour la phrase Mon Micro N'a Pas froid, mettre les bons guillemets, sans modifier la phrase.",
-   "fait": "« Mon Micro N'a Pas Froid » entre guillemets français, initiales en couleur, phrase inchangée ; 391 espaces corrigées.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "« Mon Micro N'a Pas Froid » entre guillemets français, initiales en couleur, phrase inchangée ; 391 espaces corrigées."
   }
  ],
  "phase": "resultat"

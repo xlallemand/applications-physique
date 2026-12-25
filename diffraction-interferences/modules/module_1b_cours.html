@@ -83,7 +83,7 @@ function etape2(c_) {
     </div>
     ${exemple(`<p>Un laser (λ = 650 nm) éclaire une fente. Sur un écran placé à D = 2,00 m, la tache centrale mesure ℓ = 1,7 cm. Calcule θ, puis la largeur a de la fente.</p>
       ${demo([...lignesTan('ℓ'), '= ' + fr('1,7 × 10<sup>−2</sup>', '2 × 2,00'), '= 4,25 × 10<sup>−3</sup> rad', '> puis θ = λ / a, donc :', 'a = ' + fr('λ', 'θ'), '= ' + fr('650 × 10<sup>−9</sup>', '4,25 × 10<sup>−3</sup>'), `≈ ${c('1,5 × 10<sup>−4</sup> m')}`])}`)}`);
-  const [nm, aum, D] = hasard([[650, 100, 2.0], [633, 120, 1.5], [532, 80, 2.0], [650, 200, 2.5]]), ell = 2 * nm * 1e-9 * D / (aum * 1e-6) * 1e3;
+  const [nm, aum, D] = hasard([[650, 100, 2.0], [633, 120, 1.5], [532, 80, 2.0], [650, 200, 3.0]]), ell = 2 * nm * 1e-9 * D / (aum * 1e-6) * 1e3;
   const [nm2, D2, l2] = hasard([[650, 2.0, 13], [633, 1.5, 9.5], [532, 2.5, 19]]), a2 = 2 * nm2 * 1e-9 * D2 / (l2 * 1e-3) * 1e6;
   c_.aToi(carte, [
     { titre: 'Largeur de la tache', enonce: `<p>Un laser (λ = ${nm} nm) éclaire une fente de largeur a = ${aum} µm. L'écran est à D = ${fmt(D, 2)} m.</p>`,

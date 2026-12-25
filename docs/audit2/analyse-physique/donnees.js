@@ -22,14 +22,12 @@ window.AUDIT = {
    "prop": "Réduire la tolérance pour les petits écarts : accepter les arrondis corrects seulement.",
    "ou": "module_4_questions.html (conforme, série « Sérum physiologique »)",
    "page": "modules/module_4_questions.html",
-   "commit": "e54c7128",
+   "commit": "e54c712",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Pour un écart inférieur à 1 %, la tolérance est de 15 % de la valeur : 0 et l'erreur de facteur 10 sont refusés, avec l'indication « Multiplie par 100 ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Pour un écart inférieur à 1 %, la tolérance est de 15 % de la valeur : 0 et l'erreur de facteur 10 sont refusés, avec l'indication « Multiplie par 100 »."
   },
   {
    "id": "AP2-02",
@@ -41,13 +39,10 @@ window.AUDIT = {
    "prop": "Écrire 8,95 × 10<sup>−4</sup> partout, et sur ta feuille. « Refuser » garde 9,0 × 10<sup>−4</sup>.",
    "ou": "exercices.js, fiche_3.html, module_3b_cours.html, module_4_questions.html",
    "page": "modules/module_5.html",
-   "commit": "de990f92 99b8ff85",
+   "commit": "",
    "avant": "",
    "apres": "",
-   "relecture": true,
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "k = 8,95 × 10⁻⁴ L·µmol⁻¹ partout (exercice 12, cours 3b, fiche 3, série 4), donc c = 574 µmol·L⁻¹ au lieu de 571. Reporté dans les corrections papier."
+   "relecture": true
   },
   {
    "id": "AP2-03",
@@ -59,15 +54,13 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "sim-etalon.js, conductimétrie",
    "page": "modules/module_3_simulation.html",
-   "commit": "e4aaa899",
+   "commit": "e4aaa89",
    "avant": "captures/03.jpg",
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
    "fait": "Le graphique va jusqu'à 450 mS·m⁻¹.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ]
 };

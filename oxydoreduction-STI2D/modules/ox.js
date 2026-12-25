@@ -1054,11 +1054,6 @@
     const prod = def.produits != null ? def.produits : Math.ceil(E.length / 2);
     // écriture d'un résultat : écriture scientifique pour les petits et les grands nombres
     const ecr = v => (Math.abs(v) < 0.01 || Math.abs(v) >= 1e5 ? sci(v, n0) : cs(v, n0));
-    // valeur intermédiaire : un chiffre de plus si le calcul écrit avec l'arrondi ne redonne pas le résultat affiché
-    const inter = (v, op, but) => {
-      if (+op(+v.toPrecision(n0)).toPrecision(n0) === +but.toPrecision(n0)) return ecr(v);
-      return Math.abs(v) < 0.01 || Math.abs(v) >= 1e5 ? sci(v, n0 + 1) : cs(v, n0 + 1);
-    };
     const typeD = d.m != null ? 'm' : d.c != null ? 'c' : d.Q != null ? 'Q' : 'n';
     const nA = typeD === 'm' ? d.m / d.M : typeD === 'c' ? d.c * d.V / 1000 : typeD === 'Q' ? d.Q / FARADAY : d.n;
     const nB = nA * b / a;
@@ -1137,21 +1132,21 @@
     if (!sans.includes('relation')) parties.push(window.SCHM.choixRelation({ especes: E, depart: d, cible: c }, qs.relation ? { q: qs.relation } : {}));
     if (!sans.includes('nB')) {
       parties.push(num(nB, `n(${B.f}) =`, 'mol', qs.nB || `Calcule la quantité de matière de ${B.f} ${verbe(c.k)}.`,
-        v => diagRel(v, nA, a, b, A.f, B.f), relationCalcul(A.f, B.f, a, b, inter(nA, x => x * b / a, nB), ecr(nB)), nB2));
+        v => diagRel(v, nA, a, b, A.f, B.f), relationCalcul(A.f, B.f, a, b, ecr(nA), ecr(nB)), nB2));
     }
     if (c.quoi !== 'n' && !sans.includes('res')) {
       if (c.quoi === 'm') {
         parties.push(Object.assign(num(res, `m(${B.f}) =`, 'g', qs.res || `Calcule la masse ${de(nom(B))} ${verbe(c.k)}.`,
           v => (d.M && d.M !== c.M && egal(v, nB * d.M) ? `Tu as pris la masse molaire ${de(nom(A))} : prends celle ${de(nom(B))}, M(${B.f}) = ${fmt(c.M)} ${UNITE.M}.` : diagMasse(v, nB, c.M)),
-          `<p class="ph-calc">m(${B.f}) = n(${B.f}) × M(${B.f}) = ${inter(nB, x => x * c.M, res)} mol × ${fmt(c.M)} ${UNITE.M} = <span class="c">${ecr(res)} g</span></p>`, res2), { calc: true }));
+          `<p class="ph-calc">m(${B.f}) = n(${B.f}) × M(${B.f}) = ${ecr(nB)} mol × ${fmt(c.M)} ${UNITE.M} = <span class="c">${ecr(res)} g</span></p>`, res2), { calc: true }));
       } else if (c.quoi === 'c') {
         parties.push(Object.assign(num(res, `c(${B.f}) =`, UNITE.c, qs.res || `Calcule la concentration de ${B.f} (V en litres).`,
           v => diagC(v, nB, c.V),
-          `<p class="ph-calc">c(${B.f}) = ${fr(`n(${B.f})`, 'V')} = ${fr(`${inter(nB, x => x / (c.V / 1000), res)} mol`, `${fmt(c.V / 1000)} L`)} = <span class="c">${ecr(res)} ${UNITE.c}</span></p>`, res2), { calc: true }));
+          `<p class="ph-calc">c(${B.f}) = ${fr(`n(${B.f})`, 'V')} = ${fr(`${ecr(nB)} mol`, `${fmt(c.V / 1000)} L`)} = <span class="c">${ecr(res)} ${UNITE.c}</span></p>`, res2), { calc: true }));
       } else {
         parties.push(Object.assign(num(res, 'Q =', 'C', qs.res || 'Calcule la charge électrique Q qui a circulé.',
           v => (egal(v, nB / FARADAY) ? 'Q = n(e<sup>−</sup>) × F : on multiplie par F.' : egal(v, nB) ? 'Ça, c\'est n(e<sup>−</sup>). Multiplie-le par F = 96 500 C·mol<sup>−1</sup>.' : `Q = n(e<sup>−</sup>) × F = ${ecr(nB)} × ${fmt(FARADAY)}.`),
-          `<p class="ph-calc">Q = n(${B.f}) × F = ${inter(nB, x => x * FARADAY, res)} mol × ${fmt(FARADAY)} ${UNITE.F} = <span class="c">${ecr(res)} C</span></p>`, res2), { calc: true }));
+          `<p class="ph-calc">Q = n(${B.f}) × F = ${ecr(nB)} mol × ${fmt(FARADAY)} ${UNITE.F} = <span class="c">${ecr(res)} C</span></p>`, res2), { calc: true }));
       }
     }
     return { nA, nB, res, ecr, schema: schemaPlein, parties, etiquettes: et };

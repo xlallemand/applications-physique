@@ -28,9 +28,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté."
   },
   {
    "id": "LA-02",
@@ -47,9 +45,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sous 520 px de large, la lunette est dessinée avec f′<sub>1</sub> = 6 carreaux au lieu de 8 : carreaux plus grands, noms à 13 px, indices à 10 px, étiquettes écartées des rayons. Même chose pour le cercle oculaire. Écran large inchangé.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Sous 520 px de large, la lunette est dessinée avec f′<sub>1</sub> = 6 carreaux au lieu de 8 : carreaux plus grands, noms à 13 px, indices à 10 px, étiquettes écartées des rayons. Même chose pour le cercle oculaire. Écran large inchangé."
   },
   {
    "id": "LA-03",
@@ -66,9 +62,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté, constructions comprises.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté, constructions comprises."
   },
   {
    "id": "LA-04",
@@ -85,9 +79,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Choix mélangés dans les exercices et les séries. L'ordre reste fixe pour oui / non et pour les figures nommées a, b, c des exercices 1 et 3.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Choix mélangés dans les exercices et les séries. L'ordre reste fixe pour oui / non et pour les figures nommées a, b, c des exercices 1 et 3."
   },
   {
    "id": "LA-05",
@@ -104,9 +96,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Deux phrases dans la correction de l'exercice 9 : distance moyenne 3,84 × 10<sup>5</sup> km, écart d'environ 13 % et son origine.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Deux phrases dans la correction de l'exercice 9 : distance moyenne 3,84 × 10<sup>5</sup> km, écart d'environ 13 % et son origine."
   },
   {
    "id": "LA-06",
@@ -124,9 +114,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Les phrases passent à la ligne ; plus aucun encadré ne défile à 390 px. Espaces insécables ajoutées.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Des calculs écrits qui ne donnent pas le résultat affiché » (LA2-02). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Des calculs écrits qui ne donnent pas le résultat affiché » (LA2-02). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

@@ -46,7 +46,7 @@
 </div>
 
 <script>
-// mobile sur coussin d'air et skieur sans frottement (diagramme objet-interaction au-dessus du dessin)
+// mobile sur coussin d'air et skieur sans frottement (diagramme objet-action au-dessus du dessin)
 const deux = [BF.SITUATIONS.palet, BF.SITUATIONS.skieurSans], dos = BF.diagrammesDe(deux);
 document.getElementById('figs').innerHTML = deux.map((s, k) => `<figure><p class="bf-ballon-t">${s.titre}</p>${dos[k]}${BF.sceneRemplie(s)}</figure>`).join('');
 BF.menu('fiche_5');

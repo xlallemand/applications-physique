@@ -26,9 +26,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Treizième montage : générateur 6 V, inverseur, résistance de 10 kΩ, condensateur de 100 µF (RC = 1 s) et oscilloscope. L'élève câble la boucle, relie le plot 2, branche la voie CH1, puis bascule l'inverseur : la charge et la décharge se tracent en temps réel à l'écran (1 s par division). Le montage est validé après une charge et une décharge complètes.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Treizième montage : générateur 6 V, inverseur, résistance de 10 kΩ, condensateur de 100 µF (RC = 1 s) et oscilloscope. L'élève câble la boucle, relie le plot 2, branche la voie CH1, puis bascule l'inverseur : la charge et la décharge se tracent en temps réel à l'écran (1 s par division). Le montage est validé après une charge et une décharge complètes."
   },
   {
    "id": "ME-02",
@@ -45,9 +43,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Modules 2 et 3 : les situations réussies sont gardées et la page se rouvre sur la première à faire. Une rangée de pastilles numérotées permet de revenir à une situation déjà réussie.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Modules 2 et 3 : les situations réussies sont gardées et la page se rouvre sur la première à faire. Une rangée de pastilles numérotées permet de revenir à une situation déjà réussie."
   },
   {
    "id": "ME-03",
@@ -64,9 +60,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sur téléphone, une vignette par ligne : les textes des schémas font 8 à 11 px au lieu de 4 à 5 px. Sur ordinateur, rien ne change.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Sur téléphone, une vignette par ligne : les textes des schémas font 8 à 11 px au lieu de 4 à 5 px. Sur ordinateur, rien ne change."
   }
  ],
  "phase": "resultat"

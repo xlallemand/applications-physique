@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Rappel, indices et exemple s'ouvrent sous l'équation. Sur téléphone, le pavé se replie : il reste en bas la dernière ligne écrite et un bouton « Continuer ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Rappel, indices et exemple s'ouvrent sous l'équation. Sur téléphone, le pavé se replie : il reste en bas la dernière ligne écrite et un bouton « Continuer »."
   },
   {
    "id": "EG-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Vérification écrite sous chaque résolution détaillée et chaque exemple. Nouvelle compétence « Tester si un nombre est solution » (famille Vérifier, niveau 2) : calculer chaque membre, puis conclure.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Vérification écrite sous chaque résolution détaillée et chaque exemple. Nouvelle compétence « Tester si un nombre est solution » (famille Vérifier, niveau 2) : calculer chaque membre, puis conclure."
   },
   {
    "id": "EG-03",
@@ -65,9 +61,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Marge ajoutée ; raccourcis du clavier affichés seulement sur ordinateur.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Marge ajoutée ; raccourcis du clavier affichés seulement sur ordinateur."
   },
   {
    "id": "EG-04",
@@ -84,9 +78,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables autour des signes = dans toute l'application.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Espaces insécables autour des signes = dans toute l'application."
   }
  ],
  "phase": "resultat"

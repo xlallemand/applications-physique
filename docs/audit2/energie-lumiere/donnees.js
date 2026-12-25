@@ -28,14 +28,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_5.html, exercice 15 p. 131",
    "page": "modules/module_5.html",
-   "commit": "513f1b7f 1b3cfe56",
+   "commit": "513f1b7 1b3cfe5",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice 15 : 342 × 223 ≈ 7,6 × 10<sup>4</sup> W. Fiche 3 : dénominateurs entre parenthèses.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Exercice 15 : 342 × 223 ≈ 7,6 × 10<sup>4</sup> W. Fiche 3 : dénominateurs entre parenthèses."
   },
   {
    "id": "LU2-02",
@@ -47,14 +45,12 @@ window.AUDIT = {
    "prop": "Laisser le mélange par défaut. Quand un ordre logique est utile (augmente, diminue, ne change pas), garder cet ordre mais ne pas toujours commencer par la bonne réponse.",
    "ou": "module_1_simulation.html, module_3b_simulation.html",
    "page": "modules/module_1_simulation.html",
-   "commit": "ceb7c82d 7ea4c8d7",
+   "commit": "ceb7c82 7ea4c8d",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse."
   },
   {
    "id": "LU2-03",
@@ -66,12 +62,9 @@ window.AUDIT = {
    "prop": "Le même arrondi aux deux endroits.",
    "ou": "module_4_questions.html, ligne 74",
    "page": "modules/module_4_questions.html",
-   "commit": "10ece35d",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Même arrondi de la tension à vide dans la réponse et dans la correction."
+   "apres": ""
   },
   {
    "id": "LU2-04",
@@ -83,15 +76,13 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "module 3, cours « Photons et niveaux d'énergie »",
    "page": "modules/module_3b_cours.html",
-   "commit": "599783ad",
+   "commit": "599783a",
    "avant": "captures/04.jpg",
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
    "fait": "Le trait s'amortit sur sa fin et arrive dans l'axe de la pointe.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "LU2-05",
@@ -103,15 +94,13 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "module 3, cours « Photons et niveaux d'énergie »",
    "page": "modules/module_3b_cours.html",
-   "commit": "5b3a53f8",
+   "commit": "5b3a53f",
    "avant": "captures/05.jpg",
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
    "fait": "« h f » est placé plus haut dans ce cas.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ]
 };

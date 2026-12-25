@@ -73,12 +73,12 @@ function partieOrdre(q, phrases, solution) {
 function sensV() {
   const f = hasard(['de l\'eau', 'de l\'air', 'de l\'huile']);
   return { theme: 'Effet Venturi', enonce: `<figure>${figVenturi({ tubes: false })}</figure><p>${f[0].toUpperCase() + f.slice(1)} s'écoule dans une conduite horizontale qui se rétrécit de A à B.</p>`,
-    parties: [fq.choix('Entre A et B, la vitesse du fluide :', [o('a', 'augmente'), o('d', 'diminue'), o('r', 'reste la même')], 'a', {
+    parties: [fq.choix('Entre A et B, la vitesse du fluide :', [o('a', 'augmente'), o('d', 'diminue'), o('r', 'reste la même')], 'a', { melanger: false,
       indices: { d: 'Le débit S × v est constant : si S diminue, v augmente.', r: 'Le débit S × v est constant : si la section change, la vitesse change.' }, solution: '<p>S<sub>A</sub> v<sub>A</sub> = S<sub>B</sub> v<sub>B</sub> avec S<sub>B</sub> < S<sub>A</sub> : v<sub>B</sub> > v<sub>A</sub>.</p>' })] };
 }
 function sensP() {
   return { theme: 'Effet Venturi', enonce: '<p>Dans une conduite horizontale, de l\'eau passe d\'une partie large A à une partie étroite B.</p>',
-    parties: [fq.choix('Dans la partie étroite B, la pression de l\'eau est :', [o('f', 'plus faible qu\'en A'), o('g', 'plus grande qu\'en A'), o('e', 'la même qu\'en A')], 'f', {
+    parties: [fq.choix('Dans la partie étroite B, la pression de l\'eau est :', [o('f', 'plus faible qu\'en A'), o('g', 'plus grande qu\'en A'), o('e', 'la même qu\'en A')], 'f', { melanger: false,
       indices: { g: 'Erreur fréquente : « c\'est plus serré, donc ça appuie plus ». D\'après Bernoulli (z constant), ½ ρ v² + P est constant : v augmente, donc P diminue.', e: 'À altitude constante, ½ ρ v² + P est constant : la vitesse change, la pression aussi.' },
       solution: '<p>v<sub>B</sub> > v<sub>A</sub> et ½ ρ v<sub>A</sub>² + P<sub>A</sub> = ½ ρ v<sub>B</sub>² + P<sub>B</sub> : P<sub>B</sub> < P<sub>A</sub>.</p>' })] };
 }

@@ -26,9 +26,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Doc. 1 réécrit : Becquerel et l'effet photovoltaïque (1839), Hertz et l'effet photoélectrique (1887), Einstein (1905, prix Nobel 1921).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Doc. 1 réécrit : Becquerel et l'effet photovoltaïque (1839), Hertz et l'effet photoélectrique (1887), Einstein (1905, prix Nobel 1921)."
   },
   {
    "id": "LU-02",
@@ -45,9 +43,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Document daté « données anciennes (années 2010) », chiffres retirés de la fiche, situation actuelle dans le bilan (monocristallin, plus de 20 %).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Document daté « données anciennes (années 2010) », chiffres retirés de la fiche, situation actuelle dans le bilan (monocristallin, plus de 20 %)."
   },
   {
    "id": "LU-03",
@@ -64,9 +60,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Spectre vertical sous 480 px, affiché en entier (cours 3 et fiche 3).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Spectre vertical sous 480 px, affiché en entier (cours 3 et fiche 3)."
   },
   {
    "id": "LU-04",
@@ -83,9 +77,7 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Chaque mauvais domaine rappelle ses limites et les compare à la longueur d'onde (cours, série 3, exercice 8).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Chaque mauvais domaine rappelle ses limites et les compare à la longueur d'onde (cours, série 3, exercice 8)."
   },
   {
    "id": "LU-05",
@@ -102,9 +94,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'exercice commencé est gardé : « Reprendre à la question n ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "L'exercice commencé est gardé : « Reprendre à la question n »."
   },
   {
    "id": "LU-06",
@@ -121,9 +111,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les choix sont mélangés, sauf les listes de domaines.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Les choix sont mélangés, sauf les listes de domaines."
   },
   {
    "id": "LU-07",
@@ -140,9 +128,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La case affiche la valeur de la correction (35 K, 12 m³, 10,2 eV).",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "La case affiche la valeur de la correction (35 K, 12 m³, 10,2 eV)."
   },
   {
    "id": "LU-08",
@@ -159,9 +145,7 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Bilan de la maison redessiné en hauteur pour le téléphone ; « point de fonctionnement » et « Pmax » ne sont plus sur les courbes ni sur l'axe.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Bilan de la maison redessiné en hauteur pour le téléphone ; « point de fonctionnement » et « Pmax » ne sont plus sur les courbes ni sur l'axe."
   },
   {
    "id": "LU-09",
@@ -179,9 +163,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, contrôle sans reste.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Chronophotographie : « départ » coupé » (CI2-01) ; « Icône calculatrice absente de 23 applications » (GE2-07) ; « Des calculs écrits qui ne donnent pas le résultat affiché » (LU2-01) ; « La bonne réponse est toujours en premier » (LU2-02). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Chronophotographie : « départ » coupé » (CI2-01) ; « Icône calculatrice absente de 23 applications » (GE2-07) ; « Des calculs écrits qui ne donnent pas le résultat affiché » (LU2-01) ; « La bonne réponse est toujours en premier » (LU2-02). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

@@ -25,9 +25,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "À 390 × 844 px, les deux graphes et la barre Lecture / Pas à pas / ↺ (fixée en bas) sont à l'écran ensemble ; à 375 × 667 px aussi. Les dessins de mise en situation sont retirés sur téléphone. « Afficher les périodes » et « Suivre l'onde » ramènent les graphes à l'écran.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "À 390 × 844 px, les deux graphes et la barre Lecture / Pas à pas / ↺ (fixée en bas) sont à l'écran ensemble ; à 375 × 667 px aussi. Les dessins de mise en situation sont retirés sur téléphone. « Afficher les périodes » et « Suivre l'onde » ramènent les graphes à l'écran."
   },
   {
    "id": "DP-02",
@@ -44,9 +42,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Bouton « Défi : mesurer la célérité » : f, c et la forme de l'onde sont tirés au hasard et cachés. L'élève lit T, puis λ (à 10 % près), et calcule c avec ses propres mesures (à 3 % près). Messages : graphes confondus, demi-période, plusieurs périodes, λ × T, T / λ.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Bouton « Défi : mesurer la célérité » : f, c et la forme de l'onde sont tirés au hasard et cachés. L'élève lit T, puis λ (à 10 % près), et calcule c avec ses propres mesures (à 3 % près). Messages : graphes confondus, demi-période, plusieurs périodes, λ × T, T / λ."
   },
   {
    "id": "DP-03",
@@ -63,9 +59,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une centaine d'espaces corrigées, code compris ; « Double périodicité » dans le bandeau sur téléphone ; légendes des dessins plus grosses sur tablette.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Une centaine d'espaces corrigées, code compris ; « Double périodicité » dans le bandeau sur téléphone ; légendes des dessins plus grosses sur tablette."
   }
  ],
  "phase": "resultat"

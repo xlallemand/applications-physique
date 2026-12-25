@@ -96,7 +96,7 @@ new CIN.Cours(document.getElementById('etapes'), [
       choix('Dans le référentiel terrestre, la trajectoire de la balle est :', TRAJ.slice(0, 3), 'para',
         { melanger: false, indice: 'Pour la vache, la balle avance avec le train tout en tombant.', solution: 'Parabolique : la balle avance horizontalement avec le train et tombe en même temps.' }),
       { titre: 'Un autre exemple : un passager dans un bus', parties: [
-        { type: 'choix', q: 'Un passager est assis dans un bus qui roule en ligne droite. Dans le référentiel du bus, le passager est :', options: [o('imm', 'immobile'), o('rect', 'en mouvement rectiligne'), o('circ', 'en mouvement circulaire')], bonne: 'imm',
+        { type: 'choix', q: 'Un passager est assis dans un bus qui roule en ligne droite. Dans le référentiel du bus, le passager est :', options: [o('imm', 'immobile'), o('rect', 'en mouvement rectiligne'), o('circ', 'en mouvement circulaire')], bonne: 'imm', melanger: false,
           indice: 'Sa position change-t-elle par rapport aux sièges du bus ?', solution: 'Immobile : il reste à la même place par rapport au bus.' },
         { type: 'choix', q: 'Dans le référentiel terrestre (lié à la route), le passager est :', options: [o('imm', 'immobile'), o('rect', 'en mouvement rectiligne'), o('circ', 'en mouvement circulaire')], bonne: 'rect', melanger: false,
           indice: 'Pour un piéton sur le trottoir, le passager se déplace avec le bus.', solution: 'En mouvement rectiligne, comme le bus.' },

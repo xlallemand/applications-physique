@@ -22,12 +22,9 @@ window.AUDIT = {
    "prop": "Refuser un volume trop éloigné du volume équivalent attendu, avec un message.",
    "ou": "module_4_incertitudes.html, vers la ligne 96",
    "page": "modules/module_4_incertitudes.html",
-   "commit": "198388f2",
+   "commit": "",
    "avant": "",
-   "apres": "captures/01-apres.jpg",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Un volume hors de l'intervalle 4,5 à 18 mL est refusé, avec un message."
+   "apres": ""
   }
  ]
 };

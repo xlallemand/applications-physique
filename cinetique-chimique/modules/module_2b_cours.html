@@ -97,7 +97,7 @@ function etape2(c_) {
       ${demo(['v<sub>disp</sub>(0) ≈ 5,3 ' + V, 'v<sub>disp</sub>(15 h) ≈ 2,5 ' + V, '> la vitesse a diminué : [RBr] a diminué.'])}`)}`);
   c_.aToi(carte, [
     { titre: 'Quand la vitesse est-elle la plus grande ?', parties: [
-      { type: 'choix', q: 'Pour une transformation à température constante, la vitesse volumique d\'apparition d\'un produit est en général la plus grande :', colonne: true,
+      { type: 'choix', q: 'Pour une transformation à température constante, la vitesse volumique d\'apparition d\'un produit est en général la plus grande :', melanger: false, colonne: true,
         options: [o('0', 'au début de la transformation'), o('t12', 'à t<sub>1/2</sub>'), o('fin', 'à la fin de la transformation')], bonne: '0',
         indices: { t12: 'Compare l\'inclinaison des tangentes : au début, la courbe monte le plus vite.', fin: 'À la fin, la courbe est horizontale : la vitesse est nulle.' },
         solution: '<p>Au début : la tangente est la plus inclinée.</p>' },

@@ -28,14 +28,12 @@ window.AUDIT = {
    "prop": "Élargir la zone de dessin à gauche (et en haut pour le quadrillage).",
    "ou": "module_1_cours.html, module_1_questions.html, fiche_1.html, module_4d_questions.html",
    "page": "modules/module_1_questions.html",
-   "commit": "b7dba614 dc2b161d 1b3cfe56",
+   "commit": "b7dba61 dc2b161 1b3cfe5",
    "avant": "captures/01.jpg",
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le cadre s'élargit quand « départ » ou une flèche dépasse (y compris pour les trajectoires en parabole). Série 4d : quadrillage plus haut d'un carreau, nom du vecteur entier.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Le cadre s'élargit quand « départ » ou une flèche dépasse (y compris pour les trajectoires en parabole). Série 4d : quadrillage plus haut d'un carreau, nom du vecteur entier."
   },
   {
    "id": "CI2-02",
@@ -47,13 +45,10 @@ window.AUDIT = {
    "prop": "Écrire « de 4 000 m à 1 800 m » dans l'application, et sur ta feuille. « Refuser » garde les données actuelles.",
    "ou": "exercices.js, exercice 15",
    "page": "modules/module_6.html",
-   "commit": "4b28c1bc 99b8ff85",
+   "commit": "",
    "avant": "",
    "apres": "",
-   "relecture": true,
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "« de 4 000 m à 1 800 m », comme le graphique. Reporté dans les corrections papier."
+   "relecture": true
   },
   {
    "id": "CI2-03",
@@ -65,15 +60,13 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "module 4, cours « Vitesse », figure du ballon",
    "page": "modules/module_4b_cours.html",
-   "commit": "eb419230",
+   "commit": "eb41923",
    "avant": "captures/03.jpg",
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
    "fait": "Le dessin garde de la place sous l'axe des x : la flèche et son nom restent entiers jusqu'à t = 4 s, sur ordinateur et sur téléphone.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ]
 };

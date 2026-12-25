@@ -33,9 +33,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Série 4 : calcul écrit avec 10<sup>−pH</sup>. Cours 4b : 1,93 × 10<sup>−8</sup> dans l'exemple, 10<sup>−3,8</sup> dans « À toi ».",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Série 4 : calcul écrit avec 10<sup>−pH</sup>. Cours 4b : 1,93 × 10<sup>−8</sup> dans l'exemple, 10<sup>−3,8</sup> dans « À toi »."
   },
   {
    "id": "FA2-02",
@@ -52,9 +50,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Dénominateurs entre parenthèses ou en fraction partout où l'écriture prêtait à confusion. Deux logarithmes des exercices compris.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Dénominateurs entre parenthèses ou en fraction partout où l'écriture prêtait à confusion. Deux logarithmes des exercices compris."
   },
   {
    "id": "FA2-03",
@@ -72,9 +68,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "La réponse précise « diluer 10 fois cette solution d'acide fort augmente le pH de 1 ».",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "FA2-04",
@@ -92,9 +86,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le quotient est écrit avec 10⁻⁸·⁵ au dénominateur.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "FA2-05",
@@ -112,9 +104,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le pH est calculé à partir de l'équilibre complet de la solution, et 1 mL ajouté compte bien pour 1 mL.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ],
  "phase": "resultat"

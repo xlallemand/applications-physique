@@ -110,7 +110,7 @@
         solution: `Du 0${NB}V au maximum du signal ${NOM[k]}${NB}: ${fmt(n[k])} carreaux.`,
         remplir(ins) {
           const zero = OSC.NY / 2 - (ecran.o.voies[k].pos || 0);
-          ins[0].value = fmt(n[k]); ecran.fleche(k ? 7.2 : 2.6, zero, zero - n[k], 'U<tspan baseline-shift="sub" font-size="3.5">max</tspan>');
+          ins[0].value = fmt(n[k]); ecran.fleche(k ? 7.2 : 2.6, zero, zero - n[k], 'U<tspan baseline-shift="sub" font-size="2.8">max</tspan>');
         },
       });
       // U_max = nombre de carreaux × sensibilité de la voie k

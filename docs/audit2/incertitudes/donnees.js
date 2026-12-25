@@ -28,12 +28,9 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_3_questions.html",
    "page": "modules/module_3_questions.html",
-   "commit": "8fc71679",
+   "commit": "",
    "avant": "",
-   "apres": "",
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "La somme écrite redonne Δ (contrôlé sur 3 000 tirages)."
+   "apres": ""
   },
   {
    "id": "IN2-02",
@@ -45,15 +42,13 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
    "ou": "exercices.js (l. 99, 100 et 115)",
    "page": "modules/module_5.html",
-   "commit": "c1ff8e3a",
+   "commit": "c1ff8e3",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Exercice 6 : 0,085 % partout, comme le 0,00085 calculé plus haut. Exercice 7 : 0,081 / 4,52 = 0,0179, et la racine de 0,0039² + 0,0179² donne bien 0,0183.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "IN2-03",
@@ -65,15 +60,13 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
    "ou": "montecarlo.js (l. 62)",
    "page": "modules/module_3_simulation.html",
-   "commit": "c1ff8e3a",
+   "commit": "c1ff8e3",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Le message annonce maintenant 0,00070, comme la simulation.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   },
   {
    "id": "IN2-04",
@@ -85,15 +78,13 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "repeter.js (pages de 2de et de 1re)",
    "page": "../incertitudes-1re/modules/module_2_simulation.html",
-   "commit": "6dcaec87 1f4f364e",
+   "commit": "6dcaec8 1f4f364",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Tous les protocoles sont de nouveau disponibles en mode Libre.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ]
 };

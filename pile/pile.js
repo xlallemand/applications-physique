@@ -1114,28 +1114,24 @@
     function erreursSchema() {
       const { hint, anodeSide, leftCouple, rightCouple } = Q, gA = anodeSide === 'L';
       const E = [];
-      // attendu : { case: étiquette juste }. Une étiquette mal placée : à corriger ; seulement des cases vides : à compléter
-      const chk = (attendu, nom, pourquoi) => {
-        const cles = Object.keys(attendu);
-        if (cles.every(k => F[k] === attendu[k])) return;
-        E.push({ nom, vide: !cles.some(k => F[k] && F[k] !== attendu[k]), pourquoi });
-      };
+      // cles : cases concernées ; ok : vrai si elles sont justes
+      const chk = (ok, cles, nom, pourquoi) => { if (!ok) E.push({ nom, vide: cles.some(k => !F[k]), pourquoi }); };
 
-      if (hint !== 'electrons') chk({ electrons: 'd-e' }, 'Sens des électrons (e⁻)', 'les électrons partent de l\'anode, borne −, et arrivent à la cathode, borne +.');
-      if (hint !== 'current')   chk({ current: 'd-i' }, 'Sens du courant (I)', 'le courant I va de la borne + vers la borne − dans les fils, en sens inverse des électrons.');
-      if (hint !== 'meter')     chk({ com: anodeSide }, libelleCom(), 'la valeur affichée est positive quand la borne COM est reliée à la borne − de la pile.');
-      if (hint !== 'polarity')  chk({ pol_l: gA ? 'd-minus' : 'd-plus', pol_r: gA ? 'd-plus' : 'd-minus' }, 'Polarités (bornes + et −)',
+      if (hint !== 'electrons') chk(F.electrons === 'd-e', ['electrons'], 'Sens des électrons (e⁻)', 'les électrons partent de l\'anode, borne −, et arrivent à la cathode, borne +.');
+      if (hint !== 'current')   chk(F.current === 'd-i', ['current'], 'Sens du courant (I)', 'le courant I va de la borne + vers la borne − dans les fils, en sens inverse des électrons.');
+      if (hint !== 'meter')     chk(F.com === anodeSide, ['com'], libelleCom(), 'la valeur affichée est positive quand la borne COM est reliée à la borne − de la pile.');
+      if (hint !== 'polarity')  chk(F[gA ? 'pol_l' : 'pol_r'] === 'd-minus' && F[gA ? 'pol_r' : 'pol_l'] === 'd-plus', ['pol_l', 'pol_r'], 'Polarités (bornes + et −)',
         'la borne − est l\'anode : l\'oxydation y libère des électrons. La borne + est la cathode : la réduction en consomme.');
-      chk({ pont_left: gA ? 'd-an' : 'd-cat', pont_right: gA ? 'd-cat' : 'd-an' }, 'Migration des ions dans le pont salin',
+      chk(F[gA ? 'pont_right' : 'pont_left'] === 'd-cat' && F[gA ? 'pont_left' : 'pont_right'] === 'd-an', ['pont_left', 'pont_right'], 'Migration des ions dans le pont salin',
         'les anions vont vers l\'anode, dans le même sens que les électrons (charges −) ; les cations vont vers la cathode, dans le même sens que I.');
 
       // métal et ion d'une demi-pile : ceux d'un même couple
       const espece = (cote, nom, cp, metalDonne, ionDonne) => {
         const m = 'metal_' + cote, i = 'ion_' + cote;
         const couple = 'le métal et l\'ion d\'une demi-pile forment un même couple oxydant / réducteur';
-        if (!metalDonne) chk({ [m]: 'ml-' + cp.id }, `Métal de la demi-pile ${nom}`, ionDonne ? `${couple} ; ici, l'ion est ${cp.ionH}.`
+        if (!metalDonne) chk(F[m] === 'ml-' + cp.id, [m], `Métal de la demi-pile ${nom}`, ionDonne ? `${couple} ; ici, l'ion est ${cp.ionH}.`
           : `${couple} ; relis les données pour savoir de quel côté est chaque électrode.`);
-        if (!ionDonne) chk({ [i]: 'il-' + cp.id }, `Ion de la demi-pile ${nom}`, metalDonne ? `${couple} ; ici, le métal est ${cp.metal}.`
+        if (!ionDonne) chk(F[i] === 'il-' + cp.id, [i], `Ion de la demi-pile ${nom}`, metalDonne ? `${couple} ; ici, le métal est ${cp.metal}.`
           : `${couple} ; relis les données pour savoir de quel côté est chaque électrode.`);
       };
       espece('l', 'gauche', leftCouple, Q.gML, Q.gIL);

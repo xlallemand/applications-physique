@@ -28,9 +28,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« La barre a environ 95 % de chances de contenir la vraie valeur » dans le cours, les fiches, les questions et les corrections ; « environ 95 % de chances » sur les barres. Le simulateur, déjà prudent, garde sa phrase.",
-   "depuis": "Des espaces insécables ont été ajoutées sur les mêmes lignes. Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Des espaces insécables ont été ajoutées sur les mêmes lignes. Ce résultat reste valable."
   },
   {
    "id": "IP-02",
@@ -47,9 +45,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Trois variantes pour le nombre de mesures (plus de mesures, moins de mesures, autre instrument), trois pour les explications d'une mesure non compatible, trois pour la barre plus longue. Les réponses affichées sont maintenant expliquées.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Trois variantes pour le nombre de mesures (plus de mesures, moins de mesures, autre instrument), trois pour les explications d'une mesure non compatible, trois pour la barre plus longue. Les réponses affichées sont maintenant expliquées."
   },
   {
    "id": "IP-03",
@@ -66,9 +62,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espace insécable entre le nombre et l'unité dans toute l'application.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Espace insécable entre le nombre et l'unité dans toute l'application."
   }
  ],
  "phase": "resultat"

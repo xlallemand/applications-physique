@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Vitesse moyenne calculée par √(8RT / (πM)) : 463 m·s<sup>−1</sup> pour l'air à 20 °C. Elle ne s'affiche que sur ordinateur.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Vitesse moyenne calculée par √(8RT / (πM)) : 463 m·s<sup>−1</sup> pour l'air à 20 °C. Elle ne s'affiche que sur ordinateur."
   },
   {
    "id": "GP-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Dans l'onglet Graphique, sur téléphone : enceinte réduite, pompe et ligne ρ masquées, liste déroulante pour choisir le graphique. À 390 × 800, la courbe entière est visible pendant qu'on chauffe. Sur un écran de 640 px de haut, le bas de la courbe dépasse encore.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Dans l'onglet Graphique, sur téléphone : enceinte réduite, pompe et ligne ρ masquées, liste déroulante pour choisir le graphique. À 390 × 800, la courbe entière est visible pendant qu'on chauffe. Sur un écran de 640 px de haut, le bas de la courbe dépasse encore."
   },
   {
    "id": "GP-03",
@@ -65,9 +61,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Nombres du manomètre à l'extérieur des graduations, aiguille plus courte ; graduations du thermomètre décalées à droite ; nom du gaz écrit en haut à gauche, hors de l'enceinte (« CO₂ » et « N₂ » en formule). Sur les petits écrans, la pression ne recouvre plus la température.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Nombres du manomètre à l'extérieur des graduations, aiguille plus courte ; graduations du thermomètre décalées à droite ; nom du gaz écrit en haut à gauche, hors de l'enceinte (« CO₂ » et « N₂ » en formule). Sur les petits écrans, la pression ne recouvre plus la température."
   },
   {
    "id": "GP-04",
@@ -84,9 +78,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "336 espaces corrigées dans les fichiers ; contrôle de la page affichée : 0 manque.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "336 espaces corrigées dans les fichiers ; contrôle de la page affichée : 0 manque."
   }
  ],
  "phase": "resultat"

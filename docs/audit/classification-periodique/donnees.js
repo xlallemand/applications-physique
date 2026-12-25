@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cases de 34 px à 390 px de large : les 8 colonnes sont visibles, la configuration est dans le panneau, le panneau gagne 40 px de hauteur. Les noms « halogènes » et « gaz nobles » ne se recouvrent plus.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Cases de 34 px à 390 px de large : les 8 colonnes sont visibles, la configuration est dans le panneau, le panneau gagne 40 px de hauteur. Les noms « halogènes » et « gaz nobles » ne se recouvrent plus."
   },
   {
    "id": "CL-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Pastilles gardées dans le navigateur ; le module 2 s'ouvre sur la première situation pas encore faite.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Pastilles gardées dans le navigateur ; le module 2 s'ouvre sur la première situation pas encore faite."
   },
   {
    "id": "CL-03",
@@ -65,9 +61,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Fiche rattachée au module 1 : tableau légendé, ligne et colonne, ion, liaisons, familles.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Fiche rattachée au module 1 : tableau légendé, ligne et colonne, ion, liaisons, familles."
   },
   {
    "id": "CL-04",
@@ -84,9 +78,7 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Consigne : « Utilise la configuration électronique de l'atome. »",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Consigne : « Utilise la configuration électronique de l'atome. »"
   },
   {
    "id": "CL-05",
@@ -103,9 +95,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Numéro en haut de la case, symbole en dessous.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Numéro en haut de la case, symbole en dessous."
   },
   {
    "id": "CL-06",
@@ -122,9 +112,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces corrigées, pages affichées recontrôlées.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Espaces corrigées, pages affichées recontrôlées."
   }
  ],
  "phase": "resultat"

@@ -155,12 +155,12 @@
     if (o.repere) {
       const y = Math.max(Y0 + 2.5, Math.min(Y0 + NY * CAR - 2.5, YC - (o.pos || 0) * CAR));
       h += `<path d="M.9,${y - 2.6} h1.6 l2.2,2.6 l-2.2,2.6 h-1.6z" fill="var(--accent)"/>
-        <text x="2" y="${y + 1.55}" font-size="4.2" font-weight="800" text-anchor="middle" fill="var(--sheet)">1</text>`;
+        <text x="2" y="${y + 1.3}" font-size="3.4" font-weight="800" text-anchor="middle" fill="var(--sheet)">1</text>`;
     }
     // sous l'écran : sensibilité verticale (CH1) à gauche, base de temps (Time) à droite
-    h += `<rect x="${X0}" y="${H - 9.6}" width="9.4" height="5.6" rx=".8" fill="var(--accent)"/>
-      <text x="${X0 + 4.7}" y="${H - 5.4}" font-size="4.1" font-weight="800" text-anchor="middle" fill="var(--sheet)">CH1</text>
-      <text x="${X0 + 11.2}" y="${H - 5.2}" font-size="4.2" font-weight="700" fill="var(--ink)">${sensTexte(sv)}</text>
+    h += `<rect x="${X0}" y="${H - 9.6}" width="7.6" height="5.6" rx=".8" fill="var(--accent)"/>
+      <text x="${X0 + 3.8}" y="${H - 5.4}" font-size="3.6" font-weight="800" text-anchor="middle" fill="var(--sheet)">CH1</text>
+      <text x="${X0 + 9.6}" y="${H - 5.2}" font-size="4.2" font-weight="700" fill="var(--ink)">${sensTexte(sv)}</text>
       <text x="${X0 + NX * CAR}" y="${H - 5.2}" font-size="4.2" font-weight="700" text-anchor="end" fill="var(--ink)">Time ${baseTexte(b)}</text>`;
     return h;
   }

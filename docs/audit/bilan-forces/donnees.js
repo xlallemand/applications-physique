@@ -26,9 +26,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 5b : deux étapes « En Terminale » ajoutées, référentiel galiléen et deuxième loi (Σ F = ma, direction de Σ F), puis valeur d'une force à l'équilibre par projection, avec un exemple complet (brique sur une planche à 25°). Séries 3 et 6, niveau Terminale : deux nouvelles sortes de questions, une de chaque à chaque série ; elles remplacent « masse » et « poids sur la Lune » (série 3), « à distance ou de contact » et une question en double (série 6). Fiche 5 complétée.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Cours 5b : deux étapes « En Terminale » ajoutées, référentiel galiléen et deuxième loi (Σ F = ma, direction de Σ F), puis valeur d'une force à l'équilibre par projection, avec un exemple complet (brique sur une planche à 25°). Séries 3 et 6, niveau Terminale : deux nouvelles sortes de questions, une de chaque à chaque série ; elles remplacent « masse » et « poids sur la Lune » (série 3), « à distance ou de contact » et une question en double (série 6). Fiche 5 complétée."
   },
   {
    "id": "BF-02",
@@ -45,9 +43,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "F<sub>archi</sub> sur le diagramme, le dessin et l'explication ; F<sub>eau</sub> est toujours accepté.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "F<sub>archi</sub> sur le diagramme, le dessin et l'explication ; F<sub>eau</sub> est toujours accepté."
   },
   {
    "id": "BF-03",
@@ -64,9 +60,7 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sur téléphone, une figure par ligne et légendes à 13 px dans le dessin.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Sur téléphone, une figure par ligne et légendes à 13 px dans le dessin."
   },
   {
    "id": "BF-04",
@@ -83,9 +77,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "20,0 kg (cours 3a et série 3) ; « Quels sont la direction et le sens… » dans la série 6.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "20,0 kg (cours 3a et série 3) ; « Quels sont la direction et le sens… » dans la série 6."
   },
   {
    "id": "BF-05",
@@ -102,9 +94,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Plus de 400 espaces corrigées, code compris.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Plus de 400 espaces corrigées, code compris."
   }
  ],
  "phase": "resultat"

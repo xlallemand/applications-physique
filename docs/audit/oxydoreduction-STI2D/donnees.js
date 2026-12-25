@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "modifier",
    "commentaire": "Pour les exercices 2 et 3 de la feuille, échanger les espèces.",
-   "fait": "Cours 2, fiches 2 et 3 : 2 Fe³⁺ + Cu → 2 Fe²⁺ + Cu²⁺. Exercice 2 : on consomme 3,5 g de fer (M = 56 g/mol), n(Cu) formé = 0,063 mol. Exercice 3 : Fe³⁺ (0,25 mol/L, 30 mL) réagit avec Cu : n(Cu²⁺) = 3,75 × 10⁻³ mol, c = 0,125 mol/L, 0,24 g de cuivre consommé.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Cours 2, fiches 2 et 3 : 2 Fe³⁺ + Cu → 2 Fe²⁺ + Cu²⁺. Exercice 2 : on consomme 3,5 g de fer (M = 56 g/mol), n(Cu) formé = 0,063 mol. Exercice 3 : Fe³⁺ (0,25 mol/L, 30 mL) réagit avec Cu : n(Cu²⁺) = 3,75 × 10⁻³ mol, c = 0,125 mol/L, 0,24 g de cuivre consommé."
   },
   {
    "id": "OR-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Déjà en place : le schéma étroit de la pile s'affiche sous 560 px, dans le cours et la fiche ; vérifié à 390 px.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Déjà en place : le schéma étroit de la pile s'affiche sous 560 px, dans le cours et la fiche ; vérifié à 390 px."
   },
   {
    "id": "OR-03",
@@ -65,9 +61,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice repris à la question où il avait été laissé.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Exercice repris à la question où il avait été laissé."
   },
   {
    "id": "OR-04",
@@ -101,9 +95,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« d'argent », « d'aluminium », « d'étain », « d'ions » partout.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
   },
   {
    "id": "OR-06",
@@ -120,9 +112,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Chaque ligne fausse nomme le réactif et sa demi-équation : « Cu est un réactif, mais dans Cu²⁺ + 2 e⁻ = Cu il est à droite : inverse cette demi-équation. »",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Chaque ligne fausse nomme le réactif et sa demi-équation : « Cu est un réactif, mais dans Cu²⁺ + 2 e⁻ = Cu il est à droite : inverse cette demi-équation. »"
   },
   {
    "id": "OR-07",
@@ -139,9 +129,7 @@ window.AUDIT = {
    "apres": "captures/07-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une ligne pour la relation, une pour le calcul ; pas de répétition quand les nombres stœchiométriques sont égaux.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Une ligne pour la relation, une pour le calcul ; pas de répétition quand les nombres stœchiométriques sont égaux."
   },
   {
    "id": "OR-08",
@@ -158,9 +146,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "modifier",
    "commentaire": "accepter 2 chiffres.",
-   "fait": "Réponses à 2 chiffres acceptées dans la série 3 et les exercices, y compris quand elles partent d'un résultat précédent arrondi à 2 chiffres. Les autres erreurs restent refusées.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Réponses à 2 chiffres acceptées dans la série 3 et les exercices, y compris quand elles partent d'un résultat précédent arrondi à 2 chiffres. Les autres erreurs restent refusées."
   },
   {
    "id": "OR-09",
@@ -178,9 +164,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, pages affichées recontrôlées.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

@@ -27,9 +27,7 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les choix de tous les QCM sont mélangés à chaque question.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Les choix de tous les QCM sont mélangés à chaque question."
   },
   {
    "id": "PX-02",
@@ -46,9 +44,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "En écriture scientifique, a et n doivent être exacts : 5,84 au lieu de 5,83 est compté faux.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "En écriture scientifique, a et n doivent être exacts : 5,84 au lieu de 5,83 est compté faux."
   },
   {
    "id": "PX-03",
@@ -65,9 +61,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Case vide : un message demande d'écrire un nombre et rien n'est compté. Entrée valide, puis passe à la question suivante.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Case vide : un message demande d'écrire un nombre et rien n'est compté. Entrée valide, puis passe à la question suivante."
   },
   {
    "id": "PX-04",
@@ -84,9 +78,7 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "10 questions par série, une ou deux par type, valeurs tirées au hasard. Les classements changent à chaque essai et diffèrent d'un module à l'autre : puissances (1), écritures scientifiques (2), expressions à calculer (3 et 4). Les étiquettes se glissent ou se touchent.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "10 questions par série, une ou deux par type, valeurs tirées au hasard. Les classements changent à chaque essai et diffèrent d'un module à l'autre : puissances (1), écritures scientifiques (2), expressions à calculer (3 et 4). Les étiquettes se glissent ou se touchent."
   },
   {
    "id": "PX-05",
@@ -103,9 +95,7 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Deux essais : 2 points au premier, 1 point au deuxième, puis la réponse s'affiche. L'indice reconnaît les exposants multipliés ou soustraits à tort, le signe oublié, la virgule déplacée dans le mauvais sens, un rang de trop ou de moins.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Deux essais : 2 points au premier, 1 point au deuxième, puis la réponse s'affiche. L'indice reconnaît les exposants multipliés ou soustraits à tort, le signe oublié, la virgule déplacée dans le mauvais sens, un rang de trop ou de moins."
   },
   {
    "id": "PX-06",
@@ -122,9 +112,7 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Corrections : un calcul par ligne, espaces autour de × et =, grands nombres par groupes de trois chiffres.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Corrections : un calcul par ligne, espaces autour de × et =, grands nombres par groupes de trois chiffres."
   },
   {
    "id": "PX-07",
@@ -141,9 +129,7 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le style extérieur est remplacé par ceux du portail : la page est la même avec ou sans connexion.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Le style extérieur est remplacé par ceux du portail : la page est la même avec ou sans connexion."
   }
  ],
  "phase": "resultat"

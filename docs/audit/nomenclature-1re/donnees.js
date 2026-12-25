@@ -28,9 +28,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Dans les séries, le nom de la molécule dessinée ne s'affiche plus et les groupes ne sont entourés qu'après « Valider ». À l'exercice 3, le nom apparaît après une première erreur. Cours et ateliers inchangés.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
   },
   {
    "id": "NP-02",
@@ -48,9 +46,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "10 questions par série, une par type. En fin de série : un nom sans aide pour les alcanes, deux pour les familles. Une série interrompue reprend à la question où l'élève s'est arrêté.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
   },
   {
    "id": "NP-03",
@@ -68,9 +64,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Cours 1b, fiche 1 et flashcard : la formule développée montre les atomes et les liaisons ; avec les doublets non liants en plus, c'est le schéma de Lewis. Les dessins restent.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
   },
   {
    "id": "NP-04",
@@ -88,9 +82,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« de l'éthane », « l'acide… », « l'hexane » : l'article suit maintenant le nom tiré. La phrase des flashcards était déjà corrigée pour toutes les applications.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
   },
   {
    "id": "NP-05",
@@ -108,9 +100,7 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Une ou deux phrases, puis « Comment s'entraîner ? » replié, dans les sept ateliers à tirage. Les espaces insécables sont ajoutées.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
   }
  ],
  "phase": "resultat"

@@ -28,14 +28,12 @@ window.AUDIT = {
    "prop": "Reprendre dans le moteur de l'application la règle déjà en place dans le moteur commun des cours (<code>bienArrondi</code> dans <code>assets/cours.js</code>) : la valeur affichée par « Afficher la réponse » et tout arrondi correct au nombre de chiffres demandé sont acceptés.",
    "ou": "module_2_questions.html, ligne 35",
    "page": "modules/module_2_questions.html",
-   "commit": "cac56025",
+   "commit": "cac5602",
    "avant": "captures/01.jpg",
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tout arrondi correct est accepté (au moins 2 chiffres significatifs), dans les trois séries et dans les exercices. Contrôlé sur 150 tirages de chaque série : plus aucun refus.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Tout arrondi correct est accepté (au moins 2 chiffres significatifs), dans les trois séries et dans les exercices. Contrôlé sur 150 tirages de chaque série : plus aucun refus."
   },
   {
    "id": "ET2-02",
@@ -47,14 +45,12 @@ window.AUDIT = {
    "prop": "Agrandir la zone de dessin (viewBox) du côté coupé.",
    "ou": "module_2c_cours.html, fiche_2.html, module_4.html, module_1e_cours.html",
    "page": "modules/module_2c_cours.html",
-   "commit": "e729b62e 8280def7",
+   "commit": "e729b62 8280def",
    "avant": "captures/02.jpg",
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Zone de dessin agrandie : « α = 180° » et le nom du poids sont entiers.",
-   "choix2": "valider",
-   "commentaire2": ""
+   "fait": "Zone de dessin agrandie : « α = 180° » et le nom du poids sont entiers."
   },
   {
    "id": "ET2-03",
@@ -66,13 +62,10 @@ window.AUDIT = {
    "prop": "Limiter la tension à 2 500 V pour l'électron, afin de rester sous 10 % de c.",
    "ou": "module_2_questions.html",
    "page": "modules/module_2_questions.html",
-   "commit": "07aad62f",
+   "commit": "",
    "avant": "",
    "apres": "",
-   "relecture": true,
-   "choix": "valider",
-   "commentaire": "",
-   "fait": "Tension limitée à 2 500 V pour l'électron : la vitesse reste sous 10 % de c."
+   "relecture": true
   },
   {
    "id": "ET2-04",
@@ -84,15 +77,13 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "energies.js",
    "page": "modules/module_3_simulation.html",
-   "commit": "0d5a6903",
+   "commit": "0d5a690",
    "avant": "",
    "apres": "",
    "choix": "valider",
    "commentaire": "",
    "fait": "Un message explique pourquoi le mouvement n'est pas possible, le défi demande un vrai arrêt, et l'origine se déplace au doigt.",
-   "relecture": true,
-   "choix2": "valider",
-   "commentaire2": ""
+   "relecture": true
   }
  ],
  "phase": "resultat"
