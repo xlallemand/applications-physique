@@ -1,5 +1,5 @@
 /* ============================================================
-   Cadre de la page sur un écran de l'application « Diagramme de Segré » (ancien atelier de
+   Cadre de la page sur un écran de l'application « Diagramme de Segrè » (ancien atelier de
    « Transformations nucléaires »), repris de cinetique-chimique/modules/sim.js (issu de circuit-rc/modules/sim.js ;
    modèle : atome-ions/, cadreSim et defis).
    TN.cadre(zone, cfg) → { $, zone, onglet, message, fig, tel(), courant() }

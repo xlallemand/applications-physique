@@ -607,14 +607,14 @@
 
   /* ---------- Confettis (sans-faute) ---------- */
   function confettis() {
-    const col = ['#5a3fc4', '#16a34a', '#e8890c', '#d61f69', '#2952c8'];
-    for (let i = 0; i < 70; i++) {
-      const e = document.createElement('div');
-      e.className = 'er-confetti';
-      e.style.left = (Math.random() * 100) + 'vw';
-      e.style.background = col[i % col.length];
-      e.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
-      e.style.animationDelay = (Math.random() * 0.8) + 's';
+    const col = ['#5a3fc4', '#16a34a', '#e8890c', '#d61f69', '#2952c8'];
+    for (let i = 0; i < 70; i++) {
+      const e = document.createElement('div');
+      e.className = 'er-confetti';
+      e.style.left = (Math.random() * 100) + 'vw';
+      e.style.background = col[i % col.length];
+      e.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
+      e.style.animationDelay = (Math.random() * 0.8) + 's';
       document.body.appendChild(e);
       setTimeout(() => e.remove(), 4800);
     }
@@ -623,51 +623,51 @@
 
   /* ============================================================
      FIGURES À LA LARGEUR DISPONIBLE
-     TN.fig(dessin) renvoie un emplacement HTML ; dès qu'il est dans la
+     TN.fig(dessin) renvoie un emplacement HTML ; dès qu'il est dans la
      page, dessin(W) y est appelé avec la largeur disponible W (et de
-     nouveau quand la largeur change) : les textes gardent leur taille
+     nouveau quand la largeur change) : les textes gardent leur taille
      et restent lisibles sur un téléphone. Plusieurs figures par page.
      ============================================================ */
-  const DESSINS = new Map();
-  let nFig = 0, nMotif = 0;
+  const DESSINS = new Map();
+  let nFig = 0, nMotif = 0;
   function fig(dessin, cls) {
-    const k = String(++nFig);
+    const k = String(++nFig);
     DESSINS.set(k, dessin);
-    return `<div class="tn-fig${cls ? ' ' + cls : ''}" data-fig="${k}"></div>`;
+    return `<div class="tn-fig${cls ? ' ' + cls : ''}" data-fig="${k}"></div>`;
   }
   // dessine dans div et suit les changements de largeur (rotation du téléphone…)
   function monter(div, dessin) {
     if (div.dataset.monte) return;
-    div.dataset.monte = '1';
-    let largeur = 0;
-    const tracerIci = () => {
-      const W = Math.round(div.clientWidth);
+    div.dataset.monte = '1';
+    let largeur = 0;
+    const tracerIci = () => {
+      const W = Math.round(div.clientWidth);
       if (!W || W === largeur) return;
-      largeur = W;
-      div.innerHTML = dessin(W);
+      largeur = W;
+      div.innerHTML = dessin(W);
     };
     if (window.ResizeObserver) new ResizeObserver(tracerIci).observe(div); else addEventListener('resize', tracerIci);
     tracerIci();
   }
   // les emplacements ajoutés à la page (cours, questions, exercices) sont dessinés tout seuls
   function chercher(racine) {
-    if (!racine || !racine.querySelectorAll) return;
-    const l = racine.matches && racine.matches('.tn-fig[data-fig]') ? [racine] : [];
+    if (!racine || !racine.querySelectorAll) return;
+    const l = racine.matches && racine.matches('.tn-fig[data-fig]') ? [racine] : [];
     racine.querySelectorAll('.tn-fig[data-fig]').forEach(x => l.push(x));
-    l.forEach(x => { const f = DESSINS.get(x.dataset.fig); if (f) monter(x, f); });
+    l.forEach(x => { const f = DESSINS.get(x.dataset.fig); if (f) monter(x, f); });
   }
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(chercher))).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', () => chercher(document.body));
 
   /* ============================================================
      OUTILS INTERACTIFS PLACÉS DANS DU HTML
-     TN.outil(monter) renvoie un emplacement HTML ; dès qu'il est dans la
+     TN.outil(monter) renvoie un emplacement HTML ; dès qu'il est dans la
      page, monter(div) y construit l'outil, une seule fois.
      ============================================================ */
-  const OUTILS = new Map();
-  let nOutil = 0;
+  const OUTILS = new Map();
+  let nOutil = 0;
   function outil(f) {
-    const k = String(++nOutil);
+    const k = String(++nOutil);
     OUTILS.set(k, f);
     return `<div class="tn-outil" data-outil="${k}"></div>`;
   }
@@ -1341,12 +1341,12 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Noyaux et stabilité', desc: 'Constitution du noyau <sup>A</sup><sub>Z</sub>X, nucléons, isotopes, diagramme (N, Z) de Segré, vallée de stabilité, noyaux radioactifs', fiche: 'fiche_1',
+    { n: 1, titre: 'Noyaux et stabilité', desc: 'Constitution du noyau <sup>A</sup><sub>Z</sub>X, nucléons, isotopes, diagramme (N, Z) de Segrè, vallée de stabilité, noyaux radioactifs', fiche: 'fiche_1',
       sousModules: true,
       parties: [
         { nom: 'Le noyau', slug: 'noyau', cours: 'module_1a_cours', noms: { cours: 'Cours : constitution du noyau, isotopes' } },
         { nom: 'Diagramme (N, Z)', slug: 'diagramme', cours: 'module_1b_cours', noms: { cours: 'Cours : diagramme (N, Z) et stabilité' } },
-        { nom: 'Atelier', externe: { app: 'diagramme-segre', page: 'index', nom: 'Atelier : diagramme de Segré', appNom: 'Diagramme de Segré' } },
+        { nom: 'Atelier', externe: { app: 'diagramme-segre', page: 'index', nom: 'Atelier : diagramme de Segrè', appNom: 'Diagramme de Segrè' } },
         { nom: 'Noyaux et stabilité', questions: 'module_1_questions' }] },
     { n: 2, titre: 'Désintégrations et équations', desc: 'Radioactivité α, β<sup>−</sup>, β<sup>+</sup>, rayonnement γ, conservation de la charge et du nombre de nucléons, particules à connaître, fission et fusion', fiche: 'fiche_2',
       sousModules: true,
