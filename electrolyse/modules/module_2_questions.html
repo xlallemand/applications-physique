@@ -102,7 +102,7 @@ function multiplier() {
   return { theme: 'Même nombre d\'électrons', enonce: `<p>Dépôt ${deX(X)} : à la cathode, ${red} ; à l'anode, 2 ${H2O} → ${O2} + 4 ${HP} + 4 ${E}.</p>`,
     parties: [
       fq.nombre(`Par combien multiplies-tu la demi-équation de la cathode pour que le nombre d'électrons soit le même ?`, '×', a, '', { tol: 0,
-        diag: () => `${L} électrons au total : ${X.z} × ${a} = ${L} et 4 × ${b} = ${L}.`, solution: demo([`> ${X.z} électrons d'un côté, 4 de l'autre : ${L} électrons au total.`, `(${red}) × ${a}`]) }),
+        diag: () => `${L} électrons au total : ${X.z} × ${a} = ${L} et 4 × ${b} = ${L}.`, solution: demo([`> ${X.z} électron${X.z > 1 ? 's' : ''} d'un côté, 4 de l'autre : ${L} électrons au total.`, `(${red}) × ${a}`]) }),
       fq.nombre('Et celle de l\'anode ?', '×', b, '', { tol: 0, diag: () => `4 × ${b} = ${L} électrons.`,
         solution: demo([`(2 ${H2O} → ${O2} + 4 ${HP} + 4 ${E}) × ${b}`, `> ${L} électrons échangés de chaque côté.`]) })] };
 }
