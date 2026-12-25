@@ -56,7 +56,7 @@ function etape1(c_) {
     ${exemple(`<p>Étalonnage d'une solution de diiode à 470 nm :</p>
       <div class="som-defile"><table class="som-tab"><thead><tr><th>c (${UMOLL})</th><td>50</td><td>250</td><td>750</td><td>1 000</td></tr></thead>
         <tbody><tr><th>A</th><td>0,041</td><td>0,220</td><td>0,703</td><td>0,872</td></tr></tbody></table></div>
-      ${figDroite({ points: [[50, .041], [250, .22], [750, .703], [1000, .872]], k: 8.95e-4, xmax: 1200, ymax: 1.2, pasX: 200, pasY: .2, xlab: `c (${UMOLL})`, ylab: 'A', lecture: { y: .514, x: .514 / 8.95e-4, ty: 'A = 0,514', tx: '574' }, titre: 'Droite d\'étalonnage du diiode : A = 8,95 × 10−4 × c' })}
+      ${figDroite({ points: [[50, .041], [250, .22], [750, .703], [1000, .872]], k: 8.95e-4, xmax: 1200, ymax: 1.2, pasX: 200, pasY: .2, xlab: `c (${UMOLL})`, ylab: 'A', lecture: { y: .514, x: .514 / 8.95e-4, ty: 'A = 0,514', tx: '574' }, titre: 'Droite d\'étalonnage du diiode : A = 8,95 × 10−4 × c' })}
       ${demo(['> le tableur modélise les points par une droite passant par l\'origine :', `A = ${ck('8,95 × 10<sup>−4</sup>')} × c`, `${ck('k')} = 8,95 × 10<sup>−4</sup> ${LUMOL}`,
         '> une solution inconnue a une absorbance A = 0,514 :', `c = ${fr('A', ck('k'))}`, `= ${fr('0,514', '8,95 × 10<sup>−4</sup>')}`, `≈ ${c('574 ' + UMOLL)}`])}`)}`);
   const [cE, AE] = hasard([[2.0e-4, .36], [5.0e-4, .62], [1.5e-4, .45], [4.0e-4, .88]]), k = AE / cE, A = hasard([.3, .5, .25]), cx = A / k;
