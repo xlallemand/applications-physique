@@ -72,7 +72,7 @@ function etape2(c_) {
       { type: 'nombre', q: '4. Calcule la température T de la surface de la Terre, en kelvins.', label: 'T =', valeur: T, rel: .006, unite: 'K' + CALC, signe: false,
         diag: v => (proche(v, Math.sqrt(238 / SIGMA), .03) ? 'C\'est la racine quatrième, pas la racine carrée.' : proche(v, Math.pow(340 / SIGMA, .25), .01) ? 'Utilise la puissance absorbée, 238 W·m<sup>−2</sup>.' : `T = ${rac4(fr('p<sub>abs</sub>', 'σ'))}.`),
         solution: demo(['σ T<sup>4</sup> = p<sub>abs</sub>', `⟺ T = ${rac4(fr('p<sub>abs</sub>', 'σ'))}`, `= ${rac4(fr('238', '5,67 × 10<sup>−8</sup>'))}`, '≈ 255 K', '> soit θ = 255 − 273 ≈ −18 °C']) },
-      { type: 'nombre', q: 'Convertis cette température en degrés Celsius.', label: 'θ =', valeur: T - K0, tol: 1.2, unite: '°C', dec: 0,
+      { type: 'nombre', q: 'Convertis cette température en degrés Celsius.', label: 'θ =', valeur: 255 - 273, tol: 1.2, unite: '°C', dec: 0,
         diag: () => 'θ = T − 273.', solution: '<p>θ ≈ 255 − 273 = −18 °C.</p>' }] },
   ]);
   return carte;
