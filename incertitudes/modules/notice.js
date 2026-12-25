@@ -64,9 +64,11 @@
   const tirerAppareil = id => tirer(id ? APPAREILS.find(a => a.id === id) : hasard(APPAREILS));
 
   /* ---------- Calculs, une étape par ligne ---------- */
-  const demoDelta = A => ['> Pourcentage de la valeur lue :', `${fr(fmt(A.p), '100')} × ${ecrireLu(A)} = ${cs(A.p / 100 * A.x, 3)} ${A.unite}`,
+  // pourcentage de la valeur lue : 3 chiffres s'ils sont exacts, sinon un de plus (la somme écrite redonne Δ)
+  const ecrirePc = A => { const v = A.p / 100 * A.x; return cs(v, proche(v, +v.toPrecision(3), 1e-9) ? 3 : 4); };
+  const demoDelta = A => ['> Pourcentage de la valeur lue :', `${fr(fmt(A.p), '100')} × ${ecrireLu(A)} = ${ecrirePc(A)} ${A.unite}`,
     `> 1 digit = ${fmt(A.res)} ${A.unite}, donc :`, `${digits(A.nd)} = ${A.nd} × ${fmt(A.res)}`, `= ${fmt(A.nd * A.res)} ${A.unite}`,
-    '> On ajoute :', `Δ = ${cs(A.p / 100 * A.x, 3)} + ${fmt(A.nd * A.res)}`, `= ${DL(A)} ${A.unite}`];
+    '> On ajoute :', `Δ = ${ecrirePc(A)} + ${fmt(A.nd * A.res)}`, `= ${DL(A)} ${A.unite}`];
   const demoU = A => [`u(${A.gr}) = ${fr('Δ', rac('3'))}`, `= ${fr(DL(A), rac('3'))}`, `= ${ecrireU(uNotice(A))} ${A.unite}`];
 
   /* ---------- Écran d'un appareil : le dernier chiffre est encadré ---------- */
