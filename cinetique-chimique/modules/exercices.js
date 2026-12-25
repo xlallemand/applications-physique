@@ -1,6 +1,6 @@
 /* ============================================================
    Exercices du module 5 (application « Cinétique chimique ») : les exercices 1 à 28
-   de la feuille, même ordre, même numérotation, et un exercice P (programme Python), guidés question par question avec la
+   de la feuille, regroupés par thème, même numérotation, et un exercice P (programme Python), guidés question par question avec la
    correction du professeur (toujours disponible).
 
    Chaque exercice : { id, groupe, titre, desc, contexte (HTML), parties: [p] ou () => [p] } ;
