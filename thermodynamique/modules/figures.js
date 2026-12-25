@@ -66,7 +66,7 @@
     o = o || {};
     const cas = o.cas || [{ titre: '', n: 18, v: 14 }];
     return fig(W => {
-      const n = cas.length, larg = Math.min(W, n * 250), w = larg / n, H = 210;
+      const n = cas.length, larg = Math.min(W, n * 250), w = larg / n, H = 210 + (cas.some(c => /, /.test(c.legende || '')) ? 14 : 0);
       let s = '';
       cas.forEach((c, k) => {
         const x0 = k * w + 14, bw = w - 28, y0 = 30, bh = 140, al = aleas(7 + k * 13);
@@ -82,7 +82,8 @@
           const px = cote === 'g' ? x0 : cote === 'd' ? x0 + bw : x0 + u * bw, py = cote === 'h' ? y0 : cote === 'b' ? y0 + bh : y0 + u * bh;
           s += `<g stroke="${COUL.Tth}" stroke-width="2" stroke-linecap="round">${[0, 1, 2, 3].map(j => { const b = j * Math.PI / 4; return `<line x1="${f1(px - 6 * Math.cos(b))}" y1="${f1(py - 6 * Math.sin(b))}" x2="${f1(px + 6 * Math.cos(b))}" y2="${f1(py + 6 * Math.sin(b))}"/>`; }).join('')}</g>`;
         });
-        if (c.legende) s += t(x0 + bw / 2, y0 + bh + 22, c.legende, { a: 'middle', t: 12 });
+        // légende : une ligne par information (sinon elle est coupée au bord de la figure)
+        if (c.legende) c.legende.split(/(?<=,) /).forEach((l, j) => { s += t(x0 + bw / 2, y0 + bh + 22 + 15 * j, l, { a: 'middle', t: 12 }); });
       });
       return `<svg viewBox="0 0 ${f1(larg)} ${H}" width="${f1(larg)}" height="${H}" class="th-figure th-fig-nat" role="img" aria-label="${o.aria || 'Gaz dans une enceinte : particules en mouvement désordonné'}">${s}</svg>`;
     });
