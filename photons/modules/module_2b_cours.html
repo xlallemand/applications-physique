@@ -65,7 +65,7 @@ function etape1(c_) {
 }
 
 /* ---------- 2. Cellule photovoltaïque et rendement ---------- */
-const lien = '<div class="ph-lien-app"><p>Pour aller plus loin : caractéristique I(U) et point de fonctionnement d\'un panneau (STI2D).</p><a class="btn-small" href="../../energie-lumiere/modules/module_4_cours.html">Énergie transportée par la lumière : panneau photovoltaïque</a></div>';
+const lien = '<div class="ph-lien-app"><p>Pour aller plus loin : caractéristique I(U) et point de fonctionnement d\'un panneau (STI2D).</p><a class="btn-small" href="../../energie-lumiere/modules/module_4_cours.html" target="_blank" rel="noopener">Énergie transportée par la lumière : panneau photovoltaïque</a></div>';
 // cas tirés au hasard : surface S (m²), éclairement φ (W·m⁻²), tension U (V), intensité I (A)
 function tirerCas() {
   const S = hasard([1.2, 1.5, 1.7, 2.0]), phi = hasard([600, 800, 900, 1000]), U = hasard([24, 30, 36]), eta = hasard([.14, .16, .18, .20]);
