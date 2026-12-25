@@ -28,11 +28,12 @@ window.AUDIT = {
    "prop": "Écrire la légende sur deux lignes.",
    "ou": "module_3_questions.html, échelle de survie",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "20d029dc",
    "avant": "captures/01.jpg",
-   "apres": "",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Les légendes longues sont sur deux lignes."
   }
  ]
 };

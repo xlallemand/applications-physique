@@ -28,7 +28,7 @@ window.AUDIT = {
    "prop": "Écrire une vraie fraction, ou des parenthèses autour du dénominateur, comme le fait déjà l'application « Ondes électromagnétiques ».",
    "ou": "fiche_2, fiche_3, module_2b_cours, module_3a_cours, module_3b_cours, module_2_questions, module_3_questions, module_4",
    "page": "modules/module_2b_cours.html",
-   "commit": "0a82ad0 a08b865",
+   "commit": "0a82ad0a a08b865f",
    "avant": "",
    "apres": "",
    "choix": "valider",
@@ -47,11 +47,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_3_questions.html",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "c008a2f6",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Le produit écrit redonne l'énergie affichée."
   },
   {
    "id": "NU2-03",
@@ -63,11 +64,12 @@ window.AUDIT = {
    "prop": "Élargir un peu la zone de dessin.",
    "ou": "module_1a_cours.html, fiche_1.html",
    "page": "modules/module_1a_cours.html",
-   "commit": "",
+   "commit": "a683fced",
    "avant": "captures/03.jpg",
-   "apres": "",
+   "apres": "captures/03-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Zone de dessin élargie : « neutron » et « neutrons » sont entiers."
   },
   {
    "id": "NU2-04",
@@ -79,7 +81,7 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
    "ou": "module_3a_cours.html",
    "page": "modules/module_3a_cours.html",
-   "commit": "ff7cec3",
+   "commit": "ff7cec3f",
    "avant": "",
    "apres": "",
    "choix": "valider",
@@ -99,7 +101,7 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "module 2, tableau du défaut de masse (cours, séries, exercices)",
    "page": "modules/module_2a_cours.html",
-   "commit": "9438ebe",
+   "commit": "9438ebe0",
    "avant": "",
    "apres": "",
    "choix": "valider",

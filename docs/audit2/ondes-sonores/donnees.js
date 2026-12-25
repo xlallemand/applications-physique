@@ -28,7 +28,7 @@ window.AUDIT = {
    "prop": "Reprendre dans le moteur de l'application la règle déjà en place dans le moteur commun des cours (<code>bienArrondi</code> dans <code>assets/cours.js</code>) : la valeur affichée par « Afficher la réponse » et tout arrondi correct au nombre de chiffres demandé sont acceptés.",
    "ou": "module_3_questions.html, lignes 42 et 107",
    "page": "modules/module_3_questions.html",
-   "commit": "7d8e916",
+   "commit": "7d8e916d",
    "avant": "captures/01.jpg",
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
@@ -47,7 +47,7 @@ window.AUDIT = {
    "prop": "Laisser le mélange par défaut. Quand un ordre logique est utile (augmente, diminue, ne change pas), garder cet ordre mais ne pas toujours commencer par la bonne réponse.",
    "ou": "module_2_simulation.html, module_3a_cours.html, module_4a_cours.html",
    "page": "modules/module_2_simulation.html",
-   "commit": "c1057dc edd30dc",
+   "commit": "c1057dce edd30dc7",
    "avant": "",
    "apres": "",
    "choix": "valider",
@@ -66,7 +66,7 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
    "ou": "module_4a_cours.html, étape 2",
    "page": "modules/module_4a_cours.html",
-   "commit": "43149ee",
+   "commit": "43149ee8",
    "avant": "",
    "apres": "",
    "choix": "valider",
@@ -86,7 +86,7 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
    "ou": "module_2_simulation.html, étape 5",
    "page": "modules/module_2_simulation.html",
-   "commit": "43149ee",
+   "commit": "43149ee8",
    "avant": "",
    "apres": "",
    "choix": "valider",
@@ -106,12 +106,13 @@ window.AUDIT = {
    "prop": "Écrire 385 Hz dans la case et la correction, et sur ta feuille.",
    "ou": "exercices.js, exercice de bac, question 2",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "00f9bbd3 99b8ff85",
    "avant": "",
    "apres": "",
    "relecture": true,
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "385 Hz dans la case et la correction. Reporté dans les corrections papier."
   }
  ]
 };

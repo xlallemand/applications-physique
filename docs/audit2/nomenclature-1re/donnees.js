@@ -28,11 +28,12 @@ window.AUDIT = {
    "prop": "« 1 liaison ».",
    "ou": "module_1_questions.html",
    "page": "modules/module_1_questions.html",
-   "commit": "",
+   "commit": "0ceee655",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« 1 liaison au lieu de 2 »."
   }
  ]
 };

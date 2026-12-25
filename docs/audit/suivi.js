@@ -44,10 +44,10 @@ window.SUIVI = {
    "dossier": "rappels-chimie",
    "titre": "Rappels de chimie",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "RC",
    "depart": "cd4c069",
-   "note": "À faire : RC-05"
+   "note": "Encore 1 à valider"
   },
   {
    "dossier": "nomenclature",
@@ -350,10 +350,10 @@ window.SUIVI = {
    "dossier": "pile",
    "titre": "Schéma d'une pile",
    "groupe": "Terminale spécialité",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "PI",
    "depart": "3a014a6",
-   "note": "À faire : PI-01"
+   "note": "Encore 1 à valider"
   },
   {
    "dossier": "banc-optique",
@@ -476,10 +476,10 @@ window.SUIVI = {
    "dossier": "changements-etat",
    "titre": "Chapitre 11 : Changements d'état et transferts thermiques",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "CE",
    "depart": "929a1ba",
-   "note": "À faire : CE-05"
+   "note": "Encore 1 à valider"
   },
   {
    "dossier": "radioactivite",
@@ -548,10 +548,10 @@ window.SUIVI = {
    "dossier": "ondes-sonores",
    "titre": "Chapitre 18 : Ondes sonores",
    "groupe": "Terminale STI2D",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "SN",
    "depart": "929a1ba",
-   "note": "À faire : SN-06"
+   "note": "Encore 1 à valider"
   },
   {
    "dossier": "ondes-electromagnetiques",
@@ -566,10 +566,10 @@ window.SUIVI = {
    "dossier": "atome-ions",
    "titre": "Atome et ions",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "AI",
    "depart": "929a1ba",
-   "note": "À faire : AI-03"
+   "note": "Encore 1 à valider"
   },
   {
    "dossier": "avancement-reaction",
@@ -602,10 +602,10 @@ window.SUIVI = {
    "dossier": "conversions",
    "titre": "Conversions",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "CV",
    "depart": "929a1ba",
-   "note": "À faire : CV-05"
+   "note": "Encore 1 à valider"
   },
   {
    "dossier": "dilution",
@@ -692,10 +692,10 @@ window.SUIVI = {
    "dossier": "periode-frequence",
    "titre": "Période et fréquence d'un signal",
    "groupe": "Autres applications",
-   "etape": "a-appliquer",
+   "etape": "a-verifier",
    "prefixe": "PF",
    "depart": "929a1ba",
-   "note": "À faire : PF-04"
+   "note": "Encore 1 à valider"
   },
   {
    "dossier": "proportionnalite",

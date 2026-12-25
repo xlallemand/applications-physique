@@ -28,11 +28,12 @@ window.AUDIT = {
    "prop": "Écrire A à gauche du point, ou remonter le titre de l'axe.",
    "ou": "module_5.html, courbe des ions fer(III)",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "e39b89c7",
    "avant": "captures/01.jpg",
-   "apres": "",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "La lettre A est sous le titre de l'axe et ne le recouvre plus."
   },
   {
    "id": "CC2-02",
@@ -44,11 +45,12 @@ window.AUDIT = {
    "prop": "Ajouter <code>target=\"_blank\" rel=\"noopener\"</code>.",
    "ou": "modules/module_1a_cours.html",
    "page": "modules/module_1a_cours.html",
-   "commit": "",
+   "commit": "0ba68847",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Le lien s'ouvre dans un nouvel onglet."
   },
   {
    "id": "CC2-03",
@@ -60,7 +62,7 @@ window.AUDIT = {
    "prop": "Remplacer les apostrophes par des accents graves autour du texte.",
    "ou": "atelier-courbe.js, ligne 208 ; atelier-meca.js, ligne 113",
    "page": "modules/module_2_simulation.html",
-   "commit": "8d085f5",
+   "commit": "8d085f58",
    "avant": "captures/03.jpg",
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
@@ -79,7 +81,7 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
    "ou": "Exercice 1, question a, indice",
    "page": "modules/module_4.html",
-   "commit": "a9c70df",
+   "commit": "a9c70dfc",
    "avant": "",
    "apres": "",
    "choix": "valider",

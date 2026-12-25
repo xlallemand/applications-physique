@@ -28,7 +28,7 @@ window.AUDIT = {
    "prop": "Laisser le mélange par défaut. Quand un ordre logique est utile (augmente, diminue, ne change pas), garder cet ordre mais ne pas toujours commencer par la bonne réponse.",
    "ou": "module_1_cours.html, module_1_questions.html, module_2_questions.html, module_2a_cours.html, module_2b_cours.html, module_3_cours.html, module_4_cours.html, module_4_questions.html",
    "page": "modules/module_1_cours.html",
-   "commit": "a027f1a a6a47b1",
+   "commit": "a027f1aa a6a47b16",
    "avant": "",
    "apres": "",
    "choix": "valider",
@@ -47,11 +47,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_5_questions.html",
    "page": "modules/module_5_questions.html",
-   "commit": "",
+   "commit": "43f6592b",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "La somme écrite redonne le total affiché (contrôlé sur 1 500 tirages)."
   }
  ]
 };

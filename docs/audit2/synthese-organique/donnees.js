@@ -20,12 +20,13 @@ window.AUDIT = {
    "prop": "Retirer une question : une des deux qui portent sur la même notion.",
    "ou": "module_3_questions.html",
    "page": "modules/module_3_questions.html",
-   "commit": "",
+   "commit": "3f78f160",
    "avant": "",
    "apres": "",
    "relecture": true,
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "10 questions : une seule des deux sur la protection d'un groupe, tirée au sort."
   }
  ]
 };

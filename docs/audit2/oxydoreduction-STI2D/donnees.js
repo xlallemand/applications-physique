@@ -28,11 +28,12 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_3b_cours.html",
    "page": "modules/module_3b_cours.html",
-   "commit": "",
+   "commit": "0a972ba1",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Un chiffre de plus dans les calculs intermédiaires du cours 3b."
   },
   {
    "id": "OR2-02",
@@ -44,7 +45,7 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture ligne à ligne et corrigée tout de suite.",
    "ou": "module_2_reactions.html",
    "page": "modules/module_2_reactions.html",
-   "commit": "1447d3f",
+   "commit": "1447d3f9",
    "avant": "",
    "apres": "",
    "choix": "valider",

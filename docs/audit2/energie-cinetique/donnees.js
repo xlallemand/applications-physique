@@ -28,11 +28,12 @@ window.AUDIT = {
    "prop": "Agrandir la zone de dessin en bas.",
    "ou": "module_4d_cours.html, module_4e_cours.html, module_4f_cours.html, module_4_questions.html, fiche_4.html",
    "page": "modules/module_4d_cours.html",
-   "commit": "",
+   "commit": "53076907",
    "avant": "captures/01.jpg",
-   "apres": "",
+   "apres": "captures/01-apres.jpg",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "Zone de dessin plus haute : la lettre du poids est entière."
   }
  ]
 };

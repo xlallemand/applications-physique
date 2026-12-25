@@ -28,7 +28,7 @@ window.AUDIT = {
    "prop": "« au glaçon », « au bol de soupe ».",
    "ou": "module_1_questions.html, lignes 120 et 121",
    "page": "modules/module_1_questions.html",
-   "commit": "ffcdb3a",
+   "commit": "ffcdb3af",
    "avant": "",
    "apres": "",
    "choix": "valider",
@@ -47,7 +47,7 @@ window.AUDIT = {
    "prop": "Écrire la valeur intermédiaire avec un chiffre de plus, ou calculer le résultat à partir de la valeur écrite. Les réponses acceptées ne changent pas.",
    "ou": "module_5.html, exercice 19 p. 77",
    "page": "modules/module_5.html",
-   "commit": "9232a57",
+   "commit": "9232a576",
    "avant": "",
    "apres": "",
    "choix": "valider",
@@ -66,12 +66,13 @@ window.AUDIT = {
    "prop": "Prendre R = 7,0 × 10<sup>−3</sup> K·W<sup>−1</sup> : le flux devient 2 860 W, entre l'acier et le cuivre (4 900 W). « Refuser » garde les données du manuel.",
    "ou": "exercices.js, exercice 16",
    "page": "modules/module_5.html",
-   "commit": "",
+   "commit": "2e4bcf98 99b8ff85",
    "avant": "",
    "apres": "",
    "relecture": true,
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "R = 7,0 × 10⁻³ K·W⁻¹ : le flux est de 2 860 W, entre l'acier (2 000 W) et le cuivre (4 900 W). Reporté dans les corrections papier."
   }
  ]
 };

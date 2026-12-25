@@ -28,7 +28,7 @@ window.AUDIT = {
    "prop": "Élargir la zone de dessin à gauche (et en haut pour le quadrillage).",
    "ou": "module_1_cours.html, module_1_questions.html, fiche_1.html, module_4d_questions.html",
    "page": "modules/module_1_questions.html",
-   "commit": "b7dba61 dc2b161 1b3cfe5",
+   "commit": "b7dba614 dc2b161d 1b3cfe56",
    "avant": "captures/01.jpg",
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
@@ -47,12 +47,13 @@ window.AUDIT = {
    "prop": "Écrire « de 4 000 m à 1 800 m » dans l'application, et sur ta feuille. « Refuser » garde les données actuelles.",
    "ou": "exercices.js, exercice 15",
    "page": "modules/module_6.html",
-   "commit": "",
+   "commit": "4b28c1bc 99b8ff85",
    "avant": "",
    "apres": "",
    "relecture": true,
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« de 4 000 m à 1 800 m », comme le graphique. Reporté dans les corrections papier."
   },
   {
    "id": "CI2-03",
@@ -64,7 +65,7 @@ window.AUDIT = {
    "prop": "Erreur trouvée à la relecture du code des simulateurs et corrigée tout de suite.",
    "ou": "module 4, cours « Vitesse », figure du ballon",
    "page": "modules/module_4b_cours.html",
-   "commit": "eb41923",
+   "commit": "eb419230",
    "avant": "captures/03.jpg",
    "apres": "captures/03-apres.jpg",
    "choix": "valider",

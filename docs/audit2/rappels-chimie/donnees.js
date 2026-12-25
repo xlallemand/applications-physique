@@ -28,11 +28,12 @@ window.AUDIT = {
    "prop": "« Masse d'oxyde de fer formé ».",
    "ou": "module_6_questions.html, ligne 93",
    "page": "modules/module_6_questions.html",
-   "commit": "",
+   "commit": "460b8577",
    "avant": "",
    "apres": "",
    "choix": "valider",
-   "commentaire": ""
+   "commentaire": "",
+   "fait": "« Masse d'oxyde de fer formé »."
   }
  ]
 };
