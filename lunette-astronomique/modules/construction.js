@@ -16,8 +16,9 @@
              poly(cal, pts, attrs), tirets(a, b), toucher(evt), remarquables() }
    LA.dessin(o, f)        la même figure, dessinée hors de la page (f(F) y trace les rayons) → code HTML
                           (figures des cours, des fiches, des choix de figure)
-   LA.tracer(F, cmd, o)   tracé d'un rayon au doigt (point rond à glisser, ◀ ▶ ▲ ▼, aimant aux demi-nœuds) ;
-                          o = { I, juste (direction attendue), diag(P), surJuste(), surErreur(diag), surChange(P) }
+   LA.tracer(F, cmd, o)   tracé d'un rayon au doigt (point rond à glisser, ◀ ▶ ▲ ▼ ; aimant aux demi-nœuds, au bon
+                          rayon et aux erreurs courantes : OPT.aimantRayon) ;
+                          o = { I, incident (direction du rayon qui arrive en I), juste (direction attendue), diag(P), surJuste(), surErreur(diag), surChange(P) }
 
    SITUATIONS (une lentille, ou une lunette à deux lentilles)
    LA.situation(type, o) type : 'foyer' (point source au foyer objet), 'axe' (faisceau parallèle à l'axe),
@@ -136,13 +137,18 @@
   function tracer(F, cmd, o) {
     const S = F.S, I = o.I, juste = V.norm(o.juste);
     const g = OPT.svgEl('g', { class: 'la-essai' }, S.calque('rayons'));
+    // aimant : le bon rayon, et les erreurs courantes (pas dévié, parallèle à l'axe, par un foyer, symétrique)
+    const am = OPT.aimantRayon({
+      I, juste, points: F.remarquables(), xmin: F.xmin, xmax: F.xmax, ymin: F.ymin, ymax: F.ymax,
+      leurres: [o.incident || [1, 0], [1, 0], [juste[0], -juste[1]]].concat(F.L.map(l => [l.x + l.f, 0]).filter(p => p[0] > I[0] + 0.05).map(p => V.sub(p, I))),
+    });
     // point de départ : sur le quadrillage, après la lentille, mais pas sur le bon rayon
     let P0 = o.depart;
     if (!P0) {
       const x = Math.min(F.xmax - 0.5, I[0] + 2.5);
       const cand = [1.5, -1.5, 1, -1, 2, -2, 0.5, -0.5].map(dy => [x, Math.round(I[1] * 2) / 2 + dy]).filter(p => p[1] < F.ymax - 0.5 && p[1] > F.ymin + 0.5);
       const dist = p => Math.abs(V.cross(V.sub(p, I), juste));
-      P0 = cand.find(p => dist(p) > 0.8) || cand.find(p => !estJuste(p)) || cand[0];
+      P0 = cand.find(p => dist(p) > 0.8) || cand.find(p => am.loin(p)) || cand.find(p => !estJuste(p)) || cand[0];
     }
     function estJuste(P) {
       const v = V.sub(P, I);
@@ -156,23 +162,18 @@
       if (V.len(v) < 1e-6) return;
       F.rayon(g, I, F.bord(I, V.norm(v)), { cls: 'opt-fin opt-essai' });
     }
-    const aimant = q => {
-      const p = F.k(q);
-      const r = OPT.aimanter(p, { pas: 0.5, points: F.remarquables(), rayon: 0.3 });
-      r[0] = Math.max(F.xmin + 0.5, Math.min(F.xmax - 0.5, r[0]));
-      r[1] = Math.max(F.ymin + 0.5, Math.min(F.ymax - 0.5, r[1]));
-      return F.c(r);
-    };
+    const aimant = q => F.c(am.aimanter(F.k(q)));
+    const voisin = (q, sx, sy) => F.c(am.voisin(F.k(q), sx, sy));
     const pg = OPT.poignee(S, {
-      p: F.c(P), aimant, pas: F.pas * 0.5, aria: 'Point par où passe le rayon qui sort de la lentille',
+      p: F.c(P), aimant, voisin, pas: F.pas * 0.5, aria: 'Point par où passe le rayon qui sort de la lentille',
       surChange(q) { P = F.k(q); dessiner(); if (o.surChange) o.surChange(P); },
     });
     dessiner();
-    cmd.innerHTML = `<p class="la-aide-t">Glisse le point rond par où passe le rayon qui sort de la lentille, ou utilise ◀ ▶ ▲ ▼ (un demi-carreau par appui).</p>
+    cmd.innerHTML = `<p class="la-aide-t">Glisse le point rond par où passe le rayon qui sort de la lentille, ou utilise ◀ ▶ ▲ ▼ (environ un demi-carreau par appui).</p>
       <div class="la-trace-cmd"><span data-a="pave"></span><button type="button" class="btn-primary" data-a="ok">${o.libelle || 'Valider le rayon'}</button></div>`;
-    const bouger = (dx, dy) => pg.regler(F.c(V.add(P, [dx, dy])));
+    const bouger = (sx, sy) => pg.poser(voisin(F.c(P), sx, sy));
     OPT.pave(cmd.querySelector('[data-a="pave"]'), {
-      gauche: () => bouger(-0.5, 0), droite: () => bouger(0.5, 0), haut: () => bouger(0, 0.5), bas: () => bouger(0, -0.5),
+      gauche: () => bouger(-1, 0), droite: () => bouger(1, 0), haut: () => bouger(0, 1), bas: () => bouger(0, -1),
       aria: ['Déplacer le point d\'un demi-carreau vers la gauche', 'Déplacer le point d\'un demi-carreau vers la droite', 'Déplacer le point d\'un demi-carreau vers le haut', 'Déplacer le point d\'un demi-carreau vers le bas'],
     });
     let fini = false;
@@ -529,7 +530,7 @@
           const cmd = LA.el('div');
           zone.appendChild(cmd);
           const tr = tracer(Fg, cmd, {
-            I, juste: d, libelle: 'Valider le faisceau',
+            I, juste: d, incident: V.sub(I, p.B), libelle: 'Valider le faisceau',
             diag(P) {
               const v = V.norm(V.sub(P, I)), versFp = V.norm(V.sub([L.x + L.f, 0], I));
               if (Math.abs(V.cross(v, versFp)) < 0.06) return foyer ? `Un rayon issu du foyer objet ${nF} ressort parallèle à l'axe optique (ce sont les rayons parallèles à l'axe qui passent par ${nFp}).`

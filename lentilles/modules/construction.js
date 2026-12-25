@@ -152,19 +152,19 @@
           const tz = LT.el('div'); $tr.innerHTML = ''; $tr.appendChild(tz);
           // partie déjà tracée du rayon : l'incident (sens direct) ou l'émergent (à rebours)
           const g = OPT.svgEl('g', null, F.S.calque('rayons'));
-          let I, juste;
+          let I, juste, autre;
           if (rebours) {
             const r = LT.rebours(d.f, d.Bi, t);
-            I = r.I; juste = V.mul(r.d, -1);
+            I = r.I; juste = V.mul(r.d, -1); autre = r.e;
             F.rayon(g, r.I, F.bord(r.I, r.e));
           } else {
             const r = LT.particulier(d.f, d.B, t);
-            I = r.I; juste = r.e;
+            I = r.I; juste = r.e; autre = r.d;
             F.rayon(g, d.B, r.I);
           }
           tz.insertAdjacentHTML('beforeend', `<p class="lt-consigne">${rebours ? `Le rayon ${types[t].label} est dessiné à droite de la lentille. Trace le rayon <b>incident</b> qui lui correspond.` : `Le rayon issu de B ${T[t].label} est dessiné jusqu'à la lentille. Trace le rayon <b>qui sort de la lentille</b>.`}</p><div data-a="tr"></div>`);
           tr = LT.tracer(F, tz.querySelector('[data-a="tr"]'), {
-            I, sens: rebours ? 'amont' : 'aval', juste,
+            I, autre, sens: rebours ? 'amont' : 'aval', juste,
             diag: () => types[t].diag, diagCote: LT.diagFoyer(d.f, rebours ? 'amont' : 'aval', t, types),
             surJuste() { g.remove(); dessiner(t); finir(t); },
             surErreur(diag) {
@@ -341,7 +341,7 @@
           dessinerRayon(ctx, t);
         };
         const tr = LT.tracer(F, zone.querySelector('[data-a="tr"]'), {
-          I: r.I, sens: 'aval', juste: r.e, diag: () => T[t].diag, diagCote: LT.diagFoyer(d.f, 'aval', t, T),
+          I: r.I, autre: r.d, sens: 'aval', juste: r.e, diag: () => T[t].diag, diagCote: LT.diagFoyer(d.f, 'aval', t, T),
           surJuste() { fini(); api.reussi(false, T[t].regle); },
           surErreur(diag) { api.erreur(diag); },
         });

@@ -203,7 +203,7 @@
         const g = OPT.svgEl('g', null, F.S.calque('rayons')), cmd = LA.el('div');
         incident(F, g, pl.sit, r.I, type);
         zone.appendChild(cmd);
-        const tr = LA.tracer(F, cmd, { I: r.I, juste: r.e, diag, surJuste: () => api.reussi(), surErreur: d => api.erreur(d) });
+        const tr = LA.tracer(F, cmd, { I: r.I, juste: r.e, incident: V.sub(r.I, [pl.sit.a, pl.sit.h]), diag, surJuste: () => api.reussi(), surErreur: d => api.erreur(d) });
         return { arreter() { tr.montrer(); g.remove(); } };
       },
     });
