@@ -515,10 +515,19 @@
     return { st: st, tourner: tourner, pas: pas, lecture: () => st.cur, detruire: detruire, vertical: () => st.rot !== 0 };
   }
 
+  // description lue par les lecteurs d'écran : grandeurs et étendue des axes, règles posées
+  function decrire(def, regles) {
+    const net = t => String(t == null ? '' : t).replace(/<[^>]+>/g, '').replace(/"/g, '&quot;');
+    const axe = a => `${net(a.nom)}${a.unite ? ` (${net(a.unite)})` : ''}`, de = a => `de ${fmt(a.min, 4)} à ${fmt(a.max, 4)}`;
+    if (!def.axeX || !def.axeY) return 'Graphique à lire';
+    return `Graphique de ${def.titreY ? net(def.titreY) : axe(def.axeY)} en fonction de ${axe(def.axeX)} ; axe horizontal ${de(def.axeX)}, axe vertical ${de(def.axeY)}` +
+      (regles && regles.length ? ` ; ${regles.length > 1 ? regles.length + ' règles posées' : 'règle posée'} sur le graphique, lecture : ${regles.map(r => fmt(r.cur / 10, 1) + ' cm').join(' et ')}` : '');
+  }
+
   let nGraphe = 0;
   function svgGraphique(def, R, A) {
     const k = ++nGraphe;
-    return `<svg class="lg-svg" viewBox="0 0 ${W} ${H}" xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink">
+    return `<svg class="lg-svg" role="img" aria-label="${decrire(def)}" viewBox="0 0 ${W} ${H}" xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink">
       <defs><clipPath id="lgClipLoupe${k}" class="lg-clip-loupe"><circle cx="0" cy="0" r="16"/></clipPath></defs>
       <g id="lgScene${k}" class="lg-scene"><rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>
         <g class="lg-graphe">${dessinerGraphe(def, R, A)}</g>
@@ -706,7 +715,7 @@
         <path d="M${r.cur},-1.8 l-1.6,-2.6 h3.2z" fill="#16181d"/><circle cx="${r.cur}" cy="10.2" r="2.4" fill="#16181d" stroke="#fff" stroke-width=".5"/>
         <g transform="translate(${Math.max(10, r.cur / 2)},-4.2) rotate(${-(r.rot || 0)})"><g class="lg-mesure"><rect x="-10" y="-4.2" width="20" height="6" rx="1" fill="#fff" stroke="${ROSE}" stroke-width=".35"/>
         <text x="0" y=".6" font-size="4.6" font-weight="800" text-anchor="middle" fill="${ROSE}">${fmt(r.cur / 10, 1)} cm</text></g></g></g>`).join('');
-    return `<div class="lg-graph-box lg-figure"><svg viewBox="0 0 ${W} ${H}" xmlns="${NS}"><rect width="${W}" height="${H}" fill="#fff"/>${graphe}${rg}</svg></div>`;
+    return `<div class="lg-graph-box lg-figure"><svg role="img" aria-label="${decrire(def, regles)}" viewBox="0 0 ${W} ${H}" xmlns="${NS}"><rect width="${W}" height="${H}" fill="#fff"/>${graphe}${rg}</svg></div>`;
   }
 
   /* ============================================================
@@ -883,7 +892,8 @@
     }
     const btnSolution = opts.boutonSolution === false ? '' : '<button type="button" class="btn-small lg-voir-solution">Afficher la solution</button>';
     // case du tableau : saisie au clavier ou au pavé numérique
-    const saisie = (id, ph) => `<input type="text" id="${u + id}" class="lg-input lg-cell" inputmode="decimal" autocomplete="off" placeholder="${ph}" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">`;
+    const NOMS_CASES = { ED: 'Échelle : distance mesurée', EV: 'Échelle : valeur correspondante sur l\'axe', MD: 'Mesure : distance' };
+    const saisie = (id, ph) => `<input type="text" id="${u + id}" aria-label="${NOMS_CASES[id] || ph}" class="lg-input lg-cell" inputmode="decimal" autocomplete="off" placeholder="${ph}" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">`;
 
     root.innerHTML = `
       ${def.contexte ? `<p class="lg-contexte">${def.contexte}</p>` : ''}
@@ -1109,7 +1119,7 @@
         <p>${T3.texte}</p>
         <div class="lg-formule"><span>${sym} =</span>
           <span class="lg-frac"><span class="lg-frac-val">${fmtSig(res.r2, 3)} ${ax.unite}</span><span class="lg-frac-ligne" style="min-width:90px"></span>
-            <input type="text" id="${u}N" class="lg-input lg-cell" inputmode="numeric" autocomplete="off" placeholder="?" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)"></span>
+            <input type="text" id="${u}N" aria-label="${amp ? 'Nombre d\'amplitudes dans l\'écart mesuré' : `Nombre de ${g.noms || 'périodes'} mesurées`}" class="lg-input lg-cell" inputmode="numeric" autocomplete="off" placeholder="?" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)"></span>
           <span class="lg-egal">= <span class="lg-live" data-a="live3">?</span> ${ax.unite}</span></div>
         ${window.numpadWidget ? numpadWidget(false, { decimal: false }) : ''}
         <div class="lg-actions">${btnSolution}<button type="button" class="btn-primary" data-a="verif3">Vérifier</button></div>
