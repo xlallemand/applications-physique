@@ -341,3 +341,4 @@ sub, sup { font-size: .7em; line-height: 0; }
 .at-fiche-tab { border-collapse: collapse; margin: 4px 0 8px; }
 .at-fiche-tab td { padding: 6px 14px 6px 0; }
 .at-fiche-tab td:nth-child(odd) { font-weight: 800; color: var(--accent-ink); font-size: 1.1em; }
+.som-tab.at-fiche-ent td { white-space: normal; }   /* téléphone : les trois colonnes tiennent à l'écran */
