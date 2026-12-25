@@ -78,6 +78,13 @@
    OPT.aimanter(p, o)            point aimanté : o = { pas, origine: [0, 0], points: [[x, y]…], rayon }
                                     → le point de o.points le plus proche (à moins de o.rayon), sinon le nœud
                                     du quadrillage de pas o.pas le plus proche
+   OPT.aimantRayon(o)            aimant du point par où l'élève fait passer un rayon issu de I : le bon rayon est
+                                    toujours atteignable, à la souris, au doigt et aux flèches, même entre deux crans.
+                                    o = { I, juste (direction du bon rayon), leurres: [directions des erreurs courantes,
+                                    aimantées de la même façon : l'aimant ne donne pas la réponse], points (remarquables),
+                                    xmin, xmax, ymin, ymax (cadre), pas: 0.5, rayon: 0.3 }
+                                    → { aimanter(p) : point aimanté ; voisin(p, sx, sy) : position suivante aux flèches ;
+                                        loin(p) : hors de portée de l'aimant du bon rayon }
    Scène : options.dioptre = { type: 'lentille', f, O: [0, 0], h (demi-hauteur), noms: true }
                                     dessine la lentille, l'axe optique et les foyers (S.O, S.f)
      S.quadrillage({ pas, origine, cls })                         quadrillage de pas donné (calque 'fond')
@@ -85,9 +92,9 @@
                                                                     axe optique, centre O, foyers F et F′ (petits traits nommés)
      S.fleche(calque, a, b, cls)                                  flèche d'un objet ou d'une image (pointe en b)
      S.rayon(calque, a, b, { virtuel: true })                     prolongement virtuel en pointillés
-   OPT.poignee(S, { p, aimant(p), surChange(p), surFin(p), aria, pas })
-       point à glisser (souris, doigt) ; flèches du clavier : pas unités
-       → { p(), regler(p), el, verrouiller(), deverrouiller(), retirer() }
+   OPT.poignee(S, { p, aimant(p), voisin(p, sx, sy), surChange(p), surFin(p), aria, pas })
+       point à glisser (souris, doigt) ; flèches du clavier : pas unités, ou la position voisin(p, sx, sy)
+       → { p(), regler(p), poser(p) (sans l'aimant), el, verrouiller(), deverrouiller(), retirer() }
    OPT.pave(conteneur, { gauche, droite, haut, bas, aria: [4 textes] })   boutons ◀ ▶ ▲ ▼ de 58 × 50 px
 
    Styles : assets/optique.css (classes opt-). Couleurs : variables de assets/theme.css
@@ -264,6 +271,71 @@
     (o.points || []).forEach(q => { const d = V.len(V.sub(p, q)); if (d <= r && (!best || d < best.d)) best = { d, q }; });
     if (best) return best.q.slice();
     return [org[0] + Math.round((p[0] - org[0]) / pas) * pas, org[1] + Math.round((p[1] - org[1]) / pas) * pas];
+  }
+  // aimant du tracé d'un rayon : le quadrillage, les points remarquables, et les droites suivies par
+  // le bon rayon et par les erreurs courantes (o.leurres), pour ne pas désigner la bonne
+  function aimantRayon(o) {
+    const pas = o.pas || 0.5, portee = o.rayon || 0.3, I = o.I, juste = V.norm(o.juste);
+    const DEBUT = 1;                               // une droite n'aimante qu'à partir d'un carreau de I
+    // zone permise pour le point : à un demi-carreau du bord (moins si le bon rayon sort tout de suite)
+    const zone = m => ({ x0: o.xmin + m, x1: o.xmax - m, y0: o.ymin + m, y1: o.ymax - m });
+    // partie [t0, t1] de la demi-droite (I, d) dans la zone, ou null
+    function couper(d, z) {
+      let t0 = DEBUT, t1 = Infinity;
+      [[I[0], d[0], z.x0, z.x1], [I[1], d[1], z.y0, z.y1]].forEach(([p, v, a, b]) => {
+        if (Math.abs(v) < 1e-9) { if (p < a - 1e-9 || p > b + 1e-9) t1 = -1; return; }
+        const u = (a - p) / v, w = (b - p) / v;
+        t0 = Math.max(t0, Math.min(u, w)); t1 = Math.min(t1, Math.max(u, w));
+      });
+      return t1 >= t0 ? { d, t0, t1 } : null;
+    }
+    const z = zone([0.5, 0.3, 0.1].find(m => { const c = couper(juste, zone(m)); return c && c.t1 - c.t0 >= 1; }) || 0.1);
+    // les droites : le bon rayon d'abord, puis les leurres du même côté, distincts les uns des autres
+    const dirs = [juste];
+    (o.leurres || []).forEach(v => {
+      if (V.len(v) < 1e-9) return;
+      let d = V.norm(v);
+      if (d[0] * juste[0] < 0) d = V.mul(d, -1);
+      if (Math.abs(d[0]) > 0.05 && dirs.every(e => Math.abs(V.cross(d, e)) > 0.03)) dirs.push(d);
+    });
+    const droites = dirs.map(d => couper(d, z)).filter(Boolean);
+    const borner = p => [Math.max(z.x0, Math.min(z.x1, p[0])), Math.max(z.y0, Math.min(z.y1, p[1]))];
+    const dist = (p, q) => V.len(V.sub(p, q));
+    function aimanter(q) {
+      const p = borner(q);
+      let best = null;
+      const essayer = c => { const d = dist(p, c); if (d <= portee && (!best || d < best.d - 1e-9)) best = { d, c }; };
+      const surDroite = l => V.add(I, V.mul(l.d, Math.max(l.t0, Math.min(l.t1, V.dot(V.sub(p, I), l.d)))));
+      // tout près du bon rayon, c'est lui qui l'emporte (près de I, les droites sont serrées)
+      if (droites.length && droites[0].d === juste) { const c = surDroite(droites[0]); if (dist(p, c) <= 0.2) return c; }
+      droites.forEach(l => essayer(surDroite(l)));
+      (o.points || []).forEach(essayer);
+      return best ? best.c.slice() : borner(aimanterNoeud(p));
+    }
+    const aimanterNoeud = p => [Math.round(p[0] / pas) * pas, Math.round(p[1] / pas) * pas];
+    // positions d'une colonne, de bas en haut : chaque droite y remplace le cran le plus proche
+    function colonne(x) {
+      const l = [];
+      droites.forEach(r => {
+        const t = (x - I[0]) / r.d[0], y = I[1] + t * r.d[1];
+        if (t >= r.t0 - 1e-9 && t <= r.t1 + 1e-9 && l.every(v => Math.abs(v - y) > 0.05)) l.push(y);
+      });
+      const noeuds = [];
+      for (let k = Math.ceil(z.y0 / pas - 1e-9); k * pas <= z.y1 + 1e-9; k++) if (l.every(y => Math.abs(y - k * pas) > pas / 2)) noeuds.push(k * pas);
+      return l.concat(noeuds).sort((a, b) => a - b);
+    }
+    // position suivante : ▲ ▼ dans la colonne ; ◀ ▶ dans la colonne voisine, à la hauteur la plus proche
+    function voisin(p, sx, sy) {
+      if (sy) {
+        const c = colonne(p[0]), v = sy > 0 ? c.find(y => y > p[1] + 1e-6) : c.reverse().find(y => y < p[1] - 1e-6);
+        return v == null ? p.slice() : [p[0], v];
+      }
+      const x = sx > 0 ? (Math.floor(p[0] / pas + 1e-6) + 1) * pas : (Math.ceil(p[0] / pas - 1e-6) - 1) * pas;
+      if (x < z.x0 - 1e-9 || x > z.x1 + 1e-9) return p.slice();
+      const c = colonne(x);
+      return c.length ? [x, c.reduce((a, b) => (Math.abs(b - p[1]) < Math.abs(a - p[1]) - 1e-9 ? b : a))] : p.slice();
+    }
+    return { aimanter, voisin, loin: p => Math.abs(V.cross(V.sub(p, I), juste)) > portee };
   }
 
   /* ============================================================
@@ -579,8 +651,8 @@
       zoneT.setAttribute('r', S.u(24));
       point.setAttribute('r', Math.max(S.u(9), 5));
     }
-    function regler(q, fin) {
-      p = aimant(q).slice();
+    function regler(q, fin, libre) {
+      p = (libre ? q : aimant(q)).slice();
       placer();
       if (o.surChange) o.surChange(p);
       if (fin && o.surFin) o.surFin(p);
@@ -610,7 +682,11 @@
     g.addEventListener('keydown', e => {
       if (verrou) return;
       const k = o.pas || 1, m = { ArrowLeft: [-k, 0], ArrowRight: [k, 0], ArrowUp: [0, k], ArrowDown: [0, -k] }[e.key];
-      if (m) { e.preventDefault(); regler(V.add(p, m), true); }
+      if (m) {
+        e.preventDefault();
+        if (o.voisin) regler(o.voisin(p, Math.sign(m[0]), Math.sign(m[1])), true, true);
+        else regler(V.add(p, m), true);
+      }
     });
     S.surRedim(placer);
     placer();
@@ -618,6 +694,7 @@
       el: g,
       p: () => p.slice(),
       regler: q => regler(q, true),
+      poser: q => regler(q, true, true),
       verrouiller() { verrou = true; g.classList.add('opt-verrou'); },
       deverrouiller() { verrou = false; g.classList.remove('opt-verrou'); },
       retirer() { g.remove(); },
@@ -731,6 +808,6 @@
   window.OPT = {
     V, ecart, refracter, reflechir, limite, devier, tracer, dansPolygone, demiPlan, demiDisque, distSegment,
     scene, pivot, fleches, cible, etiquettes, surAppui, svgTexte, svgEl,
-    conjuguer, emergent, incident, intersection, aimanter, poignee, pave,
+    conjuguer, emergent, incident, intersection, aimanter, aimantRayon, poignee, pave,
   };
 })();

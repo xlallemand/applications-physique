@@ -15,8 +15,9 @@
                                     parallèle à l'axe), 'centre', 'foyer' (ressort en passant par F′) → { I, d, e }
    LT.sensLumiere(F)                flèche « sens de la lumière » en haut à gauche
    LT.tracer(F, cmd, o)             tracé d'un rayon au doigt : on glisse un point par où il passe
-                                    (aimanté aux nœuds et demi-nœuds, à F, F′ et O), ou ◀ ▶ ▲ ▼ ;
-                                    o = { I, sens: 'aval' (rayon émergent) | 'amont' (rayon incident), juste (direction attendue, de I vers le point),
+                                    (aimanté aux nœuds et demi-nœuds, à F, F′ et O, au bon rayon et aux erreurs
+                                    courantes : OPT.aimantRayon), ou ◀ ▶ ▲ ▼ ;
+                                    o = { I, autre (direction du rayon déjà tracé, de l'autre côté de la lentille), sens: 'aval' (rayon émergent) | 'amont' (rayon incident), juste (direction attendue, de I vers le point),
                                           diag(P) → texte, diagCote(P) → texte ou null (point du mauvais côté),
                                           surJuste(), surErreur(diag), calque, depart }
                                     → { montrer(), quitter() }
@@ -107,12 +108,17 @@
     const S = F.S, I = o.I, aval = o.sens !== 'amont', juste = V.norm(o.juste);
     const cal = o.calque || 'rayons';
     const g = OPT.svgEl('g', { class: 'lt-essai' }, S.calque(cal));
+    // aimant : le bon rayon, et les erreurs courantes (pas dévié, parallèle à l'axe, par F ou F′, symétrique)
+    const am = OPT.aimantRayon({
+      I, juste, points: F.remarquables(), xmin: F.xmin, xmax: F.xmax, ymin: -F.ymax, ymax: F.ymax,
+      leurres: [o.autre || [1, 0], [1, 0], V.sub([aval ? F.f : -F.f, 0], I), [juste[0], -juste[1]]],
+    });
     // point de départ : sur le quadrillage, du bon côté, mais pas sur le bon rayon
     let P0 = o.depart;
     if (!P0) {
       const x = aval ? Math.min(F.xmax - 1, 5) : Math.max(F.xmin + 1, -5);
       const cand = [2, -2, 1, -1, 3, -3].map(dy => [x, Math.round(I[1]) + dy]).filter(p => Math.abs(p[1]) < F.ymax - 0.5);
-      P0 = cand.find(p => !estJuste(p)) || cand[0];
+      P0 = cand.find(p => am.loin(p)) || cand.find(p => !estJuste(p)) || cand[0];
     }
     function estJuste(P) {
       const v = V.sub(P, I);
@@ -130,23 +136,18 @@
       if (aval) F.rayon(g, I, E, { cls: 'opt-fin opt-essai' });
       else F.rayon(g, E, I, { cls: 'opt-fin opt-essai' });
     }
-    const aimant = q => {
-      const p = F.k(q);
-      const r = OPT.aimanter(p, { pas: 0.5, points: F.remarquables(), rayon: 0.3 });
-      r[0] = Math.max(F.xmin + 0.5, Math.min(F.xmax - 0.5, r[0]));
-      r[1] = Math.max(-F.ymax + 0.5, Math.min(F.ymax - 0.5, r[1]));
-      return F.c(r);
-    };
+    const aimant = q => F.c(am.aimanter(F.k(q)));
+    const voisin = (q, sx, sy) => F.c(am.voisin(F.k(q), sx, sy));
     const pg = OPT.poignee(S, {
-      p: F.c(P), aimant, pas: F.pas * 0.5, aria: aval ? 'Point par où passe le rayon émergent' : 'Point par où passe le rayon incident',
+      p: F.c(P), aimant, voisin, pas: F.pas * 0.5, aria: aval ? 'Point par où passe le rayon émergent' : 'Point par où passe le rayon incident',
       surChange(q) { P = F.k(q); dessiner(); if (o.surChange) o.surChange(P); },
     });
     dessiner();
-    cmd.innerHTML = `<p class="lt-aide-t">Glisse le point rond par où passe le rayon ${aval ? 'qui sort de la lentille' : 'qui arrive sur la lentille'}, ou utilise ◀ ▶ ▲ ▼ (un demi-carreau par appui).</p>
+    cmd.innerHTML = `<p class="lt-aide-t">Glisse le point rond par où passe le rayon ${aval ? 'qui sort de la lentille' : 'qui arrive sur la lentille'}, ou utilise ◀ ▶ ▲ ▼ (environ un demi-carreau par appui).</p>
       <div class="lt-trace-cmd"><span data-a="pave"></span><button type="button" class="btn-primary" data-a="ok">Valider le rayon</button></div>`;
-    const bouger = (dx, dy) => pg.regler(F.c(V.add(P, [dx, dy])));
+    const bouger = (sx, sy) => pg.poser(voisin(F.c(P), sx, sy));
     OPT.pave(cmd.querySelector('[data-a="pave"]'), {
-      gauche: () => bouger(-0.5, 0), droite: () => bouger(0.5, 0), haut: () => bouger(0, 0.5), bas: () => bouger(0, -0.5),
+      gauche: () => bouger(-1, 0), droite: () => bouger(1, 0), haut: () => bouger(0, 1), bas: () => bouger(0, -1),
       aria: ['Déplacer le point d\'un demi-carreau vers la gauche', 'Déplacer le point d\'un demi-carreau vers la droite', 'Déplacer le point d\'un demi-carreau vers le haut', 'Déplacer le point d\'un demi-carreau vers le bas'],
     });
     let fini = false;
