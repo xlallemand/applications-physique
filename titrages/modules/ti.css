@@ -654,6 +654,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ti-inter-v[hidden] { display: none; }
 /* simulateur de titrages (simulateur.js) */
 .ti-ts-bande { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ti-ts-sel { min-width: 0; max-width: 100%; }   /* la liste ne dépasse pas la largeur de l'écran */
 .ti-ts-sel select { font: inherit; font-size: .9rem; padding: 6px 8px; border-radius: 10px; border: 1.5px solid var(--paper-3); background: var(--sheet); max-width: 100%; }
 .ti-ts { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(150px, 36%) minmax(0, 1fr); gap: 8px; }
 .ti-ts.seul { grid-template-columns: 1fr; }

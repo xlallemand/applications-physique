@@ -189,6 +189,7 @@ body { margin: 0; }
 .tph-calc-l { font-size: 1.02rem; font-weight: 700; line-height: 2.4; margin: 0; }
 .tph-calc-l .tph-case { margin: 2px 3px; }
 .tph-calc-n { font-weight: 800; white-space: nowrap; }
+@media (max-width: 480px) { .tph-calc-n { white-space: normal; } }   /* téléphone : le nom de la grandeur passe à la ligne */
 .tph-prelim-l { line-height: 2; background: var(--paper); border-radius: 12px; padding: 0 10px; margin-bottom: 4px; }
 .tph-detail { font-variant-numeric: tabular-nums; }
 .tph-case {

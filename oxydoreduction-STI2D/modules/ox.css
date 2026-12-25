@@ -257,6 +257,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 
 /* encart « Revois… » vers une autre application */
 .ph-lien-app .btn-small { white-space: nowrap; }
+@media (max-width: 480px) { .ph-lien-app .btn-small { white-space: normal; } }   /* téléphone : le titre long passe à la ligne */
 
 /* ---------- Module 2 : construire l'équation (20 réactions, aide décroissante) ---------- */
 .sup { font-size: 0.7em; vertical-align: super; line-height: 0; }

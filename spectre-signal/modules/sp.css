@@ -231,7 +231,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .sp-raie-choisie { stroke: var(--cle-bg); stroke-width: 18; }
 /* outil « mesurer une période » */
 .sp-mesure-n { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
-.sp-mesure-n .ph-lab { font-size: 1.05rem; }
+.sp-mesure-n .ph-lab { font-size: 1.05rem; white-space: normal; }
 /* bouton « Voir ce signal dans le simulateur » (exercices) */
 .sp-voir { margin: 10px 0 0; }
 .sp-voir-zone { margin-top: 10px; }

@@ -344,7 +344,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .os-reussi { font-weight: 800; color: var(--success-text); }
 /* outil « mesurer une période » */
 .os-mesure-n { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
-.os-mesure-n .ph-lab { font-size: 1.05rem; }
+.os-mesure-n .ph-lab { font-size: 1.05rem; white-space: normal; }
 /* bouton « Écouter dans le simulateur » (exercices) */
 .os-voir { margin: 10px 0 0; }
 .os-voir-l { display: flex; flex-wrap: wrap; gap: 8px; }
