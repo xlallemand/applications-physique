@@ -328,12 +328,10 @@ button.cp-fant:focus-visible { outline: 2px solid var(--accent); outline-offset:
 .ph-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
 .ph-exposant { margin-top: -16px; }
 .ph-exposant .ph-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
-.ph-exposant .ph-pm { width: 30px; height: 34px; font-size: .95rem; }
+.ph-exposant .ph-pm { width: 32px; height: 38px; font-size: .95rem; }
 @media (max-width: 420px) {
   .ph-champ-box.petit .ph-champ, .ph-sci .ph-champ-box.petit .ph-champ { width: 64px; }
   .ph-exposant .ph-champ { width: 48px; }
-  .ph-champ-box.petit .ph-pm { width: 28px; }
-  .ph-exposant .ph-pm { width: 26px; }
   .ph-x10 { font-size: 1.05rem; }
 }
 .cp-saisie-l { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 800; }
