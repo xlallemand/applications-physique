@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une décimale de plus sur la puissance utile : le calcul écrit redonne la puissance perdue."
+   "fait": "Une décimale de plus sur la puissance utile : le calcul écrit redonne la puissance perdue.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

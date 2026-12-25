@@ -52,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les liens s'ouvrent dans un nouvel onglet."
+   "fait": "Les liens s'ouvrent dans un nouvel onglet.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TI2-03",

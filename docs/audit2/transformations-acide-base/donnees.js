@@ -52,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les descriptions des schémas de Lewis n'ont plus de balises."
+   "fait": "Les descriptions des schémas de Lewis n'ont plus de balises.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AB2-03",

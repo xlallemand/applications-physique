@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La légende « manche en bois » est sous le manche."
+   "fait": "La légende « manche en bois » est sous le manche.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "BF2-02",
@@ -70,7 +72,9 @@ window.AUDIT = {
    "relecture": true,
    "choix": "modifier",
    "commentaire": "Ecrire partout \"diagramme objet-interaction\"",
-   "fait": "« diagramme objet-interaction » partout : applications, portail, charte et consignes. La recherche du portail trouve aussi « objet-action », « DOI » et « DOA »."
+   "fait": "« diagramme objet-interaction » partout : applications, portail, charte et consignes. La recherche du portail trouve aussi « objet-action », « DOI » et « DOA ».",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

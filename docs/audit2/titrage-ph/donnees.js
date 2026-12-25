@@ -27,7 +27,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un volume hors de l'intervalle 4,5 à 18 mL est refusé, avec un message."
+   "fait": "Un volume hors de l'intervalle 4,5 à 18 mL est refusé, avec un message.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

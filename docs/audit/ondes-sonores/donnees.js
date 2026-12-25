@@ -122,7 +122,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "modifier",
    "commentaire": "Modifier la figure pour montrer que l'onde est circulaire (placer les rectangles sur des sphères)",
-   "fait": "Retouche : les surfaces A, 4A et 9A sont posées sur trois sphères centrées sur la source, de rayons r, 2r et 3r."
+   "fait": "Retouche : les surfaces A, 4A et 9A sont posées sur trois sphères centrées sur la source, de rayons r, 2r et 3r.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SN-07",

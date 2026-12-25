@@ -128,7 +128,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« 1 électron d'un côté », « Dépôt d'argent »."
+   "fait": "« 1 électron d'un côté », « Dépôt d'argent ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL2-07",

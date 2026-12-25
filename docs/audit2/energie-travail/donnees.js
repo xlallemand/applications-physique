@@ -72,7 +72,9 @@ window.AUDIT = {
    "relecture": true,
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tension limitée à 2 500 V pour l'électron : la vitesse reste sous 10 % de c."
+   "fait": "Tension limitée à 2 500 V pour l'électron : la vitesse reste sous 10 % de c.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET2-04",

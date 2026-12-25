@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Légendes de l'interfrange et des rayons réfléchis décalées : tout est entier."
+   "fait": "Légendes de l'interfrange et des rayons réfléchis décalées : tout est entier.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DI2-02",

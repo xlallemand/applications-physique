@@ -10,10 +10,10 @@ window.SUIVI = {
    "dossier": "commun",
    "titre": "Points communs à plusieurs applications",
    "groupe": "Points communs",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "GE2",
    "depart": "a035fee",
-   "note": "Encore 10 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "lois-newton",
@@ -28,19 +28,19 @@ window.SUIVI = {
    "dossier": "champ-uniforme",
    "titre": "Mouvement dans un champ uniforme",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "CU2",
    "depart": "0846f70",
-   "note": "Encore 2 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "energie-travail",
    "titre": "Énergie et travail",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "ET2",
    "depart": "0846f70",
-   "note": "Encore 1 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "satellites-planetes",
@@ -55,9 +55,9 @@ window.SUIVI = {
    "dossier": "rappels-chimie",
    "titre": "Rappels de chimie",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "RC2",
-   "note": "Encore 1 à valider",
+   "note": "Tout est validé",
    "depart": "a035fee"
   },
   {
@@ -73,37 +73,37 @@ window.SUIVI = {
    "dossier": "analyse-physique",
    "titre": "Méthodes physiques d'analyse",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "AP2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "transformations-acide-base",
    "titre": "Transformations acide-base",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "AB2",
-   "note": "Encore 1 à valider",
+   "note": "Tout est validé",
    "depart": "0846f70"
   },
   {
    "dossier": "cinematique",
    "titre": "Cinématique",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "CI2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "titrages",
    "titre": "Titrages",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "TI2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "force-acides-bases",
@@ -127,10 +127,10 @@ window.SUIVI = {
    "dossier": "diffraction-interferences",
    "titre": "Diffraction et interférences",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "DI2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "circuit-rc",
@@ -145,36 +145,36 @@ window.SUIVI = {
    "dossier": "cinetique-chimique",
    "titre": "Cinétique chimique",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "CC2",
    "depart": "a035fee",
-   "note": "Encore 2 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "transformations-nucleaires",
    "titre": "Transformations nucléaires",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "TN2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "thermodynamique",
    "titre": "Thermodynamique",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "TH2",
    "depart": "a035fee",
-   "note": "Encore 3 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "equilibre-piles",
    "titre": "Équilibre chimique et piles",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "EP2",
-   "note": "Encore 4 à valider",
+   "note": "Tout est validé",
    "depart": "a035fee"
   },
   {
@@ -199,28 +199,28 @@ window.SUIVI = {
    "dossier": "synthese-organique",
    "titre": "Synthèse organique",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "SO2",
-   "note": "Encore 1 à valider",
+   "note": "Tout est validé",
    "depart": "a035fee"
   },
   {
    "dossier": "photons",
    "titre": "Photons et effet photoélectrique",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "PH2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "electrolyse",
    "titre": "Électrolyse",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "EL2",
    "depart": "0846f70",
-   "note": "Encore 1 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "lewis",
@@ -253,9 +253,9 @@ window.SUIVI = {
    "dossier": "titrage-ph",
    "titre": "TP : titrage pH-métrique du Destop",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "TP2",
-   "note": "Encore 1 à valider",
+   "note": "Tout est validé",
    "depart": "a035fee"
   },
   {
@@ -271,10 +271,10 @@ window.SUIVI = {
    "dossier": "bilan-forces",
    "titre": "Bilan des forces",
    "groupe": "Terminale spécialité",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "BF2",
    "depart": "a035fee",
-   "note": "Encore 2 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "travail-force",
@@ -397,10 +397,10 @@ window.SUIVI = {
    "dossier": "energie-puissance",
    "titre": "Chapitre 1 : Énergie et puissance",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "PU2",
    "depart": "a035fee",
-   "note": "Encore 2 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "piles-accumulateurs",
@@ -415,9 +415,9 @@ window.SUIVI = {
    "dossier": "puissance-active",
    "titre": "Chapitre 3 : Puissances active et apparente",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "PT2",
-   "note": "Encore 1 à valider",
+   "note": "Tout est validé",
    "depart": "a035fee"
   },
   {
@@ -432,10 +432,10 @@ window.SUIVI = {
    "dossier": "transferts-thermiques",
    "titre": "Chapitre 5 : Flux et transferts thermiques",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "TR2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "principe-dynamique",
@@ -450,9 +450,9 @@ window.SUIVI = {
    "dossier": "energie-cinetique",
    "titre": "Chapitre 7 : Théorème de l'énergie cinétique",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "EC2",
-   "note": "Encore 1 à valider",
+   "note": "Tout est validé",
    "depart": "a035fee"
   },
   {
@@ -477,37 +477,37 @@ window.SUIVI = {
    "dossier": "energie-lumiere",
    "titre": "Chapitre 10 : Énergie transportée par la lumière",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "LU2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "changements-etat",
    "titre": "Chapitre 11 : Changements d'état et transferts thermiques",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "CE2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "radioactivite",
    "titre": "Chapitre 12 : Radioactivité",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "RA2",
    "depart": "a035fee",
-   "note": "Encore 1 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "energie-nucleaire",
    "titre": "Chapitre 13 : Énergie nucléaire",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "NU2",
    "depart": "a035fee",
-   "note": "Encore 2 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "rappels-1ere-sti2d",
@@ -531,18 +531,18 @@ window.SUIVI = {
    "dossier": "oxydoreduction-STI2D",
    "titre": "Chapitre 15 : Oxydoréduction (piles et accumulateurs)",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "OR2",
-   "note": "Encore 1 à valider",
+   "note": "Tout est validé",
    "depart": "c083779"
   },
   {
    "dossier": "acides-bases",
    "titre": "Chapitre 16 : Acides et bases",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "AC2",
-   "note": "Encore 1 à valider",
+   "note": "Tout est validé",
    "depart": "a035fee"
   },
   {
@@ -558,10 +558,10 @@ window.SUIVI = {
    "dossier": "ondes-sonores",
    "titre": "Chapitre 18 : Ondes sonores",
    "groupe": "Terminale STI2D",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "SN2",
    "depart": "0846f70",
-   "note": "Encore 1 à valider"
+   "note": "Tout est validé"
   },
   {
    "dossier": "ondes-electromagnetiques",
@@ -693,9 +693,9 @@ window.SUIVI = {
    "dossier": "nomenclature-1re",
    "titre": "Nomenclature (Structure des entités organiques)",
    "groupe": "Autres applications",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "NP2",
-   "note": "Encore 1 à valider",
+   "note": "Tout est validé",
    "depart": "a035fee"
   },
   {
@@ -711,9 +711,9 @@ window.SUIVI = {
    "dossier": "proportionnalite",
    "titre": "Proportionnalité",
    "groupe": "Autres applications",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "PN2",
-   "note": "Encore 1 à valider",
+   "note": "Tout est validé",
    "depart": "681d0ce"
   },
   {
@@ -747,9 +747,9 @@ window.SUIVI = {
    "dossier": "incertitudes",
    "titre": "Incertitudes de mesure",
    "groupe": "Autres applications",
-   "etape": "a-verifier",
+   "etape": "termine",
    "prefixe": "IN2",
-   "note": "Encore 1 à valider",
+   "note": "Tout est validé",
    "depart": "c083779"
   },
   {

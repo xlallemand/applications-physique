@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un chiffre de plus dans les calculs intermédiaires du cours 3b."
+   "fait": "Un chiffre de plus dans les calculs intermédiaires du cours 3b.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "OR2-02",

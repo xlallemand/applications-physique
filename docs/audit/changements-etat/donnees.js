@@ -102,7 +102,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "modifier",
    "commentaire": "remplace \"c'est la liquéfaction\" par \". Le terme juste scientifiquement est liquéfaction. On peut également l'appeler condensation liquide.\"",
-   "fait": "Retouche : ton texte est dans le cours 1 et la fiche 1. « Condensation est aussi un terme courant pour gaz → liquide (buée, condenseur). Le terme juste scientifiquement est liquéfaction. On peut également l'appeler condensation liquide. »"
+   "fait": "Retouche : ton texte est dans le cours 1 et la fiche 1. « Condensation est aussi un terme courant pour gaz → liquide (buée, condenseur). Le terme juste scientifiquement est liquéfaction. On peut également l'appeler condensation liquide. »",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-06",

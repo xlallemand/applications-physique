@@ -112,7 +112,9 @@ window.AUDIT = {
    "relecture": true,
    "choix": "valider",
    "commentaire": "",
-   "fait": "385 Hz dans la case et la correction. Reporté dans les corrections papier."
+   "fait": "385 Hz dans la case et la correction. Reporté dans les corrections papier.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

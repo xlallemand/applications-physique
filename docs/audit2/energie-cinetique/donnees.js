@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Zone de dessin plus haute : la lettre du poids est entière."
+   "fait": "Zone de dessin plus haute : la lettre du poids est entière.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

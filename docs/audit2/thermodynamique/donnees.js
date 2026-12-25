@@ -90,7 +90,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Légende sur deux lignes : « agitation forte, chocs violents »."
+   "fait": "Légende sur deux lignes : « agitation forte, chocs violents ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TH2-05",
@@ -107,7 +109,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les liens des cours 1b et 3 s'ouvrent dans un nouvel onglet."
+   "fait": "Les liens des cours 1b et 3 s'ouvrent dans un nouvel onglet.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TH2-06",
@@ -143,7 +147,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La réponse affichée est −18 °C, comme la correction ; −19 reste accepté."
+   "fait": "La réponse affichée est −18 °C, comme la correction ; −19 reste accepté.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TH2-08",

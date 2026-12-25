@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La lettre A est sous le titre de l'axe et ne le recouvre plus."
+   "fait": "La lettre A est sous le titre de l'axe et ne le recouvre plus.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CC2-02",
@@ -50,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le lien s'ouvre dans un nouvel onglet."
+   "fait": "Le lien s'ouvre dans un nouvel onglet.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CC2-03",

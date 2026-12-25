@@ -84,7 +84,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "modifier",
    "commentaire": "Dans les 2 erreurs à éviter, remplacer la première par la sélection d'une demi-période entre 2 intersections consécutives avec l'axe des abscisses.",
-   "fait": "Retouche : la première erreur est maintenant la demi-période, prise entre deux intersections consécutives avec l'axe des abscisses. La seconde (deux motifs) ne change pas."
+   "fait": "Retouche : la première erreur est maintenant la demi-période, prise entre deux intersections consécutives avec l'axe des abscisses. La seconde (deux motifs) ne change pas.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PF-05",

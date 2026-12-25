@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Un morceau d'aluminium »."
+   "fait": "« Un morceau d'aluminium ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PN2-02",

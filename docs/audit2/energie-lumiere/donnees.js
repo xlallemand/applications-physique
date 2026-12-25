@@ -71,7 +71,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Même arrondi de la tension à vide dans la réponse et dans la correction."
+   "fait": "Même arrondi de la tension à vide dans la réponse et dans la correction.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LU2-04",

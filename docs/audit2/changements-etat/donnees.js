@@ -52,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La somme écrite redonne le total affiché (contrôlé sur 1 500 tirages)."
+   "fait": "La somme écrite redonne le total affiché (contrôlé sur 1 500 tirages).",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

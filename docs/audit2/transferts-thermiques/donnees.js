@@ -72,7 +72,9 @@ window.AUDIT = {
    "relecture": true,
    "choix": "valider",
    "commentaire": "",
-   "fait": "R = 7,0 × 10⁻³ K·W⁻¹ : le flux est de 2 860 W, entre l'acier (2 000 W) et le cuivre (4 900 W). Reporté dans les corrections papier."
+   "fait": "R = 7,0 × 10⁻³ K·W⁻¹ : le flux est de 2 860 W, entre l'acier (2 000 W) et le cuivre (4 900 W). Reporté dans les corrections papier.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

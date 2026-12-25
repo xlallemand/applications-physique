@@ -90,7 +90,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le lien s'ouvre dans un nouvel onglet."
+   "fait": "Le lien s'ouvre dans un nouvel onglet.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PH2-05",

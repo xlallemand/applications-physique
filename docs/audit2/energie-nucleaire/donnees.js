@@ -52,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le produit écrit redonne l'énergie affichée."
+   "fait": "Le produit écrit redonne l'énergie affichée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NU2-03",
@@ -69,7 +71,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Zone de dessin élargie : « neutron » et « neutrons » sont entiers."
+   "fait": "Zone de dessin élargie : « neutron » et « neutrons » sont entiers.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NU2-04",

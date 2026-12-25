@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Masse d'oxyde de fer formé »."
+   "fait": "« Masse d'oxyde de fer formé ».",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

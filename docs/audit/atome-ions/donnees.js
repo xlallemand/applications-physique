@@ -65,7 +65,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "modifier",
    "commentaire": "Faire également une fiche pour les modules 2 et 4",
-   "fait": "Une fiche par module : l'atome (module 1), les méthodes sur l'atome (module 2), les ions (module 3), les méthodes sur les ions et les composés ioniques (module 4). Capture : fiche du module 4."
+   "fait": "Une fiche par module : l'atome (module 1), les méthodes sur l'atome (module 2), les ions (module 3), les méthodes sur les ions et les composés ioniques (module 4). Capture : fiche du module 4.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AI-04",

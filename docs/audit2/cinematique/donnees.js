@@ -53,7 +53,9 @@ window.AUDIT = {
    "relecture": true,
    "choix": "valider",
    "commentaire": "",
-   "fait": "« de 4 000 m à 1 800 m », comme le graphique. Reporté dans les corrections papier."
+   "fait": "« de 4 000 m à 1 800 m », comme le graphique. Reporté dans les corrections papier.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CI2-03",

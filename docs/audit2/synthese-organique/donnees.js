@@ -26,7 +26,9 @@ window.AUDIT = {
    "relecture": true,
    "choix": "valider",
    "commentaire": "",
-   "fait": "10 questions : une seule des deux sur la protection d'un groupe, tirée au sort."
+   "fait": "10 questions : une seule des deux sur la protection d'un groupe, tirée au sort.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

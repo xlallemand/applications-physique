@@ -52,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Indice : « Aucune réaction chimique dans un ventilateur : regarde ce que font les pales. »"
+   "fait": "Indice : « Aucune réaction chimique dans un ventilateur : regarde ce que font les pales. »",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PU2-03",
@@ -69,7 +71,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« 10 000 J », « 4 000 J » dans la description du graphique."
+   "fait": "« 10 000 J », « 4 000 J » dans la description du graphique.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PU2-04",

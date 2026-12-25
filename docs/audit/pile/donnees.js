@@ -26,7 +26,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "modifier",
    "commentaire": "dans la capture d'écran \"après\", il n'y a pas la liste \"à corriger\". Vérifier qu'elle est bien générée.",
-   "fait": "Deux listes : « À corriger », avec une phrase du cours par erreur, et « À compléter » pour les cases vides. Retouche : la liste « À corriger » existait, mais la capture n'avait que des cases vides. Un défaut a été trouvé en vérifiant : une étiquette mal placée passait dans « À compléter » quand l'autre case de la paire était vide. Corrigé. Capture refaite avec des étiquettes fausses."
+   "fait": "Deux listes : « À corriger », avec une phrase du cours par erreur, et « À compléter » pour les cases vides. Retouche : la liste « À corriger » existait, mais la capture n'avait que des cases vides. Un défaut a été trouvé en vérifiant : une étiquette mal placée passait dans « À compléter » quand l'autre case de la paire était vide. Corrigé. Capture refaite avec des étiquettes fausses.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PI-02",

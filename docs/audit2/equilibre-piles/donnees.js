@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« de l'ampèremètre », « électrode d'argent », « électrode de nickel »."
+   "fait": "« de l'ampèremètre », « électrode d'argent », « électrode de nickel ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EP2-02",
@@ -50,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice 9 : n(e⁻) = 1,706 × 10⁻² mol et Q ≈ 1,643 × 10³ C dans les calculs intermédiaires. Les résultats ne changent pas. Reporté dans les corrections papier."
+   "fait": "Exercice 9 : n(e⁻) = 1,706 × 10⁻² mol et Q ≈ 1,643 × 10³ C dans les calculs intermédiaires. Les résultats ne changent pas. Reporté dans les corrections papier.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EP2-03",
@@ -67,7 +71,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La description de la jauge annonce « Q_r = 0 »."
+   "fait": "La description de la jauge annonce « Q_r = 0 ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EP2-04",
@@ -85,7 +91,9 @@ window.AUDIT = {
    "relecture": true,
    "choix": "valider",
    "commentaire": "",
-   "fait": "10 questions : une seule des deux sur la polarité mesurée, tirée au sort (voltmètre ou ampèremètre)."
+   "fait": "10 questions : une seule des deux sur la polarité mesurée, tirée au sort (voltmètre ou ampèremètre).",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

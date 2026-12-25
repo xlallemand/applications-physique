@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les légendes longues sont sur deux lignes."
+   "fait": "Les légendes longues sont sur deux lignes.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

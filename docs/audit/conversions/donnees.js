@@ -103,7 +103,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "modifier",
    "commentaire": "modifier uniquement le --3, pas les étapes numérotées.",
-   "fait": "Retouche : seule l'écriture change, « 0 − (−3) = 3 » au lieu de « 0 − -3 = 3 ». Les étapes numérotées sont comme avant l'audit."
+   "fait": "Retouche : seule l'écriture change, « 0 − (−3) = 3 » au lieu de « 0 − -3 = 3 ». Les étapes numérotées sont comme avant l'audit.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CV-06",

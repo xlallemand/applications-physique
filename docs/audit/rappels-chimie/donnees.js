@@ -105,7 +105,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "modifier",
    "commentaire": "Annuler la modification pour la carte. Conserver celle pour le tableau.",
-   "fait": "Retouche : la carte est de nouveau entière à l'écran, comme avant l'audit. Le tableau des formules reste dans son cadre et défile dedans."
+   "fait": "Retouche : la carte est de nouveau entière à l'écran, comme avant l'audit. Le tableau des formules reste dans son cadre et défile dedans.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-06",

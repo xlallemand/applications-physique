@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« 1 liaison au lieu de 2 »."
+   "fait": "« 1 liaison au lieu de 2 ».",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

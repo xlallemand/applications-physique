@@ -90,7 +90,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "modifier",
    "commentaire": "Le noter dans un fichier sur les documents papier.",
-   "fait": "Poisson : 100 Bq/kg ; corps humain : 120 Bq/kg, dans le cours 1, la simulation et l'indication. Noté dans les corrections papier (docs/corrections-papier-audit2.html, TSTI2D, chapitre 12)."
+   "fait": "Poisson : 100 Bq/kg ; corps humain : 120 Bq/kg, dans le cours 1, la simulation et l'indication. Noté dans les corrections papier (docs/corrections-papier-audit2.html, TSTI2D, chapitre 12).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RA2-05",

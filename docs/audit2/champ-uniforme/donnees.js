@@ -52,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La distance est calculée avec la durée écrite : le calcul écrit redonne le résultat affiché."
+   "fait": "La distance est calculée avec la durée écrite : le calcul écrit redonne le résultat affiché.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU2-03",
@@ -88,7 +90,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les termes nuls ne sont plus écrits : « x(t) = 0 », « y(t) = −4,91 t² »."
+   "fait": "Les termes nuls ne sont plus écrits : « x(t) = 0 », « y(t) = −4,91 t² ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU2-05",

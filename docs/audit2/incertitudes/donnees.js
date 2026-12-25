@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La somme écrite redonne Δ (contrôlé sur 3 000 tirages)."
+   "fait": "La somme écrite redonne Δ (contrôlé sur 3 000 tirages).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "IN2-02",

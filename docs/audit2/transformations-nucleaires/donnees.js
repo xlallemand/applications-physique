@@ -90,7 +90,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Diagramme de Segrè » dans l'atelier, le cours et le portail. « Segré » reste dans les mots-clés de la recherche."
+   "fait": "« Diagramme de Segrè » dans l'atelier, le cours et le portail. « Segré » reste dans les mots-clés de la recherche.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TN2-05",

@@ -47,7 +47,9 @@ window.AUDIT = {
    "relecture": true,
    "choix": "valider",
    "commentaire": "",
-   "fait": "k = 8,95 × 10⁻⁴ L·µmol⁻¹ partout (exercice 12, cours 3b, fiche 3, série 4), donc c = 574 µmol·L⁻¹ au lieu de 571. Reporté dans les corrections papier."
+   "fait": "k = 8,95 × 10⁻⁴ L·µmol⁻¹ partout (exercice 12, cours 3b, fiche 3, série 4), donc c = 574 µmol·L⁻¹ au lieu de 571. Reporté dans les corrections papier.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP2-03",

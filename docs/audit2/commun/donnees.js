@@ -29,7 +29,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les 26 questions concernées sont mélangées : la bonne réponse n'est plus toujours en premier."
+   "fait": "Les 26 questions concernées sont mélangées : la bonne réponse n'est plus toujours en premier.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE2-02",
@@ -46,7 +48,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Bouton ± de 32 px de large et zone tactile de 46 px de haut pour « ← Liste des exercices », dans toutes les applications. Le texte ne change pas."
+   "fait": "Bouton ± de 32 px de large et zone tactile de 46 px de haut pour « ← Liste des exercices », dans toutes les applications. Le texte ne change pas.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE2-03",
@@ -63,7 +67,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Règle graduée, écran d'oscilloscope, banc optique, transformateur, multimètre et graphiques : textes d'au moins 7 px sur téléphone."
+   "fait": "Règle graduée, écran d'oscilloscope, banc optique, transformateur, multimètre et graphiques : textes d'au moins 7 px sur téléphone.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE2-04",
@@ -80,7 +86,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables ajoutées dans les six applications."
+   "fait": "Espaces insécables ajoutées dans les six applications.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE2-05",
@@ -154,7 +162,9 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "modifier",
    "commentaire": "Ajouter la règle dans un fichier .md pour que ce soit fait dans chaque nouvelle application. Vérifier les applications lunette astronomique de TSpé qui a été modifiée depuis l'audit et celle de 1ère sur les lentilles qui a été développée après l'audit.",
-   "fait": "Ni bandeau, ni sommaire, ni boutons ; figures, formules et encadrés jamais coupés, dans toutes les applications (règles dans assets/theme.css). Retouche : la règle est écrite dans CLAUDE.md et dans la charte (§4 et §10), pour toute nouvelle application. Fiches de « Lunette astronomique » et d'« Images et couleurs » imprimées en PDF et regardées : boutons vers une autre application masqués, « |γ| < 1 » jamais coupé, figures réduites pour que la fiche 1 d'« Images et couleurs » tienne sur deux pages."
+   "fait": "Ni bandeau, ni sommaire, ni boutons ; figures, formules et encadrés jamais coupés, dans toutes les applications (règles dans assets/theme.css). Retouche : la règle est écrite dans CLAUDE.md et dans la charte (§4 et §10), pour toute nouvelle application. Fiches de « Lunette astronomique » et d'« Images et couleurs » imprimées en PDF et regardées : boutons vers une autre application masqués, « |γ| < 1 » jamais coupé, figures réduites pour que la fiche 1 d'« Images et couleurs » tienne sur deux pages.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE2-09",
@@ -190,7 +200,9 @@ window.AUDIT = {
    "apres": "captures/10-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Plus aucun débordement à 360 px : les textes passent à la ligne."
+   "fait": "Plus aucun débordement à 360 px : les textes passent à la ligne.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE2-11",
@@ -207,7 +219,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« avec la même numérotation » partout où la page regroupe les exercices par thème ; « dans le même ordre » est retiré."
+   "fait": "« avec la même numérotation » partout où la page regroupe les exercices par thème ; « dans le même ordre » est retiré.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE2-12",
@@ -224,7 +238,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La case affiche la valeur de la correction, et les calculs intermédiaires ont un chiffre de plus. Contrôlé sur les cours, les séries et les feuilles d'exercices. Les corrections papier des chapitres 14 et 15 ne changent pas."
+   "fait": "La case affiche la valeur de la correction, et les calculs intermédiaires ont un chiffre de plus. Contrôlé sur les cours, les séries et les feuilles d'exercices. Les corrections papier des chapitres 14 et 15 ne changent pas.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE2-13",
@@ -241,7 +257,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Compteurs, unités et titres de tableaux en gris plus foncé, dans toutes les applications concernées."
+   "fait": "Compteurs, unités et titres de tableaux en gris plus foncé, dans toutes les applications concernées.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE2-14",
@@ -258,7 +276,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Chaque figure signalée a une description et chaque champ a un nom, y compris dans les séries."
+   "fait": "Chaque figure signalée a une description et chaque champ a un nom, y compris dans les séries.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };
