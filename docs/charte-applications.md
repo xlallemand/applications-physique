@@ -208,6 +208,7 @@ Pas de lien « Fiche récapitulative » en haut du cours (la fiche est dans le s
 - Une ancre `id="<slug>"` sur la première section de chaque partie du module, pour que le lien Fiche du sommaire ouvre la fiche à la bonne partie.
 - Bas de page : `.er-actions.som-fiche-liens` avec « Revoir le cours » et « Questions sur… ».
 - En fin de cours, un lien vers la fiche du module.
+- **Impression** (A4) : toute fiche s'imprime proprement, sans rien de plus à écrire dans la page, grâce aux règles `@media print` de `assets/theme.css` (seul fichier chargé par toutes les fiches). Ni bandeau, ni sommaire, ni boutons, ni lien vers une autre application (`.ph-lien-app`, `.som-fiche-liens`) ; une figure, une formule, un tableau ou un encadré n'est jamais coupé entre deux pages ; un titre reste avec ce qui le suit ; rien n'est caché derrière un défilement ; les aplats de couleur sont conservés. Pour en profiter, la fiche utilise les classes communes (`som-fiche`, `er-card`, `cle`, `som-formule`, `som-tab` dans `som-defile`, `som-fiche-figs`, `som-fiche-liens`). Une nouvelle application ajoute dans `<pref>.css` un bloc `@media print` seulement pour ce qui lui est propre : conteneur qui défile (`overflow: visible`), commande ou bouton à masquer, figure trop grande à réduire (une page presque vide vient souvent de là).
 
 ### Tableau de proportionnalité
 
@@ -436,6 +437,7 @@ Avec Playwright / Chromium (déjà installé, ne pas relancer `playwright instal
    Typographie : `python3 docs/outils/typo.py DOSSIER` ne signale rien, (ajouter `--egal`, aussi pour `verif-typo.js`, pour contrôler les espaces autour de `=` et `/`) et aucune espace insécable ne manque dans les textes affichés pendant les parcours (`SURVEILLANCE` de `docs/outils/verif-typo.js`, §7).
 5. Navigation : la page en cours est encadrée dans le sommaire, déplier un autre module ne change pas de page, chaque lien du sommaire mène à la bonne page, ancres de fiche, sommaire du téléphone (ouverture, fermeture, voile), bouton Reprendre, ✓ et notes (profil persistant), lien vers le portail.
 6. Tous les liens internes pointent vers des pages existantes. Les liens vers une autre application s'ouvrent dans une nouvelle fenêtre.
+   Fiches imprimées : **chaque fiche nouvelle ou modifiée** est imprimée en PDF (`page.pdf({ preferCSSPageSize: true })`) et les pages sont **regardées** : pas de bandeau ni de bouton, rien de caché ni de coupé, pas de page presque vide (§4, « Fiche récapitulative »).
 7. Tracés de vecteurs : glisser à la souris, au doigt (CDP), flèches ; valeur affichée en direct.
 8. Longueur : aucun cours ne dépasse la longueur de référence (§4, « Longueur d'un cours ») ; sinon, des sous-modules.
 9. Portail : `python3 docs/outils/index-recherche.py --verifier` dit l'index de recherche à jour (sinon relancer le script sans `--verifier`) ; sur le portail, une recherche sur le titre d'un module de l'application et la pastille Manipuler (si elle a des simulateurs, animations ou ateliers) le trouvent.
