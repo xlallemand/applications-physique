@@ -36,6 +36,7 @@
 const { exemple, hasard } = COURS;
 const { o, demo, fmt, cs, sci, fr, proche, CALC, MOLL, QRI, E, COUL, REACTIONS, equation, qr, figPile } = EP;
 const c = h => `<span class="c">${h}</span>`;
+const DE = { Cu: 'de cuivre', Zn: 'de zinc', Ag: 'd\'argent' };   // « électrode d'argent »
 const DEMI = {
   Cu: { electrode: 'Cu', sol: 'Cu<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup>', couleur: COUL.bleu, metal: COUL.cuivre },
   Zn: { electrode: 'Zn', sol: 'Zn<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup>', couleur: COUL.solution, metal: COUL.zinc },
@@ -108,7 +109,7 @@ function etape2(c_) {
       ${figPile({ g: DEMI.Cu, d: DEMI.Ag, appareil: 'A', com: 'g', R: true, anode: 'g', voir: { pol: true, e: true, I: true, ions: true, roles: true }, demiG: `Cu = Cu<sup>2+</sup> + 2 ${E}`, demiD: `Ag<sup>+</sup> + ${E} = Ag` })}`)}`);
   const C = hasard(CAS2), plus = C.moins === C.g ? C.d : C.g, nomApp = C.app === 'V' ? 'voltmètre' : 'ampèremètre';
   c_.aToi(carte, [
-    { titre: 'Lis la polarité', enonce: `<p>Pile ${C.g}-${C.d} : la borne COM du ${nomApp} est reliée à l'électrode de ${C.com === 'g' ? C.g : C.d} ; il affiche ${C.val}.</p>
+    { titre: 'Lis la polarité', enonce: `<p>Pile ${C.g}-${C.d} : la borne COM ${C.app === 'V' ? 'du voltmètre' : 'de l\'ampèremètre'} est reliée à l'électrode ${DE[C.com === 'g' ? C.g : C.d]} ; il affiche ${C.val}.</p>
         ${figPile({ g: DEMI[C.g], d: DEMI[C.d], appareil: C.app, com: C.com, R: C.app !== 'V', anode: null })}`, parties: [
       { type: 'choix', q: 'La borne − de la pile est l\'électrode :', options: [o(C.g, C.g), o(C.d, C.d)], bonne: C.moins, melanger: false,
         indice: C.app === 'V' ? 'Valeur positive : COM est relié à la borne − ; valeur négative : COM est relié à la borne +.' : 'Valeur positive : le courant sort par COM ; il entre dans la pile par sa borne −.',

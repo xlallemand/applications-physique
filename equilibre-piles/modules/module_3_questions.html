@@ -36,6 +36,7 @@ const PILES = [
   { a: 'Al', b: 'Cu', ox: `Al = Al<sup>3+</sup> + 3 ${E}`, red: `Cu<sup>2+</sup> + 2 ${E} = Cu`, eq: '2 Al + 3 Cu<sup>2+</sup> → 2 Al<sup>3+</sup> + 3 Cu', f1: 'Al + Cu<sup>2+</sup> → Al<sup>3+</sup> + Cu', f2: '3 Al + 2 Cu<sup>2+</sup> → 3 Al<sup>3+</sup> + 2 Cu' },
   { a: 'Fe', b: 'Ag', ox: `Fe = Fe<sup>2+</sup> + 2 ${E}`, red: `Ag<sup>+</sup> + ${E} = Ag`, eq: 'Fe + 2 Ag<sup>+</sup> → Fe<sup>2+</sup> + 2 Ag', f1: 'Fe + Ag<sup>+</sup> → Fe<sup>2+</sup> + Ag', f2: 'Fe<sup>2+</sup> + 2 Ag → Fe + 2 Ag<sup>+</sup>' },
 ];
+const DE = { Cu: 'de cuivre', Zn: 'de zinc', Ag: 'd\'argent' };   // « électrode d'argent »
 const DEMI = m => ({ electrode: m, sol: { Zn: 'Zn<sup>2+</sup>', Cu: 'Cu<sup>2+</sup>', Ag: 'Ag<sup>+</sup>', Al: 'Al<sup>3+</sup>', Fe: 'Fe<sup>2+</sup>', Ni: 'Ni<sup>2+</sup>' }[m],
   couleur: m === 'Cu' ? COUL.bleu : COUL.solution, metal: m === 'Cu' ? COUL.cuivre : m === 'Ag' ? COUL.argent : COUL.zinc });
 
@@ -71,7 +72,7 @@ function pont() {
 }
 function voltmetre() {
   const [g, d, com, val, moins] = hasard([['Zn', 'Cu', 'g', '+1,10 V', 'Zn'], ['Zn', 'Cu', 'd', '−1,10 V', 'Zn'], ['Cu', 'Ag', 'g', '+0,46 V', 'Cu'], ['Cu', 'Ag', 'd', '−0,46 V', 'Cu']]);
-  return { theme: 'Polarité au voltmètre', enonce: `<p>La borne COM du voltmètre est reliée à l'électrode de ${com === 'g' ? g : d} ; il affiche ${val}.</p>`,
+  return { theme: 'Polarité au voltmètre', enonce: `<p>La borne COM du voltmètre est reliée à l'électrode ${DE[com === 'g' ? g : d]} ; il affiche ${val}.</p>`,
     figure: z => { z.innerHTML = figPile({ g: DEMI(g), d: DEMI(d), appareil: 'V', com, anode: null }); },
     parties: [fq.choix('La borne − de la pile est l\'électrode de :', [o(g, g), o(d, d)], moins, { melanger: false,
       indice: 'U = V<sub>borne V</sub> − V<sub>COM</sub> : valeur positive, COM est relié à la borne − ; valeur négative, à la borne +.',
@@ -79,7 +80,7 @@ function voltmetre() {
 }
 function amperemetre() {
   const [g, d, com, val, moins] = hasard([['Cu', 'Ag', 'g', '+25 mA', 'Cu'], ['Cu', 'Ag', 'd', '−25 mA', 'Cu'], ['Zn', 'Cu', 'g', '+40 mA', 'Zn'], ['Zn', 'Cu', 'd', '−40 mA', 'Zn']]);
-  return { theme: 'Polarité à l\'ampèremètre', enonce: `<p>La borne COM de l'ampèremètre est reliée à l'électrode de ${com === 'g' ? g : d} ; il affiche ${val}.</p>`,
+  return { theme: 'Polarité à l\'ampèremètre', enonce: `<p>La borne COM de l'ampèremètre est reliée à l'électrode ${DE[com === 'g' ? g : d]} ; il affiche ${val}.</p>`,
     figure: z => { z.innerHTML = figPile({ g: DEMI(g), d: DEMI(d), appareil: 'mA', com, R: true, anode: null }); },
     parties: [fq.choix('La borne − de la pile est l\'électrode de :', [o(g, g), o(d, d)], moins, { melanger: false,
       indice: 'Valeur positive : le courant entre par mA et sort par COM. Le courant va de la borne + vers la borne − dans le circuit extérieur.',
