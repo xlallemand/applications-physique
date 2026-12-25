@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Période et fréquence d'un signal</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../lecture-graphique/modules/lgtools.css">
+<link rel="stylesheet" href="pf.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/numpad.js"></script>
+<script src="../../lecture-graphique/modules/lgtools.js"></script>
+<script src="pf.js"></script>
+<script src="motif.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span>
+    <h2 class="er-titre">Le motif élémentaire</h2>
+  </div>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Signal périodique ou non</h3>
+    <div class="cle"><p>Un signal est <b>périodique</b> s'il se répète <b>à l'identique</b> à intervalle de temps <b>régulier</b>.</p></div>
+    <div class="som-fiche-figs deux">
+      <div><div id="figPer"></div><p><b>Périodique</b> (son d'une clarinette) : le même morceau revient toutes les 2,9 ms.</p></div>
+      <div><div id="figNon"></div><p><b>Non périodique</b> (bruit d'une rue) : aucun morceau ne revient à l'identique.</p></div>
+    </div>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Le motif élémentaire</h3>
+    <div class="cle"><p>Le <b>motif élémentaire</b> est le <b>plus petit</b> morceau du signal qui se répète. Sa durée est la <b>période T</b>.</p></div>
+    <div id="figMotif" class="pf-fig-large"></div>
+    <p>Le motif peut commencer n'importe où. Sa fin est le point qui <b>correspond</b> à son début : même valeur, et le signal repart de la même façon.</p>
+  </section>
+
+  <section class="er-card">
+    <h3 class="cours-titre">Deux erreurs à éviter</h3>
+    <div class="som-fiche-figs deux">
+      <div><div id="figCourt"></div><p><b>Trop court</b> : entre deux intersections consécutives avec l'axe des abscisses, il n'y a qu'une demi-période. Le signal monte au début et descend à la fin : les deux points ne se correspondent pas.</p></div>
+      <div><div id="figLong"></div><p><b>Trop long</b> : ce morceau contient deux motifs. Sa durée est 2T, pas T.</p></div>
+    </div>
+  </section>
+
+  <div class="er-actions som-fiche-liens">
+    <a class="btn-secondary" href="module_1_manip.html">Revoir la manipulation</a>
+    <a class="btn-secondary" href="module_4_questions.html">S'entraîner</a>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Fiche récapitulative du module 1 : signaux tracés avec LG
+   (mêmes signaux que dans la manipulation)
+   ============================================================ */
+SOM.menu('fiche_1');
+const X = PF.signaux, $ = id => document.getElementById(id);
+const clarinette = { axeX: X.axe(12, 1), axeY: X.AY, signal: { forme: 'clarinette', periode: 2.9, ampl: 1.2, phase: 0.2 } };
+// sinusoïde de période 4 ms : sommets à 2, 6, 10… ms ; elle monte à 1 ms et à 5 ms, descend à 3 ms
+const sinus = { axeX: X.axe(12, 2), axeY: X.AY, signal: { forme: 'sinus', periode: 4, ampl: 1, phase: PF.phaseSommet('sinus', 4, 2) } };
+$('figPer').innerHTML = PF.figureSignal(clarinette);
+$('figNon').innerHTML = PF.figureSignal({ axeX: X.axe(10, 1), axeY: X.AY, f: X.bruit(11) });
+$('figMotif').innerHTML = PF.figureMotif(clarinette, 3, 5.9, 'T');
+$('figCourt').innerHTML = PF.figureMotif(sinus, 1, 3);
+$('figLong').innerHTML = PF.figureMotif(sinus, 1.4, 9.4);
+</script>
+</body>
+</html>

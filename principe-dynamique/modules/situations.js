@@ -6,9 +6,9 @@
 
    PFD.SITUATIONS : { id: situation }, PFD.PARCOURS : ordre de l'atelier,
    PFD.BALLON : les trois dessins de l'exemple traité, PFD.ballonHTML() : l'exemple
-   traité (diagramme objet-action au-dessus de chaque dessin).
+   traité (diagramme objet-interaction au-dessus de chaque dessin).
    Une situation :
-     { id, titre, systeme ('la brique'), sysCourt (nom dans le diagramme objet-action, facultatif),
+     { id, titre, systeme ('la brique'), sysCourt (nom dans le diagramme objet-interaction, facultatif),
        enonce, dessin (SVG, repère 360 × 240),
        points: { G: [x, y], A: […] }, nomsPts: { G: 'centre…' }, lf (longueur des flèches, facultatif),
        acteurs: [{ id, nom, pourquoi, manque, court }] (les actions à distance, puis les objets qui touchent),
@@ -152,7 +152,7 @@
     forces: [POIDS, { acteur: 'huile', type: 'contact', lib: 'poussée d\'Archimède de l\'huile', pts: ['G'], angs: [90], noms: ['Farchi'], L: 22, diagDir: 'la poussée d\'Archimède est <b>verticale, vers le haut</b>.', diagPt: 'l\'huile entoure toute la goutte : on dessine la force depuis le centre G.', indNom: `La poussée d'Archimède d'un fluide se note ${nomV('Farchi')}.` },
       { acteur: 'huile', type: 'contact', lib: 'frottement de l\'huile', pts: ['G'], angs: [90], noms: ['f'], L: 36, diagDir: 'les frottements s\'opposent au mouvement : la goutte descend, <span class="vec-nom">f</span> est <b>vertical, vers le haut</b>.', diagPt: 'l\'huile entoure toute la goutte : on dessine la force depuis le centre G.', indNom: `Les frottements se notent ${nomV('f')}.` }],
     nomsProposes: NOMS_BASE,
-    comp: { q: 'La goutte descend à vitesse constante, en ligne droite. Ces forces se compensent-elles ?', bonne: 'oui', expl: `Mouvement rectiligne uniforme : d'après le principe d'inertie, ${nomV('P')} + ${nomV('Farchi')} + ${nomV('f')} = <span class="vec-nom">0</span>. L'huile exerce une seule action, qu'on sépare en deux forces (comme dans l'exercice 19).`, indice: 'Mouvement rectiligne à vitesse constante : pense au principe d\'inertie.' } };
+    comp: { q: 'La goutte descend à vitesse constante, en ligne droite. Ces forces se compensent-elles ?', bonne: 'oui', expl: `Mouvement rectiligne uniforme : d'après le principe d'inertie, ${nomV('P')} + ${nomV('Farchi')} + ${nomV('f')} = <span class="vec-nom">0</span>. L'huile exerce une seule action, qu'on sépare en deux forces (comme dans l'exercice 19).`, indice: 'Mouvement rectiligne à vitesse constante : pense au principe d\'inertie.' } };
 
   /* ===== brique immobile sur une planche inclinée ===== */
   const G_INC = sur(0, 20);
@@ -161,7 +161,7 @@
     points: { G: G_INC, A: AI.map(v => +v.toFixed(1)) }, nomsPts: { G: 'centre de la brique', A: 'contact avec la planche' },
     acteurs: [TERRE, touche('planche', 'la planche', 'la brique'), AIR], air: NEGL(),
     forces: [POIDS, RN_INC('planche'), F_INC('planche')], speciales: SPEC_INC, nomsProposes: NOMS_BASE,
-    comp: { bonne: 'oui', expl: `La brique est immobile : la réaction de la planche ${nomV('R')} = ${nomV('RN')} + ${nomV('f')} compense le poids. Sans frottements, elle glisserait.`, indice: 'La brique reste immobile.' } };
+    comp: { bonne: 'oui', expl: `La brique est immobile : la réaction de la planche ${nomV('R')} = ${nomV('RN')} + ${nomV('f')} compense le poids. Sans frottements, elle glisserait.`, indice: 'La brique reste immobile.' } };
 
   /* ===== brique qui glisse ===== */
   const m1 = sur(-24, 58), m2 = sur(38, 58);
@@ -199,7 +199,7 @@
     forces: [POIDS, { acteur: 'fil', type: 'contact', lib: 'force exercée par le fil', pts: ['A'], angs: [T_B], noms: ['T'], L: L_T_B, diagDir: 'un fil tire <b>le long du fil, vers le point d\'attache</b>.', indNom: `La force exercée par un fil se note ${nomV('T')}.` },
       { acteur: 'baton', type: 'distance', lib: 'force exercée par le bâton', pts: ['G'], angs: [0], noms: ['Felec'], L: L_FE_B, diagDir: 'le bâton attire la boule : la force est dirigée <b>vers le bâton</b>, horizontale vers la droite.', indNom: `La force exercée par un objet électrisé se note ${nomV('Felec')}.` }],
     speciales: [{ label: 'le long du fil, vers le point d\'attache', ang: T_B }], nomsProposes: ['P', 'RN', 'f', 'T', 'Fmag', 'Felec'],
-    comp: { bonne: 'oui', expl: `La boule est immobile : ${nomV('P')} + ${nomV('T')} + ${nomV('Felec')} = <span class="vec-nom">0</span> (trois forces qui se compensent).`, indice: 'La boule reste immobile.' } };
+    comp: { bonne: 'oui', expl: `La boule est immobile : ${nomV('P')} + ${nomV('T')} + ${nomV('Felec')} = <span class="vec-nom">0</span> (trois forces qui se compensent).`, indice: 'La boule reste immobile.' } };
 
   /* ===== clou attiré par un aimant ===== */
   S.clou = { id: 'clou', titre: 'Clou attiré par un aimant', systeme: 'le clou', enonce: 'Un clou, posé sur le sol, est attiré par un aimant placé au-dessus de lui, sur la gauche ; il reste incliné, immobile.',
@@ -282,7 +282,7 @@
     acteurs: [TERRE, touche('piste', 'la piste', 'les skis'), AIR], air: NEGL('L\'énoncé le dit : on néglige tous les frottements, ceux de l\'air compris.'),
     forces: [POIDS, Object.assign(RN_INC('piste'), { noms: ['RN', 'R'], diagDir: 'sans frottement, la réaction du support est <b>perpendiculaire au support</b>.' })],
     speciales: SPEC_INC, nomsProposes: NOMS_BASE,
-    comp: { bonne: 'non', expl: `${nomV('RN')} et ${nomV('P')} n'ont pas la même direction : elles ne se compensent pas. Leur somme Σ <span class="vec-nom">F</span> = ${nomV('RN')} + ${nomV('P')} est dirigée vers le bas de la pente : le skieur accélère.`, indice: 'Regarde les directions des deux flèches.' } };
+    comp: { bonne: 'non', expl: `${nomV('RN')} et ${nomV('P')} n'ont pas la même direction : elles ne se compensent pas. Leur somme Σ <span class="vec-nom">F</span> = ${nomV('RN')} + ${nomV('P')} est dirigée vers le bas de la pente : le skieur accélère.`, indice: 'Regarde les directions des deux flèches.' } };
 
   /* ===== ballon de baudruche gonflé à l'hélium (cours : la force de l'air) ===== */
   S.helium = { id: 'helium', titre: 'Ballon d\'hélium retenu par une ficelle', systeme: 'le ballon', enonce: 'Un ballon de baudruche gonflé à l\'hélium est retenu par une ficelle attachée à un petit poids : il reste immobile.',
@@ -296,7 +296,7 @@
     forces: [Object.assign({}, POIDS, { L: 30 }), { acteur: 'ficelle', type: 'contact', lib: 'force exercée par la ficelle', pts: ['A'], angs: [270], noms: ['T'], L: 26, diagDir: 'la ficelle retient le ballon : elle tire <b>vers le bas</b>, le long de la ficelle.', indNom: `La force d'une ficelle (d'un fil) se note ${nomV('T')} (tension).` },
       { acteur: 'air', type: 'contact', lib: 'poussée d\'Archimède de l\'air', pts: ['G'], angs: [90], noms: ['Farchi'], L: 56, diagDir: 'la poussée d\'Archimède est <b>verticale, vers le haut</b>.', diagPt: 'l\'air entoure tout le ballon : on dessine sa poussée depuis le centre G.', indNom: `La poussée d'Archimède se note ${nomV('Farchi')}.` }],
     nomsProposes: ['P', 'RN', 'f', 'T', 'Farchi', 'Fair'],
-    comp: { bonne: 'oui', expl: `Le ballon est immobile : ${nomV('P')} + ${nomV('T')} + ${nomV('Farchi')} = <span class="vec-nom">0</span>. La poussée d'Archimède compense le poids et la tension de la ficelle.`, indice: 'Le ballon reste immobile.' } };
+    comp: { bonne: 'oui', expl: `Le ballon est immobile : ${nomV('P')} + ${nomV('T')} + ${nomV('Farchi')} = <span class="vec-nom">0</span>. La poussée d'Archimède compense le poids et la tension de la ficelle.`, indice: 'Le ballon reste immobile.' } };
 
   /* ===== l'exemple traité : le ballon ===== */
   const SOL_B = sol(20, 340, 170);
@@ -334,7 +334,7 @@
       forces: [P_B, { acteur: 'air', type: 'contact', pts: ['G'], angs: [225], noms: ['Fair'] }],
       texte: `Le pied et le sol ne touchent plus le ballon. Il reste le poids ${nomV('P')} et la force de l'air ${nomV('Fair')} : le ballon va vite, les frottements de l'air ne sont pas négligeables. ${nomV('Fair')} s'oppose au mouvement.` },
   ];
-  // l'exemple traité : pour chaque moment, le diagramme objet-action au-dessus du dessin
+  // l'exemple traité : pour chaque moment, le diagramme objet-interaction au-dessus du dessin
   function ballonHTML() {
     const dos = window.PFD.diagrammesDe(BALLON);
     return `<div class="pfd-ballon">${BALLON.map((b, k) => `<figure><p class="pfd-ballon-t">${b.titre}</p>${dos[k]}` +

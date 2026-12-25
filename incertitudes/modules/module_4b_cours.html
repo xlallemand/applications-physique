@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : sources d'erreur et protocole — Incertitudes de mesure</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="inc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="inc.js"></script>
+<script src="figures.js"></script>
+<script src="situations.js"></script>
+<script src="calculatrices.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · COURS</span>
+    <h2 class="er-titre">Sources d'erreur et amélioration du protocole</h2>
+    <p class="er-contexte">Pour améliorer une mesure, inutile de tout changer : il faut d'abord trouver la source d'erreur <b>qui pèse le plus</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours du module 4, seconde partie.
+   1. Comparer le poids des sources d'erreur   2. Proposer une amélioration du protocole
+   ============================================================ */
+const { exemple } = COURS;
+const { o, fr, demo, versCours, cs, proche, COMPOSEES, relatives, valeurs, incert, figSources, MOLL } = INC;
+const TI = COMPOSEES[2], R = relatives(TI, valeurs(TI), incert(TI));
+
+function etape1(c_) {
+  const carte = c_.carte('1. Quelle source pèse le plus ?');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>On calcule l'<b>incertitude relative</b> ${fr('u(x)', 'x')} de chaque grandeur mesurée. La plus grande désigne la source d'erreur qui pèse le plus.</p></div>
+      <p>On ne compare pas directement les incertitudes-types : 0,1 mL et 0,0005 ${MOLL} n'ont pas la même unité.</p>
+    </div>
+    ${exemple(`<p>Titrage : c<sub>B</sub> = 0,100 ${MOLL}, u(c<sub>B</sub>) = 0,0005 ${MOLL}</p><p>V<sub>E</sub> = 12,4 mL, u(V<sub>E</sub>) = 0,10 mL</p><p>V<sub>A</sub> = 10,0 mL, u(V<sub>A</sub>) = 0,012 mL</p>
+      ${demo([`${fr('u(c<sub>B</sub>)', 'c<sub>B</sub>')} = ${fr('0,0005', '0,100')} = 0,50 %`, `${fr('u(V<sub>E</sub>)', 'V<sub>E</sub>')} = ${fr('0,10', '12,4')} = 0,81 %`, `${fr('u(V<sub>A</sub>)', 'V<sub>A</sub>')} = ${fr('0,012', '10,0')} = 0,12 %`])}
+      ${figSources({ liste: R })}<p>Le volume à l'équivalence V<sub>E</sub> est la source d'erreur qui pèse le plus.</p>`)}`);
+  c_.aToi(carte, [{ titre: 'Célérité du son', enonce: `<p>v = ${fr('d', 'Δt')} avec d = 1,20 m, u(d) = 0,002 m et Δt = 3,50 ms, u(Δt) = 0,04 ms.</p>`, parties: [
+    versCours({ type: 'nombre', q: 'Incertitude relative sur d, en %.', label: `${fr('u(d)', 'd')} =`, valeur: 1 / 6, unite: '%', signe: false, calc: true, rel: .06, affiche: '0,17', diag: v => (proche(v, .002 / 1.2, .06) ? 'Multiplie par 100 pour l\'avoir en %.' : ''), solution: demo([`${fr('0,002', '1,20')} = 0,0017`, '= 0,17 %']) }),
+    versCours({ type: 'nombre', q: 'Incertitude relative sur Δt, en %.', label: `${fr('u(Δt)', 'Δt')} =`, valeur: 4 / 3.5, unite: '%', signe: false, calc: true, rel: .05, affiche: '1,1', diag: v => (proche(v, .04 / 3.5, .05) ? 'Multiplie par 100 pour l\'avoir en %.' : ''), solution: demo([`${fr('0,04', '3,50')} = 0,011`, '= 1,1 %']) }),
+    versCours({ type: 'choix', q: 'Quelle source d\'erreur pèse le plus ?', options: [o('t', 'la durée Δt'), o('d', 'la distance d')], bonne: 't', indices: { d: 'Compare les deux pourcentages : 1,1 % et 0,17 %.' }, solution: '<p>1,1 % > 0,17 % : la durée.</p>' }) ] }]);
+  return carte;
+}
+function etape2(c_) {
+  const carte = c_.carte('2. Améliorer le protocole');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>On agit d'abord sur la source qui pèse le plus. Trois moyens :</p>
+        <p><b class="cle-titre">Un meilleur instrument</b> : plus petite graduation ou tolérance (pipette jaugée plutôt qu'éprouvette).</p>
+        <p><b class="cle-titre">Une plus grande valeur mesurée</b> : u(x) reste la même, ${fr('u(x)', 'x')} diminue (20 oscillations plutôt qu'une).</p>
+        <p><b class="cle-titre">Plusieurs mesures</b> : la moyenne de n mesures a une incertitude-type divisée par ${INC.rac('n')}.</p></div>
+    </div>
+    ${exemple(`<p>Titrage précédent : la source principale est V<sub>E</sub> (0,81 %). On peut :</p>
+      <ul class="inc-liste"><li>verser goutte à goutte près de l'équivalence, ou utiliser une burette mieux graduée ;</li><li>diluer la solution titrante pour verser un plus grand volume V<sub>E</sub> ;</li><li>recommencer le titrage plusieurs fois et faire la moyenne.</li></ul>
+      <p>Changer la pipette de V<sub>A</sub> (0,12 %) ne servirait presque à rien.</p>`)}`);
+  c_.aToi(carte, [{ titre: 'Célérité du son, suite', enonce: '<p>La durée Δt pèse le plus (1,1 % contre 0,17 % pour la distance).</p>', parties: [
+    versCours({ type: 'grille', q: 'Ces propositions améliorent-elles nettement la mesure ?', options: [o('o', 'oui'), o('n', 'non')], lignes: [
+      { id: 1, label: 'Éloigner les deux micros', bonne: 'o', indice: 'Δt devient plus grande avec la même u(Δt) : l\'incertitude relative diminue.' },
+      { id: 2, label: 'Mesurer d avec une règle plus précise', bonne: 'n', indice: 'La distance ne pèse presque rien dans l\'incertitude.' },
+      { id: 3, label: 'Répéter la mesure de Δt et faire la moyenne', bonne: 'o', indice: 'L\'incertitude-type de la moyenne est divisée par √n.' },
+      { id: 4, label: 'Garder plus de chiffres dans le calcul de v', bonne: 'n', indice: 'Des chiffres en plus ne rendent pas la mesure plus précise.' }],
+      solution: '<p>Il faut agir sur Δt : l\'augmenter, ou répéter sa mesure.</p>' }) ] }]);
+  return carte;
+}
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Je compare les incertitudes <b>relatives</b> : la plus grande désigne la source principale.</p></div>
+    <div class="cle"><p>J'améliore cette source : meilleur instrument, plus grande valeur mesurée, ou plusieurs mesures.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions du module 4 →</a><a class="btn-secondary" style="text-decoration:none" href="fiche_4.html">Fiche récapitulative</a><a class="btn-secondary" style="text-decoration:none" href="module_5.html">Exercices</a></div>`);
+  return carte;
+}
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+INC.menu('module_4b_cours');
+</script>
+</body>
+</html>

@@ -387,6 +387,7 @@
       <div class="tc-gauche">
         <div class="tc-fig" data-r="fig">
           <div class="tc-montage" data-r="montage"></div>
+          <div class="tc-mini" data-r="mini"></div>
           <div class="tc-loupe-boite">
             <div class="tc-phase" data-r="phase" role="status"></div>
             <div class="tc-loupe" data-r="loupe" role="img" aria-label="Loupe sur la solution du bécher : ions et molécules">
@@ -424,7 +425,9 @@
       M = TITRAGE.montage(R('montage'), { style: 'realiste', appareil: 'conductimetre',
         textes: { burette: T.burette.texte, becher: T.becher.texte } });
       // unité de l'afficheur du conductimètre : la même que celle du graphique
-      M.el.querySelectorAll('text').forEach(tx => { if (tx.textContent === 'σ (mS/m)') tx.textContent = 'σ (' + T.unite.replace('·m⁻¹', '/m') + ')'; });
+      M.el.querySelectorAll('text').forEach(tx => { if (tx.textContent === 'σ (mS/m)') { tx.textContent = 'σ (' + T.unite.replace('·m⁻¹', '/m') + ')'; tx.classList.add('tc-sig-long'); } });
+      // téléphone : « σ » en gros devant la valeur (tc.css montre l'un ou l'autre)
+      M.el.querySelector('[data-r="aff"]').insertAdjacentHTML('beforebegin', '<text class="tc-sig-court" x="209" y="327">σ</text>');
       // cercle de la loupe sur la solution du bécher
       const svg = M.el.querySelector('svg');
       const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
@@ -438,6 +441,7 @@
       if (!cible) return;
       const rf = fig.getBoundingClientRect(), rc = cible.getBoundingClientRect(), rl = R('loupe').getBoundingClientRect();
       if (!rf.width || !rl.width) return;
+      if (!rc.width) { svg.innerHTML = ''; return; }      // montage remplacé par la petite courbe (téléphone)
       svg.setAttribute('viewBox', `0 0 ${rf.width} ${rf.height}`);
       const c = { x: rc.left + rc.width / 2 - rf.left, y: rc.top + rc.height / 2 - rf.top, r: rc.width / 2 };
       const l = { x: rl.left + rl.width / 2 - rf.left, y: rl.top + rl.height / 2 - rf.top, r: rl.width / 2 };
@@ -479,10 +483,27 @@
         }
       });
     }
+    /* téléphone : dès les premiers mL versés, une petite courbe σ = f(V) prend la place du montage, à côté de la loupe
+       (la grande courbe reste plus bas) ; affichage réservé au petit écran par tc.css */
+    function majMini(m) {
+      const X = v => 24 + v / T.vMax * 118, Y = s => 150 - (s - T.y.min) / (T.y.max - T.y.min) * 128;
+      const pts = m.map(([d, s]) => [X(d / 10), Y(s)]), fin = pts[pts.length - 1];
+      const val = fmt(sigma(T, S.V), T.unite === 'S·m⁻¹' ? 3 : 1);
+      R('mini').innerHTML = `<svg viewBox="0 0 150 200" role="img" aria-label="Petite courbe de la conductivité en fonction du volume versé">
+        ${S.V >= T.ve ? `<line class="tc-ve" x1="${X(T.ve)}" x2="${X(T.ve)}" y1="18" y2="150"/><text class="tc-mini-t tc-mini-ve" x="${X(T.ve)}" y="164" text-anchor="middle">V<tspan baseline-shift="sub" font-size="72%">E</tspan></text>` : ''}
+        <path class="tc-mini-axe" d="M24 156 V12 M20 150 H146"/><path class="tc-mini-fl" d="M24 5 l-4 9 h8 z M150 150 l-9 -4 v8 z"/>
+        <text class="tc-mini-t" x="8" y="14">σ</text><text class="tc-mini-t" x="150" y="164" text-anchor="end">V</text>
+        <polyline class="tc-mini-l" points="${pts.map(p => p.map(c => c.toFixed(1)).join(',')).join(' ')}"/>
+        ${pts.map((p, i) => `<circle class="tc-mini-p${i === pts.length - 1 ? ' ici' : ''}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i === pts.length - 1 ? 5 : 2.6}"/>`).join('')}
+        <text class="tc-mini-v" x="75" y="190" text-anchor="middle">σ = ${val} ${T.unite.replace('·m⁻¹', '/m')}</text></svg>`;
+      R('fig').classList.toggle('tc-verse', S.V > 0);
+      requestAnimationFrame(liens);
+    }
     function majCourbe() {
       const m = [];
       for (let v = 0; v <= S.V; v += PAS) m.push([v * 10, sigma(T, v)]);
       Cb.maj(m);
+      majMini(m);
     }
 
     /* ---------- état initial d'un titrage ---------- */
@@ -748,7 +769,9 @@
         if (montre) z.querySelector('[data-r="ret"]').innerHTML = '<div class="callout tc-retour"><b>Réponse</b> Voici la justification complète à écrire.</div>';
         else retour(z.querySelector('[data-r="ret"]'), apres ? 'apres' : true, 'Voici la justification complète à écrire.');
         majEtapes();
-        setTimeout(fin, 1800);
+        // rien si l'élève a recommencé, changé de titrage ou enlevé 2 mL entre-temps
+        const j = jeton;
+        setTimeout(() => { if (j === jeton) fin(); }, 1800);
       };
       z.querySelectorAll('.tc-choix-b').forEach(b => b.addEventListener('click', () => {
         const c = choix[b.dataset.i];

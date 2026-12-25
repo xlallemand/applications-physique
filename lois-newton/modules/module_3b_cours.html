@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 2 / 2</span>
+    <span class="er-badge">MODULE 3 · COURS 2 / 2</span>
     <h2 class="er-titre">Six façons d'utiliser le principe d'inertie</h2>
     <p class="er-contexte">Du <b>mouvement</b> on déduit la <b>résultante des forces</b>, ou de la résultante on déduit le mouvement ; et si les deux ne collent pas, le <b>référentiel n'est pas galiléen</b>.</p>
   </div>
@@ -34,7 +34,7 @@
    1. Phrases 1 à 4 (référentiel galiléen) : ballon posé, bagages sur
       le toit d'une voiture qui démarre, ballon pendant la frappe.
    2. Phrases 5 et 6 (référentiel non galiléen) : passager d'une
-      voiture qui freine brusquement, dans le référentiel de la voiture.
+      voiture qui heurte un obstacle, dans le référentiel de la voiture.
    « À toi » : choisir la phrase qui convient (LN.choixPhrase).
    ============================================================ */
 const { hasard, melanger, exemple } = COURS;
@@ -55,10 +55,10 @@ function etape1(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">On est dans un référentiel galiléen pour les points de 1 à 4.</b></p>${liste(1, 4)}</div>
     </div>
-    ${exemple(`<p><b>Ballon posé sur le sol</b>, immobile dans le référentiel terrestre supposé galiléen : il est immobile donc, d'après le principe d'inertie, ${SFX} = ${NUL} : ${nomV('P')} et ${nomV('RN')} se compensent (phrase 1).</p>
+    ${exemple(`<p><b>Ballon posé sur le sol</b>, immobile dans le référentiel terrestre supposé galiléen : il est immobile donc, d'après le principe d'inertie, ${SFX} = ${NUL} : ${nomV('P')} et ${nomV('RN')} se compensent (phrase 1).</p>
       <div class="bf-sc-cadre">${sceneRemplie(S.ballonAvant)}</div>
-      <p><b>Bagages non attachés sur le toit d'une voiture qui démarre rapidement</b> (référentiel terrestre supposé galiléen). Avant le démarrage, ils sont immobiles : ${SFX} = ${NUL} (phrase 1). Au démarrage, les forces n'ont pas le temps de changer : ${SFX} = ${NUL}, donc les bagages restent immobiles (phrase 2) : la voiture avance sous eux, ils tombent à l'arrière.</p>
-      <p><b>Ballon pendant la frappe</b> : le pied exerce une force, ${SFX} ≠ ${NUL}, donc le ballon ne reste pas immobile (phrase 4) : il se met en mouvement.</p>`)}`);
+      <p><b>Bagages non attachés sur le toit d'une voiture qui démarre rapidement</b> (référentiel terrestre supposé galiléen). Avant le démarrage, ils sont immobiles : ${SFX} = ${NUL} (phrase 1). Au démarrage, les forces n'ont pas le temps de changer : ${SFX} = ${NUL}, donc les bagages restent immobiles (phrase 2) : la voiture avance sous eux, ils tombent à l'arrière.</p>
+      <p><b>Ballon pendant la frappe</b> : le pied exerce une force, ${SFX} ≠ ${NUL}, donc le ballon ne reste pas immobile (phrase 4) : il se met en mouvement.</p>`)}`);
   const cas = melanger(CAS_GAL).slice(0, 2);
   c_.aToi(carte, cas.map((c, k) => ({ titre: `Situation ${k + 1}`, enonce: `<p>${c[0]}</p>`, parties: [choixPhrase({ bonne: c[1], solution: c[2] })] })));
   return carte;
@@ -75,9 +75,9 @@ function etape2(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle">${liste(5, 6)}</div>
     </div>
-    ${exemple(`<p><b>Système : passager assis dans une voiture qui freine brusquement.</b> On considère le mouvement dans le référentiel voiture.</p>
-      <ul class="er-liste"><li>Avant le choc : le passager est immobile, d'après le principe d'inertie ${SF} = ${NUL}.</li>
-        <li>Au moment du choc, rapide : ${SF} = ${NUL} (les forces n'ont pas eu le temps de changer) mais le passager n'est plus immobile, il est projeté vers l'avant. Donc la voiture n'est pas un référentiel galiléen (phrase 6).</li></ul>`)}`);
+    ${exemple(`<p><b>Système : passager assis dans une voiture qui heurte un obstacle (choc).</b> On considère le mouvement dans le référentiel voiture.</p>
+      <ul class="er-liste"><li>Avant le choc : le passager est immobile, d'après le principe d'inertie ${SF} = ${NUL}.</li>
+        <li>Au moment du choc, rapide : ${SF} = ${NUL} (les forces n'ont pas eu le temps de changer) mais le passager n'est plus immobile, il est projeté vers l'avant. Donc la voiture n'est pas un référentiel galiléen (phrase 6).</li></ul>`)}`);
   c_.aToi(carte, melanger(CAS_NON).slice(0, 2).map((c, k) => ({ titre: `Situation ${k + 1}`, enonce: `<p>${c[0]}</p>`, parties: [choixPhrase({ bonne: c[1], solution: c[2] })] })));
   return carte;
 }
@@ -85,7 +85,7 @@ function etape2(c_) {
 /* ---------- À retenir ---------- */
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Référentiel galiléen : <b>immobile / MRU ⟺ ${SFX} = ${NUL}</b> (phrases 1 et 2) ; <b>pas de MRU ⟺ ${SFX} ≠ ${NUL}</b> (phrases 3 et 4).</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Référentiel galiléen : <b>immobile / MRU ⟺ ${SFX} = ${NUL}</b> (phrases 1 et 2) ; <b>pas de MRU ⟺ ${SFX} ≠ ${NUL}</b> (phrases 3 et 4).</p></div>
     <div class="cle"><p>Si le mouvement et la résultante ne sont pas d'accord avec le principe d'inertie (phrases 5 et 6), le <b>référentiel n'est pas galiléen</b>.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_simulation.html">Animation : le principe d'inertie →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_3_questions.html">Questions</a>

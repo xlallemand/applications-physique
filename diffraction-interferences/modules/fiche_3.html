@@ -24,16 +24,16 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="interfrange">
     <h3 class="cours-titre">L'interfrange</h3>
-    <div class="cle"><p><b>Interfrange</b> i${' '}: distance entre deux franges brillantes (ou sombres) consécutives. On mesure n interfranges sur une longueur L${' '}: i = ${fr('L', 'n')}.</p></div>
-    <div class="cle"><p class="som-formule">i = ${fr('λD', 'a')}</p><p>à savoir utiliser${' '}; i, λ, D, a en m.</p></div>
+    <div class="cle"><p><b>Interfrange</b> i${' '}: distance entre deux franges brillantes (ou sombres) consécutives. On mesure n interfranges sur une longueur L${' '}: i = ${fr('L', 'n')}.</p></div>
+    <div class="cle"><p class="som-formule">i = ${fr('λD', 'a')}</p><p>à savoir utiliser${' '}; i, λ, D, a en m.</p></div>
     <div class="som-fiche-figs deux">${figFranges({ marque: 'ii', n: 14, env: 5 })}${figFranges({ marque: 'plusieurs' })}</div>
   </section>
 
   <section class="er-card" id="etablir">
-    <h3 class="cours-titre">Établir i = λD / a</h3>
-    <div class="cle"><p class="som-formule">δ = ${fr('a x', 'D')}</p><p>fentes d'Young (à savoir utiliser).</p></div>
-    <div class="cle"><p>Frange brillante k${' '}: δ = kλ et x = k i${' '}:</p>${demo(['kλ = ' + fr('a × k i', 'D'), '⟺ i = ' + fr('λD', 'a')])}
-      <p>Ou${' '}: première frange sombre (0,5λ = a × 0,5 i / D)${' '}; d'une brillante à la suivante (Δδ = λ quand Δx = i).</p></div>
+    <h3 class="cours-titre">Établir i = λD / a</h3>
+    <div class="cle"><p class="som-formule">δ = ${fr('a x', 'D')}</p><p>fentes d'Young (à savoir utiliser).</p></div>
+    <div class="cle"><p>Frange brillante k${' '}: δ = kλ et x = k i${' '}:</p>${demo(['kλ = ' + fr('a × k i', 'D'), '⟺ i = ' + fr('λD', 'a')])}
+      <p>Ou${' '}: première frange sombre (0,5λ = a × 0,5 i / D)${' '}; d'une brillante à la suivante (Δδ = λ quand Δx = i).</p></div>
     <div class="som-fiche-figs deux">${figCote()}${figImportant()}</div>
   </section>
 

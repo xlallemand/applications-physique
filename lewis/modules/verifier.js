@@ -156,7 +156,7 @@
       const g = groupe(choisi);
       an.forEach((b, i) => { if (i === choisi || (g === 'H' && groupe(i) === 'H')) compte[i] = { l: b.l, d: b.d, e: b.e }; });
       const regle = a.regle === 2 ? 'règle du duet' : 'règle de l\'octet';
-      const txt = `${a.el} : ${a.l} + ${a.d} = ${LW.pl(a.l + a.d, 'doublet')}, soit <b>${a.e} électrons</b> autour${a.e === a.regle ? ` : ${regle} respectée` : ` au lieu de ${a.regle} : ${regle} <b>non respectée</b>`}.${g === 'H' ? ' Les autres H, liés une fois, sont pareils.' : ''}`;
+      const txt = `${a.el} : ${a.l} + ${a.d} = ${LW.pl(a.l + a.d, 'doublet')}, soit <b>${a.e} électrons</b> autour${a.e === a.regle ? ` : ${regle} respectée` : ` au lieu de ${a.regle} : ${regle} <b>non respectée</b>`}.${g === 'H' ? ' Les autres H, liés une fois, sont pareils.' : ''}`;
       const n = restants().length;
       msg(`<b class="${vue ? '' : 'er-ok'}">${vue ? 'Réponse.' : 'Juste !'}</b> ${txt}${n ? '' : ' Tous les atomes sont comptés : conclus.'}`, vue ? 'info' : 'ok');
       choisi = null;

@@ -209,7 +209,7 @@
       if (api.fini()) return;
       const v = lire(ch.input.value);
       if (isNaN(v)) { secouer(d); api.message('Écris un nombre (avec une virgule si besoin).'); return; }
-      if (juste(v)) { ch.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (juste(v) || bienArrondi(ch.input.value, p.valeur, p, affichage(p))) { ch.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
@@ -219,11 +219,50 @@
     };
   }
 
+  /* Arrondi correct : la saisie s est la valeur attendue arrondie au même rang qu'elle, avec au moins
+     2 chiffres significatifs (3 si la question les demande), ou la réponse telle qu'on l'affiche.
+     Elle est alors juste, même si l'arrondi l'éloigne de plus de p.rel de la valeur exacte
+     (sauf calcul exact : p.rel < 1 %). */
+  function bienArrondi(s, valeur, p, affichee) {
+    if (p.tol != null || p.rel == null && affichee != null || p.rel < .01) return false;
+    const v = lire(s);
+    if (isNaN(v)) return false;
+    if (affichee != null && v === lire(affichee)) return true;
+    const t = String(s).replace(/[^\d.,]/g, '').replace(',', '.'), d = (t.split('.')[1] || '').length;
+    const chiffres = t.replace('.', '').replace(/^0+/, '').length;
+    return chiffres >= (/(3|trois) chiffres/.test(p.q || '') ? 3 : 2) && Math.abs(v - valeur) <= .5 * Math.pow(10, -d) * (1 + 1e-6);
+  }
+
+  /* Arrondi écrit dans la correction : dernier résultat (nombre qui suit = ou ≈) qui est un arrondi de la valeur,
+     avec au moins 2 chiffres, et que la question accepte ; '' si la valeur y est écrite en entier ou s'il n'y en a pas */
+  function commeCorrection(p) {
+    if (!p.valeur || p.entier || Number.isInteger(p.valeur) && Math.abs(p.valeur) < 100) return '';
+    const txt = String(p.solution || p.correction || '').replace(/<sup>/g, '^').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ');
+    const re = /[=≈:]\s*[−-]?((?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:,\d+)?)(?:\s*×\s*10\^([−-]?\d+))?(?![\d,]*\s*(?:×|\^|\/|\+|−\s))/g, v = Math.abs(p.valeur);
+    let m, r = '';
+    while ((m = re.exec(txt))) {
+      if (m[2]) {                                              // a × 10ⁿ : écrit en entier dans la case
+        const n = +m[2].replace('−', '-'), y = lire(m[1]) * Math.pow(10, n);
+        if (/^\d(,\d+)?$/.test(m[1]) && n > 0 && n < 7 && Math.abs(y - v) <= .5 * Math.pow(10, n - (m[1].split(',')[1] || '').length) * (1 + 1e-6) && Math.abs(y - v) <= tolere(p, v)) r = fmt(y);
+        continue;
+      }
+      const t = m[1].replace(/\s/g, ''), x = lire(t), d = (t.split(',')[1] || '').length;
+      if (Math.abs(x - v) < 1e-9 * v) { r = m[1]; continue; }
+      const z = d ? 0 : /0*$/.exec(t)[0].length;               // 2 900 : arrondi à la centaine
+      if (t.replace(/^[0,]+|,/g, '').length - z >= 2 && Math.abs(x - v) <= .5 * Math.pow(10, z - d) * (1 + 1e-6) && Math.abs(x - v) <= tolere(p, v)) r = m[1];
+    }
+    return r && (p.valeur < 0 ? '−' : '') + r;
+  }
+  // plus grand écart accepté par la question
+  const tolere = (p, v) => (p.tol != null ? p.tol : v * (p.rel == null ? .005 : p.rel)) + 1e-12;
+
   // Réponse affichée dans le champ (« Afficher la réponse ») : arrondie comme la réponse attendue
   function affichage(p) {
     if (p.affiche) return p.affiche;
     if (p.cs) return cs(p.valeur, p.cs);
     if (p.dec != null) return fmt(p.valeur, p.dec);
+    const arrondi = commeCorrection(p);                        // sinon : arrondie comme dans la correction
+    if (arrondi) return arrondi;
     if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
     return fmt(p.valeur);
   }
@@ -274,7 +313,7 @@
         api.message((r.err === 'mantisse' ? 'Écris le nombre devant la puissance de 10.' : 'Écris l\'exposant de la puissance de 10 (un nombre entier, avec le bouton ± s\'il est négatif).') + calc);
         return;
       }
-      if (proche(r.v, p.valeur, p.rel == null ? .03 : p.rel)) { s.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (proche(r.v, p.valeur, p.rel == null ? .03 : p.rel) || bienArrondi(s.a.input.value, p.valeur / Math.pow(10, lire(s.n.input.value)), p)) { s.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(r.v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
@@ -318,7 +357,7 @@
         if (x.col.trouver === 'c') {
           const r = x.saisie.valeur();
           if (r.err) { vide = true; return; }
-          v = r.v; ok = proche(v, x.col.c, .03);
+          v = r.v; ok = proche(v, x.col.c, .03) || bienArrondi(x.saisie.a.input.value, x.col.c / Math.pow(10, lire(x.saisie.n.input.value)), {});
           if (!ok) faux.push({ k, d: diagC(v, x.col.c, x.col.ph) });
         } else {
           v = lire(x.saisie.input.value);
@@ -406,6 +445,7 @@
       if (window.EQ) window.EQ.finir(d);
       bRep.onclick = () => { if (finie) return; ctx.montrer(); etat.vue = true; terminer(true); };
       function terminer(vue, silencieux) {
+        if (finie) return;                 // une partie ne compte qu'une fois
         finie = true;
         aide.remove();
         etat.details.push({ vue, erreurs: erreursIci });
@@ -417,6 +457,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -432,7 +473,19 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne), sol = p.solution || p.correction;
+        d.appendChild(el('div', 'ph-partie', `${p.q ? `<p class="ph-partie-q">${p.q}</p>` : ''}<div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${sol || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.TAB.tout) inst.deplier();
   }
 
@@ -454,7 +507,7 @@
       app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(opts.questions); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (window.DragDrop) window.DragDrop.cleanupGhosts();

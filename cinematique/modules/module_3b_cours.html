@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : dériver en physique (cours) — Cinématique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="cin.css">
+<script src="../../assets/calcul-lignes.js"></script>
+<script src="vecteurs.js"></script>
+<script src="cin.js"></script>
+<script src="figures.js"></script>
+<style>
+  .cin-tab td.encours { box-shadow: inset 0 0 0 2px var(--accent); background: var(--cle-bg); font-weight: 800; }
+  .ph-choix .fr { font-size: 1em; }
+</style>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 2/2</span>
+    <h2 class="er-titre">Dériver en physique</h2>
+    <p class="er-contexte">Tu connais la notation d/dt et son sens. Il reste à calculer : retrouve le tableau des dérivées, applique-le aux fonctions du temps, puis aux vecteurs.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes : notion, exemple, puis exemples semblables
+   faits par l'élève (« À toi »).
+   ============================================================ */
+const { nomHTML: N, colHTML: col } = VEC;
+const { fmt } = CIN;
+const M = CIN.MOINS;
+const o = (id, label) => ({ id, label });
+// fraction d/dt : fr('df', 'dt')
+const fr = (h, b) => `<span class="fr"><span>${h}</span><span>${b}</span></span>`;
+const d = (f, v) => fr('d' + f, 'd' + (v || 't'));
+const choix = (q, options, bonne, opts) => ({ parties: [Object.assign({ type: 'choix', q, options, bonne }, opts)] });
+// polynôme a t² + b t + c écrit proprement
+function poly(c, v) {
+  v = v || 't';
+  const t = [[c[0], `${v}²`], [c[1], v], [c[2], '']].filter(x => x[0]);
+  if (!t.length) return '0';
+  return t.map(([k, p], i) => {
+    const s = k < 0 ? (i ? ` ${M} ` : M) : (i ? ' + ' : '');
+    const a = Math.abs(k);
+    return s + (a === 1 && p ? '' : fmt(a)) + p;
+  }).join('');
+}
+// dérivée d'un polynôme de degré 2 au plus : coefficients [2a, b]
+const derive = c => [2 * c[0], c[1]];
+// partie « expression à trous » pour une dérivée
+function gabaritDerivee(nomF, c, opts) {
+  opts = opts || {};
+  const v = opts.v || 't', dv = derive(c);
+  const morceaux = c[0] ? [{ v: dv[0], aria: `coefficient de ${v}` }, ` ${v} + `, { v: dv[1], aria: 'terme constant' }] : [{ v: dv[1], aria: 'valeur de la dérivée' }];
+  return Object.assign({ type: 'gabarit', label: `${d(nomF, v)} =`, morceaux,
+    diag: vals => {
+      if (c[0] && vals[0] === c[0] && dv[0] !== c[0]) return `La dérivée de ${fmt(c[0])}${v}² est ${fmt(2 * c[0])}${v} : n'oublie pas de multiplier par 2.`;
+      if (c[0] && vals[1] === c[2] && c[2] !== dv[1]) return 'Le terme constant de la fonction disparaît : la dérivée d\'une constante est 0.';
+      if (!c[0] && vals[0] === c[2] && c[2]) return 'La dérivée d\'une constante est 0 : seul le terme en t compte.';
+      return null;
+    },
+    indice: 'Dérive terme à terme : at² → 2at ; at → a ; constante → 0.',
+    solution: `${d(nomF, v)} = ${poly([0, dv[0], dv[1]], v)}` }, opts);
+}
+
+new CIN.Cours(document.getElementById('etapes'), [
+
+  // ---------- 1. Tableau des dérivées ----------
+  (cours) => {
+    const c = cours.carte('1. Le tableau des dérivées (rappel de mathématiques)');
+    const LIGNES = [
+      { f: 'cste (constante)', d: '0', opts: ['0', '1', 'cste', 'x'] },
+      { f: 'ax', d: 'a', opts: ['a', 'ax', 'x', '0'] },
+      { f: 'ax²', d: '2ax', opts: ['2ax', 'ax', '2a', 'a x²/2'] },
+      { f: fr('1', 'x'), d: `${M}${fr('1', 'x²')}`, opts: [`${M}${fr('1', 'x²')}`, fr('1', 'x²'), '1', `${M}${fr('1', 'x')}`] },
+      { f: fr('u', 'v'), d: fr("u'v − uv'", 'v²'), opts: [fr("u'v − uv'", 'v²'), fr("u'", "v'"), fr("u'v + uv'", 'v²'), fr("uv' − u'v", 'v²')] },
+      { f: 'x<sup>n</sup>', d: 'n x<sup>n − 1</sup>', opts: ['n x<sup>n − 1</sup>', 'x<sup>n − 1</sup>', 'n x<sup>n</sup>', 'n x<sup>n + 1</sup>'] },
+    ];
+    // tableau rempli jusqu'à la ligne k (sansReponses : quand tout le cours est affiché d'un coup,
+    // les lignes précédentes ne donnent pas les réponses)
+    const table = (k, sansReponses) => `<div class="cin-defile"><table class="cin-tab"><tr><th>f(x)</th><th>f'(x)</th></tr>
+      ${LIGNES.map((l, i) => { const ok = i < k && !sansReponses; return `<tr><td>${l.f}</td><td class="${ok ? 'trouve' : i === k ? 'encours' : 'vide'}">${ok ? l.d : i === k ? '?' : ''}</td></tr>`; }).join('')}</table></div>`;
+    cours.ajouter(c, `<div class="cours-bloc"><p>Tu connais ces dérivées depuis la première. Retrouve-les toi-même, ligne par ligne.</p></div>`);
+    CIN.aToi(c, LIGNES.map((l, k) => ({ figure: z => { z.innerHTML = table(k, CIN.tout); }, parties: [{ type: 'choix', q: `Dérivée de f(x) = ${l.f} :`, options: l.opts.map((x, i) => o(i ? 'f' + i : 'ok', x)), bonne: 'ok',
+      indice: k === 2 ? 'x² se dérive en 2x.' : k === 5 ? 'x³ se dérive en 3x².' : k === 3 ? 'La fonction inverse décroît : sa dérivée est négative.' : k === 4 ? 'Dérivée d\'un quotient : « u prime v moins u v prime, sur v au carré ».' : 'Pense au coefficient directeur de la droite.',
+      solution: `(${l.f})' = ${l.d}` }] })), () => {
+      cours.ajouter(c, `<div class="cle" style="margin-top:14px"><p><b class="cle-titre">Le tableau complet.</b></p>${table(6)}
+          <p>Dans ce chapitre, on n'utilisera que les <b>trois premières lignes</b> : constante, ax et ax². On utilise aussi : <b>la dérivée d'une somme est la somme des dérivées</b>.</p></div>
+        <div class="cle"><p><b class="cle-titre">Les dérivées à connaître, en notation mathématique et en notation physique</b> (x devient t, ' devient ${fr('d', 'dt')}) :</p>
+          <div class="cin-defile"><table class="cin-tab">
+            <tr><th colspan="2">Mathématiques</th><th colspan="2">Physique</th></tr>
+            <tr><th>f(x)</th><th>f'(x)</th><th>f(t)</th><th>${d('f')}</th></tr>
+            <tr><td>cste</td><td>0</td><td>cste</td><td>0</td></tr>
+            <tr><td>ax</td><td>a</td><td>at</td><td>a</td></tr>
+            <tr><td>ax²</td><td>2ax</td><td>at²</td><td>2at</td></tr>
+            <tr><td>ax² + bx + c</td><td>2ax + b</td><td>at² + bt + c</td><td>2at + b</td></tr>
+          </table></div></div>`);
+      cours.continuer(c);
+    }, 'À toi : retrouve les dérivées');
+    return c;
+  },
+
+  // ---------- 2. Exemples ----------
+  (cours) => {
+    const c = cours.carte('2. Dériver en physique : exemples');
+    cours.ajouter(c, `<div class="cours-bloc"><p>On dérive terme à terme, avec le tableau. Le nom de la fonction (f, g, x, v<sub>x</sub>…) ne change rien au calcul : il change seulement l'écriture de la dérivée.</p></div>
+      <div class="cours-exemple">
+        <p class="cours-exemple-t">Exemples du cours</p>
+        <p class="ph-calc">f(x) = 3x² + 2 : la dérivée par rapport à x est ${d('f', 'x')} = <span class="c">6x</span><br>
+          f(t) = 3t² + 2 : la dérivée par rapport à t est ${d('f')} = <span class="c">6t</span></p>
+        <p>C'est le même calcul : seul le nom de la variable a changé.</p>
+      </div>
+      <p class="er-petit" style="margin-top:10px">Pour répondre, complète les cases (au besoin avec le bouton ± pour un nombre négatif).</p>`);
+    const item = (enonce, nomF, coefs) => ({ parties: [Object.assign(gabaritDerivee(nomF, coefs), { q: enonce })] });
+    CIN.aToi(c, [
+      item(`f(t) = ${poly([1, 5, -3])}. Calcule sa dérivée.`, 'f', [1, 5, -3]),
+      item(`g(t) = ${poly([1, 5, -3])}. Calcule sa dérivée.`, 'g', [1, 5, -3]),
+      item(`x(t) = ${poly([1, 5, -3])}. Calcule sa dérivée.`, 'x', [1, 5, -3]),
+      item('Calcule la dérivée de 8t² par rapport à t.', '', [8, 0, 0]),
+      item(`y(t) = ${poly([0, 8, 8])}. Calcule sa dérivée.`, 'y', [0, 8, 8]),
+      item(`v<sub>x</sub>(t) = ${poly([0, 8, 8])}. Calcule sa dérivée.`, 'v<sub>x</sub>', [0, 8, 8]),
+      item(`z(t) = ${poly([-5, 4, 6])}. Calcule sa dérivée.`, 'z', [-5, 4, 6]),
+    ], () => cours.continuer(c));
+    return c;
+  },
+
+  // ---------- 3. On peut dériver n'importe quoi ----------
+  (cours) => {
+    const c = cours.carte('3. On peut dériver n\'importe quoi');
+    cours.ajouter(c, `<div class="cours-bloc">
+        <p>On dérive de la même façon un nombre, une fonction ou un <b>vecteur</b>.</p>
+        <div class="cle"><p><b class="cle-titre">Dériver un vecteur.</b> On dérive chaque coordonnée. Les vecteurs unitaires ${N('i')}, ${N('j')}, ${N('k')} sont constants : ils se comportent comme un coefficient constant.</p>
+          <p class="ph-formule">${N('OM')}(t) = x(t)${N('i')} + y(t)${N('j')} &nbsp;⇒&nbsp; ${d(N('OM'))} = ${d('x')}${N('i')} + ${d('y')}${N('j')}</p></div>
+      </div>
+      <div class="cours-exemple">
+        <p class="cours-exemple-t">Exemples</p>
+        <p class="ph-calc">Un nombre : la dérivée de 7 est <span class="c">0</span><br>
+          Une fonction : la dérivée de 9t² est <span class="c">18t</span><br>
+          Un vecteur : la dérivée de 9t²${N('i')} (avec ${N('i')} constant) est <span class="c">18t${N('i')}</span><br>
+          ${N('OM')}(t) = 4t²${N('i')} + 3t${N('j')} &nbsp;⇒&nbsp; ${d(N('OM'))} = <span class="c">8t${N('i')} + 3${N('j')}</span></p>
+      </div>`);
+    const I = N('i'), J = N('j');
+    CIN.aToi(c, [
+      { parties: [{ type: 'gabarit', q: `Dérive 5t²${I} par rapport à t (${I} est constant).`, label: `${fr('d', 'dt')}(5t²${I}) =`, morceaux: [{ v: 10 }, ` t${I}`], indice: 'Dérive 5t², et garde i⃗.', solution: `${fr('d', 'dt')}(5t²${I}) = 10t${I}`,
+        diag: v => (v[0] === 5 ? 'La dérivée de 5t² est 2 × 5t = 10t.' : null) }] },
+      { parties: [{ type: 'gabarit', q: `${N('v')}(t) = 2t${I} + 7${J}. Calcule ${d(N('v'))}.`, label: `${d(N('v'))} =`, morceaux: [{ v: 2 }, ` ${I} + `, { v: 0 }, ` ${J}`], indice: 'Dérive chaque coordonnée : 2t → 2 et 7 → 0.', solution: `${d(N('v'))} = 2${I} + 0${J} = 2${I}`,
+        diag: v => (v[1] === 7 ? 'La dérivée de la constante 7 est 0.' : null) }] },
+      { parties: [{ type: 'gabarit', q: `${N('OM')}(t) = (t² + 1)${I} + 4t${J}. Calcule ${d(N('OM'))}.`, label: `${d(N('OM'))} =`, morceaux: ['(', { v: 2 }, ' t + ', { v: 0 }, `) ${I} + `, { v: 4 }, ` ${J}`],
+        indice: 'Dérive x(t) = t² + 1, puis y(t) = 4t.', solution: `${d(N('OM'))} = 2t${I} + 4${J}` }] },
+      { parties: [{ type: 'choix', q: `Que vaut la dérivée du vecteur constant ${N('u')} = 5${I} ${M} 2${J} ?`, options: [o('ok', `${N('0')} (le vecteur nul)`), o('a', `5${I} ${M} 2${J}`), o('b', `5${I}`), o('c', '0 (le nombre)')], bonne: 'ok',
+        indice: 'Les coordonnées 5 et −2 sont des constantes.', solution: `Chaque coordonnée a une dérivée nulle : la dérivée est le vecteur nul ${N('0')}.` }] },
+    ], () => cours.continuer(c, 'Ce qu\'il faut retenir →'));
+    return c;
+  },
+
+  // ---------- À retenir ----------
+  (cours) => {
+    const c = cours.carte('À retenir');
+    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Dérivées à connaître.</b> cste → 0 ; at → a ; at² → 2at ; somme → somme des dérivées. Un vecteur se dérive coordonnée par coordonnée.</p></div>
+      <div class="cin-attention"><p><b class="cle-titre">Pas de division !</b> Pour calculer ${d('f')}, on dérive f. L'écriture en fraction sert seulement au sens physique et aux unités.</p></div>
+      <div class="er-actions">
+        <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur la dérivation →</a>
+        <a class="btn-secondary" style="text-decoration:none" href="module_4a_cours.html">Module 4 : le vecteur position</a>
+        <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html">Fiche récapitulative</a>
+      </div>`);
+    return c;
+  },
+]);
+
+CIN.menu('module_3b_cours');
+</script>
+</body>
+</html>

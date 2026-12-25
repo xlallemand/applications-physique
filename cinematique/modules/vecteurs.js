@@ -397,7 +397,7 @@
     const [p, s] = String(v.nom).split('_');
     // nombre à « dec » décimales, écrit à la française
     const txt = val.toFixed(dec).replace('.', ',');
-    this.valeurEl.innerHTML = `Valeur représentée : <b>${p}${s ? `<sub>${s}</sub>` : ''} = ${txt}${v.valeur.unite ? ' ' + v.valeur.unite : ''}</b>`;
+    this.valeurEl.innerHTML = `Valeur représentée : <b>${p}${s ? `<sub>${s}</sub>` : ''} = ${txt}${v.valeur.unite ? ' ' + v.valeur.unite : ''}</b>`;
   };
 
   Repere.prototype.dire = function (h) { if (this.astuce) this.astuce.innerHTML = h || ''; };

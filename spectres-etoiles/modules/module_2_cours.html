@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : cours, température d'un corps chauffé — Spectres et étoiles</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sp.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sp.js"></script>
+<script src="exo.js"></script>
+<script src="banque.js"></script>
+<script src="lecon.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page sp-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS</span>
+    <h2 class="er-titre">Température d'un corps chauffé</h2>
+    <p class="er-contexte">La lumière d'un corps chauffé renseigne sur sa <b>température</b>, même quand il est trop loin pour y placer un thermomètre. C'est ainsi qu'on connaît la température de surface des étoiles.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
+   1. Le spectre s'enrichit vers le violet quand la température augmente ;
+   2. couleur et température d'une étoile ;
+   3. lire une température sur le profil d'intensité, sans calcul.
+   ============================================================ */
+const { exemple } = COURS;
+const Q = BANQUE.Q;
+const VIOLET = 'Regarde le côté violet et bleu : plus le corps est chaud, plus ces couleurs sont intenses.';
+
+/* ---------- 1. Le spectre d'un corps chauffé ---------- */
+function etape1(c) {
+  const carte = c.carte('1. Le spectre change avec la température');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Un corps chauffé émet un spectre <b>continu</b>. Voici ce spectre pour quatre températures :</p>
+      <div data-lec="temperatures"></div>
+      <div class="cle"><p><b class="cle-titre">Règle.</b> Plus un corps est <b>chaud</b>, plus son spectre <b>s'enrichit vers le violet</b>.</p></div>
+      <p>Un corps peu chaud n'émet presque que du rouge. Quand on le chauffe, l'orange, le jaune, le vert, puis le bleu et le violet apparaissent.</p>
+    </div>
+    ${exemple(`<p>On augmente l'intensité du courant dans le filament d'une lampe.</p><p>Le filament chauffe : il est d'abord rouge sombre, puis orange, puis jaune.</p><p>Son spectre s'enrichit vers le violet.</p>`)}`);
+  LEC.figures(carte);
+  c.aToi(carte, [
+    { titre: 'Le plus chaud', parties: [EX.partie(Q.qPlusChaud(1800, 5000, 'Le plus chaud', 'Quel spectre est celui du corps le plus chaud ?', 'Spectre'), VIOLET)] },
+    { titre: 'Trois spectres à classer', parties: [EX.partie(Q.qOrdre([1300, 3000, 7500], '', 'Spectre'), VIOLET)] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. La couleur des étoiles ---------- */
+function etape2(c) {
+  const carte = c.carte('2. La couleur d\'une étoile');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>La couleur d'une étoile dépend de sa température de surface.</p>
+      <div data-lec="couleurs"></div>
+      <div class="cle"><p><b class="cle-titre">À retenir.</b> De la moins chaude à la plus chaude : <b>rouge → orange → jaune → blanche → bleue</b>.</p></div>
+      <p>Attention : pour une étoile, le bleu est la couleur du <b>chaud</b>, pas celle du froid comme sur un robinet.</p>
+    </div>
+    ${exemple(`<p>Bételgeuse est une étoile rouge : sa surface est à environ 3 300 °C.</p><p>Rigel est une étoile bleue : sa surface est à environ 11 800 °C.</p><p>Le Soleil, à environ 5 500 °C, est une étoile blanche.</p>`)}`);
+  LEC.figures(carte);
+  const C = id => BANQUE.COULEURS.find(x => x.id === id);
+  const trois = ['bleue', 'rouge', 'jaune'];
+  c.aToi(carte, [
+    { titre: 'Trois étoiles à classer', parties: [EX.partie({ type: 'ordre', consigne: 'Touche les étoiles dans l\'ordre des températures de surface <b>croissantes</b>.',
+      items: trois.map(id => ({ id, label: C(id).label, etoile: C(id).T })), ordre: ['rouge', 'jaune', 'bleue'],
+      explication: 'De la moins chaude à la plus chaude : étoile rouge, étoile jaune, étoile bleue.' }, 'Une étoile rouge est peu chaude, une étoile bleue est très chaude.')] },
+    { titre: 'Du spectre à la couleur', parties: [EX.partie({ type: 'choix', consigne: 'Voici le fond continu du spectre d\'une étoile. Quelle est sa couleur ?',
+      spectres: [{ nom: '', o: BANQUE.S.emc(C('rouge').T) }], options: ['jaune', 'bleue', 'rouge'].map(id => ({ id, label: C(id).label, etoile: C(id).T })), bonne: 'rouge',
+      explication: 'Le spectre est surtout rouge : le bleu et le violet sont très faibles. C\'est une étoile peu chaude, donc rouge.' },
+    { bleue: 'Une étoile bleue a un spectre riche en bleu et en violet.', jaune: 'Pour une étoile jaune, le vert et le bleu sont bien visibles.' })] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Lire une température ---------- */
+function etape3(c) {
+  const carte = c.carte('3. Lire une température sur le profil d\'intensité');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Le <b>profil d'intensité</b> donne l'intensité de la lumière pour chaque longueur d'onde. Plus le corps est chaud, plus le <b>sommet</b> de la courbe est à gauche, du côté du violet.</p>
+      <div class="cle"><p><b class="cle-titre">Méthode.</b></p><ol class="er-liste"><li>Repère le sommet de la courbe.</li><li>Descends verticalement jusqu'à l'échelle des températures.</li><li>Lis la température.</li></ol></div>
+    </div>
+    ${exemple('<div data-lec="profil"></div><p>Le sommet est au-dessus de 4 000 sur l\'échelle : la surface de l\'étoile est à environ <b>4 000 °C</b>.</p>')}`);
+  LEC.figures(carte);
+  c.aToi(carte, [
+    { titre: 'Une lecture', parties: [EX.partie(Q.qProfil(3000, ''))] },
+    { titre: 'En comparant deux spectres', parties: [EX.partie(Q.qComparateur(5500, ''))] },
+  ]);
+  return carte;
+}
+
+/* ---------- À retenir ---------- */
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p>Plus un corps est chaud, plus son spectre continu s'enrichit vers le <b>violet</b>.</p></div>
+    <div class="cle"><p>De la moins chaude à la plus chaude : étoile <b>rouge → orange → jaune → blanche → bleue</b>.</p></div>
+    <div class="cle"><p>Sur un profil d'intensité, plus le corps est chaud, plus le <b>sommet</b> est à gauche ; on lit la température à la verticale du sommet.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2.html">Questions →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_3_cours.html">Cours suivant : composition</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+EX.menu('module_2_cours');
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+</script>
+</body>
+</html>

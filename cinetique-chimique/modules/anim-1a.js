@@ -118,7 +118,7 @@
         ${txt(120, 244, 'vue de dessus', { t: 12, g: 700, c: ENCRE2, a: 'middle' })}
       </svg>`;
       div.innerHTML = `<div class="cch-anim-duo">${cote}${dessus}</div>
-        <p class="cch-anim-chrono" aria-live="off">t = 0 s</p>
+        <p class="cch-anim-chrono" aria-live="off">t = 0 s</p>
         <p class="cch-anim-msg" aria-live="polite"></p>
         <div class="er-actions cch-anim-act"><button type="button" class="btn-primary">Verser l'acide</button></div>`;
       const troubles = div.querySelectorAll('.cch-anim-trouble'), filet = div.querySelector('.cch-anim-filet');

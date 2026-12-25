@@ -26,23 +26,23 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="frenet">
     <h3 class="cours-titre">Repère de Frenet</h3>
     <div class="cle"><p>Repère mobile lié au point M : ${UT} tangent, dans le sens du mouvement ; ${UN} normal, vers le centre du cercle.</p>
-      <p class="som-formule">${V('v')} = v ${UT} &nbsp;et&nbsp; ${V('a')} = ${fr('dv', 'dt')} ${UT} + ${fr('v<sup>2</sup>', 'r')} ${UN}</p>
-      <p>Mouvement circulaire uniforme : ${fr('dv', 'dt')} = 0, <span class="sp-nobr">${V('a')} = ${fr('v<sup>2</sup>', 'r')} ${UN}</span>, accélération centripète.</p></div>
+      <p class="som-formule">${V('v')} = v ${UT} &nbsp;et&nbsp; ${V('a')} = ${fr('dv', 'dt')} ${UT} + ${fr('v<sup>2</sup>', 'r')} ${UN}</p>
+      <p>Mouvement circulaire uniforme : ${fr('dv', 'dt')} = 0, <span class="sp-nobr">${V('a')} = ${fr('v<sup>2</sup>', 'r')} ${UN}</span>, accélération centripète.</p></div>
     <div class="som-fiche-figs">${figFrenet({ uniforme: true })}</div>
   </section>
 
   <section class="er-card" id="gravitation">
     <h3 class="cours-titre">Gravitation universelle</h3>
-    <div class="cle"><p class="som-formule">${V('F', 'A/B')} = ${fr('G m<sub>A</sub> m<sub>B</sub>', 'd<sup>2</sup>')} ${V('u', 'BA')}</p>
-      <p>Force attractive ; d distance entre les centres (en m), G = 6,67 × 10<sup>−11</sup> N·m<sup>2</sup>·kg<sup>−2</sup>.</p>
-      <p>Sur un satellite de masse m : <span class="sp-nobr">${V('F')} = ${fr('G M m', 'r<sup>2</sup>')} ${UN}</span> avec <b>r = R + h</b> (en m).</p></div>
+    <div class="cle"><p class="som-formule">${V('F', 'A/B')} = ${fr('G m<sub>A</sub> m<sub>B</sub>', 'd<sup>2</sup>')} ${V('u', 'BA')}</p>
+      <p>Force attractive ; d distance entre les centres (en m), G = 6,67 × 10<sup>−11</sup> N·m<sup>2</sup>·kg<sup>−2</sup>.</p>
+      <p>Sur un satellite de masse m : <span class="sp-nobr">${V('F')} = ${fr('G M m', 'r<sup>2</sup>')} ${UN}</span> avec <b>r = R + h</b> (en m).</p></div>
     <div class="som-fiche-figs deux">${figGravitation()}${figSatellite({})}</div>
   </section>
 
   <section class="er-card" id="uniforme">
     <h3 class="cours-titre">Un mouvement circulaire uniforme</h3>
     <div class="cle"><p>${newton('le satellite')}</p>
-      ${demo([`m ${V('a')} = ${V('F')}`, `⟺ ${V('a')} = ${fr('G M', 'r<sup>2</sup>')} ${UN}`, `> par identification avec ${V('a')} = ${fr('dv', 'dt')} ${UT} + ${fr('v<sup>2</sup>', 'r')} ${UN} :`, `${fr('dv', 'dt')} = 0 : mouvement uniforme`, `${fr('v<sup>2</sup>', 'r')} = ${fr('G M', 'r<sup>2</sup>')}`])}
+      ${demo([`m ${V('a')} = ${V('F')}`, `⟺ ${V('a')} = ${fr('G M', 'r<sup>2</sup>')} ${UN}`, `> par identification avec ${V('a')} = ${fr('dv', 'dt')} ${UT} + ${fr('v<sup>2</sup>', 'r')} ${UN} :`, `${fr('dv', 'dt')} = 0 : mouvement uniforme`, `${fr('v<sup>2</sup>', 'r')} = ${fr('G M', 'r<sup>2</sup>')}`])}
       <p>L'accélération ne dépend pas de la masse du satellite.</p></div>
   </section>
 
@@ -50,11 +50,11 @@ document.getElementById('fiche').innerHTML = `
     <h3 class="cours-titre">Vitesse, période, masse de l'astre</h3>
     <div class="cle"><p><b>Pas à apprendre : à savoir retrouver.</b></p>
       <p>Vitesse, à partir de la seconde loi de Newton selon ${UN} :</p>
-      ${demo([fr('v<sup>2</sup>', 'r') + ' = ' + fr('G M', 'r<sup>2</sup>'), '⟺ v<sup>2</sup> = ' + fr('G M', 'r'), '⟺ v = ' + rac(fr('G M', 'r'))])}
-      <p>Période, à partir de v = ${fr('2π r', 'T')} (un tour en T) :</p>
-      ${demo(['T = ' + fr('2π r', 'v'), '= 2π r × ' + rac(fr('r', 'G M')), '= 2π ' + rac(fr('r<sup>3</sup>', 'G M'))])}
+      ${demo([fr('v<sup>2</sup>', 'r') + ' = ' + fr('G M', 'r<sup>2</sup>'), '⟺ v<sup>2</sup> = ' + fr('G M', 'r'), '⟺ v = ' + rac(fr('G M', 'r'))])}
+      <p>Période, à partir de v = ${fr('2π r', 'T')} (un tour en T) :</p>
+      ${demo(['T = ' + fr('2π r', 'v'), '= 2π r × ' + rac(fr('r', 'G M')), '= 2π ' + rac(fr('r<sup>3</sup>', 'G M'))])}
       <p>Masse de l'astre, en élevant T au carré :</p>
-      ${demo(['T<sup>2</sup> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M'), '⟺ M = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>')])}
+      ${demo(['T<sup>2</sup> = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G M'), '⟺ M = ' + fr('4π<sup>2</sup> r<sup>3</sup>', 'G T<sup>2</sup>')])}
       <p>Unités SI : r en m, T en s, M en kg. v et T ne dépendent pas de la masse du satellite ; plus r est grand, plus v est petite et T grande.</p></div>
   </section>
 

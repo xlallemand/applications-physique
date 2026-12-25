@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : construire l'image d'un objet — Images et couleurs</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="ic.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="ic.js"></script>
+<script src="../../lunette-astronomique/modules/construction.js"></script>
+<script src="../../lunette-astronomique/modules/figures.js"></script>
+<script src="../../lunette-astronomique/modules/algebrique.js"></script>
+<script src="construction-image.js"></script>
+<script src="relations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS</span>
+    <h2 class="er-titre">Construire l'image d'un objet</h2>
+    <p class="er-contexte">Une lentille convergente donne d'un objet AB une image A′B′. On la trouve en traçant <b>deux rayons</b> bien choisis, issus de B.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1 : construire l'image d'un objet avec une lentille convergente.
+   1. Foyers et trois rayons particuliers
+   2. Image réelle, construite pas à pas
+   3. Image virtuelle : la loupe ; l'image selon la place de l'objet
+   (figures et constructions : construction-image.js)
+   ============================================================ */
+const { exemple } = COURS;
+const { o, versCours, tirerSit, sitAlg, hasard } = LA;
+const R = IC.RAYONS;
+
+/* ---------- 1. Trois rayons ---------- */
+function etape1(c) {
+  const carte = c.carte('1. Trois rayons particuliers');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Une lentille convergente a trois points à connaître, tous sur l'<b>axe optique</b> :</p>
+      <ul class="er-liste"><li><b>O</b>, le centre optique, au milieu de la lentille ;</li>
+        <li><b>F</b>, le foyer objet, avant la lentille ;</li>
+        <li><b>F′</b>, le foyer image, après la lentille.</li></ul>
+      <p>F et F′ sont à la même distance de O : la <b>distance focale f′</b>. La lumière va de gauche à droite.</p>
+      <div class="cle"><p><b class="cle-titre">Trois rayons issus de B.</b></p>
+        <ul class="er-liste"><li>Il passe par <b>O</b> : il n'est <b>pas dévié</b>.</li>
+          <li>Il est <b>parallèle à l'axe</b> : il ressort en passant par <b>F′</b>.</li>
+          <li>Il passe par <b>F</b> : il ressort <b>parallèle à l'axe</b>.</li></ul></div>
+    </div>
+    ${exemple(`<div class="ic-figs">
+        <div>${IC.figRayon('centre')}<p>Par O : non dévié.</p></div>
+        <div>${IC.figRayon('parallele')}<p>Parallèle à l'axe : ressort par F′.</p></div>
+        <div>${IC.figRayon('foyer')}<p>Par F : ressort parallèle à l'axe.</p></div></div>`)}`);
+  const pl = IC.Planche(sitAlg({ f: 3, a: -6, h: 2 }));
+  c.aToi(carte, [
+    { titre: 'Les règles', parties: [
+      versCours({ type: 'choix', q: 'Un rayon arrive sur la lentille parallèlement à l\'axe optique. Il ressort :', colonne: true, options: [o('fp', 'en passant par F′'), o('f', 'en passant par F'), o('p', 'parallèle à l\'axe'), o('o', 'sans être dévié')], bonne: 'fp',
+        indices: { f: 'F est avant la lentille : la lumière y est déjà passée.', p: 'C\'est le rayon qui passe par F qui ressort parallèle à l\'axe.', o: 'Seul le rayon qui passe par O n\'est pas dévié.' }, solution: `<p>${R.parallele.regle}</p>` }),
+      versCours({ type: 'choix', q: 'Un rayon passe par F, puis arrive sur la lentille. Il ressort :', colonne: true, options: [o('p', 'parallèle à l\'axe'), o('fp', 'en passant par F′'), o('o', 'sans être dévié')], bonne: 'p',
+        indices: { fp: 'C\'est le rayon parallèle à l\'axe qui ressort par F′.', o: 'Seul le rayon qui passe par O n\'est pas dévié.' }, solution: `<p>${R.foyer.regle}</p>` })] },
+    { titre: 'Sur la figure', enonce: pl.place(), parties: ['centre', 'parallele', 'foyer'].map(t => versCours(pl.rayon(t))) },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Image réelle ---------- */
+function etape2(c) {
+  const carte = c.carte('2. Construire l\'image');
+  const ex = sitAlg({ f: 2, a: -6, h: 2 });
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Tous les rayons issus de B qui traversent la lentille se croisent au même point : <b>B′, l'image de B</b>. Deux rayons suffisent donc pour trouver B′.</p>
+      <div class="cle"><p><b class="cle-titre">Méthode.</b></p>
+        <ul class="er-liste"><li>Trace <b>deux</b> des trois rayons particuliers, issus de B.</li>
+          <li>Ils se croisent en <b>B′</b>.</li>
+          <li><b>A′</b> est sur l'axe optique, à la verticale de B′ (car A est sur l'axe).</li></ul></div>
+      <p>Si les rayons se croisent vraiment, l'image est <b>réelle</b> : on la voit sur un écran placé en A′.</p>
+    </div>
+    ${exemple(`<div class="ic-figs">
+        <div>${IC.figImage(ex, { etape: 1 })}<p>① Le rayon parallèle à l'axe ressort par F′.</p></div>
+        <div>${IC.figImage(ex, { etape: 2 })}<p>② Le rayon qui passe par O n'est pas dévié.</p></div>
+        <div>${IC.figImage(ex, { etape: 3 })}<p>③ Les deux rayons se croisent en B′.</p></div>
+        <div>${IC.figImage(ex, { etape: 4 })}<p>④ A′ est sur l'axe, à la verticale de B′.</p></div></div>
+      <p>L'image est <b>réelle</b>, <b>renversée</b> (B′ est sous l'axe) et <b>plus petite</b> que l'objet.</p>`)}`);
+  const s1 = tirerSit(IC.PETITES), pl = IC.Planche(s1), s2 = tirerSit(IC.GRANDES), pl2 = IC.Planche(s2);
+  c.aToi(carte, [
+    { titre: 'Construis l\'image', enonce: pl.place(), parties: pl.construction(['parallele', 'centre']).map(versCours) },
+    { titre: 'L\'objet se rapproche de F', enonce: pl2.place(), parties: pl2.construction(['parallele', 'foyer']).concat([
+      { type: 'choix', q: 'L\'image A′B′ est :', colonne: true, bonne: 'rg', options: [o('rg', 'renversée, plus grande que AB'), o('rp', 'renversée, plus petite que AB'), o('dg', 'droite, plus grande que AB')],
+        indices: { rp: 'Compare les longueurs des deux flèches.', dg: 'B est au-dessus de l\'axe et B′ est en dessous.' }, solution: '<p>B′ est sous l\'axe : l\'image est renversée. La flèche A′B′ est plus longue que AB : l\'image est agrandie.</p>' }]).map(versCours) },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. La loupe ---------- */
+function etape3(c) {
+  const carte = c.carte('3. La loupe : une image virtuelle');
+  const ex = sitAlg({ f: 4, a: -2, h: 1 });
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Place l'objet <b>entre F et O</b>. Après la lentille, les rayons issus de B <b>s'écartent</b> : ils ne se croisent pas.</p>
+      <div class="cle"><p><b class="cle-titre">Image virtuelle.</b> Prolonge les rayons qui sortent <b>vers l'arrière</b>, en pointillés : les prolongements se croisent en B′.</p>
+        <p>On ne peut pas recueillir cette image sur un écran : on la voit <b>en regardant à travers la lentille</b>.</p></div>
+    </div>
+    ${exemple(`${IC.figImage(ex)}
+      <p>L'image est <b>virtuelle</b>, <b>droite</b> (même sens que l'objet) et <b>plus grande</b> que l'objet : c'est une loupe.</p>`)}
+    <div class="cle"><p><b class="cle-titre">La place de l'objet décide de l'image.</b></p>
+      <div class="crs-defile"><table class="crs-tab ic-tab-txt"><thead><tr><th>Distance OA</th><th>Image</th><th>Taille</th></tr></thead><tbody>
+        <tr><td>plus de 2f′</td><td>réelle, renversée</td><td>plus petite</td></tr>
+        <tr><td>entre f′ et 2f′</td><td>réelle, renversée</td><td>plus grande</td></tr>
+        <tr><td>moins de f′</td><td>virtuelle, droite</td><td>plus grande</td></tr></tbody></table></div></div>`);
+  const pl = IC.Planche(tirerSit(IC.LOUPES)), f = hasard([5, 10, 20]);
+  const ou = (d, bonne, sol) => versCours({ type: 'choix', q: `L'objet est à ${d} cm de la lentille. L'image est :`, colonne: true, bonne,
+    options: [o('p', 'réelle, plus petite que l\'objet'), o('g', 'réelle, plus grande que l\'objet'), o('v', 'virtuelle, plus grande que l\'objet')],
+    indice: `Compare ${d} cm à f′ = ${f} cm et à 2f′ = ${2 * f} cm.`, solution: `<p>${sol}</p>` });
+  c.aToi(carte, [
+    { titre: 'Construis l\'image donnée par une loupe', enonce: pl.place(), parties: pl.construction(['parallele', 'centre']).map(versCours) },
+    { titre: 'Prévoir l\'image', enonce: `<p>Lentille convergente de distance focale f′ = ${f} cm.</p>`, parties: [
+      ou(3 * f, 'p', `${3 * f} cm > 2f′ = ${2 * f} cm : image réelle, renversée, plus petite.`),
+      ou(f * .6, 'v', `${f * .6} cm < f′ = ${f} cm : l'objet est entre F et O, la lentille sert de loupe.`),
+      ou(LA.fmt(f * 1.4), 'g', `${LA.fmt(f * 1.4)} cm est entre f′ = ${f} cm et 2f′ = ${2 * f} cm : image réelle, renversée, plus grande.`)] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p>Rayon par O : non dévié.</p><p>Rayon parallèle à l'axe : ressort par F′.</p><p>Rayon par F : ressort parallèle à l'axe.</p></div>
+    <div class="cle"><p>Deux rayons issus de B se croisent en B′. A′ est sur l'axe, à la verticale de B′.</p></div>
+    <div class="cle"><p>Rayons qui se croisent : image <b>réelle</b>, visible sur un écran.</p><p>Prolongements qui se croisent : image <b>virtuelle</b> (loupe).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions : constructions →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+IC.menu('module_1_cours');
+</script>
+</body>
+</html>

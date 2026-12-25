@@ -24,7 +24,7 @@ Un fichier par application, numéroté dans l'ordre de développement conseillé
 | A16 | Lois de l'électricité et capteurs | `09-lois-electricite.md` | `lois-electricite/` | nœuds, mailles, loi d'Ohm, thermistance et photorésistance | `MONTAGE` ; `LG` |
 | A05 | Dissolution, dilution et échelle de teinte | `10-solutions.md` | `solutions/` | gestes des fiches méthode dans l'ordre, Fe<sup>3+</sup> et thiocyanate | **crée `PAILLASSE`** ; `ETAPES` ; `DILUTION` (commun avec la Terminale) |
 | A06 | Identifier une espèce chimique | `11-identifier-especes.md` | `identifier-especes/` | masse volumique, palier, tests des gaz et des ions | `PAILLASSE`, `ETAPES` ; `LG` |
-| A07 | Synthèse et montage à reflux | `12-synthese.md` | `synthese/` | acétate d'isoamyle, ampoule à décanter, CCM | `PAILLASSE`, `ETAPES`, `CCM` ; `SYNTHESE` (commun avec la Terminale) |
+| A07 | Synthèse et montage à reflux | `12-synthese.md` | `synthese/` | acétate d'isoamyle, ampoule à décanter, CCM | `PAILLASSE`, `ETAPES`, `CCM` ; `SYNTHESE` (commun avec la Terminale, **créé** par `chapitre-21.md` le 17/12/2026 : mode `'2de'` prêt) |
 | A10 | Décrire un mouvement | `13-mouvement.md` | `mouvement/` | référentiels animés, pointage simplifié, vecteur vitesse | `VEC` ; règle de `LG` |
 
 ## Applications codées

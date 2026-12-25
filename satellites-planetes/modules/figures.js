@@ -158,22 +158,23 @@
   }
   function figEllipse(o) {
     o = o || {};
-    const e = o.e == null ? .55 : o.e, W = 400, H = 240, a = 135, b = a * Math.sqrt(1 - e * e), cx = W / 2, cy = 118, c = a * e;
+    const e = o.e == null ? .55 : o.e, W = 330, H = o.lettres === false ? 236 : 262, a = 128, b = a * Math.sqrt(1 - e * e), cx = W / 2, cy = 116, c = a * e;      // textes : 12 px au moins sur téléphone
     const X = E => cx - a * Math.cos(E), Y = E => cy - b * Math.sin(E);
     let s = `<ellipse cx="${cx}" cy="${cy}" rx="${a}" ry="${f1(b)}" fill="none" stroke="${ENCRE2}" stroke-width="2"/>`;
     s += `<line x1="${cx - a - 8}" y1="${cy}" x2="${cx + a + 8}" y2="${cy}" stroke="${ENCRE3}" stroke-width="1" stroke-dasharray="4 4"/>`;
     if (o.jardinier) {
       const E = -1.2, px = X(E), py = Y(E);   // crayon M sous le grand axe : la corde ne croise pas la cote a
       s += `<line x1="${f1(cx - c)}" y1="${cy}" x2="${f1(px)}" y2="${f1(py)}" stroke="${COUL.a}" stroke-width="2"/><line x1="${f1(cx + c)}" y1="${cy}" x2="${f1(px)}" y2="${f1(py)}" stroke="${COUL.a}" stroke-width="2"/>`;
-      s += point(px, py, COUL.a, 4) + txt(px - 10, py + 4, 'M', { t: 14, g: 800, c: COUL.a, a: 'end' });
+      s += point(px, py, COUL.a, 4) + txt(px - 10, py + 6, 'M', { t: 15, g: 800, c: COUL.a, a: 'end' });
     }
-    s += soleil(cx - c, cy, 11) + txt(cx - c, cy + 30, o.lettres === false ? 'Soleil' : 'F (Soleil)', { t: 12, g: 700, c: ENCRE, a: 'middle' });
-    if (e > 0.02) s += croix(cx + c, cy, ENCRE2) + txt(cx + c, cy + 22, 'F′', { t: 13, g: 700, c: ENCRE2, a: 'middle' });
+    s += soleil(cx - c, cy, 11) + txt(cx - c, o.jardinier ? cy - 23 : cy + 30, o.lettres === false ? 'Soleil' : 'F (Soleil)', { t: 14, g: 700, c: ENCRE, a: 'middle' });
+    if (e > 0.02) s += croix(cx + c, cy, ENCRE2) + txt(cx + c, cy + 22, 'F′', { t: 15, g: 700, c: ENCRE2, a: 'middle' });
     s += fl(cx, cy - 6, cx + a, cy - 6, COUL.a, { ep: 2, lt: 8, double: true }) + txt(cx + a / 2, cy - 12, 'a', { t: 16, g: 800, c: COUL.a, a: 'middle' });
-    s += point(cx, cy, ENCRE2, 2.5) + txt(cx, cy + 16, 'C', { t: 12, c: ENCRE2, a: 'middle' });
+    s += point(cx, cy, ENCRE2, 2.5) + txt(cx, cy + 18, 'C', { t: 14, c: ENCRE2, a: 'middle' });
     if (o.lettres !== false) {
-      s += point(cx - a, cy, ENCRE, 3.5) + txt(cx - a - 6, cy - 6, 'P', { t: 14, g: 800, c: ENCRE, a: 'end' }) + txt(cx - a - 6, cy + 18, 'périhélie', { t: 11, c: ENCRE2, a: 'end' });
-      s += point(cx + a, cy, ENCRE, 3.5) + txt(cx + a + 6, cy - 6, 'A', { t: 14, g: 800, c: ENCRE }) + txt(cx + a + 6, cy + 18, 'aphélie', { t: 11, c: ENCRE2 });
+      s += point(cx - a, cy, ENCRE, 3.5) + txt(cx - a - 6, cy - 6, 'P', { t: 16, g: 800, c: ENCRE, a: 'end' });
+      s += point(cx + a, cy, ENCRE, 3.5) + txt(cx + a + 6, cy - 6, 'A', { t: 16, g: 800, c: ENCRE });
+      s += txt(cx, H - 8, `P${NB}: périhélie ; A${NB}: aphélie`.replace(' ;', NB + ';'), { t: 15, g: 700, c: ENCRE, a: 'middle' });
     }
     if (o.planete != null) { const px = X(o.planete), py = Y(o.planete); s += `<circle cx="${f1(px)}" cy="${f1(py)}" r="7" fill="${TERRE}" stroke="${TERRE_BORD}" stroke-width="1.5"/>`; }
     return svg(W, H, s, `Ellipse de demi-grand axe a : le Soleil occupe un foyer F, le second foyer F′ est vide ; périhélie P (point le plus proche du Soleil) et aphélie A (le plus éloigné).`, 'sp-fig-moyenne');
@@ -193,8 +194,8 @@
     s += `<path d="${secteur(cx, cy, a, b, e, .5 - dt / 2, .5 + dt / 2)}" fill="${COUL.aire2}" fill-opacity=".28" stroke="${COUL.aire2}" stroke-width="1.5"/>`;
     s += soleil(cx - a * e, cy, 10);
     s += txt(cx - a + 24, cy + 5, 'A₁', { t: 15, g: 800, c: COUL.aire, a: 'middle' }) + txt(cx + a * .55, cy + 5, 'A₂', { t: 15, g: 800, c: COUL.aire2, a: 'middle' });
-    s += txt(cx - a - 8, cy - b * .55, 'Δt', { t: 13, g: 700, c: COUL.aire, a: 'end' }) + txt(cx + a + 8, cy - 14, 'Δt', { t: 13, g: 700, c: COUL.aire2 });
-    s += txt(cx, H - 8, `Pendant la même durée Δt${NB}: A₁${NB}=${NB}A₂`, { t: 13, g: 700, c: ENCRE, a: 'middle' });
+    s += txt(cx - a - 8, cy - b * .55, 'Δt', { t: 15, g: 700, c: COUL.aire, a: 'end' }) + txt(cx + a + 8, cy - 14, 'Δt', { t: 15, g: 700, c: COUL.aire2 });
+    s += txt(cx, H - 8, `Pendant la même durée Δt${NB}: A₁${NB}=${NB}A₂`, { t: 15, g: 700, c: ENCRE, a: 'middle' });
     return svg(W, H, s, 'Deux secteurs balayés par le segment Soleil-planète pendant la même durée Δt : près du périhélie (A₁, court et large) et près de l\'aphélie (A₂, long et étroit) ; leurs aires sont égales, l\'arc parcouru est plus long près du Soleil.', 'sp-fig-moyenne');
   }
 
@@ -207,40 +208,43 @@
     // moitié arrière de l'orbite, Terre, moitié avant
     let s = `<path d="M${cx - rx},${cy} A${rx},${ry} 0 0 1 ${cx + rx},${cy}" fill="none" stroke="${COUL.orbite}" stroke-width="1.8" stroke-dasharray="5 4"/>`;
     s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${TERRE}" stroke="${TERRE_BORD}" stroke-width="1.5"/>`;
-    s += `<path d="M${cx - R},${cy} A${R},${R * .28} 0 0 0 ${cx + R},${cy}" fill="none" stroke="${TERRE_BORD}" stroke-width="1.5"/>` + txt(cx + R + 4, cy + 26, 'équateur', { t: 11, c: TERRE_BORD });
-    s += `<line x1="${cx}" y1="${cy - R - 26}" x2="${cx}" y2="${cy + R + 26}" stroke="${ENCRE}" stroke-width="1.5" stroke-dasharray="6 4"/>` + txt(cx + 6, cy - R - 16, 'axe de rotation de la Terre', { t: 11, c: ENCRE2 });
+    s += `<path d="M${cx - R},${cy} A${R},${R * .28} 0 0 0 ${cx + R},${cy}" fill="none" stroke="${TERRE_BORD}" stroke-width="1.5"/>` + txt(cx + R + 6, cy + 20, 'équateur', { t: 15, c: TERRE_BORD });
+    s += `<line x1="${cx}" y1="${cy - R - 26}" x2="${cx}" y2="${cy + R + 26}" stroke="${ENCRE}" stroke-width="1.5" stroke-dasharray="6 4"/>` + txt(cx + 8, cy - R - 34, 'axe de rotation', { t: 15, c: ENCRE2 }) + txt(cx + 8, cy - R - 17, 'de la Terre', { t: 15, c: ENCRE2 });
     s += arcFl(cx, cy - R - 12, 14, 200, 340, ENCRE2, { lt: 6, ep: 1.4 });
     s += `<path d="M${cx - rx},${cy} A${rx},${ry} 0 0 0 ${cx + rx},${cy}" fill="none" stroke="${COUL.orbite}" stroke-width="1.8" stroke-dasharray="5 4"/>`;
     // satellite à la verticale d'un point de l'équateur
     const a = 205 * Math.PI / 180, sx = cx + rx * Math.cos(a), sy = cy - ry * Math.sin(a), qx = cx + R * Math.cos(a), qy = cy - R * .28 * Math.sin(a);
     s += `<line x1="${f1(qx)}" y1="${f1(qy)}" x2="${f1(sx)}" y2="${f1(sy)}" stroke="${COUL.a}" stroke-width="1.4" stroke-dasharray="3 3"/>` + point(qx, qy, COUL.a, 3.5);
-    s += satellite(sx, sy, 0) + txt(sx, sy - 12, 'satellite', { t: 12, g: 700, c: ENCRE, a: 'middle' });
-    s += txt(W - 6, 18, `T${NB}=${NB}24${NB}h`, { t: 14, g: 800, c: COUL.a, a: 'end' });
-    s += txt(6, H - 8, 'orbite dans le plan de l’équateur', { t: 12, c: ENCRE2 });
+    s += satellite(sx, sy, 0) + txt(sx, sy + 26, 'satellite', { t: 15, g: 700, c: ENCRE, a: 'middle' });
+    s += txt(W - 6, 18, `T${NB}=${NB}24${NB}h`, { t: 16, g: 800, c: COUL.a, a: 'end' });
+    s += txt(6, H - 8, 'orbite dans le plan de l’équateur', { t: 15, c: ENCRE2 });
     return svg(W, H, s, 'Satellite géostationnaire : orbite circulaire dans le plan de l\'équateur, parcourue en 24 h dans le sens de rotation de la Terre ; il reste à la verticale du même point de l\'équateur.', 'sp-fig-moyenne');
   }
 
   /* ============================================================
      GRAPHIQUE (droite passant par l'origine, régression)
      o = { W, H, xmax, ymax, xpas, ypas, xlab, ylab, points: [[x, y]], k (droite y = k x), P: [x, y] (point de lecture),
-           aria, nomsPoints: ['Io'…] }
+           aria, nomsPoints: ['Io'…], nomsSous: [numéros] }
      ============================================================ */
   function graphe(o) {
-    const W = o.W || 360, H = o.H || 250, g = 46, d = 16, h = 16, bas = 40;
+    const W = o.W || 360, H = o.H || 250, g = 46, d = 16, h = 24, bas = 46;      // textes : 12 px au moins sur téléphone
     const px = x => g + x / o.xmax * (W - g - d), py = y => H - bas - y / o.ymax * (H - bas - h);
     let s = '';
-    for (let x = 0; x <= o.xmax + 1e-9; x += o.xpas) s += `<line x1="${f1(px(x))}" y1="${h}" x2="${f1(px(x))}" y2="${H - bas}" stroke="${COUL.grille}" stroke-width="1"/>` + txt(px(x), H - bas + 16, SPL.fmt(+x.toFixed(6)), { t: 11, c: ENCRE2, a: 'middle', g: 600 });
-    for (let y = 0; y <= o.ymax + 1e-9; y += o.ypas) s += `<line x1="${g}" y1="${f1(py(y))}" x2="${W - d}" y2="${f1(py(y))}" stroke="${COUL.grille}" stroke-width="1"/>` + txt(g - 5, py(y) + 4, SPL.fmt(+y.toFixed(6)), { t: 11, c: ENCRE2, a: 'end', g: 600 });
+    for (let x = 0; x <= o.xmax + 1e-9; x += o.xpas) s += `<line x1="${f1(px(x))}" y1="${h}" x2="${f1(px(x))}" y2="${H - bas}" stroke="${COUL.grille}" stroke-width="1"/>` + txt(px(x), H - bas + 16, SPL.fmt(+x.toFixed(6)), { t: 14, c: ENCRE2, a: 'middle', g: 600 });
+    for (let y = 0; y <= o.ymax + 1e-9; y += o.ypas) s += `<line x1="${g}" y1="${f1(py(y))}" x2="${W - d}" y2="${f1(py(y))}" stroke="${COUL.grille}" stroke-width="1"/>` + txt(g - 5, py(y) + 5, SPL.fmt(+y.toFixed(6)), { t: 14, c: ENCRE2, a: 'end', g: 600 });
     s += fl(g, H - bas, W - 4, H - bas, ENCRE, { ep: 1.5, lt: 8 }) + fl(g, H - bas, g, 4, ENCRE, { ep: 1.5, lt: 8 });
-    s += `<text x="${W - 6}" y="${H - 6}" font-size="12" font-weight="700" fill="${ENCRE}" text-anchor="end" font-family="${POL}">${o.xlab}</text>`;
-    s += `<text x="${g + 6}" y="${h + 2}" font-size="12" font-weight="700" fill="${ENCRE}" font-family="${POL}">${o.ylab}</text>`;
+    s += `<text x="${W - 6}" y="${H - 6}" font-size="15" font-weight="700" fill="${ENCRE}" text-anchor="end" font-family="${POL}">${o.xlab}</text>`;
+    s += `<text x="${g + 6}" y="${h - 6}" font-size="15" font-weight="700" fill="${ENCRE}" font-family="${POL}">${o.ylab}</text>`;
     if (o.k != null) {
       const xm = Math.min(o.xmax, o.ymax / o.k);
       s += `<line x1="${f1(px(0))}" y1="${f1(py(0))}" x2="${f1(px(xm))}" y2="${f1(py(o.k * xm))}" stroke="${COUL.a}" stroke-width="2.2"/>`;
     }
     (o.points || []).forEach((p, i) => {
       s += `<path d="M${f1(px(p[0]) - 5)},${f1(py(p[1]))} L${f1(px(p[0]) + 5)},${f1(py(p[1]))} M${f1(px(p[0]))},${f1(py(p[1]) - 5)} L${f1(px(p[0]))},${f1(py(p[1]) + 5)}" stroke="${ENCRE}" stroke-width="2"/>`;
-      if (o.nomsPoints) s += txt(px(p[0]) - 6, py(p[1]) - 7, o.nomsPoints[i], { t: 11, c: ENCRE2, a: 'end', g: 600 });
+      if (o.nomsPoints && o.nomsPoints[i]) {
+        // nomsSous : numéros des points dont le nom va sous la droite (pas de place à gauche)
+        s += (o.nomsSous || []).includes(i) ? txt(px(p[0]) + 6, H - bas - 5, o.nomsPoints[i], { t: 14, c: ENCRE2, g: 600 }) : txt(px(p[0]) - 6, py(p[1]) - 7, o.nomsPoints[i], { t: 14, c: ENCRE2, a: 'end', g: 600 });
+      }
     });
     if (o.P) {
       const [x, y] = o.P;

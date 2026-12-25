@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : polymères et chimie verte — Synthèse organique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sor.css">
+<link rel="stylesheet" href="../../assets/orga.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sor.js"></script>
+<script src="../../assets/orga.js"></script>
+<script src="../../assets/orga-dessin.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 3 / 3</span>
+    <h2 class="er-titre">Polymères et chimie verte</h2>
+    <p class="er-contexte">Une même réaction répétée un grand nombre de fois donne un <b>polymère</b>. Et une synthèse se juge aussi sur ses déchets : c'est la <b>chimie verte</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3c : polymères et chimie verte.
+   1. Polymères : monomère, motif, polyaddition (éthène → polyéthylène)
+   2. Chimie verte : principes ; utilisation atomique UA = M(produit désiré) / M(tous les produits) ;
+      Lazabémide : nouveau procédé C8H10ClN3O + HCl : UA = 199,5 / (199,5 + 36,5) = 0,85 (ancien : 0,17)
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, cs, fr, proche, CALC, GMOL, reaction: R } = SOR;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Polymères ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Les polymères');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Une molécule A réagit avec une molécule B pour former A–B, qui réagit encore, et ainsi de suite : on obtient une très longue chaîne, un <b>polymère</b>.</p>
+      <div class="cle"><p>Le <b>monomère</b> est la petite molécule de départ ; le <b>motif</b> est la partie qui se répète, n fois (n : indice de polymérisation).</p></div>
+    </div>
+    ${exemple(`<p>Polyéthylène, à partir de l'éthène (éthylène) : addition répétée sur la double liaison.</p>
+      <p class="crs-formule"><span class="sor-nw">n CH<sub>2</sub>=CH<sub>2</sub> → –(CH<sub>2</sub>–CH<sub>2</sub>)<sub>n</sub>–</span></p>
+      ${demo(['Monomère : CH<sub>2</sub>=CH<sub>2</sub>.', 'Motif : –CH<sub>2</sub>–CH<sub>2</sub>–.', '> La double liaison disparaît : c\'est une polyaddition.'])}`)}`);
+  const [mono, motif, nom] = hasard([['CH<sub>2</sub>=CHCl', '–CH<sub>2</sub>–CHCl–', 'PVC'], ['CH<sub>2</sub>=CH–CH<sub>3</sub>', '–CH<sub>2</sub>–CH(CH<sub>3</sub>)–', 'polypropylène'], ['CF<sub>2</sub>=CF<sub>2</sub>', '–CF<sub>2</sub>–CF<sub>2</sub>–', 'PTFE (téflon)']]);
+  c_.aToi(carte, [
+    { titre: 'Monomère et motif', enonce: `<p>Le ${nom} s'obtient par polyaddition du monomère ${mono}.</p>`, parties: [
+      { type: 'choix', q: 'Son motif est :', options: [o('m', motif), o('d', mono), o('x', '–CH<sub>2</sub>–')], bonne: 'm',
+        indice: 'La double liaison s\'ouvre : chaque monomère devient un motif à liaisons simples.', solution: `<p>Motif : ${motif}.</p>` },
+      { type: 'choix', q: 'La polyaddition est une suite de réactions :', options: [o('a', 'd\'addition'), o('e', 'd\'élimination'), o('s', 'de substitution')], bonne: 'a',
+        indice: 'Une liaison double disparaît.', solution: '<p>La double liaison disparaît à chaque étape : addition.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Chimie verte ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Chimie verte et utilisation atomique');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Les <b>12 principes de la chimie verte</b> visent une chimie plus sûre et plus économe : limiter les déchets, économiser les atomes, éviter les solvants et réactifs toxiques, économiser l'énergie, utiliser des catalyseurs, des matières premières renouvelables…</p>
+      <div class="cle"><p><b class="cle-titre">Utilisation atomique.</b></p><p class="crs-formule">UA = ${fr('M(produit désiré)', 'M(tous les produits obtenus)')}</p>
+        <p>Avec les coefficients de l'équation. UA proche de 1 : peu de sous-produits, peu de déchets. Une addition a UA = 1.</p></div>
+    </div>
+    ${exemple(`<p>Lazabémide (médicament). Ancien procédé : UA = 0,17, rendement 8 %. Nouveau procédé : une seule étape, qui forme le Lazabémide C<sub>8</sub>H<sub>10</sub>ClN<sub>3</sub>O (M = 199,5 ${GMOL}) et HCl (M = 36,5 ${GMOL}).</p>
+      ${demo([`UA = ${fr('199,5', '199,5 + 36,5')}`, `= ${c('0,85')}`, '> Bien meilleure utilisation atomique, et rendement de 65 % au lieu de 8 % : procédé plus « vert ».'])}`)}`);
+  const [nom, Mp, Ms, sous] = hasard([['l\'aspirine avec l\'anhydride éthanoïque', 180, 60, 'acide éthanoïque (60,0)'], ['l\'aspirine avec l\'acide éthanoïque', 180, 18, 'eau (18,0)'], ['l\'acétate d\'isoamyle', 130, 18, 'eau (18,0)']]);
+  const ua = Mp / (Mp + Ms);
+  c_.aToi(carte, [
+    { titre: 'Calcule une utilisation atomique', enonce: `<p>Synthèse ${SOR.de(nom)} : produit désiré M = ${fmt(Mp)} ${GMOL} ; autre produit : ${sous} ${GMOL} (coefficients 1).</p>`, parties: [
+      { type: 'nombre', q: 'Calcule l\'utilisation atomique (2 chiffres significatifs).', label: 'UA =', valeur: ua, rel: .02, signe: false, affiche: cs(ua, 2), unite: CALC,
+        diag: v => (proche(v, Mp / Ms, .03) || proche(v, Ms / Mp, .03) ? 'Au dénominateur : la somme des masses molaires de tous les produits.' : proche(v, ua * 100, .03) ? 'UA est un nombre entre 0 et 1.' : 'UA = M(produit désiré) / M(tous les produits).'),
+        solution: demo([`UA = ${fr(fmt(Mp), `${fmt(Mp)} + ${fmt(Ms)}`)}`, `= ${cs(ua, 2)}`]) },
+      { type: 'choix', q: 'Un procédé est plus « vert » quand :', options: [o('u', 'son UA est proche de 1 et il produit peu de déchets'), o('r', 'il utilise beaucoup de solvant'), o('t', 'il se fait à très haute température')], bonne: 'u', colonne: true,
+        indices: { r: 'Limiter les solvants est un principe de la chimie verte.', t: 'Économiser l\'énergie est un principe de la chimie verte.' }, solution: '<p>Peu de déchets, économie d\'atomes, d\'énergie et de solvants.</p>' }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Polymère : monomère, motif répété n fois. Polyéthylène : <span class="sor-nw">n CH<sub>2</sub>=CH<sub>2</sub> → –(CH<sub>2</sub>–CH<sub>2</sub>)<sub>n</sub>–</span> (polyaddition).</p></div>
+    <div class="cle"><p class="crs-formule">UA = ${fr('M(produit désiré)', 'M(tous les produits)')}</p><p>Chimie verte : peu de déchets, UA proche de 1, catalyseurs, moins de solvants et d'énergie.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_simulation.html">Atelier : séquence réactionnelle →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#verte">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+SOR.menu('module_3c_cours');
+</script>
+</body>
+</html>

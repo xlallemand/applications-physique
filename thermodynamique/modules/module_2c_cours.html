@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : premier principe de la thermodynamique — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="th.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="th.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 3 / 4</span>
+    <h2 class="er-titre">Premier principe de la thermodynamique</h2>
+    <p class="er-contexte">L'énergie d'un système ne se crée pas et ne disparaît pas : elle varie seulement parce que le système en échange avec l'extérieur, par travail W ou par transfert thermique Q.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2c : premier principe ΔU = W + Q.
+   1. Énergie totale, échanges W et Q, convention de signe (reçu > 0), schéma système / extérieur ;
+      cas général ΔU + ΔEm = W + Q
+   2. Le glaçon : Q = 50 J reçu, W = 0 ⟹ ΔT ≈ 4,8 K, θf ≈ −5,2 °C
+   3. Le réfrigérateur : fluide, W > 0, Qf > 0, Qc < 0, cycle ΔU = 0
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, cs, sci, fr, proche, CALC, UNITES } = TH;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Le principe ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. ΔU = W + Q');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>On choisit un <b>système</b> ; tout le reste est l'<b>extérieur</b>. Le système échange de l'énergie avec l'extérieur de deux façons :</p>
+      <p>• par <b>travail W</b> (action mécanique ou électrique : piston qui comprime, moteur, courant électrique) ;<br>• par <b>transfert thermique Q</b> (écart de température).</p>
+      <div class="cle"><p><b>Premier principe</b>, pour un système au repos (énergie mécanique constante) :</p><p class="crs-formule">ΔU = W + Q</p>
+        <p>Convention : une énergie <b>reçue</b> par le système est <b>positive</b>, une énergie <b>cédée</b> est <b>négative</b>.</p>
+        <p>Si son énergie mécanique varie aussi : ΔU + ΔE<sub>m</sub> = W + Q.</p></div>
+    </div>
+    ${TH.bilan({ systeme: 'gaz', echanges: [{ nom: 'W', type: 'W', avec: 'piston', recu: true, signe: '> 0' }, { nom: 'Q', type: 'Q', avec: 'air ambiant', recu: false, signe: '< 0' }], aria: 'Gaz comprimé par un piston : il reçoit le travail W positif et cède le transfert thermique Q négatif à l\'air ambiant' })}
+    ${exemple(`<p>On comprime un gaz : le piston lui fournit W = 300 J, et le gaz cède 120 J à l'air ambiant.</p>${demo(['W = +300 J (reçu) ; Q = −120 J (cédé)', 'ΔU = W + Q', '= 300 + (−120)', `= ${c('180 J')}`])}`)}`);
+  const [W, Q, txt] = hasard([[500, -200, 'Un moteur électrique reçoit 500 J de travail électrique et cède 200 J à l\'air par transfert thermique.'], [0, 800, 'Une casserole d\'eau reçoit 800 J de la plaque de cuisson ; aucun travail.'], [-150, 400, 'Un gaz reçoit 400 J par transfert thermique et fournit un travail de 150 J en repoussant un piston.']]);
+  c_.aToi(carte, [
+    { titre: 'Applique le premier principe', enonce: `<p>${txt}</p>`, parties: [
+      { type: 'champs', q: 'Écris W et Q avec leur signe.', ligne: true, champs: [{ label: 'W =', valeur: W, tol: .5, unite: 'J' }, { label: 'Q =', valeur: Q, tol: .5, unite: 'J' }],
+        diag: () => 'Énergie reçue par le système : positive ; énergie cédée : négative.', solution: `<p>W = ${fmt(W)} J ; Q = ${fmt(Q)} J.</p>` },
+      { type: 'nombre', q: 'Calcule ΔU.', label: 'ΔU =', valeur: W + Q, tol: .5, unite: 'J',
+        diag: v => (proche(v, Math.abs(W) + Math.abs(Q), .01) ? 'Tiens compte des signes : une énergie cédée compte négativement.' : 'ΔU = W + Q.'),
+        solution: demo(['ΔU = W + Q', `= ${fmt(W)} + ${TH.par(Q)}`, `= ${fmt(W + Q)} J`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Le glaçon ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Exemple : le glaçon qui se réchauffe');
+  c_.ajouter(carte, `<div class="cours-bloc"><p>Un glaçon de 5,0 g à −10 °C reçoit Q = 50 J de l'eau qui l'entoure (c<sub>glace</sub> = 2,1 × 10<sup>3</sup> ${UNITES.c}). Système : le glaçon ; pas de travail échangé.</p></div>
+    ${TH.bilan({ systeme: 'glaçon', echanges: [{ nom: 'Q', type: 'Q', avec: 'eau', recu: true, signe: '> 0' }, { nom: 'W = 0', type: 'W', avec: 'pas de travail' }], aria: 'Le glaçon reçoit le transfert thermique Q positif de l\'eau ; pas de travail' })}
+    ${exemple(demo(['ΔU = W + Q', '= 0 + 50', '= 50 J', '> et ΔU = m c ΔT :', `ΔT = ${fr('ΔU', 'm c')}`, `= ${fr('50', '5,0 × 10<sup>−3</sup> × 2,1 × 10<sup>3</sup>')}`, '≈ 4,8 K', '> donc :', `θ<sub>f</sub> = −10 + 4,8 ≈ ${c('−5,2 °C')}`]))}`);
+  const [mg, Q, ti] = hasard([[10, 80, -18], [8.0, 100, -20], [20, 150, -15]]);
+  const dT = Q / (mg * 1e-3 * 2.1e3);
+  c_.aToi(carte, [
+    { titre: 'Température finale', enonce: `<p>Un glaçon de ${fmt(mg)} g à ${fmt(ti)} °C reçoit Q = ${fmt(Q)} J sans échanger de travail (c<sub>glace</sub> = 2,1 × 10<sup>3</sup> ${UNITES.c}) ; il ne fond pas.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule sa température finale θ<sub>f</sub>.', label: 'θ<sub>f</sub> =', valeur: ti + dT, tol: .15, unite: '°C' + CALC, dec: 1,
+        diag: v => (proche(v, dT, .03) ? 'Tu as calculé ΔT : ajoute-le à la température initiale.' : proche(v, ti - dT, .03) ? 'Le glaçon reçoit de l\'énergie : sa température augmente.' : 'ΔU = Q, puis ΔT = ΔU / (m c), puis θ<sub>f</sub> = θ<sub>i</sub> + ΔT.'),
+        solution: demo(['ΔU = Q', `= ${fmt(Q)} J`, `ΔT = ${fr('ΔU', 'm c')}`, `= ${fr(fmt(Q), `${fmt(mg)} × 10<sup>−3</sup> × 2,1 × 10<sup>3</sup>`)}`, `≈ ${cs(dT, 2)} K`, `θ<sub>f</sub> = ${fmt(ti)} + ${cs(dT, 2)} ≈ ${fmt(ti + dT, 1)} °C`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Le réfrigérateur ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Exemple : le réfrigérateur');
+  c_.ajouter(carte, `<div class="cours-bloc"><p>Système : le <b>fluide</b> qui circule dans le réfrigérateur. Il reçoit un travail W du moteur (compresseur), prend de l'énergie Q<sub>f</sub> à l'intérieur froid et en cède Q<sub>c</sub> à l'air de la pièce, plus chaud.</p>
+      <div class="cle"><p>W > 0 ; Q<sub>f</sub> > 0 ; Q<sub>c</sub> < 0. Le fluide décrit un <b>cycle</b> : il revient dans le même état, donc <b>ΔU = 0</b> :</p><p class="crs-formule">W + Q<sub>f</sub> + Q<sub>c</sub> = 0</p></div></div>
+    ${TH.bilan({ systeme: 'fluide', echanges: [{ nom: 'Q<tspan font-size="9" dy="3">f</tspan><tspan dy="-3"></tspan>', type: 'Q', avec: 'intérieur (froid)', recu: true, signe: '> 0' }, { nom: 'Q<tspan font-size="9" dy="3">c</tspan><tspan dy="-3"></tspan>', type: 'Q', avec: 'pièce (chaude)', recu: false, signe: '< 0' }, { nom: 'W', type: 'W', avec: 'moteur', recu: true, signe: '> 0' }], aria: 'Le fluide du réfrigérateur reçoit Qf de l\'intérieur froid et W du moteur, et cède Qc à la pièce' })}
+    ${exemple(`<p>Sur un cycle : W = 100 J et Q<sub>f</sub> = 300 J.</p>${demo(['W + Q<sub>f</sub> + Q<sub>c</sub> = 0', '> donc :', 'Q<sub>c</sub> = −(W + Q<sub>f</sub>)', '= −(100 + 300)', `= ${c('−400 J')}`, '> la pièce reçoit 400 J : l\'arrière du réfrigérateur est chaud'])}`)}`);
+  const [W, Qf] = hasard([[150, 450], [200, 500], [80, 320]]);
+  c_.aToi(carte, [
+    { titre: 'Bilan sur un cycle', enonce: `<p>Sur un cycle, le fluide d'un réfrigérateur reçoit W = ${fmt(W)} J du moteur et Q<sub>f</sub> = ${fmt(Qf)} J de l'intérieur.</p>`, parties: [
+      { type: 'choix', q: 'Sur un cycle, la variation d\'énergie interne du fluide vaut :', options: [o('0', 'ΔU = 0'), o('p', 'ΔU > 0'), o('n', 'ΔU < 0')], bonne: '0',
+        indice: 'Le fluide revient dans son état initial.', solution: '<p>Le fluide fait un cycle : ΔU = 0.</p>' },
+      { type: 'nombre', q: 'Calcule Q<sub>c</sub>, avec son signe.', label: 'Q<sub>c</sub> =', valeur: -(W + Qf), tol: .5, unite: 'J',
+        diag: v => (proche(v, W + Qf, .01) ? 'Le fluide cède cette énergie à la pièce : Q<sub>c</sub> est négatif.' : proche(v, -(Qf - W), .01) || proche(v, Qf - W, .01) ? 'W et Q<sub>f</sub> sont tous les deux reçus : ils s\'ajoutent.' : 'W + Q<sub>f</sub> + Q<sub>c</sub> = 0.'),
+        solution: demo(['Q<sub>c</sub> = −(W + Q<sub>f</sub>)', `= −(${fmt(W)} + ${fmt(Qf)})`, `= ${fmt(-(W + Qf))} J`]) }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">ΔU = W + Q</p><p>Système au repos ; W : travail, Q : transfert thermique ; reçu > 0, cédé < 0. Sinon : ΔU + ΔE<sub>m</sub> = W + Q.</p></div>
+    <div class="cle"><p>Méthode : choisir le système, dessiner l'extérieur et une flèche par échange (vers le système : reçu, positif), puis écrire le bilan.</p></div>
+    <div class="cle"><p>Sur un cycle (fluide d'un réfrigérateur, d'une pompe à chaleur) : ΔU = 0.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2d_cours.html">Cours suivant : flux thermique →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#premier-principe">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+TH.menu('module_2c_cours');
+</script>
+</body>
+</html>

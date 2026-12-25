@@ -32,7 +32,7 @@
     // température au cours du chauffage : paliers
     palier: `<svg viewBox="0 0 560 270" role="img" aria-label="Courbe de chauffage de l'eau : la température de la glace monte de −20 °C à 0 °C, reste à 0 °C pendant la fusion (palier), monte de 0 à 100 °C, reste à 100 °C pendant l'ébullition (palier), puis la vapeur dépasse 100 °C" font-size="16" font-weight="400" width="560" height="270"><line x1="52" y1="193" x2="222" y2="193" fill="none" stroke="#8d8f94" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="52" y1="63" x2="482" y2="63" fill="none" stroke="#8d8f94" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="52" y1="232" x2="546" y2="232" stroke="#16181d" stroke-width="1.6"/><line x1="52" y1="232" x2="52" y2="12" stroke="#16181d" stroke-width="1.6"/><path d="M552,232 l-9,-4.5 v9 Z M52,6 l-4.5,9 h9 Z" fill="#16181d"/><text x="548" y="254" text-anchor="end" fill="#16181d" font-size="14" font-weight="700">temps</text><text x="60" y="14" fill="#16181d" font-size="14" font-weight="700">T (°C)</text><text x="45" y="197" text-anchor="end" fill="#55585f" font-size="13" font-weight="600">0</text><text x="45" y="67" text-anchor="end" fill="#55585f" font-size="13" font-weight="600">100</text><text x="45" y="223" text-anchor="end" fill="#55585f" font-size="13" font-weight="600">−20</text><path d="M52,219L112,193L222,193L302,63L482,63L522,37" fill="none" stroke="#5a3fc4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="94.5" y="221.6" fill="#55585f" font-size="12.5" font-weight="600">glace</text><text x="167" y="183" text-anchor="middle" fill="#55585f" font-size="12.5" font-weight="600">glace + eau</text><text x="239" y="121.5" text-anchor="end" fill="#55585f" font-size="12.5" font-weight="600">eau</text><text x="392" y="53" text-anchor="middle" fill="#55585f" font-size="12.5" font-weight="600">eau + vapeur</text><text x="507" y="29" text-anchor="middle" fill="#55585f" font-size="12.5" font-weight="600">vapeur</text><text x="167" y="213" text-anchor="middle" fill="#55585f" font-size="11.5" font-weight="600">fusion</text><text x="392" y="83" text-anchor="middle" fill="#55585f" font-size="11.5" font-weight="600">ébullition</text></svg>`,
     // schéma des étapes (2,3 kg de glace)
-    schema: `<svg viewBox="0 0 524 96" width="524" height="96" role="img" aria-label="Schéma des étapes : glace à −10 °C (m = 2,3 kg), flèche E1 = 4,81 × 10⁴ J, glace à 0 °C, flèche E2 = 7,66 × 10⁵ J, eau liquide à 0 °C" font-size="13" font-weight="800" text-anchor="middle"><g fill="#3f2a93" font-size="13.5"><text x="57" y="15">−10 °C</text><text x="262" y="15">0 °C</text><text x="467" y="15">0 °C</text></g><rect x="2" y="26" width="110" height="64" rx="8" fill="#ffffff" stroke="#16181d" stroke-width="2"/><rect x="207" y="26" width="110" height="64" rx="8" fill="#ffffff" stroke="#16181d" stroke-width="2"/><path d="M467,26 C505,24 524,44 521,60 C518,80 495,92 465,90 C432,88 410,78 413,58 C416,38 435,28 467,26 Z" fill="#ffffff" stroke="#16181d" stroke-width="2"/><g fill="#16181d" font-size="15.5"><text x="57" y="56">glace</text><text x="262" y="63">glace</text><text x="467" y="63">eau</text></g><text x="57" y="76" font-size="12" font-weight="600" fill="#55585f">m = 2,3 kg</text><g stroke="#55585f" stroke-width="2.6" stroke-linecap="round"><line x1="124" y1="58" x2="186" y2="58"/><line x1="329" y1="58" x2="391" y2="58"/></g><g fill="#55585f"><path d="M198,58 L185,51 L185,65 Z"/><path d="M403,58 L390,51 L390,65 Z"/></g><g fill="#16181d" font-size="15"><text x="160" y="45">E<tspan font-size="11" dy="4">1</tspan></text><text x="365" y="45">E<tspan font-size="11" dy="4">2</tspan></text></g><g fill="#3f2a93" font-size="12"><text x="160" y="80">4,81 × 10<tspan font-size="9" dy="-5">4</tspan><tspan dy="5"> J</tspan></text><text x="365" y="80">7,66 × 10<tspan font-size="9" dy="-5">5</tspan><tspan dy="5"> J</tspan></text></g></svg>`,
+    schema: `<svg viewBox="0 0 524 96" width="524" height="96" role="img" aria-label="Schéma des étapes : glace à −10 °C (m = 2,3 kg), flèche E1 = 4,81 × 10⁴ J, glace à 0 °C, flèche E2 = 7,66 × 10⁵ J, eau liquide à 0 °C" font-size="13" font-weight="800" text-anchor="middle"><g fill="#3f2a93" font-size="13.5"><text x="57" y="15">−10 °C</text><text x="262" y="15">0 °C</text><text x="467" y="15">0 °C</text></g><rect x="2" y="26" width="110" height="64" rx="8" fill="#ffffff" stroke="#16181d" stroke-width="2"/><rect x="207" y="26" width="110" height="64" rx="8" fill="#ffffff" stroke="#16181d" stroke-width="2"/><path d="M467,26 C505,24 524,44 521,60 C518,80 495,92 465,90 C432,88 410,78 413,58 C416,38 435,28 467,26 Z" fill="#ffffff" stroke="#16181d" stroke-width="2"/><g fill="#16181d" font-size="15.5"><text x="57" y="56">glace</text><text x="262" y="63">glace</text><text x="467" y="63">eau</text></g><text x="57" y="76" font-size="12" font-weight="600" fill="#55585f">m = 2,3 kg</text><g stroke="#55585f" stroke-width="2.6" stroke-linecap="round"><line x1="124" y1="58" x2="186" y2="58"/><line x1="329" y1="58" x2="391" y2="58"/></g><g fill="#55585f"><path d="M198,58 L185,51 L185,65 Z"/><path d="M403,58 L390,51 L390,65 Z"/></g><g fill="#16181d" font-size="15"><text x="160" y="45">E<tspan font-size="11" dy="4">1</tspan></text><text x="365" y="45">E<tspan font-size="11" dy="4">2</tspan></text></g><g fill="#3f2a93" font-size="12"><text x="160" y="80">4,81 × 10<tspan font-size="9" dy="-5">4</tspan><tspan dy="5"> J</tspan></text><text x="365" y="80">7,66 × 10<tspan font-size="9" dy="-5">5</tspan><tspan dy="5"> J</tspan></text></g></svg>`,
   };
   const fig = k => `<div class="rev-fig">${F[k]}</div>`;
   const UC = 'J·kg<sup>−1</sup>·K<sup>−1</sup>', UL = 'J·kg<sup>−1</sup>';
@@ -54,7 +54,7 @@
         { q: 'Comment s\'appelle l\'énergie nécessaire pour faire changer d\'état 1 kg d\'un corps pur ? Symbole, unité ?', r: `<p>La <b>chaleur latente L</b>, en ${UL}.</p>` }] },
       { id: 'ce-1-signeL', type: 'savoir', competence: 'Signe de L selon le changement d\'état', faces: [{
         q: 'Signe de L pour une fusion, une vaporisation, une sublimation ? Et pour les transformations inverses ?',
-        r: '<p><b>L &gt; 0</b> (le corps reçoit de l\'énergie) : fusion, vaporisation, sublimation.</p><p><b>L &lt; 0</b> (il en cède) : solidification, liquéfaction, condensation.</p><p class="rev-formule">L<sub>solidification</sub> = −L<sub>fusion</sub></p>' }] },
+        r: '<p><b>L &gt; 0</b> (le corps reçoit de l\'énergie) : fusion, vaporisation, sublimation.</p><p><b>L &lt; 0</b> (il en cède) : solidification, liquéfaction, condensation.</p><p class="rev-formule">L<sub>solidification</sub> = −L<sub>fusion</sub></p>' }] },
       { id: 'ce-1-liaisonH', type: 'definition', competence: 'Décrire la liaison hydrogène', faces: [
         { q: 'Qu\'est-ce qu\'une liaison hydrogène entre deux molécules d\'eau ?', r: fig('lhLeg') + '<p>Elle relie un <b>H (δ<sup>+</sup>)</b> d\'une molécule au <b>O (2δ<sup>−</sup>)</b> d\'une <b>autre</b> molécule (pointillés).</p>' },
         { q: fig('lh') + 'Comment s\'appelle la liaison en pointillés ? Entre quels atomes ?', r: '<p><b>Liaison hydrogène</b> : entre un H (δ<sup>+</sup>) d\'une molécule et le O (2δ<sup>−</sup>) d\'une autre molécule.</p>' }] },
@@ -94,25 +94,25 @@
         { q: 'Comment s\'appelle une pression mesurée par rapport à la pression atmosphérique ?', r: '<p>Une <b>pression relative</b>.</p>' }] },
     ] },
     { id: 'm3', module: 3, titre: 'Énergie et changement de température', apres: ['module_3_cours'], cartes: [
-      { id: 'ce-3-formule', type: 'formule', competence: 'Calculer Q = m c (Tf − Ti) avec les bonnes unités', faces: [
+      { id: 'ce-3-formule', type: 'formule', competence: 'Calculer Q = m c (Tf − Ti) avec les bonnes unités', faces: [
         { q: 'Énergie Q reçue par un corps de masse m qui passe de T<sub>i</sub> à T<sub>f</sub> sans changer d\'état ?<small>Formule et unités</small>',
-          r: `<p class="rev-formule">Q = m × c × (T<sub>f</sub> − T<sub>i</sub>)</p><p class="rev-unites">Q en J · m en kg · c en ${UC}</p>` },
-        { q: '<p class="rev-formule">Q = m × c × (T<sub>f</sub> − T<sub>i</sub>)</p>Que calcule-t-on ? Que représente chaque lettre ?',
+          r: `<p class="rev-formule">Q = m × c × (T<sub>f</sub> − T<sub>i</sub>)</p><p class="rev-unites">Q en J · m en kg · c en ${UC}</p>` },
+        { q: '<p class="rev-formule">Q = m × c × (T<sub>f</sub> − T<sub>i</sub>)</p>Que calcule-t-on ? Que représente chaque lettre ?',
           r: `<p>L'énergie <b>reçue (Q &gt; 0) ou cédée (Q &lt; 0)</b> par un corps qui change de température <b>sans changer d'état</b>.</p><p>m : masse (kg) · c : capacité thermique massique (${UC}) · T<sub>i</sub>, T<sub>f</sub> : températures initiale et finale.</p>` }] },
       { id: 'ce-3-c', type: 'definition', competence: 'Capacité thermique massique', faces: [
         { q: 'Capacité thermique massique c : unité ? Dépend-elle de l\'état ?', r: `<p>c en <b>${UC}</b> (ou J·kg<sup>−1</sup>·°C<sup>−1</sup>).</p><p>Elle <b>dépend de l'état</b> : eau 4 180, glace 2 090, vapeur 2 010 ${UC}.</p>` },
-        { q: 'Comment s\'appelle la grandeur c de Q = m c ΔT ? Unité ?', r: `<p>La <b>capacité thermique massique</b>, en ${UC}.</p>` }] },
+        { q: 'Comment s\'appelle la grandeur c de Q = m c ΔT ? Unité ?', r: `<p>La <b>capacité thermique massique</b>, en ${UC}.</p>` }] },
       { id: 'ce-3-signe', type: 'savoir', competence: 'Signe de Q : énergie reçue ou cédée', faces: [{
         q: 'Que signifie le signe de Q ?',
         r: '<p><b>Q &gt; 0</b> : le corps <b>reçoit</b> de l\'énergie, il chauffe.</p><p><b>Q &lt; 0</b> : il <b>cède</b> de l\'énergie, il refroidit.</p>' }] },
       { id: 'ce-3-reflexe', type: 'reflexe', competence: 'Conversions et températures négatives', faces: [{
-        q: '250 g de glace, c = 2,09 kJ·kg<sup>−1</sup>·K<sup>−1</sup>, de −20 °C à 0 °C. Que vérifies-tu avant de calculer Q ?',
-        r: `<ol><li>m en kg : <b>0,250 kg</b>.</li><li>c en J : <b>2 090 ${UC}</b>.</li><li>Températures négatives : T<sub>f</sub> − T<sub>i</sub> = 0 − (−20) = <b>20</b>.</li></ol>` }] },
+        q: '250 g de glace, c = 2,09 kJ·kg<sup>−1</sup>·K<sup>−1</sup>, de −20 °C à 0 °C. Que vérifies-tu avant de calculer Q ?',
+        r: `<ol><li>m en kg : <b>0,250 kg</b>.</li><li>c en J : <b>2 090 ${UC}</b>.</li><li>Températures négatives : T<sub>f</sub> − T<sub>i</sub> = 0 − (−20) = <b>20</b>.</li></ol>` }] },
     ] },
     { id: 'm4', module: 4, titre: 'Énergie et changement d\'état', apres: ['module_4_cours'], cartes: [
-      { id: 'ce-4-formule', type: 'formule', competence: 'Calculer Q = m L avec les bonnes unités', faces: [
-        { q: 'Énergie Q pour faire changer d\'état une masse m d\'un corps pur ?<small>Formule et unités</small>', r: `<p class="rev-formule">Q = m × L</p><p class="rev-unites">Q en J · m en kg · L en ${UL}</p>` },
-        { q: '<p class="rev-formule">Q = m × L</p>Que calcule-t-on ? Que représente chaque lettre ?', r: `<p>L'énergie pour faire <b>changer d'état</b> la masse m, à température constante.</p><p>m : masse (kg) · L : chaleur latente (${UL}).</p>` }] },
+      { id: 'ce-4-formule', type: 'formule', competence: 'Calculer Q = m L avec les bonnes unités', faces: [
+        { q: 'Énergie Q pour faire changer d\'état une masse m d\'un corps pur ?<small>Formule et unités</small>', r: `<p class="rev-formule">Q = m × L</p><p class="rev-unites">Q en J · m en kg · L en ${UL}</p>` },
+        { q: '<p class="rev-formule">Q = m × L</p>Que calcule-t-on ? Que représente chaque lettre ?', r: `<p>L'énergie pour faire <b>changer d'état</b> la masse m, à température constante.</p><p>m : masse (kg) · L : chaleur latente (${UL}).</p>` }] },
       { id: 'ce-4-palier', type: 'graphique', competence: 'Palier de température pendant un changement d\'état', faces: [{
         q: 'Que montrent les paliers de cette courbe ?' + fig('palier'),
         r: '<p>Des <b>changements d\'état</b> : pendant le changement d\'état d\'un corps pur, la <b>température reste constante</b>. Eau à 1 bar : fusion à 0 °C, ébullition à 100 °C.</p>' }] },
@@ -120,22 +120,22 @@
         q: 'Quelle astuce permet de trouver le signe de L ?',
         r: '<p>Vers un état <b>plus désordonné</b> (besoin d\'énergie) : <b>L &gt; 0</b>. Vers un état plus ordonné : <b>L &lt; 0</b>.</p><p>Transformation inverse : même valeur, signe opposé.</p>' }] },
       { id: 'ce-4-unites', type: 'reflexe', competence: 'Unités de L', faces: [{
-        q: 'L est donnée en kJ·kg<sup>−1</sup> et m en g. Que fais-tu avant de calculer Q = m L ?',
+        q: 'L est donnée en kJ·kg<sup>−1</sup> et m en g. Que fais-tu avant de calculer Q = m L ?',
         r: `<p>L × 10<sup>3</sup> pour l'avoir en ${UL}, et m en kg (÷ 1 000).</p><p>Ou bien : L en J·g<sup>−1</sup> et m en g.</p>` }] },
     ] },
     { id: 'm5', module: 5, titre: 'La méthode du schéma des étapes', apres: ['module_5a_cours'], cartes: [
       { id: 'ce-5-methode', type: 'methode', competence: 'Les étapes de la méthode du schéma', faces: [{
         q: 'Méthode du schéma des étapes : que fais-tu, dans l\'ordre ?',
-        r: '<ol><li>Une <b>bulle</b> par état et par température (état, température, pression si besoin).</li><li>Une <b>flèche</b> par étape : Q<sub>1</sub>, Q<sub>2</sub>…</li><li>Pour chaque flèche : <b>Q = m c ΔT</b> (même état) ou <b>Q = m L</b> (même température).</li><li><b>Q = Q<sub>1</sub> + Q<sub>2</sub> + …</b></li></ol>' }] },
+        r: '<ol><li>Une <b>bulle</b> par état et par température (état, température, pression si besoin).</li><li>Une <b>flèche</b> par étape : Q<sub>1</sub>, Q<sub>2</sub>…</li><li>Pour chaque flèche : <b>Q = m c ΔT</b> (même état) ou <b>Q = m L</b> (même température).</li><li><b>Q = Q<sub>1</sub> + Q<sub>2</sub> + …</b></li></ol>' }] },
       { id: 'ce-5-choix', type: 'savoir', competence: 'Choisir la formule pour chaque flèche', faces: [{
         q: 'Quelle formule pour une flèche entre deux bulles de même état ? Entre deux états différents ?',
-        r: '<div class="rev-defile"><table class="rev-tab"><tr><th>entre deux bulles…</th><th>formule</th></tr><tr><td>même état, températures différentes</td><td>Q = m c<sub>état</sub> (T<sub>f</sub> − T<sub>i</sub>)</td></tr><tr><td>états différents, même température</td><td>Q = m L</td></tr></table></div>' }] },
+        r: '<div class="rev-defile"><table class="rev-tab"><tr><th>entre deux bulles…</th><th>formule</th></tr><tr><td>même état, températures différentes</td><td>Q = m c<sub>état</sub> (T<sub>f</sub> − T<sub>i</sub>)</td></tr><tr><td>états différents, même température</td><td>Q = m L</td></tr></table></div>' }] },
       { id: 'ce-5-schema', type: 'methode', competence: 'Dessiner le schéma d\'un problème à deux étapes', faces: [{
         q: 'Dessine le schéma des étapes : 2,3 kg de glace à −10 °C deviennent de l\'eau liquide à 0 °C.',
-        r: fig('schema') + '<p>E = E<sub>1</sub> + E<sub>2</sub> ≈ 8,14 × 10<sup>5</sup> J</p>' }] },
+        r: fig('schema') + '<p>E = E<sub>1</sub> + E<sub>2</sub> ≈ 8,14 × 10<sup>5</sup> J</p>' }] },
       { id: 'ce-5-refroid', type: 'savoir', competence: 'Refroidissement : signes des énergies', faces: [{
         q: 'Refroidissement : quel est le signe des énergies ? Quelles chaleurs latentes utiliser ?',
-        r: '<p>Toutes <b>négatives</b> : T<sub>f</sub> − T<sub>i</sub> &lt; 0, L<sub>liquéfaction</sub> = −L<sub>vap</sub>, L<sub>solidification</sub> = −L<sub>fus</sub>. Le corps cède de l\'énergie.</p>' }] },
+        r: '<p>Toutes <b>négatives</b> : T<sub>f</sub> − T<sub>i</sub> &lt; 0, L<sub>liquéfaction</sub> = −L<sub>vap</sub>, L<sub>solidification</sub> = −L<sub>fus</sub>. Le corps cède de l\'énergie.</p>' }] },
     ] },
   ]);
 })();

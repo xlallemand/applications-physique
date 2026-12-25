@@ -69,14 +69,14 @@
 
   // erreurs fréquentes : Ka calculé à partir d'un pKa (valeur proposée v)
   function diagKa(v, Ka, pKa) {
-    if (pKa != null && TAB.proche(v, Math.pow(10, pKa), .03)) return `L'exposant doit être négatif : ${KA} = 10<sup>${M}${PKA}</sup>.`;
-    if (pKa != null && Math.abs(v - pKa) < .01) return `Tu as recopié le ${PKA} : ${KA} = 10<sup>${M}${PKA}</sup>, avec la touche 10<sup>x</sup>.`;
+    if (pKa != null && TAB.proche(v, Math.pow(10, pKa), .03)) return `L'exposant doit être négatif : ${KA} = 10<sup>${M}${PKA}</sup>.`;
+    if (pKa != null && Math.abs(v - pKa) < .01) return `Tu as recopié le ${PKA} : ${KA} = 10<sup>${M}${PKA}</sup>, avec la touche 10<sup>x</sup>.`;
     if (pKa != null && TAB.proche(v, Math.exp(-pKa), .03)) return `Tu as utilisé e<sup>x</sup> : il faut la touche <b>10<sup>x</sup></b>.`;
     return null;
   }
   // pKa calculé à partir d'un Ka
   function diagPKa(v, pKa, Ka) {
-    if (Math.abs(v + pKa) < .06) return `Attention au signe : ${PKA} = ${M}log ${KA}. Le log d'un nombre plus petit que 1 est négatif, le signe ${M} rend le ${PKA} positif.`;
+    if (Math.abs(v + pKa) < .06) return `Attention au signe : ${PKA} = ${M}log ${KA}. Le log d'un nombre plus petit que 1 est négatif, le signe ${M} rend le ${PKA} positif.`;
     if (Ka && Math.abs(v + Math.log(Ka)) < .06) return 'Tu as utilisé la touche <b>ln</b> : il faut <b>log</b>, le logarithme décimal.';
     return null;
   }
@@ -261,16 +261,20 @@
   ];
   const NUM = ['①', '②', '③', '④'];
   function distrib(o) {
-    o = Object.assign({ xmin: 0, xmax: 14, k: 1, w: 640, h: 300 }, o);
+    // téléphone : le graphique est dessiné à la largeur de l'écran (textes à leur vraie taille, marges resserrées)
+    const petit = !o.w && window.innerWidth < 640, large = Math.max(260, window.innerWidth - 84);
+    o = Object.assign({ xmin: 0, xmax: 14, k: 1, w: petit ? large : 640, h: petit ? 290 : 300 }, o);
     const conc = o.conc != null, ymax = o.ymax || (conc ? o.conc * 1.1 : 100);
     // o.aligne : marge droite élargie pour la flèche et le nom « pH » du diagramme de prédominance du dessus
-    const m = { g: MARGES.g, d: o.aligne ? MARGES.d : 16, h: 18, b: 34 }, L = o.w - m.g - m.d, H = o.h - m.h - m.b;
+    const m = { g: petit ? 32 : MARGES.g, d: o.aligne ? MARGES.d : petit ? 10 : 16, h: 18, b: petit ? 26 : 34 }, L = o.w - m.g - m.d, H = o.h - m.h - m.b;
     const px = x => m.g + (x - o.xmin) / (o.xmax - o.xmin) * L, py = y => m.h + (ymax - y) / ymax * H;
     let g = '';
     // quadrillage et graduations
     const pasX = o.pasX || 1, pasY = o.pasY || (conc ? o.conc / 5 : 10);
     for (let x = Math.ceil(o.xmin / pasX) * pasX; x <= o.xmax + 1e-9; x += pasX) {
       g += `<line x1="${px(x)}" y1="${py(0)}" x2="${px(x)}" y2="${py(ymax)}" class="ph-grille"/>`;
+      // graduations trop serrées : un nombre sur deux, le quadrillage reste complet
+      if (L * pasX / (o.xmax - o.xmin) < 23 && Math.round(x / pasX) % 2) continue;
       g += `<text x="${px(x)}" y="${py(0) + 17}" class="ph-graduation" text-anchor="middle">${fmt(+x.toFixed(4))}</text>`;
     }
     for (let y = 0; y <= ymax + 1e-12; y += pasY) {
@@ -367,6 +371,15 @@
       <path d="M5,3 L7,6 L7,${h - 14} A10,10 0 0 0 27,${h - 14} L27,6 L29,3" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
   }
 
+  // indicateurs en bandes colorées : « jaune | 6,0 – 7,6 | bleu »
+  const rgb = c => `rgb(${c.join(',')})`;
+  const bandes = ids => `<div class="fab-bandes"><div class="fab-bandes-l"><span>Forme acide<br>(pH bas)</span><span>Zone de<br>virage</span><span>Forme basique<br>(pH haut)</span></div>${ids.map(id => {
+    const I = INDICATEURS[id];
+    return `<div><div class="fab-bande-n">${I.nom[0].toUpperCase() + I.nom.slice(1)} : ${PKA} = ${fmt(I.pKa)}</div><div class="fab-bande"><div><i style="background:${rgb(I.acide)}"></i><span>${I.cA}</span></div><div><i style="background:linear-gradient(90deg,${rgb(I.acide)},${rgb(I.base)})"></i><span><b>${I.zone.map(z => fmt(z, 1)).join(' – ')}</b></span></div><div><i style="background:${rgb(I.base)}"></i><span>${I.cB}</span></div></div></div>`;
+  }).join('')}</div>`;
+  // fraction écrite à deux étages
+  const fr = (n, d) => `<span class="som-fr"><span>${n}</span><span>${d}</span></span>`;
+
   /* ============================================================
      PAGE SUR UN ÉCRAN : cadre, défis, curseurs
      (repris de energie-travail/modules/sim.js ; classes fab-sim… de fab.css)
@@ -461,17 +474,17 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Acides forts, bases fortes, équilibre chimique', desc: 'Acide fort dans l\'eau = H₃O⁺, base forte = HO⁻ ; transformation non totale, taux d\'avancement τ', fiche: 'fiche_1', sousModules: true,
+    { n: 1, titre: 'Acides forts, bases fortes, équilibre chimique', desc: 'Acide fort dans l\'eau = H₃O⁺, base forte = HO⁻ ; transformation non totale, taux d\'avancement τ', fiche: 'fiche_1', sousModules: true,
       parties: [
         { nom: 'Acides forts et bases fortes', slug: 'forts', cours: 'module_1a_cours', noms: { cours: 'Cours : acides forts et bases fortes' } },
         { nom: 'Équilibre chimique et taux d\'avancement', slug: 'equilibre', cours: 'module_1b_cours', noms: { cours: 'Cours : équilibre chimique et taux d\'avancement' } },
         { nom: 'Acides forts, équilibre chimique', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Ka, pKa, Ke', desc: 'Constante d\'acidité, pKa = −log Ka, comparer la force des acides et des bases, produit ionique de l\'eau', fiche: 'fiche_2', sousModules: true,
+    { n: 2, titre: 'Ka, pKa, Ke', desc: 'Constante d\'acidité, pKa = −log Ka, comparer la force des acides et des bases, produit ionique de l\'eau', fiche: 'fiche_2', sousModules: true,
       parties: [
         { nom: 'Constante d\'acidité Ka et pKa', slug: 'ka', cours: 'module_2a_cours', noms: { cours: 'Cours : constante d\'acidité Ka et pKa' } },
         { nom: 'Produit ionique de l\'eau Ke', slug: 'ke', cours: 'module_2b_cours', noms: { cours: 'Cours : produit ionique de l\'eau Ke' } },
         { nom: 'Ka, pKa, Ke', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Diagrammes de prédominance et de distribution', desc: 'pH = pKa + log([A⁻]/[AH]), espèce prédominante, diagramme de distribution, indicateurs colorés, solutions tampons, acides α-aminés', fiche: 'fiche_3', sousModules: true,
+    { n: 3, titre: 'Diagrammes de prédominance et de distribution', desc: 'pH = pKa + log([A⁻]/[AH]), espèce prédominante, diagramme de distribution, indicateurs colorés, solutions tampons, acides α-aminés', fiche: 'fiche_3', sousModules: true,
       parties: [
         { nom: 'pH et pKa', slug: 'relation', cours: 'module_3a_cours', noms: { cours: 'Cours : relation entre pH et pKa' } },
         { nom: 'Diagramme de prédominance', slug: 'predominance', cours: 'module_3b_cours', noms: { cours: 'Cours : diagramme de prédominance' } },
@@ -492,7 +505,7 @@
   window.FAB = {
     H3O, HO, KA, PKA, KE, UNITE, c, ceq, CALC, G, droit, diagKa, diagPKa,
     tableau, partieTableau, ETIQ, diagTableau,
-    predo, partiePredo, distrib, fractions, STYLES, alanine, INDICATEURS, couleurInd, teinte, tube,
+    predo, partiePredo, distrib, fractions, STYLES, alanine, INDICATEURS, couleurInd, teinte, tube, bandes, fr,
     cadre, defis, reglage, rac,
     PLAN, menu, accueil,
   };

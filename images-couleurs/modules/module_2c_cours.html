@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : relation de conjugaison — Images et couleurs</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="ic.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="ic.js"></script>
+<script src="../../lunette-astronomique/modules/construction.js"></script>
+<script src="../../lunette-astronomique/modules/figures.js"></script>
+<script src="../../lunette-astronomique/modules/algebrique.js"></script>
+<script src="construction-image.js"></script>
+<script src="relations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 3 / 3</span>
+    <h2 class="er-titre">Relation de conjugaison</h2>
+    <p class="er-contexte">Où est l'image ? La construction le montre ; la <b>relation de conjugaison</b> le calcule.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2c : relation de conjugaison.
+   1. La relation ; calculer OA′ (exemple : f′ = 3,0 cm, OA = −8,0 cm → OA′ = 4,8 cm)
+   2. Calculer f′ ou OA
+   3. Conjugaison et grandissement ensemble (image réelle, loupe)
+   ============================================================ */
+const { exemple } = COURS;
+const { o, fr, demo, versCours, melanger } = LA, B = IC.B, cal = IC.cal;
+const fixe = (f, a, h) => IC.cas([[f, a]], h);
+// cas tous différents dans la page
+const REELS = melanger(IC.CAS_REELS.filter(x => x[0] !== 3)).map(x => IC.cas([x])), LOUPES = melanger(IC.CAS_LOUPES.filter(x => x[0] !== 6)).map(x => IC.cas([x]));
+
+/* ---------- 1. Calculer OA′ ---------- */
+function etape1(c) {
+  const carte = c.carte('1. Calculer la position de l\'image'), k = fixe(3, -8, 2);
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Relation de conjugaison.</b></p>
+        <p class="crs-formule">${IC.CONJ}</p>
+        <p>${B.OA}, ${B.OAp} et f′ sont dans la <b>même unité</b>.</p></div>
+      <div class="cle"><p><b class="cle-titre">Méthode pour ${B.OAp}.</b></p>
+        <ul class="er-liste"><li>Écris les données <b>avec leur signe</b> : ${B.OA} est négatif.</li>
+          <li>Isole l'inverse : ${fr('1', B.OAp)} = ${fr('1', 'f′')} + ${fr('1', B.OA)}.</li>
+          <li>Calcule cette somme, <b>puis prends l'inverse</b> (touche x<sup>−1</sup>).</li></ul></div>
+    </div>
+    ${exemple(`<p>Un objet est à 8,0 cm devant une lentille de distance focale f′ = 3,0 cm. L'objet est avant la lentille : ${B.OA} = −8,0 cm.</p>
+      ${IC.demoConj(k)}
+      <p>La construction donne le même résultat (1 carreau = 1 cm).</p>
+      ${IC.figImage(LA.sitAlg({ f: 3, a: -8, h: 2 }))}`)}`);
+  c.aToi(carte, [
+    { titre: 'Le bon calcul', enonce: `<p>${IC.donnees(REELS[0], ['f', 'a'])}</p>`, parties: [
+      versCours({ type: 'choix', colonne: true, q: `Quel calcul donne ${fr('1', B.OAp)} ?`, bonne: 'ok',
+        options: [o('ok', `${fr('1', IC.n(REELS[0].f))} + ${fr('1', IC.n(REELS[0].a))}`), o('plus', `${fr('1', IC.n(REELS[0].f))} + ${fr('1', IC.n(-REELS[0].a))}`), o('inv', fr('1', `${IC.n(REELS[0].f)} + (${IC.n(REELS[0].a)})`))],
+        indices: { plus: `${B.OA} est négatif : garde son signe.`, inv: 'L\'inverse d\'une somme n\'est pas la somme des inverses.' },
+        solution: `<p>${fr('1', B.OAp)} = ${fr('1', 'f′')} + ${fr('1', B.OA)}, avec ${B.OA} < 0.</p>` }),
+      versCours(IC.qConj(REELS[0]))] },
+    { titre: 'Encore une fois, tout seul', enonce: `<p>Un objet est à ${IC.n(-REELS[1].a)} cm devant une lentille convergente de distance focale f′ = ${IC.n(REELS[1].f)} cm.</p>`, parties: [
+      versCours({ type: 'choix', q: `Que vaut ${B.OA} ?`, bonne: 'm', options: [o('m', `${IC.n(REELS[1].a)} cm`), o('p', `+${IC.n(-REELS[1].a)} cm`)], indice: 'De O vers A, dans quel sens vas-tu ?', solution: `<p>L'objet est avant la lentille : ${B.OA} < 0.</p>` }),
+      versCours(IC.qConj(REELS[1]))] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. f′ ou OA ---------- */
+function etape2(c) {
+  const carte = c.carte('2. Calculer f′ ou la position de l\'objet'), k = fixe(3, -12, 2);
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>La même relation donne aussi la distance focale, ou la position de l'objet. On isole d'abord l'inverse de ce que l'on cherche.</p>
+      <div class="cle"><p class="crs-formule">${fr('1', 'f′')} = ${fr('1', B.OAp)} − ${fr('1', B.OA)}</p>
+        <p class="crs-formule">${fr('1', B.OA)} = ${fr('1', B.OAp)} − ${fr('1', 'f′')}</p></div>
+      <p>Attention : ${B.OA} est négatif. Soustraire un nombre négatif revient à ajouter.</p>
+    </div>
+    ${exemple(`<p>Un objet à 12 cm devant la lentille donne une image nette sur un écran, 4,0 cm après la lentille : ${B.OA} = −12 cm et ${B.OAp} = 4,0 cm.</p>
+      ${IC.demoFocale(k)}`)}`);
+  c.aToi(carte, [
+    { titre: 'Trouver la distance focale', enonce: `<p>Une image nette se forme sur un écran : ${IC.donnees(REELS[2], ['a', 'ap'])}.</p>`, parties: [versCours(IC.qFocale(REELS[2]))] },
+    { titre: 'Trouver la position de l\'objet', enonce: `<p>${IC.donnees(REELS[3], ['f', 'ap'])}</p>`, parties: [versCours(IC.qObjet(REELS[3]))] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Les deux relations ---------- */
+function etape3(c) {
+  const carte = c.carte('3. Les deux relations ensemble'), k = fixe(6, -4, 1);
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Pour décrire complètement une image, enchaîne les deux relations.</p>
+      <div class="cle"><ul class="er-liste"><li><b>Conjugaison</b> → ${B.OAp} : position ; signe + : réelle, signe − : virtuelle.</li>
+          <li><b>Grandissement</b> → γ : sens et taille.</li>
+          <li>${B.ApBp} = γ × ${B.AB} → taille algébrique de l'image.</li></ul></div>
+    </div>
+    ${exemple(`<p>Une loupe de distance focale f′ = 6,0 cm ; un insecte de 1,0 cm à 4,0 cm devant elle : ${B.OA} = −4,0 cm.</p>
+      ${IC.demoConj(k)}
+      ${IC.demoGamma(k, 'distances')}
+      ${IC.demoTaille(k)}
+      <p>L'image est virtuelle, droite (γ > 0) et trois fois plus grande que l'insecte.</p>`)}`);
+  const tout = k => [IC.qConj(k), IC.qReelle(k), IC.qGamma(k, 'distances'), IC.qSensTaille(k), IC.qTaille(k)].map(versCours);
+  c.aToi(carte, [
+    { titre: 'Un objet et son image', enonce: `<p>${IC.donnees(REELS[4], ['f', 'a', 'h'])}</p>`, parties: tout(REELS[4]) },
+    { titre: 'Un objet plus près de la lentille', enonce: `<p>${IC.donnees(LOUPES[0], ['f', 'a', 'h'])}</p>`, parties: tout(LOUPES[0]) },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p class="crs-formule">${IC.CONJ}</p>
+      <p class="crs-formule">γ = ${fr(B.ApBp, B.AB)} = ${fr(B.OAp, B.OA)}</p></div>
+    <div class="cle"><p>${B.OA} < 0 : garde son signe. Même unité partout. Prends l'inverse à la fin.</p></div>
+    <div class="cle"><p>${B.OAp} > 0 : image réelle. ${B.OAp} < 0 : image virtuelle.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions : relations →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#conjugaison">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+IC.menu('module_2c_cours');
+</script>
+</body>
+</html>

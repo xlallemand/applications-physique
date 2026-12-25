@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : questions — Incertitudes de mesure (STI2D)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="sti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/notice.js"></script>
+<script src="sti.js"></script>
+<script src="glisser.js"></script>
+<script src="comparer.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 3 : 10 questions.
+   1. reconnaître type A et type B   2. formule fournie   3. graduation / √3 puis écrire le résultat   4. notice simple
+   5. valeur d'un digit   6. notice : pourcentage et digits   7. bonne ligne de la notice   8. trouver l'erreur
+   9. notice d'un autre appareil   10. quel appareil est le plus précis (questions 4 à 9 : INC.QN, notice.js)
+   ============================================================ */
+const { o, fq, fr, rac, demo, fmt, cs, hasard, melanger, proche, TYPE_B, ecrireU, ecrireX, decimales } = INC;
+function typeAB() {
+  return { theme: 'Type A ou type B', parties: [{ type: 'grille', q: 'Quel type d\'évaluation de l\'incertitude-type faut-il faire ?', options: [o('a', 'type A'), o('b', 'type B')], lignes: melanger([
+    { id: 1, label: 'On mesure 10 fois la tension d\'une batterie.', bonne: 'a', indice: 'Plusieurs mesures de la même grandeur : on peut faire des statistiques.' },
+    { id: 2, label: 'On relève une fois la puissance sur un wattmètre.', bonne: 'b', indice: 'Avec une seule mesure, pas de statistiques possibles.' },
+    { id: 3, label: 'On mesure le niveau sonore au passage de 8 trains identiques.', bonne: 'a', indice: 'Plusieurs mesures de la même grandeur : on peut faire des statistiques.' },
+    { id: 4, label: 'On lit la température d\'une boisson sur un thermomètre.', bonne: 'b', indice: 'Une seule mesure : on utilise la notice du thermomètre.' }]).slice(0, 3), solution: '<p>Type A : beaucoup de mesures de la même grandeur, traitées par statistiques. Type B : une seule mesure.</p>' }] };
+}
+function quelle() {
+  const S = hasard(TYPE_B.filter(a => !a.fournie));
+  return { theme: 'Choisir la formule', enonce: `<p>On fait une seule mesure avec ${S.nom}. L'énoncé ne donne aucune formule d'incertitude.</p>`, parties: [fq.choix(`Que vaut u(${S.gr}) ?`, [o('3', fr('graduation', rac('3'))), o('6', fr('graduation', rac('6'))), o('n', fr('σ<sub>n−1</sub>', rac('n'))), o('2', fr('graduation', '2'))], '3', { indices: { 6: 'Cette formule (règle, deux lectures) serait fournie. Celle à connaître est avec √3.', n: 'C\'est le type A : il faudrait plusieurs mesures.', 2: 'La formule à connaître est avec √3.' }, solution: `<p>u(${S.gr}) = ${fr('graduation', rac('3'))}, la seule formule à connaître.</p>` })] };
+}
+const diagB = S => v => {
+  const h = INC.lire(S.h);
+  return proche(v, h, .01) ? 'Tu as oublié de diviser par la racine.' : S.b === 12 && proche(v, h / Math.sqrt(3), .02) ? 'Tu as oublié le 2 du dénominateur.' : S.b === 12 && proche(v, h / 2 * Math.sqrt(3), .02) ? 'Mets le dénominateur entre parenthèses.'
+    : S.b === 3 && proche(v, h / 3, .02) ? 'Divise par √3, pas par 3.' : S.b === 6 && proche(v, h / 6, .02) ? 'Divise par √6, pas par 6.' : S.b === 6 && proche(v, h / Math.sqrt(3), .02) ? 'La formule fournie est avec √6.' : '';
+};
+const calcB = S => [`u(${S.gr}) = ${fr(S.h, S.bh || rac(S.b))}`, `= ${ecrireU(S.u)} ${S.unite}`];
+const partieU = S => fq.nombre(`Calcule u(${S.gr}), avec 2 chiffres significatifs.`, `u(${S.gr}) =`, S.u, S.unite, { signe: false, calc: true, tol: Math.pow(10, -decimales(S.u)) * .6, affiche: ecrireU(S.u), diag: diagB(S), solution: demo(calcB(S)) });
+let F, G;
+function fournie(k) {
+  const S = F[k];
+  return { theme: 'Formule fournie', enonce: `<p>On utilise ${S.nom} : ${S.donnee}.</p><p>Formule fournie : u(${S.gr}) = ${S.formule}</p>`, parties: [partieU(S)] };
+}
+function graduation2() {
+  const S = G[0];
+  return { theme: 'Écrire le résultat', enonce: `<p>Avec ${S.nom}, on lit ${S.gr} = ${fmt(S.x)} ${S.unite}. Aucune formule n'est fournie.</p>`, parties: [{ type: 'resultat', q: `Calcule u(${S.gr}), puis écris le résultat.`, nom: S.gr, x: S.x, u: S.u, unite: S.unite, solution: demo(calcB(S).concat([`> Même dernière décimale :`, `${S.gr} = ${ecrireX(S.x, S.u)} ${S.unite}`])) }] };
+}
+// même mesure avec deux appareils : la précision la plus petite, une fois les digits convertis
+function plusPrecis() {
+  const S = hasard([
+    { t: 'une tension proche de 12 V', U: 'V', a: { nom: 'A', x: 12.04, res: .01, dec: 2, p: .5, nd: 3 }, b: { nom: 'B', x: 12.1, res: .1, dec: 1, p: .5, nd: 3 }, m: 'Le pourcentage et le nombre de digits sont les mêmes, mais un digit de B vaut dix fois plus.' },
+    { t: 'une température proche de 25 °C', U: '°C', a: { nom: 'A', x: 25.3, res: .1, dec: 1, p: 1, nd: 2 }, b: { nom: 'B', x: 25, res: 1, dec: 0, p: .5, nd: 1 }, m: 'B a un plus petit pourcentage, mais un seul de ses digits vaut déjà 1 °C.' }]);
+  const L = melanger([S.a, S.b]).map((x, i) => Object.assign({ gr: 'x', unite: S.U }, x, { n: i + 1 })), bon = L.find(x => x.nom === 'A').n;
+  return { theme: 'Le plus précis', enonce: `<p>On mesure ${S.t} avec deux appareils.</p>${L.map(x => `<p>Appareil ${x.n} : il affiche ${fmt(x.x, x.dec)} ${S.U}. Δ = ${INC.ecrireNotice(x)}</p>`).join('')}`, parties: [fq.choix('Lequel est le plus précis ?', [o('1', 'l\'appareil 1'), o('2', 'l\'appareil 2')], String(bon), { melanger: false, indice: 'Calcule Δ pour chacun : regarde bien ce que vaut 1 digit sur chaque écran.',
+    solution: `${L.map(x => `<p>Appareil ${x.n} : Δ = ${cs(INC.precision(x), 2)} ${S.U}</p>`).join('')}<p>${S.m.replace(/\bB\b/g, `l'appareil ${3 - bon}`).replace(/^l/, 'L')}</p>` })] };
+}
+INC.serie({ app: document.getElementById('app'), badge: 'MODULE 3 · QUESTIONS', titre: 'Type B : la notice d\'un appareil', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
+  questions: () => { F = melanger(TYPE_B.filter(a => a.fournie)); G = melanger(TYPE_B.filter(a => !a.fournie)); const Q = INC.QN; return [typeAB(), hasard([quelle, () => fournie(0)])(), graduation2(), Q.autre(), Q.digit(), Q.notice(), Q.ligne(), Q.erreur(), Q.notice(), plusPrecis()]; },
+  revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_4a_cours.html', label: 'Module 4 : grandeur calculée →' } });
+INC.menu('module_3_questions');
+</script>
+</body>
+</html>

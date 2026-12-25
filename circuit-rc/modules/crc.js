@@ -187,6 +187,19 @@
     if (p.tol != null) return Math.abs(v - p.valeur) <= p.tol + 1e-12;
     return proche(v, p.valeur, p.rel == null ? .005 : p.rel);
   }
+  /* Arrondi correct : la saisie s est la valeur attendue arrondie au même rang qu'elle, avec au moins
+     2 chiffres significatifs (3 si la question les demande), ou la réponse telle qu'on l'affiche.
+     Elle est alors juste, même si l'arrondi l'éloigne de plus de p.rel de la valeur exacte
+     (sauf calcul exact : p.rel < 1 %). */
+  function bienArrondi(s, valeur, p, affichee) {
+    if (p.tol != null || p.rel == null && affichee != null || p.rel < .01) return false;
+    const v = lire(s);
+    if (isNaN(v)) return false;
+    if (affichee != null && v === lire(affichee)) return true;
+    const t = String(s).replace(/[^\d.,]/g, '').replace(',', '.'), d = (t.split('.')[1] || '').length;
+    const chiffres = t.replace('.', '').replace(/^0+/, '').length;
+    return chiffres >= (/(3|trois) chiffres/.test(p.q || '') ? 3 : 2) && Math.abs(v - valeur) <= .5 * Math.pow(10, -d) * (1 + 1e-6);
+  }
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
@@ -214,7 +227,7 @@
       if (api.fini()) return;
       const v = lire(ch.input.value);
       if (isNaN(v)) { secouer(d); api.message('Écris un nombre (avec une virgule si besoin).'); return; }
-      if (juste(v, p)) { ch.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (juste(v, p) || bienArrondi(ch.input.value, p.valeur, p, affichage(p))) { ch.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
@@ -289,7 +302,7 @@
       if (isNaN(va)) { secouer(d); api.message('Écris le nombre devant la puissance de 10.'); return; }
       if (isNaN(vn) || !Number.isInteger(vn)) { secouer(d); api.message('Écris l\'exposant de la puissance de 10 (un nombre entier).'); return; }
       const v = va * Math.pow(10, vn);
-      if (proche(v, p.valeur, p.rel == null ? .03 : p.rel)) { a.desactiver(true); n.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (proche(v, p.valeur, p.rel == null ? .03 : p.rel) || bienArrondi(a.input.value, p.valeur / Math.pow(10, vn), p)) { a.desactiver(true); n.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
@@ -439,6 +452,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -454,7 +468,21 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
+        const c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.CRC.tout) inst.deplier();
   }
 
@@ -481,7 +509,7 @@
       else app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(niv); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(() => opts.questions(niv)); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -527,7 +555,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
@@ -735,16 +763,16 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Lois des circuits (rappels)', desc: 'Intensité i = dq/dt, conventions récepteur et générateur, loi d\'Ohm, loi des nœuds, loi des mailles, ordre à suivre, appareils de mesure', fiche: 'fiche_1',
+    { n: 1, titre: 'Lois des circuits (rappels)', desc: 'Intensité i = dq/dt, conventions récepteur et générateur, loi d\'Ohm, loi des nœuds, loi des mailles, ordre à suivre, appareils de mesure', fiche: 'fiche_1',
       parties: [{ nom: 'Lois des circuits', cours: 'module_1_cours', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Le condensateur et les capteurs capacitifs', desc: 'Armatures et isolant, charges q et −q, q = C u<sub>C</sub>, i = C du<sub>C</sub>/dt, capacité en farads, C = εS/ℓ, capteurs capacitifs (remplissage, écran tactile, clavier, humidité, accéléromètre)', fiche: 'fiche_2',
+    { n: 2, titre: 'Le condensateur et les capteurs capacitifs', desc: 'Armatures et isolant, charges q et −q, q = C u<sub>C</sub>, i = C du<sub>C</sub>/dt, capacité en farads, C = εS/ℓ, capteurs capacitifs (remplissage, écran tactile, clavier, humidité, accéléromètre)', fiche: 'fiche_2',
       sousModules: true,
       parties: [
         { nom: 'Le condensateur', slug: 'condensateur', cours: 'module_2a_cours', noms: { cours: 'Cours : le condensateur' } },
         { nom: 'Capteurs capacitifs', slug: 'capteurs', cours: 'module_2b_cours', noms: { cours: 'Cours : capteurs capacitifs' } },
         { nom: 'Animation', simulation: 'module_2_simulation', noms: { simulation: 'Animation : capteurs capacitifs' } },
         { nom: 'Le condensateur', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Charge et décharge d\'un condensateur', desc: 'Circuit RC série : équation différentielle, solution exponentielle, vérifier une solution, temps caractéristique τ = RC (tangente à l\'origine, 63 %, 37 %, 5τ), date pour atteindre une tension (ln)', fiche: 'fiche_3',
+    { n: 3, titre: 'Charge et décharge d\'un condensateur', desc: 'Circuit RC série : équation différentielle, solution exponentielle, vérifier une solution, temps caractéristique τ = RC (tangente à l\'origine, 63 %, 37 %, 5τ), date pour atteindre une tension (ln)', fiche: 'fiche_3',
       sousModules: true,
       parties: [
         { nom: 'Outils mathématiques', slug: 'maths', cours: 'module_3_maths_cours', noms: { cours: 'Cours : outils mathématiques (équation différentielle, exponentielle)' } },

@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 3 / 4</span>
+    <span class="er-badge">MODULE 1 · COURS 3 / 4</span>
     <h2 class="er-titre">Oxydation et réduction</h2>
     <p class="er-contexte">Une demi-équation se lit dans les deux sens. Tu vas apprendre à distinguer une <b>oxydation</b> (perte d'électrons) d'une <b>réduction</b> (gain d'électrons).</p>
   </div>
@@ -31,9 +31,9 @@
    Les couples des « À toi » sont tirés au hasard à chaque visite.
    Erreurs diagnostiquées : oxydation et réduction confondues,
    électrons du mauvais côté, « oxydé » et « réduit » confondus.
-   Seul cours où une demi-équation est écrite avec une flèche (pour voir
-   le sens de la transformation) ; « À retenir » explique qu'on écrit
-   ensuite toujours le signe =, même orientée.
+   La demi-équation s'écrit avec le signe =, dès ce cours : le sens est
+   donné par l'espèce placée à gauche ; une phrase explique pourquoi il
+   n'y a pas de flèche.
    ============================================================ */
 const { hasard, melanger, exemple } = COURS;
 const { h } = OX;
@@ -46,15 +46,16 @@ function etape1(c) {
   c.ajouter(carte, `<div class="cours-bloc">
       <p>Une demi-équation peut se lire dans les deux sens. Selon le sens, la transformation n'a pas le même nom.</p>
       <div class="cle"><p>Une <b>oxydation</b> est une <b>perte d'électrons</b> : le réducteur cède des électrons et forme l'oxydant. On lit la demi-équation <b>à l'envers</b> :</p>
-        <p class="crs-formule">Réducteur → Oxydant + n e<sup>−</sup></p>
+        <p class="crs-formule">Réducteur&nbsp;= Oxydant + n&nbsp;e<sup>−</sup></p>
         <p>Une <b>réduction</b> est un <b>gain d'électrons</b> : l'oxydant capte des électrons et forme le réducteur. On lit la demi-équation <b>à l'endroit</b> :</p>
-        <p class="crs-formule">Oxydant + n e<sup>−</sup> → Réducteur</p>
+        <p class="crs-formule">Oxydant + n&nbsp;e<sup>−</sup>&nbsp;= Réducteur</p>
         <p>On dit qu'un oxydant <b>est réduit</b> (il subit une réduction) et qu'un réducteur <b>est oxydé</b> (il subit une oxydation).</p></div>
-      <p style="margin-top:12px">Pour reconnaître une transformation, regarde où sont les électrons : <b>après la flèche</b>, ils sont cédés (oxydation) ; <b>avant la flèche</b>, ils sont captés (réduction).</p>
+      <p style="margin-top:12px">Pour reconnaître une transformation, regarde où sont les électrons : <b>à droite du signe&nbsp;=</b>, ils sont cédés (oxydation) ; <b>à gauche du signe&nbsp;=</b>, ils sont captés (réduction).</p>
+      <div class="callout-accent" style="margin-top:12px"><p><b>Pourquoi le signe&nbsp;= et pas une flèche&nbsp;?</b> Les électrons n'existent pas libres en solution : une demi-équation n'est pas une réaction qui se produit seule. Le sens se lit sur la place des espèces : l'espèce qui réagit est à <b>gauche</b> du signe&nbsp;=. La flèche est réservée à l'équation de la réaction entre un oxydant et un réducteur.</p></div>
     </div>
-    ${exemple(`${calc(`Zn → ${h('Zn^2+')} + 2&nbsp;e<sup>−</sup>`)}
+    ${exemple(`${calc(`Zn&nbsp;= ${h('Zn^2+')} + 2&nbsp;e<sup>−</sup>`)}
       <p>Zn cède 2 électrons : c'est une <b>oxydation</b>, Zn est oxydé en ${h('Zn^2+')}.</p>
-      ${calc(`${h('Cu^2+')} + 2&nbsp;e<sup>−</sup> → Cu`)}
+      ${calc(`${h('Cu^2+')} + 2&nbsp;e<sup>−</sup>&nbsp;= Cu`)}
       <p>${h('Cu^2+')} capte 2 électrons : c'est une <b>réduction</b>, ${h('Cu^2+')} est réduit en Cu.</p>`, 'Exemples')}`);
   const ks = melanger(['Ag', 'Fe3', 'Al', 'Pb', 'Ni', 'Sn', 'Fe']);
   // une oxydation et une réduction, dans un ordre au hasard
@@ -63,8 +64,8 @@ function etape1(c) {
     parties: [{ type: 'choix', q: 'Est-ce une oxydation ou une réduction&nbsp;?', melanger: false,
       options: [{ id: 'oxyd', label: 'Une oxydation' }, { id: 'reduc', label: 'Une réduction' }], bonne: sens,
       indices: {
-        reduc: `Les électrons sont après la flèche : ${cp.red} les cède. Perdre des électrons, c'est une oxydation : elle forme l'oxydant ${cp.ox}.`,
-        oxyd: `Les électrons sont avant la flèche : ${cp.ox} les capte. Gagner des électrons, c'est une réduction : elle forme le réducteur ${cp.red}.` },
+        reduc: `Les électrons sont à droite du signe&nbsp;= : ${cp.red} les cède. Perdre des électrons, c'est une oxydation : elle forme l'oxydant ${cp.ox}.`,
+        oxyd: `Les électrons sont à gauche du signe&nbsp;= : ${cp.ox} les capte. Gagner des électrons, c'est une réduction : elle forme le réducteur ${cp.red}.` },
       solution: sens === 'oxyd'
         ? `<p>${cp.red} cède ${nE(cp.n)} : c'est une <b>oxydation</b>, ${cp.red} est oxydé en ${cp.ox}.</p>`
         : `<p>${cp.ox} capte ${nE(cp.n)} : c'est une <b>réduction</b>, ${cp.ox} est réduit en ${cp.red}.</p>` }],
@@ -73,13 +74,13 @@ function etape1(c) {
   // écrire l'oxydation ou la réduction d'un couple
   const cp = CP[ks[2]], s3 = hasard(['oxyd', 'reduc']);
   const ecrire = s3 === 'oxyd'
-    ? { options: [{ id: 'ok', label: oxyd(cp) }, { id: 'autre', label: reduc(cp) }, { id: 'cote', label: `${cp.red} + ${nE(cp.n)} → ${cp.ox}` }],
+    ? { options: [{ id: 'ok', label: oxyd(cp) }, { id: 'autre', label: reduc(cp) }, { id: 'cote', label: `${cp.red} + ${nE(cp.n)}&nbsp;= ${cp.ox}` }],
         indices: { autre: `C'est la réduction : elle forme le réducteur. L'oxydation forme l'oxydant ${cp.ox} : on lit la demi-équation à l'envers.`,
-                   cote: 'Les électrons sont du mauvais côté : dans une oxydation, le réducteur cède des électrons ; ils apparaissent après la flèche, avec l\'oxydant.' },
+                   cote: 'Les électrons sont du mauvais côté : dans une oxydation, le réducteur cède des électrons ; ils s\'écrivent à droite du signe&nbsp;=, avec l\'oxydant.' },
         solution: `<p>L'oxydation forme l'oxydant ${cp.ox} : <b>${oxyd(cp)}</b>.</p>` }
-    : { options: [{ id: 'ok', label: reduc(cp) }, { id: 'autre', label: oxyd(cp) }, { id: 'cote', label: `${cp.ox} → ${cp.red} + ${nE(cp.n)}` }],
+    : { options: [{ id: 'ok', label: reduc(cp) }, { id: 'autre', label: oxyd(cp) }, { id: 'cote', label: `${cp.ox}&nbsp;= ${cp.red} + ${nE(cp.n)}` }],
         indices: { autre: `C'est l'oxydation : elle forme l'oxydant. La réduction forme le réducteur ${cp.red} : on lit la demi-équation à l'endroit.`,
-                   cote: 'Les électrons sont du mauvais côté : dans une réduction, l\'oxydant capte des électrons ; ils s\'écrivent avant la flèche, avec lui.' },
+                   cote: 'Les électrons sont du mauvais côté : dans une réduction, l\'oxydant capte des électrons ; ils s\'écrivent à gauche du signe&nbsp;=, avec lui.' },
         solution: `<p>La réduction forme le réducteur ${cp.red} : <b>${reduc(cp)}</b>.</p>` };
   const cq = CP[ks[3]], quoi = hasard(['ox', 'red']);
   c.aToi(carte, [
@@ -99,10 +100,10 @@ function etape1(c) {
 /* ---------- À retenir ---------- */
 function aRetenir(c) {
   const carte = c.carte('À retenir');
-  c.ajouter(carte, `<div class="cle"><p>Une <b>oxydation</b> est une perte d'électrons : Réducteur → Oxydant + n e<sup>−</sup>. Le réducteur <b>est oxydé</b>.</p>
-      <p>Une <b>réduction</b> est un gain d'électrons : Oxydant + n e<sup>−</sup> → Réducteur. L'oxydant <b>est réduit</b>.</p></div>
-    <div class="cle"><p><b class="cle-titre">Attention à l'écriture.</b> Dans ce cours, la flèche montre seulement le sens de la transformation. Dans la suite, on n'écrit <b>jamais de flèche</b> dans une demi-équation, même quand on l'oriente dans le sens d'une oxydation ou d'une réduction : on écrit toujours le <b>signe =</b>.</p>
-      <p class="crs-formule">Zn = ${h('Zn^2+')} + 2&nbsp;e<sup>−</sup> &nbsp;(oxydation)<br>${h('Cu^2+')} + 2&nbsp;e<sup>−</sup> = Cu &nbsp;(réduction)</p>
+  c.ajouter(carte, `<div class="cle"><p>Une <b>oxydation</b> est une perte d'électrons : Réducteur&nbsp;= Oxydant + n&nbsp;e<sup>−</sup>. Le réducteur <b>est oxydé</b>.</p>
+      <p>Une <b>réduction</b> est un gain d'électrons : Oxydant + n&nbsp;e<sup>−</sup>&nbsp;= Réducteur. L'oxydant <b>est réduit</b>.</p></div>
+    <div class="cle"><p><b class="cle-titre">Attention à l'écriture.</b> On n'écrit <b>jamais de flèche</b> dans une demi-équation, même quand on l'oriente dans le sens d'une oxydation ou d'une réduction : on écrit toujours le <b>signe&nbsp;=</b>.</p>
+      <p class="crs-formule">Zn = ${h('Zn^2+')} + 2&nbsp;e<sup>−</sup> &nbsp;(oxydation)<br>${h('Cu^2+')} + 2&nbsp;e<sup>−</sup> = Cu &nbsp;(réduction)</p>
       <p>Le sens se lit sur la place des espèces : l'espèce qui réagit est à gauche du signe =. La flèche est réservée à l'équation de la réaction entre un oxydant et un réducteur.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1d_cours.html">Cours : réaction entre un oxydant et un réducteur →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#oxydation">Fiche récapitulative</a></div>`);

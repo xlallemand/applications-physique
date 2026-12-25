@@ -3,10 +3,11 @@
    (application « Chromatographie sur couche mince »)
 
    CC.questionsSerie() → 10 questions tirées au hasard :
-     6 chromatogrammes avec les vrais noms (menthe poivrée, pastille,
+     5 chromatogrammes avec les vrais noms (menthe poivrée, pastille,
        orange, médicaments ; 2 à 4 références, 1 à 3 dépôts à analyser),
        conclusions construites avec des expressions à piocher (dont
        « identifier toutes les espèces » du dépôt) ;
+     1 rapport frontal à mesurer, calculer et chercher dans une table (rapport.js) ;
      1 schéma à légender ; 2 questions sur le principe et la révélation
      des espèces incolores ; 1 « Que signifie CCM ? ».
    CC.FAMILLES                  fabriques des chromatogrammes (réutilisables)
@@ -103,18 +104,18 @@
       const sit = plaque(['ibuprofene', 'aspirine', 'paracetamol'], meds.map(m => Object.assign({}, m)));
       const enonce = `<p>Trois médicaments contre la douleur. On dissout chacun dans un peu d'éthanol, puis on compare par chromatographie à l'ibuprofène, à l'aspirine et au paracétamol.</p>`;
       if (n < 3) return questionChromato('Médicaments', enonce, sit, deux(candidates(sit, true)));
-      // les trois médicaments : une conclusion, puis « je suis allergique à l'aspirine »
+      // les trois médicaments : une conclusion, puis « je suis allergique à l'aspirine » (l'ibuprofène est accepté : il ne contient pas d'aspirine ; la correction dit pourquoi l'éviter)
       const q1 = hasard(candidates(sit, true));
       return questionChromato('Médicaments', enonce, sit, [q1], [{
-        type: 'choix', q: 'Je suis allergique à l\'aspirine : quel(s) médicament(s) puis-je utiliser ?', colonne: true, bonne: 'bd',
+        type: 'choix', q: 'Je suis allergique à l\'aspirine. D\'après le chromatogramme, quel(s) médicament(s) puis-je utiliser ?', colonne: true, bonne: 'bd',
         options: [{ id: 'bd', label: 'Le Brufen 400 et le Doliprane 500' }, { id: 'd', label: 'Le Doliprane 500 seulement' },
           { id: 'a', label: 'L\'Aspirine UPSA seulement' }, { id: 't', label: 'Les trois médicaments' }],
         indices: {
-          d: 'Le Brufen 400 ne donne pas de tache à la même hauteur que l\'aspirine : il n\'en contient pas, tu peux le prendre aussi.',
+          d: 'Le Brufen 400 ne donne pas de tache à la même hauteur que l\'aspirine : il n\'en contient pas non plus.',
           a: 'L\'Aspirine UPSA donne une tache à la même hauteur que l\'aspirine : elle en contient, c\'est celle qu\'il faut éviter.',
           t: 'L\'Aspirine UPSA donne une tache à la même hauteur que l\'aspirine : elle en contient.',
         },
-        solution: 'Seule l\'Aspirine UPSA donne une tache à la même hauteur que l\'aspirine. Le Brufen 400 et le Doliprane 500 n\'en contiennent pas.',
+        solution: 'Seule l\'Aspirine UPSA donne une tache à la même hauteur que l\'aspirine. Le Brufen 400 et le Doliprane 500 n\'en contiennent pas.<br><b>Remarque :</b> dans la vie courante, il faut quand même éviter le Brufen 400. L\'ibuprofène n\'est pas de l\'aspirine, mais il agit dans le corps de la même façon : il peut provoquer la même réaction (asthme, urticaire, gonflement). Demande toujours l\'avis d\'un médecin ou d\'un pharmacien.',
       }]);
     },
   };
@@ -156,10 +157,10 @@
        ['Sinon le trait au crayon s\'efface.', 'Le crayon ne s\'efface pas dans l\'éluant ; ce sont les dépôts qui se dissoudraient dans l\'éluant.']],
       'Le niveau de l\'éluant reste sous le trait de dépôt : sinon les dépôts se dissolvent dans l\'éluant au lieu de monter avec lui.'),
     () => choix('Préparer la cuve', 'Pourquoi ferme-t-on la cuve avec un couvercle, sous la hotte ?',
-      'L\'éluant est toxique et s\'évapore.',
-      [['Pour que la plaque reste bien droite.', 'Le couvercle ne tient pas la plaque : il empêche l\'éluant, toxique, de s\'évaporer.'],
-       ['Pour que la lumière n\'efface pas les taches.', 'La lumière n\'efface pas les taches : le couvercle empêche l\'éluant, toxique, de s\'évaporer.']],
-      'L\'éluant est un mélange de produits toxiques qui s\'évapore : la cuve reste fermée, sous la hotte.'),
+      'Pour garder la cuve saturée en vapeur d\'éluant, et ne pas respirer l\'éluant, toxique.',
+      [['Pour que la plaque reste bien droite.', 'Le couvercle ne tient pas la plaque : il garde la vapeur d\'éluant dans la cuve.'],
+       ['Pour que la lumière n\'efface pas les taches.', 'La lumière n\'efface pas les taches : le couvercle garde la vapeur d\'éluant dans la cuve.']],
+      'La cuve fermée reste saturée en vapeur d\'éluant : l\'éluant ne s\'évapore pas de la plaque, l\'élution est régulière. Et on ne respire pas l\'éluant, toxique : on travaille aussi sous la hotte.'),
     () => choix('Préparer la plaque', 'Pourquoi trace-t-on le trait de dépôt au crayon à papier, doucement ?',
       'La mine du crayon ne monte pas avec l\'éluant, et la couche de silice est fragile.',
       [['Au stylo, le trait serait trop fin.', 'L\'encre d\'un stylo monterait avec l\'éluant et ferait des taches ; le crayon, lui, reste en place.'],
@@ -187,7 +188,7 @@
   // une question dont un énoncé est déjà sorti est tirée à nouveau
   function questionsSerie() {
     const noms = Object.keys(FAMILLES), vus = new Set();
-    const chromos = noms.concat(melanger(noms).slice(0, 2)).map(n => {
+    const chromos = noms.concat(melanger(noms).slice(0, 1)).map(n => {
       let q;
       for (let essai = 0; essai < 50; essai++) {
         q = FAMILLES[n]();
@@ -199,7 +200,7 @@
     });
     const princ = [hasard([UV, PRINCIPE])];
     princ.push(hasard([UV, PRINCIPE].filter(f => f !== princ[0]).concat(AUTRES)));
-    return melanger(chromos.concat([questionLegende()], princ.map(f => f()), [SIGLE()]));
+    return melanger(chromos.concat([questionLegende(), CC.questionRf()], princ.map(f => f()), [SIGLE()]));
   }
 
   window.CC = Object.assign(window.CC || {}, { FAMILLES, questionsSerie });

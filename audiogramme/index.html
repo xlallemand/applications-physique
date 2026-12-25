@@ -37,6 +37,7 @@
     </div>
     <div class="callout-accent" style="margin-top:14px">
       <p><b class="cle-titre">Ici, c'est une simulation.</b> On ne distingue pas l'oreille droite et l'oreille gauche : un seul bouton, <b>« J'entends »</b>, sur lequel tu appuies dès que tu entends le son.</p>
+      <p style="margin-top:6px"><b class="cle-titre">Ce n'est pas un test médical.</b> Le résultat dépend de ton appareil et du bruit autour de toi : il ne dit rien de fiable sur ton audition.</p>
     </div>
   </section>
 
@@ -71,7 +72,7 @@
     <h3 class="cours-titre" style="margin-top:0">3. Le test</h3>
     <p class="er-petit au-intro" id="au-intro" style="margin-bottom:8px">8 sons, de 50 Hz à 8 000 Hz, du plus grave au plus aigu. Le test dure moins d'une minute.</p>
     <div class="au-tete-test" id="au-tete" hidden>
-      <span class="au-avance"><span id="au-avance">Son 1 / 8</span><span class="progress-bar"><span class="progress-fill" id="au-barre" style="width:0"></span></span></span>
+      <span class="au-avance"><span id="au-avance">Son 1 / 8</span><span class="progress-bar"><span class="progress-fill" id="au-barre" style="width:0"></span></span></span>
     </div>
     <div class="au-mesures" id="au-mesures" hidden>
       <div class="au-mesure"><small>Fréquence</small><b id="au-f" aria-live="polite">50 Hz</b></div>
@@ -86,6 +87,13 @@
     <div class="au-fin" id="au-fin" hidden>
       <button type="button" class="btn-secondary" id="au-refaire">↺ Refaire le test</button>
     </div>
+  </section>
+
+  <!-- ============ 4. Lire la courbe (affiché après le test) ============ -->
+  <section class="er-card" id="lire" hidden>
+    <h3 class="cours-titre" style="margin-top:0">4. Lire la courbe</h3>
+    <p class="er-contexte">La courbe grise est le <b>seuil d'audibilité habituel</b> d'une personne jeune. Un son situé <b>au-dessus</b> de la courbe est entendu ; un son situé <b>en dessous</b> ne l'est pas.</p>
+    <div id="au-questions"></div>
   </section>
 </div>
 

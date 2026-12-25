@@ -10,6 +10,8 @@ Elle décrit le style, la présentation des pages, la navigation (sommaire de to
 
 **Application mobile** (installable sur téléphone, séances guidées par les compétences, comme `fractions-college/`, `equations-college/` et `equations-physique-mobile/`) : lis aussi en entier [docs/applications-mobiles.md](docs/applications-mobiles.md).
 
+**Audit des applications** (branche `TSpe`) : si le message parle de l'audit (« continue l'audit », choix collés « Audit DOSSIER : mes choix »…), suis [docs/audit/METHODE.md](docs/audit/METHODE.md) ; l'avancement est dans `docs/audit/suivi.js`.
+
 ## Règles permanentes
 
 - Réponses et textes de l'interface en français, tutoiement, ton direct.
@@ -22,6 +24,8 @@ Elle décrit le style, la présentation des pages, la navigation (sommaire de to
 - Flèches dessinées (SVG, canvas) : la pointe est toujours alignée avec le trait, symétrique de part et d'autre de la direction de la fin visible du trait (pour une courbe : de l'extrémité vers le point de la courbe situé à une longueur de pointe en arrière, pas la seule tangente au bout), jamais tracée à un angle fixe ; un trait ondulé s'amortit sur sa fin pour arriver dans l'axe de la pointe (charte §7).
 - Icône calculatrice (`calc-icone`, charte §7) à côté de tout champ dont la valeur se calcule à la calculatrice.
 - Après une validation, jamais besoin de remonter dans la page pour répondre à la question suivante (défilement automatique, charte §8).
+- Fiches récapitulatives : elles s'impriment proprement en A4 (ni bandeau, ni sommaire, ni boutons, rien de coupé) ; imprimer en PDF et regarder chaque fiche nouvelle ou modifiée (charte §4 et §10).
 - Portail : après l'ajout d'une application ou tout changement d'un `PLAN`, relancer `python3 docs/outils/index-recherche.py` (index de recherche `assets/recherche-index.js`, jamais modifié à la main) ; une nouvelle application reçoit aussi ses mots-clés `mots` dans `APPS` (charte §2 et §4).
 - Progression du portail : une nouvelle application qui correspond à un chapitre (Tle spé, Tle STI2D…) est rattachée à son chapitre dans `PROGRESSIONS` de `index.html` (`app: '<dossier>'`, charte §2 et §4).
+- **Audit à la fin de chaque développement** : quand tout est codé, auditer en profondeur toutes les pages créées ou modifiées et faire directement toutes les corrections, sans validation et sans les noter dans un fichier (charte §10, « Audit de fin de développement »).
 - Ne modifier que ce qui est demandé.

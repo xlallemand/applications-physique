@@ -47,6 +47,7 @@
      NOMBRES
      ============================================================ */
   // nombre écrit à la française : 2,3 ; −0,30 ; 1 000
+  // milliers séparés par une espace insécable : un nombre ne se coupe pas en fin de ligne
   function fmt(v, dec) {
     if (dec == null) {
       const r = Math.round(v * 1e9) / 1e9;
@@ -55,12 +56,14 @@
       const neg = s[0] === '-';
       if (neg) s = s.slice(1);
       let [e, d] = s.split('.');
-      e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
       return (neg ? MOINS : '') + (d ? e + ',' + d : e);
     }
-    let s = (Math.abs(v) < Math.pow(10, -dec) / 2 ? 0 : v).toFixed(dec);
-    return s.replace('-', MOINS).replace('.', ',');
+    const [e, d] = (Math.abs(v) < Math.pow(10, -dec) / 2 ? 0 : v).toFixed(dec).replace('-', MOINS).split('.');
+    return e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (d ? ',' + d : '');
   }
+  // « de » devant un nom tiré au hasard : de(Jupiter), d'Uranus, d'un satellite, de l'ISS
+  const de = nom => (/^[aeéèiouyh]/i.test(nom) && nom !== 'Hubble' ? 'd\'' : 'de ') + nom;
   // n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
   function cs(v, n) {
     const e = Math.floor(Math.log10(Math.abs(v) || 1));
@@ -190,11 +193,36 @@
     if (p.tol != null) return Math.abs(v - p.valeur) <= p.tol + 1e-12;
     return proche(v, p.valeur, p.rel == null ? .005 : p.rel);
   }
+  /* Arrondi écrit dans la correction : dernier résultat (nombre qui suit = ou ≈) qui est un arrondi de la valeur,
+     avec au moins 2 chiffres, et que la question accepte ; '' si la valeur y est écrite en entier ou s'il n'y en a pas */
+  function commeCorrection(p) {
+    if (!p.valeur || p.entier || Number.isInteger(p.valeur) && Math.abs(p.valeur) < 100) return '';
+    const txt = String(p.solution || p.correction || '').replace(/<sup>/g, '^').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ');
+    const re = /[=≈:]\s*[−-]?((?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:,\d+)?)(?:\s*×\s*10\^([−-]?\d+))?(?![\d,]*\s*(?:×|\^|\/|\+|−\s))/g, v = Math.abs(p.valeur);
+    let m, r = '';
+    while ((m = re.exec(txt))) {
+      if (m[2]) {                                              // a × 10ⁿ : écrit en entier dans la case
+        const n = +m[2].replace('−', '-'), y = lire(m[1]) * Math.pow(10, n);
+        if (/^\d(,\d+)?$/.test(m[1]) && n > 0 && n < 7 && Math.abs(y - v) <= .5 * Math.pow(10, n - (m[1].split(',')[1] || '').length) * (1 + 1e-6) && Math.abs(y - v) <= tolere(p, v)) r = fmt(y);
+        continue;
+      }
+      const t = m[1].replace(/\s/g, ''), x = lire(t), d = (t.split(',')[1] || '').length;
+      if (Math.abs(x - v) < 1e-9 * v) { r = m[1]; continue; }
+      const z = d ? 0 : /0*$/.exec(t)[0].length;               // 2 900 : arrondi à la centaine
+      if (t.replace(/^[0,]+|,/g, '').length - z >= 2 && Math.abs(x - v) <= .5 * Math.pow(10, z - d) * (1 + 1e-6) && Math.abs(x - v) <= tolere(p, v)) r = m[1];
+    }
+    return r && (p.valeur < 0 ? '−' : '') + r;
+  }
+  // plus grand écart accepté par la question
+  const tolere = (p, v) => (p.tol != null ? p.tol : v * (p.rel == null ? .005 : p.rel)) + 1e-12;
+
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
     if (p.cs) return cs(p.valeur, p.cs);
     if (p.dec != null) return fmt(p.valeur, p.dec);
+    const arrondi = commeCorrection(p);                        // sinon : arrondie comme dans la correction
+    if (arrondi) return arrondi;
     if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
     return fmt(p.valeur);
   }
@@ -442,6 +470,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -457,7 +486,20 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || ''}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.SPL.tout) inst.deplier();
   }
 
@@ -484,7 +526,7 @@
       else app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(niv); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(() => opts.questions(niv)); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -509,7 +551,7 @@
       setTimeout(() => { app.style.pointerEvents = ''; }, 350);
       question(app.querySelector('[data-a="parties"]'), q, {
         fin(p) {
-          score += p; recap.push({ n: idx + 1, p });
+          score += p; recap.push({ n: idx + 1, p, theme: q.theme });
           app.querySelector('[data-a="score"]').textContent = pts(score);
           const titre = p === 2 ? 'Bravo, juste du premier coup !' : p === 1 ? 'C\'est juste, après au moins une erreur.' : 'La réponse a été affichée.';
           app.querySelector('[data-a="retour"]').innerHTML = `<div class="${p ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${p ? 'er-ok' : ''}">${titre}</b> +${pts(p)}</p>${q.bilan ? `<p>${q.bilan}</p>` : ''}</div>`;
@@ -523,6 +565,19 @@
       }, 'serie');
     }
 
+    // écran de fin : thèmes des questions ratées (après une erreur, ou réponse affichée), avec le cours à revoir
+    function aRevoir() {
+      const themes = [];
+      recap.filter(r => r.p < 2 && r.theme).forEach(r => {
+        const t = themes.find(x => x.nom === r.theme);
+        if (t) t.qs.push(r.n); else themes.push({ nom: r.theme, qs: [r.n] });
+      });
+      if (!themes.length) return '';
+      return `<div class="sp-revoir"><p><b>À revoir</b></p><ul>${themes.map(t => {
+        const c = (opts.cours || {})[t.nom];
+        return `<li><span>${t.nom} <span class="er-petit">(${t.qs.map(n => 'Q' + n).join(', ')})</span></span>${c ? `<a href="${c[0]}">${c[1]} →</a>` : ''}</li>`;
+      }).join('')}</ul></div>`;
+    }
     function fin() {
       const max = qs.length * 2, note = Math.round(score / max * 20 * 2) / 2, pct = Math.round(score / max * 100);
       window.SOM.marquer({ note });                                 // meilleure note sur 20 (sommaire, accueil)
@@ -530,8 +585,9 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
+        ${aRevoir()}
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -634,6 +690,8 @@
   const rac = x => '<span class="racine"><span class="racine-signe"><span class="racine-lu">√</span>' +
     '<svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,62 L2.6,55 L5.6,99 L10,0" vector-effect="non-scaling-stroke"/></svg></span>' +
     `<span class="racine-sous">${x}</span></span>`;
+  // racine cubique : même dessin, avec un petit 3 au-dessus du signe
+  const rac3 = x => rac(x).replace('class="racine"', 'class="racine racine-3"').replace('√</span>', '∛</span><span class="racine-ind" aria-hidden="true">3</span>');
   // nom de vecteur surmonté d'une flèche, indice hors de la flèche : V('u', 'n') → u⃗ₙ
   const V = (nom, ind) => `<span class="vec-nom">${nom}</span>${ind ? `<sub>${ind}</sub>` : ''}`;
   const MS = 'm·s<sup>−1</sup>', MS2 = 'm·s<sup>−2</sup>', GU = 'N·m<sup>2</sup>·kg<sup>−2</sup>';
@@ -771,7 +829,7 @@
         { nom: 'Vitesse et période', slug: 'vitesse', cours: 'module_1d_cours', noms: { cours: 'Cours : vitesse et période' } },
         { nom: 'Simulateur', simulation: 'module_1_simulation', noms: { simulation: 'Simulateur : satellite en orbite' } },
         { nom: 'Satellite en orbite circulaire', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Lois de Kepler', desc: '1re loi de Kepler, loi des orbites (ellipse, foyers, demi-grand axe), 2e loi, loi des aires (vitesse au périhélie et à l\'aphélie), 3e loi, loi des périodes T² / a³ = k, régression, masse de l\'astre central, satellite géostationnaire', fiche: 'fiche_2',
+    { n: 2, titre: 'Lois de Kepler', desc: '1re loi de Kepler, loi des orbites (ellipse, foyers, demi-grand axe), 2e loi, loi des aires (vitesse au périhélie et à l\'aphélie), 3e loi, loi des périodes T² / a³ = k, régression, masse de l\'astre central, satellite géostationnaire', fiche: 'fiche_2',
       // l'animation en tête (découverte), trois sous-modules de cours, puis les questions et la fiche
       sousModules: true,
       parties: [
@@ -780,14 +838,14 @@
         { nom: '3e loi de Kepler', slug: 'periodes', cours: 'module_2b_cours', noms: { cours: 'Cours : 3e loi de Kepler (loi des périodes)' } },
         { nom: 'Satellite géostationnaire', slug: 'geostationnaire', cours: 'module_2c_cours', noms: { cours: 'Cours : satellite géostationnaire' } },
         { nom: 'Lois de Kepler', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Exercices', desc: 'Les exercices 1 à 10 de la feuille, guidés pas à pas, puis le sujet de bac 2013 et deux contextes de bac : masse d\'un astre par deux méthodes, transit d\'une exoplanète', exercices: 'module_3', exNom: 'Exercices 1 à 10, A à C', nbEx: 13 },
+    { n: 3, titre: 'Exercices', desc: 'Les exercices 1 à 10 de la feuille, guidés pas à pas, puis le sujet de bac 2013 et deux contextes de bac : masse d\'un astre par deux méthodes, transit d\'une exoplanète, et la démonstration complète à reconstruire', exercices: 'module_3', exNom: 'Exercices 1 à 10, A à D', nbEx: 14 },
   ];
   window.SOM.init({ nom: 'Mouvement des satellites et des planètes', id: 'satellites-planetes', cleEx: 'satellites-planetes-exercices', plan: PLAN });
   const menu = cle => window.SOM.menu(cle);
   const accueil = zone => window.SOM.accueil(zone);
 
   window.SPL = Object.assign(window.SPL || {}, {
-    MOINS, fmt, cs, sci, lire, proche, fr, rac, V, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
+    MOINS, fmt, de, cs, sci, lire, proche, fr, rac, rac3, V, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap, fenetre, newton, MS, MS2, GU,
     G, ASTRES, vitesse, periode, rayon, duree,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, fl, txt, svg,

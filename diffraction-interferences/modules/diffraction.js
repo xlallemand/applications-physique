@@ -63,7 +63,7 @@
     const R = DI.lierReglages(zone, {
       lamC: { aff: v => fmt(v, 2) + NB + 'cm' }, aC: { aff: v => fmt(v, 1) + NB + 'cm' },
       lamL: { aff: v => v + NB + 'nm' }, aL: { aff: v => (cache ? '?' : v + NB + 'µm') }
-    }, v => { lire(v); champ = null; motif = null; dessiner(); verifier(); });
+    }, v => { lire(v); const lc = $('lamCache'); if (lc) lc.textContent = v.lamL; champ = null; motif = null; dessiner(); verifier(); });
     function lire(v) {
       p = { lamC: v.lamC, aC: v.aC, nm: v.lamL, lam: v.lamL * 1e-9, aum: cache || v.aL };
       p.a = p.aum * 1e-6;
@@ -74,7 +74,7 @@
     }
     lire(R.lire());
     $('optTheta').addEventListener('change', () => dessiner());
-    $('optBlanche').addEventListener('change', () => { motif = null; dessiner(); verifier(); });
+    $('optBlanche').addEventListener('change', () => { if (cache && $('optBlanche').checked) finTrouver(); motif = null; dessiner(); verifier(); });
     $('mode').querySelectorAll('button').forEach(b => { b.onclick = () => choisirMode(b.dataset.m); });
     $('obst').querySelectorAll('button').forEach(b => { b.onclick = () => choisirObst(b.dataset.o2); });
     $('obst').hidden = true;   // départ en cuve à ondes : fente seulement
@@ -89,6 +89,7 @@
     }
     function choisirObst(o) {
       if (o !== 'fente' && mode === 'cuve') choisirMode('laser');
+      if (o === 'trou' && cache) finTrouver();   // « a à trouver » : fente ou fil seulement (θ = λ / a)
       obst = o; majObst(); lire(R.lire()); champ = null; motif = null; dessiner(); verifier();
     }
     function majObst() {
@@ -292,13 +293,14 @@
       if (mode === 'cuve') {
         const r = p.aC / p.lamC;
         bande.innerHTML = `<span>${fr('a', 'λ')}${NB}=${NB}<b>${fmt(r, 1)}</b></span>
-          <span>${r > 1 ? `θ${NB}≈${NB}${fr('λ', 'a')}${NB}=${NB}<b>${fmt(Math.asin(1 / r), 2)}${NB}rad</b>` : ''}</span>
-          <span class="di-etat">${r <= 1 ? 'a ≤ λ : l\'onde est diffractée dans presque toutes les directions' : r < 4 ? 'a proche de λ : diffraction très marquée' : r < 10 ? 'diffraction marquée' : 'a grand devant λ : diffraction faible'}</span>`.replace(' : ', NB + ': ');
+          <span>${r > 1 ? `θ${NB}≈${NB}${fr('λ', 'a')}${NB}=${NB}<b>${fmt(1 / r, 2)}${NB}rad</b>` : ''}</span>
+          <span class="di-etat">${r <= 1 ? 'a ≤ λ : l\'onde est diffractée dans presque toutes les directions' : r < 4 ? 'a proche de λ : diffraction très marquée' : r < 10 ? 'diffraction marquée' : 'a grand devant λ : diffraction faible'}</span>`.replace(' : ', NB + ': ');
         return;
       }
-      const th = (obst === 'trou' ? 1.22 : 1) * p.lam / p.a;
+      // en lumière blanche, θ dépend de λ : intervalle de 400 à 750 nm
+      const ang = nm => fmt((obst === 'trou' ? 1.22 : 1) * nm / p.aum, 2), th = $('optBlanche').checked ? `de ${ang(400)} à ${ang(750)}` : ang(p.nm);
       bande.innerHTML = `<span>λ${NB}=${NB}<b>${$('optBlanche').checked ? '400 à 750' : p.nm}${NB}nm</b>, a${NB}=${NB}<b>${cache ? '?' : p.aum + NB + 'µm'}</b></span>
-        ${cache ? '' : `<span>θ${NB}${obst === 'trou' ? '≈' + NB + '1,22' + NB + '×' + NB + fr('λ', 'a') : '=' + NB + fr('λ', 'a')}${NB}=${NB}<b>${fmt(th * 1e3, 2)}${NB}×${NB}10<sup>−3</sup>${NB}rad</b></span>
+        ${cache ? '' : `<span>θ${NB}${obst === 'trou' ? '≈' + NB + '1,22' + NB + '×' + NB + fr('λ', 'a') : '=' + NB + fr('λ', 'a')}${NB}=${NB}<b>${th}${NB}×${NB}10<sup>−3</sup>${NB}rad</b></span>
         <span>ℓ${NB}=${NB}2d${NB}=${NB}<b>${$('optBlanche').checked ? '—' : fmt(2 * dmm(), 1) + NB + 'mm'}</b></span>`}
         <span class="di-etat">${obst === 'fil' ? 'Fil : même figure qu\'une fente de même largeur' : obst === 'trou' ? 'Trou : tache centrale ronde entourée d\'anneaux' : 'Fente verticale : figure étalée perpendiculairement à la fente'}</span>`.replace(/ : /g, NB + ': ');
     }
@@ -317,7 +319,7 @@
     function finTrouver() { cache = null; zone.querySelector('[data-r="aL"]').disabled = false; $('trouver').innerHTML = ''; lire(R.lire()); }
     function champTrouver() {
       const z = $('trouver');
-      z.innerHTML = `<div class="callout-accent di-trouver"><p><b>a est caché.</b> λ${NB}=${NB}${p.nm}${NB}nm, D${NB}=${NB}2,00${NB}m. Mesure ℓ avec A et B, puis calcule a.</p>
+      z.innerHTML = `<div class="callout-accent di-trouver"><p><b>a est caché.</b> λ${NB}=${NB}<span data-a="lamCache">${p.nm}</span>${NB}nm, D${NB}=${NB}2,00${NB}m. Mesure ℓ avec A et B, puis calcule a.</p>
         <div class="ph-valeur"><span class="ph-lab">a${NB}=</span><span data-c="a"></span><span class="ph-unite">µm</span>${DI.CALC}<button type="button" class="btn-small" data-v="a">Valider</button></div>
         <div data-a="retour" aria-live="polite"></div>
         <button type="button" class="btn-small" data-a="fin">Montrer a</button></div>`;
@@ -334,7 +336,7 @@
         if (Math.abs(rap - 0.5) < 0.04) diag = `Tu as pris ℓ pour d${NB}: d${NB}=${NB}${fr('ℓ', '2')}, donc a${NB}=${NB}${fr('2λD', 'ℓ')}.`;
         else if (Math.abs(rap - 2) < 0.1) diag = `d est la moitié de ℓ${NB}: a${NB}=${NB}${fr('λD', 'd')}${NB}=${NB}${fr('2λD', 'ℓ')}.`;
         else if (puiss !== 0 && Math.abs(Math.log10(rap) - puiss) < 0.03) diag = `L'ordre de grandeur est faux (facteur 10<sup>${String(puiss).replace('-', '−')}</sup>)${NB}: convertis λ et ℓ en mètres, puis donne a en µm (1${NB}µm${NB}=${NB}10<sup>−6</sup>${NB}m).`;
-        else diag = `Mesure ℓ entre les deux premières extinctions (A et B s'y arrêtent), puis tan${NB}θ${NB}=${NB}${fr('ℓ / 2', 'D')}, θ${NB}=${NB}tan${NB}θ (petit angle) et a${NB}=${NB}${fr('λ', 'θ')}.`;
+        else diag = `Mesure ℓ entre les deux premières extinctions (A et B s'y arrêtent), puis tan${NB}θ${NB}=${NB}${fr('ℓ / 2', 'D')}, θ${NB}=${NB}tan${NB}θ (petit angle) et a${NB}=${NB}${fr('λ', 'θ')}.`;
         dire(`<b>Ce n'est pas ça.</b> ${diag}`);
       };
       z.querySelector('[data-a="fin"]').onclick = () => { const v = cache; finTrouver(); R.mettre('aL', v); lire(R.lire()); motif = null; dessiner(); };
@@ -354,8 +356,8 @@
     const allerLaser = () => { if (mode !== 'laser') choisirMode('laser'); C.onglet('regl'); };
     const defis = DI.defis($('zoneDefis'), [
       { t: 'Cuve à ondes : ouvre largement la fente (a au moins 8 fois λ). L\'onde est-elle beaucoup déviée ?', ok: () => mode === 'cuve' && obst === 'fente' && p.aC >= 8 * p.lamC, preparer: allerCuve },
-      { t: 'Cuve à ondes : referme la fente jusqu\'à a ≈ λ (rapport a / λ entre 0,8 et 1,2).', ok: () => mode === 'cuve' && obst === 'fente' && p.aC / p.lamC >= 0.8 && p.aC / p.lamC <= 1.2, preparer: allerCuve },
-      { t: 'Laser, fente : règle a = 100 µm, puis trouve a pour que θ soit deux fois plus grand.', ok: () => mode === 'laser' && obst === 'fente' && !cache && vus.a100 && p.aum === 50, preparer: () => { allerLaser(); choisirObst('fente'); } },
+      { t: 'Cuve à ondes : referme la fente jusqu\'à a ≈ λ (rapport a / λ entre 0,8 et 1,2).', ok: () => mode === 'cuve' && obst === 'fente' && p.aC / p.lamC >= 0.8 && p.aC / p.lamC <= 1.2, preparer: allerCuve },
+      { t: 'Laser, fente : règle a = 100 µm, puis trouve a pour que θ soit deux fois plus grand.', ok: () => mode === 'laser' && obst === 'fente' && !cache && vus.a100 && p.aum === 50, preparer: () => { allerLaser(); choisirObst('fente'); } },
       { t: 'Laser : compare une fente et un fil de même largeur a.', ok: () => mode === 'laser' && vus.fente !== null && vus.fente === vus.fil, preparer: allerLaser },
       { t: 'Laser : passe en lumière blanche. Pourquoi les bords de la tache sont-ils colorés ?', ok: () => mode === 'laser' && $('optBlanche').checked, preparer: allerLaser },
       { t: 'Laser : remplace la fente par un trou circulaire.', ok: () => mode === 'laser' && obst === 'trou', preparer: allerLaser },

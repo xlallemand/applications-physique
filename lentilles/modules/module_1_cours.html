@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : cours, construire l'image A′B′ — Image par une lentille convergente</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="lt.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="lt.js"></script>
+<script src="figure.js"></script>
+<script src="construction.js"></script>
+<script src="figures-cours.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS</span>
+    <h2 class="er-titre">Construire l'image A′B′</h2>
+    <p class="er-contexte">Une lentille convergente donne d'un objet une image que l'on peut recueillir sur un écran. Avec <b>deux rayons</b> bien choisis, on trouve sa position, sa taille et son sens.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
+   1. Centre optique, axe optique, foyers F et F′, distance focale f′.
+   2. Les trois rayons particuliers.
+   3. Construction pas à pas (f′ = 2 cm, OA = 6 cm, AB = 2 cm → OA′ = 3 cm, A′B′ = 1 cm).
+   4. Grandissement γ = A′B′ / AB = OA′ / OA.
+   Figures : figures-cours.js ; tracé d'un rayon et points à placer : construction.js.
+   ============================================================ */
+const { exemple, fmt, hasard } = COURS;
+const fr = (a, b) => `<span class="som-fr"><span>${a}</span><span>${b}</span></span>`;
+const proche = (a, b) => COURS.proche(a, b, .02);
+
+/* Partie de la série (construction.js) utilisée dans un « À toi » : sa figure est dessinée avec elle.
+   o = { f, OA, AB, foyers (dessinés), rayons (déjà tracés) } ; fabrique(ctx) → partie */
+function partieFigure(o, fabrique) {
+  const ctx = { d: LT.donnees({ f: o.f, OA: o.OA }, o.AB, 1), foyersVus: o.foyers !== false };
+  const p = fabrique(ctx);
+  return {
+    type: 'perso', q: p.q, solution: o.solution,
+    monter(zone, api) {
+      const zf = COURS.el('div', 'lt-cours-fig'), zc = COURS.el('div');
+      zone.append(zf, zc);
+      LT.figureAB(ctx, zf, { sansFoyers: o.foyers === false, aria: o.aria });
+      (o.rayons || []).forEach(t => LT.dessinerRayon(ctx, t));
+      return p.monter(zc, Object.assign({}, api, { reussi: (silencieux, note) => api.reussi(o.solution ? null : note) }));
+    },
+  };
+}
+const donnee = (f, OA, AB) => `<p>f′ = ${f} cm, OA = ${OA} cm, AB = ${AB} cm.</p>`;
+
+/* ---------- 1. Les foyers ---------- */
+function etape1(c) {
+  const carte = c.carte('1. La lentille et ses foyers');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Une lentille <b>convergente</b> resserre la lumière. On la représente par un segment vertical avec une flèche à chaque bout. Son centre <b>O</b> est le <b>centre optique</b> ; l'<b>axe optique</b> passe par O, perpendiculairement à la lentille.</p>
+      <div class="lt-cours-figs">
+        <div><div data-f="fi"></div><p>Des rayons <b>parallèles à l'axe</b> se croisent tous, après la lentille, au <b>foyer image F′</b>.</p></div>
+        <div><div data-f="fo"></div><p>Des rayons partis du <b>foyer objet F</b> ressortent tous <b>parallèles à l'axe</b>.</p></div>
+      </div>
+      <div class="cle"><p><b class="cle-titre">Distance focale f′.</b> F et F′ sont sur l'axe optique, symétriques par rapport à O : <b>OF = OF′ = f′</b>. F est du côté d'où vient la lumière, F′ du côté où elle sort.</p></div>
+    </div>
+    ${exemple('<p>Sur les figures ci-dessus, 1 carreau = 1 cm. F′ est à 3 carreaux de O.</p><p class="crs-calc">f′ = OF′ = <span class="c">3 cm</span></p>')}`);
+  LT.figFoyer(carte.querySelector('[data-f="fi"]'), 1);
+  LT.figFoyer(carte.querySelector('[data-f="fo"]'), -1);
+  const f = hasard([3, 4]);
+  c.aToi(carte, [
+    { titre: 'Le foyer image', enonce: donnee(f, 2 * f, 2), parties: [partieFigure({ f, OA: 2 * f, AB: 2, foyers: false, aria: 'Lentille convergente : placer le foyer image F′' }, x => LT.partieFoyer(x, 1))] },
+    { titre: 'Le foyer objet', enonce: donnee(f, 2 * f, 2), parties: [partieFigure({ f, OA: 2 * f, AB: 2, foyers: false, aria: 'Lentille convergente : placer le foyer objet F' }, x => LT.partieFoyer(x, -1))] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Les trois rayons particuliers ---------- */
+function etape2(c) {
+  const carte = c.carte('2. Les trois rayons particuliers');
+  const TY = ['centre', 'parallele', 'foyer'];
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>On suit des rayons issus du point B de l'objet. Pour trois d'entre eux, on sait toujours comment ils sortent de la lentille.</p>
+      ${TY.map((t, i) => `<div class="cle"><p><b class="cle-titre">Rayon ${i + 1}.</b> ${LT.TYPES[t].regle}</p></div><div class="lt-cours-fig" data-f="${t}"></div>`).join('')}
+    </div>
+    ${exemple('<p>Un rayon arrive parallèle à l\'axe optique sur une lentille de distance focale 2 cm.</p><p>Il ressort en passant par F′, donc il coupe l\'axe optique <b>2 cm après la lentille</b>.</p>')}`);
+  TY.forEach(t => LT.figRayon(carte.querySelector(`[data-f="${t}"]`), t));
+  const sol = t => `<p>${LT.TYPES[t].regle}</p>`;
+  c.aToi(carte, [
+    { titre: 'Le rayon parallèle à l\'axe', enonce: donnee(2, 6, 2), parties: [partieFigure({ f: 2, OA: 6, AB: 2, solution: sol('parallele'), aria: 'Tracer la suite du rayon parallèle à l\'axe' }, x => LT.partieUnRayon(x, 'parallele'))] },
+    { titre: 'Le rayon qui passe par F', enonce: donnee(3, 9, 2), parties: [partieFigure({ f: 3, OA: 9, AB: 2, solution: sol('foyer'), aria: 'Tracer la suite du rayon passant par F' }, x => LT.partieUnRayon(x, 'foyer'))] },
+    { titre: 'Un rayon non dévié', parties: [{ type: 'choix', q: 'Quel rayon traverse la lentille sans être dévié ?', colonne: true,
+      options: [{ id: 'o', label: 'Celui qui passe par le centre optique O' }, { id: 'f', label: 'Celui qui passe par le foyer objet F' }, { id: 'p', label: 'Celui qui arrive parallèle à l\'axe optique' }], bonne: 'o',
+      indices: { f: LT.TYPES.foyer.diag, p: LT.TYPES.parallele.diag } }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Construire l'image pas à pas ---------- */
+function etape3(c) {
+  const carte = c.carte('3. Construire l\'image pas à pas');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Tous les rayons partis de B se croisent, après la lentille, au même point : <b>B′</b>, l'image de B. <b>Deux rayons suffisent</b> donc pour trouver B′.</p>
+      <div class="cle"><p><b class="cle-titre">Méthode.</b></p><ol class="er-liste">
+        <li>Trace un rayon particulier issu de B.</li><li>Trace un deuxième rayon particulier issu de B.</li>
+        <li>B′ est à l'intersection des deux rayons qui sortent de la lentille.</li>
+        <li>A′ est sur l'axe optique, à la verticale de B′ : trace la flèche A′B′.</li></ol></div>
+    </div>
+    ${exemple(`<p>f′ = 2 cm, OA = 6 cm, AB = 2 cm (1 carreau = 1 cm).</p>
+      <div class="lt-cours-figs">${['1. Le rayon parallèle à l\'axe ressort par F′.', '2. Le rayon qui passe par O n\'est pas dévié.', '3. Les deux rayons se croisent en B′.', '4. A′ est sur l\'axe, à la verticale de B′.'].map((t, i) => `<div><div data-e="${i + 1}"></div><p>${t}</p></div>`).join('')}</div>
+      <p>On lit <b>OA′ = 3 cm</b> et <b>A′B′ = 1 cm</b>. L'image est <b>renversée</b> : B est au-dessus de l'axe, B′ au-dessous.</p>`)}`);
+  carte.querySelectorAll('[data-e]').forEach(z => LT.figEtape(z, +z.dataset.e));
+  c.aToi(carte, [
+    { titre: 'Placer B′', enonce: donnee(3, 6, 2), parties: [partieFigure({ f: 3, OA: 6, AB: 2, rayons: ['parallele', 'centre'], solution: '<p>B′ est à l\'intersection des deux rayons qui sortent de la lentille.</p>', aria: 'Deux rayons issus de B : placer B′' }, x => LT.partiePoint(x, false))] },
+    { titre: 'Lire la position de l\'image', enonce: '<p>Dans la construction précédente, 1 carreau = 1 cm.</p>',
+      parties: [{ type: 'nombre', q: 'Quelle est la distance OA′ ?', label: 'OA′ =', unite: 'cm', valeur: 6, signe: false,
+        diag: v => proche(v, 2) ? 'C\'est la taille A′B′. OA′ est la distance de la lentille à l\'image.' : proche(v, 3) ? 'C\'est la distance focale OF′. A′ est à la verticale de B′, plus loin que F′.' : 'Compte les carreaux de O jusqu\'à la verticale de B′.',
+        solution: '<p>B′ est à la verticale de A′, à 6 carreaux de O : OA′ = 6 cm.</p>' }] },
+    { titre: 'Le sens de l\'image', parties: [{ type: 'choix', q: 'L\'image A′B′ est :', melanger: false,
+      options: [{ id: 'd', label: 'droite (à l\'endroit)' }, { id: 'r', label: 'renversée (à l\'envers)' }], bonne: 'r', indices: { d: 'B est au-dessus de l\'axe et B′ au-dessous : l\'image est à l\'envers.' } }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 4. Le grandissement ---------- */
+function etape4(c) {
+  const carte = c.carte('4. Le grandissement');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Le <b>grandissement γ</b> (gamma) compare la taille de l'image à celle de l'objet.</p>
+      <div class="cle"><p class="crs-formule">γ = ${fr('A′B′', 'AB')} = ${fr('OA′', 'OA')}</p><p>Les deux longueurs d'un quotient sont dans la même unité ; γ n'a pas d'unité.</p></div>
+      <p>Si <b>γ > 1</b>, l'image est plus grande que l'objet. Si <b>γ < 1</b>, elle est plus petite. Si <b>γ = 1</b>, elle a la même taille.</p>
+    </div>
+    ${exemple(`<p>Avec l'image construite à l'étape 3 :</p>
+      <p class="crs-calc">γ = ${fr('A′B′', 'AB')} = ${fr('1', '2')} = <span class="c">0,5</span></p>
+      <p class="crs-calc">γ = ${fr('OA′', 'OA')} = ${fr('3', '6')} = <span class="c">0,5</span></p>
+      <p>γ < 1 : l'image est deux fois plus petite que l'objet.</p>`)}`);
+  const [AB, ABi] = hasard([[4, 3], [2, 1.2], [2.5, 1.5], [2, 3]]), g = ABi / AB;
+  const g2 = hasard([0.4, 0.6, 1.5]), AB2 = hasard([2, 3, 4]);
+  c.aToi(carte, [
+    { titre: 'Calculer γ', enonce: `<p>AB = ${fmt(AB)} cm et A′B′ = ${fmt(ABi)} cm.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule le grandissement.', label: 'γ =', valeur: g, signe: false,
+        diag: v => proche(v, AB / ABi) ? 'Tu as inversé le quotient : c\'est la taille de l\'<b>image</b> divisée par celle de l\'<b>objet</b>.' : 'γ = A′B′ / AB : divise la taille de l\'image par celle de l\'objet.',
+        solution: `<p class="crs-calc">γ = ${fr('A′B′', 'AB')} = ${fr(fmt(ABi), fmt(AB))} = <span class="c">${fmt(g)}</span></p>` }] },
+    { titre: 'Utiliser γ', enonce: `<p>AB = ${fmt(AB2)} cm et γ = ${fmt(g2)}.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule la taille de l\'image.', label: 'A′B′ =', unite: 'cm', valeur: g2 * AB2, signe: false,
+        diag: v => proche(v, AB2 / g2) ? 'γ = A′B′ / AB, donc A′B′ = γ × AB : il faut multiplier.' : 'A′B′ = γ × AB.',
+        solution: `<p>γ = A′B′ / AB, donc :</p><p class="crs-calc">A′B′ = γ × AB</p><p class="crs-calc">A′B′ = ${fmt(g2)} × ${fmt(AB2)} = <span class="c">${fmt(g2 * AB2)} cm</span></p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- À retenir ---------- */
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Foyers.</b> F avant la lentille, F′ après : OF = OF′ = f′.</p></div>
+    <div class="cle"><p><b class="cle-titre">Trois rayons.</b></p><ul class="er-liste"><li>par O : non dévié ;</li><li>parallèle à l'axe : ressort par F′ ;</li><li>par F : ressort parallèle à l'axe.</li></ul></div>
+    <div class="cle"><p><b class="cle-titre">Image.</b> B′ est à l'intersection de deux rayons issus de B ; A′ est sur l'axe, à la verticale de B′.</p></div>
+    <div class="cle"><p><b class="cle-titre">Grandissement.</b></p><p class="crs-formule">γ = ${fr('A′B′', 'AB')} = ${fr('OA′', 'OA')}</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Commencer l'entraînement →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+SOM.menu('module_1_cours');
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, etape4, aRetenir]);
+</script>
+</body>
+</html>

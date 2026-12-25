@@ -5,6 +5,7 @@
    FIG.referentiels()      Soleil, Terre et les trois référentiels
    FIG.train(n)            balle lâchée dans un train, vue dans les deux référentiels
    FIG.velo()              valve d'une roue de vélo dans les deux référentiels
+   FIG.rectiligne(cas)     mouvement rectiligne ('unif', 'acc', 'mrua', 'ral') : positions, vecteurs vitesse et accélération
    FIG.trigo(opts)         vecteur, angle et triangle rectangle (trigonométrie)
    FIG.frenet(opts)        mouvement circulaire et repère de Frenet
    FIG.ballon(zone, opts)  ballon lancé : vecteur position (et vitesse), animé
@@ -15,6 +16,8 @@
   const V = window.VEC, C = V.C;
   const acc = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#5a3fc4';
   const svg = (w, h, contenu, aria, cls) => `<svg viewBox="0 0 ${w} ${h}" class="${cls || 'cin-fig'}" role="img" aria-label="${aria || ''}" style="max-width:${w}px">${contenu}</svg>`;
+  // téléphone : figures dessinées à la largeur de l'écran, pour garder des textes de 12 px au moins
+  const tel = () => window.innerWidth < 560;
   const point = (x, y, r, coul, creux) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${creux ? '#fff' : coul}" stroke="${coul}" stroke-width="${creux ? 2 : 0}"/>`;
 
   /* ---------- Chronophotographie ----------
@@ -27,7 +30,7 @@
     parabole: t => [30 + 250 * t, 120 - 360 * t * (1 - t)],
     courbe: t => [30 + 250 * t, 80 - 38 * Math.sin(t * Math.PI * 1.6)],
   };
-  const HAUTEUR = { droite: 110, oblique: 130, cercle: 156, parabole: 140, courbe: 140 };
+  const HAUTEUR = { droite: 110, oblique: 130, cercle: 156, parabole: 150, courbe: 140 };
   function chrono(o) {
     o = Object.assign({ forme: 'droite', vitesse: 'uniforme', n: 8, sens: 1 }, o);
     const P0 = CHEMINS[o.forme], P = o.sens === 1 ? P0 : t => P0(1 - t);
@@ -52,19 +55,56 @@
     const e = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]) || 1, vx = (pts[1][0] - pts[0][0]) / e, vy = (pts[1][1] - pts[0][1]) / e;
     const lx = pts[0][0] - vx * 26, ly = pts[0][1] - vy * 18;
     s += V.texte(lx, ly + 4, 'départ', 11, C.encre3, Math.abs(vx) > .5 ? (vx > 0 ? 'end' : 'start') : 'middle', 600);
-    return svg(310, HAUTEUR[o.forme], s, 'Chronophotographie : positions successives à intervalles de temps égaux', o.cls);
+    // cadre élargi si « départ » (38 px environ) ou la flèche dépassent d'un côté
+    const fin = b[0] + ux * 38, bout = Math.abs(vx) > .5 ? lx - Math.sign(vx) * 38 : lx;
+    const g = Math.floor(Math.min(0, bout - 4, fin - 4)), dr = Math.ceil(Math.max(310, bout + 4, fin + 4));
+    return svg(dr - g, HAUTEUR[o.forme], `<g transform="translate(${-g},0)">${s}</g>`, 'Chronophotographie : positions successives à intervalles de temps égaux', o.cls);
+  }
+
+  /* ---------- Mouvement rectiligne : positions, v (rouge, sur la trajectoire) et a (vert, au-dessous) ----------
+     nom : false pour ne pas écrire les noms des vecteurs (toujours lisibles par leur couleur) */
+  const RECT = {
+    unif: { x: [0, 1, 2, 3, 4], v: [34, 34], a: [0, 0] },
+    acc: { x: [0, .35, .95, 2.1, 4], v: [16, 52], a: [14, 34] },            // la valeur de a change
+    mrua: { x: [0, .4, 1.2, 2.4, 4], v: [18, 46], a: [24, 24] },             // écarts 1, 2, 3, 4 : a constante
+    ral: { x: [0, 1.6, 2.8, 3.6, 4], v: [46, 18], a: [-24, -24] },
+  };
+  function rectiligne(cas) {
+    const R = RECT[cas], X = k => 40 + R.x[k] * 46, y = 34, rouge = '#dc2626';
+    let s = V.trait(10, y, 280, y, '#8d8f94', 1.3);
+    R.x.forEach((_, k) => { s += point(X(k), y, 4, C.encre); });
+    [0, 3].forEach((k, i) => {
+      s += V.fleche(X(k), y, X(k) + R.v[i], y, rouge, 3, 10) + V.nomSVG('v', X(k) + R.v[i] / 2 + 3, y - 8, 13, rouge);
+      if (R.a[i]) s += V.fleche(X(k), y + 22, X(k) + R.a[i], y + 22, C.vert, 3, 10) + V.pointille(X(k), y + 4, X(k), y + 22, '#c9c4b9', 1.2) + V.nomSVG('a', X(k) + R.a[i] / 2, y + 43, 13, C.vert);
+    });
+    if (!R.a[0]) s += V.nomSVG('a', 128, y + 34, 13, C.vert) + V.texte(138, y + 34, '=', 13, C.vert, 'start') + V.nomSVG('0', 156, y + 34, 13, C.vert);
+    return svg(290, 84, s, { unif: 'Mouvement rectiligne uniforme : accélération nulle', acc: 'Mouvement rectiligne accéléré : a dans le sens de v', mrua: 'Mouvement rectiligne uniformément accéléré : a constant, dans le sens de v', ral: 'Mouvement rectiligne ralenti : a dans le sens contraire de v' }[cas]);
   }
 
   /* ---------- Les trois référentiels ---------- */
   function referentiels() {
     const A = acc(), c = C.encre;
     let s = '';
+    if (tel()) {
+      // Soleil et référentiel héliocentrique
+      s += '<ellipse cx="112" cy="124" rx="104" ry="56" fill="none" stroke="#c9c4b9" stroke-width="1.5"/><circle cx="112" cy="124" r="19" fill="#fde9b5" stroke="#e0a526" stroke-width="2"/>';
+      s += V.fleche(112, 124, 196, 124, A, 2.5, 10) + V.fleche(112, 124, 112, 44, A, 2.5, 10) + V.fleche(112, 124, 68, 164, A, 2.5, 10, true);
+      s += V.texte(124, 158, 'Soleil', 12, c, 'start') + V.texte(204, 114, 'étoile fixe 1', 12, C.encre2, 'start', 600) + V.texte(112, 34, 'étoile fixe 2', 12, C.encre2) + V.texte(8, 196, 'étoile fixe 3', 12, C.encre2, 'start', 600);
+      // Terre : référentiels géocentrique (axes parallèles) et terrestre (lié au sol)
+      const X = 206, Y = 176;
+      s += `<circle cx="${X}" cy="${Y}" r="15" fill="#d6e6f7" stroke="#2952c8" stroke-width="2"/>`;
+      s += V.fleche(X, Y, X + 42, Y, C.bleu, 2.2, 8) + V.fleche(X, Y, X, Y - 42, C.bleu, 2.2, 8) + V.fleche(X, Y, X - 26, Y + 22, C.bleu, 2.2, 8, true);
+      s += V.fleche(X - 10, Y - 11, X - 36, Y - 31, C.orange, 2.2, 7) + V.fleche(X - 10, Y - 11, X + 8, Y - 37, C.orange, 2.2, 7) + V.texte(X + 24, Y + 28, 'Terre', 12, c);
+      [['héliocentrique', A], ['géocentrique', C.bleu], ['terrestre', C.orange]].forEach(([t, k], i) => { s += `<rect x="8" y="${226 + 18 * i}" width="14" height="4" fill="${k}"/>` + V.texte(30, 233 + 18 * i, 'référentiel ' + t, 13, k, 'start'); });
+      return svg(290, 276, s, 'Les référentiels héliocentrique, géocentrique et terrestre');
+    }
     s += '<ellipse cx="210" cy="132" rx="180" ry="62" fill="none" stroke="#c9c4b9" stroke-width="1.5"/>';
     // Soleil et référentiel héliocentrique
     s += '<circle cx="210" cy="132" r="22" fill="#fde9b5" stroke="#e0a526" stroke-width="2"/>';
     s += V.fleche(210, 132, 300, 132, A, 2.5, 10) + V.fleche(210, 132, 210, 48, A, 2.5, 10) + V.fleche(210, 132, 158, 176, A, 2.5, 10, true);
     s += V.texte(210, 168, 'Soleil', 12, c);
-    s += V.texte(312, 128, 'étoile', 11, C.encre2, 'start', 600) + V.texte(312, 141, 'fixe 1', 11, C.encre2, 'start', 600);
+    // au bout de l'axe héliocentrique, au-dessus : à l'écart de l'axe géocentrique vertical
+    s += V.texte(282, 118, 'étoile fixe 1', 12, C.encre2, 'middle', 600);
     s += V.texte(210, 30, 'étoile fixe 2', 11, C.encre2) + V.texte(130, 196, 'étoile fixe 3', 11, C.encre2);
     // Terre, référentiel géocentrique (axes parallèles) et terrestre (lié au sol)
     const tx = 330, ty = 178;
@@ -208,7 +248,7 @@
       }
     }
     const unite = (o.unite || '').replace(/<sup>[−-]1<\/sup>/g, '⁻¹').replace(/<sup>[−-]2<\/sup>/g, '⁻²').replace(/<[^>]+>/g, '');
-    if (o.legende !== false) s += V.texte(10, H - 8, `${o.nomV || o.nom.replace('_', '')} = ${o.Vtxt || window.CIN.fmt(o.V)}${unite ? ' ' + unite : ''} ; α = ${o.ang}°`, 13, C.encre, 'start');
+    if (o.legende !== false) s += V.texte(10, H - 8, `${o.nomV || o.nom.replace('_', '')} = ${o.Vtxt || window.CIN.fmt(o.V)}${unite ? ' ' + unite : ''} ; α = ${o.ang}°`, 13, C.encre, 'start');
     return svg(W, H, s, 'Vecteur partant de O, angle α avec un axe');
   }
 
@@ -252,7 +292,12 @@
     opts = opts || {};
     const X = t => 2 * t, Y = t => -t * t + 4 * t, VX = () => 2, VY = t => -2 * t + 4;
     const fmt = window.CIN.fmt, M = window.CIN.MOINS, I = V.nomHTML('i'), J = V.nomHTML('j'), MS = `m·s<sup>${M}1</sup>`;
-    const G = window.CIN.graphe({ xmin: 0, xmax: 9, ymin: 0, ymax: 5, w: 600, h: 360, nomX: 'x (m)', nomY: 'y (m)', m: { g: 34, d: 40, h: 26, b: 30 } });
+    const petit = tel();
+    const G = window.CIN.graphe(Object.assign({ xmin: 0, xmax: 9, ymin: 0, ymax: 5, nomX: 'x (m)', nomY: 'y (m)' },
+      petit ? { w: 290, h: 260, taille: 12, m: { g: 20, d: 20, h: 26, b: 32 } } : { w: 600, h: 360, m: { g: 34, d: 40, h: 26, b: 30 } },
+      // vecteur vitesse animé : place sous l'axe pour la flèche quand le ballon arrive au sol (sinon elle est coupée)
+      opts.vitesse && opts.fixe == null ? (petit ? { h: 318, m: { g: 20, d: 20, h: 26, b: 90 } } : { h: 486, m: { g: 34, d: 40, h: 26, b: 156 } }) : {}));
+    const ux = G.px(1) - G.px(0), uy = G.py(0) - G.py(1);          // pixels par mètre sur chaque axe
     const A = getComputedStyle(document.documentElement).getPropertyValue('--accent-ink').trim() || '#3f2a93';
     const id = 'bt' + Math.random().toString(36).slice(2, 7);
     zone.innerHTML = opts.fixe != null ? '<div data-f></div>' : `<div data-f></div><div class="cin-curseur"><label for="${id}">t</label><input type="range" id="${id}" min="0" max="40" value="10" aria-label="Date t"></div><p class="cin-lecture" data-l></p>`;
@@ -268,14 +313,14 @@
       if (x > .6) s += V.nomSVG('OM', (G.px(0) + px) / 2 - 14, (G.py(0) + py) / 2 - 4, 15, A);
       if (opts.vitesse) {
         // assez long pour que la pointe s'écarte nettement de la trajectoire
-        const k = 36, vx = VX(t) * k, vy = VY(t) * k;
+        const k = petit ? .5 : .6, vx = VX(t) * k * ux, vy = VY(t) * k * uy;
         s += V.fleche(px, py, px + vx, py - vy, '#dc2626', 3, 12);
         s += V.nomSVG('v', px + vx + 12, py - vy - 4, 15, '#dc2626');
       }
       s += `<circle cx="${px}" cy="${py}" r="5.5" fill="${C.encre}"/>` + V.texte(px + 10, py + 18, 'M', 14, C.encre, 'start');
       f.innerHTML = G.svg(s, 'Trajectoire du point M, vecteur position' + (opts.vitesse ? ' et vecteur vitesse' : ''));
-      if (l) l.innerHTML = `t = ${fmt(t, 1)} s : x = ${fmt(x, 1)} m ; y = ${fmt(y, 1)} m ; ${V.nomHTML('OM')} = ${fmt(x, 1)} ${I} + ${fmt(y, 1)} ${J}` +
-        (opts.vitesse ? `<br><span style="color:#dc2626">v<sub>x</sub> = ${fmt(VX(t), 1)} ${MS} ; v<sub>y</sub> = ${fmt(VY(t), 1)} ${MS}</span>` : '');
+      if (l) l.innerHTML = `t = ${fmt(t, 1)} s : x = ${fmt(x, 1)} m ; y = ${fmt(y, 1)} m ; ${V.nomHTML('OM')} = ${fmt(x, 1)} ${I} + ${fmt(y, 1)} ${J}` +
+        (opts.vitesse ? `<br><span style="color:#dc2626">v<sub>x</sub> = ${fmt(VX(t), 1)} ${MS} ; v<sub>y</sub> = ${fmt(VY(t), 1)} ${MS}</span>` : '');
     }
     if (cur) cur.addEventListener('input', maj);
     maj();
@@ -334,8 +379,11 @@
 
   // exercice 15 : vitesse de chute d'un parachutiste
   function parachute() {
-    const G = window.CIN.graphe({ xmin: 0, xmax: 400, ymin: 0, ymax: 60, w: 600, h: 300, pasX: 50, pasY: 10, nomX: 't (s)', nomY: 'v (m·s⁻¹)', m: { g: 40, d: 30, h: 26, b: 30 }, taille: 12 });
-    const pts = [[0, 0], [4, 50], [50, 50], [55, 6], [345, 6], [356, 0]];
+    const G = window.CIN.graphe({ xmin: 0, xmax: 400, ymin: 0, ymax: 60, w: 600, h: 300, pasX: 50, pasY: 10, nomX: 't (s)', nomY: 'v (m·s⁻¹)', m: { g: 40, d: 30, h: 28, b: 32 }, taille: 14 });
+    // phase 1 : la pente vaut g = 9,8 m·s⁻² au départ, puis diminue (frottements de l'air) ; 50 m·s⁻¹ atteints vers 15 s
+    const pts = [];
+    for (let t = 0; t <= 24; t += .5) pts.push([t, 50 * Math.tanh(9.8 * t / 50)]);
+    pts.push([50, 50], [55, 6], [345, 6], [356, 0]);
     const d = pts.map((p, i) => (i ? 'L' : 'M') + G.px(p[0]).toFixed(1) + ',' + G.py(p[1]).toFixed(1)).join('');
     return G.svg(`<path d="${d}" fill="none" stroke="#e8b923" stroke-width="3" stroke-linejoin="round"/>`, 'Vitesse du parachutiste en fonction du temps');
   }
@@ -360,5 +408,5 @@
     return svg(W, H, s, 'Positions successives d\'une nacelle de grande roue');
   }
 
-  window.FIG = { svg, point, chrono, referentiels, train, velo, decomp, directions, trigoCoord, diagTrigo, trigo, frenet, ballon, miniGraphe, skieur, ex12, parachute, grandeRoue };
+  window.FIG = { svg, point, chrono, rectiligne, referentiels, train, velo, decomp, directions, trigoCoord, diagTrigo, trigo, frenet, ballon, miniGraphe, skieur, ex12, parachute, grandeRoue };
 })();

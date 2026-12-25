@@ -120,6 +120,7 @@
     /* ---------- Les trois figures ---------- */
     const cv = document.createElement('canvas');
     cv.setAttribute('role', 'img');
+    cv.setAttribute('aria-label', 'Une source sonore émet des ondes circulaires ; les observateurs A et B les reçoivent. Quand la source se déplace, les ondes sont plus serrées devant elle et plus espacées derrière.');
     cv.style.touchAction = 'none';                    // glisser les observateurs sans faire défiler la page
     const demoFig = document.createElement('div'), fizFig = document.createElement('div');
     demoFig.className = fizFig.className = 'od-dop-svg';
@@ -348,7 +349,7 @@
       obs[prise].x = Math.max(5, Math.min(LX - 5, m.x));
       obs[prise].y = Math.max(-ymax, Math.min(ymax, m.y));
       if (Math.abs(obs[prise].y) < 6) obs[prise].y = 0;           // aimanté sur la route
-      if (!E.joue) dessiner();
+      if (!E.joue) { dessiner(); valeurs(); }
     });
     const lacher = () => { prise = null; };
     cv.addEventListener('pointerup', lacher); cv.addEventListener('pointercancel', lacher);
@@ -498,7 +499,7 @@
       if (chg.src && E.trouver) { E.trouver = false; trouverZone(); }
       if (!curseur) regV();
       majBoutons();
-      if (!E.joue) dessiner();
+      if (!E.joue) { dessiner(); valeurs(); }
     }
     function placer(n, ou) {
       const o = obs[n], d = 110;
@@ -506,7 +507,7 @@
       if (ou === 'devant') { if (xs < 0 || xs + d > LX - 10) recommencer(40); o.x = xs + d; o.y = 0; }
       if (ou === 'derriere') { o.x = Math.max(5, xs - d); o.y = 0; }
       if (ou === 'cote') { o.x = Math.max(10, Math.min(LX - 10, xs)); o.y = Math.min(70, H / 2 / K - 12); }
-      if (!E.joue) dessiner();
+      if (!E.joue) { dessiner(); valeurs(); }
     }
     function majBoutons() {
       zone.querySelectorAll('[data-src]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.src === E.src)));
@@ -521,7 +522,7 @@
     }
     function basculer() { E.joue = !E.joue; if (!E.joue) sonVolume(0); majBoutons(); }
     zone.querySelectorAll('[data-src]').forEach(b => { b.onclick = () => regler({ src: b.dataset.src }); });
-    zone.querySelectorAll('[data-ec]').forEach(b => { b.onclick = () => { E.ecoute = b.dataset.ec; majBoutons(); if (!E.joue) dessiner(); }; });
+    zone.querySelectorAll('[data-ec]').forEach(b => { b.onclick = () => { E.ecoute = b.dataset.ec; majBoutons(); if (!E.joue) { dessiner(); valeurs(); } }; });
     zone.querySelectorAll('[data-pl]').forEach(b => { b.onclick = () => placer(E.ecoute, b.dataset.pl); });
     zone.querySelectorAll('[data-f]').forEach(b => { b.onclick = () => { E.facteur = +b.dataset.f; majBoutons(); }; });
     $('mur').onchange = () => { E.mur = $('mur').checked; if (!E.mur && E.vE > 330) E.vE = 330; regV(); };
@@ -546,6 +547,7 @@
     }
     // mode passage : l'observateur écouté au bord de la route, la source passe une fois, en temps réel
     $('passage').onclick = () => {
+      if (vE() === 0) { C.message('La source est immobile : donne-lui une vitesse v<sub>E</sub> pour qu\'elle passe.', 'refus'); return; }
       E.passage = true; E.facteurAvant = E.facteur; E.facteur = 1; E.joue = true;
       fronts = []; recommencer(-30);
       const o = obs[E.ecoute]; o.x = LX / 2; o.y = 12;
@@ -633,19 +635,19 @@
       const T = (x, y, t, o) => txt(x, y, OD.ecr(t), o);
       let s = '';
       // ligne du haut : t = 0 et le premier bip
-      s += T(8, y1 - 52, 't = 0', { t: 13, g: 800, c: OD.ENCRE });
+      s += T(8, y1 - 52, 't = 0', { t: 13, g: 800, c: OD.ENCRE });
       s += `<line x1="20" y1="${y1}" x2="${w - 10}" y2="${y1}" stroke="${OD.ENCRE2}" stroke-width="1.4"/>` + boite(xr, y1, C2.R, 'R');
       s += boite(x0, y1, C2.E, 'E');
       // premier front : de x0, rayon tau (jusqu'à t1)
       if (et === 1 && tau < t1 - .5) s += arc(x0, y1 - 10, tau, C2.onde);
       if (et >= 1 && tau >= t1 - .5) {
         s += fl(x0 + 12, y1 - 40, xr - 12, y1 - 40, C2.onde, { double: true, ep: 1.6, lt: 8 }) + T((x0 + xr) / 2, y1 - 46, 'd', { a: 'middle', t: 14, g: 800, c: C2.onde });
-        s += T(xr + 12, y1 + 20, '1^{er} bip reçu : t_1 = d / v', { a: 'end', t: 12, g: 700, c: C2.R });
+        s += T(xr + 12, y1 + 20, '1^{er} bip reçu : t_1 = d / v', { a: 'end', t: 12, g: 700, c: C2.R });
       }
       // ligne du bas : t = t2 = T_E, E a avancé, second bip
       if (et >= 2) {
         const xE2 = x0 + DM.vR * Math.min(tau, t2), x2f = x0 + DM.vR * t2;
-        s += T(8, y2 - 52, 't = t_2 = T_E', { t: 13, g: 800, c: OD.ENCRE });
+        s += T(8, y2 - 52, 't = t_2 = T_E', { t: 13, g: 800, c: OD.ENCRE });
         s += `<line x1="20" y1="${y2}" x2="${w - 10}" y2="${y2}" stroke="${OD.ENCRE2}" stroke-width="1.4"/>` + boite(xr, y2, C2.R, 'R') + boite(et === 2 ? xE2 : x2f, y2, C2.E, 'E');
         s += `<line x1="${x0}" y1="${y1}" x2="${x0}" y2="${y2 + 34}" stroke="${OD.ENCRE3}" stroke-dasharray="4 4"/>`;
         if (et > 2 || tau >= t2 - .5) {
@@ -656,10 +658,10 @@
           if (et === 3 && tau < t3 - .5) s += arc(x2f, y2 - 10, Math.max(0, tau - t2), C2.onde);
           if (tau >= t3 - .5) {
             s += fl(x2f + 12, y2 - 40, xr - 12, y2 - 40, C2.dist, { double: true, ep: 1.8, lt: 8 }) + T((x2f + xr) / 2, y2 - 46, 'd − v_E × T_E', { a: 'middle', t: 13, g: 800, c: C2.dist });
-            s += T(xr + 12, y2 + 20, '2^{e} bip reçu : t_3 = T_E + (d − v_E × T_E) / v', { a: 'end', t: 12, g: 700, c: C2.R });
+            s += T(xr + 12, y2 + 20, '2^{e} bip reçu : t_3 = T_E + (d − v_E × T_E) / v', { a: 'end', t: 12, g: 700, c: C2.R });
           }
         }
-        if (et >= 4) s += T(w / 2, y2 + 72, 'période reçue : T_R = t_3 − t_1', { a: 'middle', t: 14, g: 800, c: OD.ENCRE });
+        if (et >= 4) s += T(w / 2, y2 + 72, 'période reçue : T_R = t_3 − t_1', { a: 'middle', t: 14, g: 800, c: OD.ENCRE });
       }
       demoFig.innerHTML = `<svg class="od-sim-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Schéma de la démonstration, étape ${et + 1} sur ${ETAPES.length}">${s}</svg>`;
     }

@@ -28,7 +28,8 @@
       titre: 'Construire un atome',
       infos: `<div class="at-sim-cases" data-a="cases"></div>
         <div class="at-sim-bloc-config"><p class="at-sim-lab">Configuration électronique</p><p class="at-config" data-a="config"></p></div>
-        <p class="at-compte" data-a="compte"></p>`,
+        <p class="at-compte" data-a="compte"></p>
+        <p class="at-aussi">Le dessin n'est pas à l'échelle : l'atome est environ 100 000 fois plus grand que son noyau.</p>`,
       onglets: [
         { id: 'element', nom: 'Élément', html: '<div data-a="choix" data-bande></div>', tel: true },
         { id: 'electrons', nom: 'Électrons', html: `
@@ -100,7 +101,7 @@
           }
           etat.valenceDonnee = true;
           if (e.Z === 16) etat.sTrouve = true;
-          cadre.message(`<b>Juste !</b> ${e.nom} : ${e.valence} électron${e.valence > 1 ? 's' : ''} de valence, ceux de la couche n = ${e.couche} (${ATOME.configHTML(e.config.filter(t => ATOME.couche(t[0]) === e.couche))}).`, 'ok');
+          cadre.message(`<b>Juste !</b> ${e.nom} : ${e.valence} électron${e.valence > 1 ? 's' : ''} de valence, ceux de la couche n = ${e.couche} (${ATOME.configHTML(e.config.filter(t => ATOME.couche(t[0]) === e.couche))}).`, 'ok');
           maj(d.etat(), 'valence');
         };
       });
@@ -117,16 +118,16 @@
         <span class="at-nota-c">${AT.LEGENDE.p}${e.Z} proton${e.Z > 1 ? 's' : ''}</span><span class="at-nota-c">${AT.LEGENDE.n}${e.A - e.Z} neutron${e.A - e.Z > 1 ? 's' : ''}</span>`;
       $('config').innerHTML = ATOME.configHTML(e.config, { entourer: e.entoure, vide: '<span class="atm-vide">aucun électron : ajoute-les un à un</span>' });
       const val = e.complet && e.entoure && (etat.mode === 'auto' || etat.valenceDonnee);
-      $('compte').innerHTML = `<span>${AT.LEGENDE.e}électrons : <b>${e.electrons}</b> / protons : <b>${e.Z}</b></span>`
+      $('compte').innerHTML = `<span>${AT.LEGENDE.e}électrons : <b>${e.electrons}</b> / protons : <b>${e.Z}</b></span>`
         + (val ? `<span class="at-compte-val">électrons de valence : <b>${e.valence}</b></span>` : '');
       // informations au moment où elles servent
       if (action === 'ajout') {
         const c = e.config, der = c[c.length - 1];
         if (e.complet && etat.mode === 'toucher') cadre.message('<b>L\'atome est complet.</b> Touche sa couche externe (le cercle, à côté des électrons, ou ses cases) pour entourer les électrons de valence.', 'info');
-        else if (e.complet) cadre.message(`<b>Atome complet :</b> ${e.electrons} électron${e.electrons > 1 ? 's' : ''} pour ${e.Z} proton${e.Z > 1 ? 's' : ''}. La dernière couche qui a des électrons (n = ${e.couche}) est entourée : ${e.valence} électron${e.valence > 1 ? 's' : ''} de valence.`, 'ok');
-        else if (der[1] === 1 && der[0][1] === 's' && e.electrons > 1) cadre.message(`La couche n = ${e.couche - 1} est pleine : cet électron commence la couche n = ${e.couche}.`, 'info');
+        else if (e.complet) cadre.message(`<b>Atome complet :</b> ${e.electrons} électron${e.electrons > 1 ? 's' : ''} pour ${e.Z} proton${e.Z > 1 ? 's' : ''}. La dernière couche qui a des électrons (n = ${e.couche}) est entourée : ${e.valence} électron${e.valence > 1 ? 's' : ''} de valence.`, 'ok');
+        else if (der[1] === 1 && der[0][1] === 's' && e.electrons > 1) cadre.message(`La couche n = ${e.couche - 1} est pleine : cet électron commence la couche n = ${e.couche}.`, 'info');
         else if (der[0] === '1s' && der[1] === 2) cadre.message('La sous-couche 1s est pleine : elle contient au plus 2 électrons.', 'info');
-        else if (der[0][1] === 'p' && der[1] === 6) cadre.message(`La couche n = ${e.couche} est pleine : ${e.couche}s<sup>2</sup> ${e.couche}p<sup>6</sup>, soit 8 électrons.`, 'info');
+        else if (der[0][1] === 'p' && der[1] === 6) cadre.message(`La couche n = ${e.couche} est pleine : ${e.couche}s<sup>2</sup> ${e.couche}p<sup>6</sup>, soit 8 électrons.`, 'info');
       } else if ((action === 'regler' || action === 'mode') && e.complet && etat.mode === 'toucher') {
         cadre.message('<b>L\'atome est complet.</b> Touche sa couche externe (le cercle, à côté des électrons, ou ses cases) pour entourer les électrons de valence.', 'info');
       }
@@ -152,6 +153,7 @@
       { t: '<b>Sodium</b> : en mode « À trouver », entoure toi-même ses électrons de valence.', ok: () => etat.naEntoure, preparer: preparer(11, 'toucher') },
       { t: 'Défi : construis le soufre <span class="at-nota-txt">' + ATOME.notation(32, 16, 'S') + '</span> et trouve son nombre d\'électrons de valence.', ok: () => etat.sTrouve, preparer: preparer(16, 'toucher') },
     ], {
+      cle: 'atome', oublier: () => { etat.vus = {}; etat.naEntoure = etat.sTrouve = false; },
       bilan: '<b>Bravo !</b> Les électrons se placent dans l\'ordre 1s, 2s, 2p, 3s, 3p (s : 2 au plus, p : 6). Les <b>électrons de valence</b> sont ceux de la dernière couche qui a des électrons.',
     });
     maj(d.etat(), 'debut');

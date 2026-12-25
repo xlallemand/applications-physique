@@ -89,12 +89,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
 .ph-exposant { margin-top: -16px; }
 .ph-exposant .ph-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
-.ph-exposant .ph-pm { width: 30px; height: 34px; font-size: .95rem; }
+.ph-exposant .ph-pm { width: 32px; height: 38px; font-size: .95rem; }
 @media (max-width: 400px) {
   .ph-champ-box.petit .ph-champ, .ph-sci .ph-champ-box.petit .ph-champ { width: 64px; }
   .ph-exposant .ph-champ { width: 48px; }
-  .ph-champ-box.petit .ph-pm { width: 28px; }
-  .ph-exposant .ph-pm { width: 26px; }
   .ph-x10 { font-size: 1.05rem; }
 }
 
@@ -116,7 +114,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte .er-contexte { color: var(--ink); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 /* ---------- Saisies propres à l'application ---------- */
 .ph-partie-fig:empty, .ph-atoi-fig:empty { display: none; }
@@ -143,7 +141,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .nom-avert { margin-top: 6px !important; font-size: .92rem; color: var(--ink-2); }
 
 /* classification (lignes 1 à 3) : on compte les cases jusqu'à la dernière colonne */
-.nom-classif { display: grid; grid-template-columns: repeat(8, minmax(34px, 1fr)); gap: 4px; max-width: 460px; margin: 8px auto; }
+.nom-classif { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(2px, 1vw, 4px); max-width: 460px; margin: 8px auto; }
 .nom-case {
   min-height: 46px; border: none; border-radius: 10px; background: var(--paper); font: 800 1rem var(--font-sans); color: var(--ink);
   display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; padding: 2px; cursor: pointer;
@@ -239,5 +237,11 @@ sub, sup { font-size: .7em; line-height: 0; }
 /* Module 5 (hors programme de 1re) : encart en tête des pages */
 .nom-hp { margin-top: 12px; }
 
-/* Encadré « Pour t'entraîner, sans fin » des ateliers à molécules tirées au hasard */
-.nom-mode { margin-top: 12px; }
+/* Ateliers à molécules tirées au hasard : conseils repliés, l'outil reste en haut de l'écran */
+.nom-mode { margin-top: 12px; padding-top: 0; padding-bottom: 0; }
+.nom-mode summary { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; color: var(--accent-ink); cursor: pointer; list-style: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.nom-mode summary::-webkit-details-marker { display: none; }
+.nom-mode summary::after { content: '▾'; transition: transform .15s; }
+.nom-mode[open] summary::after { transform: rotate(180deg); }
+.nom-mode[open] { padding-bottom: 12px; }
+@media (prefers-reduced-motion: reduce) { .nom-mode summary::after { transition: none; } }

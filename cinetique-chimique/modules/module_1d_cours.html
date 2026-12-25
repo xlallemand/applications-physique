@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 4 / 4</span>
+    <span class="er-badge">MODULE 1 · COURS 4 / 4</span>
     <h2 class="er-titre">Catalyse</h2>
     <p class="er-contexte">Chauffer n'est pas toujours possible (aliments, êtres vivants, coût de l'énergie). Pour accélérer une transformation, on peut aussi utiliser un <b>catalyseur</b>.</p>
   </div>
@@ -28,11 +28,13 @@
 <script>
 /* ============================================================
    Cours 1d : catalyse.
-   1. Catalyseur : diminue la durée, n'apparaît pas dans l'équation, ne modifie pas l'état final,
-      spécifique, en faible quantité ; dismutation de l'eau oxygénée ; vidéo facultative ;
+   1. Catalyseur : définition (augmente la vitesse sans intervenir dans l'équation) ; propriétés :
+      consommé puis régénéré, ne modifie pas l'état final, spécifique, en faible quantité ;
+      ions iodure et peroxodisulfate catalysés par les ions fer(II) ; vidéo facultative ;
       « À toi » : ce qu'un catalyseur change.
    2. Catalyse homogène, hétérogène, enzymatique (enzyme : protéine, site actif, sélectivité) ;
-      eau oxygénée avec Fe³⁺, platine, catalase ; « À toi » : classer quatre catalyses.
+      eau oxygénée avec Fe³⁺, platine, catalase du foie (équation, trois tubes dessinés) ;
+      « À toi » : classer quatre catalyses.
    ============================================================ */
 const { exemple, hasard } = COURS;
 const { o, demo, COUL } = CCH;
@@ -40,25 +42,53 @@ const c = h => `<span class="c">${h}</span>`;
 const VIDEO = `<div class="ph-lien-app"><p>Pour voir des catalyseurs à l'œuvre :</p>
   <span class="er-actions" style="margin:0"><a class="btn-small" href="https://www.dailymotion.com/video/xqs27b" target="_blank" rel="noopener">▶ Vidéo (facultative) : la catalyse ↗</a></span></div>`;
 
+/* trois tubes d'eau oxygénée : ions fer(III) dissous, fil de platine, morceau de foie ;
+   bulles de dioxygène dans chacun ; nom du catalyseur et type de catalyse sous chaque tube */
+function tubes() {
+  const { ENCRE2, ENCRE3, txt } = CCH;
+  const EAU = '#e6f0f8', FOIE = '#7a2a2a', HAUT = 30, SURF = 72, BAS = 160, R = 22;
+  // contour du tube (fond arrondi) et liquide jusqu'à la surface SURF
+  const contour = x => `M${x - R},${HAUT} L${x - R},${BAS} A${R} ${R} 0 0 0 ${x + R},${BAS} L${x + R},${HAUT}`;
+  const liquide = (x, coul, op) => `<path d="M${x - R},${SURF} L${x - R},${BAS} A${R} ${R} 0 0 0 ${x + R},${BAS} L${x + R},${SURF} Z" fill="${coul}" fill-opacity="${op}"/>`;
+  const bulles = l => l.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffffff" stroke="${ENCRE2}" stroke-width="1"/>`).join('');
+  const nom = (x, l1, l2, type) => txt(x, 200, l1, { a: 'middle' }) + txt(x, 215, l2, { a: 'middle' }) + txt(x, 236, type, { a: 'middle', c: COUL.cat, g: 700 });
+  const X = [75, 210, 345];
+  let g = '';
+  // tube 1 : solution d'ions fer(III) mélangée à l'eau oxygénée, bulles dans tout le liquide
+  g += liquide(X[0], COUL.R, .28) + bulles([[62, 90, 3], [80, 104, 2.5], [70, 124, 3], [88, 140, 2.5], [64, 152, 2.5], [84, 168, 3], [76, 82, 2.5], [90, 116, 2]]);
+  // tube 2 : fil de platine plongé dans l'eau oxygénée, bulles le long du fil
+  g += liquide(X[1], EAU, 1) + `<line x1="${X[1] + 4}" y1="14" x2="${X[1] + 4}" y2="168" stroke="${ENCRE3}" stroke-width="3" stroke-linecap="round"/>`
+    + bulles([[X[1] + 10, 160, 2.5], [X[1] - 2, 146, 2.5], [X[1] + 10, 128, 3], [X[1] - 2, 110, 2.5], [X[1] + 10, 94, 3], [X[1] - 2, 82, 2.5]]);
+  // tube 3 : morceau de foie au fond, mousse de bulles au-dessus du liquide
+  g += liquide(X[2], EAU, 1) + `<path d="M${X[2] - 14},${BAS + 12} Q${X[2] - 16},${BAS - 4} ${X[2] - 2},${BAS - 6} Q${X[2] + 14},${BAS - 8} ${X[2] + 14},${BAS + 6} Q${X[2] + 10},${BAS + 18} ${X[2] - 14},${BAS + 12} Z" fill="${FOIE}"/>`
+    + bulles([[X[2] - 8, 140, 3], [X[2] + 6, 128, 2.5], [X[2] - 4, 112, 3], [X[2] + 10, 98, 2.5], [X[2] - 10, 88, 2.5],
+      [X[2] - 15, 66, 4], [X[2] - 6, 64, 4.5], [X[2] + 4, 66, 4], [X[2] + 14, 64, 4], [X[2] - 11, 56, 4], [X[2], 55, 4.5], [X[2] + 10, 56, 4], [X[2] - 5, 47, 4], [X[2] + 6, 47, 4]]);
+  g += X.map(x => `<path d="${contour(x)}" fill="none" stroke="${ENCRE2}" stroke-width="2.2" stroke-linejoin="round"/>`).join('');
+  g += nom(X[0], 'ions fer(III) Fe³⁺', 'dissous', 'homogène') + nom(X[1], 'fil de platine Pt', 'solide', 'hétérogène') + nom(X[2], 'morceau de foie', '(catalase)', 'enzymatique');
+  return CCH.svg(420, 245, g, 'Trois tubes d\'eau oxygénée : avec des ions fer(III) dissous, des bulles dans tout le liquide ; avec un fil de platine, des bulles le long du fil ; avec un morceau de foie, des bulles et une mousse au-dessus du liquide');
+}
+
 /* ---------- 1. Le catalyseur ---------- */
 function etape1(c_) {
   const carte = c_.carte('1. Qu\'est-ce qu\'un catalyseur ?');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p>Un <b>catalyseur</b> est une espèce chimique qui <b>diminue la durée</b> d'une transformation (il l'accélère) :</p>
-        <ul class="er-liste"><li>il <b>n'apparaît pas dans l'équation</b> de la réaction : il est consommé puis régénéré ;</li>
+      <div class="cle"><p>Un <b>catalyseur</b> est une espèce chimique qui <b>augmente la vitesse</b> de la réaction <b>sans intervenir dans l'équation</b> de la réaction.</p></div>
+      <div class="cle"><p><b class="cle-titre">Propriétés du catalyseur</b></p>
+        <ul class="er-liste"><li>il <b>diminue la durée</b> de la transformation ;</li>
+          <li>il est consommé puis <b>régénéré</b> : on le retrouve à la fin ;</li>
           <li>il <b>ne modifie pas l'état final</b> (même avancement final) ;</li>
           <li>il est <b>spécifique</b> : il catalyse une réaction donnée ;</li>
           <li>il agit en <b>faible quantité</b>.</li></ul></div>
       ${VIDEO}
     </div>
-    ${exemple(`<p>Dismutation de l'eau oxygénée (peroxyde d'hydrogène) :</p>
-      ${demo([`${c('2 H<sub>2</sub>O<sub>2(aq)</sub> → O<sub>2(g)</sub> + 2 H<sub>2</sub>O<sub>(ℓ)</sub>')}`])}
-      <p>Seule, elle est très lente : une bouteille d'eau oxygénée se conserve des mois. Avec quelques gouttes d'une solution d'ions fer(III), un fil de platine ou un morceau de navet, un dégagement gazeux de dioxygène apparaît aussitôt. Aucun de ces catalyseurs n'est écrit dans l'équation, et la quantité finale de dioxygène est la même.</p>
-      ${CCH.fig(W => CCH.graphe(W, { x: [0, 10, 1, 't (min)'], y: [0, 1.2, .2, 'n(O_2) (mmol)'], ratio: .55, largeur: 460, fmtY: v => CCH.fmt(+(v * 10).toFixed(1)),
+    ${exemple(`<p>Oxydation des ions iodure par les ions peroxodisulfate :</p>
+      ${demo([`${c('S<sub>2</sub>O<sub>8</sub><sup>2−</sup><sub>(aq)</sub> + 2 I<sup>−</sup><sub>(aq)</sub> → 2 SO<sub>4</sub><sup>2−</sup><sub>(aq)</sub> + I<sub>2(aq)</sub>')}`])}
+      <p>Seule, elle est lente : la solution brunit peu à peu (le diiode formé est la seule espèce colorée). Avec quelques gouttes d'une solution d'ions fer(II) Fe<sup>2+</sup>, elle brunit beaucoup plus vite. Les ions fer(II) n'apparaissent pas dans l'équation, on les retrouve à la fin, et la quantité finale de diiode est la même.</p>
+      ${CCH.fig(W => CCH.graphe(W, { x: [0, 10, 1, 't (min)'], y: [0, 1.2, .2, 'n(I_2) (mmol)'], ratio: .55, largeur: 460, fmtY: v => CCH.fmt(+(v * 10).toFixed(1)),
         courbes: [{ f: t => 1 - Math.exp(-1.2 * t), coul: COUL.cat }, { f: t => 1 - Math.exp(-.2 * t), coul: COUL.x }],
-        textes: [{ x: 1.3, y: .8, t: 'avec catalyseur', coul: COUL.cat, dx: 6 }, { x: 5, y: .5, t: 'sans catalyseur', coul: COUL.x, dx: 8, dy: 14 }],
+        textes: [{ x: 1.3, y: .8, t: 'avec Fe^2+', coul: COUL.cat, dx: 6 }, { x: 5, y: .5, t: 'sans catalyseur', coul: COUL.x, dx: 8, dy: 14 }],
         traits: [{ x1: 0, y1: 1, x2: 10, y2: 1, coul: CCH.ENCRE2, tirets: true, ep: 1.1 }],
-        aria: 'Quantité de dioxygène formé : avec catalyseur, la courbe atteint plus vite la même valeur finale que sans catalyseur' }))}`)}`);
+        aria: 'Quantité de diiode formé : avec les ions fer(II), la courbe atteint plus vite la même valeur finale que sans catalyseur' }))}`)}`);
   c_.aToi(carte, [
     { titre: 'Ce que change le catalyseur', parties: [CCH.versCours({ type: 'grille', q: 'On ajoute un catalyseur au mélange réactionnel. Pour chaque grandeur, choisis l\'effet.',
       options: [o('aug', 'augmente'), o('dim', 'diminue'), o('meme', 'ne change pas')],
@@ -76,12 +106,15 @@ function etape2(c_) {
   const carte = c_.carte('2. Catalyse homogène, hétérogène, enzymatique');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><ul class="er-liste"><li><b>Catalyse homogène</b> : le catalyseur et les réactifs forment <b>une seule phase</b> (tous dissous dans la même solution, ou tous gazeux).</li>
-        <li><b>Catalyse hétérogène</b> : le catalyseur et les réactifs sont dans <b>des phases différentes</b> (souvent un catalyseur solide, des réactifs liquides ou gazeux : la réaction a lieu à sa surface).</li>
+        <li><b>Catalyse hétérogène</b> : le catalyseur et les réactifs sont dans <b>des phases différentes</b> (souvent un catalyseur solide, des réactifs liquides ou gazeux : la réaction a lieu à la surface du catalyseur).</li>
         <li><b>Catalyse enzymatique</b> : le catalyseur est une <b>enzyme</b>, une protéine des êtres vivants.</li></ul></div>
       <p>Une enzyme est très <b>sélective</b> : sa forme dans l'espace (structure spatiale) présente un <b>site actif</b> où seul un réactif de forme adaptée vient se fixer, comme une clé dans sa serrure.</p>
     </div>
-    ${exemple(`<p>Dismutation de l'eau oxygénée H<sub>2</sub>O<sub>2(aq)</sub> :</p>
-      ${demo(['> ions fer(III) Fe<sup>3+</sup><sub>(aq)</sub>, dissous comme l\'eau oxygénée :', `${c('catalyse homogène')}`, '> fil de platine Pt<sub>(s)</sub>, solide dans la solution :', `${c('catalyse hétérogène')}`, '> catalase, enzyme contenue dans le navet :', `${c('catalyse enzymatique')}`])}`)}`);
+    ${exemple(`<p>Dismutation de l'eau oxygénée (peroxyde d'hydrogène) :</p>
+      ${demo([`${c('2 H<sub>2</sub>O<sub>2(aq)</sub> → O<sub>2(g)</sub> + 2 H<sub>2</sub>O<sub>(ℓ)</sub>')}`])}
+      <p>Seule, elle est très lente. On verse de l'eau oxygénée dans trois tubes et on ajoute un catalyseur différent dans chacun : un dégagement de dioxygène apparaît aussitôt.</p>
+      ${tubes()}
+      ${demo(['> ions fer(III) Fe<sup>3+</sup><sub>(aq)</sub>, dissous comme l\'eau oxygénée :', `${c('catalyse homogène')}`, '> fil de platine Pt<sub>(s)</sub>, solide dans la solution :', `${c('catalyse hétérogène')}`, '> catalase, enzyme contenue dans un morceau de foie :', `${c('catalyse enzymatique')}`])}`)}`);
   const L = [
     { id: 'pot', label: 'Pot catalytique : gaz d\'échappement au contact de platine et de rhodium solides', bonne: 'het', ind: 'Catalyseur solide, réactifs gazeux : deux phases.' },
     { id: 'ester', label: 'Estérification : acide et alcool liquides, quelques gouttes d\'acide sulfurique', bonne: 'hom', ind: 'Le catalyseur (ions H<sup>+</sup>) est dans le même mélange liquide que les réactifs : une seule phase.' },

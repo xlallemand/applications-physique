@@ -54,7 +54,7 @@
   const EX3 = [['a', 'CCC(C)CO', '2-méthylbutan-1-ol'], ['b', 'CCC(CC)CC=O', '3-éthylpentanal'], ['c', 'CCC(C)C(C)=O', '3-méthylpentan-2-one'],
     ['d', 'CC(C)CC(=O)O', 'acide 3-méthylbutanoïque']];
   const ex3 = () => EX3.map(([l, s, nom]) => Object.assign(
-    O.partieDessin(mol(s), { ecriture: 'semi', nom, q: `<b>${l}.</b> ${nom}` }), { correction: corrige(s, 'semi', { groupes: false }) }));
+    O.partieDessin(mol(s), { ecriture: 'semi', nom, nomDirect: 'erreur', q: `<b>${l}.</b> ${nom}` }), { correction: corrige(s, 'semi', { groupes: false }) }));
 
   /* ---------- Ex. 4 : compléter le tableau (pour chaque ligne, la case vide) ---------- */
   // [n° de la ligne, SMILES, case donnée ('semi' ou 'nom')]
@@ -83,7 +83,7 @@
       contexte: CTX('Exercice 2 : plusieurs groupes caractéristiques.', 'Pour chacune des molécules suivantes, entourer et nommer les groupes caractéristiques. Associer à chaque groupe caractéristique la classe fonctionnelle correspondante.'),
       parties: ex2 },
     { id: '3', num: '3', groupe: 'noms', titre: 'Exercice 3 : écrire une formule semi-développée à partir d\'un nom', desc: '4 noms : dessiner la formule semi-développée',
-      contexte: CTX('Exercice 3 : écrire une formule semi-développée à partir d\'un nom.', 'Écrire les formules semi-développées des molécules suivantes. Le nom de ce que tu dessines s\'affiche en direct.'),
+      contexte: CTX('Exercice 3 : écrire une formule semi-développée à partir d\'un nom.', 'Écrire les formules semi-développées des molécules suivantes. Après une première erreur, le nom de ce que tu dessines s\'affiche en direct.'),
       parties: ex3 },
     { id: '4', num: '4', groupe: 'noms', titre: 'Exercice 4 : compléter le tableau', desc: '8 lignes : la formule semi-développée ou le nom',
       contexte: CTX('Exercice 4 : compléter le tableau.', 'Chaque ligne donne une case : la formule semi-développée ou le nom. Complète l\'autre.'), parties: ex4 },

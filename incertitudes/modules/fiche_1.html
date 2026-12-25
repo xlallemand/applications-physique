@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Incertitudes de mesure</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="inc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="inc.js"></script>
+<script src="figures.js"></script>
+<script src="situations.js"></script>
+<script src="calculatrices.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 */
+const { fr, XREF, XEXP, figGauss } = INC;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Vocabulaire et écriture d'un résultat</h2></div>
+  <section class="er-card" id="vocabulaire"><h3 class="cours-titre">Vocabulaire</h3>
+    <div class="cle"><p>x : grandeur physique</p><p>${XREF} : valeur de référence</p><p>${XEXP} : valeur expérimentale (mesurée)</p><p>u(x) : incertitude-type, estimation de la variabilité de la mesure</p>
+      <p>${fr('u(x)', 'x')} : incertitude relative, souvent en %. Plus elle est faible, moins la mesure est dispersée.</p></div></section>
+  <section class="er-card" id="loi-normale"><h3 class="cours-titre">Loi normale</h3>${figGauss({ nb: 2 })}
+    <div class="cle"><p>68 % des mesures à moins de u(x) du centre, 95 % à moins de 2 u(x), 99,7 % à moins de 3 u(x).</p></div></section>
+  <section class="er-card" id="ecriture"><h3 class="cours-titre">Écrire un résultat</h3>
+    <div class="cle"><p>u(x) avec <b>2 chiffres significatifs</b>.</p><p>x avec la <b>même dernière décimale</b> que u(x).</p><p class="inc-res">m = 0,5400 g avec l'incertitude-type u(m) = 0,0028 g</p></div></section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions du module 1</a></div>`;
+INC.menu('fiche_1');
+</script>
+</body>
+</html>

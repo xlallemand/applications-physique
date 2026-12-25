@@ -19,7 +19,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 2 / 4</span>
+    <span class="er-badge">MODULE 3 · COURS 2 / 4</span>
     <h2 class="er-titre">Diagramme de prédominance</h2>
     <p class="er-contexte">Une espèce A <b>prédomine</b> sur une espèce B si [A] > [B]. Sur un axe gradué en pH, le <b>diagramme de prédominance</b> montre la forme qui l'emporte de part et d'autre du pK<sub>a</sub>.</p>
   </div>
@@ -47,24 +47,24 @@ new COURS.Cours(document.getElementById('etapes'), [
   (cours) => {
     const c = cours.carte('1. Tracer et utiliser un diagramme de prédominance');
     cours.ajouter(c, `<div class="cours-bloc">
-        <div class="cle"><p>Pour un couple AH / A<sup>${M}</sup> : <b>AH prédomine si pH < ${PKA}</b> ; <b>A<sup>${M}</sup> prédomine si pH > ${PKA}</b> ; [AH] = [A<sup>${M}</sup>] si pH = ${PKA}.</p></div>
+        <div class="cle"><p>Pour un couple AH / A<sup>${M}</sup> : <b>AH prédomine si pH < ${PKA}</b> ; <b>A<sup>${M}</sup> prédomine si pH > ${PKA}</b> ; [AH] = [A<sup>${M}</sup>] si pH = ${PKA}.</p></div>
         ${FAB.predo({ pKa: [4.8], esp: ['AH', `A<sup>${M}</sup>`], noms: [PKA] })}
       </div>
-      ${COURS.exemple(`<p>Couple ${ac} / ${ba}, ${PKA} = 4,8 : sous quelle forme trouve-t-on cet acide à pH = 8 et à pH = 2 ?</p>
+      ${COURS.exemple(`<p>Couple ${ac} / ${ba}, ${PKA} = 4,8 : sous quelle forme trouve-t-on cet acide à pH = 8 et à pH = 2 ?</p>
         ${FAB.predo({ pKa: [4.8], esp: [ac, ba], marques: [2, 8] })}
         <p><b>Deux rédactions possibles</b> : placer le pH sur le diagramme ; ou écrire « pH < ${PKA} → forme acide ; pH > ${PKA} → forme basique ».</p>
-        <p>pH = 8 > 4,8 : trois formulations justes :</p>
+        <p>pH = 8 > 4,8 : trois formulations justes :</p>
         <ul class="er-liste"><li>${ba} prédomine ;</li><li>l'acide est majoritairement présent sous forme de ${ba} ;</li><li>l'acide est présent sous sa forme basique.</li></ul>
-        <p>pH = 2 < 4,8 : l'acide est présent sous sa forme acide, ${ac}.</p>`)}`);
+        <p>pH = 2 < 4,8 : l'acide est présent sous sa forme acide, ${ac}.</p>`)}`);
     cours.aToi(c, [
-      { titre: 'Couple de l\'ammoniac', parties: [FAB.partiePredo({ pKa: [9.2], esp: ['NH<sub>4</sub><sup>+</sup>', 'NH<sub>3</sub>'], q: `Complète le diagramme de prédominance du couple NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub> (${PKA} = 9,2).`,
+      { titre: 'Couple de l\'ammoniac', parties: [FAB.partiePredo({ pKa: [9.2], esp: ['NH<sub>4</sub><sup>+</sup>', 'NH<sub>3</sub>'], q: `Complète le diagramme de prédominance du couple NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub> (${PKA} = 9,2).`,
           solution: 'NH<sub>4</sub><sup>+</sup> (forme acide) prédomine pour pH < 9,2, NH<sub>3</sub> pour pH > 9,2.' }),
-        { type: 'choix', q: 'Quelle forme prédomine dans une solution de pH = 11 ?', melanger: false, options: [o('a', 'NH<sub>4</sub><sup>+</sup>'), o('b', 'NH<sub>3</sub>'), o('e', 'aucune : [NH<sub>4</sub><sup>+</sup>] = [NH<sub>3</sub>]')], bonne: 'b',
-          indices: { a: 'pH = 11 > 9,2 : c\'est la forme basique.', e: 'Égalité seulement si pH = pK<sub>a</sub>.' }, solution: 'pH = 11 > 9,2 : NH<sub>3</sub> prédomine.' }] },
-      choix(`Acide nitreux HNO<sub>2</sub> / NO<sub>2</sub><sup>${M}</sup>, ${PKA} = 3,3. Dans une solution de pH = 5,5 :`, [
-        o('ok', `l'acide est présent majoritairement sous sa forme basique NO<sub>2</sub><sup>${M}</sup>`), o('a', 'HNO<sub>2</sub> prédomine'), o('eg', `[HNO<sub>2</sub>] = [NO<sub>2</sub><sup>${M}</sup>]`)], 'ok',
-        { indices: { a: '5,5 > 3,3 : on est à droite du pK<sub>a</sub>.', eg: 'Égalité seulement si pH = pK<sub>a</sub>.' }, solution: `pH = 5,5 > ${PKA} = 3,3 : NO<sub>2</sub><sup>${M}</sup> prédomine.` }),
-      choix(`Acide lactique (${PKA} = 3,9). Lait frais, pH ≈ 6,5 : l'acide lactique est majoritairement sous forme :`, [o('b', `basique, CH<sub>3</sub>CH(OH)COO<sup>${M}</sup>`), o('a', 'acide, CH<sub>3</sub>CH(OH)COOH')], 'b',
+        { type: 'choix', q: 'Quelle forme prédomine dans une solution de pH = 11 ?', melanger: false, options: [o('a', 'NH<sub>4</sub><sup>+</sup>'), o('b', 'NH<sub>3</sub>'), o('e', 'aucune : [NH<sub>4</sub><sup>+</sup>] = [NH<sub>3</sub>]')], bonne: 'b',
+          indices: { a: 'pH = 11 > 9,2 : c\'est la forme basique.', e: 'Égalité seulement si pH = pK<sub>a</sub>.' }, solution: 'pH = 11 > 9,2 : NH<sub>3</sub> prédomine.' }] },
+      choix(`Acide nitreux HNO<sub>2</sub> / NO<sub>2</sub><sup>${M}</sup>, ${PKA} = 3,3. Dans une solution de pH = 5,5 :`, [
+        o('ok', `l'acide est présent majoritairement sous sa forme basique NO<sub>2</sub><sup>${M}</sup>`), o('a', 'HNO<sub>2</sub> prédomine'), o('eg', `[HNO<sub>2</sub>] = [NO<sub>2</sub><sup>${M}</sup>]`)], 'ok',
+        { indices: { a: '5,5 > 3,3 : on est à droite du pK<sub>a</sub>.', eg: 'Égalité seulement si pH = pK<sub>a</sub>.' }, solution: `pH = 5,5 > ${PKA} = 3,3 : NO<sub>2</sub><sup>${M}</sup> prédomine.` }),
+      choix(`Acide lactique (${PKA} = 3,9). Lait frais, pH ≈ 6,5 : l'acide lactique est majoritairement sous forme :`, [o('b', `basique, CH<sub>3</sub>CH(OH)COO<sup>${M}</sup>`), o('a', 'acide, CH<sub>3</sub>CH(OH)COOH')], 'b',
         { melanger: false, indices: { a: '6,5 > 3,9 : à droite du pK<sub>a</sub>, c\'est la forme basique.' }, solution: `6,5 > 3,9 : forme basique, l'ion lactate CH<sub>3</sub>CH(OH)COO<sup>${M}</sup>.` }),
     ]);
     return c;
@@ -75,18 +75,18 @@ new COURS.Cours(document.getElementById('etapes'), [
     const c = cours.carte('2. Exemple important : le dioxyde de carbone dissous');
     cours.ajouter(c, `<div class="cours-bloc">
         <p>Le dioxyde de carbone dissous (CO<sub>2</sub>, H<sub>2</sub>O), noté aussi ${H2CO3} ou CO<sub>2</sub>(aq), est un <b>diacide</b> : il peut céder deux protons. Ses couples :</p>
-        <ul class="er-liste"><li>(CO<sub>2</sub>, H<sub>2</sub>O) / ${HCO3} : ${PKA}<sub>1</sub> = 6,4 ;</li><li>${HCO3} / ${CO3} : ${PKA}<sub>2</sub> = 10,3.</li></ul>
+        <ul class="er-liste"><li>(CO<sub>2</sub>, H<sub>2</sub>O) / ${HCO3} : ${PKA}<sub>1</sub> = 6,4 ;</li><li>${HCO3} / ${CO3} : ${PKA}<sub>2</sub> = 10,3.</li></ul>
         <div class="cle"><p>Diagramme à <b>trois domaines</b> : chaque ${PKA} sépare un acide (à gauche) de sa base conjuguée (à droite). ${HCO3}, base du premier couple et acide du second, est <b>amphotère</b>. En allant vers la gauche, l'espèce gagne un H<sup>+</sup> à chaque frontière.</p></div>
       </div>
       ${COURS.exemple(`${FAB.predo({ pKa: [6.4, 10.3], esp: [H2CO3, HCO3, CO3], plusH: true })}
-        <p>À pH = 8 (eau de mer), 6,4 < 8 < 10,3 : ${HCO3} prédomine.</p>`)}`);
+        <p>À pH = 8 (eau de mer), 6,4 < 8 < 10,3 : ${HCO3} prédomine.</p>`)}`);
     cours.aToi(c, [
       { parties: [FAB.partiePredo({ pKa: [6.4, 10.3], esp: [H2CO3, HCO3, CO3], q: 'Complète le diagramme de prédominance du dioxyde de carbone dissous.',
         solution: `${H2CO3} pour pH < 6,4 ; ${HCO3} entre 6,4 et 10,3 ; ${CO3} pour pH > 10,3.` })] },
       choix('Le sang a un pH de 7,4. Quelle forme du dioxyde de carbone dissous y prédomine ?', [o('a', H2CO3), o('b', HCO3), o('c', CO3)], 'b',
         { melanger: false, indices: { a: '7,4 > 6,4 : on a dépassé la première frontière.', c: '7,4 < 10,3 : on n\'a pas atteint la deuxième frontière.' }, solution: `6,4 < 7,4 < 10,3 : ${HCO3} prédomine dans le sang.` }),
       choix('Une eau gazeuse a un pH de 5,0. Quelle forme y prédomine ?', [o('a', H2CO3), o('b', HCO3), o('c', CO3)], 'a',
-        { melanger: false, indices: { b: '5,0 < 6,4 : on est à gauche de la première frontière.', c: '5,0 est bien plus petit que 10,3.' }, solution: `5,0 < 6,4 : (CO<sub>2</sub>, H<sub>2</sub>O) = ${H2CO3} prédomine.` }),
+        { melanger: false, indices: { b: '5,0 < 6,4 : on est à gauche de la première frontière.', c: '5,0 est bien plus petit que 10,3.' }, solution: `5,0 < 6,4 : (CO<sub>2</sub>, H<sub>2</sub>O) = ${H2CO3} prédomine.` }),
     ]);
     return c;
   },
@@ -94,7 +94,7 @@ new COURS.Cours(document.getElementById('etapes'), [
   // ---------- À retenir ----------
   (cours) => {
     const c = cours.carte('À retenir');
-    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Prédominance.</b> pH < ${PKA} : la forme acide AH prédomine ; pH > ${PKA} : la forme basique A<sup>${M}</sup> ; pH = ${PKA} : [AH] = [A<sup>${M}</sup>].</p>
+    cours.ajouter(c, `<div class="cle"><p><b class="cle-titre">Prédominance.</b> pH < ${PKA} : la forme acide AH prédomine ; pH > ${PKA} : la forme basique A<sup>${M}</sup> ; pH = ${PKA} : [AH] = [A<sup>${M}</sup>].</p>
         ${FAB.predo({ pKa: [4.8], esp: ['AH', `A<sup>${M}</sup>`], noms: [PKA] })}</div>
       <div class="cle"><p><b class="cle-titre">Rédaction.</b> Placer le pH sur le diagramme, ou comparer pH et ${PKA} ; « A<sup>${M}</sup> prédomine », « l'acide est majoritairement sous forme de A<sup>${M}</sup> », « l'acide est sous sa forme basique ».</p></div>
       <div class="cle"><p><b class="cle-titre">Diacide.</b> (CO<sub>2</sub>, H<sub>2</sub>O) : ${H2CO3} | 6,4 | ${HCO3} | 10,3 | ${CO3}.</p></div>

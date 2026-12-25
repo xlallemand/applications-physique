@@ -36,7 +36,7 @@
       parties: [
         { nom: 'Lire un chromatogramme', entrainement: 'module_2_manip', noms: { entrainement: 'Manipulation : lire un chromatogramme' } },
         { nom: 'Le rapport frontal', entrainement: 'module_2_rf', noms: { entrainement: 'Pour aller plus loin : le rapport frontal' } }] },
-    { n: 3, titre: 'Entraînement', desc: 'Série notée sur 20 : chromatogrammes, schéma légendé, principe',
+    { n: 3, titre: 'Entraînement', desc: 'Série notée sur 20 : chromatogrammes, rapport frontal, schéma légendé, principe',
       parties: [{ nom: 'Entraînement', questions: 'module_3_questions', noms: { questions: 'Entraînement' } }] },
   ];
   SOM.init({ nom: 'Chromatographie sur couche mince', id: 'chromatographie', plan: PLAN });
@@ -144,7 +144,7 @@
     let rendues = 0, finies = 0;
     function partie() {
       const p = q.parties[rendues++];
-      const d = el('div', 'ph-partie', `${n > 1 ? `<p class="ph-partie-num">Question ${rendues} / ${n}</p>` : ''}${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="ph-partie-zone"></div><div class="ph-partie-retour" aria-live="polite"></div>
+      const d = el('div', 'ph-partie', `${n > 1 ? `<p class="ph-partie-num">Question ${rendues} / ${n}</p>` : ''}${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="ph-partie-zone"></div><div class="ph-partie-retour" aria-live="polite"></div>
         <div class="ph-partie-aide"><button type="button" class="btn-small">Afficher la réponse</button></div>`);
       zone.appendChild(d);
       if (p.figure) p.figure(d.querySelector('.ph-partie-fig'));
@@ -213,7 +213,7 @@
       app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(opts.questions); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -256,7 +256,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : refais la manipulation du module 2, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -617,7 +617,7 @@
      Étiquettes à glisser sur les numéros, ou à toucher puis toucher le numéro.
      ============================================================ */
   const LEGENDES = [
-    { id: 'couvercle', t: 'couvercle', diag: 'Le couvercle ferme la cuve, en haut : l\'éluant est toxique et s\'évapore.' },
+    { id: 'couvercle', t: 'couvercle', diag: 'Le couvercle ferme la cuve, en haut : elle reste saturée en vapeur d\'éluant, et on ne respire pas l\'éluant, toxique.' },
     { id: 'cuve', t: 'cuve à élution', diag: 'La cuve à élution est le récipient en verre qui contient l\'éluant et la plaque.' },
     { id: 'phase', t: 'phase stationnaire', diag: 'La phase stationnaire est la plaque de silice : elle ne bouge pas, l\'éluant monte dedans.' },
     { id: 'front', t: 'front de l\'éluant', diag: 'Le front de l\'éluant est la limite atteinte par l\'éluant, en haut de la partie mouillée de la plaque.' },

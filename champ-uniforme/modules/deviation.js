@@ -30,7 +30,7 @@
   const nb = (v, c) => (v === 0 ? '0' : Math.abs(v) >= 1e4 || Math.abs(v) < 1e-2 ? sci(v, c || 2) : cs(v, c || 2));
 
   function simDeviation(zone) {
-    const st = { U: 400, haut: '+', L: 4, l: 10, part: 'p', lv: 6, al: 0, signes: {} };
+    const st = { U: 400, haut: '+', L: 4, l: 10, part: 'p', lv: 6, al: 0, signes: {}, touche: false };      // touche : l'élève a changé un réglage depuis « Essayer »
     const c = CU.cadre(zone, {
       badge: 'MODULE 4 · SIMULATEUR', titre: 'Déviation dans un condensateur',
       bande: '<p class="cu-eqs" data-a="analogie"></p>',
@@ -43,14 +43,13 @@
             <p class="cu-lab">Armature du haut</p><div class="cu-seg" role="group" aria-label="Polarité">${['+', '−'].map(s => `<button type="button" data-haut="${s}" aria-pressed="${s === st.haut}">${s === '+' ? '+ (positive)' : '− (négative)'}</button>`).join('')}</div>
             <p class="cu-lab">Particule</p><div class="cu-seg" role="group" aria-label="Particule">${PARTS.map(p => `<button type="button" data-part="${p.id}" aria-pressed="${p.id === st.part}">${p.nom}</button>`).join('')}</div>` },
         { id: 'val', html: `<div class="cu-valeurs" data-a="valeurs"></div>
-            <div class="cle cu-masse"><p><b>Masse de l'électron</b> (exercice 14) : à partir de la déviation mesurée, m = e U ℓ<sup>2</sup> / (2 L v<sub>0</sub><sup>2</sup> z<sub>S</sub>).</p>
-              <p class="cu-at-champs">m = <span data-a="chM"></span> × 10<sup>−31</sup> kg <button type="button" class="btn-small" data-a="okM">Vérifier</button></p><p class="cu-petit" data-a="msgM" aria-live="polite"></p></div>` },
+            <div class="cle cu-masse"><p><b>Masse de l'électron</b> (exercice 14) : à partir de la déviation mesurée, m = e U ℓ<sup>2</sup> / (2 L v<sub>0</sub><sup>2</sup> z<sub>S</sub>).</p>
+              <p class="cu-at-champs">m = <span data-a="chM"></span> × 10<sup>−31</sup> kg <button type="button" class="btn-small" data-a="okM">Vérifier</button></p><p class="cu-petit" data-a="msgM" aria-live="polite"></p></div>` },
         { id: 'defis', html: '<div data-a="defis"></div>' },
-        { id: 'bilan', html: `<div class="cu-bilan"><div class="cle"><p>Entre les armatures : ${V('E')} uniforme, de + vers −, E = U / L ; ${V('F', 'él')} = q ${V('E')} ; le poids est négligeable (F / P de l'ordre de 10<sup>12</sup> et plus).</p></div>
-            <div class="cle"><p>${V('a')} = q ${V('E')} / m est constante : trajectoire parabolique, comme une chute libre où g serait remplacé par qE / m. q > 0 : déviation vers l'armature − ; q < 0 : vers l'armature +.</p></div>
-            <div class="cle"><p>Sortie : le point S est au bout des armatures, x(t<sub>S</sub>) = ℓ donne t<sub>S</sub>, puis z<sub>S</sub> = z(t<sub>S</sub>) ; ensuite, plus aucune force : mouvement rectiligne uniforme.</p></div></div>` },
+        { id: 'bilan', html: `<div class="cu-bilan"><div class="cle"><p>Entre les armatures : ${V('E')} uniforme, de + vers −, E = U / L ; ${V('F', 'él')} = q ${V('E')} ; le poids est négligeable (F / P vaut au moins 10<sup>9</sup> dans les situations usuelles).</p></div>
+            <div class="cle"><p>${V('a')} = q ${V('E')} / m est constante : trajectoire parabolique, comme une chute libre où g serait remplacé par qE / m. q > 0 : déviation vers l'armature − ; q < 0 : vers l'armature +.</p></div>
+            <div class="cle"><p>Sortie : le point S est au bout des armatures, x(t<sub>S</sub>) = ℓ donne t<sub>S</sub>, puis z<sub>S</sub> = z(t<sub>S</sub>) ; ensuite, plus aucune force : mouvement rectiligne uniforme.</p></div></div>` },
       ],
-      surOnglet: id => { if (id === 'bilan') window.SOM.marquer({ fait: true }); },
     });
     const $ = c.$;
     const champM = CU.champ({ signe: false, petit: true, aria: 'Masse de l\'électron, en 10 puissance moins 31 kg' });
@@ -92,10 +91,12 @@
       });
       // champ (si U ≠ 0) et flèche de U (vers l'armature +)
       if (st.U > 0) {
+        // noms de E et de U du côté opposé à la déviation, hors de l'axe pointillé
+        const yt = ((m.p.q > 0) !== haut) ? zc + 18 : zc - 8;
         const xe = px(m.l * .85), dz = Math.min(m.L * s * .3, 40) * (haut ? 1 : -1);
-        d += fl(xe, zc - dz, xe, zc + dz, COUL.E, { ep: 2.2 }) + nom(xe + 14, zc + 4, 'E', '', COUL.E, { t: 13 });
+        d += fl(xe, zc - dz, xe, zc + dz, COUL.E, { ep: 2.2 }) + nom(xe + 14, yt, 'E', '', COUL.E, { t: 13 });
         const xu = Math.min(W - 70, px(m.l) + 44), h2 = m.L * s / 2 - 6;
-        d += fl(xu, zc + (haut ? h2 : -h2), xu, zc - (haut ? h2 : -h2), ENCRE, { ep: 1.4, lt: 7 }) + txt(xu + 6, zc + 4, `U = ${fmt(st.U)} V`, { g: 800, c: ENCRE, t: 11 });
+        d += fl(xu, zc + (haut ? h2 : -h2), xu, zc - (haut ? h2 : -h2), ENCRE, { ep: 1.4, lt: 7 }) + txt(xu + 6, yt, `U = ${fmt(st.U)} V`, { g: 800, c: ENCRE, t: 12 });
       }
       d += `<line x1="${px(-.1 * m.l)}" y1="${zc}" x2="${W - 4}" y2="${zc}" stroke="${ENCRE3}" stroke-dasharray="3 4"/>` + txt(px(0) - 6, zc + 14, 'O', { g: 800, c: ENCRE, t: 12, a: 'end' });
       // trajectoire : parabole jusqu'au choc ou à la sortie, puis droite
@@ -121,11 +122,11 @@
     }
     function textes(m) {
       const vers = m.az === 0 ? 'pas de déviation' : m.az > 0 ? 'déviée vers le haut' : 'déviée vers le bas';
-      $('resume').innerHTML = `${m.p.nom[0].toUpperCase() + m.p.nom.slice(1)} (q = ${m.p.q > 0 ? (m.p.q === 2 ? '2e' : 'e') : '−e'}), v<sub>0</sub> = <b>${sci(m.v0, 2)} m·s<sup>−1</sup></b> : ${vers} ; ` +
-        (m.tChoc != null ? `<b>elle heurte l'armature ${m.z(m.tChoc) > 0 ? 'du haut' : 'du bas'}</b> à x = ${cs(m.vx * m.tChoc * 100, 2)} cm.` : `elle sort en S avec z<sub>S</sub> = <b>${cs(m.zS * 1000, 3)} mm</b>.`);
-      $('analogie').innerHTML = `Comme une chute libre où g serait remplacé par |q|E / m = <b>${nb(Math.abs(m.az))} m·s<sup>−2</sup></b>, soit ${nb(Math.abs(m.az) / G)} fois g. z(x) = ${m.az > 0 ? '+' : m.az < 0 ? '−' : ''}${nb(Math.abs(m.az) / (2 * m.vx * m.vx))} x<sup>2</sup>${st.al ? ` ${st.al > 0 ? '+' : '−'} ${cs(Math.abs(Math.tan(st.al * Math.PI / 180)), 3)} x` : ''} (en m)`;
-      $('valeurs').innerHTML = `<p>E = U / L = <b>${nb(m.E)} V·m<sup>−1</sup></b></p><p>F<sub>él</sub> = |q| E = <b>${nb(m.F)} N</b></p><p>P = m g = <b>${nb(m.P)} N</b> (m = ${m.p.mTxt})</p>
-        <p>F<sub>él</sub> / P = <b>${m.F ? nb(m.F / m.P, 1) : '0'}</b></p><p>a = |q| E / m = <b>${nb(Math.abs(m.az))} m·s<sup>−2</sup></b></p><p>durée de traversée : <b>${nb(m.tl)} s</b></p>
+      $('resume').innerHTML = `${m.p.nom[0].toUpperCase() + m.p.nom.slice(1)} (q = ${m.p.q > 0 ? (m.p.q === 2 ? '2e' : 'e') : '−e'}), v<sub>0</sub> = <b>${sci(m.v0, 2)} m·s<sup>−1</sup></b> : ${vers} ; ` +
+        (m.tChoc != null ? `<b>elle heurte l'armature ${m.z(m.tChoc) > 0 ? 'du haut' : 'du bas'}</b> à x = ${cs(m.vx * m.tChoc * 100, 2)} cm.` : `elle sort en S avec z<sub>S</sub> = <b>${cs(m.zS * 1000, 3)} mm</b>.`);
+      $('analogie').innerHTML = `Comme une chute libre où g serait remplacé par |q|E / m = <b>${nb(Math.abs(m.az))} m·s<sup>−2</sup></b>, soit ${nb(Math.abs(m.az) / G)} fois g. z(x) = ${m.az > 0 ? '+' : m.az < 0 ? '−' : ''}${nb(Math.abs(m.az) / (2 * m.vx * m.vx))} x<sup>2</sup>${st.al ? ` ${st.al > 0 ? '+' : '−'} ${cs(Math.abs(Math.tan(st.al * Math.PI / 180)), 3)} x` : ''} (en m)`;
+      $('valeurs').innerHTML = `<p>E = U / L = <b>${nb(m.E)} V·m<sup>−1</sup></b></p><p>F<sub>él</sub> = |q| E = <b>${nb(m.F)} N</b></p><p>P = m g = <b>${nb(m.P)} N</b> (m = ${m.p.mTxt})</p>
+        <p>F<sub>él</sub> / P = <b>${m.F ? nb(m.F / m.P, 1) : '0'}</b></p><p>a = |q| E / m = <b>${nb(Math.abs(m.az))} m·s<sup>−2</sup></b></p><p>durée de traversée : <b>${nb(m.tl)} s</b></p>
         <p>déviation due au poids seul pendant la traversée : ${nb(Math.abs(m.zP))} m</p>`;
     }
 
@@ -140,7 +141,7 @@
       zone.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-pressed', b.dataset.part === st.part));
     }
     function regler(k, v) {
-      st[k] = v;
+      st[k] = v; st.touche = true;
       const i = zone.querySelector(`[data-r="${k}"]`); if (i && +i.value !== v) i.value = v;
       majReglages(); dessiner(); verifier();
     }
@@ -154,23 +155,25 @@
     $('okM').onclick = () => {
       const v = CU.lire(champM.input.value);
       if (isNaN(v)) { $('msgM').textContent = 'Écris un nombre (avec une virgule si besoin).'; return; }
-      if (!situation14()) { $('msgM').innerHTML = 'Prépare d\'abord la situation de l\'exercice 14 (défi 4, bouton « Essayer ») : U = 400 V, L = 4,0 cm, ℓ = 10 cm, v<sub>0</sub> = 2,5 × 10<sup>7</sup> m·s<sup>−1</sup>.'; return; }
-      if (Math.abs(v - 9.11) <= .25) { masseOk = true; $('msgM').innerHTML = '<b class="cu-ok">Juste !</b> m = e U ℓ<sup>2</sup> / (2 L v<sub>0</sub><sup>2</sup> z<sub>S</sub>) ≈ 9,1 × 10<sup>−31</sup> kg, proche de la valeur admise aujourd\'hui (9,11 × 10<sup>−31</sup> kg).'; verifier(); return; }
-      $('msgM').innerHTML = Math.abs(v - 9.11 * 1e3) < 300 ? 'Attention aux unités : z<sub>S</sub> en mètres (14 mm = 1,4 × 10<sup>−2</sup> m).' : 'Ce n\'est pas ça : lis z<sub>S</sub> (en m) et utilise m = e U ℓ<sup>2</sup> / (2 L v<sub>0</sub><sup>2</sup> z<sub>S</sub>), toutes les longueurs en mètres.';
+      if (!situation14()) { $('msgM').innerHTML = 'Prépare d\'abord la situation de l\'exercice 14 (défi 4, bouton « Essayer ») : U = 400 V, L = 4,0 cm, ℓ = 10 cm, v<sub>0</sub> = 2,5 × 10<sup>7</sup> m·s<sup>−1</sup>.'; return; }
+      if (Math.abs(v - 9.11) <= .25) { masseOk = true; $('msgM').innerHTML = '<b class="cu-ok">Juste !</b> m = e U ℓ<sup>2</sup> / (2 L v<sub>0</sub><sup>2</sup> z<sub>S</sub>) ≈ 9,1 × 10<sup>−31</sup> kg, proche de la valeur admise aujourd\'hui (9,11 × 10<sup>−31</sup> kg).'; verifier(); return; }
+      $('msgM').innerHTML = Math.abs(v - 9.11e-3) < 4e-4 ? 'Attention aux unités, ta masse est 1 000 fois trop petite : z<sub>S</sub> doit être en mètres (14 mm = 1,4 × 10<sup>−2</sup> m).' : 'Ce n\'est pas ça : lis z<sub>S</sub> (en m) et utilise m = e U ℓ<sup>2</sup> / (2 L v<sub>0</sub><sup>2</sup> z<sub>S</sub>), toutes les longueurs en mètres.';
     };
 
     /* ---------- Défis ---------- */
-    const prep = o => () => { Object.keys(o).forEach(k => { st[k] = o[k]; const i = zone.querySelector(`[data-r="${k}"]`); if (i) i.value = o[k]; }); majReglages(); dessiner(); verifier(); if (c.tel()) c.onglet('reg'); };
+    const prep = o => () => { st.touche = false; Object.keys(o).forEach(k => { st[k] = o[k]; const i = zone.querySelector(`[data-r="${k}"]`); if (i) i.value = o[k]; }); majReglages(); dessiner(); verifier(); if (c.tel()) c.onglet('reg'); };
     const defis = CU.defis($('defis'), [
-      { t: 'Fais <b>sortir l\'électron sans qu\'il touche</b> une armature, avec une déviation d\'au moins un quart de L / 2 (règle U ou v<sub>0</sub>).', preparer: prep({ part: 'e', U: 1500, L: 3, l: 12, lv: 7, al: 0, haut: '+' }),
-        ok: () => { const m = modele(); return st.part === 'e' && m.tChoc == null && Math.abs(m.zS) >= m.L / 8; } },
+      { t: 'Fais <b>sortir l\'électron sans qu\'il touche</b> une armature, avec une déviation d\'au moins un quart de L / 2 (règle U ou v<sub>0</sub>).', preparer: prep({ part: 'e', U: 1500, L: 3, l: 12, lv: 7, al: 0, haut: '+' }),
+        ok: () => { const m = modele(); return st.touche && st.part === 'e' && m.tChoc == null && Math.abs(m.zS) >= m.L / 8; } },
       { t: '<b>Inverse la déviation</b> d\'une même particule : observe-la déviée vers le haut, puis vers le bas.', preparer: prep({ part: 'p', U: 800, L: 4, l: 8, lv: 6, al: 0 }),
-        ok: () => { const s = st.signes[st.part] || {}; return s.h && s.b; } },
-      { t: 'Vérifie que le <b>poids est négligeable</b> : mets U = 0 et regarde la déviation due au poids seul (onglet « Valeurs »).', preparer: prep({ part: 'e', U: 200 }),
-        ok: () => st.U === 0 },
+        ok: () => { const s = st.signes[st.part] || {}; return s.h && s.b; },
+        question: { q: 'Quels réglages inversent la déviation ?', choix: [{ id: 'v', t: 'v<sub>0</sub> ou ℓ' }, { id: 'l', t: 'U ou L' }, { id: 's', t: 'la polarité ou le signe de la charge' }], bonne: 's', indice: 'Change un seul réglage à la fois et regarde de quel côté va la particule.' } },
+      { t: 'Vérifie que le <b>poids est négligeable</b> : mets U = 0 et regarde la déviation due au poids seul (onglet « Valeurs »).', preparer: prep({ part: 'e', U: 200, l: 10, lv: 7 }),
+        ok: () => st.U === 0 && Math.abs(modele().zP) < 1e-10,
+        question: { q: 'La déviation due au poids seul est :', choix: [{ id: 'mm', t: 'de l\'ordre du millimètre' }, { id: 'mic', t: 'de l\'ordre du micromètre' }, { id: 'at', t: 'plus petite qu\'un atome (10<sup>−10</sup> m)' }], bonne: 'at', indice: 'Lis la dernière ligne de l\'onglet « Valeurs ».' } },
       { t: '<b>Masse de l\'électron</b> (exercice 14) : avec la déviation z<sub>S</sub> mesurée, calcule m (onglet « Valeurs »).', preparer: () => { prep({ part: 'e', U: 400, L: 4, l: 10, lv: Math.log10(2.5e7), al: 0, haut: '+' })(); c.onglet('val'); },
         ok: () => masseOk },
-    ], { bilan: '<b>Tous les défis sont réussis !</b> Ouvre le « Bilan ».', surReussite: () => { if (c.tel()) setTimeout(() => c.onglet('defis'), 0); } });
+    ], { bilan: '<b>Tous les défis sont réussis !</b> Ouvre le « Bilan ».', cle: 'champ-uniforme-defis-deviation', surChangement: (r, ouverts) => { if (c.tel() || ouverts.length) setTimeout(() => c.onglet('defis'), 0); } });
     function verifier() {
       const m = modele();
       if (st.U > 0 && Math.abs(m.az) > 0) { const s = st.signes[st.part] = st.signes[st.part] || {}; s[m.az > 0 ? 'h' : 'b'] = true; }

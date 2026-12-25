@@ -116,8 +116,8 @@
     let s = `<rect x="0" y="40" width="300" height="140" ${EAU}/><line x1="0" y1="40" x2="300" y2="40" stroke="${COUL.eauBord}" stroke-width="1.6"/>`;
     s += txt(10, 32, 'eau de mer', { c: COUL.eauBord, g: 700, t: 12 });
     s += `<path d="M95,70 L95,150 A35,10 0 0 0 165,150 L165,70" fill="${COUL.bois}" stroke="${ENCRE}" stroke-width="2"/><ellipse cx="130" cy="70" rx="35" ry="10" fill="#d6b07c" stroke="${ENCRE}" stroke-width="2"/>`;
-    s += cote(180, 70, 180, 160, 'H = 1,25 m') + txt(130, 74, 'S', { c: ENCRE, g: 800, t: 13, a: 'middle' });
-    s += txt(130, 176, 'S = 0,250 m²', { c: ENCRE, g: 700, t: 12, a: 'middle' });
+    s += cote(180, 70, 180, 160, 'H = 1,25 m') + txt(130, 74, 'S', { c: ENCRE, g: 800, t: 13, a: 'middle' });
+    s += txt(130, 176, 'S = 0,250 m²', { c: ENCRE, g: 700, t: 12, a: 'middle' });
     return svg(300, 186, s, 'Cylindre de peuplier totalement immergé dans l\'eau de mer : hauteur 1,25 m, section 0,250 m²');
   }
 
@@ -128,8 +128,8 @@
     s += `<ellipse cx="240" cy="80" rx="12" ry="38" fill="none" stroke="${ENCRE}" stroke-width="2"/><ellipse cx="120" cy="80" rx="12" ry="38" fill="none" stroke="${ENCRE}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
     s += txt(248, 34, 'section S', { c: ENCRE, g: 700, t: 12 }) + txt(180, 86, 'V', { c: ENCRE, g: 800, t: 16, a: 'middle' });
     s += fl(250, 80, 300, 80, COUL.v, { ep: 2.6 }) + nom(282, 72, 'v', '', COUL.v, { t: 15 });
-    s += cote(120, 140, 240, 140, 'L = v × Δt', { dx: 0, dy: 18, a: 'middle', t: 12 });
-    return svg(320, 170, s, 'Pendant Δt, le fluide avance de L = v × Δt : le volume V = S × L traverse la section S');
+    s += cote(120, 140, 240, 140, 'L = v × Δt', { dx: 0, dy: 18, a: 'middle', t: 12 });
+    return svg(320, 170, s, 'Pendant Δt, le fluide avance de L = v × Δt : le volume V = S × L traverse la section S');
   }
 
   /* ---------- Changement de section ---------- */
@@ -247,10 +247,10 @@
   function figBarometre() {
     let s = `<rect x="30" y="150" width="200" height="50" fill="#c8ccd2"/><path d="M30,130 L30,200 L230,200 L230,130" ${PAROI}/>` + txt(130, 190, 'mercure', { c: ENCRE, g: 700, t: 12, a: 'middle' });
     s += `<rect x="110" y="40" width="24" height="132" fill="#c8ccd2"/><path d="M110,172 L110,24 Q122,14 134,24 L134,172" ${PAROI}/>`;
-    s += txt(146, 36, 'vide : P ≈ 0', { c: ENCRE2, g: 700, t: 11 }) + croix(122, 40) + txt(104, 46, 'A', { c: ENCRE, g: 800, t: 12, a: 'end' });
+    s += txt(146, 36, 'vide : P ≈ 0', { c: ENCRE2, g: 700, t: 11 }) + croix(122, 40) + txt(104, 46, 'A', { c: ENCRE, g: 800, t: 12, a: 'end' });
     s += croix(70, 150) + txt(58, 146, 'B', { c: ENCRE, g: 800, t: 12, a: 'end' }) + fl(70, 100, 70, 142, COUL.F, { ep: 2 }) + ti(56, 94, 'P', 'atm', { c: COUL.pres, g: 800 });
     s += pointilles(134, 150, 200, 150) + pointilles(134, 40, 200, 40) + cote(192, 40, 192, 150, 'h');
-    return svg(250, 210, s, 'Baromètre à mercure : la hauteur h de mercure dans le tube mesure la pression atmosphérique, P_atm = ρ g h');
+    return svg(250, 210, s, 'Baromètre à mercure : la hauteur h de mercure dans le tube mesure la pression atmosphérique, P_atm = ρ g h');
   }
   function figManometre() {
     let s = `<rect x="20" y="60" width="90" height="70" rx="6" fill="#efeae0" stroke="${COUL.paroi}" stroke-width="2.4"/>` + txt(65, 100, 'gaz : P', { c: ENCRE, g: 800, t: 13, a: 'middle' });
@@ -401,21 +401,21 @@
   function figEx1() {
     let s = `<path d="M150,10 L150,30" stroke="${ENCRE2}" stroke-width="3"/><path d="M140,10 L160,10 L150,22 Z" fill="#b0177f"/><line x1="40" y1="30" x2="260" y2="30" stroke="${ENCRE2}" stroke-width="3"/>`;
     s += `<line x1="60" y1="30" x2="60" y2="104" stroke="${ENCRE3}" stroke-width="1.2"/><line x1="240" y1="30" x2="240" y2="112" stroke="${ENCRE3}" stroke-width="1.2"/>`;
-    [[60, 'Couronne en alliage'], [240, '2 kg d\'or massif']].forEach(([x, t], i) => {
+    [[60, 'Couronne en alliage'], [240, '2,00 kg d\'or massif']].forEach(([x, t], i) => {
       s += `<rect x="${x - 46}" y="92" width="92" height="50" ${EAU}/><path d="M${x - 46},70 L${x - 46},142 L${x + 46},142 L${x + 46},70" ${PAROI}/>`;
       s += i ? `<circle cx="${x}" cy="118" r="11" fill="#e3b341" stroke="${ENCRE}" stroke-width="1.5"/>` : `<path d="M${x - 16},122 L${x - 16},104 L${x - 8},112 L${x},100 L${x + 8},112 L${x + 16},104 L${x + 16},122 Z" fill="#e3b341" stroke="${ENCRE}" stroke-width="1.5"/>`;
       s += txt(x, 160, t, { c: ENCRE, g: 700, t: 11, a: 'middle' });
     });
     s += txt(150, 48, 'balance', { c: ENCRE2, g: 700, t: 11, a: 'middle' });
-    return svg(300, 168, s, 'Balance : à gauche la couronne en alliage, à droite 2 kg d\'or massif, chacun immergé dans un récipient d\'eau');
+    return svg(300, 168, s, 'Balance : à gauche la couronne en alliage, à droite 2,00 kg d\'or massif, chacun immergé dans un récipient d\'eau');
   }
   // ex. 3 : jet d'eau vertical, points 1 (sortie) et 2 (sommet)
   function figEx3() {
     let s = `<line x1="20" y1="190" x2="200" y2="190" stroke="${ENCRE2}" stroke-width="2"/><path d="M100,190 C98,120 96,60 100,22" fill="none" stroke="${COUL.eauBord}" stroke-width="8" opacity=".45" stroke-linecap="round"/>`;
-    s += croix(100, 186) + ti(112, 182, '1 : sortie, v₁ = 375 km·h⁻¹, P₁ = P', 'atm', { t: 11 });
-    s += croix(100, 22) + ti(112, 26, '2 : sommet, v₂ = 0, P₂ = P', 'atm', { t: 11 });
+    s += croix(100, 186) + ti(112, 182, '1 : sortie, v₁ = 375 km·h⁻¹, P₁ = P', 'atm', { t: 11 });
+    s += croix(100, 22) + ti(112, 26, '2 : sommet, v₂ = 0, P₂ = P', 'atm', { t: 11 });
     s += fl(40, 196, 40, 12, ENCRE, { ep: 1.6 }) + txt(48, 18, 'z', { c: ENCRE, g: 800, t: 13 }) + cote(70, 186, 70, 22, 'h', { dx: -16 });
-    return svg(340, 206, s, 'Jet d\'eau vertical : point 1 à la sortie (z = 0), point 2 au sommet du jet, à la hauteur h');
+    return svg(340, 206, s, 'Jet d\'eau vertical : point 1 à la sortie (z = 0), point 2 au sommet du jet, à la hauteur h');
   }
   // ex. 4 : réservoir de hauteur H, conduite forcée qui descend encore de H
   function figEx4() {
@@ -441,7 +441,7 @@
     s += croix(40, 115) + txt(40, 106, 'A', { c: ENCRE, g: 800, t: 12, a: 'middle' }) + croix(290, 119) + txt(296, 112, 'B', { c: ENCRE, g: 800, t: 12 });
     s += cote(195, 80, 195, 150, '') + ti(200, 124, 'd', 'A') + cote(352, 104, 352, 134, '') + ti(357, 124, 'd', 'B');
     s += txt(10, 92, 'vent', { c: COUL.v, g: 700, t: 11 });
-    return svg(390, 220, s, 'Vue aérienne : le vent passe entre les immeubles 1 et 2, séparés de d_A = 80,0 m, puis entre les immeubles 3 et 4, séparés de d_B = 60,0 m');
+    return svg(390, 220, s, 'Vue aérienne : le vent passe entre les immeubles 1 et 2, séparés de d_A = 80,0 m, puis entre les immeubles 3 et 4, séparés de d_B = 60,0 m');
   }
   // ex. 6 : sonde de Pitot, tube en U à mercure
   function figEx6() {

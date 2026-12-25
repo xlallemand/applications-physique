@@ -2,14 +2,14 @@
    Exercices du module 4 (application « Nomenclature ») :
    ceux de la feuille, dans le même ordre et avec la même numérotation,
    « Exercices 2 à 10 » (sans 1 : exercices en ligne, remplacés par les
-   séries ; sans 8 : isomères, hors de cette application ; le 4 est fait
-   avec le 2 et le 3).
+   séries ; le 4 est fait avec le 2 et le 3). Pour le 8
+   (isomères), le nombre d'isomères à trouver est donné.
 
    Chaque exercice : { id, num, groupe, titre, desc, contexte (HTML), parties: () => [p] }
    Chaque partie suit le format de NOM.PARTIES ; p.correction : correction
    détaillée (la molécule dessinée par le moteur, groupe entouré, nom du
    groupe et famille entre parenthèses, nom en couleurs).
-   Une partie par lettre (ex. 2, 3, 5, 6, 7, 10) ou par ligne du tableau
+   Une partie par lettre (ex. 2, 3, 5, 6, 7, 8, 10) ou par ligne du tableau
    (ex. 9) ; plusieurs outils à la suite dans une partie : NOM.enchainer.
 
    Données vérifiées par un script (noms et SMILES du prompt, ORGA.nommer).
@@ -74,7 +74,18 @@
   const EX7 = [['a', 'CCC=CC(C)C', '2-méthylhex-3-ène'], ['b', 'CC(O)CC(C)C', '4-méthylpentan-2-ol'], ['c', 'CC(C)C(=O)C(CC)CC', '4-éthyl-2-méthylhexan-3-one'], ['d', 'CCCC(CC)C(=O)O', 'acide 2-éthylpentanoïque'],
     ['e', 'CCC(=O)OC(C)C', 'propanoate de 1-méthyléthyle'], ['f', 'CCC(C)CC(=O)OCC(C)C', '3-méthylpentanoate de 2-méthylpropyle'], ['g', 'CC(C)N(C)CC', 'N-éthyl-N-méthylpropan-2-amine'], ['h', 'CCC(C)CC(=O)NCC', 'N-éthyl-3-méthylpentanamide']];
   const duNom = (liste, ec) => () => liste.map(([l, s, nom]) => Object.assign(
-    O.partieDessin(mol(s), { ecriture: ec, nom, q: `<b>${l}.</b> ${nom}` }), { correction: corrige(s, ec, { groupes: false }) }));
+    O.partieDessin(mol(s), { ecriture: ec, nom, nomDirect: 'erreur', q: `<b>${l}.</b> ${nom}` }), { correction: corrige(s, ec, { groupes: false }) }));
+
+  /* ---------- Ex. 8 : isomères de constitution ---------- */
+  // le nombre d'isomères est donné ; b : 6 isomères au choix (libre), la correction montre les acides et les esters
+  const { partieIsomeres } = window.NOM;
+  const EX8 = [
+    ['a', 'les 8', { id: 'C4H11N', mols: ['CCCCN', 'CCC(C)N', 'CC(C)CN', 'CC(C)(C)N', 'CCCNC', 'CC(C)NC', 'CCNCC', 'CCN(C)C'],
+      note: 'N lié à un seul C : isomères 1 à 4. N lié à deux C : isomères 5 à 7. N lié à trois C : isomère 8.' }],
+    ['b', '6', { id: 'C4H8O2', libre: true, mols: ['CCCC(=O)O', 'CC(C)C(=O)O', 'CCC(=O)OC', 'CC(=O)OCC', 'C(=O)OCCC', 'C(=O)OC(C)C'],
+      note: 'Six réponses possibles : les 2 acides carboxyliques, puis les 4 esters. Toute autre molécule de formule brute C₄H₈O₂ est juste aussi, par exemple CH₂=CH–CH(OH)–CH₂–OH ou CH₃–CH₂–O–CH₂–CHO.' }],
+  ];
+  const ex8 = () => EX8.map(([l, combien, x]) => partieIsomeres(x, { q: `<b>${l}.</b> Trouve ${combien} isomères de formule brute ${O.formuleHTML(x.id)}, un par un.${x.libre ? ' Il y en a d\'autres : choisis ceux que tu veux.' : ''}` }));
 
   /* ---------- Ex. 9 : compléter le tableau (pour chaque ligne, les deux cases vides) ---------- */
   // [n°, SMILES, case donnée ('semi', 'topo' ou 'nom'), nom écrit sur la feuille]
@@ -89,7 +100,7 @@
     if (donnee !== 'semi') etapes.push(O.partieDessin(m, { ecriture: 'semi', q: 'Formule semi-développée :' }));
     if (donnee !== 'topo') etapes.push(O.partieDessin(m, { ecriture: 'topo', q: 'Formule topologique :' }));
     if (donnee !== 'nom') etapes.push(partieNom(m, { ecriture: donnee, q: 'Nom :' }));
-    return enchainer(`<p><b>Ligne ${n}</b> : ${CASES[donnee]} donnée.</p>${donne}`, etapes,
+    return enchainer(`<p><b>Ligne ${n}</b> : ${CASES[donnee]} ${donnee === 'nom' ? 'donné' : 'donnée'}.</p>${donne}`, etapes,
       `<div class="nom-mols">${O.dessinHTML(m, { ecriture: 'semi', couleurs: r.couleurs, numeros: r.numeros })}${O.dessinHTML(m, { ecriture: 'topo', couleurs: r.couleurs, numeros: r.numeros })}</div><p class="nom-mol-n">${O.nomHTML(r.parties)}</p>${r.variantes.length ? `<p class="orga-note">On regroupe les deux méthyl (l'un sur le N, l'autre sur le C n° 4) : N,4-diméthyl ; le nom de la feuille, ${r.variantes[0]}, est accepté aussi.</p>` : ''}`);
   }
   const ex9 = (de, a) => () => EX9.slice(de - 1, a).map(ligne9);
@@ -110,11 +121,14 @@
       contexte: CTX('Exercice 5 : reconnaître un groupe caractéristique.', 'Pour chacune des molécules suivantes, entourer et nommer les groupes caractéristiques. Associer à chaque groupe caractéristique la classe fonctionnelle correspondante.'),
       parties: ex5 },
     { id: '6', num: '6', groupe: 'noms', titre: 'Exercice 6 : écrire une formule semi-développée à partir d\'un nom', desc: '10 noms : dessiner la formule semi-développée',
-      contexte: CTX('Exercice 6 : écrire une formule semi-développée à partir d\'un nom.', 'Écrire les formules semi-développées des molécules suivantes. Le nom de ce que tu dessines s\'affiche en direct.'),
+      contexte: CTX('Exercice 6 : écrire une formule semi-développée à partir d\'un nom.', 'Écrire les formules semi-développées des molécules suivantes. Après une première erreur, le nom de ce que tu dessines s\'affiche en direct.'),
       parties: duNom(EX6, 'semi') },
     { id: '7', num: '7', groupe: 'noms', titre: 'Exercice 7 : écrire une formule topologique à partir d\'un nom', desc: '8 noms : dessiner la formule topologique',
       contexte: CTX('Exercice 7 : écrire une formule topologique à partir d\'un nom.', 'Écrire les formules topologiques des molécules suivantes.'),
       parties: duNom(EX7, 'topo') },
+    { id: '8', num: '8', groupe: 'isomeres', titre: 'Exercice 8 : isomères de constitution', desc: 'Les 8 isomères de C₄H₁₁N, puis 6 isomères de C₄H₈O₂',
+      contexte: CTX('Exercice 8 : isomères.', 'Trouver les formules semi-développées des isomères demandés pour chaque formule brute.'),
+      parties: ex8 },
     { id: '9a', num: '9', groupe: 'noms', titre: 'Exercice 9 : compléter le tableau (lignes 1 à 7)', desc: 'Pour chaque ligne, les deux cases vides : semi-développée, topologique ou nom',
       contexte: CTX('Exercice 9 : compléter les tableaux suivants (lignes 1 à 7).', 'Chaque ligne donne une case : formule semi-développée, formule topologique ou nom. Complète les deux autres.'), parties: ex9(1, 7) },
     { id: '9b', num: '9', groupe: 'noms', titre: 'Exercice 9 : compléter le tableau (lignes 8 à 15)', desc: 'Pour chaque ligne, les deux cases vides',
@@ -128,6 +142,7 @@
     { id: 'ecritures', titre: 'Changer d\'écriture et reconnaître le groupe' },
     { id: 'groupes', titre: 'Plusieurs groupes caractéristiques' },
     { id: 'noms', titre: 'Nommer et dessiner' },
+    { id: 'isomeres', titre: 'Isomères' },
   ];
   window.NOM.EXERCICES = EXERCICES;
   window.NOM.GROUPES_EX = GROUPES_EX;

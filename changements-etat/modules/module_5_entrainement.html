@@ -48,7 +48,7 @@ function afficher() {
       CE.marquer({ fait: true });
       const pts = etat.details.reduce((s, d) => s + (d.vue ? 0 : d.erreurs ? 1 : 2), 0), max = etat.details.length * 2;
       const b = app.querySelector('[data-a="bilan"]');
-      b.innerHTML = `<div class="${pts ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${pts ? 'er-ok' : ''}">Problème terminé : ${pts} / ${max}.</b></p>
+      b.innerHTML = `<div class="${pts ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${pts ? 'er-ok' : ''}">Problème terminé : ${pts} / ${max}.</b></p>
           <p>${pts === max ? 'Tout juste du premier coup, bravo !' : 'Relis les réponses, puis essaie un autre problème.'}</p></div>
         <div class="er-actions"><button type="button" class="btn-primary" data-a="nouveau">Nouveau problème →</button>
           <a class="btn-secondary" style="text-decoration:none" href="module_5_questions.html">Questions sur le schéma des étapes</a></div>`;

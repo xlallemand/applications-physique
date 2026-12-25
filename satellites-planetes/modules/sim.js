@@ -11,8 +11,10 @@
      Téléphone (< 900 px) : figure en haut, panneau à onglets dessous, dans l'écran.
    SPL.defis(zone, liste, opts) → { verifier(etat), faits, tousFaits() }
      liste = [{ t (texte), ok(etat), preparer() }] ; cochés tout seuls, dans n'importe quel ordre ;
-     opts.surReussite([i]), opts.bilan (HTML affiché quand tout est réussi),
-     opts.apres(i, zoneTexte) : appelé après l'affichage du texte du défi i (champ de réponse…).
+     un défi peut avoir une question à poser une fois la situation obtenue : question = { q, choix, bonne, indice } ;
+     opts.cle : clé du navigateur où sont gardés les défis réussis (page cochée quand ils le sont tous) ;
+     opts.surChangement(réussis, ouverts), opts.bilan (HTML affiché quand tout est réussi),
+     opts.apres(i, zoneTexte, fait) : appelé après l'affichage du texte du défi i (champ de réponse…).
    SPL.reglage(o) → HTML d'un curseur : o = { id, nom, min, max, pas, val, aff(v) }
    SPL.lierReglages(zone, defs, rappel) → { lire(), mettre(id, val) } : defs = { id: { aff(v) } },
      rappel(valeurs) à chaque mouvement d'un curseur
@@ -85,40 +87,66 @@
     opts = opts || {};
     zone.innerHTML = `<div class="sp-defis-puces" role="tablist" aria-label="Défis">${liste.map((d, i) => `<button type="button" role="tab" class="sp-puce" data-p="${i}" aria-selected="false" aria-label="Défi ${i + 1}">${i + 1}</button>`).join('')}</div>
       <div class="sp-defi-t" data-a="defiTexte"></div><div class="sp-defis-bilan" data-a="bilanDefis" aria-live="polite"></div>`;
-    const faits = liste.map(() => false), puces = Array.from(zone.querySelectorAll('.sp-puce'));
+    // défis déjà réussis, gardés dans le navigateur
+    let garde = {};
+    try { garde = (opts.cle && JSON.parse(localStorage.getItem(opts.cle))) || {}; } catch (e) { /* stockage indisponible */ }
+    const sauver = () => {
+      if (!opts.cle) return;
+      try { localStorage.setItem(opts.cle, JSON.stringify(faits.reduce((r, x, i) => (x ? Object.assign(r, { [i + 1]: true }) : r), {}))); } catch (e) { /* rien */ }
+    };
+    const faits = liste.map((d, i) => garde[i + 1] === true), obtenus = liste.map(() => false), puces = Array.from(zone.querySelectorAll('.sp-puce'));
     let choisi = 0, marque = false;
     function choisir(i) {
       choisi = i;
       puces.forEach((p, k) => p.setAttribute('aria-selected', k === i ? 'true' : 'false'));
       const d = liste[i];
-      zone.querySelector('[data-a="defiTexte"]').innerHTML = `<p>${faits[i] ? '<b class="sp-ok">✓ Réussi :</b> ' : ''}${d.t}</p>${!faits[i] && d.preparer ? '<button type="button" class="btn-small sp-essayer" data-go>Essayer</button>' : ''}`;
+      zone.querySelector('[data-a="defiTexte"]').innerHTML = `<p>${faits[i] ? '<b class="sp-ok">✓ Réussi :</b> ' : ''}${d.t}</p>${faits[i] ? '' : obtenus[i] ? questionHTML(d.question) : d.preparer ? '<button type="button" class="btn-small sp-essayer" data-go>Essayer</button>' : ''}`;
       const go = zone.querySelector('[data-go]');
       if (go) go.onclick = () => d.preparer();
-      if (opts.apres) opts.apres(i, zone.querySelector('[data-a="defiTexte"]'));
+      if (opts.apres) opts.apres(i, zone.querySelector('[data-a="defiTexte"]'), faits[i]);
+      zone.querySelectorAll('.sp-defi-q [data-rep]').forEach(b => { b.onclick = () => repondre(i, b.dataset.rep); });
     }
-    puces.forEach((p, i) => { p.onclick = () => choisir(i); });
-    choisir(0);
-    function verifier(etat) {
-      const nouveaux = [];
-      liste.forEach((d, i) => {
-        if (!faits[i] && d.ok(etat)) { faits[i] = true; nouveaux.push(i); }
-        puces[i].classList.toggle('fait', faits[i]);
-        puces[i].setAttribute('aria-label', `Défi ${i + 1}${faits[i] ? ', réussi' : ''}`);
+    const questionHTML = q => `<div class="sp-defi-q"><p><b class="sp-ok">Situation obtenue.</b> ${q.q}</p>
+      <div class="sp-defi-choix">${q.choix.map(c => `<button type="button" class="btn-secondary" data-rep="${c.id}">${c.t}</button>`).join('')}</div>
+      <p class="sp-defi-ind" data-a="indice" aria-live="polite"></p></div>`;
+    function repondre(i, id) {
+      const q = liste[i].question;
+      if (id !== q.bonne) { zone.querySelector('[data-a="indice"]').innerHTML = `<b class="er-ko">Ce n'est pas ça.</b> ${q.indice}`; return; }
+      faits[i] = true;
+      apres([i], []);
+    }
+    // état des pastilles et bilan
+    function marquer() {
+      puces.forEach((p, i) => {
+        p.classList.toggle('fait', faits[i]);
+        p.setAttribute('aria-label', `Défi ${i + 1}${faits[i] ? ', réussi' : ''}`);
       });
-      // des défis réussis (parfois plusieurs à la fois) : le suivant pas encore fait est montré
-      if (nouveaux.length) {
-        const der = nouveaux[nouveaux.length - 1], suivant = faits.findIndex((f, i) => !f && i > der);
-        choisir(suivant >= 0 ? suivant : faits.indexOf(false) >= 0 ? faits.indexOf(false) : der);
-        if (opts.surReussite) opts.surReussite(nouveaux);
-      }
-      // sinon rien n'est reconstruit : la vérification tourne en continu et recréer les boutons
-      // (Essayer, réponses du défi 4) entre l'appui et le relâchement ferait perdre le clic
       if (faits.every(Boolean)) {
         zone.querySelector('[data-a="bilanDefis"]').innerHTML = opts.bilan ? `<div class="callout-success sp-sim-msg-in">${opts.bilan}</div>` : '';
         if (!marque) { marque = true; window.SOM.marquer({ fait: true }); }
       }
     }
-    return { verifier, faits, tousFaits: () => faits.every(Boolean), choisi: () => choisi };
+    // des défis réussis, ou une question ouverte : on montre la question à poser, sinon le défi suivant pas encore fait
+    function apres(reussis, ouverts) {
+      if (reussis.length) sauver();
+      const der = reussis.length ? reussis[reussis.length - 1] : choisi, suivant = faits.findIndex((f, i) => !f && i > der);
+      const aRepondre = obtenus[choisi] && !faits[choisi] ? choisi : obtenus.findIndex((o, i) => o && !faits[i]);
+      choisir(aRepondre >= 0 ? aRepondre : suivant >= 0 ? suivant : faits.indexOf(false) >= 0 ? faits.indexOf(false) : der);
+      marquer();
+      if (opts.surChangement) opts.surChangement(reussis, ouverts);
+    }
+    puces.forEach((p, i) => { p.onclick = () => choisir(i); });
+    choisir(Math.max(0, faits.indexOf(false)));
+    marquer();
+    function verifier(etat) {
+      const reussis = [], ouverts = [];
+      liste.forEach((d, i) => {
+        if (faits[i] || obtenus[i] || !d.ok(etat)) return;
+        if (d.question) { obtenus[i] = true; ouverts.push(i); } else { faits[i] = true; reussis.push(i); }
+      });
+      if (reussis.length || ouverts.length) apres(reussis, ouverts);
+    }
+    return { verifier, faits, choisi: () => choisi, tousFaits: () => faits.every(Boolean) };
   }
 
   /* ---------- Curseur de réglage (étiquette, valeur affichée, input range) ---------- */

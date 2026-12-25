@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : questions — Lunette astronomique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="la.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="la.js"></script>
+<script src="construction.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 3 : 10 questions (valeurs tirées au hasard).
+   1. objectif et oculaire                     2. lunette afocale : O₁O₂
+   3. diamètre apparent                        4. grossissement G = f′₁ / f′₂
+   5. oculaire à choisir pour un grossissement 6. angle α′ = G × α
+   7. taille de l'image intermédiaire A₁B₁     8. diamètre du cercle oculaire
+   9. image renversée                          10. construction dans la lunette (figure)
+   ============================================================ */
+const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, CAS } = LA;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .02, calc: true, signe: false }, opts);
+const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, calc: true, cs: 2 }, opts);
+const f1 = 'f′<sub>1</sub>', f2 = 'f′<sub>2</sub>';
+// lunettes : f′₁ (mm), diamètre D (mm), oculaires f′₂ (mm)
+const LUNETTES = [[700, 70, [10, 20, 25, 40]], [900, 70, [10, 20, 25]], [1000, 90, [10, 20, 25, 40]], [600, 60, [12, 20, 30]], [800, 80, [10, 20, 40]]];
+const lunette = () => { const [F1, D, ocs] = hasard(LUNETTES); return { F1, D, F2: hasard(ocs) }; };
+const nomL = l => `lunette ${l.D}/${l.F1} (objectif de diamètre ${l.D} mm et de distance focale ${l.F1} mm)`;
+
+function constitution() {
+  const [q, opts, ind] = hasard([
+    ['L\'objectif d\'une lunette astronomique est une lentille convergente :', [o('ok', 'de grande distance focale, tournée vers l\'astre'), o('p', 'de petite distance focale, tournée vers l\'astre'), o('oe', 'de grande distance focale, contre l\'œil')], 'L\'objectif est tourné vers l\'astre et a une grande distance focale.'],
+    ['L\'oculaire d\'une lunette astronomique est une lentille convergente :', [o('ok', 'de petite distance focale, contre l\'œil'), o('g', 'de grande distance focale, contre l\'œil'), o('a', 'de petite distance focale, tournée vers l\'astre')], 'L\'oculaire est contre l\'œil et a une petite distance focale.'],
+    ['Une lunette est afocale quand :', [o('ok', 'le foyer image de l\'objectif est confondu avec le foyer objet de l\'oculaire'), o('ff', 'le foyer objet de l\'objectif est confondu avec le foyer image de l\'oculaire'), o('oo', 'les centres optiques des deux lentilles sont confondus')], 'Afocale : F′<sub>1</sub> = F<sub>2</sub>.'],
+  ]);
+  return { theme: 'Constitution', parties: [fq.choix(q, opts, 'ok', { colonne: true, indice: ind, solution: `<p>${ind}</p>` })] };
+}
+function afocale() {
+  const l = lunette();
+  return { theme: 'Lunette afocale', enonce: `<p>On monte un oculaire de distance focale ${l.F2} mm sur une ${nomL(l)}.</p>`,
+    parties: [nb('À quelle distance de l\'objectif faut-il placer l\'oculaire pour que la lunette soit afocale ?', 'O<sub>1</sub>O<sub>2</sub> =', l.F1 + l.F2, 'mm', { tol: .5, calc: false,
+      diag: v => (proche(v, l.F1 - l.F2, .005) ? 'F′<sub>1</sub> et F<sub>2</sub> sont entre les lentilles : on additionne.' : 'F′<sub>1</sub> = F<sub>2</sub> : O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub>.'),
+      solution: demo(['O<sub>1</sub>O<sub>2</sub> = f′<sub>1</sub> + f′<sub>2</sub>', `= ${l.F1} + ${l.F2}`, `= ${l.F1 + l.F2} mm`]) })] };
+}
+// astres : nom, diamètre (km), distance (km)
+const ASTRES = [['la Lune', 3.47e3, 3.84e5], ['le Soleil', 1.39e6, 1.50e8], ['Jupiter', 1.43e5, 6.3e8], ['Mars', 6.8e3, 7.8e7], ['Saturne', 1.20e5, 1.3e9]];
+function diametre() {
+  const [nom, h, d] = hasard(ASTRES), a = h / d;
+  return { theme: 'Diamètre apparent', enonce: `<p>${nom[0].toUpperCase() + nom.slice(1)} : diamètre ${sci(h, 3)} km, distance ${sci(d, 3)} km.</p>`,
+    parties: [sc('Calcule son diamètre apparent α à l\'œil nu.', 'α =', a, 'rad', { diag: v => (proche(v, d / h, .03) ? 'C\'est l\'inverse : α = h / d.' : 'α ≈ h / d (rad).'),
+      solution: demo([`α = ${fr('h', 'd')}`, `= ${fr(sci(h, 3), sci(d, 3))}`, `≈ ${sci(a, 2)} rad`]) }),
+      fq.choix('À l\'œil nu, voit-on un disque ?', [o('o', 'oui'), o('n', 'non, un point')], a > 3e-4 ? 'o' : 'n', { melanger: false, indice: 'Compare α à 3 × 10<sup>−4</sup> rad.',
+        solution: `<p>α ${a > 3e-4 ? '>' : '<'} 3 × 10<sup>−4</sup> rad.</p>` })] };
+}
+const gTxt = G => fmt(+G.toFixed(2));
+function grossissement() {
+  const l = lunette(), G = l.F1 / l.F2;
+  return { theme: 'Grossissement', enonce: `<p>${nomL(l)[0].toUpperCase() + nomL(l).slice(1)}, avec un oculaire de distance focale ${l.F2} mm.</p>`,
+    parties: [nb('Calcule le grossissement G.', 'G =', G, '', { rel: .01, affiche: gTxt(G),
+      diag: v => (proche(v, 1 / G, .02) ? `C'est l'inverse : G = ${fr(f1, f2)}.` : proche(v, l.D / l.F2, .02) ? 'Le diamètre D n\'intervient pas dans G.' : `G = ${fr(f1, f2)}.`),
+      solution: demo([`G = ${fr(f1, f2)}`, `= ${fr(String(l.F1), String(l.F2))}`, `= ${gTxt(G)}`]) })] };
+}
+function oculaire() {
+  const [F1, G] = hasard([[700, 20], [700, 35], [900, 45], [1000, 50], [600, 24], [800, 40]]), F2 = F1 / G;
+  return { theme: 'Choisir l\'oculaire', enonce: `<p>L'objectif d'une lunette a une distance focale de ${F1} mm. On veut un grossissement G = ${G}.</p>`,
+    parties: [nb('Calcule la distance focale de l\'oculaire à utiliser.', 'f′<sub>2</sub> =', F2, 'mm', { rel: .01,
+      diag: v => (proche(v, F1 * G, .02) ? `G = ${fr(f1, f2)}, donc f′<sub>2</sub> = ${fr(f1, 'G')}.` : `f′<sub>2</sub> = ${fr(f1, 'G')}.`),
+      solution: demo([`G = ${fr(f1, f2)}`, `⟺ f′<sub>2</sub> = ${fr(f1, 'G')}`, `= ${fr(String(F1), String(G))}`, `= ${fmt(F2)} mm`]) })] };
+}
+function angleP() {
+  const l = lunette(), G = l.F1 / l.F2, [nom, a] = hasard([['Jupiter', 2.3e-4], ['Mars', 8.7e-5], ['Saturne', 9.2e-5], ['un cratère de la Lune', 1.0e-4]]), ap = G * a;
+  return { theme: 'Angle α′', enonce: `<p>${nom[0].toUpperCase() + nom.slice(1)} est vu à l'œil nu sous α = ${sci(a, 2)} rad. On l'observe avec une lunette de grossissement G = ${gTxt(G)}.</p>`,
+    parties: [sc('Calcule l\'angle α′ sous lequel on le voit dans la lunette.', 'α′ =', ap, 'rad', { diag: v => (proche(v, a / G, .03) ? 'G = α′ / α, donc α′ = G × α.' : 'α′ = G × α.'),
+      solution: demo(['α′ = G × α', `= ${gTxt(G)} × ${sci(a, 2)}`, `≈ ${sci(ap, 2)} rad`]) }),
+      fq.choix('Dans la lunette, l\'œil distingue-t-il ses bords ?', [o('o', 'oui'), o('n', 'non')], ap > 3e-4 ? 'o' : 'n', { melanger: false, indice: 'Compare α′ à 3 × 10<sup>−4</sup> rad.',
+        solution: `<p>α′ ≈ ${sci(ap, 2)} rad ${ap > 3e-4 ? '>' : '<'} 3 × 10<sup>−4</sup> rad.</p>` })] };
+}
+function intermediaire() {
+  const F1 = hasard([500, 700, 900, 1000]), a = hasard([4.0e-3, 9.0e-3, 5.0e-3]), h = F1 * a;
+  return { theme: 'Image intermédiaire', enonce: `<p>Un astre est vu sous α = ${sci(a, 2)} rad. L'objectif de la lunette a une distance focale f′<sub>1</sub> = ${F1} mm.</p>`,
+    parties: [fq.choix('L\'image intermédiaire A<sub>1</sub>B<sub>1</sub> de l\'astre est :', [o('ok', 'dans le plan focal image de l\'objectif'), o('inf', 'à l\'infini'), o('o', 'sur l\'oculaire')], 'ok', { colonne: true,
+        indice: 'L\'astre est à l\'infini.', solution: '<p>Astre à l\'infini : image dans le plan focal image de l\'objectif.</p>' }),
+      nb('Calcule sa taille A<sub>1</sub>B<sub>1</sub> (angle petit : tan α ≈ α).', 'A<sub>1</sub>B<sub>1</sub> =', h, 'mm', { rel: .02, affiche: cs(h, 2),
+        diag: v => (proche(v, F1 / a, .02) ? 'tan α = A<sub>1</sub>B<sub>1</sub> / f′<sub>1</sub>.' : 'A<sub>1</sub>B<sub>1</sub> = f′<sub>1</sub> × tan α ≈ f′<sub>1</sub> × α.'),
+        solution: demo(['A<sub>1</sub>B<sub>1</sub> = f′<sub>1</sub> × tan α', '≈ f′<sub>1</sub> × α', `= ${F1} × ${sci(a, 2)}`, `≈ ${cs(h, 2)} mm`]) })] };
+}
+function cercle() {
+  const l = lunette(), G = l.F1 / l.F2, Dp = l.D / G;
+  return { theme: 'Cercle oculaire', enonce: `<p>${nomL(l)[0].toUpperCase() + nomL(l).slice(1)}, réglée afocale avec un oculaire de ${l.F2} mm : G = ${gTxt(G)}.</p>`,
+    parties: [fq.choix('Le cercle oculaire est :', [o('ok', 'l\'image de l\'objectif par l\'oculaire'), o('b', 'l\'image de l\'oculaire par l\'objectif'), o('c', 'l\'image intermédiaire de l\'astre')], 'ok', { colonne: true,
+        indice: 'On place l\'œil derrière l\'oculaire, là où passe toute la lumière entrée par l\'objectif.', solution: '<p>Image de l\'objectif par l\'oculaire.</p>' }),
+      nb('Calcule son diamètre D′ (D′ = D / G).', 'D′ =', Dp, 'mm', { rel: .02, affiche: cs(Dp, 2),
+        diag: v => (proche(v, l.D * G, .02) ? 'D′ est plus petit que D : D′ = D / G.' : 'D′ = D / G.'),
+        solution: demo(['D′ = ' + fr('D', 'G'), `= ${fr(String(l.D), gTxt(G))}`, `≈ ${cs(Dp, 2)} mm`]) })] };
+}
+function renversee() {
+  return { theme: 'Sens de l\'image', enonce: LA.figLunette({ largeurMax: 520 }),
+    parties: [fq.choix('Le faisceau issu de B arrive « d\'en haut » sur l\'objectif. À travers la lunette, l\'image de l\'astre est :', [o('r', 'renversée'), o('d', 'droite'), o('n', 'on ne peut pas savoir')], 'r', { 
+      indice: 'Regarde de quel côté de l\'axe est B<sub>1</sub>, et le sens du faisceau qui sort.', solution: '<p>B<sub>1</sub> est sous l\'axe ; le faisceau sort en montant : l\'image est renversée.</p>' })] };
+}
+function construire() {
+  const c = LA.construction(LA.situation('lunette'));
+  return { theme: 'Construction dans la lunette', enonce: '<p>Un faisceau parallèle issu du point B d\'un astre arrive sur l\'objectif d\'une lunette afocale. Construis son trajet jusqu\'à la sortie de l\'oculaire.</p>',
+    figure: z => c.monter(z), parties: c.parties, bilan: CAS.lunette.regle };
+}
+
+LA.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 3 · QUESTIONS', titre: 'La lunette astronomique',
+  intro: '<p class="er-contexte">Constitution, lunette afocale, diamètre apparent, grossissement, cercle oculaire et construction. Les valeurs changent à chaque série.</p>',
+  questions: () => [constitution(), afocale(), diametre(), grossissement(), oculaire(), angleP(), intermediaire(), cercle(), renversee(), construire()],
+  revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_4.html', label: 'Exercices →' },
+});
+LA.menu('module_3_questions');
+</script>
+</body>
+</html>

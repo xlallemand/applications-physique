@@ -7,11 +7,16 @@
 
    NOMBRES ET QUESTIONS
    CU.fmt, CU.cs, CU.sci, CU.lire, CU.proche  écriture et lecture des nombres (virgule)
+   CU.poly(a, b, c)                           a t² + b t + c bien écrit (ni 1t², ni + −3, ni terme nul)
+   CU.don(v, n)                                donnée d'énoncé avec n chiffres significatifs (2 par défaut) : 5,0
+   CU.arr(v, n)                                valeur arrondie à n chiffres significatifs (2 par défaut)
+   CU.relArr(v, approche, rel)                 tolérance qui accepte le calcul fait avec les valeurs arrondies
    CU.o, CU.fq.choix, CU.fq.nombre             fabriques d'options et de parties de question
    CU.PARTIES                                  parties : 'choix', 'nombre' (p.calc : icône calculatrice),
                                                'gabarit' (expression à trous), 'sci', 'perso'
    CU.question(zone, q, cb, mode)              question en plusieurs parties (série, exercice)
-   CU.serie(opts)                              série de 10 questions notée sur 20
+   CU.serie(opts)                              série de 10 questions notée sur 20 ;
+                              opts.cours = { <thème>: [href, titre] } : cours proposé à la fin pour chaque thème raté
    CU.fig(dessin), CU.outil(monter)            figure dessinée à la largeur disponible, outil placé dans du HTML
 
    ÉCRITURES
@@ -22,6 +27,8 @@
    CU.newton(sys, F, a, proj) phrase de la seconde loi de Newton (toujours la même)
    CU.integ(quoi, prim, cst, res)  intégration rédigée comme la correction de l'ex. 1 (trois systèmes)
    CU.ci(o), CU.figCI(fig, c) conditions initiales, à côté du schéma de la situation
+   CU.lienEnergie(texte, page) encadré vers un cours de l'application « Énergie et travail »
+   CU.demo(lignes)            calcul présenté une étape par ligne
    CU.etapeM(n, titre, html)  étape numérotée de la méthode de résolution
    CU.trad(lieu, eq), CU.aide6(lieu, eq)  étape 6 : traduire la question (cours ; indices)
    CU.CALC                    icône calculatrice (après l'unité d'un champ)
@@ -61,24 +68,38 @@
       const neg = s[0] === '-';
       if (neg) s = s.slice(1);
       let [e, d] = s.split('.');
-      e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
       return (neg ? MOINS : '') + (d ? e + ',' + d : e);
     }
     let s = (Math.abs(v) < Math.pow(10, -dec) / 2 ? 0 : v).toFixed(dec);
     return s.replace('-', MOINS).replace('.', ',');
   }
+  // écrit a t² + b t + c sans termes nuls ni coefficients 1 : t² − 3t + 5 (et non 1t² + −3t + 5)
+  function poly(a, b, c) {
+    const t = [[a, 't<sup>2</sup>'], [b, 't'], [c, '']].filter(x => x[0]);
+    if (!t.length) return '0';
+    return t.map(([k, p], i) => (k < 0 ? (i ? ' − ' : '−') : (i ? ' + ' : '')) + (Math.abs(k) === 1 && p ? '' : fmt(Math.abs(k))) + p).join('');
+  }
   // n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
   function cs(v, n) {
     const e = Math.floor(Math.log10(Math.abs(v) || 1));
-    if (e >= n) return fmt(Math.round(v));
+    // plus de chiffres avant la virgule que de chiffres significatifs : écriture scientifique (1,29 × 10³)
+    if (e >= n) return sci(v, n);
     return v.toPrecision(n).replace('-', MOINS).replace('.', ',');
   }
+  // donnée d'un énoncé avec n chiffres significatifs (2 par défaut) : 5,0 ; 0,10 ; 200 ; 2,0 × 10³
+  const don = (v, n) => (v === 0 ? '0' : Math.abs(v) >= 1000 ? sci(v, n || 2) : Math.abs(v) >= Math.pow(10, n || 2) ? fmt(v) : cs(v, n || 2));
   function sci(v, c) {
     if (v === 0) return '0';
     let e = Math.floor(Math.log10(Math.abs(v)) + 1e-12), m = +(v / Math.pow(10, e)).toFixed((c || 2) - 1);
     if (Math.abs(m) >= 10) { m /= 10; e++; }
     return `${fmt(m, (c || 2) - 1)} × 10<sup>${String(e).replace('-', MOINS)}</sup>`;
   }
+  // valeur arrondie à n chiffres significatifs (celle que l'élève a écrite à la question précédente)
+  const arr = (v, n) => Number(v.toPrecision(n || 2));
+  // tolérance relative d'un résultat obtenu avec des valeurs intermédiaires : accepte aussi le calcul
+  // fait avec les valeurs arrondies affichées (approche)
+  const relArr = (v, approche, rel) => Math.max(rel || .03, Math.abs(approche / v - 1) + .03);
   // lecture d'une saisie : « 2,3 », « −0,5 »
   function lire(s) {
     const t = String(s == null ? '' : s).trim().replace(/[\s  ]/g, '').replace(',', '.').replace(/[−–]/g, '-');
@@ -188,11 +209,49 @@
     if (p.tol != null) return Math.abs(v - p.valeur) <= p.tol + 1e-12;
     return proche(v, p.valeur, p.rel == null ? .005 : p.rel);
   }
+  /* Arrondi correct : la saisie s est la valeur attendue arrondie au même rang qu'elle, avec au moins
+     2 chiffres significatifs (3 si la question les demande), ou la réponse telle qu'on l'affiche.
+     Elle est alors juste, même si l'arrondi l'éloigne de plus de p.rel de la valeur exacte
+     (sauf calcul exact : p.rel < 1 %). */
+  function bienArrondi(s, valeur, p, affichee) {
+    if (p.tol != null || p.rel == null && affichee != null || p.rel < .01) return false;
+    const v = lire(s);
+    if (isNaN(v)) return false;
+    if (affichee != null && v === lire(affichee)) return true;
+    const t = String(s).replace(/[^\d.,]/g, '').replace(',', '.'), d = (t.split('.')[1] || '').length;
+    const chiffres = t.replace('.', '').replace(/^0+/, '').length;
+    return chiffres >= (/(3|trois) chiffres/.test(p.q || '') ? 3 : 2) && Math.abs(v - valeur) <= .5 * Math.pow(10, -d) * (1 + 1e-6);
+  }
+  /* Arrondi écrit dans la correction : dernier résultat (nombre qui suit = ou ≈) qui est un arrondi de la valeur,
+     avec au moins 2 chiffres, et que la question accepte ; '' si la valeur y est écrite en entier ou s'il n'y en a pas */
+  function commeCorrection(p) {
+    if (!p.valeur || p.entier || Number.isInteger(p.valeur) && Math.abs(p.valeur) < 100) return '';
+    const txt = String(p.solution || p.correction || '').replace(/<sup>/g, '^').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ');
+    const re = /[=≈:]\s*[−-]?((?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:,\d+)?)(?:\s*×\s*10\^([−-]?\d+))?(?![\d,]*\s*(?:×|\^|\/|\+|−\s))/g, v = Math.abs(p.valeur);
+    let m, r = '';
+    while ((m = re.exec(txt))) {
+      if (m[2]) {                                              // a × 10ⁿ : écrit en entier dans la case
+        const n = +m[2].replace('−', '-'), y = lire(m[1]) * Math.pow(10, n);
+        if (/^\d(,\d+)?$/.test(m[1]) && n > 0 && n < 7 && Math.abs(y - v) <= .5 * Math.pow(10, n - (m[1].split(',')[1] || '').length) * (1 + 1e-6) && Math.abs(y - v) <= tolere(p, v)) r = fmt(y);
+        continue;
+      }
+      const t = m[1].replace(/\s/g, ''), x = lire(t), d = (t.split(',')[1] || '').length;
+      if (Math.abs(x - v) < 1e-9 * v) { r = m[1]; continue; }
+      const z = d ? 0 : /0*$/.exec(t)[0].length;               // 2 900 : arrondi à la centaine
+      if (t.replace(/^[0,]+|,/g, '').length - z >= 2 && Math.abs(x - v) <= .5 * Math.pow(10, z - d) * (1 + 1e-6) && Math.abs(x - v) <= tolere(p, v)) r = m[1];
+    }
+    return r && (p.valeur < 0 ? '−' : '') + r;
+  }
+  // plus grand écart accepté par la question
+  const tolere = (p, v) => (p.tol != null ? p.tol : v * (p.rel == null ? .005 : p.rel)) + 1e-12;
+
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
-    if (p.cs) return cs(p.valeur, p.cs);
+    if (p.cs) return Math.abs(p.valeur) >= Math.pow(10, p.cs) ? fmt(+p.valeur.toPrecision(p.cs)) : cs(p.valeur, p.cs);
     if (p.dec != null) return fmt(p.valeur, p.dec);
+    const arrondi = commeCorrection(p);                        // sinon : arrondie comme dans la correction
+    if (arrondi) return arrondi;
     if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
     return fmt(p.valeur);
   }
@@ -215,7 +274,7 @@
       if (api.fini()) return;
       const v = lire(ch.input.value);
       if (isNaN(v)) { secouer(d); api.message('Écris un nombre (avec une virgule si besoin).'); return; }
-      if (juste(v, p)) { ch.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (juste(v, p) || bienArrondi(ch.input.value, p.valeur, p, affichage(p))) { ch.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
@@ -290,7 +349,7 @@
       if (isNaN(va)) { secouer(d); api.message('Écris le nombre devant la puissance de 10.'); return; }
       if (isNaN(vn) || !Number.isInteger(vn)) { secouer(d); api.message('Écris l\'exposant de la puissance de 10 (un nombre entier).'); return; }
       const v = va * Math.pow(10, vn);
-      if (proche(v, p.valeur, p.rel == null ? .03 : p.rel)) { a.desactiver(true); n.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (proche(v, p.valeur, p.rel == null ? .03 : p.rel) || bienArrondi(a.input.value, p.valeur / Math.pow(10, vn), p)) { a.desactiver(true); n.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
@@ -383,6 +442,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -398,7 +458,20 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || ''}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.CU.tout) inst.deplier();
   }
 
@@ -425,7 +498,7 @@
       else app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(niv); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(() => opts.questions(niv)); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -450,7 +523,7 @@
       setTimeout(() => { app.style.pointerEvents = ''; }, 350);
       question(app.querySelector('[data-a="parties"]'), q, {
         fin(p) {
-          score += p; recap.push({ n: idx + 1, p });
+          score += p; recap.push({ n: idx + 1, p, theme: q.theme });
           app.querySelector('[data-a="score"]').textContent = pts(score);
           const titre = p === 2 ? 'Bravo, juste du premier coup !' : p === 1 ? 'C\'est juste, après au moins une erreur.' : 'La réponse a été affichée.';
           app.querySelector('[data-a="retour"]').innerHTML = `<div class="${p ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${p ? 'er-ok' : ''}">${titre}</b> +${pts(p)}</p>${q.bilan ? `<p>${q.bilan}</p>` : ''}</div>`;
@@ -464,6 +537,19 @@
       }, 'serie');
     }
 
+    // écran de fin : thèmes des questions ratées (après une erreur, ou réponse affichée), avec le cours à revoir
+    function aRevoir() {
+      const themes = [];
+      recap.filter(r => r.p < 2 && r.theme).forEach(r => {
+        const t = themes.find(x => x.nom === r.theme);
+        if (t) t.qs.push(r.n); else themes.push({ nom: r.theme, qs: [r.n] });
+      });
+      if (!themes.length) return '';
+      return `<div class="cu-revoir"><p><b>À revoir</b></p><ul>${themes.map(t => {
+        const c = (opts.cours || {})[t.nom];
+        return `<li><span>${t.nom} <span class="er-petit">(${t.qs.map(n => 'Q' + n).join(', ')})</span></span>${c ? `<a href="${c[0]}">${c[1]} →</a>` : ''}</li>`;
+      }).join('')}</ul></div>`;
+    }
     function fin() {
       const max = qs.length * 2, note = Math.round(score / max * 20 * 2) / 2, pct = Math.round(score / max * 100);
       window.SOM.marquer({ note });                                 // meilleure note sur 20 (sommaire, accueil)
@@ -471,8 +557,9 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
+        ${aRevoir()}
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -584,21 +671,48 @@
 
   /* ---------- rédaction des résolutions (cours, fiches, corrections) ---------- */
   // seconde loi de Newton, toujours la même phrase : newton('la balle', 'm g⃗', 'g⃗', ['a<sub>x</sub>(t) = 0', 'a<sub>y</sub>(t) = −g'])
-  const newton = (systeme, forces, a, proj) => `Dans le référentiel terrestre supposé galiléen, pour ${systeme} de masse constante, d'après la seconde loi de Newton, <span class="cu-nobr">m ${V('a')} = Σ ${V('F', 'ext')}</span>` +
-    (forces ? ` = ${forces}` : '') + (a ? ` donc ${V('a')} = ${a}` : '') + (proj ? `, soit en projetant sur les axes : ${sys(...proj)}` : '.');
+  const newton = (systeme, forces, a, proj) => `Dans le référentiel terrestre supposé galiléen, pour ${systeme} de masse constante, d'après la seconde loi de Newton, <span class="cu-nobr">m ${V('a')} = Σ ${V('F', 'ext')}</span>` +
+    (forces ? ` = ${forces}` : '') + (a ? ` donc ${V('a')} = ${a}` : '') + (proj ? `, soit en projetant sur les axes : ${sys(...proj)}` : '.');
+  /* Calcul présenté une étape par ligne : demo('a = F / m = 4,0 / 2,0 = 2,0 ; …') ou demo([ligne, …]).
+     Le texte est coupé avant chaque « = » (sauf le premier de la ligne), « ≈ » et « ⟺ », et à chaque « ; »,
+     hors parenthèses et hors balises ; une ligne qui commence par « > » est un commentaire. */
+  function demo(lignes) {
+    const res = [];
+    (Array.isArray(lignes) ? lignes : [lignes]).filter(Boolean).forEach(l => {
+      if (l[0] === '>') { res.push(`<p class="cu-demo-com">${l.slice(1).trim()}</p>`); return; }
+      let bal = 0, par = 0, debut = true, ligne = '';      // debut : pas encore de signe sur cette ligne de calcul
+      const poser = () => { const t = ligne.trim(); if (t) res.push(`<p${/^[=≈⟺]/.test(t) ? ' class="cu-demo-suite"' : ''}>${t}</p>`); ligne = ''; };
+      l.split(/(<[^>]+>|&\w+;)/).forEach((m, i) => {
+        if (i % 2) { if (m[0] === '<' && !/\/>$/.test(m)) bal += m[1] === '/' ? -1 : 1; ligne += m; return; }
+        for (const s of m) {
+          if (s === '(') par++; else if (s === ')') par--;
+          if (!bal && !par) {
+            if (s === ';') { poser(); debut = true; continue; }
+            if (s === '⟺') { poser(); debut = true; }
+            else if (s === '=' || s === '≈') { if (debut) debut = false; else poser(); }
+          }
+          ligne += s;
+        }
+      });
+      poser();
+    });
+    return `<div class="cu-demo">${res.join('')}</div>`;
+  }
   // une intégration rédigée comme dans la correction de l'exercice 1 : primitives, « avec, à t = 0, » constantes, « soit » résultat
   // quoi : 'v' (on intègre l'accélération) ou 'p' (on intègre la vitesse)
   const integ = (quoi, prim, cst, res) => `<div class="cu-integ"><p>En intégrant ${quoi === 'v' ? 'l\'accélération, on obtient la vitesse' : 'la vitesse, on obtient la position'} :</p>` +
-    `<div class="cu-integ-l">${S1(prim)}<span class="cu-integ-m">avec, à t = 0,</span>${S1(cst)}<span class="cu-integ-m">soit</span>${S1(res)}</div></div>`;
+    `<div class="cu-integ-l">${S1(prim)}<span class="cu-integ-m">avec, à t = 0,</span>${S1(cst)}<span class="cu-integ-m">soit</span>${S1(res)}</div></div>`;
   const S1 = l => (l.length > 1 ? sys(...l) : `<span>${l[0]}</span>`);   // une seule coordonnée : pas d'accolade
   // conditions initiales, à placer à côté du schéma : ci({ v: ['v<sub>0</sub> cos α', 'v<sub>0</sub> sin α'], p: ['0', 'h'], ax: ['x', 'y'], vNom })
   const ci = o => {
     const ax = o.ax || ['x', 'y'], nul = o.v.every(x => x === '0');
-    if (ax.length === 1) return `<div class="cu-ci"><p class="cu-ci-t">Conditions initiales (t = 0)</p><p>v<sub>${ax[0]}</sub>(0) = ${o.v[0]}</p><p>${ax[0]}(0) = ${o.p[0]}</p></div>`;
-    return `<div class="cu-ci"><p class="cu-ci-t">Conditions initiales (t = 0)</p>` +
-      `<p>${V('v')}(0) = ${nul ? V('0') : (o.vNom || V('v', '0'))} ${col(`v<sub>${ax[0]}</sub>(0) = ${o.v[0]}`, `v<sub>${ax[1]}</sub>(0) = ${o.v[1]}`)}</p>` +
-      `<p>${V('OM')}(0) ${col(`${ax[0]}(0) = ${o.p[0]}`, `${ax[1]}(0) = ${o.p[1]}`)}</p></div>`;
+    if (ax.length === 1) return `<div class="cu-ci"><p class="cu-ci-t">Conditions initiales (t = 0)</p><p>v<sub>${ax[0]}</sub>(0) = ${o.v[0]}</p><p>${ax[0]}(0) = ${o.p[0]}</p></div>`;
+    return `<div class="cu-ci"><p class="cu-ci-t">Conditions initiales (t = 0)</p>` +
+      `<p>${V('v')}(0) = ${nul ? V('0') : (o.vNom || V('v', '0'))} ${col(`v<sub>${ax[0]}</sub>(0) = ${o.v[0]}`, `v<sub>${ax[1]}</sub>(0) = ${o.v[1]}`)}</p>` +
+      `<p>${V('OM')}(0) ${col(`${ax[0]}(0) = ${o.p[0]}`, `${ax[1]}(0) = ${o.p[1]}`)}</p></div>`;
   };
+  // renvoi vers le cours « accélérateur linéaire : par l'énergie » ou les autres cours d'« Énergie et travail »
+  const lienEnergie = (texte, page) => `<div class="ph-lien-app"><p>${texte}</p><a class="btn-small" href="../../energie-travail/modules/${page || 'module_2d_cours'}.html" target="_blank" rel="noopener">Énergie et travail ↗</a></div>`;
   // schéma de la situation et conditions initiales côte à côte
   const figCI = (fig, c) => `<div class="cu-fig-ci">${fig}${c}</div>`;
   // une étape de la méthode de résolution, numérotée (n de 1 à 6)
@@ -742,33 +856,33 @@
     let c = '';
     for (let t = 0; t <= o.tmax + 1e-9; t += o.pasT) c += `<line x1="${f1(X(t))}" y1="${f1(Y(o.ymin))}" x2="${f1(X(t))}" y2="${f1(Y(o.ymax))}" stroke="${COUL.grille}" stroke-dasharray="3 3"/>` + txt(X(t), Y(Math.max(o.ymin, 0)) + 14, fmt(+t.toFixed(6)), { t: 10, a: 'middle' });
     for (let y = Math.ceil(o.ymin / o.pasY) * o.pasY; y <= o.ymax + 1e-9; y += o.pasY) c += `<line x1="${f1(X(0))}" y1="${f1(Y(y))}" x2="${f1(X(o.tmax))}" y2="${f1(Y(y))}" stroke="${COUL.grille}" stroke-dasharray="3 3"/>` + (Math.abs(y) > 1e-9 ? txt(X(0) - 5, Y(y) + 4, fmt(+y.toFixed(6)), { t: 10, a: 'end' }) : '');
-    c += fl(X(0), Y(Math.max(o.ymin, 0)), o.W - 8, Y(Math.max(o.ymin, 0)), ENCRE, { ep: 1.3, lt: 7 }) + fl(X(0), Y(o.ymin), X(0), 6, ENCRE, { ep: 1.3, lt: 7 });
-    c += txt(o.W - 8, Y(Math.max(o.ymin, 0)) - 6, o.nomX, { g: 700, c: ENCRE, t: 11, a: 'end' }) + txt(X(0) + 6, 13, o.nomY, { g: 700, c: ENCRE, t: 11 });
+    c += fl(X(0), Y(Math.max(o.ymin, 0)), o.W - 8, Y(Math.max(o.ymin, 0)), ENCRE, { ep: 1.3, lt: 7 }) + fl(X(0), Y(o.ymin), X(0), 6, ENCRE, { ep: 1.3, lt: 7 });
+    c += txt(o.W - 8, Y(Math.max(o.ymin, 0)) - 6, o.nomX, { g: 700, c: ENCRE, t: 11, a: 'end' }) + txt(X(0) + 6, 13, o.nomY, { g: 700, c: ENCRE, t: 11 });
     o.series.forEach(s => {
-      let p = '';
-      for (let k = 0; k <= 80; k++) { const t = o.tmax * k / 80, y = s.f(t); if (y < o.ymin - 1e-9 || y > o.ymax + 1e-9) continue; p += `${p ? 'L' : 'M'}${f1(X(t))},${f1(Y(y))}`; }
-      c += `<path d="${p}" fill="none" stroke="${s.coul || COUL.traj}" stroke-width="2.4"/>`;
-      if (s.nom) { const t = s.tNom == null ? o.tmax * .72 : s.tNom; c += txt(X(t) + 4, Y(s.f(t)) - 7, s.nom, { g: 800, c: s.coul || COUL.traj, t: 11 }); }
+      let p = '';
+      for (let k = 0; k <= 80; k++) { const t = o.tmax * k / 80, y = s.f(t); if (y < o.ymin - 1e-9 || y > o.ymax + 1e-9) continue; p += `${p ? 'L' : 'M'}${f1(X(t))},${f1(Y(y))}`; }
+      c += `<path d="${p}" fill="none" stroke="${s.coul || COUL.traj}" stroke-width="2.4"/>`;
+      if (s.nom) { const t = s.tNom == null ? o.tmax * .72 : s.tNom; c += txt(X(t) + 4, Y(s.f(t)) - 7, s.nom, { g: 800, c: s.coul || COUL.traj, t: 11 }); }
     });
-    (o.points || []).forEach(([t, y, n]) => { c += `<circle cx="${f1(X(t))}" cy="${f1(Y(y))}" r="3.5" fill="${ENCRE}"/>` + (n ? txt(X(t) + 6, Y(y) - 6, n, { g: 700, c: ENCRE, t: 11 }) : ''); });
+    (o.points || []).forEach(([t, y, n]) => { c += `<circle cx="${f1(X(t))}" cy="${f1(Y(y))}" r="3.5" fill="${ENCRE}"/>` + (n ? txt(X(t) + 6, Y(y) - 6, n, { g: 700, c: ENCRE, t: 11 }) : ''); });
     return svg(o.W, o.H, c, o.aria || 'Graphique en fonction du temps', 'cu-fig-courbe');
   }
 
   /* ============================================================
      ATELIER « PRIMITIVE ET CONDITION INITIALE » (partie 'perso')
-     o = { q, A, forme ('lin' : A t + C ; 'quad' : ½ A t² + C), C0 (condition initiale),
+     o = { q, A, forme ('lin' : A t + C ; 'quad' : ½ A t² + C), C0 (condition initiale),
            nom ('v'), unite (HTML), ymin, ymax, tmax, solution }
      La courbe de la primitive (forme donnée par la dérivée) se glisse
      verticalement (doigt, souris, boutons ▲ ▼, flèches du clavier) jusqu'à
      passer par le point de la condition initiale ; « Valider » vérifie C.
      ============================================================ */
   function partieConstante(o) {
-    o = Object.assign({ forme: 'lin', nom: 'v', tmax: 4, ymin: -6, ymax: 12 }, o);
-    const f = (t, C) => (o.forme === 'lin' ? o.A * t + C : o.A * t * t / 2 + C);
+    o = Object.assign({ forme: 'lin', nom: 'v', tmax: 4, ymin: -6, ymax: 12 }, o);
+    const f = (t, C) => (o.forme === 'lin' ? o.A * t + C : o.A * t * t / 2 + C);
     return { type: 'perso', q: o.q, solution: o.solution, monter(zone, api) {
-      let C = o.depart == null ? 0 : o.depart, fini = false;
-      const d = el('div', 'cu-cst');
-      d.innerHTML = `<div class="cu-cst-corps"><svg class="cu-cst-svg" tabindex="0" role="img" aria-label="Graphique de ${o.nom}(t) : glisse la courbe vers le haut ou vers le bas"></svg>
+      let C = o.depart == null ? 0 : o.depart, fini = false;
+      const d = el('div', 'cu-cst');
+      d.innerHTML = `<div class="cu-cst-corps"><svg class="cu-cst-svg" tabindex="0" role="img" aria-label="Graphique de ${o.nom}(t) : glisse la courbe vers le haut ou vers le bas"></svg>
         <div class="cu-cst-pad" role="group" aria-label="Déplacer la courbe"><button type="button" data-d="1" aria-label="Monter la courbe d'une unité">▲</button><button type="button" data-d="-1" aria-label="Descendre la courbe d'une unité">▼</button></div></div>
         <p class="cu-cst-val" aria-live="polite"></p>`;
       zone.appendChild(d);
@@ -781,13 +895,13 @@
         for (let t = 0; t <= o.tmax; t++) c += `<line x1="${f1(X(t))}" y1="${Y(o.ymin)}" x2="${f1(X(t))}" y2="${Y(o.ymax)}" stroke="${COUL.grille}"/>` + (t ? txt(X(t), Y(0) + 13, fmt(t), { t: 10, a: 'middle' }) : '');
         c += fl(X(0), Y(0), W - 4, Y(0), ENCRE, { ep: 1.3, lt: 7 }) + fl(X(0), Y(o.ymin), X(0), 4, ENCRE, { ep: 1.3, lt: 7 }) + txt(W - 6, Y(0) - 5, 't', { g: 800, c: ENCRE, t: 12, a: 'end' }) + txt(X(0) + 5, 12, o.nom, { g: 800, c: ENCRE, t: 12 });
         // condition initiale
-        c += `<circle cx="${X(0)}" cy="${f1(Y(o.C0))}" r="7" fill="none" stroke="${COUL.v}" stroke-width="2"/>` + txt(X(0) + 10, Y(o.C0) + (o.C0 >= o.ymax - 2 ? 14 : -8), `${o.nom}(0) = ${fmt(o.C0)}`, { g: 800, c: COUL.v, t: 11 });
+        c += `<circle cx="${X(0)}" cy="${f1(Y(o.C0))}" r="7" fill="none" stroke="${COUL.v}" stroke-width="2"/>` + txt(X(0) + 10, Y(o.C0) + (o.C0 >= o.ymax - 2 ? 14 : -8), `${o.nom}(0) = ${fmt(o.C0)}`, { g: 800, c: COUL.v, t: 11 });
         let p = '';
         for (let k = 0; k <= 60; k++) { const t = o.tmax * k / 60, y = f(t, C); if (y < o.ymin || y > o.ymax) { if (p) break; continue; } p += `${p ? 'L' : 'M'}${f1(X(t))},${f1(Y(y))}`; }
         c += `<path d="${p}" fill="none" stroke="${fini ? '#16a34a' : COUL.traj}" stroke-width="3"/>`;
         s.innerHTML = c;
         const k = o.forme === 'lin' ? o.A : o.A / 2, ex = `${k === 1 ? '' : fmt(k)}t${o.forme === 'lin' ? '' : '<sup>2</sup>'}`;
-        d.querySelector('.cu-cst-val').innerHTML = `${o.nom}(t) = ${ex} ${C < 0 ? '−' : '+'} <b>${fmt(Math.abs(C))}</b> &nbsp;·&nbsp; ${o.nom}(0) = ${fmt(C)}`;
+        d.querySelector('.cu-cst-val').innerHTML = `${o.nom}(t) = ${ex} ${C < 0 ? '−' : '+'} <b>${fmt(Math.abs(C))}</b> &nbsp;·&nbsp; ${o.nom}(0) = ${fmt(C)}`;
       }
       function poser(c) { if (fini || api.fini()) return; C = Math.max(o.ymin, Math.min(o.ymax, c)); api.effacer(); dessiner(); }
       d.querySelectorAll('[data-d]').forEach(bt => { bt.onclick = () => poser(C + Number(bt.dataset.d)); });
@@ -802,7 +916,7 @@
       bVal.onclick = () => {
         if (api.fini()) return;
         if (C === o.C0) { fini = true; dessiner(); bVal.fermer(); api.reussi(); return; }
-        api.erreur(`À t = 0, ta courbe donne ${o.nom}(0) = ${fmt(C)} : elle doit passer par le point de la condition initiale, ${o.nom}(0) = ${fmt(o.C0)}. Fais-la glisser (ou utilise ▲ ▼).`);
+        api.erreur(`À t = 0, ta courbe donne ${o.nom}(0) = ${fmt(C)} : elle doit passer par le point de la condition initiale, ${o.nom}(0) = ${fmt(o.C0)}. Fais-la glisser (ou utilise ▲ ▼).`);
       };
       dessiner();
       return { montrer() { C = o.C0; fini = true; dessiner(); bVal.fermer(); } };
@@ -825,7 +939,7 @@
         { nom: 'Vitesse initiale quelconque', slug: 'quelconque', cours: 'module_3c_cours', noms: { cours: 'Cours : vitesse initiale quelconque' } },
         { nom: 'Exploiter les équations', slug: 'exploiter', cours: 'module_3d_cours', noms: { cours: 'Cours : exploiter les équations' } },
         { nom: 'Chute libre', simulation: 'module_3_simulation', questions: 'module_3_questions', noms: { simulation: 'Simulateur : tir dans le champ de pesanteur' } }] },
-    { n: 4, titre: 'Particule chargée dans un champ électrique uniforme', desc: 'Condensateur plan, E = U / L, force q<span class="vec-nom">E</span>, poids négligeable, équations du mouvement, déviation', fiche: 'fiche_4',
+    { n: 4, titre: 'Particule chargée dans un champ électrique uniforme', desc: 'Condensateur plan, E = U / L, force q<span class="vec-nom">E</span>, poids négligeable, équations du mouvement, déviation', fiche: 'fiche_4',
       sousModules: true,
       parties: [
         { nom: 'Champ électrique et condensateur plan', slug: 'condensateur', cours: 'module_4a_cours', noms: { cours: 'Cours : champ électrique et condensateur plan' } },
@@ -846,9 +960,9 @@
   const accueil = zone => window.SOM.accueil(zone);
 
   window.CU = Object.assign(window.CU || {}, {
-    MOINS, fmt, cs, sci, lire, proche, fr, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, boutonValider, CALC,
+    MOINS, fmt, poly, cs, sci, don, arr, relArr, lire, proche, fr, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap,
-    V, NUL, col, sys, rac, newton, integ, ci, figCI, etapeM, trad, aide6, MS, MS2, VM, E_CH, M_P, M_E,
+    V, NUL, col, sys, rac, demo, newton, integ, ci, figCI, lienEnergie, etapeM, trad, aide6, MS, MS2, VM, E_CH, M_P, M_E,
     ENCRE, ENCRE2, ENCRE3, COUL, fl, nom, txt, svg, figTir, condo, courbes, partieConstante,
     PLAN, menu, accueil,
   });

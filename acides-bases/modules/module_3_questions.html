@@ -34,8 +34,8 @@ function qNature() {
   const v = hasard([1.5, 2.8, 4.2, 5.5, 6.6, 7, 7.4, 8.9, 10.2, 12.5]);
   return { theme: 'Échelle de pH', enonce: `<p>Une solution a un pH de ${fmt(v)} (à 25 °C).</p>`,
     parties: [{ type: 'choix', q: 'Cette solution est :', melanger: false, options: [o('acide', 'acide'), o('neutre', 'neutre'), o('basique', 'basique')], bonne: nature(v),
-      indice: 'pH &lt; 7 : acide ; pH = 7 : neutre ; pH &gt; 7 : basique.',
-      solution: `<p>pH = ${fmt(v)} : solution <b>${nature(v)}</b>.</p>` }] };
+      indice: 'pH &lt; 7 : acide ; pH = 7 : neutre ; pH &gt; 7 : basique.',
+      solution: `<p>pH = ${fmt(v)} : solution <b>${nature(v)}</b>.</p>` }] };
 }
 // appareil de mesure
 function qMesure() {
@@ -47,16 +47,16 @@ function qMesure() {
 // pH à partir de [H3O+]
 function qPH() {
   const c = concentration();
-  return { theme: 'Calculer un pH', enonce: `<p>Dans une solution, ${CH} = ${sci(c, 2)} ${UNITE.c}.</p>`,
-    parties: [{ type: 'nombre', q: 'Calcule le pH de cette solution (une décimale).', label: 'pH =', valeur: pHde(c), tol: .051, dec: 1,
-      diag: v => diagPH(v, c), solution: `<p class="ph-calc">pH = −log(${CH}) = −log(${sci(c, 2)}) ≈ <span class="c">${fmt(pHde(c), 1)}</span></p>` }] };
+  return { theme: 'Calculer un pH', enonce: `<p>Dans une solution, ${CH} = ${sci(c, 2)} ${UNITE.c}.</p>`,
+    parties: [{ type: 'nombre', calc: true, q: 'Calcule le pH de cette solution (une décimale).', label: 'pH =', valeur: pHde(c), tol: .051, dec: 1,
+      diag: v => diagPH(v, c), solution: `<p class="ph-calc">pH = −log(${CH}) = −log(${sci(c, 2)}) ≈ <span class="c">${fmt(pHde(c), 1)}</span></p>` }] };
 }
 // [H3O+] à partir du pH
 function qH() {
   const ph = hasard([1.6, 2.3, 3.5, 4.7, 5.2, 6.4, 7.8, 8.5, 9.3, 10.6, 11.2, 12.9]);
   return { theme: 'Calculer ' + CH, enonce: `<p>Une solution a un pH de ${fmt(ph)}.</p>`,
-    parties: [{ type: 'sci', q: `Calcule ${CH} (deux chiffres significatifs).`, label: `${CH} =`, unite: UNITE.c, valeur: Hde(ph), cs: 2,
-      diag: v => diagH(v, ph), solution: `<p class="ph-calc">${CH} = 10<sup>−pH</sup> = 10<sup>−${fmt(ph)}</sup> ≈ <span class="c">${sci(Hde(ph), 2)} ${UNITE.c}</span></p>` }] };
+    parties: [{ type: 'sci', calc: true, q: `Calcule ${CH} (deux chiffres significatifs).`, label: `${CH} =`, unite: UNITE.c, valeur: Hde(ph), cs: 2,
+      diag: v => diagH(v, ph), solution: `<p class="ph-calc">${CH} = 10<sup>−pH</sup> = 10<sup>−${fmt(ph)}</sup> ≈ <span class="c">${sci(Hde(ph), 2)} ${UNITE.c}</span></p>` }] };
 }
 // sens d'évolution
 const CAS = [
@@ -78,10 +78,10 @@ function qSens() {
 function qPlusAcide() {
   const [a, b] = melanger([2.1, 3.3, 4.6, 5.8, 8.2, 9.7, 11.4]).slice(0, 2), plus = hasard([true, false]);
   const bonne = plus ? (a < b ? 'A' : 'B') : (a > b ? 'A' : 'B');
-  return { theme: 'Comparer deux solutions', enonce: `<p>Solution A : pH = ${fmt(a)} ; solution B : pH = ${fmt(b)}.</p>`,
+  return { theme: 'Comparer deux solutions', enonce: `<p>Solution A : pH = ${fmt(a)} ; solution B : pH = ${fmt(b)}.</p>`,
     parties: [{ type: 'choix', q: `Quelle solution contient le ${plus ? 'plus' : 'moins'} d'ions ${H3O} ?`, melanger: false, options: [o('A', 'la solution A'), o('B', 'la solution B')], bonne,
       indice: plus ? 'Attention : plus il y a d\'ions H<sub>3</sub>O<sup>+</sup>, plus la solution est acide et plus son pH est <b>petit</b>.' : 'Moins il y a d\'ions H<sub>3</sub>O<sup>+</sup>, plus le pH est <b>grand</b>.',
-      solution: `<p>${CH} et pH varient en sens inverse : la solution ${bonne} (pH = ${fmt(bonne === 'A' ? a : b)}) contient le ${plus ? 'plus' : 'moins'} d'ions ${H3O}.</p>` }] };
+      solution: `<p>${CH} et pH varient en sens inverse : la solution ${bonne} (pH = ${fmt(bonne === 'A' ? a : b)}) contient le ${plus ? 'plus' : 'moins'} d'ions ${H3O}.</p>` }] };
 }
 // échelle de survie (ex. 9 p. 201) : lire un pH, puis calculer [H3O+]
 function qSurvie() {
@@ -89,11 +89,11 @@ function qSurvie() {
   const qui = b.qui;
   return { theme: 'Échelle de survie', consigne: '<p>Le graphique indique jusqu\'à quel pH des espèces aquatiques survivent.</p>', figure: z => { z.innerHTML = figSurvie(); },
     parties: [
-      { type: 'nombre', q: `À quel pH ${qui} disparaissent-ils ?`, label: 'pH =', valeur: b.fin, tol: .051, dec: 1,
-        indice: 'Lis la fin de la barre sur l\'axe du haut (attention, il va de 7,5 à gauche vers 3,5 à droite ; une graduation = 0,1).',
-        solution: `<p>La barre s'arrête à pH = <b>${fmt(b.fin, 1)}</b>.</p>` },
-      { type: 'sci', q: `Calcule la concentration en ions ${H3O} correspondante (deux chiffres significatifs).`, label: `${CH} =`, unite: UNITE.c, valeur: Hde(b.fin), cs: 2,
-        diag: v => diagH(v, b.fin), solution: `<p class="ph-calc">${CH} = 10<sup>−${fmt(b.fin, 1)}</sup> ≈ <span class="c">${sci(Hde(b.fin), 2)} ${UNITE.c}</span></p>` },
+      { type: 'nombre', q: `À quel pH ${qui} disparaissent-${b.f ? 'elles' : 'ils'} ?`, label: 'pH =', valeur: b.fin, tol: .051, dec: 1,
+        indice: 'Lis la fin de la barre sur l\'axe du haut (attention, il va de 7,5 à gauche vers 3,5 à droite ; une graduation = 0,1).',
+        solution: `<p>La barre s'arrête à pH = <b>${fmt(b.fin, 1)}</b>.</p>` },
+      { type: 'sci', calc: true, q: `Calcule la concentration en ions ${H3O} correspondante (deux chiffres significatifs).`, label: `${CH} =`, unite: UNITE.c, valeur: Hde(b.fin), cs: 2,
+        diag: v => diagH(v, b.fin), solution: `<p class="ph-calc">${CH} = 10<sup>−${fmt(b.fin, 1)}</sup> ≈ <span class="c">${sci(Hde(b.fin), 2)} ${UNITE.c}</span></p>` },
     ] };
 }
 // vrai ou faux

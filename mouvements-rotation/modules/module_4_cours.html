@@ -67,12 +67,12 @@ function etape1(c_) {
       <div class="cle"><p><b class="cle-titre">Définition.</b> La <b>caractéristique</b> d'un moteur est la courbe du <b>couple utile</b> ${Tu} (moment du couple fourni par le moteur, en N·m) en fonction de sa <b>fréquence de rotation</b> n (en tr/s ou en tr/min).</p></div>
       <div class="rot-carac">${grapheFig(def)}
         <ul class="er-liste rot-legende">
-          <li><b>A</b> : le <b>couple au démarrage</b> (n = 0) ;</li>
+          <li><b>A</b> : le <b>couple au démarrage</b> (n = 0) ;</li>
           <li><b>B</b> : le <b>couple maximal</b> : le plus grand couple que le moteur peut fournir (sommet de la courbe). Si la charge demande davantage, le moteur ne peut pas l'entraîner : il ralentit jusqu'à s'arrêter ;</li>
           <li><b>C</b> : la <b>fréquence nominale</b> : la fréquence de rotation pour laquelle le moteur est conçu, celle de son fonctionnement normal et durable, sans échauffement excessif ;</li>
-          <li><b>D</b> : la <b>fréquence de rotation à vide</b> (${Tu} = 0 : le moteur ne fournit plus de couple) : le moteur tourne « dans le vide », sans être relié à quoi que ce soit ;</li>
+          <li><b>D</b> : la <b>fréquence de rotation à vide</b> (${Tu} = 0 : le moteur ne fournit plus de couple) : le moteur tourne « dans le vide », sans être relié à quoi que ce soit ;</li>
           <li><b>E</b> : la <b>zone utile</b>, entre la fréquence nominale et la fréquence à vide : c'est la zone où l'on fait travailler le moteur. Il y fournit au plus son couple nominal, sans surcharge, et son fonctionnement est stable : si la charge le freine un peu plus, il ralentit un peu et fournit davantage de couple.</li></ul></div>
-      <div class="cle"><p>Le couple maximal et la fréquence nominale sont <b>écrits sur le moteur</b> (plaque signalétique). La zone utile est la <b>meilleure zone de fonctionnement</b> du moteur.</p></div>
+      <div class="cle"><p>Sur la <b>plaque signalétique</b> du moteur, on lit sa <b>puissance utile nominale</b> et sa <b>fréquence de rotation nominale</b>. Le couple maximal, lui, se lit sur la caractéristique. La zone utile est la <b>meilleure zone de fonctionnement</b> du moteur.</p></div>
     </div>`);
   const def2 = { x: axeN(1400), y: { max: 25, pas: 5, sous: 1, nom: NOM_TU }, courbes: [moteur(M2, 1200)],
     reperes: [{ x: 1200, y: 0, lettre: 'A', dx: 16, dy: -16 }, { x: 800, y: 20, lettre: 'B' }, { x: 0, y: 9, lettre: 'C', dx: 18, dy: -16 }, { x: 1100, y: 8, lettre: 'D', dx: 18, dy: -6 }],
@@ -82,8 +82,8 @@ function etape1(c_) {
       parties: [versCours(partieEtiquettes(def2, {
         q: 'Place le nom de chaque grandeur repérée par une lettre (glisse les étiquettes, ou touche une étiquette puis une case).',
         noms: { A: 'fréquence de rotation à vide', B: 'couple maximal', C: 'couple au démarrage', D: 'fréquence nominale', E: 'zone utile' },
-        indices: { A: 'À vide, le moteur ne fournit plus de couple : T<sub>u</sub> = 0.', B: 'Le couple maximal est le sommet de la courbe.', C: 'Au démarrage, n = 0 : le point est sur l\'axe vertical.', D: 'La fréquence nominale est sur la partie qui descend, au début de la zone utile.', E: 'La zone utile est un intervalle, entre la fréquence nominale et la fréquence à vide.' },
-        solution: '<p>A : fréquence à vide (T<sub>u</sub> = 0) ; B : couple maximal (sommet) ; C : couple au démarrage (n = 0) ; D : fréquence nominale ; E : zone utile, entre D et A.</p>' }))] },
+        indices: { A: 'À vide, le moteur ne fournit plus de couple : T<sub>u</sub> = 0.', B: 'Le couple maximal est le sommet de la courbe.', C: 'Au démarrage, n = 0 : le point est sur l\'axe vertical.', D: 'La fréquence nominale est sur la partie qui descend, au début de la zone utile.', E: 'La zone utile est un intervalle, entre la fréquence nominale et la fréquence à vide.' },
+        solution: '<p>A : fréquence à vide (T<sub>u</sub> = 0) ; B : couple maximal (sommet) ; C : couple au démarrage (n = 0) ; D : fréquence nominale ; E : zone utile, entre D et A.</p>' }))] },
   ]);
   return carte;
 }
@@ -99,19 +99,19 @@ function etape2(c_) {
       <div class="ph-lien-app"><p>Revois la lecture graphique.</p><a class="btn-small" href="../../lecture-graphique/index.html" target="_blank" rel="noopener">Lecture graphique →</a></div>
     </div>
     ${exemple(`<p>Caractéristique du moteur de l'étape 1 :</p>${grapheFig(def)}
-      <ul class="er-liste"><li>couple maximal : ${Tu} = ${c('24 N·m')}, atteint pour n = ${c('700 tr/min')} ;</li>
-        <li>fréquence de rotation à vide (${Tu} = 0) : n = ${c('1 000 tr/min')} ;</li><li>couple au démarrage (n = 0) : ${Tu} = ${c('12 N·m')}.</li></ul>`)}`);
+      <ul class="er-liste"><li>couple maximal : ${Tu} = ${c('24 N·m')}, atteint pour n = ${c('700 tr/min')} ;</li>
+        <li>fréquence de rotation à vide (${Tu} = 0) : n = ${c('1 000 tr/min')} ;</li><li>couple au démarrage (n = 0) : ${Tu} = ${c('12 N·m')}.</li></ul>`)}`);
   const def3 = { x: axeN(1000), y: { max: 20, pas: 5, sous: 1, nom: NOM_TU }, courbes: [moteur(M3, 900)], aria: 'Caractéristique d\'un moteur : 10 N·m au démarrage, sommet vers 18 N·m, couple nul vers 900 tr/min' };
   c_.aToi(carte, [
     { titre: 'Un petit moteur', enonce: `<p>Lis les valeurs sur la caractéristique de ce moteur.</p>${grapheFig(def3)}`,
       parties: [
-        { type: 'nombre', q: 'Quel est son couple maximal ?', label: `${Tu} max =`, valeur: 18, unite: 'N·m', signe: false, tol: .6,
+        { type: 'nombre', q: 'Quel est son couple maximal ?', label: `${Tu} max =`, valeur: 18, unite: 'N·m', signe: false, tol: .6,
           diag: v => (proche(v, 600, .1) ? 'C\'est une fréquence : le couple se lit sur l\'axe <b>vertical</b>.' : proche(v, 10, .05) ? 'C\'est le couple au démarrage : le couple maximal est le <b>sommet</b> de la courbe.' : 'Lis l\'ordonnée du sommet de la courbe.'),
           solution: '<p>Le sommet de la courbe est à 18 N·m.</p>' },
-        { type: 'nombre', q: 'À quelle fréquence de rotation est-il atteint ?', label: 'n =', valeur: 600, unite: 'tr/min', signe: false, tol: 30,
-          diag: v => (proche(v, 900, .05) ? 'C\'est la fréquence à vide : lis l\'abscisse du <b>sommet</b>.' : 'Descends du sommet en pointillés jusqu\'à l\'axe horizontal.'), solution: '<p>Le sommet est à n = 600 tr/min.</p>' },
-        { type: 'nombre', q: 'Quelle est sa fréquence de rotation à vide ?', label: 'n =', valeur: 900, unite: 'tr/min', signe: false, tol: 25,
-          diag: v => (proche(v, 600, .05) ? 'À vide, le couple est <b>nul</b> : c\'est le point où la courbe coupe l\'axe horizontal.' : 'À vide, T<sub>u</sub> = 0 : lis où la courbe coupe l\'axe horizontal.'), solution: '<p>La courbe coupe l\'axe des abscisses à n = 900 tr/min.</p>' },
+        { type: 'nombre', q: 'À quelle fréquence de rotation est-il atteint ?', label: 'n =', valeur: 600, unite: 'tr/min', signe: false, tol: 30,
+          diag: v => (proche(v, 900, .05) ? 'C\'est la fréquence à vide : lis l\'abscisse du <b>sommet</b>.' : 'Descends du sommet en pointillés jusqu\'à l\'axe horizontal.'), solution: '<p>Le sommet est à n = 600 tr/min.</p>' },
+        { type: 'nombre', q: 'Quelle est sa fréquence de rotation à vide ?', label: 'n =', valeur: 900, unite: 'tr/min', signe: false, tol: 25,
+          diag: v => (proche(v, 600, .05) ? 'À vide, le couple est <b>nul</b> : c\'est le point où la courbe coupe l\'axe horizontal.' : 'À vide, T<sub>u</sub> = 0 : lis où la courbe coupe l\'axe horizontal.'), solution: '<p>La courbe coupe l\'axe des abscisses à n = 900 tr/min.</p>' },
       ] },
   ]);
   return carte;
@@ -122,16 +122,16 @@ function etape3(c_) {
   const carte = c_.carte('3. Le point de fonctionnement');
   const def = { x: axeN(1200), y: { max: 30, pas: 5, sous: 1, nom: NOM_T },
     courbes: [moteur(M1, 1000, { x: 520, y: 23.5, texte: 'moteur', ancre: 'end' }), { f: C1, de: 0, a: 1150, cls: 'charge', etiq: { x: 1150, y: 17.5, texte: 'charge', ancre: 'end' } }],
-    lectures: [{ x: 900, y: 10, tx: '900', ty: '10' }],
-    aria: 'Caractéristiques du moteur et de la charge superposées : elles se coupent au point de fonctionnement, n = 900 tr/min et T = 10 N·m' };
+    lectures: [{ x: 900, y: 10, tx: '900', ty: '10', xty: 500 }],
+    aria: 'Caractéristiques du moteur et de la charge superposées : elles se coupent au point de fonctionnement, n = 900 tr/min et T = 10 N·m' };
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Le moteur entraîne une <b>charge</b> (pompe, ventilateur, treuil, scooter…). La charge oppose un <b>couple résistant</b> ${Tr}, qui dépend lui aussi de n : c'est la caractéristique de la charge.</p>
       <div class="cle"><p><b class="cle-titre">Point de fonctionnement.</b> C'est l'<b>intersection</b> de la caractéristique du moteur et de celle de la charge, tracées sur le même graphique. En ce point :</p>
-        <p class="crs-formule">${Tu} = ${Tr}</p>
+        <p class="crs-formule">${Tu} = ${Tr}</p>
         <p>Il donne la <b>vitesse de rotation</b> et le <b>couple</b> du moteur avec cette charge.</p></div>
     </div>
     ${exemple(`<p>Le moteur de l'étape 1 entraîne une charge (courbe en tirets).</p>${grapheFig(def)}
-      <p>Les courbes se coupent pour n = ${c('900 tr/min')} et ${Tu} = ${Tr} = ${c('10 N·m')}.</p>`)}`);
+      <p>Les courbes se coupent pour n = ${c('900 tr/min')} et ${Tu} = ${Tr} = ${c('10 N·m')}.</p>`)}`);
   const def3 = { x: axeN(1000), y: { max: 20, pas: 5, sous: 1, nom: NOM_T },
     courbes: [moteur(M3, 900, { x: 560, y: 18.5, texte: 'moteur', ancre: 'end' }), { f: C3, de: 0, a: 1000, cls: 'charge', etiq: { x: 990, y: 12.2, texte: 'charge', ancre: 'end' } }],
     aria: 'Caractéristiques d\'un moteur et de sa charge superposées' };
@@ -140,13 +140,13 @@ function etape3(c_) {
       parties: [
         partiePoint(def3, { cible: [800, 8], tol: [25, .7], depart: [300, 15], moteur: M3, charge: C3,
           solution: '<p>Le point de fonctionnement est l\'intersection des deux courbes.</p>' }),
-        { type: 'nombre', q: 'Lis la fréquence de rotation du moteur avec cette pompe.', label: 'n =', valeur: 800, unite: 'tr/min', signe: false, tol: 30,
-          diag: v => (proche(v, 8, .2) ? 'C\'est le couple : la fréquence se lit sur l\'axe <b>horizontal</b>.' : 'Suis les pointillés jusqu\'à l\'axe horizontal.'), solution: '<p>n = 800 tr/min.</p>' },
-        { type: 'nombre', q: 'Lis le couple du moteur.', label: `${Tu} =`, valeur: 8, unite: 'N·m', signe: false, tol: .6,
-          diag: v => (proche(v, 800, .1) ? 'C\'est la fréquence : le couple se lit sur l\'axe <b>vertical</b>.' : 'Suis les pointillés jusqu\'à l\'axe vertical.'), solution: '<p>T<sub>u</sub> = 8 N·m.</p>' },
-        { type: 'choix', q: 'Que vaut le couple résistant de la pompe au point de fonctionnement ?', options: [o('ok', `${Tr} = 8 N·m`), o('zero', `${Tr} = 0`), o('max', `${Tr} = 18 N·m`)], bonne: 'ok', melanger: false,
+        { type: 'nombre', q: 'Lis la fréquence de rotation du moteur avec cette pompe.', label: 'n =', valeur: 800, unite: 'tr/min', signe: false, tol: 30,
+          diag: v => (proche(v, 8, .2) ? 'C\'est le couple : la fréquence se lit sur l\'axe <b>horizontal</b>.' : 'Suis les pointillés jusqu\'à l\'axe horizontal.'), solution: '<p>n = 800 tr/min.</p>' },
+        { type: 'nombre', q: 'Lis le couple du moteur.', label: `${Tu} =`, valeur: 8, unite: 'N·m', signe: false, tol: .6,
+          diag: v => (proche(v, 800, .1) ? 'C\'est la fréquence : le couple se lit sur l\'axe <b>vertical</b>.' : 'Suis les pointillés jusqu\'à l\'axe vertical.'), solution: '<p>T<sub>u</sub> = 8 N·m.</p>' },
+        { type: 'choix', q: 'Que vaut le couple résistant de la pompe au point de fonctionnement ?', options: [o('ok', `${Tr} = 8 N·m`), o('zero', `${Tr} = 0`), o('max', `${Tr} = 18 N·m`)], bonne: 'ok',
           indices: { zero: 'La pompe freine le moteur : son couple résistant n\'est pas nul.', max: '18 N·m, c\'est le couple maximal du moteur.' },
-          solution: `<p>Au point de fonctionnement, ${Tu} = ${Tr} : le couple résistant vaut aussi 8 N·m.</p>` },
+          solution: `<p>Au point de fonctionnement, ${Tu} = ${Tr} : le couple résistant vaut aussi 8 N·m.</p>` },
       ] },
   ]);
   return carte;
@@ -156,8 +156,8 @@ function etape3(c_) {
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Caractéristique d'un moteur : courbe du couple utile ${Tu} (N·m) en fonction de la fréquence de rotation n (tr/s ou tr/min).</p></div>
-    <div class="cle"><p>On y lit : le couple au démarrage (n = 0), le couple maximal (sommet), la fréquence nominale, la fréquence à vide (${Tu} = 0), et la <b>zone utile</b> entre fréquence nominale et fréquence à vide.</p></div>
-    <div class="cle"><p>Point de fonctionnement : intersection des caractéristiques du moteur et de la charge ; ${Tu} = ${Tr}. Il donne la vitesse de rotation et le couple du moteur avec sa charge.</p></div>
+    <div class="cle"><p>On y lit : le couple au démarrage (n = 0), le couple maximal (sommet), la fréquence nominale, la fréquence à vide (${Tu} = 0), et la <b>zone utile</b> entre fréquence nominale et fréquence à vide.</p></div>
+    <div class="cle"><p>Point de fonctionnement : intersection des caractéristiques du moteur et de la charge ; ${Tu} = ${Tr}. Il donne la vitesse de rotation et le couple du moteur avec sa charge.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions sur les caractéristiques →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_5.html">Module 5 : exercices</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html">Fiche récapitulative</a></div>`);

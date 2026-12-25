@@ -26,7 +26,6 @@
 const { fr, demo, F, NB, equation, graphe, modele, INDIC, tangentesConstr, COUL, fmt } = TI;
 const P = TI.pentes;
 const MB = modele('ammoniaque-HCl'), K = tangentesConstr(MB.pH, 10), MN = modele('nitrique-soude-s'), PN = TI.points(MN.sigma, 0, 20, 1);
-const lignes = Object.values(INDIC).map(i => `<tr><td>${i.nom}</td><td><span class="ti-indic" style="background:${i.cA}"></span> ${i.acide}</td><td>${i.zone}</td><td><span class="ti-indic" style="background:${i.cB}"></span> ${i.base}</td></tr>`).join('');
 document.getElementById('fiche').innerHTML = `
   <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Repérer l'équivalence</h2></div>
 
@@ -35,7 +34,7 @@ document.getElementById('fiche').innerHTML = `
     <div class="cle"><p><b>Espèce colorée</b>${NB}: permanganate (violet) titrant l'eau oxygénée${NB}: solution incolore avant l'équivalence, teinte rose qui persiste à l'équivalence.</p>
       <p><b>Indicateur de fin de réaction</b>${NB}: empois d'amidon, bleu foncé tant qu'il reste du diiode${NB}; le bleu disparaît à l'équivalence.</p>
       <p><b>Indicateur coloré</b> (acide-base)${NB}: sa zone de virage doit être dans le saut de pH.</p></div>
-    <div class="som-defile"><table class="som-tab"><thead><tr><th>Indicateur</th><th>Forme acide</th><th>Zone de virage</th><th>Forme basique</th></tr></thead><tbody>${lignes}</tbody></table></div>
+    ${TI.bandesIndicateurs()}
   </section>
 
   <section class="er-card" id="ph">

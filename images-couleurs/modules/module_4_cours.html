@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : l'infini et le plan focal — Images et couleurs</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="ic.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="ic.js"></script>
+<script src="../../lunette-astronomique/modules/construction.js"></script>
+<script src="../../lunette-astronomique/modules/figures.js"></script>
+<script src="../../lunette-astronomique/modules/algebrique.js"></script>
+<script src="construction-image.js"></script>
+<script src="relations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · COURS</span>
+    <h2 class="er-titre">L'infini et le plan focal sont conjugués</h2>
+    <p class="er-contexte">Deux points sont <b>conjugués</b> quand l'un est l'image de l'autre. Que se passe-t-il quand l'objet est très loin, puis quand il est exactement au foyer objet ?</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 4 : l'infini et le plan focal sont conjugués (rapide).
+   1. Objet très éloigné : image dans le plan focal image
+   2. Objet dans le plan focal objet : image à l'infini
+   À retenir : lien vers le module 2 de « Lunette astronomique » (préparer la terminale)
+   ============================================================ */
+const { exemple } = COURS;
+const { o, fr, demo, versCours, hasard, cs, proche } = LA, B = IC.B, cal = IC.cal;
+
+/* ---------- 1. Objet à l'infini ---------- */
+function etape1(c) {
+  const carte = c.carte('1. L\'objet est très loin : l\'image est dans le plan focal image');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>Un objet « à l'infini » est un objet <b>très éloigné</b> : la Lune, une étoile, un immeuble au loin. Les rayons issus d'un de ses points arrivent sur la lentille <b>parallèles entre eux</b>.</p>
+      <div class="cle"><p>Objet à l'infini → image dans le <b>plan focal image</b> : le plan perpendiculaire à l'axe optique qui passe par <b>F′</b>.</p></div>
+    </div>
+    ${exemple(`<p>Lentille de distance focale f′ = 10,0 cm. L'objet s'éloigne ; la relation de conjugaison donne :</p>
+      <div class="crs-defile"><table class="crs-tab"><thead><tr><th>${B.OA}</th><th>${B.OAp}</th></tr></thead><tbody>
+        <tr><td>−1,00 m</td><td>11,1 cm</td></tr><tr><td>−10,0 m</td><td>10,1 cm</td></tr><tr><td>−100 m</td><td>10,0 cm</td></tr></tbody></table></div>
+      <p>${fr('1', B.OA)} devient presque nul, donc <span style="white-space:nowrap">${fr('1', B.OAp)} ≈ ${fr('1', 'f′')}.</span></p>
+      <p>L'image se place à la distance f′ de la lentille.</p>
+      ${LA.figCas('axe', [0.5, 1])}`)}`);
+  const f = hasard([5, 8, 20, 25]);
+  c.aToi(carte, [
+    { titre: 'Photographier la Lune', enonce: `<p>L'objectif d'un appareil photo est une lentille de distance focale f′ = ${f} cm. On photographie la Lune.</p>`, parties: [
+      versCours({ type: 'choix', q: 'Les rayons issus d\'un point de la Lune arrivent sur l\'objectif :', bonne: 'p', options: [o('p', 'parallèles entre eux'), o('e', 'en s\'écartant nettement'), o('c', 'en se croisant')], indice: 'La Lune est très loin : c\'est un objet à l\'infini.', solution: '<p>La Lune est à l\'infini pour la lentille : les rayons sont parallèles.</p>' }),
+      versCours({ type: 'nombre', q: 'À quelle distance après la lentille faut-il placer le capteur ?', label: 'OA′ =', valeur: f, tol: 1e-6, unite: 'cm', signe: false, indice: 'L\'image d\'un objet à l\'infini est dans le plan focal image.', solution: `<p>L'image est dans le plan focal image, à la distance f′ = ${f} cm de la lentille.</p>` })] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Objet au foyer objet ---------- */
+function etape2(c) {
+  const carte = c.carte('2. L\'objet est au foyer objet : l\'image est à l\'infini');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <p>C'est le trajet inverse : on place l'objet dans le <b>plan focal objet</b>, le plan perpendiculaire à l'axe optique qui passe par <b>F</b>.</p>
+      <div class="cle"><p>Objet dans le plan focal objet → les rayons ressortent <b>parallèles entre eux</b> → image <b>à l'infini</b>.</p></div>
+    </div>
+    ${exemple(`<p>Une petite lampe est placée en F : ${B.OA} = −f′.</p>
+      ${LA.figCas('foyer')}
+      ${demo([`${fr('1', B.OAp)} = ${fr('1', 'f′')} + ${fr('1', B.OA)}`, `= ${fr('1', 'f′')} − ${fr('1', 'f′')}`, `= ${cal('0')}`, `> ${B.OAp} est infiniment grand : l'image est à l'infini.`])}`)}`);
+  const f = hasard([4, 6, 12, 15]);
+  c.aToi(carte, [
+    { titre: 'Un phare', enonce: `<p>Une lampe éclaire une lentille de distance focale f′ = ${f} cm. On veut un faisceau de rayons parallèles.</p>`, parties: [
+      versCours({ type: 'nombre', q: `Quelle valeur de ${B.OA} faut-il choisir ?`, label: `${B.OA} =`, valeur: -f, tol: 1e-6, unite: 'cm',
+        diag: v => (v === f ? 'La distance est bonne, pas le signe : la lampe est avant la lentille.' : 'Les rayons ressortent parallèles quand la source est au foyer objet F.'), solution: `<p>La lampe est au foyer objet F : ${B.OA} = −f′ = −${f} cm.</p>` })] },
+    { titre: 'Dans quel cas ?', parties: [
+      versCours({ type: 'choix', colonne: true, q: 'Des rayons arrivent parallèles entre eux sur la lentille. Ils se croisent ensuite :', bonne: 'fp', options: [o('fp', 'dans le plan focal image'), o('f', 'dans le plan focal objet'), o('o', 'au centre optique O'), o('i', 'jamais')], indice: 'Rayons parallèles : l\'objet est à l\'infini.', solution: '<p>Objet à l\'infini → image dans le plan focal image.</p>' }),
+      versCours({ type: 'choix', colonne: true, q: 'Un objet est dans le plan focal objet. Son image est :', bonne: 'i', options: [o('i', 'à l\'infini'), o('fp', 'dans le plan focal image'), o('o', 'sur la lentille')], indice: 'Regarde les rayons qui sortent dans l\'exemple.', solution: '<p>Les rayons ressortent parallèles : image à l\'infini.</p>' })] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p>Objet à l'infini (rayons parallèles) → image dans le <b>plan focal image</b> (F′).</p>
+      <p>Objet dans le <b>plan focal objet</b> (F) → image à l'infini (rayons parallèles).</p></div>
+    <h3 class="cours-titre">Pour préparer la terminale</h3>
+    <p>En terminale, tu étudieras la <b>lunette astronomique</b> : elle est faite de deux lentilles convergentes et repose entièrement sur ces deux idées.</p>
+    <ul class="er-liste"><li>Première lentille : l'astre est à l'infini, son image est dans le plan focal image.</li>
+      <li>Seconde lentille : cette image est dans son plan focal objet, elle en donne une image à l'infini, que l'œil regarde sans se fatiguer.</li></ul>
+    <p>Si tu sais construire ces images dès maintenant, tu auras fait le plus difficile du chapitre.</p>
+    <div class="ph-lien-app"><p>Entraîne-toi sur le module « L'infini et le plan focal sont conjugués » de l'application Lunette astronomique (nouvel onglet).</p>
+      <a class="btn-small" href="../../lunette-astronomique/modules/module_2_cours.html" target="_blank" rel="noopener">L'infini et le plan focal sont conjugués ↗</a></div>
+    <div class="er-actions"><a class="btn-secondary" style="text-decoration:none" href="fiche_4.html#infini">Fiche récapitulative</a>
+      <a class="btn-secondary" style="text-decoration:none" href="../index.html">Accueil de l'application</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+IC.menu('module_4_cours');
+</script>
+</body>
+</html>

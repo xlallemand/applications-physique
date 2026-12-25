@@ -294,7 +294,8 @@
         premier = false;
         if (mode) { ts.setAttribute('class', 'opt-' + mode); ts.setAttribute('baseline-shift', mode === 'sub' ? '-25%' : '40%'); ts.setAttribute('font-size', '72%'); }
         if (gras) ts.setAttribute('font-weight', '800');
-        ts.textContent = m.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+        // « = » entre deux espaces insécables, même quand l'indice coupe la ligne en morceaux
+        ts.textContent = m.replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/ ?= ?/g, '\u00a0=\u00a0');
         // après un indice, l'espace qui suit reprend la ligne de base
       });
     });
@@ -318,7 +319,7 @@
       svg, taille: T, largeur: W, hauteur: H, calques,
       calque: n => calques[n],
       vider(n) { const g = cal(n); while (g.firstChild) g.removeChild(g.firstChild); },
-      echelle() { const w = svg.getBoundingClientRect().width; return w > 0 ? w / W : 1; },
+      echelle() { const w = svg.getBoundingClientRect().width; return w > 0 ? w / (svg.viewBox.baseVal.width || W) : 1; },
       u(px) { return px / S.echelle(); },
       point(evt) {
         const m = svg.getScreenCTM();

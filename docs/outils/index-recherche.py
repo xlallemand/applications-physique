@@ -62,15 +62,18 @@ NBSP = ' '
 # (clé : « dossier/page », ou « dossier » pour une application d'une seule page)
 EXCEPTIONS = {
     'decroissance-radioactive': 'simulateur',
+    'diagramme-segre': 'atelier',
     'double-periodicite': 'simulateur',
     'audiogramme': 'simulateur',
+    'dissolution': 'simulateur',
+    'dilution': 'simulateur',
     'travail-force': 'simulateur',
+    'gaz-parfait': 'simulateur',
     'banc-optique': 'simulateur',
     'montage-electrique/module_1a_manip': 'simulateur',       # prise en main du simulateur de montage
     'periode-frequence/module_2_manip': 'atelier',            # mesurer T et calculer f
     'titrage-ph/module_3a_equivalence': 'atelier',            # repérer le volume équivalent
     'transformations-acide-base/module_2_manip': 'atelier',   # manipulation de l'échange du proton H⁺
-    'rappels-chimie/module_4_manip': 'atelier',               # manipulation de la dilution (outil DILUTION)
 }
 
 # Libellés par défaut des pages (mêmes que NOMS de assets/sommaire.js)

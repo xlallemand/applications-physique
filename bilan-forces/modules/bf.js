@@ -18,9 +18,9 @@
                                          o.reaction : la réaction R⃗ = R⃗ₙ + f⃗ du support dessinée en plus (Terminale)
    BF.reactions(s)                       réactions décomposées d'une situation : [{ acteur, pt, iN, iF, ang, L }]
    BF.diagramme(sys, objets), BF.diagrammeDe(s, etat)
-                                         diagramme objet-action (SVG)
+                                         diagramme objet-interaction (SVG)
    BF.bilan(s, opts)                     bilan des forces étape par étape (situations : modules/situations.js),
-                                         méthode du diagramme objet-action : actions à distance, objets qui
+                                         méthode du diagramme objet-interaction : actions à distance, objets qui
                                          touchent le système, force de l'air négligeable ou non, puis tracé
                                          des forces sur le schéma, noms, compensation
    BF.verif                              vérifications et diagnostics de chaque étape du bilan (atelier)
@@ -396,7 +396,8 @@
 
   /* ============================================================
      SÉRIE DE QUESTIONS NOTÉE SUR 20
-     opts = { app, badge, titre, intro, questions: niv => [q], revoir, suite, niveaux }
+     opts = { app, badge, titre, intro, questions: niv => [q], revoir, suite, niveaux, cours }
+     opts.cours = { <thème>: [href, titre du cours] } (facultatif) : cours proposé à la fin pour chaque thème raté.
      q = { theme, consigne, enonce, figure(zone), parties, bilan }
      opts.niveaux = [{ id, nom }] (facultatif) : un bouton par niveau à la place
      de « Commencer » ; questions(niv) reçoit l'id du niveau choisi.
@@ -417,7 +418,7 @@
       else app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(niv); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(() => opts.questions(niv)); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -442,7 +443,7 @@
       setTimeout(() => { app.style.pointerEvents = ''; }, 350);
       question(app.querySelector('[data-a="parties"]'), q, {
         fin(p) {
-          score += p; recap.push({ n: idx + 1, p });
+          score += p; recap.push({ n: idx + 1, p, theme: q.theme });
           app.querySelector('[data-a="score"]').textContent = pts(score);
           const titre = p === 2 ? 'Bravo, juste du premier coup !' : p === 1 ? 'C\'est juste, après au moins une erreur.' : 'La réponse a été affichée.';
           app.querySelector('[data-a="retour"]').innerHTML = `<div class="${p ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${p ? 'er-ok' : ''}">${titre}</b> +${pts(p)}</p>${q.bilan ? `<p>${q.bilan}</p>` : ''}</div>`;
@@ -456,6 +457,20 @@
       }, 'serie');
     }
 
+    // écran de fin : thèmes des questions ratées (après une erreur, ou réponse affichée), avec le cours à revoir
+    function aRevoir() {
+      const themes = [];
+      recap.filter(r => r.p < 2 && r.theme).forEach(r => {
+        const t = themes.find(x => x.nom === r.theme);
+        if (t) t.qs.push(r.n); else themes.push({ nom: r.theme, qs: [r.n] });
+      });
+      if (!themes.length) return '';
+      return `<div class="bf-revoir"><p><b>À revoir</b></p><ul>${themes.map(t => {
+        const c = (opts.cours || {})[t.nom];
+        return `<li><span>${t.nom} <span class="er-petit">(${t.qs.map(n => 'Q' + n).join(', ')})</span></span>${c ? `<a href="${c[0]}">${c[1]} →</a>` : ''}</li>`;
+      }).join('')}</ul></div>`;
+    }
+
     function fin() {
       const max = qs.length * 2, note = Math.round(score / max * 20 * 2) / 2, pct = Math.round(score / max * 100);
       window.SOM.marquer({ note });                                 // meilleure note sur 20 (sommaire, accueil)
@@ -463,8 +478,9 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
+        ${aRevoir()}
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -569,7 +585,7 @@
   const SENS_NOM = {
     P: `${nomV('P')} est le <b>poids</b> : la force exercée par la Terre.`,
     RN: `${nomV('RN')} est la <b>réaction normale</b> du support, perpendiculaire au support (N comme normale).`,
-    R: `${nomV('R')} est la <b>réaction</b> du support (<span class="vec-nom">R</span> = <span class="vec-nom">R</span><sub>N</sub> + <span class="vec-nom">f</span>).`,
+    R: `${nomV('R')} est la <b>réaction</b> du support (<span class="vec-nom">R</span> = <span class="vec-nom">R</span><sub>N</sub> + <span class="vec-nom">f</span>).`,
     f: `${nomV('f')} désigne les <b>frottements</b>.`,
     T: `${nomV('T')} est la <b>tension</b> d'un fil, d'un ressort ou d'une corde.`,
     Farchi: `${nomV('Farchi')} est la <b>poussée d'Archimède</b> exercée par un fluide (eau, huile, air…), verticale vers le haut.`,
@@ -758,7 +774,7 @@
   }
 
   /* ============================================================
-     DIAGRAMME OBJET-ACTION (SVG, repère 360 × 200)
+     DIAGRAMME OBJET-INTERACTION (SVG, repère 360 × 200)
      Le système au centre ; autour, chaque objet qui agit sur lui, relié
      par un trait en pointillés (action à distance) ou plein (action de
      contact) ; trait barré : force négligeable. Le nom des forces est
@@ -782,10 +798,13 @@
     const f1 = v => v.toFixed(1);
     const S = { x: 180, y: 100, rx: Math.min(112, lgTexte(sys) / 2 + 18), ry: 20 };
     const haut = [], bas = [];
-    objets.forEach((ob, i) => { if (i === 0) haut.push(ob); else if (bas.length < 3) bas.push(ob); else haut.unshift(ob); });
-    const XH = [[], [280], [80, 280]], XB = [[], [180], [92, 268], [62, 180, 298]];
-    const pl = haut.map((ob, k) => ({ ob, x: XH[haut.length][k], y: 32, max: 150 }))
-      .concat(bas.map((ob, k) => ({ ob, x: XB[bas.length][k], y: 170, max: bas.length === 3 ? 114 : 160 })));
+    const nBas = objets.length > 7 ? 4 : 3;                    // l'élève peut dessiner toutes les bulles proposées
+    objets.forEach((ob, i) => { if (i === 0) haut.push(ob); else if (bas.length < nBas) bas.push(ob); else haut.unshift(ob); });
+    const XH = [[], [280], [80, 280], [62, 180, 298]], XB = [[], [180], [92, 268], [62, 180, 298]];
+    // plus de bulles que de places prévues : réparties sur toute la largeur, plus étroites
+    const place = (X, n, k) => (X[n] ? X[n][k] : 48 + k * 264 / (n - 1)), large = (n, max) => (n > 3 ? 264 / (n - 1) - 6 : n === 3 ? 114 : max);
+    const pl = haut.map((ob, k) => ({ ob, x: place(XH, haut.length, k), y: 32, max: large(haut.length, 150) }))
+      .concat(bas.map((ob, k) => ({ ob, x: place(XB, bas.length, k), y: 170, max: large(bas.length, 160) })));
     // point du bord d'une ellipse, dans la direction (dx, dy)
     const bord = (e, dx, dy) => { const l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, t = 1 / Math.hypot(ux / e.rx, uy / e.ry); return [e.x + t * ux, e.y + t * uy]; };
     // nom dans une bulle (resserré s'il est trop long)
@@ -830,7 +849,7 @@
       });
       if (ob.note) noms += `<text x="${f1(x + 6)}" y="${f1(yb)}" class="bf-do-neg">${ob.note}</text>`;
     });
-    const aria = o.aria || `Diagramme objet-action du système ${sys} : ` + objets.map(ob => `${ob.nom}, ${ob.type === 'distance' ? 'action à distance' : ob.type === 'contact' ? 'action de contact' : 'type à choisir'}${ob.neglige ? ', force négligeable' : ''}`).join(' ; ');
+    const aria = o.aria || `Diagramme objet-interaction du système ${sys} : ` + objets.map(ob => `${ob.nom}, ${ob.type === 'distance' ? 'action à distance' : ob.type === 'contact' ? 'action de contact' : 'type à choisir'}${ob.neglige ? ', force négligeable' : ''}`).join(' ; ');
     // o.cadre = [x0, x1] : cadre imposé (diagrammes côte à côte, à la même échelle)
     // (un peu au-delà de 0 … 360 si une note dépasse : « (Archimède + frottements) »)
     const x0 = o.cadre ? o.cadre[0] : Math.max(-60, Math.floor(xmin - 8)), x1 = o.cadre ? o.cadre[1] : Math.min(420, Math.ceil(xmax + 8));
@@ -878,7 +897,7 @@
   /* ============================================================
      BILAN DES FORCES : une situation, étape par étape
      BF.bilan(s, opts) → { enonce, parties } : question pour BF.question ou COURS
-     Méthode du diagramme objet-action : on dessine d'abord le diagramme, bulle par bulle,
+     Méthode du diagramme objet-interaction : on dessine d'abord le diagramme, bulle par bulle,
      puis les forces sur le schéma.
        1. les actions à distance : parmi les trois possibles (la Terre, toujours ; un aimant ;
           un objet électrisé), lesquelles ? (trait en pointillés)
@@ -897,7 +916,7 @@
      Format d'une situation : voir modules/situations.js.
      ============================================================ */
   const MANQUE = 'Il manque un objet : cherche <b>chaque objet qui touche</b> le système (l\'air aussi).';
-  // diagramme objet-action d'une étape : il remplace celui des étapes déjà finies
+  // diagramme objet-interaction d'une étape : il remplace celui des étapes déjà finies
   function figDo(zone, st) {
     const fig = el('div', 'bf-do-cadre');
     zone.appendChild(fig);
@@ -932,7 +951,7 @@
   // 1. les actions à distance : il n'y en a que trois possibles
   function partieDistance(s, st, distants) {
     const presentes = distants.map(a => sorteDist(s, a));
-    return { type: 'perso', q: `Dessine le <b>diagramme objet-action</b>. D'abord les actions <b>à distance</b> : il n'y en a que trois possibles. Lesquelles s'exercent sur ${s.systeme} ? Sélectionne-les, puis valide.`,
+    return { type: 'perso', q: `Dessine le <b>diagramme objet-interaction</b>. D'abord les actions <b>à distance</b> : il n'y en a que trois possibles. Lesquelles s'exercent sur ${s.systeme} ? Sélectionne-les, puis valide.`,
       solution: `<p>${distants.map(a => `${cap(a.nom)} : ${a.pourquoi}`).join(' ; ')}. Dans le diagramme : trait en <b>pointillés</b>.</p>`,
       monter(zone, api) {
         const fig = figDo(zone, st);
@@ -1129,7 +1148,7 @@
   }
   function partieNoms(s, st) {
     const cands = s.nomsProposes, cols = couleursForces(s.forces);
-    return { type: 'perso', q: 'Donne le <b>nom</b> de chaque vecteur force (il s\'écrit aussi sur le diagramme objet-action).',
+    return { type: 'perso', q: 'Donne le <b>nom</b> de chaque vecteur force (il s\'écrit aussi sur le diagramme objet-interaction).',
       solution: `<p>${s.forces.map((f, i) => `${i + 1}. ${cap(f.lib)} : ${nomV(f.noms[0])}`).join(' ; ')}.</p>`,
       monter(zone, api) {
         const d = el('div', 'bf-noms');
@@ -1265,7 +1284,7 @@
      BF.infoForces() → HTML : deux colonnes (une seule sur téléphone),
      dans l'ordre de la méthode : d'abord les forces à distance (trois
      possibles, flèche depuis le centre, pointillés dans le diagramme
-     objet-action), puis les forces de contact (chaque objet qui touche,
+     objet-interaction), puis les forces de contact (chaque objet qui touche,
      l'air compris ; flèche depuis le point de contact, trait plein).
      ============================================================ */
   function infoForces() {
@@ -1275,8 +1294,8 @@
         <rect x="48" y="36" width="54" height="30" class="bf-sc-sys"/>
         ${dist ? fleche(75, 51, 270, '', 0, 46, COUL.P).svg + '<circle cx="75" cy="51" r="3.5" class="bf-pt-m"/><text x="81" y="47" class="bf-pt-t">G</text>'
     : fleche(75, 66, 90, '', 0, 52, COUL.RN).svg + '<circle cx="75" cy="66" r="3.5" class="bf-pt-m"/><text x="81" y="82" class="bf-pt-t">A</text>'}</svg>`;
-    // petit diagramme objet-action : un objet relié au système
-    const mini = (obj, dist) => `<svg viewBox="0 0 170 38" class="bf-info-do" role="img" aria-label="Diagramme objet-action : ${obj} relié au système par un trait ${dist ? 'en pointillés' : 'plein'}">
+    // petit diagramme objet-interaction : un objet relié au système
+    const mini = (obj, dist) => `<svg viewBox="0 0 170 38" class="bf-info-do" role="img" aria-label="Diagramme objet-interaction : ${obj} relié au système par un trait ${dist ? 'en pointillés' : 'plein'}">
         <line x1="58" y1="19" x2="104" y2="19" class="bf-do-l${dist ? ' dist' : ''}"/>
         <ellipse cx="32" cy="19" rx="28" ry="14" class="bf-do-obj"/><text x="32" y="23" text-anchor="middle" class="bf-do-t">${obj}</text>
         <ellipse cx="134" cy="19" rx="32" ry="15" class="bf-do-sys"/><text x="134" y="23" text-anchor="middle" class="bf-do-t">système</text></svg>`;
@@ -1295,14 +1314,14 @@
           <li>${ic.aimant}<span><b>la force magnétique</b> ${nomV('Fmag')}<small>s'il y a des aimants</small></span></li>
           <li>${ic.charges}<span><b>la force électrique</b> ${nomV('Felec')}<small>s'il y a des charges + ou −</small></span></li></ul>
         <div class="bf-info-fig">${bloc(true)}<p>La flèche part du <b>centre</b> G du système.</p></div>
-        <div class="bf-info-fig">${mini('Terre', true)}<p>Diagramme objet-action : trait en <b>pointillés</b>.</p></div>
+        <div class="bf-info-fig">${mini('Terre', true)}<p>Diagramme objet-interaction : trait en <b>pointillés</b>.</p></div>
       </section>
       <section class="bf-info-c" aria-label="Puis les forces de contact">
         <p class="bf-info-t"><span class="bf-info-n">2</span><span>Puis : les forces <b>de contact</b></span></p>
         <p class="bf-info-s"><b>Chaque objet qui touche</b> le système exerce une force :</p>
         <ul class="bf-info-chips"><li>le support (sol, table…)</li><li>un fil, une corde, un ressort</li><li>une main, un pied</li><li>un liquide (eau, huile…)</li><li><b>l'air</b>, toujours</li></ul>
         <div class="bf-info-fig">${bloc(false)}<p>La flèche part du <b>point de contact</b> A.</p></div>
-        <div class="bf-info-fig">${mini('sol', false)}<p>Diagramme objet-action : trait <b>plein</b>.</p></div>
+        <div class="bf-info-fig">${mini('sol', false)}<p>Diagramme objet-interaction : trait <b>plein</b>.</p></div>
       </section>
     </div>`;
   }
@@ -1443,7 +1462,7 @@
       raison: 'Solide homogène : G est au <b>centre de symétrie</b>. Ici, il n\'y a pas de matière en G : le centre de masse peut être hors du solide.' },
     marteau: { titre: 'Marteau (tête en acier, manche en bois)', homogene: false,
       dessin: '<rect x="40" y="102" width="232" height="16" rx="3" class="bf-cm-leger"/><rect x="262" y="70" width="44" height="80" rx="4" class="bf-cm-lourd"/>' +
-        '<text x="120" y="96" class="bf-cm-t">manche en bois</text><text x="284" y="166" text-anchor="middle" class="bf-cm-t">tête en acier</text>',
+        '<text x="120" y="138" class="bf-cm-t">manche en bois</text><text x="284" y="166" text-anchor="middle" class="bf-cm-t">tête en acier</text>',
       pts: { G: [246, 110], A: [173, 110], B: [284, 110], C: [70, 110] },
       diags: { A: 'Ce point est au milieu de la longueur : ce serait G si le marteau était homogène. La tête en acier est bien plus lourde que le manche : G est plus près de la tête.',
         B: 'Le manche a aussi une masse : il « tire » G un peu vers lui. G est près de la tête, mais pas en son centre.',
@@ -1567,8 +1586,8 @@
         { nom: 'Système et vecteur force', slug: 'force', cours: 'module_1a_cours', noms: { cours: 'Cours : système et vecteur force · 2de' } },
         { nom: 'Forces à distance, forces de contact', slug: 'distance', cours: 'module_1b_cours', noms: { cours: 'Cours : forces à distance, forces de contact · 2de' } },
         { nom: 'Modéliser une action par une force', questions: 'module_1_questions', noms: { questions: 'Questions · 2de' } }] },
-    { n: 2, titre: 'Le diagramme objets-actions', desc: 'La méthode à suivre partout : actions à distance, objets en contact, force de l\'air, exemple du ballon de foot', fiche: 'fiche_2',
-      parties: [{ nom: 'Le diagramme objets-actions', cours: 'module_2_cours', questions: 'module_2_questions', noms: { cours: 'Cours : méthode du diagramme objet-action · 2de à Tle', questions: 'Questions · 2de à Tle' } }] },
+    { n: 2, titre: 'Le diagramme objet-interaction', desc: 'La méthode à suivre partout : actions à distance, objets en contact, force de l\'air, exemple du ballon de foot', fiche: 'fiche_2',
+      parties: [{ nom: 'Le diagramme objet-interaction', cours: 'module_2_cours', questions: 'module_2_questions', noms: { cours: 'Cours : méthode du diagramme objet-interaction · 2de à Tle', questions: 'Questions · 2de à Tle' } }] },
     { n: 3, titre: 'Les forces usuelles', desc: 'Poids, réaction du support sans frottements, frottements solides, tension d\'un fil, force de l\'air, poussée d\'Archimède', fiche: 'fiche_3',
       sousModules: true,
       parties: [
@@ -1585,7 +1604,7 @@
       sousModules: true,
       parties: [
         { nom: 'Forces qui se compensent', slug: 'compensation', cours: 'module_5a_cours', noms: { cours: 'Cours : forces qui se compensent · 2de' } },
-        { nom: 'Principe d\'inertie', slug: 'inertie', cours: 'module_5b_cours', noms: { cours: 'Cours : principe d\'inertie · 2de' } },
+        { nom: 'Principe d\'inertie', slug: 'inertie', cours: 'module_5b_cours', noms: { cours: 'Cours : principe d\'inertie · 2de à Tle' } },
         { nom: 'Forces qui se compensent', questions: 'module_5_questions', noms: { questions: 'Questions · 2de à Tle' } }] },
     { n: 6, titre: 'Atelier : bilan des forces', desc: 'Toutes les situations, de la 2de à la Terminale, dans n\'importe quel ordre, puis une série de synthèse',
       parties: [{ nom: 'Bilan des forces', simulation: 'module_6_simulation', questions: 'module_6_questions', noms: { simulation: 'Atelier : bilan des forces · 2de à Tle', questions: 'Questions de synthèse · 2de à Tle' } }] },

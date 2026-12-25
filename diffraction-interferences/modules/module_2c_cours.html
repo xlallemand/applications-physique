@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · COURS 2 / 2</span>
+    <span class="er-badge">MODULE 2 · COURS 2 / 2</span>
     <h2 class="er-titre">Cuve à ondes et fentes d'Young</h2>
     <p class="er-contexte">Les interférences se voient à la surface de l'eau, et avec la lumière d'un laser qui passe par deux fentes fines.</p>
   </div>
@@ -44,7 +44,7 @@ function etape1(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Deux pointes reliées au même vibreur frappent la surface de l'eau${' '}: ce sont deux sources synchrones S<sub>1</sub> et S<sub>2</sub>, en phase. Les ondes circulaires se superposent.</p>
       ${figCuve({ flotteurs: true })}
-      <div class="cle"><p>On voit des <b>lignes très agitées</b> (interférences constructives, δ = kλ) et, entre elles, des <b>lignes où l'eau reste immobile</b> (interférences destructives, δ = (k + ½)λ). Ces lignes ne bougent pas au cours du temps.</p></div>
+      <div class="cle"><p>On voit des <b>lignes très agitées</b> (interférences constructives, δ = kλ) et, entre elles, des <b>lignes où l'eau reste immobile</b> (interférences destructives, δ = (k + ½)λ). Ces lignes ne bougent pas au cours du temps.</p></div>
     </div>
     ${exemple('<p>Un flotteur placé sur une ligne immobile ne bouge pas : les deux ondes y arrivent en opposition de phase. Un flotteur placé sur une ligne agitée oscille avec une grande amplitude.</p>')}`);
   c_.aToi(carte, [
@@ -52,9 +52,9 @@ function etape1(c_) {
       parties: [{ type: 'choix', q: 'En B, les interférences sont :', melanger: false, options: [o('c', 'constructives'), o('d', 'destructives')], bonne: 'd',
         indice: 'L\'eau reste immobile : les deux ondes s\'annulent.',
         solution: '<p>B : eau immobile, ondes en opposition de phase, interférences destructives. A : interférences constructives.</p>' },
-        { type: 'choix', q: 'En B, la différence de marche peut valoir :', melanger: false, options: [o('a', 'δ = 2λ'), o('b', 'δ = 1,5λ'), o('c', 'δ = 0')], bonne: 'b',
-          indice: 'Interférences destructives : δ = (k + ½)λ.',
-          solution: '<p>Destructives : δ = (k + ½)λ, par exemple 1,5λ.</p>' }] },
+        { type: 'choix', q: 'En B, la différence de marche peut valoir :', options: [o('a', 'δ = 2λ'), o('b', 'δ = 1,5λ'), o('c', 'δ = 0')], bonne: 'b',
+          indice: 'Interférences destructives : δ = (k + ½)λ.',
+          solution: '<p>Destructives : δ = (k + ½)λ, par exemple 1,5λ.</p>' }] },
   ]);
   return carte;
 }
@@ -71,11 +71,11 @@ function etape2(c_) {
     </div>
     ${exemple('<p>Si on cache une des deux fentes, les franges disparaissent : il ne reste que la figure de diffraction d\'une seule fente. Les franges viennent bien de la superposition des deux ondes.</p>')}`);
   c_.aToi(carte, [
-    { titre: 'Frange sombre', parties: [{ type: 'choix', q: 'En un point d\'une frange sombre, les ondes issues des deux fentes arrivent :', colonne: true, melanger: false,
+    { titre: 'Frange sombre', parties: [{ type: 'choix', q: 'En un point d\'une frange sombre, les ondes issues des deux fentes arrivent :', colonne: true,
         options: [o('opp', 'en opposition de phase'), o('phase', 'en phase'), o('une', 'une seule onde arrive')], bonne: 'opp',
         indices: { phase: 'En phase, elles se renforcent : frange brillante.', une: 'Les deux faisceaux diffractés se recouvrent sur toute la figure.' },
         solution: '<p>Frange sombre : interférences destructives, ondes en opposition de phase.</p>' }] },
-    { titre: 'Deux lasers ?', parties: [{ type: 'choix', q: 'On éclaire chaque fente avec un laser différent. Sur l\'écran :', colonne: true, melanger: false,
+    { titre: 'Deux lasers ?', parties: [{ type: 'choix', q: 'On éclaire chaque fente avec un laser différent. Sur l\'écran :', colonne: true,
         options: [o('rien', 'pas de franges : les sources ne sont pas synchrones'), o('pareil', 'les mêmes franges')], bonne: 'rien',
         indices: { pareil: 'Deux lasers différents ne sont pas synchrones.' },
         solution: '<p>Il faut des sources synchrones : les deux fentes doivent être éclairées par le même laser.</p>' }] },

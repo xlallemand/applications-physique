@@ -35,6 +35,7 @@ CU.serie({
   badge: 'MODULE 2 · QUESTIONS', titre: 'Coordonnées d\'un vecteur',
   intro: '<p class="er-contexte">10 questions : écrire les coordonnées d\'un vecteur dans des repères variés (axes x et y ou x et z, orientés dans un sens ou dans l\'autre, inclinés).</p>',
   questions: () => melanger([litterale('axe'), litterale('axe'), litterale('angleH'), litterale('angleH'), litterale('angleV'), litterale('angleV'), litterale('incline'), litterale('incline'), numerique(), numerique()]),
+  cours: ['Vecteur porté par un axe', 'Angle repéré depuis l\'horizontale', 'Angle repéré depuis la verticale', 'Repère incliné', 'Avec des valeurs'].reduce((r, t) => Object.assign(r, { [t]: ['module_2_cours.html', 'Coordonnées d\'un vecteur'] }), {}),
   revoir: { href: 'module_2_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_3a_cours.html', label: 'Module 3 : chute libre →' },
 });

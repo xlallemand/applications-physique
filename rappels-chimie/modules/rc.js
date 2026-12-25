@@ -14,6 +14,8 @@
    RC.demo(lignes)        démonstration, une étape par ligne (« = », « ⟺ » décalés, « > » commentaire)
    RC.mnemo()             moyen mnémotechnique de c_m = c × M (« c m » à gauche, « c M » à droite)
    RC.CALC                icône calculatrice (charte §7)
+   RC.deuxCS(v, unite)    ligne de RC.demo : résultat avec 2 chiffres significatifs, comme les données
+   RC.egal(v, n)          « = » ou « ≈ » devant un résultat écrit avec n chiffres significatifs
    RC.PARTIES             parties de question : 'choix', 'nombre' (p.calc : icône calculatrice),
                           'champs' (plusieurs nombres validés ensemble), 'sci' (a × 10ⁿ, icône
                           calculatrice sauf p.sansCalculatrice), 'perso' (p.monter(zone, api))
@@ -21,8 +23,11 @@
    RC.serie(opts)         série de questions notée sur 20
    RC.PLAN, RC.menu(cle), RC.accueil(zone)   navigation (assets/sommaire.js)
 
-   Autres fichiers : carte.js (carte des grandeurs, module 1), atelier.js
-   (atelier de dissolution, module 5), exercices.js (module 7) ; outils
+   RC.SOLIDES             banque de solides ioniques (questions du module 5) : { F, nom, ions: [{ x, n }], M }
+
+   Autres fichiers : carte.js (carte des grandeurs, module 1), exercices.js (module 7) ;
+   les simulateurs du module 4 (dilution) et du module 5 (dissolution) sont les applications
+   dilution/ et dissolution/ (pages externes ↗) ; outils
    partagés assets/dilution.js (DILUTION) et assets/paillasse.js (PAILLASSE).
    Styles : rc.css (classes ph-… reprises des applications de chimie, classes rc-… propres).
    ============================================================ */
@@ -73,6 +78,8 @@
     const dec = Math.max(0, n - 1 - e);
     return fmt(+v.toPrecision(n), dec);
   }
+  // même arrondi, toujours en écriture décimale (réponse écrite dans un champ : 0,0050)
+  const decimal = (v, n) => (v === 0 ? '0' : fmt(+v.toPrecision(n), Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(+v.toPrecision(n))) + 1e-12))));
   // lecture d'une saisie : « 2,3 », « −0,5 », « 2.5e-3 »
   function lire(s) {
     const t = String(s == null ? '' : s).trim().replace(/[\s  ]/g, '').replace(',', '.').replace(/[−–]/g, '-');
@@ -130,6 +137,26 @@
     return /-/.test(c) ? -n : n;
   }
 
+  /* ---------- Banque de solides ioniques : formule, nom, ions [formule, nombre stœchiométrique] ----------
+     (questions du module 5 ; la même banque est dans le simulateur dissolution/modules/ds.js) */
+  const SOLIDES = [
+    ['NaCl', 'chlorure de sodium', [['Na^+', 1], ['Cl^-', 1]]],
+    ['KCl', 'chlorure de potassium', [['K^+', 1], ['Cl^-', 1]]],
+    ['CuSO4', 'sulfate de cuivre (II)', [['Cu^2+', 1], ['SO4^2-', 1]]],
+    ['CuCl2', 'chlorure de cuivre (II)', [['Cu^2+', 1], ['Cl^-', 2]]],
+    ['Na2SO4', 'sulfate de sodium', [['Na^+', 2], ['SO4^2-', 1]]],
+    ['FeCl3', 'chlorure de fer (III)', [['Fe^3+', 1], ['Cl^-', 3]]],
+    ['Al2(SO4)3', 'sulfate d\'aluminium', [['Al^3+', 2], ['SO4^2-', 3]]],
+    ['K2Cr2O7', 'dichromate de potassium', [['K^+', 2], ['Cr2O7^2-', 1]]],
+    ['KMnO4', 'permanganate de potassium', [['K^+', 1], ['MnO4^-', 1]]],
+    ['MgCl2', 'chlorure de magnésium', [['Mg^2+', 1], ['Cl^-', 2]]],
+    ['CaCl2', 'chlorure de calcium', [['Ca^2+', 1], ['Cl^-', 2]]],
+    ['Na3PO4', 'phosphate de sodium', [['Na^+', 3], ['PO4^3-', 1]]],
+    ['(NH4)2SO4', 'sulfate d\'ammonium', [['NH4^+', 2], ['SO4^2-', 1]]],
+    ['Fe2(SO4)3', 'sulfate de fer (III)', [['Fe^3+', 2], ['SO4^2-', 3]]],
+    ['NaOH', 'hydroxyde de sodium', [['Na^+', 1], ['HO^-', 1]]],
+  ].map(([F, nom, ions]) => ({ F, nom, ions: ions.map(([x, n]) => ({ x, n })), M: +M(F).toPrecision(4) }));
+
   /* ============================================================
      ÉCRITURES
      ============================================================ */
@@ -140,12 +167,38 @@
   /* Démonstration ou résolution : une étape par ligne (repris de energie-travail, ET.demo).
      Une ligne qui commence par « = », « ⟺ », « ⟹ » ou « ≈ » est décalée, une ligne qui commence
      par « > » est un commentaire, une ligne qui commence par « - » est un point d'une liste (décalé, puce). */
-  const demo = lignes => `<div class="rc-demo">${lignes.filter(Boolean).map(l => {
-    const t = String(l).trim();
+  // une étape par ligne : une suite d'égalités « A = B = C », une équivalence « … ⟺ … » ou deux calculs
+  // séparés par « ; » sont coupés ici (hors balises, indices, fractions et parenthèses)
+  function etapes(l) {
+    const t = String(l).trim(), S = '[ \u00a0]';
+    if (/^(>|- )/.test(t)) return [t];
+    const signe = new RegExp(`^${S}(=|≈|⟺)${S}`), pv = new RegExp(`^${S}?;${S}`), l_ = [];
+    let prof = 0, debut = 0, relations = /^(=|≈)/.test(t) ? 1 : 0;
+    for (let k = /^(=|≈|⟺)/.test(t) ? 1 : 0; k < t.length; k++) {
+      if (t[k] === '<') { const fin = t.indexOf('>', k); prof += t[k + 1] === '/' ? -1 : t.slice(k, k + 3) === '<br' ? 0 : 1; k = fin; continue; }
+      if (t[k] === '(' || t[k] === '[') prof++;
+      else if (t[k] === ')' || t[k] === ']') prof--;
+      if (prof) continue;
+      const m = signe.exec(t.slice(k, k + 3)), p = !m && pv.exec(t.slice(k, k + 3));
+      if (m && (relations || m[1] === '⟺')) { l_.push(t.slice(debut, k)); debut = k + 1; k++; relations = m[1] === '⟺' ? 0 : 1; }
+      else if (m) { relations = 1; k++; }
+      else if (p) { l_.push(t.slice(debut, k)); debut = k + p[0].length; k = debut - 1; relations = 0; }
+    }
+    return l_.concat(t.slice(debut));
+  }
+  // ligne écrite en toutes lettres (trois mots ou plus) ou égalité très longue : elle peut aller à la ligne, un calcul non
+  const phrase = t => t.replace(/<[^>]+>/g, '').length > 36 || (t.replace(/<su[bp]>.*?<\/su[bp]>/g, '').replace(/<[^>]+>/g, ' ').match(/[a-zà-ÿœ]{4,}/gi) || []).length > 2;
+  const demo = lignes => `<div class="rc-demo">${[].concat(...lignes.filter(Boolean).map(etapes)).map(l => {
+    const t = String(l).trim().replace(/^(=|≈|⟺) /, `$1${NB}`);
     if (t[0] === '>') return `<p class="rc-demo-com">${t.slice(1).trim()}</p>`;
     if (t.slice(0, 2) === '- ') return `<p class="rc-demo-pt">• ${t.slice(2)}</p>`;
-    return /^(=|⟺|⟹|≈)/.test(t) ? `<p class="rc-demo-suite">${t}</p>` : `<p>${t}</p>`;
+    const c = [/^(=|⟺|⟹|≈)/.test(t) ? 'rc-demo-suite' : '', phrase(t) ? 'rc-demo-txt' : ''].filter(Boolean).join(' ');
+    return `<p${c ? ` class="${c}"` : ''}>${t}</p>`;
   }).join('')}</div>`;
+  // résultat avec 2 chiffres significatifs, comme les données (ligne de commentaire de RC.demo)
+  const deuxCS = (v, unite) => `> 2 chiffres significatifs, comme les données : ${cs(v, 2)} ${unite}`;
+  // signe devant un résultat écrit avec n chiffres significatifs : « = » s'il est exact, « ≈ » s'il est arrondi
+  const egal = (v, n) => (Math.abs(+v.toPrecision(n) - v) <= 1e-9 * Math.abs(v) ? '=' : '≈');
   // unités usuelles
   const U = { molL: `mol${NB}/${NB}L`, gL: `g${NB}/${NB}L`, gmol: `g${NB}/${NB}mol`, Lmol: `L${NB}/${NB}mol`, gmL: `g${NB}/${NB}mL` };
 
@@ -236,7 +289,18 @@
     b.fermer = () => { b.disabled = true; a.remove(); };
     return b;
   }
-  const justeNombre = (p, v) => (p.tol != null ? Math.abs(v - p.valeur) <= p.tol + 1e-12 : proche(v, p.valeur, p.rel == null ? .01 : p.rel));
+  // réponse arrondie à 2 chiffres significatifs (p.deuxCS) : 1,1 pour 1,12, ou 1,2 et 1,3 pour 1,25
+  function arrondiDeux(v, valeur) {
+    if (!v || !valeur || +v.toPrecision(2) !== v) return false;
+    return Math.abs(v - valeur) <= .5 * Math.pow(10, Math.floor(Math.log10(Math.abs(valeur)) + 1e-12) - 1) * (1 + 1e-6);
+  }
+  const justeNombre = (p, v) => (p.tol != null ? Math.abs(v - p.valeur) <= p.tol + 1e-12 : proche(v, p.valeur, p.rel == null ? .01 : p.rel)) || (!!p.deuxCS && arrondiDeux(v, p.valeur));
+  // séries : 2 chiffres significatifs acceptés pour tout résultat calculé (pas pour une valeur exacte, rel ≤ 0,5 %)
+  function accepterDeuxCS(q) {
+    const marquer = x => { if (x.deuxCS == null && x.tol == null && !(x.rel <= .005)) x.deuxCS = true; };
+    q.parties.forEach(p => { if (p.type === 'nombre' || p.type === 'sci') marquer(p); else if (p.type === 'champs') p.champs.forEach(marquer); });
+    return q;
+  }
 
   // Valeur numérique : p.label (« c = »), p.valeur, p.tol (écart absolu) ou p.rel (écart relatif, 1 % par défaut),
   // p.unite, p.calc (icône calculatrice), p.entier, p.diag(v) → indice, p.indice, p.aussi [{ valeur, note }]
@@ -256,18 +320,44 @@
       const v = lire(ch.input.value);
       if (isNaN(v)) { secouer(d); api.message('Écris un nombre (avec une virgule si besoin).'); return; }
       const autre = (p.aussi || []).find(a => justeNombre(Object.assign({}, p, a), v));
-      if (justeNombre(p, v) || autre) { ch.desactiver(true); bVal.fermer(); api.reussi(autre && autre.note); return; }
+      if (justeNombre(p, v) || autre || v === lire(affichage(p))) { ch.desactiver(true); bVal.fermer(); api.reussi(autre && autre.note); return; }
       api.erreur((p.diag && p.diag(v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
     bVal.onclick = valider;
     return { montrer() { ch.input.value = affichage(p); ch.desactiver(true); bVal.fermer(); } };
   }
-  // Réponse affichée dans le champ (« Afficher la réponse ») : arrondie comme la réponse attendue
+  /* Arrondi écrit dans la correction : dernier résultat (nombre qui suit = ou ≈) qui est un arrondi de la valeur,
+     avec au moins 2 chiffres, et que la question accepte ; '' si la valeur y est écrite en entier ou s'il n'y en a pas */
+  function commeCorrection(p) {
+    if (!p.valeur || p.entier || Number.isInteger(p.valeur) && Math.abs(p.valeur) < 100) return '';
+    const txt = String(p.solution || p.correction || '').replace(/<sup>/g, '^').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ');
+    const re = /[=≈:]\s*[−-]?((?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:,\d+)?)(?:\s*×\s*10\^([−-]?\d+))?(?![\d,]*\s*(?:×|\^|\/|\+|−\s))/g, v = Math.abs(p.valeur);
+    let m, r = '';
+    while ((m = re.exec(txt))) {
+      if (m[2]) {                                              // a × 10ⁿ : écrit en entier dans la case
+        const n = +m[2].replace('−', '-'), y = lire(m[1]) * Math.pow(10, n);
+        if (/^\d(,\d+)?$/.test(m[1]) && n > 0 && n < 7 && Math.abs(y - v) <= .5 * Math.pow(10, n - (m[1].split(',')[1] || '').length) * (1 + 1e-6) && Math.abs(y - v) <= tolere(p, v)) r = fmt(y);
+        continue;
+      }
+      const t = m[1].replace(/\s/g, ''), x = lire(t), d = (t.split(',')[1] || '').length;
+      if (Math.abs(x - v) < 1e-9 * v) { r = m[1]; continue; }
+      const z = d ? 0 : /0*$/.exec(t)[0].length;               // 2 900 : arrondi à la centaine
+      if (t.replace(/^[0,]+|,/g, '').length - z >= 2 && Math.abs(x - v) <= .5 * Math.pow(10, z - d) * (1 + 1e-6) && Math.abs(x - v) <= tolere(p, v)) r = m[1];
+    }
+    return r && (p.valeur < 0 ? '−' : '') + r;
+  }
+  // plus grand écart accepté par la question
+  const tolere = (p, v) => (p.tol != null ? p.tol : v * (p.rel == null ? .01 : p.rel)) + 1e-12;
+
+  // Réponse affichée dans le champ (« Afficher la réponse ») : arrondie comme dans la correction :
+  // p.cs (chiffres significatifs) ou p.dec (décimales)
   function affichage(p) {
     if (p.affiche) return p.affiche;
-    if (p.cs) return cs(p.valeur, p.cs).replace(/<[^>]+>/g, '');
+    if (p.cs) return decimal(p.valeur, p.cs);
     if (p.dec != null) return fmt(p.valeur, p.dec);
+    const arrondi = commeCorrection(p);                        // sinon : arrondie comme dans la correction
+    if (arrondi) return arrondi;
     return fmt(p.valeur);
   }
 
@@ -349,7 +439,7 @@
           ' La calculatrice donne le résultat en écriture scientifique : 3,2E−3 signifie 3,2 × 10<sup>−3</sup>.');
         return;
       }
-      if (proche(r.v, p.valeur, p.rel == null ? .02 : p.rel)) { s.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (justeNombre({ valeur: p.valeur, rel: p.rel == null ? .02 : p.rel, deuxCS: p.deuxCS }, r.v)) { s.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(r.v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
@@ -370,10 +460,12 @@
      q = { parties: [p] } ; p = { type, q (texte), solution (HTML affiché après), … }
      mode : 'serie'    bouton « Afficher la réponse » (0 point pour la question)
             'exercice' bouton « Voir la correction » toujours disponible
-     cb.fin(points, etat) : 2 sans erreur, 1 après au moins une erreur, 0 si une réponse est affichée
+     cb.fin(points, etat) : 2 sans erreur, 1 après au moins une erreur, 0 si une réponse est affichée ;
+     cb.apres(etat) après chaque partie, et q.reprise (détails des parties déjà faites) : exercices repris en route
      ============================================================ */
   function question(zone, q, cb, mode) {
     mode = mode || 'serie';
+    if (window.DragDrop) window.DragDrop.cleanupGhosts();
     const etat = { erreurs: 0, vue: false, fini: false, details: [] };
     const n = q.parties.length;
     let rendues = 0, finies = 0;
@@ -396,6 +488,7 @@
           ret.innerHTML = `<div class="callout-danger er-retour"><p><b class="er-ko">Ce n'est pas ça.</b> ${h || ''}</p>${erreursIci >= 2 ? `<p class="er-petit">Corrige ta réponse, ou ${mode === 'exercice' ? 'regarde la correction' : 'affiche la réponse'} (0 point pour cette ${mode === 'exercice' ? 'partie' : 'question'}).</p>` : ''}</div>`;
         },
         reussi(note) { terminer(false, note); },
+        corrige() { etat.vue = true; terminer(true); },      // une étape a été corrigée : 0 point, titre « Correction »
       };
       window.RC.apiEnCours = api;           // (idem)
       const ctx = PARTIES[p.type](d.querySelector('.ph-partie-zone'), p, api);
@@ -410,6 +503,7 @@
           ? `<div class="${vue ? 'callout' : 'callout-success'} er-retour ph-solution"><p><b class="${vue ? '' : 'er-ok'}">${titre}</b>${note ? ' ' + note : ''}</p>${sol ? `<div>${sol}</div>` : ''}</div>`
           : '<p class="ph-ok">✓ Juste</p>';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           partie();
           const s = zone.lastElementChild;
@@ -420,7 +514,19 @@
         }
       }
     }
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++];
+        d.appendChild(el('div', 'ph-partie', `${p.q ? `<p class="ph-partie-q">${p.q}</p>` : ''}<div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || ''}</div></div>`));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
   }
 
   /* ============================================================
@@ -441,7 +547,7 @@
       app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(opts.questions).map(accepterDeuxCS); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (window.DragDrop) window.DragDrop.cleanupGhosts();
@@ -486,7 +592,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${Math.round(score / max * 20 * 2) / 2 === 20 ? '20' : fmt(Math.round(score / max * 20 * 2) / 2)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${Math.round(score / max * 20 * 2) / 2 === 20 ? '20' : fmt(Math.round(score / max * 20 * 2) / 2)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -523,15 +629,17 @@
       parties: [{ nom: 'Utiliser les formules', cours: 'module_2_cours', questions: 'module_2_questions' }] },
     { n: 3, titre: 'Titre massique', desc: 'Pourcentage massique : la méthode avec un volume V quelconque, à partir de c, M et ρ', fiche: 'fiche_3',
       parties: [{ nom: 'Titre massique', cours: 'module_3_cours', questions: 'module_3_questions' }] },
-    { n: 4, titre: 'Dilution', desc: 'Schéma pipette → fiole, matériel, facteur de dilution, protocole', fiche: 'fiche_4', sousModules: true,
+    { n: 4, titre: 'Dilution', desc: 'À savoir faire : placer les données de l\'énoncé sur le schéma pipette → fiole, calculer f = c<sub>mère</sub> / c<sub>fille</sub> = V<sub>fille</sub> / V<sub>mère</sub>, choisir la pipette jaugée et la fiole jaugée, rédiger le protocole', fiche: 'fiche_4', sousModules: true,
+      // le simulateur (application « Dilution d'une solution », page externe ↗) entre le cours et les questions
       parties: [
         { nom: 'Dilution', slug: 'dilution', cours: 'module_4_cours', noms: { cours: 'Cours : dilution' } },
-        { nom: 'Manipulation', entrainement: 'module_4_manip', noms: { entrainement: 'Manipulation : la dilution' } },
+        { nom: 'Simulateur', externe: { app: 'dilution', page: 'index', nom: 'Simulateur : dilution', appNom: 'Dilution d\'une solution' } },
         { nom: 'Dilution', questions: 'module_4_questions' }] },
-    { n: 5, titre: 'Dissolution et concentration des ions', desc: 'Équation de dissolution, concentration en soluté apporté, [ion]', fiche: 'fiche_5', sousModules: true,
+    { n: 5, titre: 'Dissolution et concentration des ions', desc: 'À savoir faire : écrire l\'équation de dissolution d\'un solide ionique (1 CuCl<sub>2</sub> libère 1 Cu<sup>2+</sup> et 2 Cl<sup>−</sup>), puis calculer c et chaque [ion] = nombre stœchiométrique × c', fiche: 'fiche_5', sousModules: true,
+      // le simulateur (application « Dissolution d'un solide ionique », page externe ↗) entre le cours et les questions
       parties: [
         { nom: 'Dissolution', slug: 'dissolution', cours: 'module_5_cours', noms: { cours: 'Cours : dissolution et concentration des ions' } },
-        { nom: 'Atelier', simulation: 'module_5_simulation', noms: { simulation: 'Atelier : dissolution' } },
+        { nom: 'Simulateur', externe: { app: 'dissolution', page: 'index', nom: 'Simulateur : dissolution', appNom: 'Dissolution d\'un solide ionique' } },
         { nom: 'Dissolution', questions: 'module_5_questions' }] },
     { n: 6, titre: 'Tableau d\'avancement', desc: 'Réactif limitant, x<sub>max</sub>, état final, mélange stœchiométrique', fiche: 'fiche_6',
       parties: [{ nom: 'Tableau d\'avancement', cours: 'module_6_cours', questions: 'module_6_questions' }] },
@@ -603,11 +711,11 @@
 
   /* Moyen mnémotechnique de c_m = c × M : les mêmes lettres de chaque côté,
      « c m » à gauche (m minuscule : masse), « c M » à droite (M majuscule : masse molaire). */
-  const mnemo = () => `<div class="rc-mnemo"><p class="rc-mnemo-f"><span class="rc-mnemo-g"><b>c</b><sub><b>m</b></sub></span> = <span class="rc-mnemo-d"><b>c</b> × <b>M</b></span></p>
+  const mnemo = () => `<div class="rc-mnemo"><p class="rc-mnemo-f"><span class="rc-mnemo-g"><b>c</b><sub><b>m</b></sub></span> = <span class="rc-mnemo-d"><b>c</b> × <b>M</b></span></p>
     <p class="rc-mnemo-t">À gauche, « <b>c m</b> » ; à droite, « <b>c M</b> » : les mêmes lettres de chaque côté, m minuscule (masse) à gauche, M majuscule (masse molaire) à droite.</p></div>`;
 
   window.RC = Object.assign(window.RC || {}, {
-    NB, MOINS, fmt, cs, sci, decomposer, lire, proche, MA, f, atomes, M, Mdetail, charge, fr, CALC, demo, U,
+    NB, MOINS, fmt, cs, decimal, sci, decomposer, lire, proche, MA, f, atomes, M, Mdetail, charge, SOLIDES, fr, CALC, demo, deuxCS, egal, U,
     el, secouer, melanger, hasard, entre, tirer, de, du, champ, champsSci, PARTIES, question, serie, confettis,
     menu, accueil, PLAN, flecheCourbe, mnemo,
   });

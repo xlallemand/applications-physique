@@ -20,9 +20,10 @@
   const LENTILLES = [5, 10, 20];                   // distances focales proposées (cm)
   const NET = 0.3;                                 // tolérance de netteté (cm)
   const DIAM = 4;                                  // diamètre de la lentille (cm), pour le flou
-  // banc : abscisse dans la scène pour une position en cm
-  const X0 = -368, K = 7.0;
-  const X = cm => X0 + cm * K;
+  // banc : abscisse dans la scène pour une position en cm (X0 + K × cm) ; sur téléphone, le banc
+  // entier tient dans la largeur : échelle réduite et graduations moins nombreuses
+  const GRAND = { X0: -368, K: 7.0, largeur: 840, trait: 1, nombre: 10, hauteurs: 3 };
+  const PETIT = { X0: -170, K: 3.4, largeur: 400, trait: 5, nombre: 20, hauteurs: 5 };
   const Y_AXE = 46;                                // hauteur de l'axe optique au-dessus du rail (unités)
   let compteur = 0;                                // identifiants des filtres de flou (plusieurs simulateurs possibles)
 
@@ -39,15 +40,20 @@
     for (let mm = -55; mm <= 55; mm++) {
       const y = mm * U / 10, k = mm % 10 === 0 ? 12 : mm % 5 === 0 ? 8 : 4;
       S.ligne('deco', [xr, y], [xr + k, y], 'lt-regle-g');
-      if (mm % 10 === 0) S.texte('deco', [xr - 14, y], String(Math.abs(mm / 10)), { taille: 11, cls: 'lt-g-txt' });
+      if (mm % 10 === 0) S.texte('deco', [xr - 16, y], String(Math.abs(mm / 10)), { taille: 17, cls: 'lt-g-txt' });
     }
-    S.texte('deco', [xr + 22, -121], 'cm', { taille: 11, cls: 'lt-g-txt' });
+    S.texte('deco', [xr + 32, -117], 'cm', { taille: 16, cls: 'lt-g-txt' });
     S.ligne('deco', [xr - 4, 0], [118, 0], 'lt-axe-vue');
     return { S, U };
   }
 
   function simulateurBanc(zone) {
     const id = ++compteur;
+    let M = zone.clientWidth && zone.clientWidth < 600 ? PETIT : GRAND, X0 = M.X0, K = M.K;
+    const X = cm => X0 + cm * K;
+    // à l'ouverture, la page reste en haut ; elle ne défile qu'après une action de l'élève
+    let ouvert = false;
+    const defiler = e => { if (ouvert) LT.defiler(e); };
     const etat = { f: 10, xL: 25, xE: 70, construction: false };
     const f = () => etat.f;
     // image (calcul interne) : OA′ en cm, γ, réelle ou non
@@ -63,18 +69,18 @@
     // dessous, commandes à gauche, étapes à droite
     zone.innerHTML = `<div class="er-card">
       <div class="lt-sim-reglages">
-        <div class="lt-lentilles" role="group" aria-label="Choix de la lentille"><span class="lt-cmd-t">Lentille :</span>${LENTILLES.map(v => `<button type="button" class="btn-secondary" data-v="${v}" aria-pressed="false" aria-label="Lentille de distance focale ${v} cm">f′ = ${v} cm</button>`).join('')}</div>
+        <div class="lt-lentilles" role="group" aria-label="Choix de la lentille"><span class="lt-cmd-t">Lentille :</span>${LENTILLES.map(v => `<button type="button" class="btn-secondary" data-v="${v}" aria-pressed="false" aria-label="Lentille de distance focale ${v} cm">f′ = ${v} cm</button>`).join('')}</div>
       </div>
       <div class="lt-banc-cadre"><div class="lt-banc-int">
         <div class="lt-banc-vues" data-a="vues">
           <figure class="lt-vue lt-vue-banc" data-a="fObj"><figcaption>Objet (sur la lanterne)</figcaption><div data-a="vObj"></div></figure>
-          <figure class="lt-vue lt-vue-banc" data-a="fEcr"><figcaption>Écran <span data-a="etatEcran"></span></figcaption><div data-a="vEcr"></div></figure>
+          <figure class="lt-vue lt-vue-banc" data-a="fEcr"><figcaption>Écran : <span data-a="etatEcran"></span></figcaption><div data-a="vEcr"></div></figure>
           <span class="lt-vue-pointe" data-a="ptObj" aria-hidden="true"></span><span class="lt-vue-pointe" data-a="ptEcr" aria-hidden="true"></span>
         </div>
         <div class="lt-fig lt-fig-banc"></div>
       </div></div>
       <label class="lt-coche"><input type="checkbox" data-a="constr"> Afficher la construction</label>
-      <div data-a="constrZ" hidden><p class="lt-echelle">Schéma du banc : longueurs à l'échelle, hauteurs agrandies 3 fois.</p><div class="lt-fig lt-fig-constr"></div></div>
+      <div data-a="constrZ" hidden><p class="lt-echelle">Schéma du banc : longueurs à l'échelle, hauteurs agrandies <span data-a="fois">3</span> fois.</p><div class="lt-fig lt-fig-constr"></div></div>
       <div class="lt-manip lt-manip-banc">
         <div class="lt-manip-fig">
           <div class="lt-banc-cmd">
@@ -87,21 +93,25 @@
     const $ = a => zone.querySelector(`[data-a="${a}"]`);
 
     /* ----- Banc vu de côté ----- */
-    const S = OPT.scene(zone.querySelector('.lt-fig-banc'), { largeur: 840, hauteur: 250, aria: 'Banc d\'optique gradué de 0 à 100 cm : lanterne et objet au zéro, lentille et écran à déplacer' });
-    // rail gradué (fixe)
+    const S = OPT.scene(zone.querySelector('.lt-fig-banc'), { largeur: M.largeur, hauteur: 250, aria: 'Banc d\'optique gradué de 0 à 100 cm : lanterne et objet au zéro, lentille et écran à déplacer' });
+    // rail gradué, lanterne et objet (fixes)
+    function dessinerRail() {
+    S.vider('fond');
     S.poly('fond', [[X(-2), -62], [X(102), -62], [X(102), -76], [X(-2), -76]], 'lt-rail');
-    for (let c = 0; c <= 100; c++) {
+    for (let c = 0; c <= 100; c += M.trait) {
       const k = c % 10 === 0 ? 12 : c % 5 === 0 ? 8 : 5;
       S.ligne('fond', [X(c), -62], [X(c), -62 + k], 'lt-rail-g');
-      if (c % 10 === 0) S.texte('fond', [X(c), -92], String(c), { taille: 14, cls: 'lt-g-txt' });
+      if (c % M.nombre === 0) S.texte('fond', [X(c), -92], String(c), { taille: 14, cls: 'lt-g-txt' });
     }
-    S.texte('fond', [X(103.5), -90], 'cm', { taille: 11, cls: 'lt-g-txt', ancre: 'start' });
+    S.texte('fond', [M === PETIT ? 199 : X(103.5), -91], 'cm', { taille: 12, cls: 'lt-g-txt', ancre: M === PETIT ? 'end' : 'start' });   // téléphone : contre le bord droit, sans être coupé
     // lanterne et objet au zéro
     S.poly('fond', [[X(-6.5), -62], [X(-0.6), -62], [X(-0.6), 95], [X(-6.5), 95]], 'lt-lanterne');
-    S.texte('fond', [X(-3.5), 110], 'lanterne', { taille: 13, cls: 'lt-g-txt' });
+    S.texte('fond', [M === PETIT ? -M.largeur / 2 + 2 : X(-6.5), 110], 'lanterne', { taille: 13, cls: 'lt-g-txt', ancre: 'start' });
     S.poly('fond', [[X(-0.6), 10], [X(0.4), 10], [X(0.4), 82], [X(-0.6), 82]], 'lt-plaque');
     S.ligne('fond', [X(0), -62], [X(0), 10], 'lt-tige');
     S.texte('fond', [X(1.8), 92], 'objet', { taille: 13, cls: 'lt-g-txt', ancre: 'start' });
+    }
+    dessinerRail();
     const gL = OPT.svgEl('g', null, S.calque('deco')), gE = OPT.svgEl('g', null, S.calque('deco'));
     function dessinerBanc() {
       [gL, gE].forEach(g => { while (g.firstChild) g.removeChild(g.firstChild); });
@@ -111,7 +121,7 @@
       S.poly(gL, [[xl - 9, -62], [xl + 9, -62], [xl + 9, -54], [xl - 9, -54]], 'lt-cavalier');
       const pts = []; for (let a = 0; a <= 360; a += 15) pts.push([xl + 6 * Math.cos(a * Math.PI / 180), Y_AXE + 34 * Math.sin(a * Math.PI / 180)]);
       S.poly(gL, pts, 'lt-lentille-verre');
-      S.texte(gL, [xl, 98], `f′ = ${etat.f} cm`, { taille: 14, cls: 'lt-g-nom' });
+      S.texte(gL, [xl, 98], `f′ = ${etat.f} cm`, { taille: 14, cls: 'lt-g-nom' });
       // écran sur son support
       const xe = X(etat.xE);
       S.ligne(gE, [xe, -62], [xe, 0], 'lt-tige');
@@ -170,7 +180,7 @@
         flou.setAttribute('stdDeviation', 14);
         OPT.svgEl('ellipse', { cx: 6, cy: 0, rx: 70, ry: 70, class: 'lt-tache' }, gImg);
         // la bulle n'est écrite qu'une fois (une bulle ouverte reste attachée à son bouton)
-        const h = im.virtuelle ? `: aucune image nette ${BULLE.info('<b>Hors programme.</b> L\'objet est entre F et O : l\'image est virtuelle. On ne peut pas la recueillir sur un écran ; on la voit en regardant à travers la lentille, comme avec une loupe.', 'Hors programme : objet entre F et O')}` : ': aucune image nette';
+        const h = im.virtuelle ? `aucune image nette ${BULLE.info('<b>Hors programme.</b> L\'objet est entre F et O : l\'image est virtuelle. On ne peut pas la recueillir sur un écran ; on la voit en regardant à travers la lentille, comme avec une loupe.', 'Hors programme : objet entre F et O')}` : 'aucune image nette';
         if ($et.dataset.h !== h) { $et.innerHTML = h; $et.dataset.h = h; }
         bulleMise = im.virtuelle;
         return;
@@ -184,18 +194,17 @@
       const r = Math.max(AB * im.g, tache / 2) * vEcr.U;
       if (s > 0) OPT.svgEl('ellipse', { cx: -6 * im.g, cy: AB * im.g * vEcr.U / 2, rx: r * 0.8, ry: r * 0.8, class: 'lt-tache' }, gImg);
       lettre(gImg, -6 * im.g, 0, AB * im.g * vEcr.U, true, 'lt-lettre');
-      $et.textContent = dlt <= NET + 1e-9 ? ': image nette' : ': image floue';
+      $et.textContent = dlt <= NET + 1e-9 ? 'image nette' : 'image floue';
       $et.dataset.h = '';
     }
 
     /* ----- Construction (schéma du banc, hauteurs × 3) ----- */
-    const C = OPT.scene(zone.querySelector('.lt-fig-constr'), { largeur: 840, hauteur: 220, aria: 'Construction : lentille, foyers, objet AB, deux rayons issus de B et image A′B′' });
-    const KY = 3 * K;                               // hauteurs agrandies 3 fois
-    const P = p => [X(p[0]), p[1] * KY];
+    const C = OPT.scene(zone.querySelector('.lt-fig-constr'), { largeur: M.largeur, hauteur: 220, aria: 'Construction : lentille, foyers, objet AB, deux rayons issus de B et image A′B′' });
+    const P = p => [X(p[0]), p[1] * M.hauteurs * K];     // hauteurs agrandies (3 fois, 5 fois sur téléphone)
     function dessinerConstruction() {
       ['fond', 'deco', 'rayons', 'textes'].forEach(n => C.vider(n));
       if (!etat.construction) return;
-      const fc = f(), xl = etat.xL, B = [0, AB];
+      const fc = f(), xl = etat.xL, B = [0, AB], KY = M.hauteurs * K;
       C.ligne('fond', [X(-6), 0], [X(104), 0], 'opt-axe');
       C.lentille({ O: P([xl, 0]), f: fc * K, h: 4.6 * KY, calque: 'deco', axe: false });
       C.fleche('textes', P([0, 0]), P(B), 'opt-objet');
@@ -252,16 +261,28 @@
       $('ptObj').style.left = xo + 'px'; $('ptEcr').style.left = xe + 'px';
       $vues.style.height = Math.max($('fObj').offsetHeight, $('fEcr').offsetHeight) + 16 + 'px';
     }
-    if (window.ResizeObserver) new ResizeObserver(placerVues).observe($int); else addEventListener('resize', placerVues);
+    // téléphone tourné, fenêtre réduite : on passe d'une échelle du banc à l'autre
+    function echelle() {
+      const m = zone.clientWidth && zone.clientWidth < 600 ? PETIT : GRAND;
+      if (m !== M) {
+        M = m; X0 = M.X0; K = M.K;
+        S.svg.setAttribute('viewBox', `${-M.largeur / 2} -125 ${M.largeur} 250`);
+        C.svg.setAttribute('viewBox', `${-M.largeur / 2} -110 ${M.largeur} 220`);
+        dessinerRail(); tout();
+      }
+      $('fois').textContent = M.hauteurs;
+      placerVues();
+    }
+    if (window.ResizeObserver) new ResizeObserver(echelle).observe($int); else addEventListener('resize', echelle);
 
     /* ============================================================
        Déroulé guidé
        ============================================================ */
     const ETAPES = [
       { t: 'Mesurer la taille AB de l\'objet', entrer: mesurerAB },
-      { t: 'Lentille f′ = 10 cm à 40 cm de l\'objet', entrer: z => chercher(z, 40, false) },
+      { t: 'Lentille f′ = 10 cm à 40 cm de l\'objet', entrer: z => chercher(z, 40, false) },
       { t: 'Taille de l\'image et grandissement', entrer: z => grandissement(z, 40) },
-      { t: 'Lentille f′ = 10 cm à 20 cm de l\'objet', entrer: z => chercher(z, 20, true) },
+      { t: 'Lentille f′ = 10 cm à 20 cm de l\'objet', entrer: z => chercher(z, 20, true) },
     ];
     const ol = $('deroule');
     ol.innerHTML = ETAPES.map(e => `<li><span>${e.t}</span></li>`).join('') + '<li><span>Bilan</span></li>';
@@ -282,14 +303,14 @@
         <div class="er-actions"><button type="button" class="btn-primary">${k < ETAPES.length - 1 ? 'Suite →' : 'Voir le bilan →'}</button></div>`);
       $e.appendChild(d);
       d.querySelector('button').onclick = () => { k++; if (k < ETAPES.length) entrer(); else fin(); };
-      LT.defiler(d);
+      defiler(d);
     }
     // une question (une ou plusieurs parties) dans l'étape en cours
     function questions(z, parties, ok) {
       const d = LT.el('div');
       z.appendChild(d);
       LT.question(d, { parties }, { fin: () => ok() }, 'manip');
-      LT.defiler(d);
+      defiler(d);
     }
     // consigne vérifiée sur l'état du banc ; elle se coche quand elle est réussie
     function consigne(z, texte, test, ok) {
@@ -302,9 +323,9 @@
     /* ----- 1. Mesurer AB ----- */
     function mesurerAB(z) {
       z.innerHTML = '<p class="lt-li-aide">L\'objet est la lettre « d » découpée dans la plaque de la lanterne. On le représente par une flèche AB : A sur l\'axe optique, B en haut de la lettre.</p>';
-      questions(z, [{ type: 'nombre', q: 'Mesure la taille AB de la lettre avec la règle de la vue « Objet ».', label: 'AB =', unite: 'cm', aria: 'Taille de l\'objet en centimètres',
-        verifier: v => Math.abs(v - 3) <= 0.1 ? { ok: true } : Math.abs(v - 30) <= 1 ? { diag: 'La règle est graduée en centimètres : écris AB en cm (30 mm = 3,0 cm).' } : { diag: 'Lis la graduation au niveau du haut de la lettre : le 0 de la règle est sur l\'axe optique, au pied de la lettre.' },
-        remplir: i => { i.value = '3,0'; } }], () => { mesures.AB = 3; conclure('AB = 3,0 cm.'); });
+      questions(z, [{ type: 'nombre', q: 'Mesure la taille AB de la lettre avec la règle de la vue « Objet ».', label: 'AB =', unite: 'cm', aria: 'Taille de l\'objet en centimètres',
+        verifier: v => Math.abs(v - 3) <= 0.1 ? { ok: true } : Math.abs(v - 30) <= 1 ? { diag: 'La règle est graduée en centimètres : écris AB en cm (30 mm = 3,0 cm).' } : { diag: 'Lis la graduation au niveau du haut de la lettre : le 0 de la règle est sur l\'axe optique, au pied de la lettre.' },
+        remplir: i => { i.value = '3,0'; } }], () => { mesures.AB = 3; conclure('AB = 3,0 cm.'); });
     }
 
     /* ----- 2 et 4. Chercher l'image nette ----- */
@@ -312,36 +333,36 @@
       z.innerHTML = '<div data-a="c1"></div><div data-a="c2"></div><div data-a="c3"></div>';
       const c1 = z.querySelector('[data-a="c1"]'), c2 = z.querySelector('[data-a="c2"]'), c3 = z.querySelector('[data-a="c3"]');
       const bonne = () => etat.f === 10 && Math.abs(etat.xL - OA) < 0.05;
-      consigne(c1, `Choisis la lentille de distance focale f′ = 10 cm et place-la à ${OA} cm de l'objet.`, bonne, () => {
+      consigne(c1, `Choisis la lentille de distance focale f′ = 10 cm et place-la à ${OA} cm de l'objet.`, bonne, () => {
         c2.innerHTML = `<p class="lt-consigne">Déplace l'écran jusqu'à ce que l'image soit <b>nette</b> (± 1 mm pour finir), puis valide.</p>
           <div class="er-actions"><button type="button" class="btn-primary" data-a="nette">L'image est nette</button></div><div data-a="ret" aria-live="polite"></div>`;
         const ret = c2.querySelector('[data-a="ret"]');
         let err = 0;
         c2.querySelector('[data-a="nette"]').onclick = () => {
-          if (!bonne()) { ret.innerHTML = `<p class="ph-msg">Remets la lentille f′ = 10 cm à ${OA} cm de l'objet.</p>`; return; }
+          if (!bonne()) { ret.innerHTML = `<p class="ph-msg">Remets la lentille f′ = 10 cm à ${OA} cm de l'objet.</p>`; return; }
           if (!nette()) {
             err++;
             const im = image();
             ret.innerHTML = `<div class="callout-danger er-retour"><p><b class="er-ko">Ce n'est pas ça.</b> L'image est encore floue : ${etat.xE < im.xi ? 'éloigne' : 'rapproche'} l'écran de la lentille.</p>${err >= 2 ? '<p class="er-petit">Regarde la vue « Écran » : les bords de la lettre doivent être bien nets.</p>' : ''}</div>`;
-            LT.defiler(ret); return;
+            defiler(ret); return;
           }
           c2.querySelector('[data-a="nette"]').disabled = true;
           ret.innerHTML = `<p class="ph-ok">✓ Image nette, écran à ${fmt(etat.xE, 1)} cm sur le banc.</p>`;
           mesures['xE' + OA] = etat.xE;
           suiteNette(c3, OA, deuxieme);
         };
-        LT.defiler(c2);
+        defiler(c2);
       });
     }
     function suiteNette(z, OA, deuxieme) {
       const xi = OA + OPT.conjuguer(-OA, 10), OAi = xi - OA;
       const lectureOAi = {
-        type: 'nombre', q: 'Calcule la distance OA′ entre la lentille et l\'écran.', label: 'OA′ =', unite: 'cm', aria: 'Distance OA′ en centimètres',
+        type: 'nombre', q: 'Calcule la distance OA′ entre la lentille et l\'écran.', label: 'OA′ =', unite: 'cm', aria: 'Distance OA′ en centimètres',
         verifier: v => (Math.abs(v - (mesures['xE' + OA] - OA)) <= 0.15 || Math.abs(v - OAi) <= 0.35) ? { ok: true }
           : Math.abs(v - mesures['xE' + OA]) <= 0.15 ? { diag: `${fmt(mesures['xE' + OA], 1)} cm est la position de l'écran sur le banc. OA′ est la distance de la lentille (à ${OA} cm) à l'écran : fais la différence.` }
-          : { diag: `OA′ = position de l'écran − position de la lentille = ${fmt(mesures['xE' + OA], 1)} − ${OA}.` },
+          : { diag: `OA′ = position de l'écran − position de la lentille = ${fmt(mesures['xE' + OA], 1)} − ${OA}.` },
         remplir: i => { i.value = fmt(mesures['xE' + OA] - OA, 1); },
-        solution: () => `OA′ = ${fmt(mesures['xE' + OA], 1)} − ${OA} = ${fmt(mesures['xE' + OA] - OA, 1)} cm${deuxieme ? '' : ' (environ 13,3 cm)'}.`,
+        solution: () => `OA′ = ${fmt(mesures['xE' + OA], 1)} − ${OA} = ${fmt(mesures['xE' + OA] - OA, 1)} cm${deuxieme ? '' : ' (environ 13,3 cm)'}.`,
       };
       const parties = deuxieme ? [lectureOAi] : [
         { type: 'choix', q: 'Y a-t-il plusieurs positions de l\'écran qui donnent une image nette ?', options: [{ id: 'non', label: 'Non, une seule' }, { id: 'oui', label: 'Oui, plusieurs' }], bonne: 'non', melanger: false,
@@ -355,36 +376,36 @@
       questions(z, parties, () => {
         mesures['OAi' + OA] = mesures['xE' + OA] - OA;
         if (deuxieme) grandissement20(z);
-        else conclure(`Une seule position de l'écran donne une image nette, en A′ : OA′ ≈ 13,3 cm. L'image est renversée.`);
+        else conclure(`Une seule position de l'écran donne une image nette, en A′ : OA′ ≈ 13,3 cm. L'image est renversée.`);
       });
     }
 
     /* ----- 3. Taille de l'image et grandissement (lentille à 40 cm) ----- */
     function grandissement(z, OA) {
-      z.innerHTML = '<p class="lt-li-aide">Garde l\'image nette sur l\'écran (lentille f′ = 10 cm à 40 cm).</p>';
+      z.innerHTML = '<p class="lt-li-aide">Garde l\'image nette sur l\'écran (lentille f′ = 10 cm à 40 cm).</p>';
       const OAi = mesures['OAi' + OA] || 13.3;
       questions(z, [
-        { type: 'nombre', q: 'Mesure la taille A′B′ de l\'image avec la règle de la vue « Écran ».', label: 'A′B′ =', unite: 'cm', aria: 'Taille de l\'image en centimètres',
+        { type: 'nombre', q: 'Mesure la taille A′B′ de l\'image avec la règle de la vue « Écran ».', label: 'A′B′ =', unite: 'cm', aria: 'Taille de l\'image en centimètres',
           verifier: v => Math.abs(v - 1) <= 0.1 ? { ok: true } : Math.abs(v - 10) <= 1 ? { diag: 'La règle est graduée en centimètres : écris A′B′ en cm.' } : Math.abs(v - 3) <= 0.1 ? { diag: '3,0 cm est la taille de l\'objet AB. Mesure l\'image, sur l\'écran.' } : { diag: 'Lis la graduation au bout de la lettre : le 0 de la règle est sur l\'axe optique. Garde l\'image nette.' },
           remplir: i => { i.value = '1,0'; } },
-        { type: 'nombre', q: 'Calcule le grandissement γ = A′B′ / AB (deux chiffres significatifs).', label: 'γ = A′B′ / AB =', calc: true, aria: 'Grandissement par les tailles',
-          verifier: v => Math.abs(v - 1 / 3) <= 0.01 ? { ok: true } : Math.abs(v - 3) <= 0.05 ? { diag: 'γ = A′B′ / AB : la taille de l\'image divisée par la taille de l\'objet.' } : { diag: 'γ = A′B′ / AB = 1,0 / 3,0.' },
-          remplir: i => { i.value = '0,33'; }, solution: 'γ = A′B′ / AB = 1,0 / 3,0 ≈ 0,33.' },
-        { type: 'nombre', q: `Calcule aussi OA′ / OA, avec OA = 40 cm et ta mesure OA′ = ${fmt(OAi, 1)} cm (deux chiffres significatifs).`, label: 'OA′ / OA =', calc: true, aria: 'Rapport des distances',
-          verifier: v => Math.abs(v - OAi / 40) <= 0.01 ? { ok: true } : Math.abs(v - 40 / OAi) <= 0.05 ? { diag: 'Divise OA′ par OA : la distance de l\'image par la distance de l\'objet.' } : { diag: `OA′ / OA = ${fmt(OAi, 1)} / 40.` },
-          remplir: i => { i.value = LT.sig(OAi / 40, 2); }, solution: `OA′ / OA = ${fmt(OAi, 1)} / 40 ≈ ${LT.sig(OAi / 40, 2)} : la même valeur que A′B′ / AB.` },
-      ], () => conclure('γ = A′B′ / AB = OA′ / OA ≈ 0,33 : γ < 1, l\'image est plus petite que l\'objet.'));
+        { type: 'nombre', q: 'Calcule le grandissement γ = A′B′ / AB (deux chiffres significatifs).', label: 'γ = A′B′ / AB =', calc: true, aria: 'Grandissement par les tailles',
+          verifier: v => Math.abs(v - 1 / 3) <= 0.01 ? { ok: true } : Math.abs(v - 3) <= 0.05 ? { diag: 'γ = A′B′ / AB : la taille de l\'image divisée par la taille de l\'objet.' } : { diag: 'γ = A′B′ / AB = 1,0 / 3,0.' },
+          remplir: i => { i.value = '0,33'; }, solution: 'γ = A′B′ / AB = 1,0 / 3,0 ≈ 0,33.' },
+        { type: 'nombre', q: `Calcule aussi OA′ / OA, avec OA = 40 cm et ta mesure OA′ = ${fmt(OAi, 1)} cm (deux chiffres significatifs).`, label: 'OA′ / OA =', calc: true, aria: 'Rapport des distances',
+          verifier: v => Math.abs(v - OAi / 40) <= 0.01 ? { ok: true } : Math.abs(v - 40 / OAi) <= 0.05 ? { diag: 'Divise OA′ par OA : la distance de l\'image par la distance de l\'objet.' } : { diag: `OA′ / OA = ${fmt(OAi, 1)} / 40.` },
+          remplir: i => { i.value = LT.sig(OAi / 40, 2); }, solution: `OA′ / OA = ${fmt(OAi, 1)} / 40 ≈ ${LT.sig(OAi / 40, 2)} : la même valeur que A′B′ / AB.` },
+      ], () => conclure('γ = A′B′ / AB = OA′ / OA ≈ 0,33 : γ < 1, l\'image est plus petite que l\'objet.'));
     }
     // lentille à 20 cm : γ = 1
     function grandissement20(z) {
       questions(z, [
-        { type: 'nombre', q: 'Mesure la taille A′B′ de l\'image.', label: 'A′B′ =', unite: 'cm', aria: 'Taille de l\'image en centimètres',
+        { type: 'nombre', q: 'Mesure la taille A′B′ de l\'image.', label: 'A′B′ =', unite: 'cm', aria: 'Taille de l\'image en centimètres',
           verifier: v => Math.abs(v - 3) <= 0.1 ? { ok: true } : Math.abs(v - 30) <= 1 ? { diag: 'La règle est graduée en centimètres : écris A′B′ en cm.' } : { diag: 'Lis la graduation au bout de la lettre : le 0 de la règle est sur l\'axe optique. Garde l\'image nette.' },
           remplir: i => { i.value = '3,0'; } },
-        { type: 'nombre', q: 'Calcule le grandissement γ = A′B′ / AB.', label: 'γ =', aria: 'Grandissement',
-          verifier: v => Math.abs(v - 1) <= 0.03 ? { ok: true } : { diag: 'γ = A′B′ / AB = 3,0 / 3,0.' },
-          remplir: i => { i.value = '1'; }, solution: 'γ = A′B′ / AB = 3,0 / 3,0 = 1, et OA′ / OA = 20 / 20 = 1.' },
-      ], () => conclure('OA′ = OA = 20 cm et γ = 1 : l\'image, renversée, a la même taille que l\'objet.'));
+        { type: 'nombre', q: 'Calcule le grandissement γ = A′B′ / AB.', label: 'γ =', aria: 'Grandissement',
+          verifier: v => Math.abs(v - 1) <= 0.03 ? { ok: true } : { diag: 'γ = A′B′ / AB = 3,0 / 3,0.' },
+          remplir: i => { i.value = '1'; }, solution: 'γ = A′B′ / AB = 3,0 / 3,0 = 1, et OA′ / OA = 20 / 20 = 1.' },
+      ], () => conclure('OA′ = OA = 20 cm et γ = 1 : l\'image, renversée, a la même taille que l\'objet.'));
     }
 
     /* ----- 5. Bilan ----- */
@@ -392,9 +413,9 @@
       k = ETAPES.length; marquer();
       SOM.marquer({ fait: true });
       $e.innerHTML = `<h4 class="lt-etape-titre">${k + 1}. Bilan</h4>
-        <div class="cle lt-bilan"><p><b class="cle-titre">Grandissement.</b> γ = A′B′ / AB = OA′ / OA.</p>
+        <div class="cle lt-bilan"><p><b class="cle-titre">Grandissement.</b> γ = A′B′ / AB = OA′ / OA.</p>
           <p>Pour une position de la lentille, une seule position de l'écran donne une image nette : l'écran est en A′. L'image réelle est renversée ; γ > 1 : elle est plus grande que l'objet, γ < 1 : plus petite.</p></div>
-        <p class="lt-li-aide">Essaie librement : les autres lentilles, d'autres positions, et la lentille f′ = 10 cm à moins de 10 cm de l'objet.</p>
+        <p class="lt-li-aide">Essaie librement : les autres lentilles, d'autres positions, et la lentille f′ = 10 cm à moins de 10 cm de l'objet.</p>
         <div class="er-actions"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer</button>
           <a class="btn-primary" style="text-decoration:none" href="../../modele-oeil/modules/module_1_manip.html" target="_blank" rel="noopener">Module 3 : l'œil ↗</a></div>`;
       $e.querySelector('[data-a="re"]').onclick = () => { k = 0; Object.keys(mesures).forEach(x => delete mesures[x]); etat.f = 10; etat.xL = 25; etat.xE = 70; tout(); entrer(); };
@@ -403,6 +424,7 @@
 
     tout();
     entrer();
+    ouvert = true;
     LT.bancEnCours = { etat, image, nette, regler, tout };        // utile pour vérifier l'application
     return LT.bancEnCours;
   }

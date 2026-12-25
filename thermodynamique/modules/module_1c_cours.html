@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : volume molaire et masse volumique d'un gaz — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="th.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="th.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 3 / 3</span>
+    <h2 class="er-titre">Volume molaire et masse volumique d'un gaz</h2>
+    <p class="er-contexte">Deux conséquences de PV = nRT : tous les gaz ont le même volume molaire dans les mêmes conditions, et la masse volumique d'un gaz dépend de sa pression et de sa température.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1c : volume molaire et masse volumique.
+   1. Loi d'Avogadro-Ampère : Vm = V / n = RT / P, 24,4 L·mol⁻¹ à 20 °C et 1 bar
+   2. Masse volumique ρ = PM / (RT) : démonstration à savoir refaire ; air à 20 °C et 1 bar
+   3. Montgolfière : l'air chaud est moins dense que l'air froid
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, cs, fr, proche, CALC, R, K0 } = TH;
+const c = h => `<span class="c">${h}</span>`;
+const LMOL = 'L·mol<sup>−1</sup>', KGM3 = 'kg·m<sup>−3</sup>';
+
+/* ---------- 1. Volume molaire ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Volume molaire : le même pour tous les gaz');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Le volume molaire V<sub>m</sub> est le volume occupé par une mole de gaz : V<sub>m</sub> = V / n. Avec PV = nRT :</p>
+      <div class="cle"><p class="crs-formule">V<sub>m</sub> = ${fr('V', 'n')} = ${fr('RT', 'P')}</p>
+        <p><b>Loi d'Avogadro-Ampère :</b> dans les mêmes conditions de température et de pression, tous les gaz (parfaits) ont le même volume molaire, quelle que soit leur nature.</p></div>
+    </div>
+    ${exemple(`<p>Volume molaire à 20 °C et 1 bar :</p>${demo([`V<sub>m</sub> = ${fr('RT', 'P')}`, `= ${fr('8,31 × 293,15', '1,0 × 10<sup>5</sup>')}`, '≈ 2,44 × 10<sup>−2</sup> m<sup>3</sup>·mol<sup>−1</sup>', `= ${c('24,4 L·mol<sup>−1</sup>')}`])}`)}`);
+  const [th, Pb] = hasard([[0, 1.013], [25, 1.0], [-10, 1.013], [100, 1.0]]);
+  const Vm = R * (th + K0) / (Pb * 1e5) * 1e3;
+  c_.aToi(carte, [
+    { titre: 'Calcule le volume molaire', parties: [{ type: 'nombre', q: `Calcule V<sub>m</sub> à ${fmt(th)} °C et ${fmt(Pb)} bar, en L·mol<sup>−1</sup>.`, label: 'V<sub>m</sub> =', valeur: Vm, rel: .01, unite: LMOL + CALC, signe: false,
+      diag: v => (proche(v, Vm / 1e3, .02) ? 'RT/P donne des m<sup>3</sup>·mol<sup>−1</sup> : multiplie par 10<sup>3</sup> pour avoir des L·mol<sup>−1</sup>.' : proche(v, R * th / (Pb * 1e5) * 1e3, .02) ? 'La température doit être en kelvins.' : `V<sub>m</sub> = ${fr('RT', 'P')} avec T en K et P en Pa.`),
+      solution: demo([`V<sub>m</sub> = ${fr('RT', 'P')}`, `= ${fr(`8,31 × ${fmt(th + K0)}`, `${fmt(Pb)} × 10<sup>5</sup>`)}`, `≈ ${cs(Vm, 3)} ${LMOL}`]) }] },
+    { titre: 'Interprète', parties: [{ type: 'choix', q: 'Dans les mêmes conditions, une mole d\'hélium et une mole de dioxyde de carbone occupent :', options: [o('m', 'le même volume'), o('h', 'un volume plus grand pour l\'hélium'), o('c', 'un volume plus grand pour le CO<sub>2</sub>')], bonne: 'm',
+      indice: 'V<sub>m</sub> = RT/P ne dépend pas de la nature du gaz.', solution: '<p>V<sub>m</sub> = RT/P : le même pour tous les gaz (loi d\'Avogadro-Ampère).</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Masse volumique ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Masse volumique d\'un gaz parfait (à savoir refaire)');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Un gaz de masse molaire M, de masse m = n M, occupe le volume V = nRT / P.</p>
+      ${demo([`ρ = ${fr('m', 'V')}`, `= ${fr('n M', 'V')}`, `> avec ${fr('n', 'V')} = ${fr('P', 'RT')} (tiré de PV = nRT) :`, `ρ = ${fr('P M', 'R T')}`])}
+      <div class="cle"><p class="crs-formule">ρ = ${fr('P M', 'R T')}</p><p>ρ en kg·m<sup>−3</sup>, P en Pa, <b>M en kg·mol<sup>−1</sup></b>, T en K. ρ augmente avec la pression et diminue quand la température augmente.</p></div>
+    </div>
+    ${exemple(`<p>Air (M = 29 g·mol<sup>−1</sup>) à 20 °C sous 1,0 bar :</p>${demo([`ρ = ${fr('P M', 'R T')}`, `= ${fr('1,0 × 10<sup>5</sup> × 29 × 10<sup>−3</sup>', '8,31 × 293')}`, `≈ ${c('1,2 kg·m<sup>−3</sup>')}`])}`)}`);
+  const [nom, M, th, Pb] = hasard([['L\'hélium (M = 4,0 g·mol<sup>−1</sup>)', 4.0, 20, 1.0], ['L\'air (M = 29 g·mol<sup>−1</sup>)', 29, -40, 0.30], ['Le dioxyde de carbone (M = 44 g·mol<sup>−1</sup>)', 44, 25, 1.0], ['Le dioxygène (M = 32 g·mol<sup>−1</sup>)', 32, 0, 1.013]]);
+  const rho = Pb * 1e5 * M * 1e-3 / (R * (th + K0));
+  c_.aToi(carte, [
+    { titre: 'Calcule une masse volumique', enonce: `<p>${nom} est à ${fmt(th)} °C sous ${fmt(Pb)} bar.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule sa masse volumique ρ.', label: 'ρ =', valeur: rho, rel: .02, unite: KGM3 + CALC, signe: false,
+        diag: v => (proche(v, rho * 1e3, .03) ? 'La masse molaire doit être en kg·mol<sup>−1</sup> : 29 g·mol<sup>−1</sup> = 29 × 10<sup>−3</sup> kg·mol<sup>−1</sup>.' : proche(v, Pb * 1e5 * M * 1e-3 / (R * th), .03) ? 'La température doit être en kelvins.' : `ρ = ${fr('P M', 'R T')} en unités SI.`),
+        solution: demo([`ρ = ${fr('P M', 'R T')}`, `= ${fr(`${fmt(Pb)} × 10<sup>5</sup> × ${fmt(M)} × 10<sup>−3</sup>`, `8,31 × ${fmt(th + K0)}`)}`, `≈ ${cs(rho, 2)} ${KGM3}`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Montgolfière ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Pourquoi une montgolfière s\'élève');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>On chauffe l'air d'une montgolfière ; l'enveloppe est ouverte en bas, donc la pression de l'air intérieur reste celle de l'air extérieur. Avec ρ = PM / (RT) : quand T augmente à P constante, <b>ρ diminue</b> : une partie de l'air sort de l'enveloppe.</p>
+      <div class="cle"><p>L'air chaud est <b>moins dense</b> que l'air froid : le ballon et son air deviennent plus légers que l'air extérieur qu'ils déplacent ; la poussée d'Archimède l'emporte sur le poids.</p></div>
+    </div>
+    ${exemple(demo([`ρ<sub>20 °C</sub> = ${fr('1,0 × 10<sup>5</sup> × 29 × 10<sup>−3</sup>', '8,31 × 293')}`, `≈ 1,19 kg·m<sup>−3</sup>`, `ρ<sub>90 °C</sub> = ${fr('1,0 × 10<sup>5</sup> × 29 × 10<sup>−3</sup>', '8,31 × 363')}`, `≈ ${c('0,96 kg·m<sup>−3</sup>')}`]))}`);
+  const th = hasard([70, 80, 100, 110]);
+  const k = (20 + K0) / (th + K0);
+  c_.aToi(carte, [
+    { titre: 'Compare', parties: [
+      { type: 'choix', q: 'On chauffe l\'air d\'une montgolfière, ouverte en bas. La masse d\'air contenue dans l\'enveloppe :', options: [o('d', 'diminue'), o('a', 'augmente'), o('i', 'ne change pas')], bonne: 'd',
+        indice: 'À P constante, ρ = PM/(RT) diminue quand T augmente ; le volume de l\'enveloppe ne change pas.', solution: '<p>ρ diminue, le volume est le même : la masse d\'air diminue (de l\'air sort par l\'ouverture).</p>' },
+      { type: 'nombre', q: `Par combien est multipliée la masse volumique de l'air quand on le chauffe de 20 °C à ${fmt(th)} °C (à pression constante) ?`, label: 'facteur :', valeur: k, rel: .01, unite: CALC, signe: false,
+        diag: v => (proche(v, 20 / th, .03) ? 'Les températures doivent être en kelvins.' : proche(v, 1 / k, .02) ? 'C\'est l\'inverse : ρ est inversement proportionnelle à T.' : `ρ est proportionnelle à 1/T : facteur = ${fr('T<sub>froid</sub>', 'T<sub>chaud</sub>')}.`),
+        solution: demo([`${fr('ρ<sub>chaud</sub>', 'ρ<sub>froid</sub>')} = ${fr('T<sub>froid</sub>', 'T<sub>chaud</sub>')}`, `= ${fr('293', fmt(th + 273))}`, `≈ ${cs(k, 2)}`]) }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="th-nobr">V<sub>m</sub> = ${fr('V', 'n')} = ${fr('RT', 'P')}</p><p>Le même pour tous les gaz dans les mêmes conditions (Avogadro-Ampère) : ≈ 24,4 L·mol<sup>−1</sup> à 20 °C et 1 bar.</p></div>
+    <div class="cle"><p class="th-nobr">ρ = ${fr('m', 'V')} = ${fr('n M', 'V')} = ${fr('P M', 'R T')}</p><p>À savoir retrouver (M en kg·mol<sup>−1</sup>) ; air à 20 °C et 1 bar : ≈ 1,2 kg·m<sup>−3</sup>.</p></div>
+    <div class="cle"><p>À pression constante, un gaz chaud est moins dense : la montgolfière s'élève.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions sur le gaz parfait →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#vm">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+TH.menu('module_1c_cours');
+</script>
+</body>
+</html>

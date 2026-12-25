@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : séparer, ampoule à décanter — Synthèse organique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sor.css">
+<link rel="stylesheet" href="../../assets/synthese.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sor.js"></script>
+<script src="../../assets/synthese.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 2 / 4</span>
+    <h2 class="er-titre">Séparer : l'ampoule à décanter</h2>
+    <p class="er-contexte">Après la transformation, le produit est mélangé aux réactifs restants, au catalyseur et à l'eau. Le traitement commence souvent par une <b>extraction</b> dans une ampoule à décanter, puis un <b>séchage</b> de la phase organique.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2b : séparer.
+   1. Ampoule à décanter : deux phases non miscibles, la moins dense en haut ;
+      chaque espèce va dans la phase où elle est le plus soluble
+   2. Relargage (eau salée : l'ester moins soluble, la phase aqueuse plus dense),
+      séchage au sulfate de magnésium anhydre (poudre blanche → pâte hydratée), filtration
+   Densités : eau 1,00 ; eau salée 1,2 ; cyclohexane 0,78 ; dichlorométhane 1,33 ;
+   éthoxyéthane (éther) 0,71 ; acétate d'isoamyle 0,87
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt } = SOR;
+
+/* ---------- 1. Ampoule à décanter ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. L\'ampoule à décanter');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="sor-figs2">${SYNTHESE.figure('ampoule', { haut: { nom: 'phase organique (d = 0,87)' }, bas: { nom: 'phase aqueuse (d = 1,2)' } })}
+        <div><p>On verse le mélange et une phase aqueuse dans l'ampoule, on la <b>bouche</b>, on <b>agite</b> en <b>dégazant</b> (robinet ouvert, ampoule retournée), puis on laisse <b>décanter</b>. On ôte le bouchon avant d'ouvrir le robinet.</p>
+          <div class="cle"><p><b class="cle-titre">Deux phases.</b> Deux liquides <b>non miscibles</b> forment deux phases ; la <b>moins dense est en haut</b>.</p>
+            <p>Chaque espèce se trouve dans la phase où elle est <b>le plus soluble</b> : les espèces ioniques et polaires (acides, sels) dans la phase aqueuse, l'ester dans la phase organique.</p></div></div></div>
+    </div>
+    ${exemple(`<p>Synthèse de l'acétate d'isoamyle : on ajoute de l'eau salée (d = 1,2) au mélange.</p>
+      ${demo(['Acétate d\'isoamyle (d = 0,87), peu soluble dans l\'eau : phase organique.', '> 0,87 < 1,2 : la phase organique est en haut.', 'Acide éthanoïque, acide sulfurique : très solubles dans l\'eau.', '> Ils passent dans la phase aqueuse, en bas, qu\'on élimine par le robinet.'])}`)}`);
+  const [solv, d] = hasard([['cyclohexane', 0.78], ['dichlorométhane', 1.33], ['éthoxyéthane (éther)', 0.71]]);
+  const haut = d < 1 ? 'org' : 'aq';
+  c_.aToi(carte, [
+    { titre: 'Où sont les phases ?', enonce: `<p>On extrait un produit avec du ${solv} (d = ${fmt(d)}), non miscible à l'eau (d = 1,00).</p>`, parties: [
+      { type: 'choix', q: 'La phase organique est :', options: [o('org', 'en haut'), o('aq', 'en bas')], bonne: haut, melanger: false,
+        indice: 'La phase la moins dense est en haut : compare les densités.', solution: `<p>${d < 1 ? `${fmt(d)} < 1,00 : la phase organique est en haut.` : `${fmt(d)} > 1,00 : la phase organique est en bas.`}</p>` },
+      { type: 'choix', q: 'Les ions sodium et chlorure (sel) sont :', options: [o('aq', 'dans la phase aqueuse'), o('org', 'dans la phase organique')], bonne: 'aq',
+        indice: 'Les ions sont très solubles dans l\'eau, pas dans un solvant organique.', solution: '<p>Les ions restent dans la phase aqueuse.</p>' },
+      { type: 'choix', q: 'Avant d\'ouvrir le robinet pour vider la phase du bas, il faut :', options: [o('b', 'ôter le bouchon'), o('a', 'agiter encore')], bonne: 'b',
+        indice: 'L\'air doit pouvoir entrer par le haut pour que le liquide s\'écoule.', solution: '<p>On ôte le bouchon : sinon le liquide ne s\'écoule pas.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Relargage, séchage ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Relargage et séchage');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Relargage.</b> On utilise de l'<b>eau salée</b> plutôt que de l'eau : le produit organique y est <b>moins soluble</b> (il passe davantage dans la phase organique), et la phase aqueuse est <b>« alourdie »</b> (plus dense), ce qui sépare mieux les phases.</p></div>
+      <div class="cle"><p><b class="cle-titre">Séchage.</b> La phase organique récupérée contient encore un peu d'eau. On ajoute du <b>sulfate de magnésium anhydre</b>, poudre blanche qui capte l'eau et forme une <b>pâte hydratée</b> ; on en ajoute jusqu'à ce que de la poudre reste libre. On <b>filtre</b> ensuite pour retirer le solide.</p></div>
+    </div>
+    ${exemple(`${demo(['Lavage à l\'eau salée, décantation, élimination de la phase aqueuse.', 'Phase organique dans un erlenmeyer sec + sulfate de magnésium anhydre.', '> La poudre s\'agglomère : il y avait de l\'eau.', 'Filtration : on recueille la phase organique sèche.'])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Traitement', parties: [
+      { type: 'choix', q: 'L\'eau salée sert à :', options: [o('r', 'rendre le produit moins soluble dans la phase aqueuse et l\'alourdir'), o('s', 'sécher la phase organique'), o('c', 'catalyser la réaction')], bonne: 'r', colonne: true,
+        indices: { s: 'Le séchage se fait ensuite, avec un solide anhydre.', c: 'La réaction est terminée.' }, solution: '<p>Relargage : le produit est moins soluble dans l\'eau salée, et la phase aqueuse plus dense.</p>' },
+      { type: 'choix', q: 'Le sulfate de magnésium anhydre :', options: [o('e', 'capte l\'eau restant dans la phase organique'), o('p', 'réagit avec le produit'), o('d', 'dissout le produit')], bonne: 'e', colonne: true,
+        indices: { p: 'C\'est un desséchant : il ne réagit pas avec le produit.', d: 'C\'est un solide qu\'on retire ensuite par filtration.' }, solution: '<p>Il capte l\'eau (pâte hydratée) ; on le retire par filtration.</p>' },
+      { type: 'choix', q: 'Après le séchage, on :', options: [o('f', 'filtre'), o('d', 'décante'), o('c', 'chauffe à reflux')], bonne: 'f',
+        indice: 'Il faut séparer un solide d\'un liquide.', solution: '<p>On filtre pour séparer le solide hydraté de la phase organique.</p>' }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Ampoule à décanter : deux phases non miscibles, la <b>moins dense en haut</b>. Chaque espèce est dans la phase où elle est le plus soluble. Agiter en dégazant ; ôter le bouchon avant d'ouvrir le robinet.</p></div>
+    <div class="cle"><p>Relargage : eau salée, produit moins soluble et phase aqueuse plus dense.</p><p>Séchage : sulfate de magnésium anhydre (poudre blanche → pâte), puis filtration.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2c_cours.html">Cours : purifier →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#separer">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+SOR.menu('module_2b_cours');
+</script>
+</body>
+</html>

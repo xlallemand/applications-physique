@@ -15,7 +15,9 @@
      LG.figure(def, regles, sansCible)    figure statique (code SVG)
      LG.bacASable(root, def)              graphique + règle, sans tableau
      LG.poserQuestion(root, def, opts)    déroulé d'une question (règle, tableau, calcul)
-     LG.lancerQuiz(opts)                  enchaînement de questions notées
+     LG.lancerQuiz(opts)                  enchaînement de questions notées (opts.bank : liste ou fonction de tirage)
+     LG.solution(def)                     solution rédigée (code HTML) : règle bien placée, tableau, calcul
+     LG.entre(a, b, pas), LG.melanger(t)  tirages au hasard
      LG.svgGraphique(def, R, A)           code du SVG interactif (scène, outil, loupe)
      LG.pointeur(svg, def, R, A, o)       toucher des points sur la courbe (voir plus bas)
      LG.accrocher(def, R, A, t)           date « aimantée » (sommet, creux, graduation) près de t
@@ -35,10 +37,10 @@
      cadre : { x0, x1, yTop, yBot } (mm papier) — zone du graphique, par défaut celle de LG,
      graphe(R, A, def) : dessin propre à l'application (code SVG) à la place du quadrillage et de la courbe }
 
-   opts (poserQuestion) : { onFini(points, max, { valeur, methode, n }), onSuivant(), onPasser(),
+   opts (poserQuestion) : { onFini(points, max, { valeur, methode, n }), onSuivant(), onSolution() (solution affichée : 0 point),
      onErreur() : appelée à chaque vérification fausse (tableau, calcul, division, lecture directe),
      boutonSuivant : false → pas de bouton « Question suivante » à la fin,
-     boutonPasser : false → pas de bouton « Passer »,
+     boutonSolution : false → pas de bouton « Afficher la solution »,
      sansPoints : true → le résultat n'affiche pas les points,
      frequence : true → rappel de f = 1 / T avec le résultat (question de période),
      choixMethode : true → option à cocher « Lecture directe » / « Règle et tableau » (question de période),
@@ -82,7 +84,7 @@
 
   /* Symbole avec indice : « U_max » → U<sub>max</sub> (HTML) ou tspan (SVG) */
   function symH(s) { const i = s.indexOf('_'); return i < 0 ? s : s.slice(0, i) + '<sub>' + s.slice(i + 1) + '</sub>'; }
-  function symS(s) { const i = s.indexOf('_'); return i < 0 ? s : s.slice(0, i) + `<tspan dy="1.2" font-size="3.2">${s.slice(i + 1)}</tspan>`; }
+  function symS(s) { const i = s.indexOf('_'); return i < 0 ? s : s.slice(0, i) + `<tspan dy="1.2" font-size="3.9">${s.slice(i + 1)}</tspan>`; }
 
   /* ============================================================
      GRAPHIQUE
@@ -174,7 +176,9 @@
   /* ---------- Analyse de la question : axe mesuré, distances attendues ---------- */
   function analyser(def, R) {
     const f = fonction(def), g = def.grandeur || {};
-    const A = { f: f, type: def.type };
+    const A = { f: f, type: def.type, base: 0 };
+    // valeur au départ de la mesure : 0, ou la première graduation quand l'axe ne passe pas par 0
+    const origine = axe => (axe.min <= 0 && axe.max >= 0 ? 0 : axe.min);
     if (def.type === 'periode') {
       const T = def.signal.periode, Tmm = T * R.mmX;
       const dispo = Math.min(L, (def.axeX.max - def.axeX.min) * R.mmX);
@@ -198,27 +202,31 @@
       A.nLim = nLim;
     } else if (def.type === 'max') {
       const e = extremums(def, f);
-      A.axe = def.axeY; A.mm = R.mmY; A.exact = e.max; A.tMax = e.tMax;
-      A.liste = [{ n: 1, mm: e.max * R.mmY }]; A.nMax = 1;
+      A.axe = def.axeY; A.mm = R.mmY; A.exact = e.max; A.tMax = e.tMax; A.base = origine(def.axeY);
+      A.liste = [{ n: 1, mm: (e.max - A.base) * R.mmY }]; A.nMax = 1;
     } else if (def.type === 'amplitude') {
       const e = extremums(def, f), amp = (e.max - e.min) / 2;
       A.axe = def.axeY; A.mm = R.mmY; A.exact = amp; A.moy = (e.max + e.min) / 2; A.tMax = e.tMax; A.min = e.min;
       A.liste = [{ n: 1, mm: amp * R.mmY }, { n: 2, mm: 2 * amp * R.mmY }]; A.nMax = 2;
     } else if (def.type === 'lectureY') {
-      A.axe = def.axeY; A.mm = R.mmY; A.exact = f(def.x0);
-      A.liste = [{ n: 1, mm: A.exact * R.mmY }]; A.nMax = 1;
+      A.axe = def.axeY; A.mm = R.mmY; A.exact = f(def.x0); A.base = origine(def.axeY);
+      A.liste = [{ n: 1, mm: (A.exact - A.base) * R.mmY }]; A.nMax = 1;
     } else if (def.type === 'lectureX') {
-      A.axe = def.axeX; A.mm = R.mmX; A.exact = abscissePour(def, f, def.y0);
+      A.axe = def.axeX; A.mm = R.mmX; A.base = def.axeX.min;
+      // point donné par son ordonnée y0 (courbe monotone) ou par son abscisse x0 (sommet d'un pic, par exemple)
+      A.exact = def.x0 === undefined ? abscissePour(def, f, def.y0) : def.x0;
+      A.y0 = def.x0 === undefined ? def.y0 : f(def.x0);
       A.liste = [{ n: 1, mm: (A.exact - def.axeX.min) * R.mmX }]; A.nMax = 1;
     }
+    const orig = `${fmt(A.base, 4)}${A.base && A.axe ? ' ' + A.axe.unite : ''}`;     // valeur de départ, dans les messages
     // textes par défaut selon le type de question
     const D = {
       periode: { ligne: cap(g.noms || 'périodes').replace(/s$/, '(s)').replace(/s d'/, "(s) d'"),
         erreur: `Ta mesure ne correspond pas à ${def.nMesure ? (def.nMesure > 1 ? `${def.nMesure} ${g.noms || 'périodes'}` : `une seule ${g.nom || 'période'}`) : def.nImpose === 1 ? `une seule ${g.nom || 'période'}` : def.nImpose === 'plusieurs' ? `plusieurs ${g.noms || 'périodes'} (au moins deux)` : `une ou plusieurs ${g.noms || 'périodes'}`} : place le 0 de la règle et le curseur sur deux points équivalents du signal (par exemple deux maximums).` },
-      max: { ligne: 'Maximum', erreur: "Ta mesure ne correspond pas à la valeur maximale : mesure verticalement la distance entre l'axe des abscisses (valeur 0) et le point le plus haut de la courbe." },
+      max: { ligne: 'Maximum', erreur: `Ta mesure ne correspond pas à la valeur maximale : mesure verticalement la distance entre l'axe des abscisses (valeur ${orig}) et le point le plus haut de la courbe.` },
       amplitude: { ligne: 'Amplitude', erreur: "Ta mesure ne correspond pas à l'amplitude : mesure verticalement l'écart entre le minimum et le maximum du signal (crête à crête), ou entre la valeur moyenne et le maximum." },
-      lectureY: { ligne: 'Point', erreur: "Ta mesure ne correspond pas au point repéré : mesure verticalement la distance entre l'axe des abscisses (valeur 0) et le point." },
-      lectureX: { ligne: 'Point', erreur: "Ta mesure ne correspond pas au point repéré : mesure horizontalement la distance entre l'axe des ordonnées (valeur 0) et le point." },
+      lectureY: { ligne: 'Point', erreur: `Ta mesure ne correspond pas au point repéré : mesure verticalement la distance entre l'axe des abscisses (valeur ${orig}) et le point.` },
+      lectureX: { ligne: 'Point', erreur: `Ta mesure ne correspond pas au point repéré : mesure horizontalement la distance entre l'axe des ordonnées (valeur ${orig}) et le point.` },
     }[def.type] || { ligne: '', erreur: '' };     // type 'libre' : graphique seul, sans grandeur repérée
     A.ligne = g.ligne || D.ligne;
     A.erreur = g.erreurMesure || D.erreur;
@@ -245,16 +253,17 @@
     for (let i = 0; i <= nX; i++) {
       const v = ax.min + i * ax.pas, x = R.sx(v);
       h += `<line x1="${x}" y1="${yAxe - 1.2}" x2="${x}" y2="${yAxe + 1.2}" stroke="#16181d" stroke-width=".4"/>`;
-      h += `<text x="${x}" y="${P.yBot + 5.5}" font-size="3.8" text-anchor="middle" fill="#55585f">${fmt(v, 4)}</text>`;
+      // graduations serrées : une sur deux porte la classe « lg-impair », pour pouvoir la masquer sur téléphone
+      h += `<text x="${x}" y="${P.yBot + 5.8}" font-size="4.4" text-anchor="middle" fill="#55585f"${nX > 12 && i % 2 ? ' class="lg-impair"' : ''}>${fmt(v, 4)}</text>`;
     }
     for (let i = 0; i <= nY; i++) {
       const v = ay.min + i * ay.pas, y = R.sy(v);
       h += `<line x1="${P.x0 - 1.2}" y1="${y}" x2="${P.x0 + 1.2}" y2="${y}" stroke="#16181d" stroke-width=".4"/>`;
-      h += `<text x="${P.x0 - 2}" y="${y + 1.3}" font-size="3.8" text-anchor="end" fill="#55585f">${fmt(v, 4)}</text>`;
+      h += `<text x="${P.x0 - 2}" y="${y + 1.5}" font-size="4.4" text-anchor="end" fill="#55585f">${fmt(v, 4)}</text>`;
     }
-    h += `<text x="${P.x1 + 6}" y="${P.yBot + 11}" font-size="4" text-anchor="end" font-weight="700" fill="#16181d">${ax.nom} (${ax.unite})</text>`;
+    h += `<text x="${P.x1 + 6}" y="${P.yBot + 11.3}" font-size="4.6" text-anchor="end" font-weight="700" fill="#16181d">${ax.nom} (${ax.unite})</text>`;
     // nom de l'axe vertical (def.titreY : texte SVG libre, par exemple deux grandeurs de couleurs différentes)
-    h += `<text x="${P.x0 + 2.5}" y="${P.yTop - 3}" font-size="4" font-weight="700" fill="#16181d">${def.titreY || `${ay.nom} (${ay.unite})`}</text>`;
+    h += `<text x="${P.x0 + 2.5}" y="${P.yTop - 3}" font-size="4.6" font-weight="700" fill="#16181d">${def.titreY || `${ay.nom} (${ay.unite})`}</text>`;
     // courbe(s) rognée(s) au cadre : courbe principale, ou def.courbes [{ f, couleur, largeur }]
     const trace = (f, couleur, largeur) => {
       let d = '';
@@ -283,10 +292,10 @@
   }
   const tirets = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ORANGE}" stroke-width=".35" stroke-dasharray="1,.8"/>`;
   function etiq(x, y, txt, ancre) {
-    const w = Math.max(6, txt.replace(/<[^>]+>/g, '').length * 2.6 + 2.4);
+    const w = Math.max(6, txt.replace(/<[^>]+>/g, '').length * 2.9 + 2.4);
     const x0 = ancre === 'start' ? x : (ancre === 'end' ? x - w : x - w / 2);
-    return `<rect x="${x0}" y="${y - 3.9}" width="${w}" height="5" rx="1" fill="#fff" opacity=".9"/>
-      <text x="${x0 + w / 2}" y="${y}" font-size="4.2" font-weight="800" text-anchor="middle" fill="#9a5305">${txt}</text>`;
+    return `<rect x="${x0}" y="${y - 4.2}" width="${w}" height="5.4" rx="1" fill="#fff" opacity=".9"/>
+      <text x="${x0 + w / 2}" y="${y}" font-size="4.7" font-weight="800" text-anchor="middle" fill="#9a5305">${txt}</text>`;
   }
   function reperageCible(def, R, A) {
     const P = R.P, f = A.f, sym = symS((def.grandeur && def.grandeur.symbole) || '');
@@ -301,25 +310,25 @@
       h += tirets(xA, yRef, xA, yF - 2) + tirets(xB, yRef, xB, yF - 2) + fleche(xA, yF, xB, yF);
       h += etiq((xA + xB) / 2, yF - 1.4, (k > 1 ? k : '') + sym);
     } else if (def.type === 'max') {
-      const x = R.sx(A.tMax), y0 = R.sy(0), y1 = R.sy(A.exact);
+      const x = R.sx(A.tMax), y0 = R.sy(A.base), y1 = R.sy(A.exact);
       h += tirets(P.x0, y1, x, y1) + fleche(x, y0, x, y1) + etiq(x + 2, (y0 + y1) / 2 + 1.5, sym, 'start');
     } else if (def.type === 'amplitude') {
       const x = R.sx(A.tMax), ym = R.sy(A.moy), y1 = R.sy(A.moy + A.exact);
       h += `<line x1="${P.x0}" y1="${ym}" x2="${P.x1}" y2="${ym}" stroke="${ORANGE}" stroke-width=".35" stroke-dasharray="2.5,1.5"/>`;
       // niveaux du maximum et du minimum, pour mesurer l'écart crête à crête
       h += tirets(P.x0, y1, P.x1, y1) + tirets(P.x0, R.sy(A.min), P.x1, R.sy(A.min));
-      h += `<text x="${P.x1}" y="${ym - 1.2}" font-size="3" text-anchor="end" fill="#9a5305">valeur moyenne</text>`;
+      h += `<text x="${P.x1}" y="${ym - 1.2}" font-size="4.2" text-anchor="end" fill="#9a5305">valeur moyenne</text>`;
       h += fleche(x, ym, x, y1) + etiq(x + 2, (ym + y1) / 2 + 1.5, sym, 'start');
     } else if (def.type === 'lectureY') {
-      const x = R.sx(def.x0), y0 = R.sy(0), y1 = R.sy(A.exact);
+      const x = R.sx(def.x0), y0 = R.sy(A.base), y1 = R.sy(A.exact);
       h += tirets(x, y0, x, y1) + tirets(x, y1, P.x0, y1);
       h += `<circle cx="${x}" cy="${y1}" r="1.3" fill="${ORANGE}" stroke="#fff" stroke-width=".4"/>`;
-      h += etiq(P.x0 + 1.5, y1 - 1.4, sym + ' = ?', 'start');
+      h += etiq(P.x0 + 1.5, y1 - 1.4, sym + ' = ?', 'start');
     } else if (def.type === 'lectureX') {
-      const x = R.sx(A.exact), y = R.sy(def.y0), yAxe = (def.axeY.min <= 0) ? R.sy(0) : P.yBot;
+      const x = R.sx(A.exact), y = R.sy(A.y0), yAxe = (def.axeY.min <= 0) ? R.sy(0) : P.yBot;
       h += tirets(P.x0, y, x, y) + tirets(x, y, x, yAxe);
       h += `<circle cx="${x}" cy="${y}" r="1.3" fill="${ORANGE}" stroke="#fff" stroke-width=".4"/>`;
-      h += etiq(x + 1.5, yAxe - 1.6, sym + ' = ?', 'start');
+      h += etiq(x + 1.5, yAxe - 1.6, sym + ' = ?', 'start');
     }
     return `<g pointer-events="none">${h}</g>`;
   }
@@ -339,9 +348,9 @@
     for (let mm = 0; mm <= L; mm++) {
       const l = mm % 10 === 0 ? 4.5 : (mm % 5 === 0 ? 3.2 : 2);
       c += `<line x1="${mm}" y1="0" x2="${mm}" y2="${l}" stroke="#3a3522" stroke-width="${mm % 10 ? .15 : .25}"/>`;
-      if (mm % 10 === 0) c += `<text x="${mm}" y="8.4" font-size="3" text-anchor="middle" fill="#3a3522">${mm / 10}</text>`;
+      if (mm % 10 === 0) c += `<text x="${mm}" y="8.9" font-size="4.6" text-anchor="middle" fill="#3a3522">${mm / 10}</text>`;
     }
-    return c + `<text x="${L + 2}" y="11.8" font-size="2.2" text-anchor="end" fill="#8a7b3a">cm</text>`;
+    return c + `<text x="${L + 2}" y="12.6" font-size="4" text-anchor="end" fill="#8a7b3a">cm</text>`;
   }
 
   // règle touchée en dernier : la seule que déplacent les flèches du clavier
@@ -367,8 +376,8 @@
           <path d="M0,-1.8 l-1.6,-2.6 h3.2z" fill="#16181d"/>
           <circle class="lg-r-bouton" cx="0" cy="10.2" r="2.4" fill="#16181d" stroke="#fff" stroke-width=".5"/>
         </g>
-        <g class="lg-r-etiq" pointer-events="none"><rect x="-8" y="-3.2" width="16" height="4.8" rx="1" fill="#fff" stroke="${ROSE}" stroke-width=".35"/>
-          <text x="0" y=".4" font-size="3.3" font-weight="800" text-anchor="middle" fill="${ROSE}"></text></g>
+        <g class="lg-r-etiq" pointer-events="none"><g class="lg-mesure"><rect x="-10" y="-4.2" width="20" height="6" rx="1" fill="#fff" stroke="${ROSE}" stroke-width=".35"/>
+          <text x="0" y=".6" font-size="4.6" font-weight="800" text-anchor="middle" fill="${ROSE}"></text></g></g>
       </g>`;
     const gR = outil.querySelector('.lg-r'), bande = outil.querySelector('.lg-r-bande');
     const gCorps = outil.querySelector('.lg-r-corps'), gCur = outil.querySelector('.lg-r-cur');
@@ -397,7 +406,7 @@
       gR.setAttribute('transform', `translate(${st.ox},${st.oy}) rotate(${st.rot})`);
       gCur.setAttribute('transform', `translate(${st.cur},0)`);
       bande.setAttribute('width', st.cur);
-      gEtiq.setAttribute('transform', `translate(${Math.max(8, st.cur / 2)},-4.2) rotate(${-st.rot})`);
+      gEtiq.setAttribute('transform', `translate(${Math.max(10, st.cur / 2)},-4.2) rotate(${-st.rot})`);
       tEtiq.textContent = fmt(st.cur / 10, 1) + ' cm';
       selRect.style.display = st.sel === 'regle' ? '' : 'none';
       bouton.setAttribute('fill', st.sel === 'curseur' ? 'var(--accent)' : '#16181d');
@@ -506,10 +515,19 @@
     return { st: st, tourner: tourner, pas: pas, lecture: () => st.cur, detruire: detruire, vertical: () => st.rot !== 0 };
   }
 
+  // description lue par les lecteurs d'écran : grandeurs et étendue des axes, règles posées
+  function decrire(def, regles) {
+    const net = t => String(t == null ? '' : t).replace(/<[^>]+>/g, '').replace(/"/g, '&quot;');
+    const axe = a => `${net(a.nom)}${a.unite ? ` (${net(a.unite)})` : ''}`, de = a => `de ${fmt(a.min, 4)} à ${fmt(a.max, 4)}`;
+    if (!def.axeX || !def.axeY) return 'Graphique à lire';
+    return `Graphique de ${def.titreY ? net(def.titreY) : axe(def.axeY)} en fonction de ${axe(def.axeX)} ; axe horizontal ${de(def.axeX)}, axe vertical ${de(def.axeY)}` +
+      (regles && regles.length ? ` ; ${regles.length > 1 ? regles.length + ' règles posées' : 'règle posée'} sur le graphique, lecture : ${regles.map(r => fmt(r.cur / 10, 1) + ' cm').join(' et ')}` : '');
+  }
+
   let nGraphe = 0;
   function svgGraphique(def, R, A) {
     const k = ++nGraphe;
-    return `<svg class="lg-svg" viewBox="0 0 ${W} ${H}" xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink">
+    return `<svg class="lg-svg" role="img" aria-label="${decrire(def)}" viewBox="0 0 ${W} ${H}" xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink">
       <defs><clipPath id="lgClipLoupe${k}" class="lg-clip-loupe"><circle cx="0" cy="0" r="16"/></clipPath></defs>
       <g id="lgScene${k}" class="lg-scene"><rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>
         <g class="lg-graphe">${dessinerGraphe(def, R, A)}</g>
@@ -582,9 +600,9 @@
         h += `<line x1="${x}" y1="${yAxe - 1.8}" x2="${x}" y2="${yAxe + 1.8}" stroke="${c}" stroke-width=".6"/>`;
         if (i === sel && !verrou) h += `<circle cx="${x}" cy="${y}" r="2.6" fill="none" stroke="var(--accent)" stroke-width=".6"/>`;
         h += `<circle cx="${x}" cy="${y}" r="1.35" fill="${c}" stroke="#fff" stroke-width=".4"/>`;
-        const nom = o.noms[i] || '', w = nom.length * 2.1 + 2.4, yt = Math.max(P.yTop - 1, y - 4);
-        h += `<rect x="${x - w / 2}" y="${yt - 3.4}" width="${w}" height="4.4" rx="1" fill="#fff" opacity=".9"/>
-          <text x="${x}" y="${yt}" font-size="3.4" font-weight="800" text-anchor="middle" fill="${c}">${nom}</text>`;
+        const nom = o.noms[i] || '', w = nom.length * 2.7 + 2.4, yt = Math.max(P.yTop - 1, y - 4);
+        h += `<rect x="${x - w / 2}" y="${yt - 3.9}" width="${w}" height="5" rx="1" fill="#fff" opacity=".9"/>
+          <text x="${x}" y="${yt}" font-size="4.4" font-weight="800" text-anchor="middle" fill="${c}">${nom}</text>`;
       });
       traces.innerHTML = h;
     }
@@ -645,9 +663,9 @@
           <line x1="${x1 + 1}" y1="${yF}" x2="${x2 - 1}" y2="${yF}" stroke="var(--accent-ink)" stroke-width=".6"/>
           <path d="${pointe(x1, 1)} ${pointe(x2, -1)}" fill="var(--accent-ink)"/>`;
         if (texte) {
-          const w = texte.replace(/<[^>]+>/g, '').length * 2.6 + 3;
+          const w = texte.replace(/<[^>]+>/g, '').length * 2.9 + 3;
           h += `<rect x="${(x1 + x2) / 2 - w / 2}" y="${yF - 5.6}" width="${w}" height="5" rx="1" fill="#fff" opacity=".92"/>
-            <text x="${(x1 + x2) / 2}" y="${yF - 1.7}" font-size="4.2" font-weight="800" text-anchor="middle" fill="var(--accent-ink)">${texte}</text>`;
+            <text x="${(x1 + x2) / 2}" y="${yF - 1.7}" font-size="4.7" font-weight="800" text-anchor="middle" fill="var(--accent-ink)">${texte}</text>`;
         }
         motif.innerHTML = h;
       },
@@ -695,9 +713,56 @@
         <rect x="0" y="-1.8" width="${r.cur}" height="1.8" fill="${ROSE}" opacity=".7"/>${corpsRegle()}
         <line x1="${r.cur}" y1="-5" x2="${r.cur}" y2="13" stroke="#16181d" stroke-width=".35"/>
         <path d="M${r.cur},-1.8 l-1.6,-2.6 h3.2z" fill="#16181d"/><circle cx="${r.cur}" cy="10.2" r="2.4" fill="#16181d" stroke="#fff" stroke-width=".5"/>
-        <g transform="translate(${Math.max(8, r.cur / 2)},-4.2) rotate(${-(r.rot || 0)})"><rect x="-8" y="-3.2" width="16" height="4.8" rx="1" fill="#fff" stroke="${ROSE}" stroke-width=".35"/>
-        <text x="0" y=".4" font-size="3.3" font-weight="800" text-anchor="middle" fill="${ROSE}">${fmt(r.cur / 10, 1)} cm</text></g></g>`).join('');
-    return `<div class="lg-graph-box lg-figure"><svg viewBox="0 0 ${W} ${H}" xmlns="${NS}"><rect width="${W}" height="${H}" fill="#fff"/>${graphe}${rg}</svg></div>`;
+        <g transform="translate(${Math.max(10, r.cur / 2)},-4.2) rotate(${-(r.rot || 0)})"><g class="lg-mesure"><rect x="-10" y="-4.2" width="20" height="6" rx="1" fill="#fff" stroke="${ROSE}" stroke-width=".35"/>
+        <text x="0" y=".6" font-size="4.6" font-weight="800" text-anchor="middle" fill="${ROSE}">${fmt(r.cur / 10, 1)} cm</text></g></g></g>`).join('');
+    return `<div class="lg-graph-box lg-figure"><svg role="img" aria-label="${decrire(def, regles)}" viewBox="0 0 ${W} ${H}" xmlns="${NS}"><rect width="${W}" height="${H}" fill="#fff"/>${graphe}${rg}</svg></div>`;
+  }
+
+  /* ============================================================
+     SOLUTION RÉDIGÉE : règle bien placée (l'échelle, puis la grandeur),
+     tableau rempli, un calcul par ligne
+     ============================================================ */
+  function solution(def) {
+    const R = repere(def), A = analyser(def, R), ax = A.axe, g = def.grandeur, sym = symH(g.symbole);
+    const vertical = ax === def.axeY, un = ax.unite, fr = (a, b) => `<span class="som-fr"><span>${a}</span><span>${b}</span></span>`;
+    const e = echelleMax(ax, A.mm), n = A.nMax, m = A.liste.find(x => x.n === n) || A.liste[0];
+    const eD = Math.round(e.mm) / 10, eV = e.a - e.de, mD = Math.round(m.mm) / 10;       // distances lues au millimètre
+    // position de la règle : le long de l'axe pour l'échelle, puis sur la grandeur
+    const yAxe = (def.axeY.min <= 0 && def.axeY.max >= 0) ? 0 : def.axeY.min;
+    const R1 = vertical ? { ox: R.P.x0, oy: R.sy(e.de), rot: -90 } : { ox: R.sx(e.de), oy: R.sy(yAxe), rot: 0 };
+    const R2 = {
+      periode: () => ({ ox: R.sx(A.tDepart), oy: R.sy(A.f(A.tDepart)), rot: 0 }),
+      max: () => ({ ox: R.sx(A.tMax), oy: R.sy(A.base), rot: -90 }),
+      amplitude: () => ({ ox: R.sx(A.tMax), oy: R.sy(A.min), rot: -90 }),
+      lectureY: () => ({ ox: R.sx(def.x0), oy: R.sy(A.base), rot: -90 }),
+      lectureX: () => ({ ox: R.P.x0, oy: R.sy(A.y0), rot: 0 }),
+    }[def.type]();
+    const noms = n > 1 ? `${n} ${g.noms || 'périodes'}` : g.nom || 'la grandeur';
+    const quoi = {
+      periode: `${cap(noms)} : ${fmt(mD, 1)} cm, entre deux points qui se correspondent`,
+      max: `Le maximum : ${fmt(mD, 1)} cm au-dessus de ${fmt(A.base, 4)} ${un}`,
+      amplitude: `Du minimum au maximum : ${fmt(mD, 1)} cm, soit deux amplitudes`,
+      lectureY: `Le point : ${fmt(mD, 1)} cm au-dessus de ${fmt(A.base, 4)} ${un}`,
+      lectureX: `Le point : ${fmt(mD, 1)} cm à droite de ${fmt(A.base, 4)} ${un}`,
+    }[def.type];
+    const v = mD * eV / eD, nom = A.base ? '?' : (n > 1 ? n : '') + sym;
+    const c = [`${A.base ? 'Écart' : nom} = ${fr(`${fmt(mD, 1)} × ${fmt(eV, 4)}`, fmt(eD, 1))} ≈ ${n > 1 || A.base ? `${fmtSig(v, 3)} ${un}` : `<b>${fmtSig(v, 3)} ${un}</b>`}`];
+    if (n > 1) c.push(`${sym} = ${fr(fmtSig(v, 3), n)} ≈ <b>${fmtSig(v / n, 3)} ${un}</b>`);
+    if (A.base) c.push(`${sym} = ${fmt(A.base, 4)} + ${fmtSig(v, 3)} ≈ <b>${fmtSig(A.base + v, 3)} ${un}</b>`);
+    const place = p => ({ ox: p.ox, oy: p.oy, rot: p.rot });
+    return `<div class="lg-solution">
+      <h3 class="lg-etape-titre">La solution</h3>
+      <div class="lg-sol-figs">
+        <div>${figure(def, [Object.assign(place(R1), { cur: Math.round(e.mm) })], true)}<p>L'échelle : ${fmt(eD, 1)} cm pour ${fmt(eV, 4)} ${un} (de ${fmt(e.de, 4)} à ${fmt(e.a, 4)} ${un})</p></div>
+        <div>${figure(def, [Object.assign(place(R2), { cur: Math.round(m.mm) })])}<p>${quoi}</p></div>
+      </div>
+      <div class="lg-table-wrap"><table class="lg-table">
+        <thead><tr><th>Distance (cm)</th><th>${ax.libelle || ax.nom} (${un})</th></tr></thead>
+        <tbody><tr><td>${fmt(eD, 1)}</td><td>${fmt(eV, 4)}</td></tr><tr><td>${fmt(mD, 1)}</td><td class="lg-inconnue">${nom}</td></tr></tbody></table></div>
+      ${A.base ? `<p>L'axe commence à ${fmt(A.base, 4)} ${un} : le tableau donne l'<b>écart</b> depuis cette valeur, il faut l'ajouter.</p>` : ''}
+      ${c.map(l => `<p class="lg-sol-calc">${l}</p>`).join('')}
+      <p class="lg-contexte">Valeur utilisée pour tracer le graphique : ${fmtSig(A.exact, 3)} ${un}.</p>
+    </div>`;
   }
 
   /* ============================================================
@@ -797,7 +862,7 @@
 
   /* ============================================================
      DÉROULÉ D'UNE QUESTION
-     opts : { onFini(points, max), onSuivant(), onPasser(), boutonSuivant, boutonPasser,
+     opts : { onFini(points, max), onSuivant(), onSolution(), boutonSuivant, boutonSolution,
               sansPoints, frequence, choixMethode, methode } (voir l'en-tête)
      ============================================================ */
   let nQuestion = 0;
@@ -825,8 +890,10 @@
       if (def.nMesure) return (def.nMesure > 1 ? def.nMesure : '') + sym;
       return def.caseNT ? `<span data-a="nT">n${sym}</span>` : '?';
     }
+    const btnSolution = opts.boutonSolution === false ? '' : '<button type="button" class="btn-small lg-voir-solution">Afficher la solution</button>';
     // case du tableau : saisie au clavier ou au pavé numérique
-    const saisie = (id, ph) => `<input type="text" id="${u + id}" class="lg-input lg-cell" inputmode="decimal" autocomplete="off" placeholder="${ph}" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">`;
+    const NOMS_CASES = { ED: 'Échelle : distance mesurée', EV: 'Échelle : valeur correspondante sur l\'axe', MD: 'Mesure : distance' };
+    const saisie = (id, ph) => `<input type="text" id="${u + id}" aria-label="${NOMS_CASES[id] || ph}" class="lg-input lg-cell" inputmode="decimal" autocomplete="off" placeholder="${ph}" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)">`;
 
     root.innerHTML = `
       ${def.contexte ? `<p class="lg-contexte">${def.contexte}</p>` : ''}
@@ -852,7 +919,7 @@
         ${def.caseN ? `<p class="lg-note-n">Écris dans la case n le nombre de ${g.noms || 'périodes'} mesurées ; laisse-la vide si tu en mesures une seule.</p>` : ''}
         ${window.numpadWidget ? numpadWidget() : ''}
         <div class="lg-actions">
-          ${opts.boutonPasser === false ? '' : '<button type="button" class="btn-small" data-a="passer">Passer →</button>'}
+          ${btnSolution}
           <button type="button" class="btn-primary" data-a="verif1">Vérifier le tableau</button>
         </div>
         <div data-a="msg1"></div>
@@ -871,7 +938,28 @@
       cases[k].addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('verif1').click(); } });
     });
     function marquerCase(k, ok) { cases[k].classList.toggle('is-ok', ok); cases[k].classList.toggle('is-ko', !ok); }
-    if ($('passer')) $('passer').onclick = () => { regle.detruire(); if (opts.onPasser) opts.onPasser(); };
+    /* ----- « Afficher la solution » (proposé à chaque étape) : règle bien placée, tableau, calcul ; 0 point ----- */
+    root.addEventListener('click', e => { if (e.target.closest('.lg-voir-solution') && !fini) montrerSolution(); });
+    function montrerSolution() {
+      fini = true;
+      regle.detruire();
+      // la question (contexte et grandeur cherchée) reste affichée, la solution remplace le travail en cours
+      Array.from(root.children).forEach(x => { if (!x.matches('.lg-contexte, .lg-cible')) x.remove(); });
+      root.insertAdjacentHTML('beforeend', solution(def) + (opts.sansPoints ? '' : '<p class="lg-sol-points">Points : 0 / 3</p>'));
+      suivant(root);
+      if (opts.onSolution) opts.onSolution();
+      const s = root.querySelector('.lg-solution');
+      setTimeout(() => s.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    }
+    // bouton « Question suivante »
+    function suivant(zone) {
+      if (opts.boutonSuivant === false) return;
+      const act = document.createElement('div');
+      act.className = 'lg-actions';
+      act.innerHTML = `<button type="button" class="btn-primary">Question suivante →</button>`;
+      act.querySelector('button').onclick = () => { if (opts.onSuivant) opts.onSuivant(); };
+      zone.appendChild(act);
+    }
 
     /* ----- Vérification du tableau ----- */
     let fait1 = false;
@@ -927,7 +1015,7 @@
         return;
       }
       fait1 = true;
-      $('verif1').disabled = true; if ($('passer')) $('passer').style.display = 'none';
+      $('verif1').disabled = true; masquerSolution();
       Object.keys(cases).forEach(k => { cases[k].readOnly = true; });
       root.querySelectorAll('[data-etape="1"] .np-section').forEach(n => n.remove());
       res = { a: v.eD, b: v.eV, c: v.mD, n: trouve.n };
@@ -935,6 +1023,9 @@
       msg.innerHTML = `<div class="lg-msg lg-msg-ok">✓ Tableau correct !</div>` + conseils(v.eD * 10, trouve.n);
       etape2();
     };
+
+    // étape réussie : le bouton de la solution passe à l'étape suivante
+    function masquerSolution() { root.querySelectorAll('.lg-voir-solution').forEach(b => b.remove()); }
 
     /* Conseils de précision (informatifs, non bloquants) */
     function conseils(eMm, n) {
@@ -956,7 +1047,7 @@
     /* ----- Étape 2 : le calcul ----- */
     function etape2() {
       const n = res.n;
-      const nom = n > 1 ? `${n}${sym}` : sym;
+      const nom = A.base ? 'Écart' : n > 1 ? `${n}${sym}` : sym;     // axe qui ne part pas de 0 : le tableau donne un écart
       const u2 = def.unitesCalcul || ['cm', ax.unite, `${ax.unite}/cm`, `cm/${ax.unite}`];
       const div = document.createElement('div');
       div.className = 'lg-etape';
@@ -971,10 +1062,10 @@
           <div class="lg-palette" id="lgPal2u"><span class="lg-palette-titre">Unités</span>
             ${u2.map(u => etiquette(u, { type: 'unite', u: u, home: 'lgPal2u' }, 'lg-chip-unite')).join('')}</div>
         </div>
-        <div class="lg-formule"><span>${nom} =</span>
+        <div class="lg-formule"><span>${nom} =</span>
           <span class="lg-frac"><span class="lg-frac-haut">${caseVide('n1')} × ${caseVide('n2')}</span><span class="lg-frac-ligne"></span>${caseVide('d')}</span>
-          <span class="lg-egal">= <span class="lg-live" data-a="live2">?</span>${caseVide('u', 'lg-slot-unite')}</span></div>
-        <div class="lg-actions"><button type="button" class="btn-primary" data-a="verif2">Vérifier le calcul</button></div>
+          <span class="lg-egal">= <span class="lg-live" data-a="live2">?</span>${caseVide('u', 'lg-slot-unite')}</span></div>
+        <div class="lg-actions">${btnSolution}<button type="button" class="btn-primary" data-a="verif2">Vérifier le calcul</button></div>
         <div data-a="msg2"></div>`;
       $('suite').appendChild(div);
       const eng2 = moteurEtiquettes(div, () => {
@@ -1005,9 +1096,10 @@
         if (err.length) { if (opts.onErreur) opts.onErreur(); msg.innerHTML = `<div class="lg-msg lg-msg-ko">Pas encore :<ul>${err.map(e => `<li>${e}</li>`).join('')}</ul></div>`; return; }
         fait2 = true;
         div.querySelector('[data-a="verif2"]').disabled = true;
+        masquerSolution();
         res.r2 = res.c * res.b / res.a;
-        msg.innerHTML = `<div class="lg-msg lg-msg-ok">✓ Calcul correct : ${nom} = ${fmtSig(res.r2, 3)} ${ax.unite}</div>`;
-        if (res.n > 1) etape3(); else finir(res.r2);
+        msg.innerHTML = `<div class="lg-msg lg-msg-ok">✓ Calcul correct : ${nom} = ${fmtSig(res.r2, 3)} ${ax.unite}</div>`;
+        if (A.base) etapeDepart(); else if (res.n > 1) etape3(); else finir(res.r2);
       };
     }
 
@@ -1025,12 +1117,12 @@
       div.innerHTML = `
         <h3 class="lg-etape-titre">${T3.titre}</h3>
         <p>${T3.texte}</p>
-        <div class="lg-formule"><span>${sym} =</span>
+        <div class="lg-formule"><span>${sym} =</span>
           <span class="lg-frac"><span class="lg-frac-val">${fmtSig(res.r2, 3)} ${ax.unite}</span><span class="lg-frac-ligne" style="min-width:90px"></span>
-            <input type="text" id="${u}N" class="lg-input lg-cell" inputmode="numeric" autocomplete="off" placeholder="?" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)"></span>
-          <span class="lg-egal">= <span class="lg-live" data-a="live3">?</span> ${ax.unite}</span></div>
+            <input type="text" id="${u}N" aria-label="${amp ? 'Nombre d\'amplitudes dans l\'écart mesuré' : `Nombre de ${g.noms || 'périodes'} mesurées`}" class="lg-input lg-cell" inputmode="numeric" autocomplete="off" placeholder="?" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)"></span>
+          <span class="lg-egal">= <span class="lg-live" data-a="live3">?</span> ${ax.unite}</span></div>
         ${window.numpadWidget ? numpadWidget(false, { decimal: false }) : ''}
-        <div class="lg-actions"><button type="button" class="btn-primary" data-a="verif3">Vérifier</button></div>
+        <div class="lg-actions">${btnSolution}<button type="button" class="btn-primary" data-a="verif3">Vérifier</button></div>
         <div data-a="msg3"></div>`;
       $('suite').appendChild(div);
       const inN = div.querySelector('#' + u + 'N'), live = div.querySelector('[data-a="live3"]');
@@ -1061,10 +1153,55 @@
         div.querySelectorAll('.np-section').forEach(x => x.remove());
         msg.innerHTML = `<div class="lg-msg lg-msg-ok">✓ Division correcte !</div>`;
         div.querySelector('[data-a="verif3"]').disabled = true;
+        masquerSolution();
         finir(res.r2 / n);
       }
       div.querySelector('[data-a="verif3"]').onclick = verifier3;
       inN.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); verifier3(); } });
+    }
+
+    /* ----- Étape 3, axe qui ne part pas de 0 : passer de l'écart mesuré à la valeur lue sur l'axe ----- */
+    function etapeDepart() {
+      const un = ax.unite, attendu = A.base + res.r2, div = document.createElement('div');
+      div.className = 'lg-etape';
+      div.innerHTML = `
+        <h3 class="lg-etape-titre">Étape 3 · La valeur sur l'axe</h3>
+        <p>Regarde où commence l'axe « ${ax.nom} », puis déduis ${sym} de l'écart calculé.</p>
+        <div class="lg-formule"><span>${sym} =</span>
+          <input type="text" id="${u}V" class="lg-input lg-cell" inputmode="decimal" autocomplete="off" placeholder="?" onfocus="numpadFocus(this.id)" ontouchstart="numpadFocus(this.id)" aria-label="Valeur cherchée, en ${un}">
+          <span>${un}</span></div>
+        ${window.numpadWidget ? numpadWidget() : ''}
+        <div class="lg-actions">${btnSolution}<button type="button" class="btn-primary" data-a="verif4">Vérifier</button></div>
+        <div data-a="msg4" aria-live="polite"></div>`;
+      $('suite').appendChild(div);
+      const inV = div.querySelector('#' + u + 'V'), msg = div.querySelector('[data-a="msg4"]'), b = div.querySelector('[data-a="verif4"]');
+      // le résultat affiché est arrondi : on accepte un petit écart (moins de 1 % de la longueur de l'axe)
+      const pres = (v, w) => Math.abs(v - w) <= 0.01 * (ax.max - ax.min);
+      inV.addEventListener('input', () => inV.classList.remove('is-ok', 'is-ko'));
+      function verifier() {
+        if (b.disabled) return;
+        const v = lireNombre(inV.value);
+        if (isNaN(v)) { msg.innerHTML = '<div class="lg-msg lg-msg-ko">Écris un nombre (avec une virgule si besoin).</div>'; return; }
+        const ok = pres(v, attendu);
+        inV.classList.toggle('is-ok', ok); inV.classList.toggle('is-ko', !ok);
+        if (!ok) {
+          pts.calcul = 0;
+          if (opts.onErreur) opts.onErreur();
+          msg.innerHTML = `<div class="lg-msg lg-msg-ko">${pres(v, res.r2)
+            ? `Pas encore : c'est l'écart depuis le début de l'axe. Or l'axe ne commence pas à 0 : ajoute la valeur de sa première graduation.`
+            : pres(v, res.r2 - A.base) || pres(v, A.base - res.r2)
+              ? "Pas encore : le point est plus loin que le début de l'axe, il faut ajouter la valeur de départ, pas la soustraire."
+              : "Pas encore : valeur cherchée = valeur de la première graduation + écart calculé."}</div>`;
+          return;
+        }
+        inV.readOnly = true; b.disabled = true;
+        div.querySelectorAll('.np-section').forEach(x => x.remove());
+        masquerSolution();
+        msg.innerHTML = `<div class="lg-msg lg-msg-ok">✓ ${sym} = ${fmt(A.base, 4)} + ${fmtSig(res.r2, 3)} ≈ ${fmtSig(attendu, 3)} ${un}</div>`;
+        finir(attendu);
+      }
+      b.onclick = verifier;
+      inV.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); verifier(); } });
     }
 
     /* ----- Résultat final (direct : lecture directe, valeur exacte) ----- */
@@ -1081,18 +1218,12 @@
       div.className = 'lg-resultat';
       div.innerHTML = `<div>Résultat : <span class="lg-resultat-valeur">${sym} ${direct ? '=' : '≈'} ${fmtSig(val, 3)} ${ax.unite}</span></div>
         ${direct ? '' : `<div style="margin-top:4px;color:var(--ink-2);font-size:.92rem">Valeur utilisée pour tracer le graphique : ${fmtSig(exact, 3)} ${ax.unite} (écart : ${fmt(ecart, 1)} %).</div>`}
-        ${opts.sansPoints ? '' : `<div style="margin-top:4px;font-weight:700">Points : ${total} / 3</div>`}`;
+        ${opts.sansPoints ? '' : `<div style="margin-top:4px;font-weight:700">Points : ${total} / 3</div>`}`;
       $('suite').appendChild(div);
       if (opts.frequence && def.type === 'periode') {
-        $('suite').insertAdjacentHTML('beforeend', `<div class="lg-info"><span class="lg-info-icone">💡</span><div><b>Pour la fréquence :</b> f = 1 / ${sym}, avec ${sym} en secondes (s) et f en hertz (Hz).</div></div>`);
+        $('suite').insertAdjacentHTML('beforeend', `<div class="lg-info"><span class="lg-info-icone">💡</span><div><b>Pour la fréquence :</b> f = 1 / ${sym}, avec ${sym} en secondes (s) et f en hertz (Hz).</div></div>`);
       }
-      if (opts.boutonSuivant !== false) {
-        const act = document.createElement('div');
-        act.className = 'lg-actions';
-        act.innerHTML = `<button type="button" class="btn-primary">Question suivante →</button>`;
-        act.querySelector('button').onclick = () => { if (opts.onSuivant) opts.onSuivant(); };
-        $('suite').appendChild(act);
-      }
+      suivant($('suite'));
       if (opts.onFini) opts.onFini(total, 3, { valeur: val, methode: direct ? 'directe' : 'regle', n: direct ? res.nD : res.n });
     }
 
@@ -1123,11 +1254,11 @@
         <div class="lg-graph-box">${svgGraphique(Object.assign({}, def, { type: '_' }), R, A)}</div>
         <div class="lg-etape">
           <h3 class="lg-etape-titre">Lecture directe sur l'axe</h3>
-          <p>Lis sur l'axe, à l'aplomb des points touchés, les dates t<sub>1</sub> (début) et t<sub>2</sub> (fin), puis écris ${plusieurs ? 'la durée Δt = t<sub>2</sub> − t<sub>1</sub>' : `${sym} = t<sub>2</sub> − t<sub>1</sub>`}.</p>
+          <p>Lis sur l'axe, à l'aplomb des points touchés, les dates t<sub>1</sub> (début) et t<sub>2</sub> (fin), puis écris ${plusieurs ? 'la durée Δt = t<sub>2</sub> − t<sub>1</sub>' : `${sym} = t<sub>2</sub> − t<sub>1</sub>`}.</p>
           ${plusieurs
-            ? `<div class="lg-dl-ligne">${champ('dt', 'Δt', 'Δt = t<sub>2</sub> − t<sub>1</sub> =', un)}${champ('n', 'n', 'n =', noms, true)}</div>
-               <div class="lg-dl-ligne">${champ('T', g.symbole, `${sym} = Δt / n =`, un)}</div>`
-            : `<div class="lg-dl-ligne">${champ('T', g.symbole, `${sym} = t<sub>2</sub> − t<sub>1</sub> =`, un)}</div>`}
+            ? `<div class="lg-dl-ligne">${champ('dt', 'Δt', 'Δt = t<sub>2</sub> − t<sub>1</sub> =', un)}${champ('n', 'n', 'n =', noms, true)}</div>
+               <div class="lg-dl-ligne">${champ('T', g.symbole, `${sym} = Δt / n =`, un)}</div>`
+            : `<div class="lg-dl-ligne">${champ('T', g.symbole, `${sym} = t<sub>2</sub> − t<sub>1</sub> =`, un)}</div>`}
           ${window.numpadWidget ? numpadWidget() : ''}
           <div class="lg-actions"><button type="button" class="btn-primary" data-a="dVerif">Vérifier</button></div>
           <div data-a="dMsg" aria-live="polite"></div>
@@ -1189,12 +1320,12 @@
         if (Object.keys(v).some(c => isNaN(v[c]))) { msg.innerHTML = info('Écris un nombre dans chaque case (avec une virgule si besoin).'); return; }
         const err = [], marque = (c, ok) => { ch[c].classList.toggle('is-ok', ok); ch[c].classList.toggle('is-ko', !ok); };
         // durée lue fausse : on donne les deux dates lues sur l'axe
-        const dates = `Les pointillés tombent sur t<sub>1</sub> = ${fmt(gA, 4)} ${un} et t<sub>2</sub> = ${fmt(gB, 4)} ${un}`;
+        const dates = `Les pointillés tombent sur t<sub>1</sub> = ${fmt(gA, 4)} ${un} et t<sub>2</sub> = ${fmt(gB, 4)} ${un}`;
         let delta = gB - gA;
         if (plusieurs) {
           const okDt = proche(v.dt, delta);
           marque('dt', okDt);
-          if (!okDt) err.push(`${dates} : Δt = t<sub>2</sub> − t<sub>1</sub>.`);
+          if (!okDt) err.push(`${dates} : Δt = t<sub>2</sub> − t<sub>1</sub>.`);
           const okN = v.n === k;
           marque('n', okN);
           if (!okN) err.push(v.n === k + 1 && ORDINAUX[k] ? `Entre le premier et le ${ORDINAUX[k]} sommet, il y a ${k} ${noms}, pas ${k + 1}.` : 'n : compte les motifs entiers entre les deux points touchés.');
@@ -1205,8 +1336,8 @@
         marque('T', okT);
         if (!okT) {
           if (plusieurs && nn > 1 && proche(v.T, delta, 0.01)) err.push(`${sym} : tu as donné la durée de ${nn} ${noms}. Divise Δt par n.`);
-          else if (plusieurs && proche(v.T, delta * nn, 0.01)) err.push(`${sym} = Δt / n : il faut diviser par n, pas multiplier.`);
-          else err.push(plusieurs ? `${sym} = Δt / n.` : `${dates} : ${sym} = t<sub>2</sub> − t<sub>1</sub>.`);
+          else if (plusieurs && proche(v.T, delta * nn, 0.01)) err.push(`${sym} = Δt / n : il faut diviser par n, pas multiplier.`);
+          else err.push(plusieurs ? `${sym} = Δt / n.` : `${dates} : ${sym} = t<sub>2</sub> − t<sub>1</sub>.`);
         }
         if (err.length) { errD++; if (opts.onErreur) opts.onErreur(); msg.innerHTML = ko(err); return; }
         // lecture réussie : motif surligné, double flèche « T » ou « 4T »
@@ -1233,9 +1364,11 @@
   /* ============================================================
      ENTRAÎNEMENT : enchaînement des questions, score, écran de fin
      opts : { app, badge, titre, intro, bank, suite: { href, label } }
+     bank : liste de questions, ou fonction qui en tire une nouvelle à chaque partie
      ============================================================ */
   function lancerQuiz(opts) {
-    const app = opts.app, bank = opts.bank, MAXQ = 3;
+    const app = opts.app, tirer = typeof opts.bank === 'function' ? opts.bank : () => opts.bank, MAXQ = 3;
+    let bank = tirer();
     let idx = 0, score = 0, recap = [], question = null;
     function entete() {
       const pct = Math.round(idx / bank.length * 100);
@@ -1252,12 +1385,12 @@
           <span class="lg-badge">${opts.badge}</span>
           <h2 class="lg-titre">${opts.titre}</h2>
           ${opts.intro}
-          <p class="lg-contexte">Chaque question rapporte <b>3 points</b> (tableau, calcul, unité) si tout est juste du premier coup.</p>
+          <p class="lg-contexte">Chaque question rapporte <b>3 points</b> (tableau, calcul, unité) si tout est juste du premier coup. « Afficher la solution » montre la règle bien placée et le calcul, mais la question rapporte 0 point.</p>
           <button type="button" class="btn-primary" data-a="go">Commencer →</button>
         </div>`;
       app.querySelector('[data-a="go"]').onclick = demarrer;
     }
-    function demarrer() { idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { bank = tirer(); idx = 0; score = 0; recap = []; afficher(); }
     function afficher() {
       if (question) { question.detruire(); question = null; }
       if (idx >= bank.length) return fin();
@@ -1266,7 +1399,7 @@
       question = poserQuestion(app.querySelector('[data-a="q"]'), bank[idx], {
         onFini: p => { score += p; recap.push({ n: idx + 1, p: p }); app.querySelector('.lg-meta b').textContent = score + ' pt' + (score > 1 ? 's' : ''); },
         onSuivant: () => { idx++; afficher(); },
-        onPasser: () => { recap.push({ n: idx + 1, p: 0 }); idx++; afficher(); },
+        onSolution: () => { recap.push({ n: idx + 1, p: 0 }); },
       });
     }
     function fin() {
@@ -1277,8 +1410,8 @@
       app.innerHTML = `<div class="lg-card" style="text-align:center">
           <h2 class="lg-titre">Entraînement terminé !</h2>
           ${score === max ? '<p style="font-weight:800;color:var(--accent-ink)">🏆 Sans-faute !</p>' : ''}
-          <p class="lg-titre" style="font-size:2.4rem;color:var(--accent)">${fmt(note)} / 20</p>
-          <p class="lg-contexte">Score : ${score} / ${max} points (${pct} %)</p>
+          <p class="lg-titre" style="font-size:2.4rem;color:var(--accent)">${fmt(note)} / 20</p>
+          <p class="lg-contexte">Score : ${score} / ${max} points (${pct} %)</p>
           <div class="lg-actions" style="justify-content:center">
             <button type="button" class="btn-secondary" data-a="re">↺ Recommencer</button>
             ${opts.suite ? `<a class="btn-primary" style="text-decoration:none;margin-left:0" href="${opts.suite.href}">${opts.suite.label}</a>` : ''}
@@ -1289,6 +1422,15 @@
       window.scrollTo(0, 0);
     }
     intro();
+  }
+
+  /* ---------- Tirages au hasard ---------- */
+  // nombre au hasard entre a et b, multiple de « pas » à partir de a
+  const entre = (a, b, pas) => Math.round((a + pas * Math.floor(Math.random() * (Math.round((b - a) / pas) + 1))) * 1e6) / 1e6;
+  function melanger(t) {
+    const m = t.slice();
+    for (let i = m.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [m[i], m[j]] = [m[j], m[i]]; }
+    return m;
   }
 
   /* ---------- Confettis (sans-faute) ---------- */
@@ -1309,6 +1451,7 @@
   window.LG = {
     fmt: fmt, fmtSig: fmtSig, lireNombre: lireNombre, repere: repere, analyser: analyser,
     poserQuestion: poserQuestion, lancerQuiz: lancerQuiz, bacASable: bacASable, figure: figure, confettis: confettis,
+    solution: solution, entre: entre, melanger: melanger,
     svgGraphique: svgGraphique, pointeur: pointeur, accrocher: accrocher, FORMES: FORMES,
   };
 })();

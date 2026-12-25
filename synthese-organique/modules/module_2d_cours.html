@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : identifier — Synthèse organique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sor.css">
+<link rel="stylesheet" href="../../assets/synthese.css">
+<link rel="stylesheet" href="../../chromatographie/modules/cc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sor.js"></script>
+<script src="figures.js"></script>
+<script src="../../chromatographie/modules/ccm.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 4 / 4</span>
+    <h2 class="er-titre">Identifier</h2>
+    <p class="er-contexte">Dernière étape : vérifier qu'on a obtenu <b>le bon produit</b> et qu'il est <b>pur</b>. La CCM permet aussi de <b>suivre</b> la transformation au cours du temps.</p>
+    <div class="ph-lien-app"><p>Revois : Chromatographie sur couche mince.</p><a class="btn-small" href="../../chromatographie/index.html" target="_blank" rel="noopener">Chromatographie →</a></div>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2d : identifier.
+   1. CCM de suivi : dépôts R1 (réactif), M0 (milieu au début), M30 (au bout de 30 min),
+      Pref (produit de référence) ; lecture (CCM.plaque, chromatographie/modules/ccm.js)
+   2. Température de fusion au banc Kofler (pureté), spectroscopies IR et RMN
+   Espèces fictives de la plaque (hauteurs relatives) ajoutées à CCM.ESPECES pour cette page.
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, video, outil } = SOR;
+Object.assign(CCM.ESPECES, { sorR1: { nom: 'R1', h: .34 }, sorR2: { nom: 'R2', h: .12 }, sorP: { nom: 'P', h: .66 } });
+// plaque révélée : dépôts R1, M0, M30, Pref
+const plaque = m30 => outil(z => {
+  z.classList.add('sor-ccm');
+  CCM.plaque(z, { depots: [{ nom: 'R1', especes: ['sorR1'] }, { nom: 'M0', especes: ['sorR1', 'sorR2'] }, { nom: 'M30', especes: m30 }, { nom: 'Pref', especes: ['sorP'] }],
+    noms: true, front: 'final', frontTrait: 'final', rendu: 'figure', pointilles: 'tous', aria: 'Chromatogramme de suivi : dépôts R1, M0, M30 et Pref' });
+});
+
+/* ---------- 1. CCM de suivi ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Suivre la synthèse par CCM');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="sor-figs2">${plaque(['sorR1', 'sorP'])}
+        <div><p>Sur la même plaque, on dépose :</p>
+          <ul class="er-liste"><li><b>R1</b> : un réactif pur ;</li><li><b>M0</b> : le milieu réactionnel au début ;</li><li><b>M30</b> : le milieu au bout de 30 min ;</li><li><b>P<sub>ref</sub></b> : le produit de référence (pur, du commerce).</li></ul>
+          <div class="cle"><p>Une espèce monte toujours à la même hauteur : deux taches à la même hauteur correspondent à la même espèce.</p></div></div></div>
+    </div>
+    ${exemple(`${demo(['M0 : une tache à la hauteur de R1, et une autre (le second réactif R2).', 'M30 : une tache à la hauteur de P<sub>ref</sub>.', '> Le produit s\'est formé.', 'M30 : encore une tache à la hauteur de R1.', '> R1 n\'est pas entièrement consommé : la transformation n\'est pas terminée (ou R1 est en excès).'])}`)}`);
+  const fini = Math.random() < .5, m30 = fini ? ['sorP', 'sorR2'] : ['sorR1', 'sorP', 'sorR2'];
+  c_.aToi(carte, [
+    { titre: 'Lis la CCM', enonce: `<p>CCM de suivi d'une autre synthèse (R1 est le réactif limitant) :</p>${plaque(m30)}`, parties: [
+      { type: 'choix', q: 'Le produit s\'est-il formé ?', options: [o('o', 'oui : M30 a une tache à la hauteur de P<sub>ref</sub>'), o('n', 'non : M30 n\'a pas la tache de R1')], bonne: 'o', colonne: true,
+        indice: 'Cherche dans M30 une tache à la hauteur de celle de P<sub>ref</sub>.', solution: '<p>Une tache de M30 est à la hauteur de P<sub>ref</sub> : le produit P est présent.</p>' },
+      { type: 'choix', q: 'La transformation est-elle terminée ?', options: [o('t', 'oui : il n\'y a plus de R1 dans M30'), o('n', 'non : il reste du R1 dans M30')], bonne: fini ? 't' : 'n', colonne: true,
+        indice: 'Le réactif limitant R1 est-il encore présent dans M30 ?', solution: fini ? '<p>Plus de tache à la hauteur de R1 : le réactif limitant est consommé.</p>' : '<p>Il reste une tache à la hauteur de R1 : la transformation n\'est pas terminée.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Température de fusion, spectroscopies ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Température de fusion et spectroscopies');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      ${SOR.figKofler()}
+      <div class="cle"><p><b class="cle-titre">Banc Kofler.</b> Plaque chauffée de façon non uniforme, étalonnée avec des substances de référence. On dépose un peu de solide, on le fait glisser : il fond là où la température atteint sa <b>température de fusion</b>, lue au curseur.</p>
+        <p>Une espèce pure fond à une température précise, celle des tables. Un solide <b>impur</b> fond à une température <b>plus basse</b>, sur un intervalle.</p></div>
+      ${video('banc Kofler', 'https://www.youtube.com/watch?v=5UKnz8klOJ4')}
+      <div class="cle"><p><b class="cle-titre">Spectroscopies.</b> Le spectre <b>IR</b> montre les groupes caractéristiques (C=O, O–H…) ; le spectre de <b>RMN</b> renseigne sur l'environnement des atomes d'hydrogène. On les compare à ceux du produit attendu.</p></div>
+    </div>
+    ${exemple(`<p>Aspirine : θ<sub>fus</sub> = 135 °C dans les tables. Le solide obtenu fond à 128 °C.</p>
+      ${demo(['128 °C < 135 °C.', '> Le produit est impur : on le recristallise, puis on mesure à nouveau.'])}`)}`);
+  const [t, pur] = hasard([[135, true], [126, false], [129, false]]);
+  c_.aToi(carte, [
+    { titre: 'Pureté', enonce: `<p>Aspirine (θ<sub>fus</sub> = 135 °C) ; le solide obtenu fond à ${t} °C au banc Kofler.</p>`, parties: [
+      { type: 'choix', q: 'Le solide est-il pur ?', options: [o('p', 'oui'), o('i', 'non')], bonne: pur ? 'p' : 'i', melanger: false,
+        indice: 'Un solide impur fond plus bas que la valeur des tables.', solution: pur ? '<p>Il fond à la température des tables : il est pur (aux erreurs de mesure près).</p>' : '<p>Il fond plus bas que 135 °C : il est impur.</p>' },
+      { type: 'choix', q: 'Dans le spectre IR d\'un ester obtenu à partir d\'un acide, l\'absence de bande large vers 2 500 à 3 200 cm<sup>−1</sup> montre :', options: [o('a', 'qu\'il ne reste pas d\'acide carboxylique'), o('e', 'qu\'il n\'y a pas d\'ester')], bonne: 'a', colonne: true,
+        indice: 'Cette bande large est celle de la liaison O–H d\'un acide carboxylique.', solution: '<p>Pas de bande O–H d\'acide : l\'acide a été éliminé.</p>' }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>CCM de suivi : R1, M0, M30, P<sub>ref</sub>. Une tache de M30 à la hauteur de P<sub>ref</sub> : le produit s'est formé. Encore la tache du réactif limitant : la transformation n'est pas terminée.</p></div>
+    <div class="cle"><p>Banc Kofler : θ<sub>fus</sub> égale à celle des tables : solide pur ; plus basse : impur.</p><p>Spectres IR et RMN : comparés à ceux du produit attendu.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_manip.html">Manipulation : montage à reflux et ampoule à décanter →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#identifier">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+SOR.menu('module_2d_cours');
+</script>
+</body>
+</html>

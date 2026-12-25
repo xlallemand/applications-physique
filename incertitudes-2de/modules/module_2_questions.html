@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions — Incertitudes de mesure (2de)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/bases.js"></script>
+<script src="donnees.js"></script>
+<script src="../../incertitudes/modules/banque.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* Série du module 2 : 10 questions, valeurs tirées au hasard (incertitudes/modules/banque.js).
+   Lire, construire et comparer des histogrammes ; moyenne ; tableur ; calculatrice. */
+const Q = INC.QB;
+INC.serie({ app: document.getElementById('app'), badge: 'MODULE 2 · QUESTIONS', titre: 'Exploiter une série de mesures', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
+  questions: () => { Q.melange(); return [Q.lireHisto(0), Q.construire(), Q.comparerHistos(), Q.moyenneMain(), Q.lireHisto(1), Q.tableur(0), Q.lireEcran(), Q.serie(0), Q.serie(1), Q.tableur(1)]; },
+  revoir: { href: 'module_2_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_3_cours.html', label: 'Module 3 : incertitude-type →' } });
+INC.menu('module_2_questions');
+</script>
+</body>
+</html>

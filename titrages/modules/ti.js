@@ -54,6 +54,8 @@
   /* ============================================================
      NOMBRES
      ============================================================ */
+  // petite marge avant d'arrondir : 4,05 est rangé 4,0499999… par le navigateur, on veut 4,1
+  const marge = v => v * (1 + 1e-12);
   // nombre écrit à la française : 2,3 ; −0,30 ; 1 000
   function fmt(v, dec) {
     if (dec == null) {
@@ -66,18 +68,18 @@
       e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
       return (neg ? MOINS : '') + (d ? e + ',' + d : e);
     }
-    let s = (Math.abs(v) < Math.pow(10, -dec) / 2 ? 0 : v).toFixed(dec);
+    let s = (Math.abs(v) < Math.pow(10, -dec) / 2 ? 0 : marge(v)).toFixed(dec);
     return s.replace('-', MOINS).replace('.', ',');
   }
   // n chiffres significatifs, zéros finaux gardés : 4,70 ; −0,107
   function cs(v, n) {
     const e = Math.floor(Math.log10(Math.abs(v) || 1));
-    if (e >= n) return fmt(Math.round(v));
-    return v.toPrecision(n).replace('-', MOINS).replace('.', ',');
+    if (e >= n) return fmt(Math.round(marge(v)));
+    return marge(v).toPrecision(n).replace('-', MOINS).replace('.', ',');
   }
   function sci(v, c) {
     if (v === 0) return '0';
-    let e = Math.floor(Math.log10(Math.abs(v)) + 1e-12), m = +(v / Math.pow(10, e)).toFixed((c || 2) - 1);
+    let e = Math.floor(Math.log10(Math.abs(v)) + 1e-12), m = +marge(v / Math.pow(10, e)).toFixed((c || 2) - 1);
     if (Math.abs(m) >= 10) { m /= 10; e++; }
     return `${fmt(m, (c || 2) - 1)} × 10<sup>${String(e).replace('-', MOINS)}</sup>`;
   }
@@ -111,7 +113,9 @@
   const demo = lignes => `<div class="ti-demo">${lignes.filter(Boolean).map(l => {
     const t = String(l).trim();
     if (t[0] === '>') return `<p class="ti-demo-com">${t.slice(1).trim()}</p>`;
-    return /^(=|⟺|⟹|≈|\+)/.test(t) ? `<p class="ti-demo-suite">${t}</p>` : `<p>${t}</p>`;
+    if (/^(=|⟺|⟹|≈|\+)/.test(t)) return `<p class="ti-demo-suite">${t}</p>`;
+    // une phrase (au moins 3 mots de 4 lettres) passe à la ligne ; une égalité ne se coupe pas
+    return (t.replace(/<[^>]*>/g, '').match(/[a-zà-ÿœ]{4,}/gi) || []).length >= 3 ? `<p class="ti-demo-phrase">${t}</p>` : `<p>${t}</p>`;
   }).join('')}</div>`;
 
   /* ============================================================
@@ -201,6 +205,19 @@
     if (p.tol != null) return Math.abs(v - p.valeur) <= p.tol + 1e-12;
     return proche(v, p.valeur, p.rel == null ? .005 : p.rel);
   }
+  /* Arrondi correct : la saisie s est la valeur attendue arrondie au même rang qu'elle, avec au moins
+     2 chiffres significatifs (3 si la question les demande), ou la réponse telle qu'on l'affiche.
+     Elle est alors juste, même si l'arrondi l'éloigne de plus de p.rel de la valeur exacte
+     (sauf calcul exact : p.rel < 1 %). */
+  function bienArrondi(s, valeur, p, affichee) {
+    if (p.tol != null || p.rel == null && affichee != null || p.rel < .01) return false;
+    const v = lire(s);
+    if (isNaN(v)) return false;
+    if (affichee != null && v === lire(affichee)) return true;
+    const t = String(s).replace(/[^\d.,]/g, '').replace(',', '.'), d = (t.split('.')[1] || '').length;
+    const chiffres = t.replace('.', '').replace(/^0+/, '').length;
+    return chiffres >= (/(3|trois) chiffres/.test(p.q || '') ? 3 : 2) && Math.abs(v - valeur) <= .5 * Math.pow(10, -d) * (1 + 1e-6);
+  }
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
@@ -228,7 +245,7 @@
       if (api.fini()) return;
       const v = lire(ch.input.value);
       if (isNaN(v)) { secouer(d); api.message('Écris un nombre (avec une virgule si besoin).'); return; }
-      if (juste(v, p)) { ch.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (juste(v, p) || bienArrondi(ch.input.value, p.valeur, p, affichage(p))) { ch.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
@@ -303,14 +320,14 @@
       if (isNaN(va)) { secouer(d); api.message('Écris le nombre devant la puissance de 10.'); return; }
       if (isNaN(vn) || !Number.isInteger(vn)) { secouer(d); api.message('Écris l\'exposant de la puissance de 10 (un nombre entier).'); return; }
       const v = va * Math.pow(10, vn);
-      if (proche(v, p.valeur, p.rel == null ? .03 : p.rel)) { a.desactiver(true); n.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (proche(v, p.valeur, p.rel == null ? .03 : p.rel) || bienArrondi(a.input.value, p.valeur / Math.pow(10, vn), p)) { a.desactiver(true); n.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
     bVal.onclick = valider;
     return {
       montrer() {
-        let e = Math.floor(Math.log10(Math.abs(p.valeur)) + 1e-12), m = +(p.valeur / Math.pow(10, e)).toFixed((p.cs || 2) - 1);
+        let e = Math.floor(Math.log10(Math.abs(p.valeur)) + 1e-12), m = +marge(p.valeur / Math.pow(10, e)).toFixed((p.cs || 2) - 1);
         if (Math.abs(m) >= 10) { m /= 10; e++; }
         a.input.value = fmt(m, (p.cs || 2) - 1); n.input.value = String(e).replace('-', MOINS);
         a.desactiver(true); n.desactiver(true); bVal.fermer();
@@ -475,6 +492,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -490,7 +508,21 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
+        const c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.TI.tout) inst.deplier();
   }
 
@@ -517,7 +549,7 @@
       else app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(niv); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(() => opts.questions(niv)); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -814,12 +846,15 @@
   }
   // indice d'une espèce à connaître : bulle « à connaître », puis la formule sur demande
   function bulleEsp(i) {
-    const e = ESPECES[i.dataset.esp], ouverte = i.nextElementSibling && i.nextElementSibling.classList.contains('ti-esp-bulle');
-    if (ouverte) { i.nextElementSibling.remove(); i.setAttribute('aria-expanded', 'false'); return; }
+    const e = ESPECES[i.dataset.esp];
+    if (i._bulle && i._bulle.isConnected) { i._bulle.remove(); i._bulle = null; i.setAttribute('aria-expanded', 'false'); return; }
     const b = el('span', 'ti-esp-bulle', `La formule de cette espèce est à connaître. <button type="button" class="btn-small">Je ne la connais pas${NB}: l'afficher</button>`);
     // le bouton est traité par l'écouteur délégué ci-dessous (phase de capture)
     b._formule = () => { b.innerHTML = `${e.nomF ? cap(e.nomF) : cap(i.dataset.esp)}${NB}: <b>${e.f}</b> <span class="ti-petit">(à apprendre${NB}!)</span>`; };
-    i.after(b);
+    i._bulle = b;
+    // téléphone : la bulle s'ouvre sous le paragraphe, dans la largeur de l'écran, sans couper la phrase
+    const bloc = matchMedia('(max-width: 640px)').matches && i.closest('p, li, td, th, button, div');
+    if (bloc) { b.classList.add('dessous'); bloc.append(b); } else i.after(b);
     i.setAttribute('aria-expanded', 'true');
   }
   // délégué (phase de capture : un indice placé dans un bouton ne déclenche pas le bouton)
@@ -900,6 +935,8 @@
   const accueil = zone => window.SOM.accueil(zone);
 
   // « de » ou « d' » devant un nom (élision devant une voyelle ou un h muet)
+  // nom avec son article, en début de phrase : « La soude », « L'acide nitrique », « L'aspirine »
+  const avecArticle = n => (/^[aeiouyéèêh]/i.test(n) ? 'L\'' : ['soude', 'potasse'].includes(n) ? 'La ' : 'Le ') + n;
   const de = n => (/^[aeiouyéèêh]/i.test(n.replace(/<[^>]*>/g, '')) ? 'd\'' : 'de ') + n;
 
   // unités du chapitre
@@ -910,7 +947,7 @@
     question, serie, confettis, fig, monter, outil, cap, debutDefil, finDefil,
     MOLL, MOLM3, SM, LAMBDA, LMOL, CM1, MSCM, MMOLL, GL, GMOL, MSM, MSL,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, fl, txt, svg,
-    de, F, atomes, equilibree, equation, membre, SOLUTIONS, ESPECES, esp, tableauConnaitre, schema,
+    de, avecArticle, F, atomes, equilibree, equation, membre, SOLUTIONS, ESPECES, esp, tableauConnaitre, schema,
     PLAN, menu, accueil,
   });
 })();

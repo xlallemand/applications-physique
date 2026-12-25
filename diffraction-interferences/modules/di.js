@@ -106,8 +106,8 @@
   /* Démonstration θ = tan θ = d / D = ℓ / (2D) (lignes à passer à demo) : à écrire à chaque fois,
      jamais la formule θ = ℓ / (2D) utilisée directement. cote : 'ℓ' (largeur) ou 'd' (demi-largeur) */
   const lignesTan = cote => cote === 'd'
-    ? ['tan θ = ' + fr('côté opposé', 'côté adjacent'), '= ' + fr('d', 'D'), '> petit angle en radian : θ = tan θ, donc :', 'θ = ' + fr('d', 'D')]
-    : ['tan θ = ' + fr('côté opposé', 'côté adjacent'), '= ' + fr('ℓ / 2', 'D'), '> petit angle en radian : θ = tan θ, donc :', 'θ = ' + fr('ℓ', '2D')];
+    ? ['tan θ = ' + fr('côté opposé', 'côté adjacent'), '= ' + fr('d', 'D'), '> petit angle en radian : θ = tan θ, donc :', 'θ = ' + fr('d', 'D')]
+    : ['tan θ = ' + fr('côté opposé', 'côté adjacent'), '= ' + fr('ℓ / 2', 'D'), '> petit angle en radian : θ = tan θ, donc :', 'θ = ' + fr('ℓ', '2D')];
 
   /* ============================================================
      OUTILS
@@ -194,11 +194,36 @@
     if (p.tol != null) return Math.abs(v - p.valeur) <= p.tol + 1e-12;
     return proche(v, p.valeur, p.rel == null ? .005 : p.rel);
   }
+  /* Arrondi écrit dans la correction : dernier résultat (nombre qui suit = ou ≈) qui est un arrondi de la valeur,
+     avec au moins 2 chiffres, et que la question accepte ; '' si la valeur y est écrite en entier ou s'il n'y en a pas */
+  function commeCorrection(p) {
+    if (!p.valeur || p.entier || Number.isInteger(p.valeur) && Math.abs(p.valeur) < 100) return '';
+    const txt = String(p.solution || p.correction || '').replace(/<sup>/g, '^').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ');
+    const re = /[=≈:]\s*[−-]?((?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:,\d+)?)(?:\s*×\s*10\^([−-]?\d+))?(?![\d,]*\s*(?:×|\^|\/|\+|−\s))/g, v = Math.abs(p.valeur);
+    let m, r = '';
+    while ((m = re.exec(txt))) {
+      if (m[2]) {                                              // a × 10ⁿ : écrit en entier dans la case
+        const n = +m[2].replace('−', '-'), y = lire(m[1]) * Math.pow(10, n);
+        if (/^\d(,\d+)?$/.test(m[1]) && n > 0 && n < 7 && Math.abs(y - v) <= .5 * Math.pow(10, n - (m[1].split(',')[1] || '').length) * (1 + 1e-6) && Math.abs(y - v) <= tolere(p, v)) r = fmt(y);
+        continue;
+      }
+      const t = m[1].replace(/\s/g, ''), x = lire(t), d = (t.split(',')[1] || '').length;
+      if (Math.abs(x - v) < 1e-9 * v) { r = m[1]; continue; }
+      const z = d ? 0 : /0*$/.exec(t)[0].length;               // 2 900 : arrondi à la centaine
+      if (t.replace(/^[0,]+|,/g, '').length - z >= 2 && Math.abs(x - v) <= .5 * Math.pow(10, z - d) * (1 + 1e-6) && Math.abs(x - v) <= tolere(p, v)) r = m[1];
+    }
+    return r && (p.valeur < 0 ? '−' : '') + r;
+  }
+  // plus grand écart accepté par la question
+  const tolere = (p, v) => (p.tol != null ? p.tol : v * (p.rel == null ? .005 : p.rel)) + 1e-12;
+
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
     if (p.cs) return cs(p.valeur, p.cs);
     if (p.dec != null) return fmt(p.valeur, p.dec);
+    const arrondi = commeCorrection(p);                        // sinon : arrondie comme dans la correction
+    if (arrondi) return arrondi;
     if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
     return fmt(p.valeur);
   }
@@ -446,6 +471,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -461,7 +487,21 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
+        const c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.DI.tout) inst.deplier();
   }
 
@@ -488,7 +528,7 @@
       else app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(niv); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(() => opts.questions(niv)); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -534,7 +574,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
@@ -761,29 +801,29 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Diffraction', desc: 'Diffraction par une fente, un fil, un trou ; condition sur la taille de l\'obstacle ; angle de diffraction θ = λ / a et θ = tan θ = d / D ; droite θ = f(1/a) ; lumière blanche', fiche: 'fiche_1',
+    { n: 1, titre: 'Diffraction', desc: 'Diffraction par une fente, un fil, un trou ; condition sur la taille de l\'obstacle ; angle de diffraction θ = λ / a et θ = tan θ = d / D ; droite θ = f(1/a) ; lumière blanche', fiche: 'fiche_1',
       // l'animation en tête (découverte), quatre sous-modules de cours, puis les questions et la fiche
       sousModules: true,
       parties: [
         { nom: 'Animation', simulation: 'module_1_simulation', noms: { simulation: 'Animation : diffraction par un obstacle' } },
         { nom: 'Le phénomène', slug: 'phenomene', cours: 'module_1a_cours', noms: { cours: 'Cours : le phénomène de diffraction' } },
         { nom: 'Angle de diffraction', slug: 'angle', cours: 'module_1b_cours', noms: { cours: 'Cours : angle de diffraction' } },
-        { nom: 'Droite θ = f(1/a)', slug: 'droite', cours: 'module_1c_cours', noms: { cours: 'Cours : exploiter une droite θ = f(1/a)' } },
+        { nom: 'Droite θ = f(1/a)', slug: 'droite', cours: 'module_1c_cours', noms: { cours: 'Cours : exploiter une droite θ = f(1/a)' } },
         { nom: 'Lumière blanche', slug: 'blanche', cours: 'module_1d_cours', noms: { cours: 'Cours : lumière blanche et applications' } },
         { nom: 'Diffraction', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Interférences et différence de marche', desc: 'Sources synchrones, différence de marche δ = S<sub>2</sub>M − S<sub>1</sub>M, interférences constructives (δ = kλ) et destructives (δ = (k + ½)λ), cuve à ondes, fentes d\'Young', fiche: 'fiche_2',
+    { n: 2, titre: 'Interférences et différence de marche', desc: 'Sources synchrones, différence de marche δ = S<sub>2</sub>M − S<sub>1</sub>M, interférences constructives (δ = kλ) et destructives (δ = (k + ½)λ), cuve à ondes, fentes d\'Young', fiche: 'fiche_2',
       sousModules: true,
       parties: [
         { nom: 'Animation', simulation: 'module_2_simulation', noms: { simulation: 'Animation : différence de marche' } },
         { nom: 'Différence de marche et interférences', slug: 'marche', cours: 'module_2a_cours', noms: { cours: 'Cours : différence de marche et interférences' } },
         { nom: 'Cuve à ondes et fentes d\'Young', slug: 'young', cours: 'module_2c_cours', noms: { cours: 'Cours : cuve à ondes et fentes d\'Young' } },
         { nom: 'Interférences', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Interfrange', desc: 'Mesurer l\'interfrange sur plusieurs franges, utiliser i = λD / a, établir i à partir de δ = a x / D, couleurs interférentielles, antireflet, interférences et diffraction sur la même figure (largeur d\'une fente, distance entre les fentes)', fiche: 'fiche_3',
+    { n: 3, titre: 'Interfrange', desc: 'Mesurer l\'interfrange sur plusieurs franges, utiliser i = λD / a, établir i à partir de δ = a x / D, couleurs interférentielles, antireflet, interférences et diffraction sur la même figure (largeur d\'une fente, distance entre les fentes)', fiche: 'fiche_3',
       sousModules: true,
       parties: [
-        { nom: 'Simulateur', simulation: 'module_3_simulation', noms: { simulation: 'Simulateur : établir i = λD / a' } },
+        { nom: 'Simulateur', simulation: 'module_3_simulation', noms: { simulation: 'Simulateur : établir i = λD / a' } },
         { nom: 'L\'interfrange', slug: 'interfrange', cours: 'module_3a_cours', noms: { cours: 'Cours : l\'interfrange' } },
-        { nom: 'Établir i = λD / a', slug: 'etablir', cours: 'module_3b_cours', noms: { cours: 'Cours : établir i = λD / a' } },
+        { nom: 'Établir i = λD / a', slug: 'etablir', cours: 'module_3b_cours', noms: { cours: 'Cours : établir i = λD / a' } },
         { nom: 'Couleurs interférentielles', slug: 'couleurs', cours: 'module_3c_cours', noms: { cours: 'Cours : couleurs interférentielles et applications' } },
         { nom: 'Interférences et diffraction', slug: 'diffinter', cours: 'module_3d_cours', noms: { cours: 'Cours : interférences et diffraction' } },
         { nom: 'Interfrange', questions: 'module_3_questions' }] },
@@ -795,6 +835,26 @@
     <p>i = ${fr('λD', 'a')}, avec a la distance entre les deux fentes ;</p>
     <p>θ = tan θ = ${fr('ℓ', '2D')}, avec ℓ la largeur de la tache centrale${theta ? ' ;' : '.'}</p>
     ${theta ? `<p>θ = ${fr('λ', 'a')}, avec a la largeur de la fente.</p>` : ''}</div>`;
+  /* ---------- figure avec une règle : affichée entière, en paysage plein écran ----------
+     L'écran d'un téléphone tenu droit est trop étroit : la figure y est tournée d'un quart de tour. */
+  function agrandir(figure, bouton) {
+    const voile = el('div', 'di-plein', `<div class="di-plein-in"><div class="di-plein-fig"></div>
+      <button type="button" class="btn btn-primary di-plein-fermer">Fermer</button></div>`);
+    voile.setAttribute('role', 'dialog'); voile.setAttribute('aria-modal', 'true'); voile.setAttribute('aria-label', 'Figure agrandie');
+    const copie = figure.cloneNode(true); copie.removeAttribute('style');
+    voile.querySelector('.di-plein-fig').appendChild(copie);
+    const fermer = () => { voile.remove(); document.removeEventListener('keydown', touche); bouton.focus({ preventScroll: true }); };
+    const touche = e => { if (e.key === 'Escape') fermer(); if (e.key === 'Tab') e.preventDefault(); };   // un seul bouton : le focus y reste
+    voile.addEventListener('click', e => { if (e.target === voile || e.target.closest('.di-plein-fermer')) fermer(); });
+    document.addEventListener('keydown', touche);
+    document.body.appendChild(voile);
+    voile.querySelector('.di-plein-fermer').focus({ preventScroll: true });
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.di-agrandir');
+    if (b) agrandir(b.parentNode.querySelector('.di-fig-regle'), b);
+  });
+
   window.SOM.init({ nom: 'Diffraction et interférences', id: 'diffraction-interferences', cleEx: 'diffraction-interferences-exercices', plan: PLAN });
   const menu = cle => window.SOM.menu(cle);
   const accueil = zone => window.SOM.accueil(zone);

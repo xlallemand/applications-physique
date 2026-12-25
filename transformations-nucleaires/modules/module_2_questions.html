@@ -48,7 +48,7 @@ function qParticule() {
   return { theme: 'Particule émise', enonce: `<p>Un noyau se désintègre par radioactivité ${p.type}.</p>`,
     parties: [{ type: 'choix', q: 'Quelle particule est émise ?', colonne: true,
       options: Object.keys(P).map(k => o(k, `${L(nuc(P[k].A, P[k].Z, P[k].s))} &nbsp;${P[k].nom}`)), bonne: t,
-      indices: { alpha: 'Le noyau d\'hélium est la particule α.', moins: 'L\'électron (charge négative, Z = −1) est la particule β<sup>−</sup>.', plus: 'Le positon (charge positive, Z = +1) est la particule β<sup>+</sup>.', neutron: 'Le neutron est émis lors des fissions, pas par une radioactivité α ou β.', proton: 'Le proton n\'est pas émis par une radioactivité α ou β.' },
+      indices: { alpha: 'Le noyau d\'hélium est la particule α.', moins: 'L\'électron (charge négative, Z = −1) est la particule β<sup>−</sup>.', plus: 'Le positon (charge positive, Z = +1) est la particule β<sup>+</sup>.', neutron: 'Le neutron est émis lors des fissions, pas par une radioactivité α ou β.', proton: 'Le proton n\'est pas émis par une radioactivité α ou β.' },
       solution: `<p>Radioactivité ${p.type} : ${p.nom}, ${L(nuc(p.A, p.Z, p.s))}.</p>` }] };
 }
 // noyau fils à compléter
@@ -57,9 +57,9 @@ function qFils() {
   const fils = Object.assign(n(f.A, f.Z), { inc: 'AZs' });
   const dr = d.ordre ? [d.part, fils] : [fils, d.part];
   const opA = `${d.pere.A} − ${d.part.A}`, opZ = d.part.Z < 0 ? `${d.pere.Z} + 1` : `${d.pere.Z} − ${d.part.Z}`;
-  return { theme: 'Noyau fils', consigne: `Le ${nomNoyau(d.pere)} est radioactif ${P[t].type}. Complète l'équation de sa désintégration.`,
+  return { theme: 'Noyau fils', consigne: `${TN.cap(TN.le(nomNoyau(d.pere)))} est radioactif ${P[t].type}. Complète l'équation de sa désintégration.`,
     parties: [partieEquation({ g: [d.pere], d: dr }, { q: 'Trouve A et Z par conservation (Valider), puis l\'élément d\'après Z.',
-      solution: `<p>A = ${opA} = ${f.A} ; Z = ${opZ} = ${f.Z} : Z = ${f.Z}, c'est le ${nomDe(f.Z)}.</p><p class="ph-calc">${L(equation([d.pere], droiteDe(d)))}</p>` })] };
+      solution: `<p>A = ${opA} = ${f.A} ; Z = ${opZ} = ${f.Z} : Z = ${f.Z}, c'est ${TN.le(nomDe(f.Z))}.</p><p class="ph-calc">${L(equation([d.pere], droiteDe(d)))}</p>` })] };
 }
 // particule à compléter, puis type de radioactivité
 function qPartInc() {
@@ -69,7 +69,7 @@ function qPartInc() {
   return { theme: 'Particule émise', consigne: 'Complète l\'équation : quelle particule est émise ?',
     parties: [
       partieEquation({ g: [d.pere], d: dr }, { q: 'Trouve A et Z de la particule par conservation (Valider), puis la particule.',
-        solution: `<p>A = ${d.pere.A} − ${d.fils.A} = ${p.A} ; Z = ${d.pere.Z} − ${d.fils.Z} = ${signe(p.Z)} : c'est ${t === 'alpha' ? 'un noyau d\'hélium' : t === 'moins' ? 'un électron' : 'un positon'}.</p>` }),
+        solution: `<p>A = ${d.pere.A} − ${d.fils.A} = ${p.A} ; Z = ${d.pere.Z} − ${d.fils.Z} = ${signe(p.Z)} : c'est ${t === 'alpha' ? 'un noyau d\'hélium' : t === 'moins' ? 'un électron' : 'un positon'}.</p>` }),
       { type: 'choix', q: 'Quel est le type de radioactivité ?', options: TYPES, bonne: t, melanger: false, indices: IND,
         solution: `<p>${P[t].nom} émis : radioactivité ${P[t].type}.</p>` }] };
 }
@@ -82,7 +82,7 @@ function qConservation() {
   return { theme: 'Lois de conservation', enonce: `<p class="ph-calc">${L(eq)}</p>`,
     parties: [{ type: 'choix', q: 'Cette équation est-elle juste ?', colonne: true, melanger: false,
       options: [o('ok', 'Oui, A et Z sont conservés'), o('a', 'Non : A n\'est pas conservé'), o('z', 'Non : Z n\'est pas conservé')], bonne: defaut,
-      indices: { ok: `Fais les sommes à droite : A = ${fils.A} + ${d.part.A}, Z = ${signe(fils.Z)} + ${d.part.Z < 0 ? `(${signe(d.part.Z)})` : d.part.Z}.`, a: `Somme des A à droite : ${fils.A} + ${d.part.A} = ${sA}, à comparer avec ${d.pere.A}.`, z: `Somme des Z à droite : ${fils.Z} + ${d.part.Z < 0 ? `(${signe(d.part.Z)})` : d.part.Z} = ${sZ}, à comparer avec ${d.pere.Z}.` },
+      indices: { ok: `Fais les sommes à droite : A = ${fils.A} + ${d.part.A}, Z = ${signe(fils.Z)} + ${d.part.Z < 0 ? `(${signe(d.part.Z)})` : d.part.Z}.`, a: `Somme des A à droite : ${fils.A} + ${d.part.A} = ${sA}, à comparer avec ${d.pere.A}.`, z: `Somme des Z à droite : ${fils.Z} + ${d.part.Z < 0 ? `(${signe(d.part.Z)})` : d.part.Z} = ${sZ}, à comparer avec ${d.pere.Z}.` },
       solution: `<p>A : ${d.pere.A} ${sA === d.pere.A ? '=' : '≠'} ${fils.A} + ${d.part.A} ; Z : ${d.pere.Z} ${sZ === d.pere.Z ? '=' : '≠'} ${signe(fils.Z)} + ${d.part.Z < 0 ? `(${signe(d.part.Z)})` : d.part.Z}.</p>` }] };
 }
 // rayonnement γ
@@ -105,9 +105,9 @@ const COURS_DES = [[n(217, 88), 'alpha'], [n(174, 72), 'alpha'], [n(103, 42), 'm
 function qCours() {
   const [pere, t] = hasard(COURS_DES), d = desintegration(pere, t), f = d.fils;
   const fils = Object.assign(n(f.A, f.Z), { inc: 'AZs' });
-  return { theme: 'Exemple du cours', consigne: `Le ${nomNoyau(pere)} est radioactif ${P[t].type}. Complète l'équation de sa désintégration.`,
+  return { theme: 'Exemple du cours', consigne: `${TN.cap(TN.le(nomNoyau(pere)))} est radioactif ${P[t].type}. Complète l'équation de sa désintégration.`,
     parties: [partieEquation({ g: [pere], d: d.ordre ? [d.part, fils] : [fils, d.part] }, { q: 'Trouve A et Z par conservation (Valider), puis l\'élément d\'après Z.',
-      solution: `<p>A = ${pere.A} − ${d.part.A} = ${f.A} ;</p><p>Z = ${pere.Z} − (${signe(d.part.Z)}) = ${f.Z} : c'est le ${nomDe(f.Z)}.</p>` })] };
+      solution: `<p>A = ${pere.A} − ${d.part.A} = ${f.A} ;</p><p>Z = ${pere.Z} − (${signe(d.part.Z)}) = ${f.Z} : c'est ${TN.le(nomDe(f.Z))}.</p>` })] };
 }
 // fissions et fusion du cours : un nombre ou un noyau à trouver
 const neutrons = k => Object.assign(n(1, 0, 'n'), { k });
@@ -120,19 +120,19 @@ function qFission() {
   const cherche = quoi === 'k' ? y : quoi === 'x' ? x : y;
   return { theme: 'Fission', consigne: `Fission ${pere.Z === 94 ? 'du plutonium 239' : 'de l\'uranium 235'} par un neutron : complète l'équation.`,
     parties: [partieEquation({ g: [pere, n(1, 0, 'n')], d: [X, Y, N] }, { q: quoi === 'k' ? 'Combien de neutrons sont libérés ?' : 'Trouve A et Z par conservation (Valider), puis l\'élément.',
-      solution: quoi === 'k' ? `<p>A : ${pere.A} + 1 = ${pere.A + 1} ;</p><p>${x.A} + ${y.A} = ${x.A + y.A} ;</p><p>${pere.A + 1} − ${x.A + y.A} = ${k} neutrons.</p>`
-        : `<p>A = ${pere.A} + 1 − ${quoi === 'x' ? y.A : x.A} − ${k} = ${cherche.A} ;</p><p>Z = ${pere.Z} − ${quoi === 'x' ? y.Z : x.Z} = ${cherche.Z} : c'est le ${nomDe(cherche.Z)}.</p>` })] };
+      solution: quoi === 'k' ? `<p>A : ${pere.A} + 1 = ${pere.A + 1} ;</p><p>${x.A} + ${y.A} = ${x.A + y.A} ;</p><p>${pere.A + 1} − ${x.A + y.A} = ${k} neutrons.</p>`
+        : `<p>A = ${pere.A} + 1 − ${quoi === 'x' ? y.A : x.A} − ${k} = ${cherche.A} ;</p><p>Z = ${pere.Z} − ${quoi === 'x' ? y.Z : x.Z} = ${cherche.Z} : c'est ${TN.le(nomDe(cherche.Z))}.</p>` })] };
 }
 // déplacement dans le diagramme (N, Z)
 function qDeplacement() {
   const t = tirerType(), [dz, dn] = TN.DEPL[t];
   const pere = hasard(NOYAUX[t]), N = pere.A - pere.Z;
   const opts = { alpha: [-2, -2], moins: [1, -1], plus: [-1, 1] };
-  return { theme: 'Diagramme (N, Z)', enonce: `<p>Le noyau ${L(nuc(pere.A, pere.Z, pere.s))} (Z = ${pere.Z}, N = ${N}) est radioactif ${P[t].type}.</p>`,
+  return { theme: 'Diagramme (N, Z)', enonce: `<p>Le noyau ${L(nuc(pere.A, pere.Z, pere.s))} (Z = ${pere.Z}, N = ${N}) est radioactif ${P[t].type}.</p>`,
     parties: [{ type: 'choix', q: 'Dans quelle case du diagramme (N, Z) est son noyau fils ?', melanger: false,
-      options: Object.keys(opts).map(k => o(k, `Z = ${pere.Z + opts[k][0]}, N = ${N + opts[k][1]}`)), bonne: t,
+      options: Object.keys(opts).map(k => o(k, `Z = ${pere.Z + opts[k][0]}, N = ${N + opts[k][1]}`)), bonne: t,
       indices: { alpha: 'Z − 2, N − 2 : c\'est α (noyau d\'hélium émis).', moins: 'Z + 1, N − 1 : c\'est β<sup>−</sup> (un neutron devient un proton).', plus: 'Z − 1, N + 1 : c\'est β<sup>+</sup> (un proton devient un neutron).' },
-      solution: `<p>${P[t].type} : Z ${dz > 0 ? '+' : '−'} ${Math.abs(dz)} = ${pere.Z + dz} ;</p><p>N ${dn > 0 ? '+' : '−'} ${Math.abs(dn)} = ${N + dn}.</p>` }] };
+      solution: `<p>${P[t].type} : Z ${dz > 0 ? '+' : '−'} ${Math.abs(dz)} = ${pere.Z + dz} ;</p><p>N ${dn > 0 ? '+' : '−'} ${Math.abs(dn)} = ${N + dn}.</p>` }] };
 }
 
 function tirage() {

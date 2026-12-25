@@ -371,11 +371,12 @@
     }
     $('guideSuite').onclick = () => {
       if (guide.anim) return;
+      // surface de l'eau, sources en phase, λ et S1S2 par défaut (aussi si l'élève a changé de situation ou de réglage entre deux étapes)
+      if (mode !== 'eau') choisirMode('eau');
+      $('optAvance').checked = false; $('reglPhi').hidden = true;
+      R.mettre('lamE', LAM0); lire(R.mettre('e', E0)); champ = null; g = geometrie();
       if (guide.etape < 0 || guide.etape >= ETAPES.length - 1) {
-        // départ : surface de l'eau, sources en phase, λ et S1S2 par défaut, M sur la frange centrale
-        if (mode !== 'eau') choisirMode('eau');
-        $('optAvance').checked = false; $('reglPhi').hidden = true;
-        R.mettre('lamE', LAM0); lire(R.mettre('e', E0)); champ = null;
+        // départ : M sur la frange centrale
         rab = rabCible = 0; boutonRab(); guide.actif = true; guide.etape = 0;
         M.x = Math.min(XG, (g.W - 16) / g.s - 4); M.y = 0;
       } else {

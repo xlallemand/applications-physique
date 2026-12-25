@@ -250,11 +250,11 @@
           if (!st.posee) return refuser('Pose d\'abord la plaque dans la cuve, puis ferme le couvercle.');
           if (st.couvercle) return;
           st.couvercle = true;
-          dire('La cuve est fermée : l\'éluant ne s\'évapore pas. Lance l\'élution.'); break;
+          dire('La cuve fermée reste saturée en vapeur d\'éluant : l\'élution est régulière, et on ne respire pas l\'éluant, toxique. Lance l\'élution.'); break;
         case 'lancer':
           if (!(st.niveau > 0)) return refuser('Verse d\'abord l\'éluant dans la cuve.');
           if (!st.posee) return refuser('Pose d\'abord la plaque dans la cuve.');
-          if (!st.couvercle) return refuser('L\'éluant est toxique et s\'évapore : on ferme la cuve.');
+          if (!st.couvercle) return refuser('Ferme d\'abord la cuve : elle doit rester saturée en vapeur d\'éluant, et l\'éluant est toxique.');
           st.etape = 3; dire(null);
           elution(); break;
         case 'pause':
@@ -310,8 +310,9 @@
     // tracé automatique du trait (bouton « Tracer le trait »)
     function tracerAnime() {
       if (reduit()) { st.progres = 1; validerTrait(); return; }
-      const t0 = performance.now(), p0 = st.progres;
+      const t0 = performance.now(), p0 = st.progres, s0 = st;
       const pas = t => {
+        if (st !== s0 || st.etape !== 0) return;          // « Recommencer » pendant le tracé
         st.progres = Math.min(1, p0 + (t - t0) / 900);
         majScene();
         if (st.progres < 1) requestAnimationFrame(pas); else validerTrait();
@@ -342,7 +343,9 @@
       st.rate = true;
       dire(null);
       maj();
+      const s0 = st;
       anim.dissoudre(() => {
+        if (st !== s0) return;                            // « Recommencer » pendant la dissolution : nouvelle plaque
         st.diag = 'Les dépôts se sont dissous dans l\'éluant : le niveau de l\'éluant doit rester sous le trait de dépôt.';
         maj();
       });
@@ -362,7 +365,7 @@
       zone.innerHTML = '<div class="cc-etape-leg"></div>';
       const z = zone.firstChild;
       CC.legende(z, {
-        entete: `<p class="cc-etape">Étape 7 / 7 · ${ETAPES[6].t}</p><div class="cc-consigne"><p>${ETAPES[6].c}</p></div>`,
+        entete: `<p class="cc-etape">Étape 7 / 7 · ${ETAPES[6].t}</p><div class="cc-consigne"><p>${ETAPES[6].c}</p></div>`,
         pied: '<div class="cc-leg-retour" aria-live="polite"></div><div class="cc-pied"><button type="button" class="btn-small" data-a="tout">↺ Recommencer</button></div>',
         onPose() { z.querySelector('.cc-leg-retour').innerHTML = ''; },
         onErreur(d) { z.querySelector('.cc-leg-retour').innerHTML = `<div class="callout-danger cc-diag"><b>Ce n'est pas ça.</b> ${d}</div>`; },
@@ -465,7 +468,7 @@
       if (bl) bl.hidden = st.uv || !toutEntoure();
       // manipulation ratée : plus d'outils, seulement le bouton pour recommencer (sous le message)
       o.hidden = st.rate || st.echec;
-      zone.querySelector('.cc-etape').textContent = `Étape ${st.etape + 1} / 7 · ${ETAPES[st.etape].t}`;
+      zone.querySelector('.cc-etape').textContent = `Étape ${st.etape + 1} / 7 · ${ETAPES[st.etape].t}`;
       zone.querySelector('.cc-consigne').innerHTML = `<p>${ETAPES[st.etape].c}</p>${detail() ? `<p class="cc-info">${detail()}</p>` : ''}`;
       let h = '';
       if (st.msg) h += `<div class="callout-success cc-diag">${st.msg}</div>`;

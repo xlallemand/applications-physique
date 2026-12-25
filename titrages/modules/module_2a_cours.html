@@ -85,16 +85,15 @@ const COURBES = ['HCl-soude', 'ethanoique-soude', 'soude-HCl', 'HCl-ammoniaque']
 const bandesIndic = () => Object.values(INDIC).map(i => ({ de: i.bas, a: i.haut, coul: i.id === 'phenolphtaleine' ? i.cB : i.cB, op: 0.3, txt: i.court }));
 function etape3(c_) {
   const carte = c_.carte('3. Un indicateur coloré (titrage acide-base)');
-  const lignes = Object.values(INDIC).map(i => `<tr><td>${i.nom}</td><td><span class="ti-indic" style="background:${i.cA}"></span> ${i.acide}</td><td>${i.zone}</td><td><span class="ti-indic" style="background:${i.cB}"></span> ${i.base}</td></tr>`).join('');
   const id = 'HCl-soude', S = saut(id), m = modele(id);
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p>Un <b>indicateur coloré</b> est un couple acide/base dont les deux formes n'ont pas la même couleur. Il change de couleur dans sa <b>zone de virage</b>.</p>
         <p><b>Choix${NB}:</b> la zone de virage doit être <b>dans le saut de pH</b> (le mieux${NB}: elle contient le pH à l'équivalence).</p></div>
-      <div class="crs-defile"><table class="crs-tab"><thead><tr><th>Indicateur</th><th>Forme acide (pH bas)</th><th>Zone de virage</th><th>Forme basique (pH haut)</th></tr></thead><tbody>${lignes}</tbody></table></div>
+      ${TI.bandesIndicateurs()}
     </div>
     ${exemple(`<p>${TI.nomTitrage('HCl-soude')}${NB}: quel indicateur choisir${NB}?</p>
       ${graphe({ courbes: [{ f: m.pH }], bandes: bandesIndic(), verticales: [{ x: 10, txt: 'V<tspan font-size="8" dy="3">éq</tspan>' }], points: [{ x: 10, y: S.pHeq, txt: 'E' }], titre: 'pH = f(V) et zones de virage' })}
-      ${demo([`> le saut va de pH ≈ ${fmt(Math.round(S.de))} à pH ≈ ${fmt(Math.round(S.a))}${NB}; à l'équivalence, pH = 7`.replace('${NB}', NB), 'la zone du BBT (6,0 – 7,6) est dans le saut et contient 7', 'on choisit le BBT${NB}: il passe du jaune au bleu à l\'équivalence'.replace('${NB}', NB)])}`)}`);
+      ${demo([`> le saut va de pH ≈ ${fmt(Math.round(S.de))} à pH ≈ ${fmt(Math.round(S.a))}${NB}; à l'équivalence, pH = 7`.replace('${NB}', NB), 'la zone du BBT (6,0 – 7,6) est dans le saut et contient 7', 'on choisit le BBT${NB}: il passe du jaune au bleu à l\'équivalence'.replace('${NB}', NB)])}`)}`);
   // « À toi » : une des quatre courbes au hasard
   const ida = hasard(COURBES.filter(x => x !== 'HCl-soude')), Sa = saut(ida), ind = indicateurAdapte(ida), ma = modele(ida);
   const opts = Object.values(INDIC).map(i => ({ id: i.id, label: `${i.court} (${i.zone})` }));
@@ -103,10 +102,10 @@ function etape3(c_) {
   const de = Sa.monte ? ind.acide : ind.base, a = Sa.monte ? ind.base : ind.acide;
   c_.aToi(carte, [{ titre: 'Choisir l\'indicateur', enonce: graphe({ courbes: [{ f: ma.pH }], titre: TI.nomTitrage(ida), cle: 'a2-indic' }), parties: [
     { type: 'choix', q: 'Quel indicateur coloré choisis-tu${NB}?'.replace('${NB}', NB), options: opts, bonne: ind.id, indices, colonne: true, surChoix: TI.surChoixIndic('a2-indic'),
-      solution: `<p>Le saut va de pH ≈ ${fmt(+Sa.de.toFixed(1))} à pH ≈ ${fmt(+Sa.a.toFixed(1))}${NB}; à l'équivalence, pH ≈ ${fmt(+Sa.pHeq.toFixed(1))}. La zone de ${ind.court} (${ind.zone}) est dans le saut.</p>` },
+      solution: `<p>Le saut va de pH ≈ ${fmt(+Sa.de.toFixed(1))} à pH ≈ ${fmt(+Sa.a.toFixed(1))}${NB}; à l'équivalence, pH ≈ ${fmt(+Sa.pHeq.toFixed(1))}. La zone ${TI.duIndic(ind)} (${ind.zone}) est dans le saut.</p>` },
     { type: 'choix', q: 'Quel changement de couleur observes-tu à l\'équivalence${NB}?'.replace('${NB}', NB), options: [{ id: 'ok', label: `${de} → ${a}` }, { id: 'inv', label: `${a} → ${de}` }], bonne: 'ok',
       indices: { inv: Sa.monte ? `Le pH augmente${NB}: on passe de la forme acide (${ind.acide}) à la forme basique (${ind.base}).` : `Le pH diminue${NB}: on passe de la forme basique (${ind.base}) à la forme acide (${ind.acide}).` },
-      solution: `<p>Le pH ${Sa.monte ? 'augmente' : 'diminue'}${NB}: ${ind.court} passe du ${de} au ${a}.</p>` }].map(TI.versCours) }]);
+      solution: `<p>Le pH ${Sa.monte ? 'augmente' : 'diminue'}${NB}: ${TI.leIndic(ind)} passe ${TI.virageIndic(de, a)}.</p>` }].map(TI.versCours) }]);
   return carte;
 }
 

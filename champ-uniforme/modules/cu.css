@@ -91,12 +91,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
 .ph-exposant { margin-top: -16px; }
 .ph-exposant .ph-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
-.ph-exposant .ph-pm { width: 30px; height: 34px; font-size: .95rem; }
+.ph-exposant .ph-pm { width: 32px; height: 38px; font-size: .95rem; }
 @media (max-width: 400px) {
   .ph-champ-box.petit .ph-champ, .ph-sci .ph-champ-box.petit .ph-champ { width: 64px; }
   .ph-exposant .ph-champ { width: 48px; }
-  .ph-champ-box.petit .ph-pm { width: 28px; }
-  .ph-exposant .ph-pm { width: 26px; }
   .ph-x10 { font-size: 1.05rem; }
 }
 
@@ -141,7 +139,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte .er-contexte { color: var(--ink); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 /* ---------- Saisies propres à l'application ---------- */
 .ph-partie-fig:empty, .ph-atoi-fig:empty { display: none; }
@@ -318,6 +316,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .cu-puce.fait[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--success); }
 .cu-defi-t { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: .88rem; line-height: 1.4; }
 .cu-essayer { min-height: 40px; }
+.cu-defi-q { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.cu-defi-choix { display: flex; flex-wrap: wrap; gap: 6px; }
+.cu-defi-choix .btn-secondary { min-height: 40px; padding: 6px 12px; font-size: .88rem; text-align: left; }
+.cu-defi-ind:empty { display: none; }
 .cu-defis-bilan:empty { display: none; }
 .cu-bilan { display: flex; flex-direction: column; gap: 8px; font-size: .88rem; line-height: 1.4; }
 .cu-bilan .cle { margin: 0; padding: 8px 12px; }
@@ -353,6 +355,10 @@ sub, sup { font-size: .7em; line-height: 0; }
   .cu-seg button { min-height: 40px; padding: 4px 10px; font-size: .8rem; }
   .cu-anim-mvt { font-size: .8rem; }
   .cu-defi-t { font-size: .8rem; }
+  /* défis : question ouverte, panneau plus haut et message (redondant) masqué pour garder les réponses visibles */
+  .cu-sim:has([data-s="defis"].actif .cu-defi-q) .cu-sim-corps { grid-template-rows: minmax(0, 1fr) 372px; }
+  .cu-sim:has([data-s="defis"].actif .cu-defi-q) .cu-sim-msg { display: none; }
+  .cu-defi-q { gap: 4px; }
   .cu-bilan { font-size: .74rem; gap: 4px; line-height: 1.3; }
   .cu-bilan .cle { padding: 5px 9px; }
   .cu-sim:has([data-s="bilan"].actif) .cu-sim-msg { display: none; }
@@ -466,3 +472,35 @@ sub, sup { font-size: .7em; line-height: 0; }
 .cu-appli p { font-size: .94em; }
 /* coordonnées d'un vecteur sous un schéma (module 2) : lisibles, à la taille du texte */
 .cu-coord { text-align: center; font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-top: 4px; line-height: 1.6; }
+
+/* ---------- Calculs et démonstrations (CU.demo) : une étape par ligne ---------- */
+.cu-demo { margin: 8px 0; padding: 8px 14px; border-left: 4px solid var(--cle-line); border-radius: 4px 12px 12px 4px;
+  background: var(--sheet); font-size: 1.05rem; line-height: 1.55; font-variant-numeric: tabular-nums; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.cours-exemple .cu-demo, .crs-solution .cu-demo, .ph-solution .cu-demo, .som-fiche .cu-demo { background: var(--paper); }
+.cu-demo p, .er-etape .cu-demo p, .cours-exemple .cu-demo p { margin: 0; padding-top: 3px; padding-bottom: 3px; }
+.cu-demo p:not(.cu-demo-com) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
+.cu-demo .cu-demo-suite { padding-left: 1.8em; }
+.cu-demo .cu-demo-com { color: var(--ink-2); font-size: .95rem; padding-top: 7px; }
+.cu-demo .c { color: var(--accent-ink); font-weight: 800; }
+.cu-demo .fr { font-size: .92em; }
+@media (max-width: 480px) { .cu-demo { font-size: 1rem; padding: 8px 10px; } .cu-demo .cu-demo-suite { padding-left: 1.1em; }
+  /* téléphone : une ligne trop longue passe à la ligne au lieu d'être coupée au bord (jamais dans une fraction) */
+  .cu-demo p:not(.cu-demo-com) { white-space: normal; } .cu-demo .fr, .cu-demo sup, .cu-demo sub { white-space: nowrap; } }
+
+/* figure surlignée dans l'aide d'une question sur les coordonnées (module 2) */
+.cu-diag-fig { max-width: 340px; margin-top: 6px; }
+.cu-diag-fig .cu-fig-cadre { margin: 0; }
+
+/* fin de série : thèmes ratés et cours à revoir */
+.cu-revoir { text-align: left; background: var(--paper); border-radius: 14px; padding: 12px 16px; margin: 14px 0 4px; }
+.cu-revoir ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.cu-revoir li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 14px; padding: 4px 0; }
+.cu-revoir li + li { border-top: 1px solid var(--paper-3); }
+.cu-revoir a { font-weight: 700; color: var(--accent-ink); padding: 7px 0; }
+
+/* exercice repris en route : questions déjà faites, repliées */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }
+.ph-ex-rappel { margin-top: 12px; padding: 0; }
+.ph-bilan + .cle { margin-top: 12px; }

@@ -17,7 +17,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 5 · COURS 2 / 2</span>
+    <span class="er-badge">MODULE 5 · COURS 2 / 2</span>
     <h2 class="er-titre">Accélérateur linéaire et applications</h2>
     <p class="er-contexte">Une seule très grande tension est difficile à produire : on fait passer la particule dans une <b>succession de condensateurs</b>, en <b>inversant la polarité</b> chaque fois qu'elle change de condensateur.</p>
   </div>
@@ -34,7 +34,7 @@
       (tube cathodique), CERN, radiothérapie, analyse d'œuvres d'art
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { V, fmt, cs, sci, fr, rac, MS, CALC, E_CH, M_P, M_E, svg, fl, nom, txt, COUL, ENCRE, ENCRE2, ENCRE3 } = CU;
+const { V, fmt, don, cs, sci, fr, rac, MS, CALC, E_CH, M_P, M_E, svg, fl, nom, txt, COUL, ENCRE, ENCRE2, ENCRE3 } = CU;
 const o = (id, label) => ({ id, label });
 
 // trois condensateurs C₁, C₂, C₃ côte à côte (grilles percées) ; etat 1 : particule dans C₁ ; etat 2 : dans C₂, polarité inversée
@@ -61,25 +61,25 @@ const GRIS = '#ebe8e1', FAISCEAU = '#d9480f';
 // tube cathodique : canon à électrons (filament, anode percée), plaques de déviation, écran et spot
 function figTube() {
   let s = `<path d="M14,48 h100 l40,-30 h70 v104 h-70 l-40,-30 h-100 z" fill="${GRIS}" stroke="${ENCRE2}" stroke-width="1.2"/>`;
-  s += `<path d="M22,62 l5,-6 l5,6 l5,-6 l5,6" fill="none" stroke="${ENCRE}" stroke-width="1.6"/>` + txt(30, 106, 'filament', { t: 9, a: 'middle' });
-  s += `<rect x="58" y="52" width="4" height="16" fill="${ENCRE2}"/><rect x="58" y="72" width="4" height="16" fill="${ENCRE2}"/>` + txt(60, 40, 'anode', { t: 9, a: 'middle' });
-  s += `<rect x="86" y="56" width="30" height="4" fill="${ENCRE2}"/><rect x="86" y="80" width="30" height="4" fill="${ENCRE2}"/>` + txt(92, 106, 'plaques', { t: 9, a: 'middle' });
+  s += `<path d="M22,62 l5,-6 l5,6 l5,-6 l5,6" fill="none" stroke="${ENCRE}" stroke-width="1.6"/>` + txt(4, 116, 'filament', { t: 12 }) + `<line x1="28" y1="104" x2="32" y2="66" stroke="${ENCRE3}"/>`;
+  s += `<rect x="58" y="52" width="4" height="16" fill="${ENCRE2}"/><rect x="58" y="72" width="4" height="16" fill="${ENCRE2}"/>` + txt(60, 40, 'anode', { t: 12, a: 'middle' });
+  s += `<rect x="86" y="56" width="30" height="4" fill="${ENCRE2}"/><rect x="86" y="80" width="30" height="4" fill="${ENCRE2}"/>` + txt(84, 116, 'plaques', { t: 12, a: 'middle' }) + `<line x1="92" y1="104" x2="98" y2="86" stroke="${ENCRE3}"/>`;
   s += `<path d="M42,70 L86,70 Q116,70 220,40" fill="none" stroke="${FAISCEAU}" stroke-width="2" stroke-dasharray="5 3"/>`;
-  s += `<line x1="222" y1="18" x2="222" y2="122" stroke="${ENCRE}" stroke-width="3"/><circle cx="220" cy="40" r="4" fill="${FAISCEAU}"/>` + txt(232, 74, 'écran', { t: 9 });
+  s += `<line x1="222" y1="18" x2="222" y2="122" stroke="${ENCRE}" stroke-width="3"/><circle cx="220" cy="40" r="4" fill="${FAISCEAU}"/>` + txt(230, 74, 'écran', { t: 12 });
   return svg(264, 140, s, 'Tube cathodique : les électrons émis par un filament chauffé sont accélérés vers une anode percée, déviés entre deux plaques, puis frappent l\'écran en un point lumineux');
 }
 // CERN : accélérateur linéaire, puis anneaux de plus en plus grands
 function figCern() {
   let s = `<circle cx="178" cy="68" r="56" fill="none" stroke="${ENCRE2}" stroke-width="3"/><circle cx="96" cy="94" r="24" fill="none" stroke="${ENCRE2}" stroke-width="2.4"/>`;
-  s += `<line x1="118" y1="86" x2="124" y2="84" stroke="${FAISCEAU}" stroke-width="2"/>` + txt(178, 64, 'grand anneau', { t: 9, a: 'middle' }) + txt(178, 77, '(LHC)', { t: 9, a: 'middle' }) + txt(96, 97, 'anneau', { t: 9, a: 'middle' });
+  s += `<line x1="118" y1="86" x2="124" y2="84" stroke="${FAISCEAU}" stroke-width="2"/>` + txt(178, 64, 'grand anneau', { t: 12, a: 'middle' }) + txt(178, 80, '(LHC)', { t: 12, a: 'middle' }) + txt(66, 64, 'anneau', { t: 12, a: 'middle' });
   for (let k = 0; k < 5; k++) s += `<rect x="${4 + k * 12}" y="122" width="8" height="10" fill="${GRIS}" stroke="${ENCRE2}"/>`;
   s += fl(4, 127, 88, 127, FAISCEAU, { ep: 1.6, lt: 6 }) + `<path d="M88,127 Q96,127 96,119" fill="none" stroke="${FAISCEAU}" stroke-width="1.6"/>`;
-  s += txt(34, 146, 'accélérateur linéaire', { t: 9, a: 'middle' });
+  s += txt(4, 148, 'accélérateur linéaire', { t: 12 });
   return svg(250, 152, s, 'Complexe du CERN : les particules sont d\'abord accélérées dans un accélérateur linéaire, puis injectées dans un anneau, puis dans un anneau beaucoup plus grand');
 }
 // radiothérapie : tête de l'accélérateur au-dessus du patient, faisceau vers la tumeur
 function figRadio() {
-  let s = `<rect x="90" y="8" width="70" height="34" rx="6" fill="${GRIS}" stroke="${ENCRE2}"/>` + txt(125, 29, 'accélérateur', { t: 9, a: 'middle' });
+  let s = `<rect x="82" y="8" width="86" height="34" rx="6" fill="${GRIS}" stroke="${ENCRE2}"/>` + txt(125, 29, 'accélérateur', { t: 12, a: 'middle' });
   s += `<path d="M118,42 L111,90 L139,90 L132,42 z" fill="${FAISCEAU}" opacity=".25"/><line x1="125" y1="42" x2="125" y2="90" stroke="${FAISCEAU}" stroke-width="2" stroke-dasharray="5 3"/>`;
   // table de traitement, puis le patient allongé sur le dos (tête sur un coussin, drap jusqu'aux épaules)
   s += `<rect x="36" y="104" width="178" height="7" rx="3" fill="${ENCRE3}"/><rect x="88" y="111" width="8" height="12" fill="${ENCRE3}"/><rect x="156" y="111" width="8" height="12" fill="${ENCRE3}"/>`;
@@ -88,13 +88,13 @@ function figRadio() {
   s += `<path d="M66,104 L66,92 Q70,86 82,85 L108,84 Q124,82 138,85 L158,88 Q166,89 172,90 L196,91 Q202,86 206,88 Q209,92 206,104 Z" fill="#dbe6f4" stroke="${ENCRE2}" stroke-linejoin="round"/>`;
   s += `<path d="M82,86 Q96,94 110,85" fill="none" stroke="${ENCRE3}" stroke-width="1"/><path d="M160,89 Q178,95 194,91" fill="none" stroke="${ENCRE3}" stroke-width="1"/>`;
   s += `<circle cx="125" cy="94" r="4.5" fill="#b0177f"/>`;
-  s += txt(150, 128, 'tumeur visée', { t: 9 }) + `<line x1="148" y1="124" x2="128" y2="98" stroke="${ENCRE3}"/>` + txt(46, 128, 'patient', { t: 9 });
+  s += txt(168, 134, 'tumeur visée', { t: 12 }) + `<line x1="166" y1="129" x2="129" y2="97" stroke="${ENCRE3}"/>` + txt(36, 130, 'patient', { t: 12 });
   return svg(250, 140, s, 'Radiothérapie : un accélérateur linéaire d\'électrons placé au-dessus du patient produit un faisceau dirigé vers la tumeur');
 }
 // analyse d'une œuvre d'art : faisceau de protons sur un objet, détecteur des rayonnements émis
 function figArt() {
-  let s = `<rect x="8" y="58" width="80" height="22" rx="4" fill="${GRIS}" stroke="${ENCRE2}"/>` + txt(48, 73, 'accélérateur', { t: 9, a: 'middle' });
-  s += fl(88, 69, 155, 69, FAISCEAU, { ep: 2, lt: 7 }) + txt(118, 62, 'protons', { t: 9, a: 'middle' });
+  let s = `<rect x="4" y="58" width="84" height="22" rx="4" fill="${GRIS}" stroke="${ENCRE2}"/>` + txt(46, 73, 'accélérateur', { t: 12, a: 'middle' });
+  s += fl(88, 69, 155, 69, FAISCEAU, { ep: 2, lt: 7 }) + txt(120, 85, 'protons', { t: 12, a: 'middle' });
   // amphore antique : col, anses, panse décorée de frises, pied sur un socle
   const TERRE = '#d39a6a', BRUN = '#7a4523';
   s += `<rect x="160" y="108" width="40" height="6" rx="1.5" fill="${GRIS}" stroke="${ENCRE2}"/>`;
@@ -103,10 +103,10 @@ function figArt() {
   s += `<path d="M161,66 l4,4 l4,-4 l4,4 l4,-4 l4,4 l4,-4 l4,4 l4,-4 l4,4" fill="none" stroke="${BRUN}" stroke-width="1"/>`;
   s += `<path d="M160,77 L200,77" stroke="${BRUN}" stroke-width="0.8" stroke-dasharray="2 2"/>`;
   s += `<path d="M174,42 Q160,40 163,55 M186,42 Q200,40 197,55" fill="none" stroke="${BRUN}" stroke-width="3" stroke-linecap="round"/>`;
-  s += txt(180, 126, 'objet d\'art', { t: 9, a: 'middle' });
+  s += txt(180, 127, 'objet d\'art', { t: 12, a: 'middle' });
   // rayonnements émis au point d'impact, captés par le détecteur
   s += `<path d="M155,66 q-3,-4 0,-7 t0,-7 t0,-7 t0,-7 M154,65 q-5,-1 -5,-6 t-5,-6 t-5,-6 t-5,-6" fill="none" stroke="${COUL.a}" stroke-width="1.3"/>`;
-  s += `<circle cx="157" cy="69" r="2.5" fill="${COUL.a}"/><rect x="114" y="20" width="44" height="17" rx="3" fill="${GRIS}" stroke="${ENCRE2}"/>` + txt(136, 14, 'détecteur', { t: 9, a: 'middle' });
+  s += `<circle cx="157" cy="69" r="2.5" fill="${COUL.a}"/><rect x="114" y="20" width="44" height="17" rx="3" fill="${GRIS}" stroke="${ENCRE2}"/>` + txt(136, 14, 'détecteur', { t: 12, a: 'middle' });
   return svg(250, 132, s, 'Analyse d\'une œuvre d\'art : un faisceau de protons issu d\'un accélérateur frappe l\'objet ; un détecteur analyse les rayonnements émis pour en déduire sa composition, sans l\'abîmer');
 }
 
@@ -120,17 +120,17 @@ function etape1(c) {
       <div class="cle"><p><b class="cle-titre">Accélérateur linéaire.</b> Chaque fois que la particule « change de condensateur », la polarité est inversée : le champ qu'elle traverse est toujours dans le bon sens, elle est accélérée à chaque étage.</p>
         <p>Chaque étage de tension U apporte la même énergie qU à la particule : après n étages, tout se passe comme si la particule avait traversé <b>un seul condensateur de tension n U</b> (on le justifiera simplement avec l'énergie). On accélère ainsi fortement avec des tensions relativement faibles.</p></div>
     </div>
-    ${exemple(`<p>10 étages de 10 kV donnent la même vitesse qu'un seul condensateur de 100 kV. Pour un proton, on applique le résultat de la méthode du cours précédent avec U<sub>tot</sub> = 1,0 × 10<sup>5</sup> V :</p>
-      <p class="crs-calc">v = ${rac(fr('2 × 1,60 × 10<sup>−19</sup> × 1,0 × 10<sup>5</sup>', '1,67 × 10<sup>−27</sup>'))} = <span class="c">4,4 × 10<sup>6</sup> ${MS}</span></p>`)}`);
+    ${exemple(`<p>10 étages de 10 kV donnent la même vitesse qu'un seul condensateur de 100 kV. Pour un proton, on applique le résultat de la méthode du cours précédent avec U<sub>tot</sub> = 1,0 × 10<sup>5</sup> V :</p>
+      ${CU.demo(`v = ${rac(fr('2 × 1,60 × 10<sup>−19</sup> × 1,0 × 10<sup>5</sup>', '1,67 × 10<sup>−27</sup>'))} = <span class="c">4,4 × 10<sup>6</sup> ${MS}</span>`)}`)}`);
   const n = hasard([4, 6, 8]), U = hasard([5.0e3, 2.0e4]), v = Math.sqrt(2 * n * E_CH * U / M_P);
   c.aToi(carte, [
-    { titre: 'Après n étages', enonce: `<p>Un proton traverse ${n} étages de ${fmt(U / 1000)} kV chacun, en partant du repos.</p>`,
-      parties: [{ type: 'nombre', q: 'Tension du condensateur unique qui donnerait la même vitesse :', label: 'U<sub>tot</sub> =', valeur: n * U / 1000, tol: 1e-9, unite: 'kV', signe: false,
-        diag: x => (Math.abs(x - U / 1000) < 1e-9 ? `Ça, c'est la tension d'un seul étage : il y en a ${n}.` : `Chaque étage compte : ${n} × ${fmt(U / 1000)} kV.`), solution: `<p>U<sub>tot</sub> = ${n} × ${fmt(U / 1000)} = ${fmt(n * U / 1000)} kV</p>` },
-      { type: 'sci', q: 'Vitesse finale (2 chiffres significatifs) :', label: 'v =', valeur: v, cs: 2, unite: MS + CALC,
-        diag: x => (Math.abs(x / (v / Math.sqrt(n)) - 1) < .05 ? 'Ça, c\'est la vitesse après un seul étage : prends U<sub>tot</sub>.' : 'Comme pour un seul condensateur de tension U<sub>tot</sub> : v<sup>2</sup> = 2 e U<sub>tot</sub> / m<sub>p</sub>.'),
-        solution: `<p>v = ${rac(`2 × 1,60 × 10<sup>−19</sup> × ${sci(n * U, 1)} / 1,67 × 10<sup>−27</sup>`)} = ${sci(v, 2)} ${MS}</p>` }] },
-    { titre: 'Sans inversion ?', parties: [{ type: 'choix', q: 'Que se passerait-il si on n\'inversait pas la polarité quand la particule passe de C<sub>1</sub> à C<sub>2</sub> ?', colonne: true, melanger: false,
+    { titre: 'Après n étages', enonce: `<p>Un proton traverse ${n} étages de ${don(U / 1000)} kV chacun, en partant du repos.</p>`,
+      parties: [{ type: 'nombre', q: 'Tension du condensateur unique qui donnerait la même vitesse :', label: 'U<sub>tot</sub> =', valeur: n * U / 1000, tol: 1e-9, unite: 'kV', signe: false,
+        diag: x => (Math.abs(x - U / 1000) < 1e-9 ? `Ça, c'est la tension d'un seul étage : il y en a ${n}.` : `Chaque étage compte : ${n} × ${don(U / 1000)} kV.`), solution: `${CU.demo(`U<sub>tot</sub> = ${n} × ${don(U / 1000)} = ${fmt(n * U / 1000)} kV`)}` },
+      { type: 'sci', q: 'Vitesse finale (2 chiffres significatifs) :', label: 'v =', valeur: v, cs: 2, unite: MS + CALC,
+        diag: x => (Math.abs(x / (v / Math.sqrt(n)) - 1) < .05 ? 'Ça, c\'est la vitesse après un seul étage : prends U<sub>tot</sub>.' : 'Comme pour un seul condensateur de tension U<sub>tot</sub> : v<sup>2</sup> = 2 e U<sub>tot</sub> / m<sub>p</sub>.'),
+        solution: `${CU.demo([`v = ${rac(fr('2e U<sub>tot</sub>', 'm<sub>p</sub>'))} = ${rac(fr(`2 × 1,60 × 10<sup>−19</sup> × ${sci(n * U, 2)}`, '1,67 × 10<sup>−27</sup>'))} = ${sci(v, 2)} ${MS}`])}` }] },
+    { titre: 'Sans inversion ?', parties: [{ type: 'choix', q: 'Que se passerait-il si on n\'inversait pas la polarité quand la particule passe de C<sub>1</sub> à C<sub>2</sub> ?', colonne: true,
       options: [o('ok', 'Elle serait freinée dans C<sub>2</sub>, puis repoussée en arrière.'), o('c', 'Elle continuerait à vitesse constante.'), o('a', 'Elle serait accélérée encore plus.')], bonne: 'ok',
       indices: { c: 'Dans C<sub>2</sub>, le champ est vers l\'arrière : une force agit.', a: 'Le champ de C<sub>2</sub> est opposé à celui de C<sub>1</sub>.' }, solution: '<p>Le champ de C<sub>2</sub> s\'oppose au mouvement : elle perd dans C<sub>2</sub> ce qu\'elle a gagné dans C<sub>1</sub>.</p>' }] },
   ]);
@@ -149,9 +149,10 @@ function etape2(c) {
       </div>
       <p>Autres dispositifs : accélérateur de Van de Graaff, cyclotron, imprimante à jet d'encre (gouttes chargées déviées par un condensateur), expérience de Millikan (gouttelettes chargées en équilibre).</p>
     </div>
-    ${exemple(`<p class="crs-calc">Électron d'un tube cathodique, U = 20 kV : v = ${rac(fr('2 × 1,60 × 10<sup>−19</sup> × 2,0 × 10<sup>4</sup>', '9,11 × 10<sup>−31</sup>'))} = <span class="c">8,4 × 10<sup>7</sup> ${MS}</span> (plus du quart de la vitesse de la lumière).</p>`)}`);
+    ${exemple(`<p>Électron d'un tube cathodique, U = 20 kV :</p>${CU.demo([`v = ${rac(fr('2 × 1,60 × 10<sup>−19</sup> × 2,0 × 10<sup>4</sup>', '9,11 × 10<sup>−31</sup>'))} = <span class="c">8,4 × 10<sup>7</sup> ${MS}</span>`])}
+      <p>C'est plus du quart de la vitesse de la lumière. Au-delà de 10 % de cette vitesse, la mécanique de Newton ne suffit plus : la vitesse réelle est un peu plus faible.</p>`)}`);
   c.aToi(carte, [
-    { parties: [{ type: 'choix', q: 'Dans un tube cathodique, à quoi servent les plaques placées après le canon à électrons ?', colonne: true, melanger: false,
+    { parties: [{ type: 'choix', q: 'Dans un tube cathodique, à quoi servent les plaques placées après le canon à électrons ?', colonne: true,
       options: [o('ok', 'À dévier le faisceau d\'électrons, pour viser un point de l\'écran.'), o('a', 'À accélérer encore les électrons.'), o('s', 'À arrêter les électrons.')], bonne: 'ok',
       indices: { a: 'Le champ entre ces plaques est perpendiculaire au faisceau.', s: 'Les électrons doivent atteindre l\'écran.' }, solution: '<p>Le champ perpendiculaire au faisceau courbe la trajectoire (déviation, module 4).</p>' }] },
   ]);

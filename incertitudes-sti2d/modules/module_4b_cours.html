@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : sources d'erreur, améliorer un protocole — Incertitudes de mesure (STI2D)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="sti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/notice.js"></script>
+<script src="sti.js"></script>
+<script src="glisser.js"></script>
+<script src="comparer.js"></script>
+<script src="outil.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · COURS</span>
+    <h2 class="er-titre">Sources d'erreur et amélioration du protocole</h2>
+    <p class="er-contexte">Pour améliorer une mesure, inutile de tout changer : il faut d'abord trouver la source d'erreur <b>qui pèse le plus</b>.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours du module 4, seconde partie.
+   1. Comparer le poids des sources d'erreur (outil numérique, puis incertitudes relatives)
+   2. Proposer une amélioration du protocole
+   ============================================================ */
+const { exemple } = COURS;
+const { o, fr, demo, versCours, proche, figSources, calcul, donneesCalcul, partiePoids } = INC;
+const P = calcul('puissance'), Q = calcul('chaleur');
+
+function etape1(c_) {
+  const carte = c_.carte('1. Quelle source pèse le plus ?');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Je calcule l'<b>incertitude relative</b> ${fr('u(x)', 'x')} de chaque grandeur mesurée. La plus grande désigne la source d'erreur qui pèse le plus.</p></div>
+      <p>On ne compare pas directement les incertitudes-types : 0,053 V et 0,057 A n'ont pas la même unité.</p>
+      <p>Avec l'outil numérique, on peut le vérifier : on enlève une incertitude, on relance, et on regarde si u(P) baisse beaucoup.</p>
+    </div>
+    ${exemple(`${donneesCalcul(P)}${demo([`${fr('u(U)', 'U')} = ${fr('0,053', '12,47')} = 0,43 %`, `${fr('u(I)', 'I')} = ${fr('0,057', '2,45')} = 2,3 %`])}
+      ${figSources({ liste: [{ nom: 'U', r: 5.3 / 12.47 }, { nom: 'I', r: 5.7 / 2.45 }] })}<p>L'intensité est la source d'erreur qui pèse le plus.</p>`)}`);
+  c_.aToi(carte, [
+    { titre: 'Vérifie avec l\'outil', enonce: `<p>Même situation : P = U × I.</p>`, parties: [versCours(partiePoids(P))] },
+    { titre: Q.titre, enonce: `<p>${Q.formule}</p>${donneesCalcul(Q)}`, parties: [
+      versCours({ type: 'nombre', q: 'Incertitude relative sur m, en %.', label: `${fr('u(m)', 'm')} =`, valeur: .29 / .85, unite: '%', signe: false, calc: true, rel: .06, affiche: '0,34', diag: v => (proche(v, .0029 / .85, .06) ? 'Multiplie par 100 pour l\'avoir en %.' : ''), solution: demo([`${fr('0,0029', '0,850')} = 0,0034`, '= 0,34 %']) }),
+      versCours({ type: 'nombre', q: 'Incertitude relative sur ΔT, en %.', label: `${fr('u(ΔT)', 'ΔT')} =`, valeur: 41 / 14.6, unite: '%', signe: false, calc: true, rel: .05, affiche: '2,8', diag: v => (proche(v, .41 / 14.6, .05) ? 'Multiplie par 100 pour l\'avoir en %.' : ''), solution: demo([`${fr('0,41', '14,6')} = 0,028`, '= 2,8 %']) }),
+      versCours({ type: 'choix', q: 'Quelle source d\'erreur pèse le plus ?', options: [o('t', 'l\'écart de température ΔT'), o('m', 'la masse m')], bonne: 't', indices: { m: 'Compare les deux pourcentages.' }, solution: '<p>2,8 % > 0,34 % : l\'écart de température.</p>' }) ] }]);
+  return carte;
+}
+function etape2(c_) {
+  const carte = c_.carte('2. Améliorer le protocole');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>On agit d'abord sur la source qui pèse le plus. Trois moyens :</p>
+        <p><b class="cle-titre">Un meilleur instrument</b>, ou un calibre plus adapté : la précision Δ est plus petite.</p>
+        <p><b class="cle-titre">Une plus grande valeur mesurée</b> : u(x) reste la même, ${fr('u(x)', 'x')} diminue (chronométrer sur 200 m plutôt que sur 50 m).</p>
+        <p><b class="cle-titre">Plusieurs mesures</b> : la moyenne de n mesures a une incertitude-type divisée par ${INC.rac('n')}.</p></div>
+    </div>
+    ${exemple(`<p>Chauffage de l'eau : ΔT pèse le plus (2,8 %). On peut :</p>
+      <ul class="inc-liste"><li>chauffer plus longtemps : ΔT est plus grand, avec la même incertitude-type ;</li><li>prendre un thermomètre plus précis ;</li><li>recommencer l'expérience plusieurs fois et faire la moyenne.</li></ul>
+      <p>Changer de balance (0,34 %) ne servirait presque à rien.</p>`)}`);
+  c_.aToi(carte, [{ titre: 'Puissance d\'un moteur', enonce: '<p>P = U × I. L\'intensité pèse le plus : 2,3 % contre 0,43 % pour la tension.</p>', parties: [
+    versCours({ type: 'grille', q: 'Ces propositions améliorent-elles nettement la mesure ?', options: [o('o', 'oui'), o('n', 'non')], lignes: [
+      { id: 1, label: 'Utiliser un ampèremètre plus précis', bonne: 'o', indice: 'L\'intensité est la source principale : c\'est sur elle qu\'il faut agir.' },
+      { id: 2, label: 'Utiliser un voltmètre plus précis', bonne: 'n', indice: 'La tension pèse déjà très peu.' },
+      { id: 3, label: 'Mesurer l\'intensité sur un calibre plus petit', bonne: 'o', indice: 'Sur un calibre plus petit, un digit vaut moins : Δ est plus petite.' },
+      { id: 4, label: 'Garder plus de chiffres dans le calcul de P', bonne: 'n', indice: 'Des chiffres en plus ne rendent pas la mesure plus précise.' }], solution: '<p>Il faut agir sur la mesure de l\'intensité.</p>' }) ] }]);
+  return carte;
+}
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Je compare les incertitudes <b>relatives</b> : la plus grande désigne la source principale.</p></div>
+    <div class="cle"><p>J'améliore cette source : meilleur instrument, plus grande valeur mesurée, ou plusieurs mesures.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions du module 4 →</a><a class="btn-secondary" style="text-decoration:none" href="module_4_outil.html">Simulateur</a><a class="btn-secondary" style="text-decoration:none" href="fiche_4.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+INC.menu('module_4b_cours');
+</script>
+</body>
+</html>

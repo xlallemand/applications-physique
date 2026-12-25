@@ -60,23 +60,23 @@ function etape1(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>Un courant électrique est un déplacement de charges. Son <b>intensité</b> est le <b>débit de charges</b> : la charge qui traverse une section du circuit par seconde.</p>
       <div class="cle"><p><b class="cle-titre">Régime permanent (courant constant).</b></p>
-        <p class="crs-formule">I = ${fr('Q', 'Δt')}</p>
-        <p>I en ampères (A), Q en coulombs (C), Δt en secondes (s) : 1 A = 1 C·s<sup>−1</sup>.</p></div>
+        <p class="crs-formule">I = ${fr('Q', 'Δt')}</p>
+        <p>I en ampères (A), Q en coulombs (C), Δt en secondes (s) : 1 A = 1 C·s<sup>−1</sup>.</p></div>
       <div class="cle"><p><b class="cle-titre">Régime variable.</b> L'intensité change au cours du temps : on prend une durée très courte dt, pendant laquelle passe la charge dq.</p>
-        <p class="crs-formule">i = ${dd('q')}</p>
+        <p class="crs-formule">i = ${dd('q')}</p>
         <p>i est la <b>dérivée</b> de la charge par rapport au temps.</p></div>
       <p><b>Intensité algébrique.</b> On choisit un sens et on le flèche sur le fil. Si le courant circule dans le sens de la flèche, i &gt; 0 ; s'il circule dans l'autre sens, i &lt; 0.</p>
     </div>
-    ${exemple(`<p>Un courant d'intensité I = 0,20 A circule pendant 5,0 min. Quelle charge a traversé le circuit ?</p>
-      ${demo(['Δt = 5,0 × 60', '= 300 s', '> donc :', 'Q = I × Δt', '= 0,20 × 300', `= ${c('60 C')}`])}`)}`);
+    ${exemple(`<p>Un courant d'intensité I = 0,20 A circule pendant 5,0 min. Quelle charge a traversé le circuit ?</p>
+      ${demo(['Δt = 5,0 × 60', '= 300 s', '> donc :', 'Q = I × Δt', '= 0,20 × 300', `= ${c('60 C')}`])}`)}`);
   const [Q, mn] = hasard([[3.0, 2.0], [6.0, 4.0], [1.2, 1.0], [9.0, 5.0]]);
   const I = Q / (mn * 60);
   c_.aToi(carte, [
-    { titre: 'Calcule une intensité', enonce: `<p>Une charge Q = ${fmt(Q, 1)} C traverse un fil en ${fmt(mn, 1)} min.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule l\'intensité du courant, en ampères.', label: 'I =', valeur: I, rel: .02, unite: 'A' + CALC, signe: false,
-        diag: v => (proche(v, Q / mn, .03) ? 'Convertis la durée en secondes : 1 min = 60 s.' : proche(v, Q * mn * 60, .03) ? 'I = Q / Δt : on divise la charge par la durée.' : 'I = Q / Δt, avec Δt en secondes.'),
-        solution: demo([`Δt = ${fmt(mn)} × 60`, `= ${fmt(mn * 60)} s`, '> donc :', 'I = ' + fr('Q', 'Δt'), '= ' + fr(fmt(Q, 1), fmt(mn * 60)), `= ${c(fmt(+I.toPrecision(2)) + ' A')}`]) }] },
-    { titre: 'Le signe de i', parties: [{ type: 'choix', q: 'Sur un fil, i est fléchée vers la droite. Un ampèremètre indique i = −2,0 mA. Le courant circule :', melanger: false,
+    { titre: 'Calcule une intensité', enonce: `<p>Une charge Q = ${fmt(Q, 1)} C traverse un fil en ${fmt(mn, 1)} min.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule l\'intensité du courant, en ampères.', label: 'I =', valeur: I, rel: .02, unite: 'A' + CALC, signe: false,
+        diag: v => (proche(v, Q / mn, .03) ? 'Convertis la durée en secondes : 1 min = 60 s.' : proche(v, Q * mn * 60, .03) ? 'I = Q / Δt : on divise la charge par la durée.' : 'I = Q / Δt, avec Δt en secondes.'),
+        solution: demo([`Δt = ${fmt(mn, 1)} × 60`, `= ${fmt(mn * 60)} s`, '> donc :', 'I = ' + fr('Q', 'Δt'), '= ' + fr(fmt(Q, 1), fmt(mn * 60)), `= ${c(cs(I, 2) + ' A')}`]) }] },
+    { titre: 'Le signe de i', parties: [{ type: 'choix', q: 'Sur un fil, i est fléchée vers la droite. Un ampèremètre indique i = −2,0 mA. Le courant circule :',
       options: [o('g', 'vers la gauche'), o('d', 'vers la droite'), o('r', 'on ne peut pas savoir')], bonne: 'g',
       indices: { d: 'i est négative : le courant circule dans le sens opposé à la flèche.', r: 'Le signe de i indique le sens du courant par rapport à la flèche.' },
       solution: '<p>i &lt; 0 : le courant circule dans le sens opposé à la flèche, donc vers la gauche.</p>' }] },
@@ -88,30 +88,30 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Conventions récepteur et générateur');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Une tension se représente par une flèche : la tension u<sub>AB</sub> = V<sub>A</sub> − V<sub>B</sub> est fléchée de B vers A (la pointe vers A). Pour un dipôle, on choisit comment flécher sa tension par rapport à l'intensité qui le traverse.</p>
+      <p>Une tension se représente par une flèche : la tension u<sub>AB</sub> = V<sub>A</sub> − V<sub>B</sub> est fléchée de B vers A (la pointe vers A). Pour un dipôle, on choisit comment flécher sa tension par rapport à l'intensité qui le traverse.</p>
       <div class="crc-schemas">
         <div><p class="crc-legende"><b>Convention récepteur</b> : u et i de sens opposés</p>${CRC.schema(CRC.dipole('resistance', 'recepteur', { u: 'u_R' }), { aria: 'Résistance en convention récepteur : flèche de u opposée à celle de i' })}</div>
         <div><p class="crc-legende"><b>Convention générateur</b> : u et i de même sens</p>${CRC.schema(CRC.dipole('source', 'generateur', { u: 'E', nom: 'G' }), { aria: 'Générateur en convention générateur : flèches de u et de i de même sens' })}</div>
       </div>
-      <div class="cle"><p><b class="cle-titre">Puissance.</b> p = u × i (en watts, W).</p>
+      <div class="cle"><p><b class="cle-titre">Puissance.</b> p = u × i (en watts, W).</p>
         <p>En convention récepteur, si p &gt; 0, le dipôle <b>reçoit</b> de l'énergie ; en convention générateur, si p &gt; 0, il en <b>fournit</b>.</p>
         <p>On flèche le générateur en convention générateur, et tous les autres dipôles (résistance, condensateur…) en convention récepteur.</p></div>
     </div>
-    ${exemple(`<p>Une résistance R = 100 Ω, fléchée en convention récepteur, est traversée par i = 0,050 A.</p>
-      ${demo([`${uR} = R i`, '= 100 × 0,050', '= 5,0 V', '> puissance reçue :', `p = ${uR} × i`, '= 5,0 × 0,050', `= ${c('0,25 W')}`])}`)}`);
+    ${exemple(`<p>Une résistance R = 100 Ω, fléchée en convention récepteur, est traversée par i = 0,050 A.</p>
+      ${demo([`${uR} = R i`, '= 100 × 0,050', '= 5,0 V', '> puissance reçue :', `p = ${uR} × i`, '= 5,0 × 0,050', `= ${c('0,25 W')}`])}`)}`);
   // un schéma au hasard : convention à reconnaître
   const cas = hasard([['resistance', 'recepteur', false], ['resistance', 'generateur', true], ['condensateur', 'recepteur', true], ['source', 'generateur', false]]);
-  const [U, I] = hasard([[6.0, 0.10], [12, 0.25], [4.5, 0.30]]);
+  const [U, I] = hasard([[6.0, 0.10], [12, 0.25], [4.5, 0.20]]);
   c_.aToi(carte, [
     { titre: 'Quelle convention ?', enonce: CRC.schema(CRC.dipole(cas[0], cas[1], { gauche: cas[2], nom: cas[0] === 'source' ? 'G' : cas[0] === 'condensateur' ? 'C' : 'R' }), { aria: 'Dipôle fléché' }),
       parties: [{ type: 'choix', q: 'Ce dipôle est fléché en convention :', melanger: false,
         options: [o('recepteur', 'récepteur'), o('generateur', 'générateur')], bonne: cas[1],
         indices: { recepteur: 'Compare le sens des deux flèches : ici, u et i sont de même sens.', generateur: 'Compare le sens des deux flèches : ici, u et i sont de sens opposés.' },
         solution: `<p>Les flèches de u et de i sont ${cas[1] === 'recepteur' ? 'de sens opposés : convention récepteur' : 'de même sens : convention générateur'}.</p>` }] },
-    { titre: 'Puissance reçue', enonce: `<p>Un dipôle fléché en convention récepteur a une tension u = ${fmt(U)} V à ses bornes et est traversé par i = ${fmt(I)} A.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule la puissance qu\'il reçoit.', label: 'p =', valeur: U * I, rel: .01, unite: 'W' + CALC, signe: false,
-        diag: v => (proche(v, U / I, .02) ? 'p = u × i : on multiplie.' : 'p = u × i.'),
-        solution: demo(['p = u × i', `= ${fmt(U)} × ${fmt(I)}`, `= ${c(fmt(+(U * I).toPrecision(3)) + ' W')}`]) }] },
+    { titre: 'Puissance reçue', enonce: `<p>Un dipôle fléché en convention récepteur a une tension u = ${cs(U, 2)} V à ses bornes et est traversé par i = ${cs(I, 2)} A.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule la puissance qu\'il reçoit.', label: 'p =', valeur: U * I, rel: .01, affiche: cs(U * I, 2), unite: 'W' + CALC, signe: false,
+        diag: v => (proche(v, U / I, .02) ? 'p = u × i : on multiplie.' : 'p = u × i.'),
+        solution: demo(['p = u × i', `= ${cs(U, 2)} × ${cs(I, 2)}`, `= ${c(cs(U * I, 2) + ' W')}`]) }] },
   ]);
   return carte;
 }
@@ -122,21 +122,21 @@ function etape3(c_) {
   c_.ajouter(carte, `<div class="cours-bloc">
       <p>La tension aux bornes d'une résistance est <b>proportionnelle</b> à l'intensité du courant qui la traverse.</p>
       <div class="cle"><p><b class="cle-titre">Loi d'Ohm</b> (${uR} et i fléchées en convention récepteur) :</p>
-        <p class="crs-formule">${uR} = R i</p>
+        <p class="crs-formule">${uR} = R i</p>
         <p>${uR} en volts (V), R : résistance en ohms (Ω), i en ampères (A).</p>
         ${CRC.schema(CRC.dipole('resistance', 'recepteur', { u: 'u_R' }), { aria: 'Résistance en convention récepteur : u_R opposée à i' })}</div>
-      <p>Puissance reçue par la résistance : <span class="crc-nobr">p = ${uR} × i = R i<sup>2</sup></span>.</p>
+      <p>Puissance reçue par la résistance : <span class="crc-nobr">p = ${uR} × i = R i<sup>2</sup></span>.</p>
       <p>Comme ${uR} est proportionnelle à i, on <b>visualise une intensité</b> à l'oscilloscope en branchant une voie aux bornes d'une résistance.</p>
     </div>
-    ${exemple(`<p>Une résistance R = 220 Ω est traversée par un courant d'intensité i = 25 mA.</p>
-      ${demo(['i = 25 × 10<sup>−3</sup> A', '= 0,025 A', '> donc :', `${uR} = R i`, '= 220 × 0,025', `= ${c('5,5 V')}`])}`)}`);
+    ${exemple(`<p>Une résistance R = 220 Ω est traversée par un courant d'intensité i = 25 mA.</p>
+      ${demo(['i = 25 × 10<sup>−3</sup> A', '= 0,025 A', '> donc :', `${uR} = R i`, '= 220 × 0,025', `= ${c('5,5 V')}`])}`)}`);
   const [U, R] = hasard([[4.7, 1000], [6.0, 330], [3.3, 150], [9.0, 470]]);
   const I = U / R * 1e3;
   c_.aToi(carte, [
-    { titre: 'Calcule une intensité', enonce: `<p>On mesure ${uR} = ${fmt(U, 1)} V aux bornes d'une résistance R = ${fmt(R)} Ω.</p>`,
-      parties: [{ type: 'nombre', q: 'Calcule l\'intensité du courant qui la traverse, en milliampères.', label: 'i =', valeur: I, rel: .02, unite: 'mA' + CALC, signe: false,
-        diag: v => (proche(v, I / 1e3, .03) ? 'Donne le résultat en milliampères : 1 A = 1 000 mA.' : proche(v, U * R, .03) || proche(v, U * R * 1e3, .03) ? `${uR} = R i donne i = ${uR} / R : on divise.` : `i = ${uR} / R.`),
-        solution: demo([`${uR} = R i`, `⟺ i = ${fr(uR, 'R')}`, '= ' + fr(fmt(U, 1), fmt(R)), `≈ ${fmt(+(I / 1e3).toPrecision(2))} A`, `= ${c(fmt(+I.toPrecision(2)) + ' mA')}`]) }] },
+    { titre: 'Calcule une intensité', enonce: `<p>On mesure ${uR} = ${fmt(U, 1)} V aux bornes d'une résistance R = ${fmt(R)} Ω.</p>`,
+      parties: [{ type: 'nombre', q: 'Calcule l\'intensité du courant qui la traverse, en milliampères.', label: 'i =', valeur: I, rel: .03, affiche: cs(I, 2), unite: 'mA' + CALC, signe: false,
+        diag: v => (proche(v, I / 1e3, .03) ? 'Donne le résultat en milliampères : 1 A = 1 000 mA.' : proche(v, U * R, .03) || proche(v, U * R * 1e3, .03) ? `${uR} = R i donne i = ${uR} / R : on divise.` : `i = ${uR} / R.`),
+        solution: demo([`${uR} = R i`, `⟺ i = ${fr(uR, 'R')}`, '= ' + fr(fmt(U, 1), fmt(R)), `≈ ${cs(I / 1e3, 2)} A`, `= ${c(cs(I, 2) + ' mA')}`]) }] },
   ]);
   return carte;
 }
@@ -158,7 +158,7 @@ function etape4(c_) {
           <li>Flécher les intensités dans chaque branche (loi des nœuds).</li>
           <li>Flécher les tensions aux bornes de chaque dipôle (convention récepteur).</li>
           <li>Dessiner chaque maille (boucle orientée) et écrire sa loi des mailles.</li></ol></div>
-      <div class="cle"><p><b class="cle-titre">Appareils de mesure.</b> L'ampèremètre se branche <b>en série</b> ; le voltmètre et l'oscilloscope se branchent <b>en dérivation</b> (voie CH1 ou CH2, et la masse). L'oscilloscope mesure des tensions : pour <b>visualiser une intensité</b>, on visualise la tension aux bornes d'une résistance, ${uR} = R i.</p></div>
+      <div class="cle"><p><b class="cle-titre">Appareils de mesure.</b> L'ampèremètre se branche <b>en série</b> ; le voltmètre et l'oscilloscope se branchent <b>en dérivation</b> (voie CH1 ou CH2, et la masse). L'oscilloscope mesure des tensions : pour <b>visualiser une intensité</b>, on visualise la tension aux bornes d'une résistance, ${uR} = R i.</p></div>
       ${SCHEMAS_MESURE}
       ${LIEN_MONTAGE}
     </div>
@@ -166,45 +166,45 @@ function etape4(c_) {
       ${CRC.schema(CRC.circuit('charge', { E: true, i: true, uR: true, uC: true, ferme: true, maille: true }), { aria: 'Circuit de charge fléché : E, i, u_R et u_C, et la maille orientée dans le sens horaire' })}
       ${demo(['> 1. i est fléchée au générateur, en convention générateur (même sens que E).', '> 2. Une seule maille, pas de nœud : la même intensité i partout.', `> 3. ${uR} et ${uC} sont fléchées en convention récepteur (sens opposé à i).`,
         '> 4. On dessine la maille, orientée dans le sens horaire, et on en fait le tour à partir du générateur :', `> E est dans le sens de la boucle (+) ; ${uR} et ${uC} sont dans le sens inverse (−).`,
-        `E − ${uR} − ${uC} = 0`, `⟺ E = ${uR} + ${uC}`])}`)}
-    ${exemple(`<p>Circuit à deux mailles : E = 12 V. On mesure ${R1} = 4,0 V, i = 0,30 A et i<sub>1</sub> = 0,10 A. On cherche i<sub>2</sub>, ${R2} et ${R3}.</p>
+        `E − ${uR} − ${uC} = 0`, `⟺ E = ${uR} + ${uC}`])}`)}
+    ${exemple(`<p>Circuit à deux mailles : E = 12 V. On mesure ${R1} = 4,0 V, i = 0,30 A et i<sub>1</sub> = 0,10 A. On cherche i<sub>2</sub>, ${R2} et ${R3}.</p>
       ${CRC.schema(CRC.circuit('deux_mailles', { E: true, i: true, u: true, mailles: true }), { aria: 'Circuit à deux mailles : source E en haut, R1 et R2 en série au milieu, R3 en bas ; maille 1 en haut, maille 2 en bas, orientées dans le sens horaire' })}
-      ${demo(['> Loi des nœuds (nœud de droite) : i arrive, i<sub>1</sub> et i<sub>2</sub> en partent.', 'i = i<sub>1</sub> + i<sub>2</sub>', '⟺ i<sub>2</sub> = i − i<sub>1</sub>', '= 0,30 − 0,10', `= ${c('0,20 A')}`,
-        `> Maille 1 : E est dans le sens de la boucle (+) ; ${R1} et ${R2} sont dans le sens inverse (−).`, `E − ${R1} − ${R2} = 0`, `⟺ ${R2} = E − ${R1}`, '= 12 − 4,0', `= ${c('8,0 V')}`,
-        `> Maille 2 : ${R1} et ${R2} sont dans le sens de la boucle (+) ; ${R3} est dans le sens inverse (−).`, `${R1} + ${R2} − ${R3} = 0`, `⟺ ${R3} = ${R1} + ${R2}`, '= 4,0 + 8,0', `= ${c('12 V')}`])}`)}`);
+      ${demo(['> Loi des nœuds (nœud de droite) : i arrive, i<sub>1</sub> et i<sub>2</sub> en partent.', 'i = i<sub>1</sub> + i<sub>2</sub>', '⟺ i<sub>2</sub> = i − i<sub>1</sub>', '= 0,30 − 0,10', `= ${c('0,20 A')}`,
+        `> Maille 1 : E est dans le sens de la boucle (+) ; ${R1} et ${R2} sont dans le sens inverse (−).`, `E − ${R1} − ${R2} = 0`, `⟺ ${R2} = E − ${R1}`, '= 12 − 4,0', `= ${c('8,0 V')}`,
+        `> Maille 2 : ${R1} et ${R2} sont dans le sens de la boucle (+) ; ${R3} est dans le sens inverse (−).`, `${R1} + ${R2} − ${R3} = 0`, `⟺ ${R3} = ${R1} + ${R2}`, '= 4,0 + 8,0', `= ${c('12 V')}`])}`)}`);
   const [E, u] = hasard([[12, 4.5], [6.0, 2.2], [9.0, 5.4], [5.0, 3.1]]);
   // circuit à deux mailles (R1 en série, puis R2 et R3 en parallèle) : E, u_R1, puis i et i1 en mA
   const [E2, u1, I, I1] = hasard([[12, 5.0, 60, 25], [9.0, 3.5, 45, 15], [6.0, 2.4, 80, 50], [10, 6.5, 30, 12]]);
   c_.aToi(carte, [
-    { titre: 'Loi des mailles', enonce: `<p>Dans le circuit de charge de l'exemple, E = ${fmt(E)} V et, à un instant donné, ${uR} = ${fmt(u)} V.</p>`,
-      parties: [{ type: 'nombre', q: `Calcule ${uC} à cet instant.`, label: `${uC} =`, valeur: E - u, tol: .01, unite: 'V', signe: false,
-        diag: v => (proche(v, E + u, .01) ? `Fais le tour de la maille : ${uR} et ${uC} sont dans le sens inverse de la boucle, E − ${uR} − ${uC} = 0.` : `Loi des mailles : E − ${uR} − ${uC} = 0.`),
-        solution: demo([`E − ${uR} − ${uC} = 0`, `⟺ ${uC} = E − ${uR}`, `= ${fmt(E)} − ${fmt(u)}`, `= ${c(fmt(E - u, 1) + ' V')}`]) }] },
+    { titre: 'Loi des mailles', enonce: `<p>Dans le circuit de charge de l'exemple, E = ${cs(E, 2)} V et, à un instant donné, ${uR} = ${cs(u, 2)} V.</p>`,
+      parties: [{ type: 'nombre', q: `Calcule ${uC} à cet instant.`, label: `${uC} =`, valeur: E - u, tol: .01, unite: 'V', signe: false,
+        diag: v => (proche(v, E + u, .01) ? `Fais le tour de la maille : ${uR} et ${uC} sont dans le sens inverse de la boucle, E − ${uR} − ${uC} = 0.` : `Loi des mailles : E − ${uR} − ${uC} = 0.`),
+        solution: demo([`E − ${uR} − ${uC} = 0`, `⟺ ${uC} = E − ${uR}`, `= ${cs(E, 2)} − ${cs(u, 2)}`, `= ${c(fmt(E - u, 1) + ' V')}`]) }] },
     { titre: 'Un circuit à deux mailles', enonce: `${CRC.schema(CRC.circuit('echelle', { E: true, i: true, u: true, mailles: true }), { aria: 'Circuit à deux mailles : source E, R1 en série, puis R2 et R3 en parallèle ; mailles orientées dans le sens horaire' })}
-        <p>E = ${fmt(E2)} V ; on mesure ${R1} = ${fmt(u1, 1)} V, i = ${fmt(I)} mA et i<sub>1</sub> = ${fmt(I1)} mA.</p>`,
-      parties: [{ type: 'nombre', q: 'Loi des nœuds : calcule i<sub>2</sub>.', label: 'i<sub>2</sub> =', valeur: I - I1, tol: .01, unite: 'mA', signe: false,
-          diag: v => (proche(v, I + I1, .01) ? 'Au nœud du haut, i arrive ; i<sub>1</sub> et i<sub>2</sub> en partent : i = i<sub>1</sub> + i<sub>2</sub>.' : 'Loi des nœuds : i = i<sub>1</sub> + i<sub>2</sub>.'),
-          solution: demo(['i = i<sub>1</sub> + i<sub>2</sub>', '⟺ i<sub>2</sub> = i − i<sub>1</sub>', `= ${fmt(I)} − ${fmt(I1)}`, `= ${c(fmt(I - I1) + ' mA')}`]) },
-        { type: 'nombre', q: `Maille 1 : calcule ${R2}.`, label: `${R2} =`, valeur: E2 - u1, tol: .01, unite: 'V', signe: false,
-          diag: v => (proche(v, E2 + u1, .01) ? `${R1} et ${R2} sont dans le sens inverse de la boucle : E − ${R1} − ${R2} = 0.` : `Fais le tour de la maille 1 : E − ${R1} − ${R2} = 0.`),
-          solution: demo([`> E dans le sens de la boucle (+) ; ${R1} et ${R2} dans le sens inverse (−) :`, `E − ${R1} − ${R2} = 0`, `⟺ ${R2} = E − ${R1}`, `= ${fmt(E2)} − ${fmt(u1, 1)}`, `= ${c(fmt(E2 - u1, 1) + ' V')}`]) },
-        { type: 'nombre', q: `Maille 2 : calcule ${R3}.`, label: `${R3} =`, valeur: E2 - u1, tol: .01, unite: 'V', signe: false,
+        <p>E = ${cs(E2, 2)} V ; on mesure ${R1} = ${fmt(u1, 1)} V, i = ${fmt(I)} mA et i<sub>1</sub> = ${fmt(I1)} mA.</p>`,
+      parties: [{ type: 'nombre', q: 'Loi des nœuds : calcule i<sub>2</sub>.', label: 'i<sub>2</sub> =', valeur: I - I1, tol: .01, unite: 'mA', signe: false,
+          diag: v => (proche(v, I + I1, .01) ? 'Au nœud du haut, i arrive ; i<sub>1</sub> et i<sub>2</sub> en partent : i = i<sub>1</sub> + i<sub>2</sub>.' : 'Loi des nœuds : i = i<sub>1</sub> + i<sub>2</sub>.'),
+          solution: demo(['i = i<sub>1</sub> + i<sub>2</sub>', '⟺ i<sub>2</sub> = i − i<sub>1</sub>', `= ${fmt(I)} − ${fmt(I1)}`, `= ${c(fmt(I - I1) + ' mA')}`]) },
+        { type: 'nombre', q: `Maille 1 : calcule ${R2}.`, label: `${R2} =`, valeur: E2 - u1, tol: .01, unite: 'V', signe: false,
+          diag: v => (proche(v, E2 + u1, .01) ? `${R1} et ${R2} sont dans le sens inverse de la boucle : E − ${R1} − ${R2} = 0.` : `Fais le tour de la maille 1 : E − ${R1} − ${R2} = 0.`),
+          solution: demo([`> E dans le sens de la boucle (+) ; ${R1} et ${R2} dans le sens inverse (−) :`, `E − ${R1} − ${R2} = 0`, `⟺ ${R2} = E − ${R1}`, `= ${cs(E2, 2)} − ${fmt(u1, 1)}`, `= ${c(fmt(E2 - u1, 1) + ' V')}`]) },
+        { type: 'nombre', q: `Maille 2 : calcule ${R3}.`, label: `${R3} =`, valeur: E2 - u1, tol: .01, unite: 'V', signe: false,
           diag: () => `Fais le tour de la maille 2 : ${R2} est dans le sens de la boucle (+), ${R3} dans le sens inverse (−).`,
-          solution: demo([`> ${R2} dans le sens de la boucle (+) ; ${R3} dans le sens inverse (−) :`, `${R2} − ${R3} = 0`, `⟺ ${R3} = ${R2}`, `= ${c(fmt(E2 - u1, 1) + ' V')}`, '> Deux dipôles en dérivation ont la même tension.']) }] },
-    { titre: 'Visualiser l\'intensité', parties: [{ type: 'choix', q: 'Pour visualiser l\'intensité i à l\'oscilloscope, on branche la voie CH1 aux bornes :', melanger: false,
+          solution: demo([`> ${R2} dans le sens de la boucle (+) ; ${R3} dans le sens inverse (−) :`, `${R2} − ${R3} = 0`, `⟺ ${R3} = ${R2}`, `= ${c(fmt(E2 - u1, 1) + ' V')}`, '> Deux dipôles en dérivation ont la même tension.']) }] },
+    { titre: 'Visualiser l\'intensité', parties: [{ type: 'choix', q: 'Pour visualiser l\'intensité i à l\'oscilloscope, on branche la voie CH1 aux bornes :',
       options: [o('R', 'de la résistance'), o('C', 'du condensateur'), o('G', 'du générateur')], bonne: 'R',
       indices: { C: `La tension aux bornes du condensateur n'est pas proportionnelle à i.`, G: 'La tension E du générateur est constante : elle ne suit pas i.' },
-      solution: `<p>${uR} = R i : la tension aux bornes de la résistance est proportionnelle à i.</p>` }] },
+      solution: `<p>${uR} = R i : la tension aux bornes de la résistance est proportionnelle à i.</p>` }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Intensité : <span class="crc-nobr">I = Q / Δt</span> en régime permanent, <span class="crc-nobr">i = ${dd('q')}</span> en régime variable (1 A = 1 C·s<sup>−1</sup>) ; i &lt; 0 si le courant circule dans le sens opposé à la flèche.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Intensité : <span class="crc-nobr">I = Q / Δt</span> en régime permanent, <span class="crc-nobr">i = ${dd('q')}</span> en régime variable (1 A = 1 C·s<sup>−1</sup>) ; i &lt; 0 si le courant circule dans le sens opposé à la flèche.</p></div>
     <div class="cle"><p>Convention <b>générateur</b> (u et i de même sens) pour le générateur ; convention <b>récepteur</b> (sens opposés) pour les autres dipôles.</p></div>
-    <div class="cle"><p>Loi d'Ohm (convention récepteur) : <span class="crc-nobr">${uR} = R i</span>.</p></div>
-    <div class="cle"><p>Loi des nœuds : somme des intensités qui arrivent = somme de celles qui partent. Loi des mailles : on dessine une boucle orientée dans la maille ; la somme des tensions rencontrées, comptées + dans le sens de la boucle et − dans le sens inverse, est nulle.</p></div>
+    <div class="cle"><p>Loi d'Ohm (convention récepteur) : <span class="crc-nobr">${uR} = R i</span>.</p></div>
+    <div class="cle"><p>Loi des nœuds : somme des intensités qui arrivent = somme de celles qui partent. Loi des mailles : on dessine une boucle orientée dans la maille ; la somme des tensions rencontrées, comptées + dans le sens de la boucle et − dans le sens inverse, est nulle.</p></div>
     <div class="cle"><p>Ordre à suivre : 1. i au générateur ; 2. intensités (loi des nœuds) ; 3. tensions (convention récepteur) ; 4. mailles orientées et lois des mailles.</p></div>
     <div class="cle"><p>Ampèremètre en série ; voltmètre et oscilloscope en dérivation ; une intensité se visualise par la tension aux bornes d'une résistance.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Série de questions →</a>

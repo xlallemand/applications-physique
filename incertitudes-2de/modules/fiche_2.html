@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Incertitudes de mesure (2de)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/bases.js"></script>
+<script src="donnees.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 */
+const { fr, rac, SIG, P95, figBarre, figHisto, figPoints } = INC;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Exploiter une série de mesures</h2></div>
+  <section class="er-card" id="histogramme"><h3 class="cours-titre">Histogramme</h3>${figHisto({ vals: [29.5, 29.6, 29.7, 29.8, 29.9], eff: [1, 2, 5, 3, 1], dec: 1, nom: 'L', unite: 'cm', moy: 29.708 })}<div class="cle"><p>Abscisse : la grandeur mesurée. Ordonnée : le nombre de mesures.</p></div></section>
+  <section class="er-card" id="moyenne"><h3 class="cours-titre">Moyenne</h3><div class="cle"><p class="ph-formule">x̄ = ${fr('somme des mesures', 'nombre de mesures')}</p><p>Meilleure estimation de la grandeur.</p></div></section>
+  <section class="er-card" id="ecart-type"><h3 class="cours-titre">Écart-type</h3><div class="cle"><p>Il mesure la dispersion. Petit : mesures resserrées. Grand : mesures étalées.</p><p>Calculatrice : le plus grand des deux écarts-types affichés (s, sx, ${SIG}).</p></div></section>
+  <section class="er-card" id="tableur"><h3 class="cours-titre">Tableur</h3><div class="cle"><p>Moyenne : <span class="bas-code">=MOYENNE(A2:A13)</span></p><p>Écart-type : <span class="bas-code">=ECARTYPE.STANDARD(A2:A13)</span></p><p>Compter une valeur : <span class="bas-code">=NB.SI(A$2:A$13;C5)</span></p></div></section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_2_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions du module 2</a></div>`;
+INC.menu('fiche_2');
+</script>
+</body>
+</html>

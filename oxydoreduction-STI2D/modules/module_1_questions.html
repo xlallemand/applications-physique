@@ -57,9 +57,9 @@ function qCouple(quoi, cp) {
   return { theme: 'Lire un couple',
     parties: [{ type: 'choix', q: `Dans le couple ${couple(cp)}, quel est ${quoi === 'ox' ? 'l\'oxydant' : 'le réducteur'} ?`, melanger: false,
       options: [o('ox', cp.ox), o('red', cp.red)], bonne: quoi,
-      indices: { red: `Un couple s'écrit Oxydant / Réducteur : l'oxydant est écrit en premier. ${cp.red} est le réducteur.`,
-                 ox: `Un couple s'écrit Oxydant / Réducteur : le réducteur est écrit en second. ${cp.ox} est l'oxydant.` },
-      solution: `<p>Couple Oxydant / Réducteur : l'oxydant est ${cp.ox}, le réducteur est ${cp.red}. Demi-équation : ${demi(cp)}.</p>` }] };
+      indices: { red: `Un couple s'écrit Oxydant / Réducteur : l'oxydant est écrit en premier. ${cp.red} est le réducteur.`,
+                 ox: `Un couple s'écrit Oxydant / Réducteur : le réducteur est écrit en second. ${cp.ox} est l'oxydant.` },
+      solution: `<p>Couple Oxydant / Réducteur : l'oxydant est ${cp.ox}, le réducteur est ${cp.red}. Demi-équation : ${demi(cp)}.</p>` }] };
 }
 // sens d'écriture d'une oxydation ou d'une réduction (vrai / faux)
 function qSens() {

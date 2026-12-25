@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : questions — Incertitudes de mesure (STI2D)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="sti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/variantes.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/notice.js"></script>
+<script src="sti.js"></script>
+<script src="glisser.js"></script>
+<script src="comparer.js"></script>
+<script src="outil.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 4 : 10 questions.
+   1. ce que fait l'outil   2-3. outil à compléter, puis résultat à écrire (deux situations)   4. que placer dans l'outil : u ou Δ
+   5. lire un affichage   6. source principale, par le calcul   7. source principale, avec l'outil   8. sur un graphique en barres
+   9. choisir l'amélioration   10. trier des propositions
+   ============================================================ */
+const { o, fq, fr, rac, demo, fmt, cs, hasard, melanger, figSources, CALCULS, donneesCalcul, partiesOutil, partiePoids, partieAmeliorer, ecrireU } = INC;
+let S;
+function role() {
+  return { theme: 'Outil numérique', parties: [hasard([
+    fq.choix('Que fait l\'outil numérique ?', [o('s', 'Il simule un grand nombre d\'expériences, puis calcule la moyenne et l\'écart-type.'), o('m', 'Il refait les mesures à notre place, avec des capteurs.'), o('a', 'Il additionne les incertitudes-types.')], 's', { colonne: true, indices: { m: 'Il n\'y a aucun capteur : tout est tiré au hasard à partir de tes valeurs.', a: 'Il ne les additionne pas : elles n\'ont même pas toutes la même unité.' }, solution: '<p>Il tire au hasard les grandeurs mesurées, calcule le résultat à chaque fois, puis traite toutes les valeurs.</p>' }),
+    fq.choix('Tu relances la même simulation. Que constates-tu ?', [o('p', 'Des résultats très légèrement différents'), o('i', 'Exactement les mêmes chiffres'), o('d', 'Des résultats sans rapport')], 'p', { colonne: true, indices: { i: 'Les tirages sont faits au hasard : les derniers chiffres changent.', d: 'Avec un très grand nombre de tirages, la moyenne et l\'écart-type changent très peu.' }, solution: '<p>Les tirages changent, mais ils sont si nombreux que la moyenne et l\'écart-type varient très peu.</p>' })])] };
+}
+const outil = k => ({ theme: S[k].titre, enonce: donneesCalcul(S[k]), parties: partiesOutil(S[k]) });
+function uOuDelta() {
+  const A = INC.tirerAppareil(), d = INC.precision(A), u = INC.uNotice(A), val = [cs(d, 2), ecrireU(u), INC.ecrireLu(A)];
+  return { theme: 'Que placer dans l\'outil ?', enonce: `<p>On mesure ${A.gr} = ${INC.ecrireLu(A)} ${A.unite}. D'après la notice, la précision est Δ = ${cs(d, 2)} ${A.unite}.</p>`, parties: [fq.choix(`Que faut-il placer dans la colonne « Incertitude-type » ?`, [o('u', `${val[1]} ${A.unite}`), o('d', `${val[0]} ${A.unite}`), o('x', `${val[2]} ${A.unite}`)], 'u', { colonne: false, indices: { d: 'C\'est la précision Δ. Il faut u = Δ ÷ √3.', x: 'C\'est la valeur mesurée.' }, solution: demo([`u(${A.gr}) = ${fr(val[0], rac('3'))}`, `= ${val[1]} ${A.unite}`]) })] };
+}
+function lire() {
+  const L = hasard([['η', .74289, .02597, ''], ['P', 1238.16, 14.27, 'W'], ['E', 311.28, 4.513, 'Wh'], ['v', 341.94, 3.914, INC.MS]]), U = L[3] ? ' ' + L[3] : '';
+  return { theme: 'Lire l\'affichage', enonce: `<p>L'outil donne, pour ${L[0]} :</p><div class="sti-res"><p>moyenne : <b>${fmt(L[1])}${U}</b></p><p>écart-type : <b>${fmt(L[2])}${U}</b></p></div>`, parties: [{ type: 'resultat', q: 'Écris le résultat.', nom: L[0], x: L[1], u: L[2], unite: L[3], solution: `<p>L'écart-type est directement u(${L[0]}).</p><p class="inc-res">${INC.resultat(L[0], L[1], L[2], L[3])}</p>` }] };
+}
+function source() {
+  const C = S[2];
+  return { theme: 'Source principale', enonce: `<p>${C.formule}</p>${C.gr.map(g => `<p>${g.nom} = ${g.xt} ${g.unite} et u(${g.nom}) = ${g.ut} ${g.unite}</p>`).join('')}`, parties: [
+    fq.choix('Quelle grandeur pèse le plus dans l\'incertitude ?', C.gr.map(g => o(g.id, g.nom)), C.faible, { melanger: false, indice: 'Calcule u(x) ÷ x pour chaque grandeur, puis compare.', solution: demo(C.gr.map(g => `${fr(`u(${g.nom})`, g.nom)} = ${cs(g.u / g.x * 100, 2)} %`)) })] };
+}
+const poids = () => ({ theme: 'Source principale, avec l\'outil', enonce: `<p>${S[3].formule}</p>${donneesCalcul(S[3])}`, parties: [partiePoids(S[3])] });
+const PROT = [
+  { t: 'Énergie consommée E = P × Δt', l: [['puissance P (wattmètre)', .8], ['durée Δt (chronomètre)', .1]], bon: 'Prendre un wattmètre plus précis.', faux: ['Prendre un chronomètre au centième de seconde.', 'Écrire E avec plus de chiffres.'] },
+  { t: 'Vitesse d\'un tapis roulant', l: [['distance d (mètre ruban)', .12], ['durée Δt (chronomètre à main)', 7]], bon: 'Chronométrer sur une distance plus grande.', faux: ['Mesurer la distance au dixième de millimètre.', 'Chronométrer sur une distance plus petite.'] },
+  { t: 'Rendement d\'un panneau solaire', l: [['puissance P (wattmètre)', 1.5], ['éclairement E (solarimètre)', 3.3], ['surface S (mètre ruban)', .4]], bon: 'Refaire plusieurs fois la mesure de l\'éclairement et prendre la moyenne.', faux: ['Mesurer la surface au millimètre.', 'Garder toutes les décimales de la calculatrice.'] }];
+let PR;
+function barres() {
+  const P = PR[0], b = P.l.reduce((a, c) => (c[1] > a[1] ? c : a));
+  return { theme: 'Poids des sources', enonce: `<p>${P.t}. Incertitude relative de chaque source :</p>`, figure: z => { z.innerHTML = figSources({ liste: P.l.map(x => ({ nom: x[0], r: x[1] })) }); }, parties: [fq.choix('Sur quoi agir en priorité ?', P.l.map((x, i) => o('s' + i, x[0])), 's' + P.l.indexOf(b), { colonne: true, melanger: false, indice: 'La barre la plus longue pèse le plus.', solution: `<p>${b[0]} : ${fmt(b[1])} %, la plus grande incertitude relative.</p>` })] };
+}
+function ameliorer() {
+  const P = PR[1];
+  return { theme: 'Améliorer le protocole', enonce: `<p>${P.t}.</p>${P.l.map(x => `<p>${x[0]} : ${fmt(x[1])} %</p>`).join('')}`, parties: [fq.choix('Quelle proposition améliore le plus la mesure ?', [o('b', P.bon), o('f1', P.faux[0]), o('f2', P.faux[1])], 'b', { colonne: true, indice: 'Agis sur la source qui a la plus grande incertitude relative.', solution: `<p>${P.bon}</p>` })] };
+}
+INC.serie({ app: document.getElementById('app'), badge: 'MODULE 4 · QUESTIONS', titre: 'Incertitude d\'une grandeur calculée', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
+  questions: () => { S = melanger(CALCULS); PR = melanger(PROT); return [role(), outil(0), outil(1), uOuDelta(), lire(), source(), poids(), barres(), ameliorer(), INC.VAR.trier(INC.VAR.STI)]; },
+  revoir: { href: 'module_4a_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_5a_cours.html', label: 'Module 5 : comparer à une valeur de référence →' } });
+INC.menu('module_4_questions');
+</script>
+</body>
+</html>

@@ -25,7 +25,7 @@
   /* ---------- Plan de l'application (sommaire, accueil, progression) ---------- */
   const PLAN = [
     { n: 1, titre: 'Explorer le tableau', desc: 'Ligne et couche externe, colonne et électrons de valence, ion et nombre de liaisons lus sur le tableau, familles',
-      parties: [{ nom: 'Explorer le tableau', simulation: 'module_1_simulation', noms: { simulation: 'Simulateur : explorer le tableau' } }] },
+      parties: [{ nom: 'Explorer le tableau', simulation: 'module_1_simulation', noms: { simulation: 'Simulateur : explorer le tableau' } }], fiche: 'fiche_1' },
     { n: 2, titre: 'Retrouver les liens', desc: 'Placer un élément d\'après sa configuration, configuration et électrons de valence d\'après la case, ion en comptant les cases',
       parties: [{ nom: 'Retrouver les liens', entrainement: 'module_2_manip', noms: { entrainement: 'Manipulation : retrouver les liens' } }] },
     { n: 3, titre: 'Défis', desc: 'Série notée sur 20 : placer un élément, prévoir un ion, prévoir le nombre de liaisons, reconnaître une famille',
@@ -234,7 +234,7 @@
     let rendues = 0, finies = 0;
     function partie() {
       const p = q.parties[rendues++];
-      const num = n > 1 && mode === 'serie' ? `<p class="ph-partie-num">Question ${rendues} / ${n}</p>` : '';
+      const num = n > 1 && mode === 'serie' ? `<p class="ph-partie-num">Question ${rendues} / ${n}</p>` : '';
       const d = el('div', 'ph-partie', `${num}${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="ph-partie-zone"></div><div class="ph-partie-retour" aria-live="polite"></div>
         <div class="ph-partie-aide"${mode === 'manip' ? ' hidden' : ''}><button type="button" class="btn-small">Afficher la réponse</button></div>`);
       zone.appendChild(d);
@@ -303,7 +303,7 @@
       app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(opts.questions); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -343,7 +343,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : recommence, les questions changent à chaque fois.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -467,15 +467,23 @@
   /* ---------- « À essayer » : défis cochés automatiquement, dans n'importe quel ordre ----------
      liste : [{ t (texte), ok(etat) → bool, preparer() (facultatif : bouton « Essayer »), bravo }]
      → { verifier(etat), faits, tousFaits() } ; tous faits → page marquée faite (SOM.marquer)
+     Les défis réussis sont gardés dans le navigateur (CP.lireFaits, CP.garderFaits)
      Tous faits : le bilan prend la place du texte du défi (une pastille remontre son défi,
      le bouton « Bilan » remontre le bilan) ; le panneau ne déborde pas sur un petit écran. */
+  // réussites gardées dans le navigateur : liste de vrai / faux (classification-periodique-<nom>)
+  function lireFaits(nom, k) {
+    let v = null;
+    try { v = JSON.parse(localStorage.getItem('classification-periodique-' + nom)); } catch (e) { /* stockage indisponible */ }
+    return Array.from({ length: k }, (_, i) => !!(Array.isArray(v) && v[i]));
+  }
+  function garderFaits(nom, faits) { try { localStorage.setItem('classification-periodique-' + nom, JSON.stringify(faits)); } catch (e) { /* stockage indisponible */ } }
   function defis(zone, liste, opts) {
     opts = opts || {};
     const go = i => (liste[i].preparer ? `<button type="button" class="btn-small cp-defi-go" data-go="${i}" aria-label="Préparer le défi ${i + 1}">Essayer</button>` : '');
     zone.innerHTML = `<div class="cp-defis-c"><div class="cp-defis-puces" role="tablist" aria-label="Défis">${liste.map((d, i) => `<button type="button" role="tab" class="cp-puce" data-p="${i}" aria-selected="false" aria-label="Défi ${i + 1}">${i + 1}</button>`).join('')}<button type="button" class="btn-small cp-voir-bilan" data-a="voirBilan" hidden>Bilan</button></div>
         <p class="cp-defi-c-t" data-a="defiTexte"></p></div>
       <div class="cp-defis-bilan" data-a="bilan" aria-live="polite"></div>`;
-    const faits = liste.map(() => false);
+    const faits = lireFaits('defis', liste.length);       // défis déjà réussis
     const puces = Array.from(zone.querySelectorAll('.cp-puce'));
     const texte = zone.querySelector('[data-a="defiTexte"]'), bilan = zone.querySelector('[data-a="bilan"]'), voirBilan = zone.querySelector('[data-a="voirBilan"]');
     let marque = false;
@@ -493,10 +501,11 @@
       texte.hidden = false;
       // tous faits : le bilan est caché, le bouton « Bilan » le remontre
       const fini = faits.every(Boolean) && !!opts.bilan;
-      bilan.hidden = fini; voirBilan.hidden = !fini;
+      bilan.hidden = true; voirBilan.hidden = !fini;
     }
     puces.forEach((p, i) => { p.onclick = () => choisir(i); });
-    choisir(0);
+    if (opts.bilan) bilan.innerHTML = `<div class="callout-success cp-bilan">${opts.bilan}</div>`;
+    if (faits.every(Boolean) && opts.bilan) montrerBilan(); else { bilan.hidden = true; choisir(Math.max(0, faits.indexOf(false))); }
     function verifier(etat) {
       let nouveau = -1;
       liste.forEach((d, i) => {
@@ -509,10 +518,11 @@
         const suivant = faits.findIndex((f, i) => !f && i > nouveau);
         choisir(suivant >= 0 ? suivant : faits.indexOf(false) >= 0 ? faits.indexOf(false) : nouveau);
       }
+      if (nouveau >= 0) garderFaits('defis', faits);
       if (nouveau >= 0 && opts.surReussite) opts.surReussite(liste[nouveau], nouveau);
       if (faits.every(Boolean)) {
         // dernier défi réussi : le bilan prend la place du texte du défi
-        if (nouveau >= 0 && opts.bilan) { bilan.innerHTML = `<div class="callout-success cp-bilan">${opts.bilan}</div>`; montrerBilan(); }
+        if (nouveau >= 0 && opts.bilan) montrerBilan();
         if (!marque) { marque = true; SOM.marquer({ fait: true }); }
       }
     }
@@ -521,6 +531,6 @@
 
   window.CP = {
     PLAN, CALC, fmt, lire, el, melanger, hasard, tirer, defiler, amener, surOrdi, revois,
-    PARTIES, question, serie, confettis, cadre, defis,
+    PARTIES, question, serie, confettis, cadre, defis, lireFaits, garderFaits,
   };
 })();

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Incertitudes de mesure (1re spé)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/bases.js"></script>
+<script src="donnees.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 3 */
+const { fr, rac, SIG, P95, figBarre, figHisto, figPoints } = INC;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Incertitude-type de type B</h2></div>
+  <section class="er-card" id="choisir"><h3 class="cours-titre">Type A ou type B</h3><div class="cle"><p>Plusieurs mesures : type A, avec l'écart-type.</p><p>Une seule mesure : type B, avec les caractéristiques de l'instrument.</p></div></section>
+  <section class="er-card" id="formules"><h3 class="cours-titre">Formules, données dans l'énoncé</h3><div class="cle"><p>Instrument gradué :</p><p class="ph-formule">u(x) = ${fr('graduation', rac('3'))}</p><p>Verrerie jaugée, tolérance t :</p><p class="ph-formule">u(x) = ${fr('t', rac('3'))}</p><p>Appareil numérique, précision Δ :</p><p class="ph-formule">u(x) = ${fr('Δ', rac('3'))}</p></div></section>
+  <section class="er-card" id="exemple"><h3 class="cours-titre">Exemple</h3><p>Thermomètre gradué tous les 0,5 °C.</p>${INC.figEchelle({ min: 19, max: 24, grad: .5, num: 2, x: 21.5, unite: '°C' })}${INC.demo([`u(θ) = ${fr('0,5', rac('3'))}`, '= 0,29 °C'])}<p class="inc-res">θ = 21,50 °C avec l'incertitude-type u(θ) = 0,29 °C</p></section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions du module 3</a></div>`;
+INC.menu('fiche_3');
+</script>
+</body>
+</html>

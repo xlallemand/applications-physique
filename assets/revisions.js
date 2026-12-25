@@ -91,6 +91,8 @@
   const jourMois = s => jourCourt(s).slice(5);                                                                                   // « 24/10 »
   const dans = n => (n < 0 ? `en retard de ${-n} j` : n === 0 ? 'aujourd\'hui' : n === 1 ? 'demain' : `dans ${n} j`);
   const pluriel = (n, mot) => n + ' ' + mot + (n > 1 ? 's' : '');
+  const lesCartes = n => n > 1 ? `les ${n} cartes` : 'la carte';           // « les 3 cartes », « la carte » (jamais « les 1 carte »)
+  const cesCartes = n => n > 1 ? `ces ${n} cartes` : 'cette carte';
   const minutes = n => Math.max(1, Math.ceil(n * 30 / 60));                // 30 s par carte, arrondi à la minute supérieure
   const estDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
   const estObjet = v => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -953,19 +955,19 @@
       z.innerHTML = ps.map(p => {
         const n = p.cartes.length, st = statut(p, e, fait), t = '<small>Flashcards</small>';
         if (st === 'ajoute' && ajoutes[p.id]) {
-          return `<div class="rev-fin"><p>${t}<b>✓ ${pluriel(n, 'carte')} ${n > 1 ? 'ajoutées' : 'ajoutée'}.</b> Première révision demain. Tu peux déjà les revoir maintenant : ta boîte ne changera pas.</p>` +
-            `<a class="btn-primary" href="${revisionsHref(ctx)}#libre-${app.dossier}-${p.id}">Les réviser maintenant</a></div>`;
+          return `<div class="rev-fin"><p>${t}<b>✓ ${pluriel(n, 'carte')} ${n > 1 ? 'ajoutées' : 'ajoutée'}.</b> Première révision demain. Tu peux déjà ${n > 1 ? 'les' : 'la'} revoir maintenant : ta boîte ne changera pas.</p>` +
+            `<a class="btn-primary" href="${revisionsHref(ctx)}#libre-${app.dossier}-${p.id}">${n > 1 ? 'Les' : 'La'} réviser maintenant</a></div>`;
         }
         if (st === 'ajoute') {
           const lp = L.filter(x => x.c.paquet === p), pr = prochaine(lp);
           const quand = lp.some(x => x.du) ? 'aujourd\'hui' : pr ? dans(pr.j) + datePlus(pr.j) : 'toutes sues ✓';
-          return `<div class="rev-fin"><p>${t}✓ Ces ${pluriel(n, 'carte')} sont dans tes révisions · prochaine révision : ${quand}.</p><a class="rev-lien" href="${fc}${ctx.spa ? '' : '#' + p.id}">Voir les cartes</a></div>`;
+          return `<div class="rev-fin"><p>${t}✓ ${n > 1 ? `Ces ${n} cartes sont` : 'Cette carte est'} dans tes révisions · prochaine révision : ${quand}.</p><a class="rev-lien" href="${fc}${ctx.spa ? '' : '#' + p.id}">Voir les cartes</a></div>`;
         }
         if (st === 'pret') {
-          return `<div class="rev-fin"><p>${t}Range les ${pluriel(n, 'carte')} de ce cours dans ta boîte de révision : première révision demain.</p>` +
-            `<button type="button" class="btn-primary" data-ajout="${p.id}">Ajouter les ${pluriel(n, 'carte')} à mes révisions</button></div>`;
+          return `<div class="rev-fin"><p>${t}Range ${lesCartes(n)} de ce cours dans ta boîte de révision : première révision demain.</p>` +
+            `<button type="button" class="btn-primary" data-ajout="${p.id}">Ajouter ${lesCartes(n)} à mes révisions</button></div>`;
         }
-        return `<div class="rev-fin attente"><p>${t}Ces ${pluriel(n, 'carte')} seront disponibles après : <b>${nomsAttente(p, fait, ctx)}</b>.</p><button type="button" class="rev-lien" data-ajout="${p.id}">Ajouter quand même</button></div>`;
+        return `<div class="rev-fin attente"><p>${t}${n > 1 ? `Ces ${n} cartes seront disponibles` : 'Cette carte sera disponible'} après : <b>${nomsAttente(p, fait, ctx)}</b>.</p><button type="button" class="rev-lien" data-ajout="${p.id}">Ajouter quand même</button></div>`;
       }).join('');
       z.querySelectorAll('[data-ajout]').forEach(b => b.addEventListener('click', () => {
         ajouter(app.dossier, [b.dataset.ajout]);
@@ -1055,6 +1057,16 @@
      PAGE FLASHCARDS D'UNE APPLICATION (modules/flashcards.html)
      écrans : la liste (ancres #m1, #m2a… : un paquet, #m2 : le premier paquet du module 2), #imprimer
      ============================================================ */
+  // écran d'impression des cartes : marges de page nulles, à cet écran seulement (les fiches gardent les leurs, assets/theme.css)
+  function pageCartes(oui) {
+    document.documentElement.classList.toggle('rev-imprimer', oui);
+    let st = document.getElementById('rev-page');
+    if (oui && !st) {
+      st = document.createElement('style'); st.id = 'rev-page'; st.textContent = '@media print { @page { size: A4; margin: 0; } }';
+      document.head.appendChild(st);
+    } else if (!oui && st) st.remove();
+  }
+
   function pageApplication(zone) {
     const ctx = ctxApp(), app = DONNEES[ctx.id];
     if (!app) { zone.innerHTML = '<div class="er-card"><p class="er-contexte">Les flashcards de ce chapitre n\'ont pas pu être chargées.</p></div>'; return; }
@@ -1075,7 +1087,7 @@
     addEventListener('popstate', router);
 
     function liste() {
-      document.documentElement.classList.remove('rev-imprimer');
+      pageCartes(false);
       zone.innerHTML = `
         <div class="er-card">
           <span class="er-badge">FLASHCARDS</span>
@@ -1106,7 +1118,7 @@
       const choix = app.paquets.map(p => `<label><input type="checkbox" value="${p.id}" checked> Module ${p.module} · ${p.titre} (${p.cartes.length})</label>`).join('');
       zone.querySelector('[data-z="auj"]').innerHTML = `<p style="font-size:1.05rem;margin-bottom:12px">${txt}</p>
         <div class="rev-boutons">
-          ${du ? `<a class="btn-primary" href="${rev}#reviser-${d}">Réviser les ${pluriel(du, 'carte')} →</a>` : ''}
+          ${du ? `<a class="btn-primary" href="${rev}#reviser-${d}">Réviser ${lesCartes(du)} →</a>` : ''}
           <button type="button" class="btn-secondary" data-a="tout" aria-expanded="false" aria-controls="rev-choix">Tout réviser (sans changer mon planning)</button>
           <div class="rev-choix" id="rev-choix" hidden><p>Les cours à réviser :</p>${choix}<a class="btn-primary" data-a="libre" href="${rev}#libre-${d}">Commencer →</a></div>
           <a class="btn-secondary" href="#imprimer" data-a="imprimer">Imprimer les cartes</a>
@@ -1158,10 +1170,10 @@
         const etiquette = st === 'ajoute' ? `<span class="rev-etat ok">✓ Dans tes révisions depuis le ${jourMois(e.ajouts[p.id])}</span>` : st === 'attente' ? '<span class="rev-etat">Pas encore dans tes révisions</span>' : '';
         let ajout = '';
         if (st === 'ajoute' && ajoutes[p.id]) {
-          ajout = `<div class="rev-ajout"><p><b>✓ ${pluriel(n, 'carte')} ${n > 1 ? 'ajoutées' : 'ajoutée'}.</b> Première révision demain. Tu peux déjà les revoir maintenant : ta boîte ne changera pas.</p><a class="btn-primary" href="${rev}#libre-${d}-${p.id}">Les réviser maintenant</a></div>`;
+          ajout = `<div class="rev-ajout"><p><b>✓ ${pluriel(n, 'carte')} ${n > 1 ? 'ajoutées' : 'ajoutée'}.</b> Première révision demain. Tu peux déjà ${n > 1 ? 'les' : 'la'} revoir maintenant : ta boîte ne changera pas.</p><a class="btn-primary" href="${rev}#libre-${d}-${p.id}">${n > 1 ? 'Les' : 'La'} réviser maintenant</a></div>`;
         } else if (st === 'pret') {
           const tete = (p.apres || []).length ? `<b>${p.apres.length > 1 ? 'Cours terminés' : 'Cours terminé'} ✓</b> ` : '';
-          ajout = `<div class="rev-ajout"><p>${tete}Range ces ${pluriel(n, 'carte')} dans ta boîte : première révision demain.</p><button type="button" class="btn-primary" data-ajout="${p.id}">Ajouter les ${pluriel(n, 'carte')} à mes révisions</button></div>`;
+          ajout = `<div class="rev-ajout"><p>${tete}Range ${cesCartes(n)} dans ta boîte : première révision demain.</p><button type="button" class="btn-primary" data-ajout="${p.id}">Ajouter ${lesCartes(n)} à mes révisions</button></div>`;
         } else if (st === 'attente') {
           const manque = (p.apres || []).filter(k => !fait(k));
           ajout = `<div class="rev-ajout attente"><p>Disponible après : <b>${nomsAttente(p, fait, ctx)}</b>.</p><a class="btn-small" href="${ctx.adresse(manque[0])}">Aller au cours</a><button type="button" class="rev-lien" data-ajout="${p.id}">Ajouter quand même</button></div>`;
@@ -1215,8 +1227,7 @@
 
     /* ---------- Impression : A4 recto verso, 8 cartes par feuille, versos en miroir ---------- */
     function impression() {
-      const html = document.documentElement;
-      html.classList.add('rev-imprimer');
+      pageCartes(true);
       const choix = app.paquets.map(p => `<label class="btn-small"><input type="checkbox" value="${p.id}" checked> Module ${p.module} · ${p.titre}</label>`).join('');
       zone.innerHTML = `
         <div class="er-card">

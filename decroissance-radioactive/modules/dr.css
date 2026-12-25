@@ -120,7 +120,7 @@ body { margin: 0; }
    ============================================================ */
 /* bande du haut : compteurs et boutons de la simulation */
 .dr-sim-bande { display: flex; flex-direction: column; gap: 6px; }
-.dr-compteurs { display: flex; flex-wrap: wrap; gap: 2px 18px; font-variant-numeric: tabular-nums; }
+.dr-compteurs { display: flex; flex-wrap: wrap; gap: 2px 22px; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
 .dr-compteurs span { white-space: nowrap; }
 .dr-compteurs b { color: var(--accent-ink); }
 .dr-boutons { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -136,26 +136,32 @@ body { margin: 0; }
 .dr-leg i.dr-l-flash { background: var(--osc-ch1); }
 .dr-leg i.dr-l-face { background: var(--encours); }
 .dr-canvas-z, .dr-svg-z { position: relative; flex: 1 1 0; min-height: 0; }
+/* équation de la courbe théorique, posée en haut à droite du graphique (la courbe y est loin) */
+.dr-svg-in { position: absolute; inset: 0; }
+.dr-equation { position: absolute; top: 2px; right: 6px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 26px; max-width: 82%;
+  font-size: 1.45rem; font-weight: 800; line-height: 1.35; color: var(--encours); pointer-events: none; font-variant-numeric: tabular-nums; }
+.dr-equation span { white-space: nowrap; background: var(--sheet); border-radius: 8px; padding: 0 6px; }
+.dr-equation:empty { display: none; }
 .dr-canvas-z canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .dr-svg-z svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; -webkit-user-select: none; user-select: none; font-family: var(--font-sans); }
 /* graphique (charte : grille --paper-3, axes --ink, courbe --accent) */
 .dr-grille { stroke: var(--paper-3); stroke-width: 1; stroke-dasharray: 3 3; }
 .dr-axe { stroke: var(--ink); stroke-width: 1.5; fill: none; }
 .dr-axe-p { fill: var(--ink); }
-.dr-grad { font-size: 11px; fill: var(--ink-2); }
-.dr-axe-nom { font-size: 12px; font-weight: 700; fill: var(--ink); }
+.dr-grad { font-size: 13px; fill: var(--ink-2); }
+.dr-axe-nom { font-size: 13.5px; font-weight: 700; fill: var(--ink); }
 .dr-pt { fill: var(--accent); }
 .dr-trait { fill: none; stroke: var(--accent); stroke-width: 1.5; }
 .dr-theo { fill: none; stroke: var(--encours); stroke-width: 2.5; stroke-dasharray: 8 5; }
 .dr-autre { fill: none; stroke: var(--ink-3); stroke-width: 1; opacity: .55; }
 .dr-moy { fill: none; stroke: var(--orga-groupe); stroke-width: 2.5; }
-.dr-mod { fill: none; stroke: var(--ion-cl); stroke-width: 2; stroke-dasharray: 2 4 10 4; }
 .dr-barre { fill: var(--osc-ch1); stroke: var(--ink-2); stroke-width: .6; }
 .dr-ln { fill: none; stroke: var(--orga-groupe); stroke-width: 2; }
 .dr-lect { fill: none; stroke: var(--ink-2); stroke-width: 1.3; stroke-dasharray: 5 4; }
-.dr-lect-t { font-size: 12px; font-weight: 800; fill: var(--ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.dr-lect-t { font-size: 14px; font-weight: 800; fill: var(--ink); }
 .dr-niv { fill: none; stroke: var(--accent-ink); stroke-width: 1; stroke-dasharray: 2 3; }
-.dr-niv-t { font-size: 11px; font-weight: 700; fill: var(--accent-ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 3px; }
+.dr-niv-t { font-size: 13px; font-weight: 700; fill: var(--accent-ink); }
+.dr-halo { fill: var(--sheet); stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
 .dr-sel { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; }
 .dr-sel-p { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; }
 /* légende du graphique (traits) */
@@ -163,15 +169,23 @@ body { margin: 0; }
 .dr-leg s.dr-s-theo { border-top: 2.5px dashed var(--encours); }
 .dr-leg s.dr-s-moy { border-top-color: var(--orga-groupe); }
 .dr-leg s.dr-s-autre { border-top: 1.5px solid var(--ink-3); }
-.dr-leg s.dr-s-mod { border-top: 2px dashed var(--ion-cl); }
 .dr-leg s.dr-s-ln { border-top-color: var(--orga-groupe); }
 .dr-leg i.dr-l-barre { background: var(--osc-ch1); box-shadow: inset 0 0 0 1px var(--ink-2); border-radius: 1px; }
 /* panneau */
 .dr-p { font-size: .86rem; line-height: 1.4; }
 .dr-p b { color: var(--accent-ink); }
-.dr-modele { padding: 6px 10px; border-radius: 10px; background: var(--paper); font-size: .84rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
-.dr-modele:empty { display: none; }
-.dr-modele b { color: var(--accent-ink); }
+/* valeurs de λ et de t½ : lisibles en projection */
+.dr-grand { font-size: 1.15rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+/* remarque pour l'enseignant, repliée au départ */
+.dr-prof { border-top: 1px solid var(--line); padding-top: 8px; font-size: .84rem; line-height: 1.45; color: var(--ink-2); }
+.dr-prof summary { cursor: pointer; font-weight: 800; min-height: 32px; }
+.dr-prof summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dr-prof p { margin: 6px 0; }
+.dr-prof b { color: var(--ink); }
+.dr-prof .dr-prof-l { margin: 2px 0; padding-left: 12px; border-left: 3px solid var(--cle-line); color: var(--ink); }
+.dr-prof-t { border-collapse: collapse; margin: 8px 0; font-variant-numeric: tabular-nums; }
+.dr-prof-t th, .dr-prof-t td { border: 1px solid var(--paper-3); padding: 3px 10px; text-align: center; white-space: nowrap; }
+.dr-prof-t th { background: var(--paper); color: var(--ink); }
 .dr-question { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 12px; background: var(--paper); font-size: .86rem; line-height: 1.4; }
 .dr-question .dr-seg { flex-direction: column; align-items: stretch; }
 .dr-question .dr-seg button { text-align: left; background: var(--sheet); font-weight: 700; }
@@ -208,11 +222,13 @@ body { margin: 0; }
   .dr-boutons button { min-height: 40px; padding: 2px 8px; font-size: .8rem; flex: 1 1 auto; white-space: nowrap; }
   .dr-boutons .dr-long { display: none; }
   .dr-boutons .dr-court { display: inline; }
-  .dr-compteurs { gap: 0 10px; }
+  .dr-compteurs { gap: 0 10px; font-size: .84rem; }
   .dr-leg { font-size: .7rem; gap: 0 8px; }
   .dr-p { font-size: .8rem; }
   .dr-question { font-size: .8rem; padding: 6px 8px; }
-  .dr-modele { font-size: .76rem; }
+  .dr-grand { font-size: .95rem; }
+  .dr-equation { font-size: .95rem; gap: 0; }
+  .dr-grad { font-size: 11px; }
 }
 
 /* projection en classe (pages <html class="projection">, assets/projection.css) */

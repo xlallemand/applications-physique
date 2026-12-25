@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : quantité de matière et durée — Électrolyse</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<link rel="stylesheet" href="ely.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="ely.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/equations.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS</span>
+    <h2 class="er-titre">Quantité de matière et durée</h2>
+    <p class="er-contexte">La <b>charge électrique</b> qui traverse l'électrolyseur relie la <b>durée</b> et l'<b>intensité</b> du courant à la <b>quantité d'électrons</b> échangés, donc aux quantités de matière consommées ou formées.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours du module 3 : quantité de matière et durée.
+   1. Q = I × Δt et Q = n(e⁻) × N_A × e = n(e⁻) × F ; exemple : 0,50 A pendant 15 min
+   2. Méthode en quatre étapes (n de l'espèce → n(e⁻) → Q → Δt) ; exemple 1 du cours :
+      chromage (0,50 g, I = 0,70 A : Δt ≈ 4,0 × 10³ s ≈ 66 min) ; EQ : isoler Δt
+   3. Volume d'un gaz : exemple 2 du cours (5 m³ de H₂ en 1 h, V_m = 25 L·mol⁻¹ : I ≈ 1,1 × 10⁴ A) ;
+      EQ : isoler I
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, cs, sci, fr, proche, versCours, CALC, E } = ELY;
+const c = h => `<span class="c">${h}</span>`;
+const F = 96500;
+const NE = `n(${E})`;
+const GQ = { ne: NE, F: 'F', I: 'I', Dt: 'Δt' };
+const sc = (q, label, valeur, unite, opts) => versCours(Object.assign({ type: 'sci', q, label, valeur, unite: (unite ? unite + ' ' : '') + CALC, cs: 2, rel: .03 }, opts));
+const nb = (q, label, valeur, unite, opts) => versCours(Object.assign({ type: 'nombre', q, label, valeur, unite, calc: true, signe: false, rel: .03 }, opts));
+
+/* ---------- 1. Charge électrique et quantité d'électrons ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Charge électrique et quantité d\'électrons');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>La charge électrique Q transportée pendant une électrolyse s'écrit de deux façons :</p>
+      <div class="cle"><p class="crs-formule">Q = I × Δt</p><p>(côté circuit : la même formule que i = dq / dt pour le circuit RC)</p>
+        <p class="crs-formule">Q = ${NE} × N<sub>A</sub> × e = ${NE} × F</p>
+        <p>Q : charge en coulombs (C) ; I : intensité en ampères (A) ; Δt : durée en secondes (s) ; ${NE} : quantité de matière d'électrons échangés (mol) ;</p>
+        <p>N<sub>A</sub> = 6,02 × 10<sup>23</sup> mol<sup>−1</sup> ; e = 1,60 × 10<sup>−19</sup> C ; F = N<sub>A</sub> × e = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup>, la constante de Faraday (charge d'une mole d'électrons).</p></div>
+      <p>Retrouver la formule avec les unités : F est en C·mol<sup>−1</sup>, donc des coulombs s'obtiennent en multipliant F par des moles : Q = F × ${NE}.</p>
+      <div class="ph-lien-app"><p>Même méthode que pour la capacité d'une pile.</p><a class="btn-small" href="../../equilibre-piles/modules/module_3d_cours.html" target="_blank" rel="noopener">Capacité d'une pile →</a></div>
+    </div>
+    ${exemple(`<p>Une électrolyse dure 15 min avec I = 0,50 A.</p>
+      ${demo(['> Δt = 15 min = 15 × 60 s = 900 s', 'Q = I × Δt', '= 0,50 × 900', `= ${c('4,5 × 10<sup>2</sup> C')}`,
+        `Q = ${NE} × F`, `⟺ ${NE} = ${fr('Q', 'F')}`, `= ${fr('4,5 × 10<sup>2</sup>', '96 500')}`, `≈ ${c('4,7 × 10<sup>−3</sup> mol')}`])}`)}`);
+  const I = hasard([0.20, 0.40, 0.50, 0.80, 1.2, 1.5]), t = hasard([10, 20, 30, 45]), Q = I * t * 60, n = Q / F;
+  c_.aToi(carte, [
+    { titre: 'Charge et quantité d\'électrons', enonce: `<p>Une électrolyse dure ${t} min avec un courant d'intensité constante I = ${cs(I, 2)} A.</p>`, parties: [
+      nb('Calcule la charge Q qui a traversé l\'électrolyseur.', 'Q =', Q, 'C', { affiche: fmt(Q),
+        diag: v => (proche(v, I * t, .02) ? 'Δt doit être en secondes : 1 min = 60 s.' : proche(v, t * 60 / I, .02) ? 'Q = I × Δt (produit, pas quotient).' : 'Q = I × Δt, avec Δt en secondes.'),
+        solution: demo([`Δt = ${t} × 60 = ${fmt(t * 60)} s`, `Q = ${cs(I, 2)} × ${fmt(t * 60)}`, `= ${fmt(Q)} C`]) }),
+      sc(`Calcule ${NE}.`, `${NE} =`, n, 'mol', {
+        diag: v => (proche(v, Q * F, .05) ? `${NE} = Q / F : on divise par F.` : proche(v, I * t / F, .05) ? 'Pars de Q en coulombs (Δt en secondes).' : `${NE} = Q / F, avec F = 96 500 C·mol<sup>−1</sup>.`),
+        solution: demo([`${NE} = ${fr('Q', 'F')}`, `= ${fr(fmt(Q), '96 500')}`, `≈ ${sci(n, 2)} mol`]) }) ] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Méthode : de la masse déposée à la durée ---------- */
+// métaux déposés : ion, nombre d'électrons de la demi-équation, masse molaire (g·mol⁻¹)
+const METAUX = [
+  { m: 'Ag', ion: 'Ag<sup>+</sup>', z: 1, M: 107.9 }, { m: 'Cu', ion: 'Cu<sup>2+</sup>', z: 2, M: 63.5 }, { m: 'Ni', ion: 'Ni<sup>2+</sup>', z: 2, M: 58.7 },
+  { m: 'Zn', ion: 'Zn<sup>2+</sup>', z: 2, M: 65.4 }, { m: 'Au', ion: 'Au<sup>3+</sup>', z: 3, M: 197.0 }, { m: 'Sn', ion: 'Sn<sup>2+</sup>', z: 2, M: 119.0 },
+];
+const demiMetal = X => `${X.ion} + ${X.z > 1 ? X.z + ' ' : ''}${E} → ${X.m}`;
+function etape2(c_) {
+  const carte = c_.carte('2. Méthode : de la masse déposée à la durée');
+  const n = 0.50 / 52.0, ne = 3 * n, Q = ne * F, dt = Q / 0.70;
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>${NE} est relié aux quantités consommées ou formées par la <b>demi-équation</b> :</p>
+        <p>Cr<sup>3+</sup> + 3 ${E} → Cr donne ${fr(NE, '3')} = ${fr('n(Cr)', '1')}, soit ${NE} = 3 n(Cr).</p></div>
+      <div class="cle"><p><b class="cle-titre">Méthode.</b> ① n de l'espèce (n = m / M, ou n = V / V<sub>m</sub>) ; ② ${NE} avec les coefficients de la demi-équation ; ③ Q = ${NE} × F ; ④ Δt = Q / I (ou I = Q / Δt).</p></div>
+    </div>
+    ${exemple(`<p>Exemple 1 : chromage. Cr<sup>3+</sup> + 3 ${E} → Cr ; on dépose 0,50 g de chrome avec I = 0,70 A. M(Cr) = 52,0 g·mol<sup>−1</sup> ; F = 96 500 C·mol<sup>−1</sup>. Durée ?</p>
+      ${demo(['> ① quantité de chrome déposée', 'n(Cr) = ' + fr('m(Cr)', 'M(Cr)'), `= ${fr('0,50', '52,0')}`, `≈ ${sci(n, 2)} mol`,
+        '> ② la demi-équation donne 3 électrons par atome de chrome', `${NE} = 3 × n(Cr)`, `≈ ${sci(ne, 2)} mol`,
+        '> ③ charge', `Q = ${NE} × F`, `≈ ${sci(ne, 2)} × 96 500`, `≈ ${sci(Q, 2)} C`,
+        '> ④ durée', 'Q = I × Δt', `⟺ Δt = ${fr('Q', 'I')}`, `≈ ${fr(sci(Q, 2), '0,70')}`, `≈ ${c(sci(dt, 2) + ' s ≈ 66 min')}`])}
+      <p class="er-petit">▶ Vidéo (facultative) : <a href="https://lycee.hachette-education.com/pc/tle/#VID_electrolysemp4" target="_blank" rel="noopener">l'électrolyse, récapitulatif</a>.</p>`)}`);
+  const X = hasard(METAUX), m = hasard([0.20, 0.30, 0.50, 1.0]), I = hasard([0.50, 0.80, 1.0, 1.5, 2.0]);
+  const nX = m / X.M, neX = X.z * nX, dtX = neX * F / I;
+  c_.aToi(carte, [
+    { titre: 'Isoler Δt', enonce: `<p class="er-consigne">Les deux expressions de Q donnent ${NE} × F = I × Δt. Dans l'éditeur, isole Δt.</p>`, parties: [
+      EQ.partie(EQ.exercice({ eq: 'ne F = I Dt', g: GQ, cible: 'Dt',
+        valeurs: () => { const a = 1 + Math.random() * 4, b = 1 + Math.random() * 4, i = 1 + Math.random() * 4; return { ne: a, F: b, I: i, Dt: a * b / i }; },
+        aides: ['I multiplie Δt : glisse-le de l\'autre côté du signe =, il divisera.'] }),
+        { solution: `<p>Δt = ${fr(NE + ' × F', 'I')}</p>` }) ] },
+    { titre: `Dépôt de ${X.m}`, enonce: `<p>On dépose ${cs(m, 2)} g de ${X.m} par électrolyse d'une solution contenant des ions ${X.ion}, avec I = ${cs(I, 2)} A : ${demiMetal(X)}. M(${X.m}) = ${fmt(X.M)} g·mol<sup>−1</sup>.</p>`, parties: [
+      sc(`Calcule n(${X.m}).`, `n(${X.m}) =`, nX, 'mol', { diag: v => (proche(v, m * X.M, .05) ? 'n = m / M (on divise par M).' : 'n = m / M.'),
+        solution: demo([`n(${X.m}) = ${fr(cs(m, 2), fmt(X.M))}`, `≈ ${sci(nX, 2)} mol`]) }),
+      sc(`Calcule ${NE}.`, `${NE} =`, neX, 'mol', { diag: v => (proche(v, nX, .05) && X.z > 1 ? `Coefficient des électrons oublié : la demi-équation donne ${X.z} électrons par atome.` : `${NE} = ${X.z > 1 ? X.z + ' × ' : ''}n(${X.m}) d'après la demi-équation.`),
+        solution: demo([demiMetal(X), `${NE} = ${X.z > 1 ? X.z + ' × ' : ''}n(${X.m})`, `≈ ${sci(neX, 2)} mol`]) }),
+      nb('Calcule la durée de l\'électrolyse, en minutes.', 'Δt =', dtX / 60, 'min', { affiche: cs(dtX / 60, 2),
+        diag: v => (proche(v, dtX, .03) ? 'Tu as la durée en secondes : divise par 60.' : proche(v, neX / F / I / 60, .05) || proche(v, neX / (F * I), .05) ? `Q = ${NE} × F (on multiplie par F), puis Δt = Q / I.` : proche(v, nX * F / I / 60, .03) ? 'Coefficient des électrons oublié.' : `Δt = ${fr(NE + ' × F', 'I')}, en secondes, puis en minutes.`),
+        solution: demo([`Δt = ${fr(NE + ' × F', 'I')}`, `= ${fr(sci(neX, 2) + ' × 96 500', cs(I, 2))}`, `≈ ${sci(dtX, 2)} s`, `≈ ${cs(dtX / 60, 2)} min`]) }) ] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Volume d'un gaz : électrolyse de l'eau ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Volume d\'un gaz : l\'électrolyse de l\'eau');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Pour un gaz : n = ${fr('V', 'V<sub>m</sub>')} (V<sub>m</sub> : volume molaire des gaz, en L·mol<sup>−1</sup>).</p></div>
+      <p>Électrolyse de l'eau : 2 H<sup>+</sup> + 2 ${E} → H<sub>2</sub> à la cathode ; 2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E} à l'anode.</p>
+    </div>
+    ${exemple(`<p>Exemple 2 : intensité nécessaire pour produire 5,0 m³ de dihydrogène en Δt = 1,0 h ? V<sub>m</sub> = 25 L·mol<sup>−1</sup>.</p>
+      ${demo(['> ① V(H<sub>2</sub>) = 5,0 m³ = 5 000 L', 'n(H<sub>2</sub>) = ' + fr('V(H<sub>2</sub>)', 'V<sub>m</sub>'), `= ${fr('5 000', '25')}`, '= 200 mol',
+        `> ② 2 H<sup>+</sup> + 2 ${E} → H<sub>2</sub>`, `${NE} = 2 × n(H<sub>2</sub>)`, '= 400 mol',
+        `> ③ Q = ${NE} × F`, '= 400 × 96 500', `≈ 3,86 × 10<sup>7</sup> C`,
+        '> ④ Δt = 1,0 h = 3 600 s', `I = ${fr('Q', 'Δt')}`, `= ${fr('3,86 × 10<sup>7</sup>', '3 600')}`, `≈ ${c('1,1 × 10<sup>4</sup> A')}`, '> Une intensité énorme !'])}`)}`);
+  const I = hasard([2.0, 5.0, 10]), h = hasard([0.5, 1, 2]), dt = h * 3600, ne = I * dt / F, nO = ne / 4, V = nO * 24.0;
+  c_.aToi(carte, [
+    { titre: 'Isoler I', enonce: `<p class="er-consigne">Dans l'éditeur, isole I dans ${NE} × F = I × Δt.</p>`, parties: [
+      EQ.partie(EQ.exercice({ eq: 'ne F = I Dt', g: GQ, cible: 'I',
+        valeurs: () => { const a = 1 + Math.random() * 4, b = 1 + Math.random() * 4, d = 1 + Math.random() * 4; return { ne: a, F: b, Dt: d, I: a * b / d }; },
+        aides: ['Δt multiplie I : glisse-le de l\'autre côté du signe =, il divisera.'] }),
+        { solution: `<p>I = ${fr(NE + ' × F', 'Δt')}</p>` }) ] },
+    { titre: 'Volume de dioxygène', enonce: `<p>Électrolyse de l'eau avec I = ${cs(I, 2)} A pendant ${h === 0.5 ? '30 min' : h + ',0 h'}. À l'anode : 2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 ${E}. V<sub>m</sub> = 24,0 L·mol<sup>−1</sup>.</p>`, parties: [
+      sc(`Calcule ${NE}.`, `${NE} =`, ne, 'mol', { diag: v => (proche(v, I * h / F, .05) || proche(v, I * h * 60 / F, .05) ? 'Δt en secondes : 1 h = 3 600 s.' : `${NE} = ${fr('I × Δt', 'F')}`),
+        solution: demo([`${NE} = ${fr('I × Δt', 'F')}`, `= ${fr(`${cs(I, 2)} × ${fmt(dt)}`, '96 500')}`, `≈ ${sci(ne, 2)} mol`]) }),
+      sc('Calcule n(O<sub>2</sub>).', 'n(O<sub>2</sub>) =', nO, 'mol', { diag: v => (proche(v, ne / 2, .05) ? 'La demi-équation de O<sub>2</sub> échange 4 électrons, pas 2.' : proche(v, ne * 4, .05) ? `n(O<sub>2</sub>) = ${NE} / 4 (4 électrons pour une molécule de O<sub>2</sub>).` : `n(O<sub>2</sub>) = ${fr(NE, '4')}`),
+        solution: demo([`n(O<sub>2</sub>) = ${fr(NE, '4')}`, `≈ ${sci(nO, 2)} mol`]) }),
+      nb('Calcule le volume de dioxygène formé, en litres.', 'V(O<sub>2</sub>) =', V, 'L', { affiche: cs(V, 2),
+        diag: v => (proche(v, nO / 24, .05) ? 'V = n × V<sub>m</sub> (on multiplie).' : proche(v, ne * 24 / 2, .05) ? 'Divise n(e<sup>−</sup>) par 4, pas par 2.' : 'V(O<sub>2</sub>) = n(O<sub>2</sub>) × V<sub>m</sub>.'),
+        solution: demo([`V(O<sub>2</sub>) = n(O<sub>2</sub>) × V<sub>m</sub>`, `≈ ${sci(nO, 2)} × 24,0`, `≈ ${cs(V, 2)} L`]) }) ] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">Q = I × Δt = ${NE} × F</p><p>Q en C, I en A, Δt en s ; F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup>.</p></div>
+    <div class="cle"><p>① n de l'espèce (m / M ou V / V<sub>m</sub>) ; ② ${NE} par les coefficients de la demi-équation ; ③ Q = ${NE} × F ; ④ Δt = Q / I ou I = Q / Δt.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions du module 3 →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_4_cours.html">Cours suivant</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+ELY.menu('module_3_cours');
+</script>
+</body>
+</html>

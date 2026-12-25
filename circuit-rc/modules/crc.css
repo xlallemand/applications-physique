@@ -92,12 +92,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
 .ph-exposant { margin-top: -16px; }
 .ph-exposant .ph-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
-.ph-exposant .ph-pm { width: 30px; height: 34px; font-size: .95rem; }
+.ph-exposant .ph-pm { width: 32px; height: 38px; font-size: .95rem; }
 @media (max-width: 400px) {
   .ph-champ-box.petit .ph-champ, .ph-sci .ph-champ-box.petit .ph-champ { width: 64px; }
   .ph-exposant .ph-champ { width: 48px; }
-  .ph-champ-box.petit .ph-pm { width: 28px; }
-  .ph-exposant .ph-pm { width: 26px; }
   .ph-x10 { font-size: 1.05rem; }
 }
 
@@ -142,7 +140,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte .er-contexte { color: var(--ink); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 /* ---------- Saisies propres à l'application ---------- */
 .ph-partie-fig:empty, .ph-atoi-fig:empty { display: none; }
@@ -531,6 +529,14 @@ sub, sup { font-size: .7em; line-height: 0; }
   .crc-rcsim .crc-anim-ctrl .crc-seg { flex-wrap: nowrap; gap: 2px; }
   .crc-rcsim .crc-anim-ctrl .crc-seg button { padding: 4px 7px; }
   .crc-rcsim .crc-pas-tel { display: none; }
+  /* téléphone tenu droit : schéma sur toute la largeur, lettres à 12 px au moins ; la page s'allonge d'autant */
+  @media (orientation: portrait) {
+    .crc-sim.crc-rcsim { min-height: 850px; }
+    .crc-rcsim .crc-rc { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .crc-rcsim .crc-rc-sch { aspect-ratio: 305 / 182; max-height: 230px; }
+    .crc-rcsim .crc-rc-ms text { font-size: 12px; }
+    .crc-rcsim .crc-rc-ms .ms-ind { font-size: 9.5px; }
+  }
 }
 .crc-attention { color: var(--danger-text); font-weight: 700; }
 .crc-fleches { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -613,7 +619,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte { background: var(--cle-bg); border-color: var(--cle-line); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 /* grandes parenthèses autour d'une fraction (exercices) */
 .crc-par { font-size: 1.6em; font-weight: 300; line-height: 0; vertical-align: -.12em; }
@@ -661,3 +667,8 @@ sub, sup { font-size: .7em; line-height: 0; }
   html.projection .crc-rc-ms .ms-ind { font-size: 10px; }
   html.projection .crc-rc-ms .ms-trait, html.projection .crc-rc-ms .ms-fil { stroke-width: 2.2; }
 }
+
+/* ---------- exercice repris en route : questions déjà faites, repliées ---------- */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }

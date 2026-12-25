@@ -90,12 +90,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
 .ph-exposant { margin-top: -16px; }
 .ph-exposant .ph-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
-.ph-exposant .ph-pm { width: 30px; height: 34px; font-size: .95rem; }
+.ph-exposant .ph-pm { width: 32px; height: 38px; font-size: .95rem; }
 @media (max-width: 400px) {
   .ph-champ-box.petit .ph-champ, .ph-sci .ph-champ-box.petit .ph-champ { width: 64px; }
   .ph-exposant .ph-champ { width: 48px; }
-  .ph-champ-box.petit .ph-pm { width: 28px; }
-  .ph-exposant .ph-pm { width: 26px; }
   .ph-x10 { font-size: 1.05rem; }
 }
 
@@ -140,7 +138,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte .er-contexte { color: var(--ink); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 /* ---------- Saisies propres à l'application ---------- */
 .ph-partie-fig:empty, .ph-atoi-fig:empty { display: none; }
@@ -461,7 +459,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 .cours-exemple .cch-demo, .crs-solution .cch-demo, .som-fiche .cch-demo { background: var(--paper); }
 .er-etape .cch-demo p, .cch-demo p { margin: 0; padding: 4px 0; }
 .cch-demo .cch-demo-suite { padding-left: 1.8em; }
-.cch-demo p:not(.cch-demo-com) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
+.cch-demo p:not(.cch-demo-com):not(.cch-demo-ph):not(.cch-demo-eq) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
+.cch-moitie { display: inline-block; white-space: nowrap; }   /* équation : réactifs, puis flèche et produits (sur la ligne suivante si la place manque) */
 .cch-demo .cch-demo-com { color: var(--ink-2); font-size: .95rem; padding-top: 8px; }
 .cch-demo .c { color: var(--accent-ink); font-weight: 800; }
 .cch-demo .fr { font-size: .95em; }
@@ -611,7 +610,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte { background: var(--cle-bg); border-color: var(--cle-line); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 /* grandes parenthèses autour d'une fraction (exercices) */
 .cch-par { font-size: 1.6em; font-weight: 300; line-height: 0; vertical-align: -.12em; }
@@ -706,3 +705,34 @@ sub, sup { font-size: .7em; line-height: 0; }
 @media (min-width: 900px) {
   html.projection .cch-ch-leg { font-size: 1rem; }
 }
+
+/* ---------- Atelier « dessiner les flèches courbes » (module 4) : zone de gauche ---------- */
+/* menu déroulant des mécanismes au-dessus de l'acte ; caractères plus grands dans la bande */
+.cch-mc .cch-sim-bande { display: flex; flex-direction: column; gap: 6px; font-size: 1.05rem; }
+.cch-mc .cch-bande { font-size: 1.05rem; }
+.cch-mc .cch-sim-msg-in { font-size: 1rem; }
+.cch-mc-sel { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 700; color: var(--ink-2); }
+.cch-mc-sel select { font: 600 16px var(--font-sans); min-height: 42px; padding: 4px 8px; border: none; border-radius: 12px;
+  box-shadow: inset 0 0 0 1.5px var(--paper-3); background: var(--sheet); color: var(--ink); max-width: 100%; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.cch-mc-sel select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 899px) {
+  .cch-mc .cch-sim-bande, .cch-mc .cch-bande, .cch-mc .cch-sim-msg-in { font-size: .9rem; }
+  .cch-mc-sel { gap: 6px; }
+  .cch-mc-sel > span { display: none; }
+  .cch-mc-sel select { min-height: 38px; width: 100%; }
+}
+
+/* ---------- exercice repris en route : questions déjà faites, repliées ---------- */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }
+
+/* ---------- programme Python (exercice P) ---------- */
+.cch-prog { background: var(--sheet); border: 1.5px solid var(--paper-3); border-radius: 14px; margin: 10px 0; overflow: hidden; }
+.cch-prog pre { margin: 0; padding: 10px 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; font: 500 .84rem/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink); }
+.cch-prog code, .cch-code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.cch-prog-n { display: inline-block; width: 1.4em; margin-right: .7em; text-align: right; color: var(--ink-2); user-select: none; }
+.cch-prog-com { color: var(--accent-ink); }
+.cch-code { font-size: .9em; overflow-wrap: anywhere; }
+@media (max-width: 519px) { .cch-prog pre { font-size: .75rem; padding: 10px 8px; } }

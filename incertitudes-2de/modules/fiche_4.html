@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : fiche récapitulative — Incertitudes de mesure (2de)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/bases.js"></script>
+<script src="donnees.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 4 */
+const { fr, rac, SIG, P95, figBarre, figHisto, figPoints } = INC;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 4 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Comparer à une valeur de référence</h2></div>
+  <section class="er-card" id="methode"><h3 class="cours-titre">Méthode</h3><div class="cle"><p><b class="cle-titre">1.</b> Barre : 2 u(x) de chaque côté de la mesure.</p><p><b class="cle-titre">2.</b> Placer la valeur de référence.</p><p><b class="cle-titre">3.</b> Dans la barre : compatible. En dehors : non compatible.</p><p>La barre a environ ${P95} de chances de contenir la vraie valeur.</p></div></section>
+  <section class="er-card" id="compatible"><h3 class="cours-titre">Compatible</h3>${figBarre({ x: 1.45, u: .02, ref: 1.42, nom: 'T', unite: 's' })}</section>
+  <section class="er-card" id="non-compatible"><h3 class="cours-titre">Non compatible</h3>${figBarre({ x: 2.58, u: .03, ref: 2.7, nom: 'ρ', unite: INC.GML })}<div class="cle"><p>Chercher pourquoi : appareil mal réglé, erreur de manipulation, incertitude-type trop petite, conditions différentes.</p></div></section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_4_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions du module 4</a></div>`;
+INC.menu('fiche_4');
+</script>
+</body>
+</html>

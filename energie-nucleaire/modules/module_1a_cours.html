@@ -17,7 +17,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 1 · COURS 1 / 2</span>
     <h2 class="er-titre">Fission et fusion</h2>
     <p class="er-contexte">Une centrale nucléaire utilise la <b>fission</b> de gros noyaux ; le Soleil, la <b>fusion</b> de petits noyaux. Tu vas apprendre à reconnaître, d'après son équation, une fission, une fusion ou une <b>radioactivité</b>.</p>
   </div>
@@ -35,7 +35,7 @@
       puis classer) sur les exemples du cours
    ============================================================ */
 const { exemple } = COURS;
-const { o, noyau, esp, neutron, electron, positron, helium, equation, lisible, partieReaction, figFission, figFusion } = NUC;
+const { o, noyau, esp, neutron, electron, positron, helium, equation, lisible, partieReaction, figFission, figFusion, figChaine, figCentrale } = NUC;
 const L = lisible;
 const U235 = esp(235, 92), n = neutron();
 
@@ -55,7 +55,7 @@ function etape1(c) {
       indices: { fus: 'Ça, c\'est la fusion (étape suivante).', radio: 'Ça, c\'est la radioactivité (chapitre 12) : dans une fission, un neutron percute le noyau.' },
       solution: 'Un noyau lourd, percuté par un neutron, se scinde en deux noyaux plus légers.' }] },
     { titre: 'Une fission du plutonium', enonce: `<p class="crs-calc">${L(equation(pu, puD))}</p>`, parties: [
-      { type: 'choix', q: 'Quel est le noyau lourd qui se scinde ?', melanger: false,
+      { type: 'choix', q: 'Quel est le noyau lourd qui se scinde ?',
         options: [o('pu', L(noyau(239, 94, 'Pu'))), o('mo', L(noyau(102, 42, 'Mo'))), o('te', L(noyau(135, 52, 'Te'))), o('n', L(noyau(1, 0, 'n')))], bonne: 'pu',
         indices: { mo: 'Le molybdène 102 est formé (à droite de la flèche) : c\'est un des noyaux plus légers.', te: 'Le tellure 135 est formé (à droite) : c\'est un des noyaux plus légers.', n: 'Le neutron est le projectile qui percute le noyau lourd.' },
         solution: 'Le plutonium 239 (239 nucléons) se scinde en molybdène 102 et tellure 135, plus légers.' },
@@ -81,13 +81,13 @@ function etape2(c) {
       indices: { fis: 'Ça, c\'est la fission.', chim: 'Ça, c\'est une réaction chimique : les noyaux n\'y changent pas.' },
       solution: 'Deux noyaux légers s\'associent pour former un noyau plus lourd.' }] },
     { titre: 'Une fusion dans le Soleil', enonce: `<p class="crs-calc">${L(equation([esp(1, 1), esp(2, 1)], [esp(3, 2)]))}</p>`, parties: [
-      { type: 'choix', q: 'Quel noyau est formé ?', melanger: false,
+      { type: 'choix', q: 'Quel noyau est formé ?',
         options: [o('he', L(noyau(3, 2, 'He'))), o('h1', L(noyau(1, 1, 'H'))), o('h2', L(noyau(2, 1, 'H')))], bonne: 'he',
         indices: { h1: 'L\'hydrogène 1 est un réactif (à gauche de la flèche).', h2: 'Le deutérium est un réactif (à gauche de la flèche).' },
         solution: 'L\'hélium 3 (3 nucléons), plus lourd que chacun des deux réactifs.' },
-      { type: 'nombre', q: 'Combien de nucléons a le noyau formé ?', label: 'A =', valeur: 3, tol: 0, signe: false, entier: true,
-        diag: v => (v === 2 ? 'Le nombre de nucléons est en haut : A = 3 pour l\'hélium 3. Le nombre du bas (2) est Z.' : 'Lis le nombre en haut à gauche du symbole He.'),
-        solution: 'A = 3 : plus que chacun des réactifs (1 et 2). Des petits noyaux en donnent un plus gros.' }] },
+      { type: 'nombre', q: 'Combien de nucléons a le noyau formé ?', label: 'A =', valeur: 3, tol: 0, signe: false, entier: true,
+        diag: v => (v === 2 ? 'Le nombre de nucléons est en haut : A = 3 pour l\'hélium 3. Le nombre du bas (2) est Z.' : 'Lis le nombre en haut à gauche du symbole He.'),
+        solution: 'A = 3 : plus que chacun des réactifs (1 et 2). Des petits noyaux en donnent un plus gros.' }] },
   ]);
   return carte;
 }
@@ -97,16 +97,16 @@ function etape3(c) {
   const carte = c.carte('3. Fission, fusion ou radioactivité ?');
   const R = a => `<span class="nuc-rond">${a}</span>`;
   c.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Méthode.</b> Pour reconnaître la réaction d'après son équation :</p>
-        <ol class="nuc-methode"><li>repérer le <b>nombre de nucléons A le plus grand</b> ;</li>
-          <li>s'il est <b>à gauche</b> : c'est une <b>fission</b> (un gros noyau donne des noyaux plus petits) ;</li>
-          <li>s'il est <b>à droite</b> : c'est une <b>fusion</b> (des petits noyaux en donnent un plus gros) ;</li>
-          <li>si c'est <b>le même à gauche et à droite</b> : c'est une <b>radioactivité</b>.</li></ol></div>
-      <div class="callout-danger" style="margin-top:12px"><p><b class="cle-titre">Attention.</b> ${L(equation([U235], [esp(231, 90), helium()]))} est une <b>radioactivité α</b> : un seul réactif. Pour une fission, il faut deux réactifs (le neutron qui percute le noyau).</p></div>
+      <div class="cle"><p><b class="cle-titre">Méthode.</b> Pour reconnaître la réaction d'après son équation, deux questions dans l'ordre :</p>
+        <ol class="nuc-methode"><li><b>Un seul noyau à gauche ?</b> C'est une <b>radioactivité</b>. La particule émise dit laquelle : noyau d'hélium, <b>α</b> (alpha) ; électron, <b>β<sup>−</sup></b> (bêta moins) ; positron, <b>β<sup>+</sup></b> (bêta plus).</li>
+          <li><b>Sinon</b>, repérer le <b>nombre de nucléons A le plus grand</b> :<br>
+            <b>à gauche</b>, c'est une <b>fission</b> (un gros noyau donne des noyaux plus petits) ;<br>
+            <b>à droite</b>, c'est une <b>fusion</b> (des petits noyaux en donnent un plus gros).</li></ol></div>
+      <div class="callout-danger" style="margin-top:12px"><p><b class="cle-titre">Attention.</b> ${L(equation([U235], [esp(231, 90), helium()]))} est une <b>radioactivité α</b> (alpha), pas une fission : il n'y a qu'un noyau à gauche. Pour une fission, il faut aussi le <b>neutron</b> qui percute le noyau.</p></div>
     </div>
-    ${exemple(`<p class="crs-calc">${L(equation([U235, n], [esp(85, 35), esp(148, 57), neutron(3)]).replace('<span>235</span>', `<span>${R(235)}</span>`))}</p><p>235, le plus grand, est à gauche : <b>fission</b>.</p>
-      <p class="crs-calc">${L(equation([esp(3, 2), esp(3, 2)], [helium(), esp(1, 1, 'H', 2)]).replace('<span>4</span>', `<span>${R(4)}</span>`))}</p><p>4, le plus grand, est à droite : <b>fusion</b>.</p>
-      <p class="crs-calc">${L(equation([esp(14, 6)], [electron(), esp(14, 7)]).replace(/<span>14<\/span>/g, `<span>${R(14)}</span>`))}</p><p>14 à gauche et 14 à droite : <b>radioactivité</b>. Un électron est émis : β<sup>−</sup>.</p>`, 'Exemples du cours')}`);
+    ${exemple(`<p class="crs-calc">${L(equation([U235, n], [esp(85, 35), esp(148, 57), neutron(3)]).replace('<span>235</span>', `<span>${R(235)}</span>`))}</p><p>Un noyau et un neutron à gauche ; 235, le plus grand, est à gauche : <b>fission</b>.</p>
+      <p class="crs-calc">${L(equation([esp(3, 2), esp(3, 2)], [helium(), esp(1, 1, 'H', 2)]).replace('<span>4</span>', `<span>${R(4)}</span>`))}</p><p>Deux noyaux à gauche ; 4, le plus grand, est à droite : <b>fusion</b>.</p>
+      <p class="crs-calc">${L(equation([esp(14, 6)], [electron(), esp(14, 7)]))}</p><p>Un seul noyau à gauche : <b>radioactivité</b>. Un électron est émis : β<sup>−</sup> (bêta moins).</p>`, 'Exemples du cours')}`);
   const classe = (g, d, titre) => ({ titre, parties: [partieReaction({ g, d, reperer: true, classer: true }, { q: 'Classe cette réaction avec la méthode.' })] });
   c.aToi(carte, [
     classe([esp(2, 1), esp(1, 1)], [esp(3, 2)], 'Exemples du cours à classer'),
@@ -117,12 +117,40 @@ function etape3(c) {
   return carte;
 }
 
+/* ---------- 4. Réaction en chaîne et centrale ---------- */
+function etape4(c) {
+  const carte = c.carte('4. De la fission à l\'électricité');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Réaction en chaîne.</b> Les <b>neutrons libérés</b> par une fission percutent d'autres noyaux et provoquent d'<b>autres fissions</b>.</p></div>
+      ${figChaine()}
+      <div class="cle"><ul class="er-liste"><li>Dans une <b>bombe</b>, le nombre de fissions augmente sans contrôle : la réaction est <b>amplifiée</b>.</li>
+        <li>Dans une <b>centrale</b>, des <b>barres de contrôle</b> absorbent une partie des neutrons : la réaction est <b>stabilisée</b> (chaque fission en provoque une seule autre).</li></ul></div>
+      <p style="margin-top:12px"><b>Produire de l'électricité :</b> les fissions chauffent de l'eau, la vapeur fait tourner une turbine, qui entraîne un alternateur.</p>
+      ${figCentrale()}
+    </div>
+    ${exemple(`<p>Sans contrôle, si chaque fission en provoque deux autres :</p>
+      <p class="crs-calc">1 → 2 → 4 → 8 → 16 → …</p>
+      <p>Après 10 étapes, il y a déjà 2<sup>10</sup> = 1 024 fissions en même temps.</p>`)}`);
+  c.aToi(carte, [
+    { titre: 'Les barres de contrôle', parties: [{ type: 'choix', q: 'À quoi servent les barres de contrôle d\'un réacteur ?', colonne: true,
+      options: [o('ok', 'à absorber une partie des neutrons'), o('neu', 'à fournir des neutrons en plus'), o('fr', 'à refroidir l\'eau')], bonne: 'ok',
+      indices: { neu: 'Plus de neutrons, c\'est plus de fissions : la réaction s\'emballerait.', fr: 'Elles agissent sur les neutrons, pas sur l\'eau.' },
+      solution: 'Elles absorbent des neutrons : moins de fissions sont provoquées, la réaction reste stable.' }] },
+    { titre: 'La turbine', parties: [{ type: 'choix', q: 'Qu\'est-ce qui fait tourner la turbine ?', colonne: true,
+      options: [o('ok', 'la vapeur d\'eau produite grâce à la chaleur des fissions'), o('neu', 'les neutrons libérés'), o('el', 'l\'électricité de l\'alternateur')], bonne: 'ok',
+      indices: { neu: 'Les neutrons restent dans le réacteur : ils provoquent d\'autres fissions.', el: 'C\'est l\'inverse : la turbine entraîne l\'alternateur, qui produit l\'électricité.' },
+      solution: 'La vapeur : énergie thermique → énergie mécanique (turbine) → énergie électrique (alternateur).' }] },
+  ]);
+  return carte;
+}
+
 /* ---------- À retenir ---------- */
 function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Fission.</b> Un noyau lourd, percuté par un neutron, se scinde en deux noyaux plus légers.</p></div>
     <div class="cle"><p><b class="cle-titre">Fusion.</b> Deux noyaux légers s'associent pour former un noyau plus lourd.</p></div>
-    <div class="cle"><p><b class="cle-titre">Reconnaître la réaction.</b> Plus grand nombre de nucléons à gauche : fission ; à droite : fusion ; le même des deux côtés : radioactivité. Un seul réactif : jamais une fission.</p></div>
+    <div class="cle"><p><b class="cle-titre">Reconnaître la réaction.</b> 1. Un seul noyau à gauche : radioactivité (α, β<sup>−</sup> ou β<sup>+</sup> selon la particule émise). 2. Sinon, plus grand nombre de nucléons à gauche : fission ; à droite : fusion.</p></div>
+    <div class="cle"><p><b class="cle-titre">Réaction en chaîne.</b> Les neutrons libérés provoquent d'autres fissions ; dans une centrale, les barres de contrôle en absorbent. Chaleur → vapeur → turbine → alternateur.</p></div>
     <div class="er-actions">
       <a class="btn-primary" style="text-decoration:none" href="module_1b_cours.html">Cours : compléter une équation →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#reconnaitre">Fiche récapitulative</a>
@@ -130,7 +158,7 @@ function aRetenir(c) {
   return carte;
 }
 
-new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, etape4, aRetenir]);
 NUC.menu('module_1a_cours');
 </script>
 </body>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : incertitude-type de type A — Incertitudes de mesure (1re spé)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/bases.js"></script>
+<script src="donnees.js"></script>
+<script src="../../assets/cours.js"></script>
+<script src="../../incertitudes/modules/etapes.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS</span>
+    <h2 class="er-titre">Incertitude-type de type A</h2>
+    <p class="er-contexte">Tu as fait <b>plusieurs mesures</b> de la même grandeur : leur dispersion donne l'incertitude-type.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* Cours du module 2 : sens de u(x), évaluation de type A, écriture du résultat (étapes : incertitudes/modules/etapes.js) */
+const E = INC.ETAPES;
+const C1 = { t: `On obtient c<sub>m</sub> = 48,0 ${INC.GL} avec l\'incertitude-type u(c<sub>m</sub>) = 0,5 ${INC.GL}.`, n: 'c<sub>m</sub>', x: 48, u: .5, U: INC.GL, d: 1 };
+const C2 = { t: 'On obtient f \' = 12,6 cm avec l\'incertitude-type u(f \') = 0,2 cm.', n: 'f \'', x: 12.6, u: .2, U: 'cm', d: 1 };
+new COURS.Cours(document.getElementById('etapes'), [
+  E.sens('1. Ce que veut dire l\'incertitude-type', C1, C2),
+  E.evaluer('2. L\'évaluation de type A', { typeA: true, ex: { txt: `9 mesures de la célérité v du son donnent ${INC.SIG} = 5,2 ${INC.MS}.`, n: 9, s: 5.2, gr: 'v', unite: INC.MS }, at: { txt: `12 mesures du volume V<sub>E</sub> donnent ${INC.SIG} = 0,17 mL.`, n: 12, s: .17, gr: 'V<sub>E</sub>', unite: 'mL' } }),
+  E.ecrire('3. Écrire le résultat', { ex: [['m', 5.18347, .01528, 'g'], ['V', 24.6371, .1836, 'mL']], at: [['Une période', 'T', 2.27312, .01183, 'ms'], ['Une célérité', 'v', 341.62, 2.361, INC.MS]] }),
+  E.retenir([
+    '<p>u(x) : étendue des valeurs que l\'on peut raisonnablement donner à x. Même unité que x.</p>',
+    `<p>Barre : 2 u(x) de chaque côté. Elle a environ ${INC.P95} de chances de contenir la vraie valeur.</p>`,
+    `<p>Type A : n mesures, résultat x̄, incertitude-type</p><p class="ph-formule">u(x) = ${INC.fr(INC.SIG, INC.rac('n'))}</p>`,
+    '<p>u(x) avec 2 chiffres significatifs, x avec la même dernière décimale :</p><p class="inc-res">m = 5,183 g avec l\'incertitude-type u(m) = 0,015 g</p>',
+  ], [['module_2_simulation.html', 'Simulateur : répéter une mesure →'], ['module_2_questions.html', 'Questions du module 2'], ['module_3_cours.html', 'Module 3 : type B'], ['fiche_2.html', 'Fiche récapitulative']]),
+]);
+INC.menu('module_2_cours');
+</script>
+</body>
+</html>

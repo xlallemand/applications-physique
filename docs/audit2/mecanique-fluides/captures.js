@@ -1,0 +1,30 @@
+// Captures avant / après du second audit (voir docs/outils/audit/captures.js)
+'use strict';
+// question voulue : la série est parcourue dans la page jusqu'au bon tirage, puis on tape la réponse bien arrondie
+const cherche = async () => {
+  const pause = ms => new Promise(r => setTimeout(r, ms)), voulue = () => { const q = window.MF.partieEnCours; if (!q || !/ΔP/.test((q.q || '') + (q.label || ''))) return null; const x = q.valeur; return /dessous/.test(q.q || '') && Math.abs(+x.toPrecision(2) - x) / x > .021 ? [String(+x.toPrecision(2))] : null; };
+  const bout = re => [...document.querySelectorAll('button')].find(b => re.test(b.textContent.trim()) && b.offsetParent && !b.disabled);
+  const go = document.querySelector('[data-niv]') || document.querySelector('[data-a="go"]');
+  if (go) { go.click(); await pause(20); }
+  for (let q = 0; q < 14; q++) {
+    for (let k = 0; k < 12; k++) {
+      const v = voulue(); if (v) return v;
+      const b = bout(/^Afficher la réponse/); if (!b) break;
+      b.click(); await pause(5);
+    }
+    const s = [...document.querySelectorAll('button')].find(b => /^Question suivante/.test(b.textContent)); if (!s) return null;
+    s.disabled = false;                          // le bouton attend 450 ms
+    s.click(); await pause(10);
+  }
+};
+module.exports = [{ n: '01', page: 'modules/module_3_questions.html', l: 560, h: 900, faire: async p => {
+  for (let essai = 0; essai < 40; essai++) {
+    if (essai) await p.reload();
+    const v = await p.evaluate(cherche);
+    if (!v) continue;
+    const partie = p.locator('.ph-partie').nth(await p.locator('.ph-partie').count() - 1), ch = partie.locator('input');
+    for (let i = 0; i < v.length; i++) await ch.nth(i).fill(v[i]);
+    await partie.locator('button', { hasText: /^Valider/ }).click(); await p.waitForTimeout(200);
+    return partie;
+  }
+} }];

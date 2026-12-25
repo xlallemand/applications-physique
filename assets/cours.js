@@ -24,12 +24,12 @@
    Parties de question (p.type) :
      'choix'   p.options [{ id, label }], p.bonne (un id, ou une liste d'ids si plusieurs réponses sont justes),
                p.notes { id: remarque ajoutée à « Juste ! » }, p.indices { id: diagnostic }, p.indice, p.colonne, p.melanger
-     'nombre'  p.label, p.valeur, p.tol (écart absolu) ou p.rel (relatif, 0,5 % par défaut), p.unite,
+     'nombre'  p.label, p.valeur, p.tol (écart absolu) ou p.rel (relatif, 0,5 % par défaut), p.unite, p.calc,
                p.entier, p.signe (false : pas de bouton ±), p.diag(v) → diagnostic, p.indice, p.dec / p.affiche,
                p.aussi [{ valeur, note }] : autres réponses justes, avec la remarque ajoutée à « Juste ! »
      'champs'  plusieurs nombres validés ensemble : p.champs [{ label, valeur, tol, rel, unite, entier, signe }],
                p.ligne (true : sur une seule ligne), p.diag(valeurs) → diagnostic
-     'sci'     écriture a × 10ⁿ : p.label, p.valeur, p.unite, p.rel (3 % par défaut), p.cs, p.diag(v)
+     'sci'     écriture a × 10ⁿ : p.label, p.valeur, p.unite, p.calc, p.rel (3 % par défaut), p.cs, p.diag(v)
      'texte'   p.label, p.reponses ['CO2', …] (comparaison sans espaces ni casse, sauf p.casse),
                p.diag(texte) → diagnostic, p.affiche, p.largeur (px)
      'perso'   outil propre à l'application : p.monter(zone, api) → { montrer() }
@@ -50,6 +50,8 @@
      NOMBRES
      ============================================================ */
   const MOINS = '−';
+  // milliers séparés par une espace insécable : 24 000 (jamais coupé en fin de ligne)
+  const milliers = e => e.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
   // nombre écrit à la française : 2,3 ; −0,30 ; 1 000
   function fmt(v, dec) {
     if (dec == null) {
@@ -59,7 +61,7 @@
       const neg = s[0] === '-';
       if (neg) s = s.slice(1);
       let [e, d] = s.split('.');
-      e = e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      e = milliers(e);
       return (neg ? MOINS : '') + (d ? e + ',' + d : e);
     }
     const s = (Math.abs(v) < Math.pow(10, -dec) / 2 ? 0 : v).toFixed(dec);
@@ -76,7 +78,7 @@
   // écriture scientifique : 6,3 × 10⁻⁶ (HTML)
   function sci(v, cs) {
     const d = decomposer(v, cs || 2);
-    return `${fmt(d.m, (cs || 2) - 1)} × 10<sup>${String(d.e).replace('-', MOINS)}</sup>`;
+    return `${fmt(d.m, (cs || 2) - 1)} × 10<sup>${String(d.e).replace('-', MOINS)}</sup>`;
   }
   // lecture d'une saisie : « 2,3 », « −0,5 », « 1 000 », « 2.5e-3 »
   function lire(s) {
@@ -172,12 +174,37 @@
   // Réponse affichée dans le champ (« Afficher la réponse ») : arrondie comme la réponse attendue
   function affichage(p) {
     if (p.affiche) return p.affiche;
-    if (p.dec != null) return fmt(p.valeur, p.dec);
-    if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
-    return fmt(p.valeur);
+    if (p.entier || p.dec != null) return p.entier ? milliers(fmt(p.valeur, 0)) : fmt(p.valeur, p.dec);
+    if (p.tol != null && p.tol >= 1e-4) {                      // zéros inutiles retirés (14 et pas 14,00), sauf arrondi demandé
+      const d = Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9));
+      return !/dixième|centième|décimale/.test(p.q || '') && Math.abs(+p.valeur.toFixed(d) - p.valeur) < 1e-9 ? fmt(p.valeur) : fmt(p.valeur, d);
+    }
+    const v = p.valeur, n = (/(\d|deux|trois) chiffres significatifs(?! au plus)/.exec(p.q || '') || [])[1];
+    if (n && v) {                                              // « 2 chiffres significatifs » : 0,60 et pas 0,6
+      const k = { deux: 2, trois: 3 }[n] || +n, r = +v.toPrecision(k), d = k - 1 - Math.floor(Math.log10(Math.abs(r)) + 1e-9);
+      return d > 0 ? fmt(r, d) : fmt(r);
+    }
+    // sinon : la valeur exacte si elle est courte, 3 chiffres significatifs si elle ne l'est pas (93,3 et pas 93,3333)
+    return Number.isInteger(v) || p.tol != null || p.rel < .005 || Math.abs(v - +v.toPrecision(4)) < 1e-9 * Math.abs(v) ? fmt(v) : fmt(+v.toPrecision(3));
   }
   const juste = (p, v) => (p.tol != null ? Math.abs(v - p.valeur) <= p.tol + 1e-12 : proche(v, p.valeur, p.rel));
 
+  /* Arrondi correct : la saisie s est la valeur attendue arrondie au même rang qu'elle, avec au moins
+     2 chiffres significatifs (3 si la question les demande), ou la réponse telle qu'on l'affiche.
+     Elle est alors juste, même si l'arrondi l'éloigne de plus de p.rel de la valeur exacte
+     (sauf calcul exact : p.rel < 1 %). */
+  function bienArrondi(s, valeur, p, affichee) {
+    if (p.tol != null || p.rel == null && affichee != null || p.rel < .01) return false;
+    const v = lire(s);
+    if (isNaN(v)) return false;
+    if (affichee != null && v === lire(affichee)) return true;
+    const t = String(s).replace(/[^\d.,]/g, '').replace(',', '.'), d = (t.split('.')[1] || '').length;
+    const chiffres = t.replace('.', '').replace(/^0+/, '').length;
+    return chiffres >= (/(3|trois) chiffres/.test(p.q || '') ? 3 : 2) && Math.abs(v - valeur) <= .5 * Math.pow(10, -d) * (1 + 1e-6);
+  }
+
+  // icône calculatrice après l'unité (p.calc : valeur qui se calcule à la calculatrice, charte §7)
+  const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
   // Une valeur numérique
   function pNombre(zone, p, api) {
     const d = el('div', 'crs-valeur');
@@ -185,6 +212,7 @@
     const ch = champ({ entier: p.entier, signe: p.signe, aria: p.aria });
     d.appendChild(ch.el);
     if (p.unite) d.appendChild(el('span', 'crs-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     ch.input.addEventListener('input', () => api.effacer());
@@ -193,7 +221,7 @@
       if (api.fini()) return;
       const v = lire(ch.input.value);
       if (isNaN(v)) { secouer(d); api.message('Écris un nombre (avec une virgule si besoin).'); return; }
-      if (juste(p, v)) { ch.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (juste(p, v) || bienArrondi(ch.input.value, p.valeur, p, affichage(p))) { ch.desactiver(true); bVal.fermer(); api.reussi(); return; }
       // autre réponse juste (par ex. un flux négatif compté dans l'autre sens)
       const autre = (p.aussi || []).find(a => juste(Object.assign({}, p, { valeur: a.valeur }), v));
       if (autre) { ch.desactiver(true); bVal.fermer(); api.reussi(autre.note); return; }
@@ -242,7 +270,7 @@
 
   // Écriture scientifique a × 10ⁿ
   function pSci(zone, p, api) {
-    const d = el('div', 'crs-valeur');
+    const d = el('div', 'crs-valeur crs-valeur-sci');
     if (p.label) d.appendChild(el('span', 'crs-lab', p.label));
     const s = el('span', 'crs-sci');
     const a = champ({ aria: 'Nombre devant la puissance de 10', petit: true });
@@ -251,6 +279,7 @@
     s.appendChild(a.el); s.appendChild(el('span', 'crs-x10', '× 10')); s.appendChild(n.el);
     d.appendChild(s);
     if (p.unite) d.appendChild(el('span', 'crs-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     [a.input, n.input].forEach(i => { i.addEventListener('input', () => api.effacer()); surEntree(i, valider); });
@@ -260,7 +289,7 @@
       if (isNaN(va)) { secouer(d); api.message('Écris le nombre devant la puissance de 10.'); return; }
       if (isNaN(vn) || !Number.isInteger(vn)) { secouer(d); api.message('Écris l\'exposant de la puissance de 10 (un nombre entier, avec le bouton ± s\'il est négatif).'); return; }
       const v = va * Math.pow(10, vn);
-      if (proche(v, p.valeur, p.rel == null ? .03 : p.rel)) { a.desactiver(true); n.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (proche(v, p.valeur, p.rel == null ? .03 : p.rel) || bienArrondi(a.input.value, p.valeur / Math.pow(10, vn), p)) { a.desactiver(true); n.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(v, va, vn)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
@@ -289,6 +318,7 @@
     if (p.largeur) input.style.width = p.largeur + 'px';
     d.appendChild(input);
     if (p.unite) d.appendChild(el('span', 'crs-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     input.addEventListener('input', () => api.effacer());

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="tab.css">
 <link rel="stylesheet" href="../../assets/sommaire.css">
 <script src="../../assets/sommaire.js"></script>
+<script src="../../assets/calcul-lignes.js"></script>
 <script src="tab.js"></script>
 <script src="proton.js"></script>
 </head>
@@ -98,6 +99,8 @@ function amphotere() {
     indice: 'Une espèce amphotère est l\'acide d\'un couple <b>et</b> la base d\'un autre couple.', solution: `<p>${x[0]} : ${x[2]}.</p>` }] };
 }
 // ex. 3 : couples d'une réaction donnée
+// couple écrit à l'envers (piège) : base puis acide, à partir des deux espèces
+const inverse = (id, h) => `${fx(id, h - 1)}${NB}/${NB}${fx(id, h)}`;
 function couplesReaction() {
   const [a, b] = hasard(TAB.REACTIONS_COURS);
   const iA = Math.random() < .5 ? 0 : 1, g = iA === 0 ? a : b, d = iA === 0 ? b : a;
@@ -105,7 +108,7 @@ function couplesReaction() {
   const cA = couple(a[0], a[1]), cB = couple(b[0], b[1] + 1);
   const faux1 = `${fx(a[0], a[1])}${NB}/${NB}${fx(b[0], b[1])}`, faux2 = `${fx(b[0], b[1] + 1)}${NB}/${NB}${fx(a[0], a[1] - 1)}`;
   return { theme: 'Couples d\'une réaction (exercice 3)', enonce: `<p class="tab-f-ligne">${eqTxt}</p>`, parties: [{ type: 'choix', q: 'Quels couples acide/base interviennent ?', colonne: true,
-    options: melanger([o('ok', `${cA} et ${cB}`), o('a', `${faux1} et ${faux2}`), o('b', `${couple(a[0], a[1]).split(NB + '/' + NB).reverse().join(NB + '/' + NB)} et ${cB.split(NB + '/' + NB).reverse().join(NB + '/' + NB)}`)]), melanger: false, bonne: 'ok',
+    options: melanger([o('ok', `${cA} et ${cB}`), o('a', `${faux1} et ${faux2}`), o('b', `${inverse(a[0], a[1])} et ${inverse(b[0], b[1] + 1)}`)]), melanger: false, bonne: 'ok',
     indices: { a: 'Un couple réunit un acide et <b>sa</b> base conjuguée : ils ne diffèrent que d\'un H<sup>+</sup>. Un réactif et le produit qu\'il donne forment un couple.', b: 'Dans un couple, on écrit l\'acide en premier.' },
     solution: `<p>${fx(a[0], a[1])} libère H<sup>+</sup> et devient ${fx(a[0], a[1] - 1)} : couple ${cA}. ${fx(b[0], b[1])} capte H<sup>+</sup> et devient ${fx(b[0], b[1] + 1)} : couple ${cB}.</p>` }] };
 }

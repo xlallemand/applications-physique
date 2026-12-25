@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : exploiter une série de mesures — Incertitudes de mesure (2de)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/bases.js"></script>
+<script src="donnees.js"></script>
+<script src="../../assets/cours.js"></script>
+<script src="../../incertitudes/modules/etapes.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS</span>
+    <h2 class="er-titre">Exploiter une série de mesures</h2>
+    <p class="er-contexte">Une liste de nombres ne se lit pas facilement. Un graphique et deux nombres la résument : l'histogramme, la moyenne et l'écart-type.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* Cours du module 2 : histogramme, dispersion, moyenne, écart-type, calculatrice (étapes : incertitudes/modules/etapes.js) */
+const E = INC.ETAPES;
+const vals = (v0, pas, n) => Array.from({ length: n }, (_, i) => +(v0 + i * pas).toFixed(6));
+// histogrammes : une série de l'exemple, une série à placer
+const D1 = { txt: 'Douze élèves mesurent la longueur L d\'une feuille.', L: [29.7, 29.6, 29.7, 29.8, 29.7, 29.5, 29.8, 29.7, 29.6, 29.9, 29.7, 29.8], vals: vals(29.5, .1, 5), dec: 1, nom: 'L', unite: 'cm' };
+const D2 = { txt: 'Dix groupes mesurent la période T du même pendule.', L: [1.42, 1.40, 1.44, 1.42, 1.38, 1.42, 1.44, 1.40, 1.42, 1.46], vals: vals(1.38, .02, 5), dec: 2, nom: 'T', unite: 's' };
+const M1 = { txt: 'On pèse quatre fois le même caillou.', L: [24.8, 25.1, 24.9, 25.0], dec: 1, unite: 'g', moy: 'm̄' }, M2 = { txt: 'On mesure quatre fois le même volume d\'eau.', L: [48, 51, 50, 49], dec: 0, unite: 'mL', moy: 'V̄' };
+// deux histogrammes à comparer : volume d'eau, puis température
+const P = { txt: 'Deux groupes mesurent douze fois le même volume d\'eau.', nom: 'V', unite: 'mL', dec: 0, vals: vals(47, 1, 7), a: ['Pipette jaugée', [0, 0, 3, 7, 2, 0, 0]], b: ['Bécher', [1, 2, 2, 3, 2, 1, 1]],
+  txt2: 'Deux groupes mesurent douze fois la température de la même eau.', p2: { nom: 'θ', unite: '°C', dec: 1, vals: vals(18.5, .5, 7), a: ['Groupe A', [2, 1, 2, 3, 1, 2, 1]], b: ['Groupe B', [0, 1, 3, 6, 2, 0, 0]], bon: 'b' } };
+new COURS.Cours(document.getElementById('etapes'), [
+  E.histogramme('1. L\'histogramme', D1, D2),
+  E.dispersion('2. Lire la dispersion', P),
+  E.moyenne('3. La moyenne', M1, M2),
+  E.ecartType('4. L\'écart-type', P),
+  E.alaCalculatrice('5. À la calculatrice ou au tableur', INC.SERIES_A[4], 6),
+  E.retenir([
+    '<p>Histogramme : en abscisse la grandeur, en ordonnée le nombre de mesures.</p>',
+    '<p>Moyenne : meilleure estimation de la grandeur.</p>',
+    '<p>Écart-type : dispersion des mesures. Plus il est petit, plus les mesures sont resserrées.</p>',
+  ], [['module_2_tableur.html', 'Atelier : histogramme au tableur →'], ['module_2_calculatrice.html', 'Ma calculatrice'], ['module_2_questions.html', 'Questions du module 2'], ['fiche_2.html', 'Fiche récapitulative']]),
+]);
+INC.menu('module_2_cours');
+</script>
+</body>
+</html>

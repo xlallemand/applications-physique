@@ -80,14 +80,14 @@
   const TEXTES = {
     dedans: `<p><b>La boule est immergée.</b> L'eau appuie sur toute sa surface : les forces de pression sont perpendiculaires à la surface. La pression augmente avec la profondeur : les forces du <b>bas</b> sont plus grandes que celles du <b>haut</b>. Leur résultante, dirigée vers le haut, est la <b>poussée d'Archimède</b> ${V('π')}.</p>`,
     dehors: `<p><b>La boule est sortie.</b> Sa place est occupée par de l'<b>eau</b> (zone en pointillés) : le volume de fluide « déplacé » par la boule. Cette eau reste immobile : elle est <b>en équilibre</b>.</p>
-      <p>L'eau autour appuie sur cette zone <b>exactement comme sur la boule</b> : la résultante des forces de pression est la même, ${V('π')}. Comme l'eau de la zone est en équilibre, ${V('π')} compense son poids : ${V('π')} = −${V('P', 'eau')}.</p>`,
+      <p>L'eau autour appuie sur cette zone <b>exactement comme sur la boule</b> : la résultante des forces de pression est la même, ${V('π')}. Comme l'eau de la zone est en équilibre, ${V('π')} compense son poids : ${V('π')} = −${V('P', 'eau')}.</p>`,
   };
 
   function monter(div) {
     div.classList.add('mf-arch');
     div.innerHTML = `<div class="mf-arch-fig"></div><div class="mf-arch-cote"><div class="mf-arch-txt" aria-live="polite"></div>
-      <div class="mf-arch-calc" hidden><p>Avec une boule de volume V = 0,50 L = 5,0 × 10<sup>−4</sup> m<sup>3</sup> :</p>
-        ${MF.demo(['P<sub>eau</sub> = m<sub>eau</sub> × g = ρ<sub>eau</sub> × V × g', '= 1,00 × 10<sup>3</sup> × 5,0 × 10<sup>−4</sup> × 9,81', '≈ <span class="c">4,9 N</span>', '> donc la poussée vaut π = 4,9 N (même valeur, sens opposé).'])}</div>
+      <div class="mf-arch-calc" hidden><p>Avec une boule de volume V = 0,50 L = 5,0 × 10<sup>−4</sup> m<sup>3</sup> :</p>
+        ${MF.demo(['P<sub>eau</sub> = m<sub>eau</sub> × g = ρ<sub>eau</sub> × V × g', '= 1,00 × 10<sup>3</sup> × 5,0 × 10<sup>−4</sup> × 9,81', '≈ <span class="c">4,9 N</span>', '> donc la poussée vaut π = 4,9 N (même valeur, sens opposé).'])}</div>
       <div class="er-actions"><button type="button" class="btn-primary" data-a="b">Sortir la boule ↑</button></div></div>`;
     const fig = div.querySelector('.mf-arch-fig'), texte = div.querySelector('.mf-arch-txt'), calc = div.querySelector('.mf-arch-calc'), b = div.querySelector('[data-a="b"]');
     let p = 0, cible = 0, raf = null, t0 = 0;

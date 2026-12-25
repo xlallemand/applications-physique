@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr" class="projection" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : atelier, calculer un rendement — Synthèse organique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sor.css">
+<link rel="stylesheet" href="../../assets/plein-ecran.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/projection.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/plein-ecran.js"></script>
+<script src="../../assets/projection.js"></script>
+<script src="sor.js"></script>
+<script src="sim.js"></script>
+<script src="rendement.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<!-- Écran unique : le schéma de méthode à gauche, le panneau à onglets à droite -->
+<div class="er-page sor-sim-page" id="zone"></div>
+
+<script>
+SOR.menu('module_1_simulation');
+SOR.atelierRendement(document.getElementById('zone'));
+PLEIN.bouton();
+</script>
+</body>
+</html>

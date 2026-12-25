@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : questions — Incertitudes de mesure</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="inc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="inc.js"></script>
+<script src="figures.js"></script>
+<script src="situations.js"></script>
+<script src="calculatrices.js"></script>
+<script src="notice.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 3 : 10 questions.
+   1. reconnaître type A et type B   2. quelle formule utiliser, ou formule fournie   3. valeur d'un digit (notice.js)   4. notice : pourcentage et digits
+   5. graduation / √3 puis écrire le résultat
+   6. incertitude relative composée   7. u(G) à partir de l'incertitude relative   8. compléter le programme
+   9. exploiter ce qu'il affiche   10. comprendre Monte-Carlo
+   ============================================================ */
+const { o, fq, fr, rac, carre, demo, fmt, cs, hasard, melanger, proche, TYPE_B, COMPOSEES, incert, valeurs, uComposee, relatives, codeHtml, partieProgramme, ecrireU, ecrireX, decimales } = INC;
+function typeAB() {
+  return { theme: 'Type A ou type B', parties: [{ type: 'grille', q: 'Quel type d\'évaluation de l\'incertitude-type faut-il faire ?', options: [o('a', 'type A'), o('b', 'type B')], lignes: melanger([
+    { id: 1, label: '12 groupes mesurent la même distance focale.', bonne: 'a', indice: 'Plusieurs mesures de la même grandeur : on peut faire des statistiques.' },
+    { id: 2, label: 'On pèse une seule fois un solide.', bonne: 'b', indice: 'Avec une seule mesure, pas de statistiques possibles.' },
+    { id: 3, label: 'On chronomètre 10 fois la même chute.', bonne: 'a', indice: 'Plusieurs mesures de la même grandeur : on peut faire des statistiques.' },
+    { id: 4, label: 'On prélève une fois 10,0 mL à la pipette jaugée.', bonne: 'b', indice: 'Une seule mesure : on utilise la tolérance de la pipette.' }]).slice(0, 3), solution: '<p>Type A : beaucoup de mesures de la même grandeur, traitées par statistiques. Type B : une seule mesure.</p>' }] };
+}
+function quelle() {
+  const S = hasard(TYPE_B.filter(a => !a.fournie));
+  return { theme: 'Choisir la formule', enonce: `<p>On fait une seule mesure avec ${S.nom}. L'énoncé ne donne aucune formule d'incertitude.</p>`, parties: [fq.choix(`Que vaut u(${S.gr}) ?`, [o('3', fr('graduation', rac('3'))), o('6', fr('graduation', rac('6'))), o('n', fr('σ<sub>n−1</sub>', rac('n'))), o('2', fr('graduation', '2'))], '3', { indices: { 6: 'Cette formule (règle, deux lectures) serait fournie. Celle à connaître est avec √3.', n: 'C\'est le type A : il faudrait plusieurs mesures.', 2: 'La formule à connaître est avec √3.' }, solution: `<p>u(${S.gr}) = ${fr('graduation', rac('3'))}, la seule formule à connaître.</p>` })] };
+}
+const diagB = S => v => {
+  const h = INC.lire(S.h);
+  return proche(v, h, .01) ? 'Tu as oublié de diviser par la racine.' : S.b === 12 && proche(v, h / Math.sqrt(3), .02) ? 'Tu as oublié le 2 du dénominateur.' : S.b === 12 && proche(v, h / 2 * Math.sqrt(3), .02) ? 'Mets le dénominateur entre parenthèses.'
+    : S.b === 3 && proche(v, h / 3, .02) ? 'Divise par √3, pas par 3.' : S.b === 6 && proche(v, h / 6, .02) ? 'Divise par √6, pas par 6.' : S.b === 6 && proche(v, h / Math.sqrt(3), .02) ? 'La formule fournie est avec √6.' : '';
+};
+const calcB = S => [`u(${S.gr}) = ${fr(S.h, S.bh || rac(S.b))}`, `= ${ecrireU(S.u)} ${S.unite}`];
+const partieU = S => fq.nombre(`Calcule u(${S.gr}), avec 2 chiffres significatifs.`, `u(${S.gr}) =`, S.u, S.unite, { signe: false, calc: true, tol: Math.pow(10, -decimales(S.u)) * .6, affiche: ecrireU(S.u), diag: diagB(S), solution: demo(calcB(S)) });
+let F, G;
+function fournie(k) {
+  const S = F[k];
+  return { theme: 'Formule fournie', enonce: `<p>On utilise ${S.nom} : ${S.donnee}.</p><p>Formule fournie : u(${S.gr}) = ${S.formule}</p>`, parties: [partieU(S)] };
+}
+function graduation2() {
+  const S = G[0];
+  return { theme: 'Écrire le résultat', enonce: `<p>Avec ${S.nom}, on lit ${S.gr} = ${fmt(S.x)} ${S.unite}. Aucune formule n'est fournie.</p>`, parties: [{ type: 'resultat', q: `Calcule u(${S.gr}), puis écris le résultat.`, nom: S.gr, x: S.x, u: S.u, unite: S.unite, solution: demo(calcB(S).concat([`> Même dernière décimale :`, `${S.gr} = ${ecrireX(S.x, S.u)} ${S.unite}`])) }] };
+}
+let R;
+function tirerR() {
+  const S = hasard([COMPOSEES[1], COMPOSEES[2], COMPOSEES[3]]), v = valeurs(S), u = {};
+  incertArrondies(S, u);
+  R = { S, v, u, rel: uComposee(S, v, u) / S.calc(v), G: S.calc(v), uG: uComposee(S, v, u) };
+}
+// incertitudes-types données avec 2 chiffres significatifs, comme dans un énoncé
+function incertArrondies(S, u) { const e = incert(S); S.gr.forEach(g => { u[g.id] = +e[g.id].toPrecision(2); }); }
+function composee() {
+  const { S, v, u, rel } = R, t = S.gr.map(g => u[g.id] / v[g.id]);
+  return { theme: S.titre, enonce: `<p>${S.formule}</p>${S.gr.map(g => `<p>${g.nom} = ${fmt(v[g.id])} ${g.unite} et u(${g.nom}) = ${fmt(u[g.id])} ${g.unite}</p>`).join('')}<p>Formule fournie :</p><p class="ph-formule">${INC.formuleU(S)}</p>`,
+    parties: [fq.nombre('Calcule l\'incertitude relative, en %.', `${fr(`u(${S.G})`, S.G)} =`, rel * 100, '%', { signe: false, calc: true, rel: .05, affiche: cs(rel * 100, 2),
+      diag: x => (proche(x, rel, .05) ? 'Multiplie par 100 pour l\'avoir en %.' : proche(x, rel * rel * 100, .05) || proche(x, rel * rel, .05) ? 'Il manque la racine carrée.' : proche(x, t.reduce((a, b) => a + b, 0) * 100, .02) ? 'Mets chaque terme au carré avant de les ajouter, puis prends la racine carrée.' : proche(x, R.uG, .05) ? 'C\'est u, pas l\'incertitude relative.' : ''),
+      solution: demo(S.gr.map((g, i) => `${fr(`u(${g.nom})`, g.nom)} = ${cs(t[i], 2)}`).concat([`${rac(t.map(x => `${cs(x, 2)}<sup>2</sup>`).join(' + '))} = ${cs(rel, 2)}`, `= ${cs(rel * 100, 2)} %`])) })] };
+}
+function versU() {
+  const { S, rel, G: g, uG } = R;
+  return { theme: 'De relative à u', enonce: `<p>Suite de la question précédente : ${S.G} = ${cs(g, 4)} ${S.unite} et l'incertitude relative vaut ${cs(rel, 3)} (soit ${cs(rel * 100, 3)} %).</p>`, parties: [{ type: 'resultat', q: `Calcule u(${S.G}), puis écris le résultat.`, nom: S.G, x: g, u: uG, unite: S.unite,
+    diag: (vx, vu) => (vu != null && proche(vu, rel, .05) ? `Tu as recopié l'incertitude relative : multiplie-la par ${S.G}.` : ''), solution: demo([`u(${S.G}) = ${cs(rel, 3)} × ${cs(g, 4)}`, `= ${ecrireU(uG)} ${S.unite}`, `${S.G} = ${ecrireX(g, uG)} ${S.unite}`]) }] };
+}
+let P;
+function programmeQ() {
+  P = hasard([
+    { S: COMPOSEES[0], v: { m: 4.02, V: .25 }, u: { m: { u: .0029 }, V: { tol: .00015 } }, t: ['m = 4,02 g et u(m) = 0,0029 g', 'V = 0,250 L, tolérance de la fiole : 0,00015 L'] },
+    { S: COMPOSEES[1], v: { c0: .2, V0: 20, V1: 100 }, u: { c0: { u: .002 }, V0: { tol: .03 }, V1: { tol: .1 } }, t: [`c<sub>0</sub> = 0,20 ${INC.MOLL} et u(c<sub>0</sub>) = 0,002 ${INC.MOLL}`, 'V<sub>0</sub> = 20 mL, tolérance de la pipette : 0,03 mL', 'V<sub>1</sub> = 100 mL, tolérance de la fiole : 0,1 mL'] },
+    { S: COMPOSEES[3], v: { d: .85, dt: .0025 }, u: { d: { u: .002 }, dt: { u: .00003 } }, t: ['d = 0,85 m et u(d) = 0,002 m', 'Δt = 0,0025 s et u(Δt) = 0,00003 s'] }]);
+  return { theme: 'Compléter le programme', enonce: `<p>${P.S.titre} : ${P.S.formule}</p>${P.t.map(x => `<p>${x}</p>`).join('')}`, parties: [partieProgramme({ S: P.S, v: P.v, u: P.u, q: 'Complète le programme fourni.', solution: `${P.t.map(x => `<p>${x}</p>`).join('')}<p>Avec un point à la place de la virgule.</p>` })] };
+}
+function exploiter() {
+  const u = {}; P.S.gr.forEach(g => { u[g.id] = INC.uDe(P.u[g.id]); });
+  // l'affichage simulé n'est gardé que loin d'une limite d'arrondi
+  const m = INC.monteCarlo(P.S, P.v, u, 20000), a = x => String(+x.toPrecision(7));
+  return { theme: 'Lire la simulation', enonce: `<p>Le programme précédent affiche :</p>${codeHtml([`moyenne : ${a(m.moy)}`, `écart-type : ${String(+m.s.toPrecision(6))}`])}`, parties: [{ type: 'resultat', q: 'Écris le résultat.', nom: P.S.G, x: +a(m.moy), u: m.s, unite: P.S.unite, solution: `<p>L'écart-type est directement u(${P.S.G}).</p><p class="inc-res">${INC.resultat(P.S.G, +a(m.moy), m.s, P.S.unite)}</p>` }] };
+}
+function comprendre() {
+  return { theme: 'Monte-Carlo', parties: [hasard([
+    fq.choix('Dans une simulation de Monte-Carlo, que fait le programme ?', [o('s', 'Il simule un grand nombre d\'expériences, puis calcule moyenne et écart-type.'), o('m', 'Il refait les mesures à notre place, avec des capteurs.'), o('f', 'Il applique la formule composée une seule fois.')], 's', { colonne: true, indices: { m: 'Il n\'y a aucun capteur : tout est tiré au hasard à partir de tes valeurs.', f: 'Il n\'utilise pas cette formule : il calcule G des milliers de fois.' }, solution: '<p>Il tire au hasard les grandeurs mesurées, calcule G à chaque fois, puis traite toutes les valeurs.</p>' }),
+    fq.choix('On donne la tolérance t d\'une fiole. Que fait le programme ?', [o('d', 'Il calcule u = t ÷ √3.'), o('r', 'Il prend u = t.'), o('i', 'Il l\'ignore.')], 'd', { indices: { r: 'La tolérance n\'est pas l\'incertitude-type : il faut diviser par √3.', i: 'La tolérance sert à calculer l\'incertitude-type.' }, solution: `<p>u = ${fr('t', rac('3'))}</p>` }),
+    fq.choix('Tu relances la même simulation. Que constates-tu ?', [o('p', 'Des résultats très légèrement différents'), o('i', 'Exactement les mêmes chiffres'), o('d', 'Des résultats sans rapport')], 'p', { colonne: true, indices: { i: 'Les tirages sont faits au hasard : les derniers chiffres changent.', d: 'Avec un très grand nombre de tirages, la moyenne et l\'écart-type changent très peu.' }, solution: '<p>Les tirages changent, mais ils sont si nombreux que la moyenne et l\'écart-type varient très peu.</p>' })])] };
+}
+INC.serie({ app: document.getElementById('app'), badge: 'MODULE 3 · QUESTIONS', titre: 'Type B et grandeur calculée', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
+  questions: () => { F = melanger(TYPE_B.filter(a => a.fournie)); G = melanger(TYPE_B.filter(a => !a.fournie)); tirerR(); return [typeAB(), hasard([quelle, () => fournie(0)])(), INC.QN.digit(), hasard([INC.QN.notice, INC.QN.ligne])(), graduation2(), composee(), versU(), programmeQ(), exploiter(), comprendre()]; },
+  revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_4a_cours.html', label: 'Module 4 : exploiter un résultat →' } });
+INC.menu('module_3_questions');
+</script>
+</body>
+</html>

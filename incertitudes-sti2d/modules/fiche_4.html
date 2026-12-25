@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : fiche récapitulative — Incertitudes de mesure (STI2D)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="sti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/notice.js"></script>
+<script src="sti.js"></script>
+<script src="glisser.js"></script>
+<script src="comparer.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 4 */
+const { fr, rac, demo, figSources } = INC;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 4 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Incertitude d'une grandeur calculée</h2></div>
+  <section class="er-card" id="outil"><h3 class="cours-titre">Avec un outil numérique</h3>
+    <div class="cle"><p>1. Je place les valeurs et les <b>incertitudes-types</b> dans l'outil.</p><p>2. Je lance la simulation.</p><p>3. Moyenne → valeur de la grandeur. Écart-type → son incertitude-type.</p></div>
+    <p>Si je n'ai que la précision Δ, je calcule d'abord u = ${fr('Δ', rac('3'))}.</p>
+    <p>Exemple, P = U × I : moyenne 30,552 W, écart-type 0,7230 W.</p><p class="inc-res">P = 30,55 W avec l'incertitude-type u(P) = 0,72 W</p>
+    <div class="er-actions"><a class="btn-secondary" style="text-decoration:none" href="module_4_outil.html">Simulateur</a></div></section>
+  <section class="er-card" id="sources"><h3 class="cours-titre">Sources d'erreur</h3>
+    <div class="cle"><p>Je calcule ${fr('u(x)', 'x')} pour chaque grandeur mesurée. La plus grande désigne la source qui pèse le plus.</p></div>${figSources({ liste: [{ nom: 'U', r: 5.3 / 12.47 }, { nom: 'I', r: 5.7 / 2.45 }] })}</section>
+  <section class="er-card" id="protocole"><h3 class="cours-titre">Améliorer un protocole</h3>
+    <div class="cle"><p>J'agis sur la source principale :</p><ul class="inc-liste"><li>un instrument plus précis ou un calibre plus adapté ;</li><li>une plus grande valeur mesurée ;</li><li>plusieurs mesures, puis la moyenne.</li></ul></div></section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_4a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_4_questions.html">Questions du module 4</a></div>`;
+INC.menu('fiche_4');
+</script>
+</body>
+</html>

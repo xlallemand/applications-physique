@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="th.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="th.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 : une section par sous-module de cours (ancres du PLAN) */
+const { fr, UNITES } = TH;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Énergie interne et premier principe</h2></div>
+
+  <section class="er-card" id="energie-interne">
+    <h3 class="cours-titre">Énergie interne</h3>
+    <div class="cle"><p>U (J) : énergie microscopique du système (agitation, interactions) ; elle augmente avec la température.</p></div>
+    <div class="cle"><p class="som-formule">ΔU = m c ΔT = C ΔT</p><p>Système incompressible ; ΔT = T<sub>f</sub> − T<sub>i</sub> (même valeur en K et en °C) ; c en ${UNITES.c}, C en ${UNITES.C}.</p></div>
+  </section>
+
+  <section class="er-card" id="transferts">
+    <h3 class="cours-titre">Transferts thermiques</h3>
+    <div class="cle"><p>Spontanément du corps chaud vers le corps froid, irréversible, jusqu'à l'équilibre thermique (même température).</p></div>
+    ${TH.modes()}
+  </section>
+
+  <section class="er-card" id="premier-principe">
+    <h3 class="cours-titre">Premier principe</h3>
+    <div class="cle"><p class="som-formule">ΔU = W + Q</p><p>Système au repos ; W : travail, Q : transfert thermique ; énergie reçue > 0, cédée < 0. Sinon ΔU + ΔE<sub>m</sub> = W + Q.</p></div>
+    ${TH.bilan({ systeme: 'fluide', echanges: [{ nom: 'Q<tspan font-size="9" dy="3">f</tspan><tspan dy="-3"></tspan>', type: 'Q', avec: 'intérieur (froid)', recu: true, signe: '> 0' }, { nom: 'Q<tspan font-size="9" dy="3">c</tspan><tspan dy="-3"></tspan>', type: 'Q', avec: 'pièce (chaude)', recu: false, signe: '< 0' }, { nom: 'W', type: 'W', avec: 'moteur', recu: true, signe: '> 0' }], aria: 'Réfrigérateur : le fluide reçoit Qf et W, cède Qc' })}
+    <div class="cle"><p>Réfrigérateur, pompe à chaleur : le fluide décrit un cycle, ΔU = 0, donc W + Q<sub>f</sub> + Q<sub>c</sub> = 0.</p></div>
+  </section>
+
+  <section class="er-card" id="flux">
+    <h3 class="cours-titre">Flux thermique</h3>
+    <div class="cle"><p class="som-formule">Φ = ${fr('Q', 'Δt')}</p><p>Φ en W, Q en J, Δt en s. Chauffage sans perte : m c ΔT = P Δt.</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_2a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur l'énergie interne</a></div>`;
+TH.menu('fiche_2');
+</script>
+</body>
+</html>

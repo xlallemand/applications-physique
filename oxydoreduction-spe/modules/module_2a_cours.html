@@ -21,9 +21,9 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
     <h2 class="er-titre">La méthode en 4 étapes</h2>
-    <p class="er-contexte">Pour écrire la demi-équation d'un couple comme Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> / Cr<sup>3+</sup>, on équilibre dans l'ordre : les <b>éléments autres que O et H</b>, l'élément <b>O avec H<sub>2</sub>O</b>, l'élément <b>H avec H<sup>+</sup></b>, puis les <b>charges avec les électrons e<sup>−</sup></b>. Les 4 étapes se font à la suite, sur la même demi-équation.</p>
+    <p class="er-contexte">Pour écrire la demi-équation d'un couple comme Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> / Cr<sup>3+</sup>, on équilibre dans l'ordre : les <b>éléments autres que O et H</b>, l'élément <b>O avec H<sub>2</sub>O</b>, l'élément <b>H avec H<sup>+</sup></b>, puis les <b>charges avec les électrons e<sup>−</sup></b>. Les 4 étapes se font à la suite, sur la même demi-équation.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -52,13 +52,13 @@ function tirer(listes) {
 }
 // étape 2 : un couple sans H2O (O déjà équilibré), un couple sans H2O ni H+
 const [kSansEau, kRien, kAide, kSeul] = tirer([['CO2', 'O2', 'Ald'], ['S4O6', 'Cl2', 'Br2'], ['ClO', 'H2O2', 'NO3', 'SO4', 'MnO4'], ['IO3', 'Cr2O7', 'MnO4', 'Ald', 'NO3b']]);
-const nomCouple = k => `${h(C[k].ox)} / ${h(C[k].red)}`;
+const nomCouple = k => `${h(C[k].ox)} / ${h(C[k].red)}`;
 
 /* ---------- 1. La méthode ---------- */
 function etape1(c) {
   const carte = c.carte('1. La méthode en 4 étapes');
   c.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Méthode.</b> Pour écrire la demi-équation d'un couple Ox / Red :</p>
+      <div class="cle"><p><b class="cle-titre">Méthode.</b> Pour écrire la demi-équation d'un couple Ox / Red :</p>
         <ol class="er-liste"><li>on écrit l'oxydant à gauche du signe =, le réducteur à droite, et on <b>équilibre les éléments autres que O et H</b> ;</li>
           <li>on équilibre l'élément <b>O</b> en ajoutant des molécules d'eau ${H2O} ;</li>
           <li>on équilibre l'élément <b>H</b> en ajoutant des ions ${HP} ;</li>
@@ -67,7 +67,7 @@ function etape1(c) {
     </div>
     <div class="callout-accent"><p><b>L'outil.</b> Glisse les espèces du couple et de la réserve dans la demi-équation, règle les nombres avec les flèches ▲ ▼, puis valide chaque étape. Sous la demi-équation, l'aide compte les atomes de l'élément en cours d'équilibrage (les charges à la dernière étape).</p></div>`);
   c.aToi(carte, [{ titre: 'Exemple guidé : suis les consignes',
-    enonce: `<p>Couple ${nomCouple('Cr2O7')} (ion dichromate / ion chrome III). À chaque étape, la consigne sous l'outil te dit exactement quoi faire.</p>`,
+    enonce: `<p>Couple ${nomCouple('Cr2O7')} (ion dichromate / ion chrome III). À chaque étape, la consigne sous l'outil te dit exactement quoi faire.</p>`,
     parties: [DEMI.partie({ couple: C.Cr2O7, explique: true, q: `Écris la demi-équation du couple ${nomCouple('Cr2O7')} en suivant les consignes.` })] }]);
   return carte;
 }
@@ -79,13 +79,13 @@ function etape2(c) {
       <div class="cle"><p>On ajoute ${H2O} seulement s'il <b>manque des atomes O</b> d'un côté, et ${HP} seulement s'il <b>manque des atomes H</b>. Si un élément est déjà équilibré, on n'ajoute rien : on passe à l'étape suivante.</p>
         <p>Attention : une molécule ${H2O} contient <b>2 atomes H</b>.</p></div>
     </div>
-    ${exemple(`<p>Couple I<sub>2</sub> / ${h('I^-')} : il n'y a ni atome O ni atome H, on n'ajoute ni ${H2O} ni ${HP}.</p>
-      ${calc(`I<sub>2</sub> + 2&nbsp;${EL} = 2&nbsp;${h('I^-')}`)}`)}`);
+    ${exemple(`<p>Couple I<sub>2</sub> / ${h('I^-')} : il n'y a ni atome O ni atome H, on n'ajoute ni ${H2O} ni ${HP}.</p>
+      ${calc(`I<sub>2</sub> + 2&nbsp;${EL} = 2&nbsp;${h('I^-')}`)}`)}`);
   c.aToi(carte, [
-    { titre: 'Seulement s\'il en faut (1 / 2)',
+    { titre: 'Seulement s\'il en faut (1 / 2)',
       enonce: `<p>Regarde l'aide sous la demi-équation à chaque étape : si l'élément est déjà équilibré, n'ajoute rien et valide.</p>`,
       parties: [DEMI.partie({ couple: C[kSansEau] })] },
-    { titre: 'Seulement s\'il en faut (2 / 2)',
+    { titre: 'Seulement s\'il en faut (2 / 2)',
       enonce: `<p>Même chose : n'ajoute ${H2O} ou ${HP} que s'il manque des atomes O ou H.</p>`,
       parties: [DEMI.partie({ couple: C[kRien] })] },
   ]);
@@ -109,12 +109,12 @@ function etape3(c) {
 /* ---------- À retenir ---------- */
 function aRetenir(c) {
   const carte = c.carte('À retenir');
-  c.ajouter(carte, `<div class="cle"><p><b>Équilibrer la demi-équation d'un couple Ox / Red</b> (oxydant à gauche, réducteur à droite) :</p>
+  c.ajouter(carte, `<div class="cle"><p><b>Équilibrer la demi-équation d'un couple Ox / Red</b> (oxydant à gauche, réducteur à droite) :</p>
       <ol class="er-liste"><li>équilibrer les éléments autres que O et H (nombres stœchiométriques, jamais les indices) ;</li>
         <li>équilibrer O en ajoutant ${H2O}, s'il en faut ;</li>
         <li>équilibrer H en ajoutant ${HP}, s'il en faut (une molécule ${H2O} contient 2 atomes H) ;</li>
         <li>équilibrer les charges en ajoutant des électrons ${EL} du côté où la charge est la plus grande.</li></ol></div>
-    <div class="cle"><p class="crs-formule">${h('Cr2O7^2-')} + 14&nbsp;${HP} + 6&nbsp;${EL} = 2&nbsp;${h('Cr^3+')} + 7&nbsp;${H2O}</p></div>
+    <div class="cle"><p class="crs-formule">${h('Cr2O7^2-')} + 14&nbsp;${HP} + 6&nbsp;${EL} = 2&nbsp;${h('Cr^3+')} + 7&nbsp;${H2O}</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours : équilibrer les charges →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#methode">Fiche récapitulative</a></div>`);
   return carte;

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaz parfait : PV = nRT</title>
+<meta name="description" content="Simulateur : pression, volume, quantité de matière et température d'un gaz, du microscopique au macroscopique.">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="modules/gp.css">
+<link rel="stylesheet" href="../assets/plein-ecran.css">
+<link rel="stylesheet" href="../assets/sommaire.css">
+<script src="../assets/sommaire.js"></script>
+<script src="../assets/plein-ecran.js"></script>
+<script src="modules/gp.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<!-- Écran unique : l'enceinte et PV = nRT à gauche, le panneau à onglets à droite -->
+<div class="er-page gp-page" id="gp-zone"></div>
+<script>
+SOM.init({ nom: 'Gaz parfait : PV = nRT', id: 'gaz-parfait', plan: [] });
+SOM.menu('accueil');
+PLEIN.bouton();   // bouton plein écran commun (assets/plein-ecran.js), dans le bandeau du haut
+</script>
+<script src="modules/simulateur.js"></script>
+</body>
+</html>

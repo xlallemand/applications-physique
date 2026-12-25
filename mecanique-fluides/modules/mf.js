@@ -66,6 +66,10 @@
     if (e >= n) return fmt(Math.round(v));
     return v.toPrecision(n).replace('-', MOINS).replace('.', ',');
   }
+  // donnée écrite avec 2 chiffres significatifs au moins : 0.04 → 0,040 ; 2 → 2,0 ; 25 → 25 ; 1025 → 1 025
+  const donnee = v => (v !== 0 && Math.abs(v) < 100 && +v.toPrecision(2) === v ? cs(v, 2) : fmt(v));
+  // résultat écrit avec n chiffres significatifs, sans puissance de 10 : 7 → 7,0 ; 0.05 → 0,050 ; 1137.6 → 1 100
+  const arr = (v, n) => (Math.abs(v) >= Math.pow(10, n) ? fmt(+v.toPrecision(n)) : cs(v, n));
   function sci(v, c) {
     if (v === 0) return '0';
     let e = Math.floor(Math.log10(Math.abs(v)) + 1e-12), m = +(v / Math.pow(10, e)).toFixed((c || 2) - 1);
@@ -98,10 +102,27 @@
   /* Démonstration ou résolution d'équation : une étape par ligne.
      lignes : tableau de chaînes HTML ; une ligne qui commence par « = », « ⟺ » ou « ⟹ » est décalée
      (suite du calcul) ; une ligne qui commence par « > » est un commentaire (« donc », « avec … ») */
+  // coupe une ligne de calcul avant chaque « = », « ≈ », « ⟹ » et après chaque « ; » (jamais à l'intérieur d'une balise ou d'une fraction)
+  const morceaux = t => {
+    const m = ['']; let p = 0;
+    for (let i = 0; i < t.length; i++) {
+      if (t[i] === '<') {   // balise recopiée telle quelle ; un « < » de comparaison n'en est pas une
+        const b = /^<(\/?)[a-z][^>]*>/i.exec(t.slice(i));
+        if (b) { p += b[1] ? -1 : 1; m[m.length - 1] += b[0]; i += b[0].length - 1; continue; }
+      }
+      if (!p && m[m.length - 1].trim() && (/^[=≈⟹]$/.test(t[i]) || t[i - 1] === ';')) m.push('');
+      m[m.length - 1] += t[i];
+    }
+    return m;
+  };
+  // une phrase (au moins 4 mots) passe à la ligne ; un calcul trop long pour l'écran ne se coupe qu'avant un signe = ou après un « ; »
+  const phrase = t => ((t.replace(/<su[bp]>.*?<\/su[bp]>|<[^>]+>/g, '').match(/[a-zàâéèêîôûç]{2,}/gi) || []).length >= 4);
   const demo = lignes => `<div class="mf-demo">${lignes.filter(Boolean).map(l => {
     const t = String(l).trim();
     if (t[0] === '>') return `<p class="mf-demo-com">${t.slice(1).trim()}</p>`;
-    return /^(=|⟺|⟹|≈)/.test(t) ? `<p class="mf-demo-suite">${t}</p>` : `<p>${t}</p>`;
+    if (phrase(t)) return `<p class="mf-demo-ph">${t}</p>`;
+    const m = morceaux(t), h = m.length > 1 ? m.map(x => `<span class="mf-moitie">${x.trim()}</span>`).join(' ') : t;
+    return /^(=|⟺|⟹|≈)/.test(t) ? `<p class="mf-demo-suite">${h}</p>` : `<p>${h}</p>`;
   }).join('')}</div>`;
 
   /* ============================================================
@@ -189,11 +210,49 @@
     if (p.tol != null) return Math.abs(v - p.valeur) <= p.tol + 1e-12;
     return proche(v, p.valeur, p.rel == null ? .005 : p.rel);
   }
+  /* Arrondi correct : la saisie s est la valeur attendue arrondie au même rang qu'elle, avec au moins
+     2 chiffres significatifs (3 si la question les demande), ou la réponse telle qu'on l'affiche.
+     Elle est alors juste, même si l'arrondi l'éloigne de plus de p.rel de la valeur exacte
+     (sauf calcul exact : p.rel < 1 %). */
+  function bienArrondi(s, valeur, p, affichee) {
+    if (p.tol != null || p.rel == null && affichee != null || p.rel < .01) return false;
+    const v = lire(s);
+    if (isNaN(v)) return false;
+    if (affichee != null && v === lire(affichee)) return true;
+    const t = String(s).replace(/[^\d.,]/g, '').replace(',', '.'), d = (t.split('.')[1] || '').length;
+    const chiffres = t.replace('.', '').replace(/^0+/, '').length;
+    return chiffres >= (/(3|trois) chiffres/.test(p.q || '') ? 3 : 2) && Math.abs(v - valeur) <= .5 * Math.pow(10, -d) * (1 + 1e-6);
+  }
+  /* Arrondi écrit dans la correction : dernier résultat (nombre qui suit = ou ≈) qui est un arrondi de la valeur,
+     avec au moins 2 chiffres, et que la question accepte ; '' si la valeur y est écrite en entier ou s'il n'y en a pas */
+  function commeCorrection(p) {
+    if (!p.valeur || p.entier || Number.isInteger(p.valeur) && Math.abs(p.valeur) < 100) return '';
+    const txt = String(p.solution || p.correction || '').replace(/<sup>/g, '^').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ');
+    const re = /[=≈:]\s*[−-]?((?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:,\d+)?)(?:\s*×\s*10\^([−-]?\d+))?(?![\d,]*\s*(?:×|\^|\/|\+|−\s))/g, v = Math.abs(p.valeur);
+    let m, r = '';
+    while ((m = re.exec(txt))) {
+      if (m[2]) {                                              // a × 10ⁿ : écrit en entier dans la case
+        const n = +m[2].replace('−', '-'), y = lire(m[1]) * Math.pow(10, n);
+        if (/^\d(,\d+)?$/.test(m[1]) && n > 0 && n < 7 && Math.abs(y - v) <= .5 * Math.pow(10, n - (m[1].split(',')[1] || '').length) * (1 + 1e-6) && Math.abs(y - v) <= tolere(p, v)) r = fmt(y);
+        continue;
+      }
+      const t = m[1].replace(/\s/g, ''), x = lire(t), d = (t.split(',')[1] || '').length;
+      if (Math.abs(x - v) < 1e-9 * v) { r = m[1]; continue; }
+      const z = d ? 0 : /0*$/.exec(t)[0].length;               // 2 900 : arrondi à la centaine
+      if (t.replace(/^[0,]+|,/g, '').length - z >= 2 && Math.abs(x - v) <= .5 * Math.pow(10, z - d) * (1 + 1e-6) && Math.abs(x - v) <= tolere(p, v)) r = m[1];
+    }
+    return r && (p.valeur < 0 ? '−' : '') + r;
+  }
+  // plus grand écart accepté par la question
+  const tolere = (p, v) => (p.tol != null ? p.tol : v * (p.rel == null ? .005 : p.rel)) + 1e-12;
+
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
     if (p.cs) return cs(p.valeur, p.cs);
     if (p.dec != null) return fmt(p.valeur, p.dec);
+    const arrondi = commeCorrection(p);                        // sinon : arrondie comme dans la correction
+    if (arrondi) return arrondi;
     if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
     return fmt(p.valeur);
   }
@@ -216,7 +275,7 @@
       if (api.fini()) return;
       const v = lire(ch.input.value);
       if (isNaN(v)) { secouer(d); api.message('Écris un nombre (avec une virgule si besoin).'); return; }
-      if (juste(v, p)) { ch.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (juste(v, p) || bienArrondi(ch.input.value, p.valeur, p, affichage(p))) { ch.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
@@ -291,7 +350,7 @@
       if (isNaN(va)) { secouer(d); api.message('Écris le nombre devant la puissance de 10.'); return; }
       if (isNaN(vn) || !Number.isInteger(vn)) { secouer(d); api.message('Écris l\'exposant de la puissance de 10 (un nombre entier).'); return; }
       const v = va * Math.pow(10, vn);
-      if (proche(v, p.valeur, p.rel == null ? .03 : p.rel)) { a.desactiver(true); n.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (proche(v, p.valeur, p.rel == null ? .03 : p.rel) || bienArrondi(a.input.value, p.valeur / Math.pow(10, vn), p)) { a.desactiver(true); n.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
@@ -593,6 +652,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -608,7 +668,21 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
+        const c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.MF.tout) inst.deplier();
   }
 
@@ -635,7 +709,7 @@
       else app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(niv); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(() => opts.questions(niv)); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -681,7 +755,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
@@ -853,7 +927,7 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Pression et poussée d\'Archimède', desc: 'Force pressante F = P × S, origine et expression de la poussée d\'Archimède, flotter ou couler, volume immergé', fiche: 'fiche_1',
+    { n: 1, titre: 'Pression et poussée d\'Archimède', desc: 'Force pressante F = P × S, origine et expression de la poussée d\'Archimède, flotter ou couler, volume immergé', fiche: 'fiche_1',
       // trois sous-modules de cours, puis les questions et la fiche
       sousModules: true,
       parties: [
@@ -861,7 +935,7 @@
         { nom: 'Poussée d\'Archimède', slug: 'archimede', cours: 'module_1b_cours', noms: { cours: 'Cours : poussée d\'Archimède' } },
         { nom: 'Flotter ou couler', slug: 'flotter', cours: 'module_1c_cours', noms: { cours: 'Cours : flotter ou couler' } },
         { nom: 'Pression et poussée d\'Archimède', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Débit et relation de Bernoulli', desc: 'Débit volumique D<sub>V</sub> = S × v et sa conservation, relation de Bernoulli, vidange d\'un réservoir, fluides au repos', fiche: 'fiche_2',
+    { n: 2, titre: 'Débit et relation de Bernoulli', desc: 'Débit volumique D<sub>V</sub> = S × v et sa conservation, relation de Bernoulli, vidange d\'un réservoir, fluides au repos', fiche: 'fiche_2',
       sousModules: true,
       parties: [
         { nom: 'Débit volumique', slug: 'debit', cours: 'module_2a_cours', noms: { cours: 'Cours : débit volumique' } },
@@ -884,7 +958,7 @@
   const accueil = zone => window.SOM.accueil(zone);
 
   window.MF = Object.assign(window.MF || {}, {
-    MOINS, fmt, cs, sci, lire, proche, fr, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
+    MOINS, fmt, donnee, arr, cs, sci, lire, proche, fr, demo, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
     question, serie, confettis, fig, monter, outil, cap,
     V, NUL, col, sys, rac, MS, MS2, KGM3, M3S, NKG, M2, M3, rho, vi, Pi, zi, Si, DV,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, flaconRond, fl, nom, txt, svg, slot,

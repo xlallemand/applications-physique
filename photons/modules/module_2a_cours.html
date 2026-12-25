@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : niveaux d'énergie, spectroscopies et laser — Photons et effet photoélectrique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<link rel="stylesheet" href="pho.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/bulle.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="pho.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/equations.js"></script>
+<script src="../../assets/cours.js"></script>
+<script src="../../assets/bulle.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · COURS 1 / 2</span>
+    <h2 class="er-titre">Niveaux d'énergie, spectroscopies et laser</h2>
+    <p class="er-contexte">L'énergie d'un atome ne peut prendre que certaines valeurs : ses <b>niveaux d'énergie</b>. Un photon n'est absorbé ou émis que si son énergie hν est égale à l'écart entre deux niveaux. C'est le principe des spectroscopies, des DEL et du laser.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 2a : interaction photon-matière.
+   1. niveaux d'énergie quantifiés, absorption, émission, hν = E2 − E1
+      (exemple : sodium, −3,03 eV → −5,14 eV, ΔE = 2,11 eV, λ ≈ 589 nm ;
+       À toi : transitions de l'atome d'hydrogène)
+   2. spectroscopies UV-visible et IR, DEL, laser (bulle)
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, versCours, demo, fr, sci, fmt, proche, nomDomaine, domaine, H, C, EV } = PHO;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Niveaux d'énergie, absorption et émission ---------- */
+const NA = [{ nom: 'E<sub>1</sub>', e: -5.14 }, { nom: 'E<sub>2</sub>', e: -3.03 }, { nom: 'E<sub>3</sub>', e: -1.94 }, { nom: 'E<sub>4</sub>', e: -1.52 }];
+const HY = [{ nom: 'E<sub>1</sub>', e: -13.6 }, { nom: 'E<sub>2</sub>', e: -3.40, t: '−3,40' }, { nom: 'E<sub>3</sub>', e: -1.51 }, { nom: 'E<sub>4</sub>', e: -0.85 }];
+// transitions de l'hydrogène proposées : [niveau de départ, niveau d'arrivée]
+const et = n => n.t || fmt(n.e);   // énergie écrite (zéros gardés : −3,40)
+const TRANS = [[2, 1], [3, 1], [1, 0], [3, 2], [0, 1], [1, 2]];
+const lien = '<div class="ph-lien-app"><p>Pour revoir les niveaux d\'énergie et les photons (STI2D).</p><a class="btn-small" href="../../energie-lumiere/modules/module_3b_cours.html" target="_blank" rel="noopener">Énergie transportée par la lumière : photons et niveaux d\'énergie ↗</a></div>';
+function etape1(c_) {
+  const carte = c_.carte('1. Niveaux d\'énergie, absorption et émission');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>L'énergie d'un atome est <b>quantifiée</b> : elle ne peut prendre que certaines valeurs, les <b>niveaux d'énergie</b>, propres à chaque élément. Le niveau le plus bas est le <b>niveau fondamental</b> ; les autres sont les <b>niveaux excités</b>. Les énergies sont souvent données en eV (1 eV = 1,60 × 10<sup>−19</sup> J).</p>
+      <div class="cle"><p><b class="cle-titre">Absorption.</b> Un atome au niveau E<sub>1</sub> absorbe un photon et passe au niveau E<sub>2</sub> > E<sub>1</sub>, seulement si l'énergie du photon est exactement l'écart entre les deux niveaux.</p>
+        <p><b class="cle-titre">Émission.</b> Un atome excité au niveau E<sub>2</sub> se désexcite vers un niveau E<sub>1</sub> < E<sub>2</sub> en émettant un photon.</p>
+        <p class="crs-formule">hν = ${fr('hc', 'λ')} = E<sub>2</sub> − E<sub>1</sub></p></div>
+      ${lien}
+    </div>
+    ${exemple(`<p>Un atome de sodium passe du niveau E<sub>2</sub> = −3,03 eV au niveau fondamental E<sub>1</sub> = −5,14 eV.</p>
+      ${PHO.figNiveaux({ niveaux: NA, de: 1, vers: 0, sorte: 'emission', lambda: 589, titre: 'Niveaux d\'énergie du sodium : désexcitation de E2 vers E1 avec émission d\'un photon' })}
+      ${demo(['> l\'atome descend vers un niveau plus bas : il émet un photon.', 'ΔE = E<sub>2</sub> − E<sub>1</sub>', '= −3,03 − (−5,14)', '= 2,11 eV',
+        '> en joules :', 'ΔE = 2,11 × 1,60 × 10<sup>−19</sup> ≈ 3,38 × 10<sup>−19</sup> J', `λ = ${fr('hc', 'ΔE')}`, `= ${fr('6,63 × 10<sup>−34</sup> × 3,00 × 10<sup>8</sup>', '3,38 × 10<sup>−19</sup>')}`, `≈ ${c('5,89 × 10<sup>−7</sup> m = 589 nm')}`,
+        '> lumière jaune-orangé : celle des lampes à vapeur de sodium.'])}`)}`);
+  const t = hasard(TRANS), a = HY[t[0]], b = HY[t[1]], em = b.e < a.e, d = Math.abs(b.e - a.e), l = H * C / (d * EV) * 1e9;
+  const dom = { UV: 'uv', visible: 'vis', IR: 'ir' }[domaine(l)];
+  c_.aToi(carte, [
+    { titre: 'Transition de l\'atome d\'hydrogène', enonce: `<p>Niveaux d'énergie de l'atome d'hydrogène. L'atome passe du niveau ${a.nom} = ${et(a)} eV au niveau ${b.nom} = ${et(b)} eV.</p>
+        ${PHO.figNiveaux({ niveaux: HY, titre: 'Niveaux d\'énergie de l\'atome d\'hydrogène' })}`, parties: [
+      versCours({ type: 'choix', q: 'L\'atome absorbe-t-il ou émet-il un photon ?', melanger: false, options: [o('abs', 'il absorbe un photon'), o('em', 'il émet un photon')], bonne: em ? 'em' : 'abs',
+        indice: 'Monter vers un niveau plus haut demande de l\'énergie (absorption) ; descendre en libère (émission).',
+        solution: `<p>${em ? `${b.nom} < ${a.nom} : l'atome descend, il émet un photon.` : `${b.nom} > ${a.nom} : l'atome monte, il absorbe un photon.`}</p>` }),
+      versCours({ type: 'nombre', q: 'Calcule l\'énergie ΔE du photon, en eV.', label: 'ΔE =', valeur: d, unite: 'eV', tol: .015, signe: false, affiche: fmt(d),
+        diag: v => (proche(v, Math.abs(a.e + b.e), .02) ? 'Fais la différence des deux énergies, pas leur somme.' : 'ΔE = E<sub>haut</sub> − E<sub>bas</sub> (une énergie de photon est positive).'),
+        solution: demo([`ΔE = ${em ? `${a.nom} − ${b.nom}` : `${b.nom} − ${a.nom}`}`, `= ${et(em ? a : b)} − (${et(em ? b : a)})`, `= ${fmt(d)} eV`]) }),
+      versCours({ type: 'nombre', q: 'Calcule la longueur d\'onde λ du photon, en nanomètres.', label: 'λ =', valeur: l, unite: 'nm', calc: true, rel: .015, signe: false, affiche: fmt(Math.round(l)),
+        diag: v => (proche(v, l * 1.6e-19, .05) ? 'Convertis d\'abord ΔE en joules.' : proche(v, l / 1e9, .05) ? 'Tu as la valeur en mètres : 1 m = 10<sup>9</sup> nm.' : `λ = ${fr('hc', 'ΔE')}, avec ΔE en joules.`),
+        solution: demo([`ΔE = ${fmt(d)} × 1,60 × 10<sup>−19</sup> ≈ ${sci(d * EV, 3)} J`, `λ = ${fr('hc', 'ΔE')}`, `= ${fr('6,63 × 10<sup>−34</sup> × 3,00 × 10<sup>8</sup>', sci(d * EV, 3))}`, `≈ ${sci(l * 1e-9, 3)} m ≈ ${fmt(Math.round(l))} nm`]) }),
+      versCours({ type: 'choix', q: 'À quel domaine appartient ce rayonnement ?', melanger: false, options: [o('uv', 'ultraviolet (λ < 400 nm)'), o('vis', 'visible (400 à 800 nm)'), o('ir', 'infrarouge (λ > 800 nm)')], bonne: dom,
+        indice: 'Compare λ aux limites du visible : 400 nm et 800 nm.', solution: `<p>λ ≈ ${fmt(Math.round(l))} nm : ${nomDomaine(l)}.</p>` }),
+    ] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Spectroscopies, DEL et laser ---------- */
+const DEL = [{ nom: 'rouge', l: 630 }, { nom: 'orange', l: 610 }, { nom: 'jaune', l: 590 }, { nom: 'verte', l: 525 }, { nom: 'bleue', l: 465 }];
+const laser = BULLE.info('<b>Le laser.</b> Un photon d\'énergie E<sub>2</sub> − E<sub>1</sub> peut être <b>absorbé</b> (l\'atome monte de E<sub>1</sub> à E<sub>2</sub>). Un atome excité se désexcite seul en émettant un photon dans une direction quelconque : <b>émission spontanée</b>. Un photon d\'énergie E<sub>2</sub> − E<sub>1</sub> qui rencontre un atome excité peut provoquer sa désexcitation : l\'atome émet un second photon identique (même fréquence, même direction) : <b>émission stimulée</b>. Le <b>pompage optique</b> (ou électrique) maintient la plupart des atomes dans l\'état excité : les émissions stimulées l\'emportent et la lumière est amplifiée entre deux miroirs. D\'où une lumière monochromatique, directive et intense.', 'Principe du laser');
+function etape2(c_) {
+  const carte = c_.carte('2. Spectroscopies, DEL et laser');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Spectroscopie UV-visible.</b> Une molécule absorbe les photons UV ou visibles dont l'énergie permet de faire passer ses électrons d'un niveau d'énergie à un niveau plus élevé. Le spectre d'absorption (absorbance en fonction de λ) sert à identifier une espèce ou à doser une solution.</p>
+        <p><b class="cle-titre">Spectroscopie infrarouge.</b> Les photons IR, moins énergétiques, font vibrer les liaisons des molécules ; chaque type de liaison (O−H, C=O…) absorbe dans une bande qui lui est propre.</p></div>
+      <div class="cle"><p><b class="cle-titre">Diode électroluminescente (DEL).</b> Le courant fait passer des électrons dans un niveau d'énergie élevé ; en redescendant, chacun perd l'énergie ΔE propre au matériau et émet un photon : hν = ΔE. Le matériau fixe la couleur de la DEL.</p>
+        <p><b class="cle-titre">Laser.</b> L'émission stimulée produit des photons identiques : lumière monochromatique, directive et intense. ${laser}</p></div>
+    </div>
+    ${exemple(`<p>Une DEL verte émet à λ = 525 nm.</p>
+      ${demo([`ΔE = ${fr('hc', 'λ')}`, `= ${fr('6,63 × 10<sup>−34</sup> × 3,00 × 10<sup>8</sup>', '525 × 10<sup>−9</sup>')}`, '≈ 3,79 × 10<sup>−19</sup> J', `= ${fr('3,79 × 10<sup>−19</sup>', '1,60 × 10<sup>−19</sup>')} eV`, `≈ ${c('2,37 eV')}`])}`)}`);
+  const del = hasard(DEL), e = H * C / (del.l * 1e-9) / EV;
+  c_.aToi(carte, [
+    { titre: 'Quelle spectroscopie ?', parties: [
+      versCours({ type: 'choix', q: 'Pour repérer une liaison O−H dans une molécule, on utilise la spectroscopie :', melanger: false, options: [o('ir', 'infrarouge'), o('uv', 'UV-visible')], bonne: 'ir',
+        indice: 'Les liaisons vibrent sous l\'effet des photons peu énergétiques.', solution: '<p>Les photons IR font vibrer les liaisons : la spectroscopie IR identifie les liaisons (O−H, C=O…).</p>' }),
+      versCours({ type: 'choix', q: 'Pourquoi un photon IR ne fait-il pas changer de niveau les électrons d\'une molécule, contrairement à un photon UV ?', options: [o('e', 'son énergie hν est trop faible'), o('v', 'il va moins vite'), o('m', 'il a une masse plus grande')], bonne: 'e', colonne: true,
+        indice: 'Compare les énergies : E = hc / λ, et λ<sub>IR</sub> > λ<sub>UV</sub>.', solution: '<p>λ<sub>IR</sub> > λ<sub>UV</sub>, donc E = hc / λ est plus faible : trop peu d\'énergie pour l\'écart entre niveaux électroniques. Tous les photons vont à c et ont une masse nulle.</p>' }),
+    ] },
+    { titre: 'Énergie libérée dans une DEL', enonce: `<p>Une DEL ${del.nom} émet une lumière de longueur d'onde λ = ${del.l} nm.</p>`, parties: [
+      versCours({ type: 'nombre', q: 'Calcule l\'énergie ΔE perdue par un électron qui émet un photon, en eV.', label: 'ΔE =', valeur: e, unite: 'eV', calc: true, rel: .015, signe: false, affiche: fmt(+e.toFixed(2)),
+        diag: v => (proche(v, e * EV, .05) ? 'Tu as la valeur en joules : divise par 1,60 × 10<sup>−19</sup>.' : proche(v, e * 1e9, .05) ? 'λ doit être en mètres : 1 nm = 10<sup>−9</sup> m.' : `ΔE = ${fr('hc', 'λ')}, puis conversion en eV.`),
+        solution: demo([`ΔE = ${fr('hc', 'λ')}`, `= ${fr('6,63 × 10<sup>−34</sup> × 3,00 × 10<sup>8</sup>', `${del.l} × 10<sup>−9</sup>`)}`, `≈ ${sci(e * EV, 3)} J`, `≈ ${fmt(+e.toFixed(2))} eV`]) }),
+    ] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>L'énergie d'un atome est quantifiée : niveau fondamental (le plus bas) et niveaux excités.</p></div>
+    <div class="cle"><p>Absorption (l'atome monte) ou émission (il descend) d'un photon : hν = ${fr('hc', 'λ')} = E<sub>haut</sub> − E<sub>bas</sub>.</p></div>
+    <div class="cle"><p>Spectroscopie UV-visible : changements de niveaux des électrons ; spectroscopie IR : vibrations des liaisons.</p></div>
+    <div class="cle"><p>DEL : chaque électron qui perd ΔE émet un photon hν = ΔE. Laser : émission stimulée, lumière monochromatique, directive, intense.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2b_cours.html">Cours : capteurs et cellule photovoltaïque →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#niveaux">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+PHO.menu('module_2a_cours');
+</script>
+</body>
+</html>

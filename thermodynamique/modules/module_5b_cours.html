@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 5 : solution, courbes et temps caractéristique — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="th.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="th.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 5 · COURS 2 / 3</span>
+    <h2 class="er-titre">Solution, courbes et temps caractéristique τ</h2>
+    <p class="er-contexte">L'équation différentielle de la loi de Newton a la même forme que celle du circuit RC : sa solution est une exponentielle qui tend vers la température du thermostat.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 5b : solution de dT/dt + T/τ = Tth/τ.
+   1. y′ + ay = b → y = A e^(−at) + b/a ; T = (T0 − Tth) e^(−t/τ) + Tth ; calcul de T(t)
+   2. Courbes de refroidissement et de réchauffement, asymptote Tth ; τ par la tangente à l'origine
+      et par la méthode des 63 % (graphiques SVG, comme circuit-rc)
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, cs, fr, proche, CALC, Tth, T0, dd, ex, newton } = TH;
+const c = h => `<span class="c">${h}</span>`;
+const E_T = ex('−t/τ');
+
+/* ---------- 1. Solution ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. La solution T(t)');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Rappel de maths : les solutions de y′ + a y = b (a ≠ 0) sont y = A e<sup>−at</sup> + ${fr('b', 'a')}. Ici, ${dd('T')} + ${fr('T', 'τ')} = ${fr(Tth, 'τ')} : a = ${fr('1', 'τ')} et ${fr('b', 'a')} = ${Tth}.</p>
+      ${demo([`T = A ${E_T} + ${Tth}`, `> à t = 0, T = ${T0} et e<sup>0</sup> = 1 :`, `${T0} = A + ${Tth} &nbsp; ⟺ &nbsp; A = ${T0} − ${Tth}`])}
+      <div class="cle"><p class="crs-formule">T = (${T0} − ${Tth}) ${E_T} + ${Tth}</p>
+        <p>Valable aussi en °C (seuls les écarts de température comptent).</p></div>
+    </div>
+    ${exemple(`<p>Café à 55 °C dans une pièce à 20 °C, τ = 3,0 min. Température au bout de 2,0 min :</p>${demo([`T = (55 − 20) e<sup class="th-exp">−2,0/3,0</sup> + 20`, `≈ ${c('38 °C')}`])}`)}`);
+  const [a, b, tau, t] = hasard([[80, 20, 5.0, 3.0], [90, 22, 8.0, 10], [4, 20, 6.0, 4.0], [70, 18, 12, 6.0]]);
+  const T = newton(a, b, tau, t);
+  c_.aToi(carte, [
+    { titre: 'Calcule T(t)', enonce: `<p>${a < b ? 'Une boisson sortie du réfrigérateur' : 'Une boisson chaude'} : ${T0} = ${fmt(a)} °C, ${Tth} = ${fmt(b)} °C, τ = ${fmt(tau)} min.</p>`, parties: [
+      { type: 'nombre', q: `Calcule sa température à t = ${fmt(t)} min.`, label: 'T =', valeur: T, tol: .3, unite: '°C' + CALC, dec: 1,
+        diag: v => (proche(v, (a - b) * Math.exp(-t / tau), .02) ? `N'oublie pas d'ajouter ${Tth}.` : proche(v, a * Math.exp(-t / tau) + b, .02) ? `Le facteur devant l'exponentielle est ${T0} − ${Tth}.` : `T = (${T0} − ${Tth}) ${E_T} + ${Tth}.`),
+        solution: demo([`T = (${fmt(a)} − ${TH.par(b)}) e<sup class="th-exp">−${fmt(t)}/${fmt(tau)}</sup> ${TH.plus(b)}`, `≈ ${fmt(T, 1)} °C`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Courbes et τ ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Courbes et lecture de τ');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>T tend vers ${Tth} : la droite T = ${Tth} est une <b>asymptote</b>. Refroidissement si ${T0} > ${Tth}, réchauffement si ${T0} < ${Tth}.</p>
+      <div class="cle"><p><b>Lire τ :</b> la tangente à l'origine coupe l'asymptote T = ${Tth} à la date t = τ.</p>
+        <p>À t = τ, la température a parcouru <b>63 %</b> de l'écart entre ${T0} et ${Tth} : T(τ) = ${T0} + 0,63 (${Tth} − ${T0}). Au bout de 5τ, l'évolution est pratiquement terminée.</p></div>
+    </div>
+    ${TH.courbeNewton({ tangente: true, pourcent: true })}${TH.courbeNewton({ rechauffe: true, pourcent: true })}`);
+  const [a, b, tau, pasT] = hasard([[80, 20, 4, 2], [90, 20, 6, 3], [60, 15, 10, 5]]);
+  const [a2, b2, tau2, pas2] = hasard([[80, 20, 6, 3], [100, 25, 8, 4], [70, 10, 3, 2]]);
+  const v63 = a2 + .63 * (b2 - a2);
+  c_.aToi(carte, [
+    { titre: 'Tangente à l\'origine', enonce: TH.courbeT({ T0: a, Tth: b, tau, tMax: pasT * 10, pasT, pasY: 10, yMin: 0, yMax: 100, tangente: true, sous: [2, 2] }),
+      parties: [{ type: 'nombre', q: 'Lis le temps caractéristique τ, en minutes.', label: 'τ =', valeur: tau, rel: .08, unite: 'min', signe: false,
+        diag: () => `Lis la date où la tangente coupe l'asymptote T = ${fmt(b)} °C (tirets).`, solution: `<p>La tangente coupe l'asymptote en t = τ = ${fmt(tau)} min.</p>` }] },
+    { titre: 'Méthode des 63 %', enonce: TH.courbeT({ T0: a2, Tth: b2, tau: tau2, tMax: pas2 * 10, pasT: pas2, pasY: 10, yMin: 0, yMax: 110, sous: [2, 2] }),
+      parties: [
+        { type: 'nombre', q: `Calcule T(τ) = ${T0} + 0,63 (${Tth} − ${T0}).`, label: 'T(τ) =', valeur: v63, tol: .6, unite: '°C', dec: 0,
+          diag: v => (proche(v, a2 + .37 * (b2 - a2), .02) ? 'C\'est 63 % de l\'écart parcouru, pas 37 %.' : `T(τ) = ${fmt(a2)} + 0,63 × (${fmt(b2)} − ${fmt(a2)}).`),
+          solution: demo([`T(τ) = ${fmt(a2)} + 0,63 × (${fmt(b2)} − ${fmt(a2)})`, `≈ ${fmt(v63, 0)} °C`]) },
+        { type: 'nombre', q: 'Lis τ sur la courbe, en minutes.', label: 'τ =', valeur: tau2, rel: .1, unite: 'min', signe: false,
+          diag: () => `Lis la date où la courbe passe à ${fmt(v63, 0)} °C.`, solution: `<p>La courbe passe à ${fmt(v63, 0)} °C en t ≈ ${fmt(tau2)} min.</p>` }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">T = (${T0} − ${Tth}) ${E_T} + ${Tth}</p><p>Asymptote T = ${Tth} ; valable en K ou en °C.</p></div>
+    <div class="cle"><p>τ : date où la tangente à l'origine coupe l'asymptote ; à t = τ, 63 % de l'écart est parcouru ; au bout de 5τ, c'est terminé.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_5c_cours.html">Cours suivant : durée pour atteindre une température →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_5.html#solution">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+TH.menu('module_5b_cours');
+</script>
+</body>
+</html>

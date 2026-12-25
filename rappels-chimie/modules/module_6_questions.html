@@ -28,7 +28,8 @@
    10 questions : équilibrer (outil de « Équilibrer une réaction », ER),
    tableau complet guidé, réactif limitant, état final (outils de
    « Avancement d'une réaction », AV, quantités tirées par sa banque),
-   masse ou volume de produit, proportions stœchiométriques.
+   masse ou volume de produit, proportions stœchiométriques,
+   transformation totale ou non (x_f et x_max).
    ============================================================ */
 const { f, fr, demo, CALC, NB, fmt, cs, hasard, melanger } = RC;
 const pres = (a, b, t) => Math.abs(a - b) <= (t || .02) * Math.abs(b);
@@ -39,14 +40,21 @@ const A_EQUILIBRER = [
   { r: ['C', 'CO2'], p: ['CO'], c: [1, 1, 2] }, { r: ['CuO', 'C'], p: ['Cu', 'CO2'], c: [2, 1, 2, 1] }, { r: ['H2O2'], p: ['O2', 'H2O'], c: [2, 1, 2] },
   { r: ['Fe', 'O2'], p: ['Fe3O4'], c: [3, 2, 1] }, { r: ['C3H8', 'O2'], p: ['CO2', 'H2O'], c: [1, 5, 3, 4] }, { r: ['CH4', 'O2'], p: ['CO2', 'H2O'], c: [1, 2, 1, 2] },
   { r: ['N2', 'H2'], p: ['NH3'], c: [1, 3, 2] }, { r: ['Al', 'O2'], p: ['Al2O3'], c: [4, 3, 2] }, { r: ['C2H6O', 'O2'], p: ['CO2', 'H2O'], c: [1, 3, 2, 3] }];
+// tirage sans remise dans une série : jamais deux fois la même réaction pour le même type de question
+const paquets = {};
+const piocher = (cle, liste) => { if (!paquets[cle] || !paquets[cle].length) paquets[cle] = melanger(liste); return paquets[cle].pop(); };
 function equilibrer() {
-  const R = hasard(A_EQUILIBRER);
+  const R = piocher('equilibrer', A_EQUILIBRER);
   return { theme: 'Équilibrer une réaction', consigne: 'Règle les nombres stœchiométriques (flèches), puis valide.',
     parties: [ER.partieEquilibrer({ r: R.r, p: R.p, solution: R.c, direct: false, comptes: true, dessins: false })], bilan: '' };
 }
 // réaction et quantités initiales tirées par la banque de « Avancement d'une réaction »
-const reaction = () => BANQUE.quantites(hasard(BANQUE.REACTIONS.simples.concat(BANQUE.REACTIONS.quatre)), BANQUE.NIVEAUX.dixieme);
-const enonceR = q => `<p class="av-equation">${AV.equationHTML(q)}</p><p>Quantités initiales : ${q.r.map((s, k) => `${fmt(q.n0[k])} mol de ${f(s)}`).join(' et ')} ; pas de produit au départ.</p>`;
+// (acide chlorhydrique sur le fer et le zinc : écrits avec les ions H⁺, comme dans l'exercice 4, à la place de « 2 HCl »)
+const avecIons = R => (R.r.includes('HCl') ? BANQUE.REACTIONS.ions1.find(x => x.r[0] === R.r[0] && x.r[1] === 'H+') : R);
+const REACTIONS = BANQUE.REACTIONS.simples.concat(BANQUE.REACTIONS.quatre).map(avecIons);
+const fR = MOL.formuleHTML;            // formules écrites comme dans la banque : 'Fe2+', 'H+'
+const reaction = () => BANQUE.quantites(piocher('reactions', REACTIONS), BANQUE.NIVEAUX.dixieme);
+const enonceR = q => `<p class="av-equation">${AV.equationHTML(q)}</p><p>Quantités initiales : ${q.r.map((s, k) => `${fmt(q.n0[k], 1)} mol de ${fR(s)}`).join(' et ')} ; pas de produit au départ.</p>`;
 
 function tableau() {
   const q = reaction();
@@ -56,33 +64,35 @@ function tableau() {
 function limitant() {
   const q = reaction();
   return { theme: 'Réactif limitant', enonce: enonceR(q),
-    parties: [AV.partieRapports(q, 'decimal', s => `Si ${f(s)} est limitant, x<sub>max</sub> =`, 'Pour chaque réactif, calcule x<sub>max</sub> dans l\'hypothèse où il est limitant.'), AV.partieLimitant(q, 'decimal')] };
+    parties: [AV.partieRapports(q, 'decimal', s => `Si ${fR(s)} est limitant, x<sub>max</sub> =`, 'Pour chaque réactif, calcule x<sub>max</sub> dans l\'hypothèse où il est limitant.'), AV.partieLimitant(q, 'decimal')] };
 }
 function final() {
   const q = reaction(), K = AV.calculer(q);
-  return { theme: 'État final', enonce: enonceR(q) + `<p>Le réactif limitant est ${f(q.r[K.L])} et x<sub>max</sub> = ${fmt(K.xmax)} mol.</p>`,
+  return { theme: 'État final', enonce: enonceR(q) + `<p>Le réactif limitant est ${fR(q.r[K.L])} et x<sub>max</sub> = ${fmt(K.xmax, 1)} mol.</p>`,
     parties: [AV.partieFinal(q, 'decimal', 'Calcule les quantités de matière à l\'état final.')] };
 }
 // masse ou volume de produit (V = n × Vm)
 function produit() {
-  const cas = hasard([
+  const cas = piocher('produit', [
     { r: ['Mg', 'H^+'], c: [1, 2], p: 'H2', cp: 1, nom: 'dihydrogène', eq: 'Mg(s) + 2 H<sup>+</sup>(aq) → Mg<sup>2+</sup>(aq) + H<sub>2</sub>(g)', gaz: true },
     { r: ['CH4', 'O2'], c: [1, 2], p: 'CO2', cp: 1, nom: 'dioxyde de carbone', eq: 'CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O', gaz: true },
+    { r: ['C3H8', 'O2'], c: [1, 5], p: 'CO2', cp: 3, nom: 'dioxyde de carbone', eq: 'C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> → 3 CO<sub>2</sub> + 4 H<sub>2</sub>O', gaz: true },
     { r: ['H2O2'], c: [2], p: 'O2', cp: 1, nom: 'dioxygène', eq: '2 H<sub>2</sub>O<sub>2</sub> → O<sub>2</sub> + 2 H<sub>2</sub>O', gaz: true },
     { r: ['CuO', 'C'], c: [2, 1], p: 'Cu', cp: 2, nom: 'cuivre', eq: '2 CuO(s) + C(s) → 2 Cu(s) + CO<sub>2</sub>(g)', gaz: false },
     { r: ['Fe', 'O2'], c: [3, 2], p: 'Fe3O4', cp: 1, nom: 'oxyde de fer', eq: '3 Fe + 2 O<sub>2</sub> → Fe<sub>3</sub>O<sub>4</sub>', gaz: false }]);
   const xmax = hasard([0.010, 0.020, 0.025, 0.050, 0.10, 0.15]), n = cas.cp * xmax, Vm = 24;
-  if (cas.gaz) return { theme: 'Volume de gaz produit', enonce: `<p class="av-equation">${cas.eq}</p><p>À l'état final, x<sub>max</sub> = ${fmt(xmax)} mol. V<sub>m</sub> = 24 L/mol.</p>`,
+  if (cas.gaz) return { theme: 'Volume de gaz produit', enonce: `<p class="av-equation">${cas.eq}</p><p>À l'état final, x<sub>max</sub> = ${cs(xmax, 2)} mol. V<sub>m</sub> = 24 L/mol.</p>`,
     parties: [
-      { type: 'nombre', q: `Quantité de ${cas.nom} formé :`, label: `n<sub>${f(cas.p)}</sub> =`, valeur: n, unite: 'mol', rel: .01, solution: `<p>n<sub>${f(cas.p)}</sub> = ${cas.cp > 1 ? cas.cp + ' × ' : ''}x<sub>max</sub> = ${fmt(n)} mol.</p>` },
-      { type: 'nombre', q: `Volume de ${cas.nom} formé :`, label: `V<sub>${f(cas.p)}</sub> =`, valeur: n * Vm, unite: `L ${CALC}`, rel: .01,
-        diag: v => diag(v, [[n / Vm, 'V = n × V<sub>m</sub> : on multiplie.'], [n * Vm * 1000, 'V<sub>m</sub> est en L/mol : le volume est en L.']]),
-        solution: demo([`V<sub>${f(cas.p)}</sub> = n<sub>${f(cas.p)}</sub> × V<sub>m</sub> = ${fmt(n)} × 24 = <span class="c">${cs(n * Vm, 2)} L</span>`]) }] };
+      { type: 'nombre', q: `Quantité de ${cas.nom} formé :`, label: `n<sub>${f(cas.p)}</sub> =`, valeur: n, cs: 2, unite: 'mol', rel: .01,
+        diag: v => (cas.cp > 1 ? diag(v, [[xmax, `D'après l'équation, n<sub>${f(cas.p)}</sub> = ${cas.cp} × x<sub>max</sub> : le nombre stœchiométrique compte.`], [xmax / cas.cp, `On multiplie x<sub>max</sub> par le nombre stœchiométrique ${cas.cp}.`]]) : null), solution: `<p>n<sub>${f(cas.p)}</sub> = ${cas.cp > 1 ? cas.cp + ' × ' : ''}x<sub>max</sub> = ${cs(n, 2)} mol.</p>` },
+      { type: 'nombre', q: `Volume de ${cas.nom} formé :`, label: `V<sub>${f(cas.p)}</sub> =`, valeur: n * Vm, cs: 2, unite: `L ${CALC}`, rel: .01,
+        diag: v => diag(v, [[n / Vm, 'V = n × V<sub>m</sub> : on multiplie.'], [n * Vm * 1000, 'V<sub>m</sub> est en L/mol : le volume est en L.']]),
+        solution: demo([`V<sub>${f(cas.p)}</sub> = n<sub>${f(cas.p)}</sub> × V<sub>m</sub> = ${cs(n, 2)} × 24 ${RC.egal(n * Vm, 2)} <span class="c">${cs(n * Vm, 2)} L</span>`]) }] };
   const M = +RC.M(cas.p).toPrecision(4);
-  return { theme: 'Masse de produit', enonce: `<p class="av-equation">${cas.eq}</p><p>À l'état final, x<sub>max</sub> = ${fmt(xmax)} mol. M<sub>${f(cas.p)}</sub> = ${fmt(M)} g/mol.</p>`,
-    parties: [{ type: 'nombre', q: `Masse de ${cas.nom} formé :`, label: `m<sub>${f(cas.p)}</sub> =`, valeur: n * M, unite: `g ${CALC}`, rel: .015,
-      diag: v => diag(v, [[xmax * M, `n<sub>${f(cas.p)}</sub> = ${cas.cp} × x<sub>max</sub> : le nombre stœchiométrique compte.`], [n / M, 'm = n × M : on multiplie.']]),
-      solution: demo([`n<sub>${f(cas.p)}</sub> = ${cas.cp > 1 ? cas.cp + ' × ' : ''}x<sub>max</sub> = ${fmt(n)} mol`, `m<sub>${f(cas.p)}</sub> = n × M = ${fmt(n)} × ${fmt(M)} ≈ <span class="c">${cs(n * M, 3)} g</span>`]) }] };
+  return { theme: 'Masse de produit', enonce: `<p class="av-equation">${cas.eq}</p><p>À l'état final, x<sub>max</sub> = ${cs(xmax, 2)} mol. M<sub>${f(cas.p)}</sub> = ${fmt(M, 1)} g/mol.</p>`,
+    parties: [{ type: 'nombre', q: `Masse ${/^[aeiouyéèh]/i.test(cas.nom) ? 'd\'' : 'de '}${cas.nom} formé :`, label: `m<sub>${f(cas.p)}</sub> =`, valeur: n * M, cs: 3, unite: `g ${CALC}`, rel: .015,
+      diag: v => diag(v, [[xmax * M, `n<sub>${f(cas.p)}</sub> = ${cas.cp} × x<sub>max</sub> : le nombre stœchiométrique compte.`], [n / M, 'm = n × M : on multiplie.']]),
+      solution: demo([`n<sub>${f(cas.p)}</sub> = ${cas.cp > 1 ? cas.cp + ' × ' : ''}x<sub>max</sub> = ${cs(n, 2)} mol`, `m<sub>${f(cas.p)}</sub> = n × M = ${cs(n, 2)} × ${fmt(M, 1)} ≈ <span class="c">${cs(n * M, 3)} g</span>`, RC.deuxCS(n * M, 'g')]) }] };
 }
 // proportions stœchiométriques
 function stoechio() {
@@ -91,22 +101,37 @@ function stoechio() {
     ['C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> → 3 CO<sub>2</sub> + 4 H<sub>2</sub>O', 'C<sub>3</sub>H<sub>8</sub>', 1, 'O<sub>2</sub>', 5]]);
   const [eq, A, a, B, b] = cas, nA = hasard([0.30, 0.60, 0.90, 1.2, 0.15]), nB = nA * b / a;
   return { theme: 'Mélange stœchiométrique', enonce: `<p class="av-equation">${eq}</p>`,
-    parties: [{ type: 'nombre', q: `Quelle quantité de ${B} faut-il pour ${fmt(nA)} mol de ${A}, dans les proportions stœchiométriques ?`, label: `n(${B}) =`, valeur: nB, unite: 'mol', rel: .01,
-      diag: v => diag(v, [[nA * a / b, `Rapport inversé : ${fr(`n(${B})`, b)} = ${fr(`n(${A})`, a)}.`], [nA, 'Les nombres stœchiométriques comptent.']]),
-      solution: demo([`${fr(`n(${B})`, b)} = ${fr(`n(${A})`, a)}`, `⟺ n(${B}) = ${fr(`${b} × ${fmt(nA)}`, a)} = <span class="c">${fmt(+nB.toPrecision(3))} mol</span>`]) }] };
+    parties: [{ type: 'nombre', q: `Quelle quantité de ${B} faut-il pour ${cs(nA, 2)} mol de ${A}, dans les proportions stœchiométriques ?`, label: `n(${B}) =`, valeur: nB, cs: 2, unite: 'mol', rel: .01,
+      diag: v => diag(v, [[nA * a / b, `Rapport inversé : ${fr(`n(${B})`, b)} = ${fr(`n(${A})`, a)}.`], [nA, 'Les nombres stœchiométriques comptent.']]),
+      solution: demo([`${fr(`n(${B})`, b)} = ${fr(`n(${A})`, a)}`, `⟺ n(${B}) = ${fr(`${b} × ${cs(nA, 2)}`, a)} = <span class="c">${cs(nB, 2)} mol</span>`]) }] };
+}
+// vocabulaire : transformation totale ou non totale, avancement final et avancement maximal
+function vocabulaire() {
+  const xmax = hasard([0.050, 0.10, 0.20]), totale = hasard([true, false]), xf = totale ? xmax : xmax * hasard([.2, .5]);
+  return { theme: 'Transformation totale ou non totale', enonce: '',
+    parties: [
+      { type: 'choix', q: 'Que veut dire « la transformation est totale » ?', colonne: true, bonne: 'ok',
+        options: [{ id: 'ok', label: 'Le réactif limitant est entièrement consommé.' }, { id: 'tous', label: 'Tous les réactifs sont toujours entièrement consommés.' }, { id: 'coex', label: 'À l\'état final, il reste un peu de tous les réactifs.' }],
+        indices: { tous: 'Un réactif en excès n\'est pas entièrement consommé : seul le réactif limitant l\'est à coup sûr.', coex: 'C\'est le cas d\'une transformation <b>non totale</b> : x<sub>f</sub> < x<sub>max</sub>.' },
+        solution: '<p>Le réactif limitant est entièrement consommé : x<sub>f</sub> = x<sub>max</sub>.</p>' },
+      { type: 'choix', q: `Pour une transformation, le tableau d'avancement donne x<sub>max</sub> = ${cs(xmax, 2)} mol. À l'état final, on mesure x<sub>f</sub> = ${cs(xf, 2)} mol. Cette transformation est…`, colonne: false, melanger: false, bonne: totale ? 't' : 'n',
+        options: [{ id: 't', label: 'totale' }, { id: 'n', label: 'non totale' }],
+        indices: { t: 'x<sub>f</sub> est plus petit que x<sub>max</sub> : il reste du réactif limitant.', n: 'x<sub>f</sub> et x<sub>max</sub> sont égaux : il ne reste plus de réactif limitant.' },
+        solution: totale ? demo(['x<sub>f</sub> = x<sub>max</sub>']) + '<p>La transformation est totale : le réactif limitant est entièrement consommé.</p>'
+          : demo(['x<sub>f</sub> < x<sub>max</sub>']) + '<p>La transformation n\'est pas totale : il reste du réactif limitant.</p>' }] };
 }
 function xmaxSeul() {
   const q = reaction(), K = AV.calculer(q);
   return { theme: 'Avancement maximal', enonce: enonceR(q),
-    parties: [{ type: 'nombre', q: 'Quelle est la valeur de x<sub>max</sub> ?', label: 'x<sub>max</sub> =', valeur: K.xmax, unite: 'mol', rel: .01,
+    parties: [{ type: 'nombre', q: 'Quelle est la valeur de x<sub>max</sub> ?', label: 'x<sub>max</sub> =', valeur: K.xmax, unite: 'mol', rel: .01,
       diag: v => { const k = K.xm.findIndex(x => pres(v, x, .005)); return k >= 0 && k !== K.L ? AV.diagChoixLimitant(q, k, 'decimal') : null; },
       solution: AV.calculsRapports(q, 'decimal') + `<p>x<sub>max</sub> est la plus petite valeur : ${fmt(K.xmax)} mol.</p>` }] };
 }
 
 RC.serie({
   app: document.getElementById('app'), badge: 'MODULE 6 · QUESTIONS', titre: 'Tableau d\'avancement',
-  intro: '<p class="er-contexte">Dix questions : équilibrer, tableau d\'avancement, réactif limitant, état final, masse et volume de produit, proportions stœchiométriques.</p>',
-  questions: () => [equilibrer(), tableau(), limitant(), final(), produit(), stoechio(), equilibrer(), xmaxSeul(), produit(), hasard([stoechio, limitant, tableau])()],
+  intro: '<p class="er-contexte">Dix questions : équilibrer, tableau d\'avancement, réactif limitant, état final, masse et volume de produit, proportions stœchiométriques, transformation totale ou non.</p>',
+  questions: () => { Object.keys(paquets).forEach(c => delete paquets[c]); return [equilibrer(), tableau(), limitant(), final(), produit(), stoechio(), equilibrer(), xmaxSeul(), produit(), vocabulaire()]; },
   revoir: { href: 'module_6_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_7.html', label: 'Module 7 : exercices →' },
 });

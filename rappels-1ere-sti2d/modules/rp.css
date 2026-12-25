@@ -85,7 +85,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte .er-contexte { color: var(--ink); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 .ph-ex-carte:focus-visible, .ph-retour-liste:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -158,3 +158,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 /* groupe carboxyle complet pendant la sélection : un seul cercle autour du groupe */
 .rp-mol-outil .rp-at.choisi.dans-groupe { box-shadow: none; }
 .rp-cercle.provisoire { border-style: solid; }
+
+/* ---------- exercice repris en route : questions déjà faites, repliées ---------- */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }

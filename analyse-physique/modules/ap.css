@@ -91,12 +91,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
 .ph-exposant { margin-top: -16px; }
 .ph-exposant .ph-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
-.ph-exposant .ph-pm { width: 30px; height: 34px; font-size: .95rem; }
+.ph-exposant .ph-pm { width: 32px; height: 38px; font-size: .95rem; }
 @media (max-width: 400px) {
   .ph-champ-box.petit .ph-champ, .ph-sci .ph-champ-box.petit .ph-champ { width: 64px; }
   .ph-exposant .ph-champ { width: 48px; }
-  .ph-champ-box.petit .ph-pm { width: 28px; }
-  .ph-exposant .ph-pm { width: 26px; }
   .ph-x10 { font-size: 1.05rem; }
 }
 
@@ -141,7 +139,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte .er-contexte { color: var(--ink); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 /* ---------- Saisies propres à l'application ---------- */
 .ph-partie-fig:empty, .ph-atoi-fig:empty { display: none; }
@@ -393,7 +391,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ap-methode li::marker { font-weight: 800; color: var(--accent-ink); }
 .ap-video { margin: 8px 0; padding: 8px 12px; border-radius: 12px; background: var(--paper); font-size: .9rem; }
 .ap-video a { color: var(--accent-ink); font-weight: 700; }
-.som-tab td { white-space: normal; }
+.er-page .som-tab td, .er-page .som-tab th { white-space: normal; }
 .ap-tab-g td:first-child { text-align: left; }
 .ap-tab-g td { white-space: normal; text-align: left; }
 
@@ -441,6 +439,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .er-etape .ap-demo p, .ap-demo p { margin: 0; padding: 4px 0; }
 .ap-demo .ap-demo-suite { padding-left: 1.8em; }
 .ap-demo p:not(.ap-demo-com) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
+.ap-demo p.ap-demo-txt { white-space: normal; }   /* conclusion en toutes lettres */
 .ap-demo .ap-demo-com { color: var(--ink-2); font-size: .95rem; padding-top: 8px; }
 .ap-demo .c { color: var(--accent-ink); font-weight: 800; }
 .ap-demo .fr { font-size: .95em; }
@@ -540,3 +539,8 @@ sub, sup { font-size: .7em; line-height: 0; }
   .ap-etalon { padding: 4px 6px; font-size: .72rem; }
 }
 @media (max-width: 899px) { .ap-sim-bande > .ap-petit { display: none; } }
+
+/* ---------- exercice repris en route : questions déjà faites, repliées ---------- */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }

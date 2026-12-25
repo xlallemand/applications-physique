@@ -163,7 +163,7 @@
     // période T repérée sous le graphique
     s += `<line x1="${px(0)}" y1="${CY + RC + 58}" x2="${px(T)}" y2="${CY + RC + 58}" class="pa-c-T"/>
       <path d="M${px(0)},${CY + RC + 58} l8,-5 v10z M${px(T)},${CY + RC + 58} l-8,-5 v10z" class="pa-c-Tf"/>
-      <text x="${px(T / 2)}" y="${CY + RC + 50}" class="pa-c-Tt" text-anchor="middle">T = 20 ms ↔ un tour (2π rad)</text>`;
+      <text x="${px(T / 2)}" y="${CY + RC + 50}" class="pa-c-Tt" text-anchor="middle">T = 20 ms ↔ un tour (2π rad)</text>`;
     // courbe complète, en clair
     let d = '';
     for (let k = 0; k <= 200; k++) d += (k ? 'L' : 'M') + px(T * k / 200).toFixed(1) + ',' + py(Math.sin(2 * Math.PI * k / 200)).toFixed(1);
@@ -197,8 +197,8 @@
         <circle cx="${px(t).toFixed(1)}" cy="${my.toFixed(1)}" r="7" class="pa-c-point"/>`;
       const nom = NOMS[k];
       txt.innerHTML = nom
-        ? `t = ${FR[k]}${k ? ` = ${fmt(t)} ms` : ''} → angle parcouru : <b>${nom[0]} rad</b>${nom[1] ? ` (${nom[1]})` : ''}`
-        : `t = ${fmt(t, 1)} ms → angle parcouru : <b>${fmt(th, 2)} rad</b>`;
+        ? `t = ${FR[k]}${k ? ` = ${fmt(t)} ms` : ''} → angle parcouru : <b>${nom[0]} rad</b>${nom[1] ? ` (${nom[1]})` : ''}`
+        : `t = ${fmt(t, 1)} ms → angle parcouru : <b>${fmt(th, 2)} rad</b>`;
     }
     let anim = null;
     function arreter() { cancelAnimationFrame(anim); anim = null; bAnim.textContent = '▶'; }
@@ -249,30 +249,30 @@
   }
   // contenu du cours : nom et relation de chaque puissance
   const SCHEMA_COURS = {
-    A: '<p class="sc-t">Puissance apparente</p><p class="sc-f">S = U<sub>eff</sub> × I<sub>eff</sub></p>',
-    B: '<p class="sc-t">Puissance active</p><p class="sc-f">P = U<sub>eff</sub> × I<sub>eff</sub> × cos φ</p>',
-    K: '<p class="sc-k">Facteur de puissance : <span>k = cos φ = P / S</span></p>',
-    D: '<p class="sc-t">Puissance utile</p><p class="sc-f">P<sub>u</sub> = η × P</p>',
-    E: '<p class="sc-t">Puissance perdue</p><p class="sc-f">P<sub>perdue</sub> = P − P<sub>u</sub></p>',
+    A: '<p class="sc-t">Puissance apparente</p><p class="sc-f">S = U<sub>eff</sub> × I<sub>eff</sub></p>',
+    B: '<p class="sc-t">Puissance active</p><p class="sc-f">P = U<sub>eff</sub> × I<sub>eff</sub> × cos φ</p>',
+    K: '<p class="sc-k">Facteur de puissance : <span>k = cos φ = P / S</span></p>',
+    D: '<p class="sc-t">Puissance utile</p><p class="sc-f">P<sub>u</sub> = η × P</p>',
+    E: '<p class="sc-t">Puissance perdue</p><p class="sc-f">P<sub>perdue</sub> = P − P<sub>u</sub></p>',
   };
   const slot = nom => `<span class="sc-slot" data-slot="${nom}"><span class="sc-slot-ph">?</span></span>`;
   const ligne = (nom, s) => `<div class="sc-ligne"><span class="sc-nom">${nom}</span>${slot(s)}</div>`;
   // schéma dont les cases portent le nom des grandeurs (placer les données d'un énoncé)
   const SCHEMA_DONNEES = {
-    A: ligne('S =', 'S') + ligne('U<sub>eff</sub> =', 'U') + ligne('I<sub>eff</sub> =', 'I'),
-    B: ligne('P =', 'P'),
-    K: ligne('φ =', 'phi') + ligne('k = cos φ =', 'k'),
-    eta: ligne('η =', 'eta'),
-    D: ligne('P<sub>u</sub> =', 'Pu'),
-    E: ligne('P<sub>perdue</sub> =', 'Pp'),
+    A: ligne('S =', 'S') + ligne('U<sub>eff</sub> =', 'U') + ligne('I<sub>eff</sub> =', 'I'),
+    B: ligne('P =', 'P'),
+    K: ligne('φ =', 'phi') + ligne('k = cos φ =', 'k'),
+    eta: ligne('η =', 'eta'),
+    D: ligne('P<sub>u</sub> =', 'Pu'),
+    E: ligne('P<sub>perdue</sub> =', 'Pp'),
   };
   // schéma avec une case à chaque emplacement (placer les puissances)
   const SCHEMA_POSITIONS = { A: slot('A'), B: slot('B'), K: slot('K'), D: slot('D'), E: slot('E') };
   // étiquettes : les puissances et le facteur de puissance, à placer sur le schéma
   const ETIQ_NOMS = [
-    { id: 'S', label: 'Puissance apparente S', cible: 'A', indice: 'La puissance apparente S = U<sub>eff</sub> × I<sub>eff</sub> est du côté du réseau, avant le compteur.' },
+    { id: 'S', label: 'Puissance apparente S', cible: 'A', indice: 'La puissance apparente S = U<sub>eff</sub> × I<sub>eff</sub> est du côté du réseau, avant le compteur.' },
     { id: 'P', label: 'Puissance active P', cible: 'B', indice: 'La puissance active P est celle que reçoit l\'appareil : entre le compteur et l\'appareil.' },
-    { id: 'k', label: 'Facteur de puissance k', cible: 'K', indice: 'Le facteur de puissance k = P / S se place avec la puissance active, entre le compteur et l\'appareil.' },
+    { id: 'k', label: 'Facteur de puissance k', cible: 'K', indice: 'Le facteur de puissance k = P / S se place avec la puissance active, entre le compteur et l\'appareil.' },
     { id: 'Pu', label: 'Puissance utile P<sub>u</sub>', cible: 'D', indice: 'La puissance utile sort de l\'appareil : c\'est ce qu\'on attend de lui.' },
     { id: 'Pp', label: 'Puissance perdue P<sub>perdue</sub>', cible: 'E', indice: 'La puissance perdue sort aussi de l\'appareil, à côté de la puissance utile.' },
   ];
@@ -280,7 +280,7 @@
   const ETIQ_RELATIONS = [
     { id: 'S', label: 'U<sub>eff</sub> × I<sub>eff</sub>', cible: 'A', indice: 'U<sub>eff</sub> × I<sub>eff</sub> est la puissance apparente S, avant le compteur.' },
     { id: 'P', label: 'U<sub>eff</sub> × I<sub>eff</sub> × cos φ', cible: 'B', indice: 'U<sub>eff</sub> × I<sub>eff</sub> × cos φ est la puissance active P, entre le compteur et l\'appareil.' },
-    { id: 'k', label: 'P / S', cible: 'K', indice: 'P / S est le facteur de puissance k = cos φ.' },
+    { id: 'k', label: 'P / S', cible: 'K', indice: 'P / S est le facteur de puissance k = cos φ.' },
     { id: 'Pu', label: 'η × P', cible: 'D', indice: 'η × P est la puissance utile.' },
     { id: 'Pp', label: 'P − P<sub>u</sub>', cible: 'E', indice: 'P − P<sub>u</sub> est la puissance perdue.' },
   ];
@@ -290,8 +290,8 @@
     const L = (nom, k) => v[k] === undefined ? '' :
       `<div class="sc-ligne"><span class="sc-nom">${nom}</span><span class="sc-val${v[k] === '?' ? ' inconnue' : ''}">${v[k]}</span></div>`;
     return schema({
-      A: L('S =', 'S') + L('U<sub>eff</sub> =', 'U') + L('I<sub>eff</sub> =', 'I'), B: L('P =', 'P'),
-      K: L('φ =', 'phi') + L('k = cos φ =', 'k'), eta: L('η =', 'eta'), D: L('P<sub>u</sub> =', 'Pu'), E: L('P<sub>perdue</sub> =', 'Pp'),
+      A: L('S =', 'S') + L('U<sub>eff</sub> =', 'U') + L('I<sub>eff</sub> =', 'I'), B: L('P =', 'P'),
+      K: L('φ =', 'phi') + L('k = cos φ =', 'k'), eta: L('η =', 'eta'), D: L('P<sub>u</sub> =', 'Pu'), E: L('P<sub>perdue</sub> =', 'Pp'),
     });
   }
   // schéma dont un emplacement est remplacé par « ? » (reconnaître la puissance qui s'y trouve)
@@ -364,7 +364,7 @@
             <tr><td>${champ('T', 'T', 'Période T mesurée, en cm')}</td><td>2π</td></tr>
             <tr><td>${champ('dt', 'Δt', 'Décalage Δt mesuré, en cm')}</td><td class="pa-inconnue">φ</td></tr>
           </tbody></table></div>
-        <div class="ph-valeur pa-phi-ligne"><span class="ph-lab">φ = 2π × Δt / T =</span>
+        <div class="ph-valeur pa-phi-ligne"><span class="ph-lab">φ = 2π × Δt / T =</span>
           <input type="text" class="lg-input pa-phi-champ" data-x="phi" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Déphasage φ, en radians">
           <span class="ph-unite">rad</span></div>
       </div>
@@ -412,12 +412,12 @@
         const phiE = 2 * Math.PI * dt / T;
         okPhi = Math.abs(phi - phiE) <= .02 || Math.abs(phi - phiVrai) <= .02;
         if (!okPhi) {
-          if (Math.abs(phi - 360 * dt / T) < 1) err.push('φ : tu as calculé un angle en <b>degrés</b>. En radians, une période correspond à <b>2π</b> rad : φ = 2π × Δt / T.');
-          else if (Math.abs(phi - dt / T) < .01) err.push('φ : tu as oublié de multiplier par 2π : φ = 2π × Δt / T.');
-          else if (Math.abs(phi - 2 * Math.PI * T / dt) < .1) err.push('φ : tu as inversé T et Δt. Le produit en croix donne φ = 2π × Δt / T.');
-          else if (Math.abs(phi - Math.PI * dt / T) < .02) err.push('φ : une période correspond à <b>2π</b> rad, pas à π : φ = 2π × Δt / T.');
-          else if (Math.abs(phi - phiE) < .07 && decimales(ch.phi.value) < 2) err.push(`φ : arrondis au centième (deux chiffres après la virgule) : 2π × ${fmt(dt)} / ${fmt(T)} ≈ ${fmt(phiE, 2)}.`);
-          else err.push(`φ : avec tes mesures, calcule φ = 2π × Δt / T = 2π × ${fmt(dt)} / ${fmt(T)}.`);
+          if (Math.abs(phi - 360 * dt / T) < 1) err.push('φ : tu as calculé un angle en <b>degrés</b>. En radians, une période correspond à <b>2π</b> rad : φ = 2π × Δt / T.');
+          else if (Math.abs(phi - dt / T) < .01) err.push('φ : tu as oublié de multiplier par 2π : φ = 2π × Δt / T.');
+          else if (Math.abs(phi - 2 * Math.PI * T / dt) < .1) err.push('φ : tu as inversé T et Δt. Le produit en croix donne φ = 2π × Δt / T.');
+          else if (Math.abs(phi - Math.PI * dt / T) < .02) err.push('φ : une période correspond à <b>2π</b> rad, pas à π : φ = 2π × Δt / T.');
+          else if (Math.abs(phi - phiE) < .07 && decimales(ch.phi.value) < 2) err.push(`φ : arrondis au centième (deux chiffres après la virgule) : 2π × ${fmt(dt)} / ${fmt(T)} ≈ ${fmt(phiE, 2)}.`);
+          else err.push(`φ : avec tes mesures, calcule φ = 2π × Δt / T = 2π × ${fmt(dt)} / ${fmt(T)}.`);
         }
       }
       marquer('phi', okPhi);
@@ -448,8 +448,8 @@
   // texte de la correction d'une mesure (solution de la partie)
   function solutionPhi(o) {
     const R = LG.repere(defPhi(o)), Tc = Math.round(o.T * R.mmX) / 10, dc = Math.round(Math.abs(o.dt) * R.mmX) / 10;
-    return `<p>T ≈ ${fmt(Tc, 1)} cm et Δt ≈ ${fmt(dc, 1)} cm (à 1 ou 2 mm près), donc :</p>
-      <p class="ph-calc">φ = 2π × Δt / T ≈ 2π × ${fmt(dc, 1)} / ${fmt(Tc, 1)} ≈ <span class="c">${fmt(2 * Math.PI * dc / Tc, 2)} rad</span></p>`;
+    return `<p>T ≈ ${fmt(Tc, 1)} cm et Δt ≈ ${fmt(dc, 1)} cm (à 1 ou 2 mm près), donc :</p>
+      <p class="ph-calc">φ = 2π × Δt / T ≈ 2π × ${fmt(dc, 1)} / ${fmt(Tc, 1)} ≈ <span class="c">${fmt(2 * Math.PI * dc / Tc, 2)} rad</span></p>`;
   }
 
   /* Glisser-déposer sur le schéma de conversion.

@@ -57,7 +57,7 @@
       if (outil) outil.vue.detruire();
       msg('');
       $('titre').innerHTML = `${s.defi ? 'Défi : ' : ''}${mol.f} · ${mol.nom}`;
-      $('num').innerHTML = `Situation ${i + 1} / ${SITUATIONS.length}`;
+      $('num').innerHTML = `Situation ${i + 1} / ${SITUATIONS.length}`;
       $('consigne').innerHTML = s.defi ? 'Complète le schéma du glucose, puis vérifie.' : 'Complète le schéma, puis vérifie.';
       outil = LW.completeur(c.travail, $('outils'), mol, {
         solution: LW.molecule(s.id),

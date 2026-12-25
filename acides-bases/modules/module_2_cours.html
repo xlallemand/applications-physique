@@ -97,10 +97,10 @@ function etape2(c) {
           <li>Le tracé en <b>γ</b> relie les réactifs à ce qu'ils deviennent : chaque réactif devient son conjugué, écrit à côté de lui. Les <b>produits</b> sont les deux espèces non entourées.</li></ol></div>
       <p>Deux acides ne réagissent pas ensemble, deux bases non plus, et un acide ne réagit pas avec sa propre base conjuguée.</p>
     </div>
-    ${exemple(`<p>Réaction entre NH<sub>3</sub> et CH<sub>3</sub>COOH. Couples : NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub> et CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>−</sup>.</p>
+    ${exemple(`<p>Réaction entre NH<sub>3</sub> et CH<sub>3</sub>COOH. Couples : NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub> et CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>−</sup>.</p>
       ${gammaFig(CP.NH4, CP.ACE, ['b1', 'a2'])}
       <p class="crs-calc">donc NH<sub>3</sub> + CH<sub>3</sub>COOH → NH<sub>4</sub><sup>+</sup> + CH<sub>3</sub>COO<sup>−</sup></p>
-      <p style="margin-top:14px">Réaction entre NH<sub>4</sub><sup>+</sup> et H<sub>2</sub>O. Couples : NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub> et H<sub>3</sub>O<sup>+</sup> / H<sub>2</sub>O.</p>
+      <p style="margin-top:14px">Réaction entre NH<sub>4</sub><sup>+</sup> et H<sub>2</sub>O. Couples : NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub> et H<sub>3</sub>O<sup>+</sup> / H<sub>2</sub>O.</p>
       ${gammaFig(CP.NH4, CP.H3O, ['a1', 'b2'])}
       <p class="crs-calc">donc NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O → H<sub>3</sub>O<sup>+</sup> + NH<sub>3</sub></p>`, 'Exemples du cours')}`);
   // une réaction sans l'eau, une avec l'eau (ou les ions oxonium et hydroxyde)
@@ -115,14 +115,14 @@ function etape3(c) {
   const carte = c.carte('3. Reconnaître les couples d\'une réaction');
   c.ajouter(carte, `<div class="cours-bloc">
       <p>Dans une réaction acido-basique, chaque réactif devient son conjugué. Pour retrouver les couples, on associe chaque <b>réactif</b> au <b>produit</b> qui a un ${H} de plus ou de moins.</p>
-      <div class="cle"><p>Une <b>réaction</b> acido-basique met en jeu <b>deux couples</b> et s'écrit avec une flèche →. Une <b>demi-équation</b> AH = A<sup>−</sup> + ${H} ne concerne qu'<b>un seul couple</b> : ${H} y apparaît.</p></div>
+      <div class="cle"><p>Une <b>réaction</b> acido-basique met en jeu <b>deux couples</b> et s'écrit avec une flèche →. Une <b>demi-équation</b> AH = A<sup>−</sup> + ${H} ne concerne qu'<b>un seul couple</b> : ${H} y apparaît.</p></div>
     </div>
     ${exemple(`<p class="crs-calc">C<sub>9</sub>H<sub>8</sub>O<sub>4</sub> + H<sub>2</sub>O → C<sub>9</sub>H<sub>7</sub>O<sub>4</sub><sup>−</sup> + H<sub>3</sub>O<sup>+</sup></p>
-      <p>C<sub>9</sub>H<sub>8</sub>O<sub>4</sub> perd un ${H} : couple <b>C<sub>9</sub>H<sub>8</sub>O<sub>4</sub> / C<sub>9</sub>H<sub>7</sub>O<sub>4</sub><sup>−</sup></b>. H<sub>2</sub>O en gagne un : couple <b>H<sub>3</sub>O<sup>+</sup> / H<sub>2</sub>O</b>.</p>
+      <p>C<sub>9</sub>H<sub>8</sub>O<sub>4</sub> perd un ${H} : couple <b>C<sub>9</sub>H<sub>8</sub>O<sub>4</sub> / C<sub>9</sub>H<sub>7</sub>O<sub>4</sub><sup>−</sup></b>. H<sub>2</sub>O en gagne un : couple <b>H<sub>3</sub>O<sup>+</sup> / H<sub>2</sub>O</b>.</p>
       <p class="crs-calc" style="margin-top:10px"><span class="ab-acide">NH<sub>4</sub><sup>+</sup></span> + <span class="ab-base">PO<sub>4</sub><sup>3−</sup></span> → <span class="ab-base">NH<sub>3</sub></span> + <span class="ab-acide">HPO<sub>4</sub><sup>2−</sup></span></p>
-      <p>Acides (trait plein) : NH<sub>4</sub><sup>+</sup> et HPO<sub>4</sub><sup>2−</sup> ; bases (pointillés) : PO<sub>4</sub><sup>3−</sup> et NH<sub>3</sub>. Couples NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub> et HPO<sub>4</sub><sup>2−</sup> / PO<sub>4</sub><sup>3−</sup>.</p>
-      <p class="crs-calc" style="margin-top:10px">H<sub>2</sub>CO<sub>3</sub> = HCO<sub>3</sub><sup>−</sup> + ${H}</p>
-      <p>Ce n'est pas une réaction : c'est la <b>demi-équation</b> d'un seul couple, H<sub>2</sub>CO<sub>3</sub> / HCO<sub>3</sub><sup>−</sup>.</p>`, 'Exemples du cours')}`);
+      <p>Acides (trait plein) : NH<sub>4</sub><sup>+</sup> et HPO<sub>4</sub><sup>2−</sup> ; bases (pointillés) : PO<sub>4</sub><sup>3−</sup> et NH<sub>3</sub>. Couples NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub> et HPO<sub>4</sub><sup>2−</sup> / PO<sub>4</sub><sup>3−</sup>.</p>
+      <p class="crs-calc" style="margin-top:10px">H<sub>2</sub>CO<sub>3</sub> = HCO<sub>3</sub><sup>−</sup> + ${H}</p>
+      <p>Ce n'est pas une réaction : c'est la <b>demi-équation</b> d'un seul couple, H<sub>2</sub>CO<sub>3</sub> / HCO<sub>3</sub><sup>−</sup>.</p>`, 'Exemples du cours')}`);
   // une réaction : étiqueter acide / base, puis retrouver les couples ; enfin, réaction ou demi-équation ?
   const [ka, kb] = hasard(REAC.filter(r => !(r[0] === 'H3O' && r[1] === 'EAU'))), ca = CP[ka], cb = CP[kb];
   const eq = equation(ca, cb, Math.random() < .5);
@@ -140,8 +140,8 @@ function etape3(c) {
         solution: `<p>Acides : ${f(ca.a)} et ${f(cb.a)} ; bases : ${f(cb.b)} et ${f(ca.b)}.</p>` })] },
     { titre: 'Les couples de la réaction',
       enonce: `<p class="crs-calc">${eq.texte}</p>`,
-      parties: [{ type: 'choix', q: 'Quels sont les deux couples acide / base mis en jeu&nbsp;?', colonne: true,
-        options: [o('ok', `${couple(ca)} et ${couple(cb)}`), o('reac', `${f(ca.a)} / ${f(cb.b)} et ${f(cb.a)} / ${f(ca.b)}`), o('inv', `${f(ca.b)} / ${f(ca.a)} et ${f(cb.b)} / ${f(cb.a)}`)],
+      parties: [{ type: 'choix', q: 'Quels sont les deux couples acide / base mis en jeu&nbsp;?', colonne: true,
+        options: [o('ok', `${couple(ca)} et ${couple(cb)}`), o('reac', `${f(ca.a)} / ${f(cb.b)} et ${f(cb.a)} / ${f(ca.b)}`), o('inv', `${f(ca.b)} / ${f(ca.a)} et ${f(cb.b)} / ${f(cb.a)}`)],
         bonne: 'ok',
         indices: { reac: 'Les deux réactifs ne forment pas un couple : un couple, c\'est un réactif et le produit qu\'il devient (un H<sup>+</sup> de différence).',
                    inv: 'Dans un couple, on écrit l\'acide en premier (celui qui a le plus de H).' },

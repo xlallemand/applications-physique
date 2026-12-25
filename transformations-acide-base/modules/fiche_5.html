@@ -33,7 +33,7 @@ document.getElementById('fiche').innerHTML = `
     <div class="cle"><p><b class="cle-titre">log, réciproque de 10<sup>x</sup>.</b></p>
       <p class="ph-formule">y = log(x) &nbsp;⇔&nbsp; x = 10<sup>y</sup></p>
       <p class="ph-formule">log(10<sup>a</sup>) = a &nbsp; et &nbsp; 10<sup>log a</sup> = a</p></div>
-    <p class="ph-calc">log(1 000) = log(10<sup>3</sup>) = <span class="c">3</span> &nbsp;·&nbsp; log(0,01) = log(10<sup>${M}2</sup>) = <span class="c">${M}2</span> &nbsp;·&nbsp; 10<sup>log 7</sup> = <span class="c">7</span></p>
+    ${TAB.demo(['log(1 000) = log(10<sup>3</sup>)', '= <span class="c">3</span>', `log(0,01) = log(10<sup>${M}2</sup>)`, `= <span class="c">${M}2</span>`, '10<sup>log 7</sup> = <span class="c">7</span>'])}
     <p class="er-petit">À la calculatrice : touche <b>log</b> ; 10<sup>x</sup> est souvent sur la même touche (« 2nde » ou « shift »).</p>
   </section>
 
@@ -54,9 +54,8 @@ document.getElementById('fiche').innerHTML = `
       <p class="ph-formule">log(a × b) = log a + log b</p>
       <p class="ph-formule">log(a / b) = log a − log b</p>
       <p class="ph-formule">log(a<sup>n</sup>) = n × log a</p></div>
-    <p class="ph-calc">log(2 × 10<sup>${M}3</sup>) = log 2 + log(10<sup>${M}3</sup>) ≈ 0,30 + (${M}3) = <span class="c">${M}2,70</span><br>
-      log(8) = log(2<sup>3</sup>) = 3 × log 2 ≈ <span class="c">0,90</span></p>
-    <div class="callout"><p><b>Attention :</b> log(a <b>+</b> b) ≠ log a + log b. Par exemple log(10 + 10) = log 20 ≈ 1,30, alors que log 10 + log 10 = 2.</p></div>
+    ${TAB.demo([`log(2 × 10<sup>${M}3</sup>) = log 2 + log(10<sup>${M}3</sup>)`, `≈ 0,30 + (${M}3)`, `= <span class="c">${M}2,70</span>`, 'log(8) = log(2<sup>3</sup>)', '= 3 × log 2', '≈ <span class="c">0,90</span>'])}
+    <div class="callout"><p><b>Attention :</b> log(a <b>+</b> b) ≠ log a + log b. Par exemple log(10 + 10) = log 20 ≈ 1,30, alors que log 10 + log 10 = 2.</p></div>
   </section>
 
   <div class="er-actions som-fiche-liens">

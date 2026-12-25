@@ -219,11 +219,11 @@
      MILIEUX ET ÉTIQUETTES DES ÉCRITURES
      ============================================================ */
   const MILIEUX = {
-    air: { id: 'air', nom: 'air', n: 1.00, sym: 'air', fond: 'feuille', le: 'l\'air' },
-    eau: { id: 'eau', nom: 'eau', n: 1.33, sym: 'eau', fond: 'papier', le: 'l\'eau' },
-    verre: { id: 'verre', nom: 'verre', n: 1.50, sym: 'verre', fond: 'papier2', le: 'le verre' },
-    plexi: { id: 'plexi', nom: 'plexiglas', n: 1.51, sym: 'plexi', fond: 'papier2', le: 'le plexiglas' },
-    inconnu: { id: 'inconnu', nom: 'milieu inconnu', court: 'inconnu', n: 1.45, sym: 'inconnu', fond: 'papier', le: 'le milieu inconnu' },
+    air: { id: 'air', nom: 'air', n: 1.00, sym: 'air', fond: 'feuille', le: 'l\'air', du: 'de l\'air' },
+    eau: { id: 'eau', nom: 'eau', n: 1.33, sym: 'eau', fond: 'papier', le: 'l\'eau', du: 'de l\'eau' },
+    verre: { id: 'verre', nom: 'verre', n: 1.50, sym: 'verre', fond: 'papier2', le: 'le verre', du: 'du verre' },
+    plexi: { id: 'plexi', nom: 'plexiglas', n: 1.51, sym: 'plexi', fond: 'papier2', le: 'le plexiglas', du: 'du plexiglas' },
+    inconnu: { id: 'inconnu', nom: 'milieu inconnu', court: 'inconnu', n: 1.45, sym: 'inconnu', fond: 'papier', le: 'le milieu inconnu', du: 'du milieu inconnu' },
   };
   const nHTML = sym => `n<sub>${sym}</sub>`;
   const iHTML = s => `i<sub>${s}</sub>`;
@@ -330,7 +330,7 @@
     let rendues = 0, finies = 0;
     function partie() {
       const p = q.parties[rendues++];
-      const num = n > 1 && mode === 'serie' ? `<p class="ph-partie-num">Question ${rendues} / ${n}</p>` : '';
+      const num = n > 1 && mode === 'serie' ? `<p class="ph-partie-num">Question ${rendues} / ${n}</p>` : '';
       const d = el('div', 'ph-partie', `${num}${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="ph-partie-zone"></div><div class="ph-partie-retour" aria-live="polite"></div>
         <div class="ph-partie-aide"${mode === 'manip' ? ' hidden' : ''}><button type="button" class="btn-small">Afficher la réponse</button></div>`);
       zone.appendChild(d);
@@ -399,7 +399,7 @@
       app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(opts.questions); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -439,7 +439,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : refais les manipulations des modules 1 et 3, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -475,11 +475,12 @@
      Une étiquette se glisse dans une case, ou se touche : elle va dans la case choisie
      (encadrée ; par défaut la première case vide). Toucher une case remplie la vide.
      ============================================================ */
+  // (loi : passage à la ligne après le « = » quand la place manque, voir .rf-rupture)
   function ecriture(zone, o, api) {
     const nb = o.cases || (o.forme === 'fraction' ? 3 : 7);
-    const ligne = k => `<span class="rf-cases" data-l="${k}">${Array.from({ length: nb }, (_, i) => `<button type="button" class="rf-case" data-i="${i}" aria-label="Case ${i + 1}"></button>`).join('')}</span>`;
+    const ligne = k => `<span class="rf-cases" data-l="${k}">${Array.from({ length: nb }, (_, i) => `<button type="button" class="rf-case" data-i="${i}" aria-label="Case ${i + 1}"></button>${k === 'loi' && i === 3 ? '<span class="rf-rupture"></span>' : ''}`).join('')}</span>`;
     const box = el('div', 'rf-ecr', `<div class="rf-ecr-l">${o.forme === 'fraction'
-        ? `<span class="rf-ecr-g">${o.gauche} =</span><span class="rf-ecr-fr">${ligne('num')}<span class="rf-ecr-barre"></span>${ligne('den')}</span>`
+        ? `<span class="rf-ecr-g">${o.gauche} =</span><span class="rf-ecr-fr">${ligne('num')}<span class="rf-ecr-barre"></span>${ligne('den')}</span>`
         : ligne('loi')}</div>
       <div class="rf-palette" aria-label="Étiquettes"></div>
       <div class="er-actions"><button type="button" class="btn-primary" data-a="ok">Valider</button><button type="button" class="btn-small" data-a="eff">Effacer</button></div>
@@ -587,7 +588,7 @@
   function analyserLoi(seq, ctx) {
     if (seq.some(x => !x)) return { format: 'Remplis les 7 cases.' };
     const g = produit(seq.slice(0, 3)), d = produit(seq.slice(4, 7));
-    if (seq[3] !== '=' || !g || !d || g.length !== 2 || d.length !== 2) return { diag: 'La loi s\'écrit : indice × sinus d\'un angle = indice × sinus d\'un angle (un « × » de chaque côté du « = »).' };
+    if (seq[3] !== '=' || !g || !d || g.length !== 2 || d.length !== 2) return { diag: 'La loi s\'écrit : indice × sinus d\'un angle = indice × sinus d\'un angle (un « × » de chaque côté du « = »).' };
     const c = diagCommuns(g.concat(d), ctx);
     if (c) return { diag: c };
     const okCote = f => f.filter(estN).length === 1 && f.filter(estS).length === 1;
@@ -625,20 +626,20 @@
       return { diag: `Les indices sont échangés : dans ${loiHTML(ctx)}, ${nHTML(ctx.m1.sym)} va avec sin(${iHTML(ctx.sym1)}) et ${nHTML(ctx.m2.sym)} avec sin(${iHTML(ctx.sym2)}).` };
     return { diag: `Pars de ${loiHTML(ctx)} et divise les deux côtés par ce qui multiplie ${X}.` };
   }
-  const loiHTML = ctx => `${nHTML(ctx.m1.sym)} × sin(${iHTML(ctx.sym1)}) = ${nHTML(ctx.m2.sym)} × sin(${iHTML(ctx.sym2)})`;
+  const loiHTML = ctx => `${nHTML(ctx.m1.sym)} × sin(${iHTML(ctx.sym1)}) = ${nHTML(ctx.m2.sym)} × sin(${iHTML(ctx.sym2)})`;
 
   /* ============================================================
      CALCULATRICE À L'ÉCRAN : sin⁻¹ (Arcsin) de la valeur précédente
      ============================================================ */
   function calculatrice(zone, ans) {
-    const b = el('div', 'rf-calc', `<div class="rf-calc-ecran" aria-live="polite"><span class="rf-calc-mode">DEG</span><span class="rf-calc-l1">Ans = ${fmt(ans)}</span><span class="rf-calc-l2"></span></div>
+    const b = el('div', 'rf-calc', `<div class="rf-calc-ecran" aria-live="polite"><span class="rf-calc-mode">DEG</span><span class="rf-calc-l1">Ans = ${fmt(ans)}</span><span class="rf-calc-l2"></span></div>
       <button type="button" class="btn-secondary rf-calc-b" aria-label="Calculer l'arc sinus de Ans">sin<sup>−1</sup>(Ans)</button>`);
     zone.appendChild(b);
     b.querySelector('button').onclick = () => {
       const l2 = b.querySelector('.rf-calc-l2');
       if (ans > 1 || ans < -1) { l2.textContent = 'Math ERROR'; return; }
       const v = asinD(ans);
-      l2.textContent = `sin⁻¹(Ans) = ${fmt(+v.toPrecision(8))}`;
+      l2.textContent = `sin⁻¹(Ans) = ${fmt(+v.toPrecision(8))}`;
     };
   }
 
@@ -676,7 +677,7 @@
     const angTxt = (a, d) => (d != null ? fmt(a, d) : fmt(a));
     // égalité avec les valeurs numériques : 1,00 × sin(30,0°) = 1,33 × sin(i₂)
     const membre = (n, sym, a, inconnu) => `${inconnu === 'n' ? nHTML(sym) : f2(n)} × sin(${inconnu === 'a' ? iHTML(a) : angTxt(a === ctx.sym1 ? c.i1 : c.i2, c.dec) + '°'})`;
-    const egaliteNum = () => `${membre(n1, m1.sym, ctx.sym1, ctx.inconnue === 's1' ? 'a' : '')} = ${membre(n2, m2.sym, ctx.sym2, ctx.inconnue === 's2' ? 'a' : ctx.inconnue === 'n2' ? 'n' : '')}`;
+    const egaliteNum = () => `${membre(n1, m1.sym, ctx.sym1, ctx.inconnue === 's1' ? 'a' : '')} = ${membre(n2, m2.sym, ctx.sym2, ctx.inconnue === 's2' ? 'a' : ctx.inconnue === 'n2' ? 'n' : '')}`;
     if (!c.sansLoi) {
       parties.push({
         type: 'ecriture', forme: 'loi', jetons: jets, etape: 'loi',
@@ -696,7 +697,7 @@
         q: `Donne l'expression littérale de ${nomInconnue(ctx)}.`,
         verifier: l => analyserFraction(l, ctx),
         reponse: { num: [A.num[0], 'x', A.num[1]], den: [A.den[0]] },
-        solution: `${nomInconnue(ctx)} = ${fr(A.num.map(jeton).join(' × '), A.den.map(jeton).join(' × '))}`,
+        solution: `${nomInconnue(ctx)} = ${fr(A.num.map(jeton).join(' × '), A.den.map(jeton).join(' × '))}`,
       });
     }
     const degres = z => aideDegres(z);
@@ -717,7 +718,7 @@
         parties.push({
           type: 'nombre', etape: 'produit',
           q: `Calcule d'abord ${nAh} × sin(${iHTML(symC)}) (3 chiffres significatifs).`,
-          label: c.valeurs ? `${prodTxt} =` : `${nAh} × sin(${iHTML(symC)}) = ${prodTxt} =`, calc: true,
+          label: c.valeurs ? `${prodTxt} =` : `${nAh} × sin(${iHTML(symC)}) = ${prodTxt} =`, calc: true,
           aide: 'Calculatrice en degrés.',
           avant: degres,
           verifier(v, t) {
@@ -734,7 +735,7 @@
             return { diag: `Calcule ${prodTxt}, calculatrice en degrés.` };
           },
           remplir(i) { i.value = sig(P, 3).replace(/\s/g, ''); prodEleve = +P.toPrecision(3); },
-          solution: () => `${prodTxt} ${P === 0 ? '=' : '≈'} <b>${sig(P, 3)}</b>`,
+          solution: () => `${prodTxt} ${P === 0 ? '=' : '≈'} <b>${sig(P, 3)}</b>`,
         });
       }
       const prodVu = () => sig(prodEleve != null ? prodEleve : P, 3);
@@ -743,11 +744,11 @@
         q: `Calcule sin(${iHTML(symX)}) (3 chiffres significatifs).`,
         // étiquette lue à l'affichage de la partie (calcul détaillé : avec le produit trouvé juste avant)
         get label() {
-          if (c.detail) return c.valeurs ? `sin(${iHTML(symX)}) = ${fr(prodVu(), f2(nB))} =` : `sin(${iHTML(symX)}) = ${fr(`${nAh} × sin(${iHTML(symC)})`, nBh)} = ${fr(prodVu(), f2(nB))} =`;
-          return c.valeurs ? `sin(${iHTML(symX)}) =` : `sin(${iHTML(symX)}) = ${fr(`${nAh} × sin(${iHTML(symC)})`, nBh)} = ${fracNum} =`;
+          if (c.detail) return c.valeurs ? `sin(${iHTML(symX)}) = ${fr(prodVu(), f2(nB))} =` : `sin(${iHTML(symX)}) = ${fr(`${nAh} × sin(${iHTML(symC)})`, nBh)} = ${fr(prodVu(), f2(nB))} =`;
+          return c.valeurs ? `sin(${iHTML(symX)}) =` : `sin(${iHTML(symX)}) = ${fr(`${nAh} × sin(${iHTML(symC)})`, nBh)} = ${fracNum} =`;
         },
         get aide() {
-          if (c.detail) return `${egaliteNum()} : ${f2(nB)} × sin(${iHTML(symX)}) = ${prodVu()}. Divise ${prodVu()} par ${f2(nB)}.`;
+          if (c.detail) return `${egaliteNum()} : ${f2(nB)} × sin(${iHTML(symX)}) = ${prodVu()}. Divise ${prodVu()} par ${f2(nB)}.`;
           return c.valeurs ? `Pars de ${egaliteNum()} : divise les deux côtés par ${f2(nB)}. Calculatrice en degrés.` : '';
         },
         calc: true,
@@ -761,24 +762,24 @@
           if (tropCourt(v, t, sinX, 3) || (sinP != null && tropCourt(v, t, sinP, 3))) return { format: `Écris sin(${iHTML(symX)}) avec 3 chiffres significatifs.` };
           const ma = malArrondi(v, t, [sinX, sinP], 3);
           if (ma) return { diag: ma };
-          if (sinP != null && Math.abs(v - prodEleve * nB) <= 0.002) return { diag: `On divise par ${f2(nB)} (on ne multiplie pas) : sin(${iHTML(symX)}) = ${prodVu()} ÷ ${f2(nB)}.` };
+          if (sinP != null && Math.abs(v - prodEleve * nB) <= 0.002) return { diag: `On divise par ${f2(nB)} (on ne multiplie pas) : sin(${iHTML(symX)}) = ${prodVu()} ÷ ${f2(nB)}.` };
           if (v > 1) return { diag: 'Un sinus ne dépasse jamais 1 : vérifie ton calcul.' };
           if (aC && Math.abs(v - sinRad) <= 0.002 && Math.abs(sinRad - sinX) > 0.01) return { diag: 'Ta calculatrice est en radians : mets-la en degrés (bouton « Régler ma calculatrice en degrés »).' };
-          if (aC && Math.abs(v - sinEch) <= 0.002) return { diag: `Les indices sont échangés : sin(${iHTML(symX)}) = ${nAh} × sin(${iHTML(symC)}) / ${nBh}.` };
-          if (aC && Math.abs(v - nA * sinD(aC) * nB) <= 0.002) return { diag: `On divise par ${f2(nB)} (on ne multiplie pas) : sin(${iHTML(symX)}) = ${f2(nA)} × sin(${angTxt(aC, c.dec)}°) ÷ ${f2(nB)}.` };
+          if (aC && Math.abs(v - sinEch) <= 0.002) return { diag: `Les indices sont échangés : sin(${iHTML(symX)}) = ${nAh} × sin(${iHTML(symC)}) / ${nBh}.` };
+          if (aC && Math.abs(v - nA * sinD(aC) * nB) <= 0.002) return { diag: `On divise par ${f2(nB)} (on ne multiplie pas) : sin(${iHTML(symX)}) = ${f2(nA)} × sin(${angTxt(aC, c.dec)}°) ÷ ${f2(nB)}.` };
           if (Math.abs(v - X) <= 0.6 && X > 1) return { diag: `C'est la valeur de l'angle ; on demande d'abord sin(${iHTML(symX)}).` };
           if (aC && Math.abs(v - nA * aC / nB) <= 0.06) return { diag: `Il manque le sinus : calcule sin(${angTxt(aC, c.dec)}°), pas ${angTxt(aC, c.dec)}.` };
           return { diag: `Calcule ${f2(nA)} × sin(${angTxt(aC, c.dec)}°) ÷ ${f2(nB)}, calculatrice en degrés.` };
         },
         remplir(i) { i.value = sig(sinX, 3).replace(/\s/g, ''); sinEleve = +sinX.toPrecision(3); },
-        solution: `sin(${iHTML(symX)}) = ${fracNum} ${sinX === 0 ? '=' : '≈'} <b>${sig(sinX, 3)}</b>`,
+        solution: `sin(${iHTML(symX)}) = ${fracNum} ${sinX === 0 ? '=' : '≈'} <b>${sig(sinX, 3)}</b>`,
       });
       const tol = csA >= 3 ? 0.06 : 0.6;
       parties.push({
         type: 'nombre', etape: 'angle',
         q: `Calcule l'angle ${iHTML(symX)} avec la fonction Arcsin (${csA} chiffre${csA > 1 ? 's' : ''} significatif${csA > 1 ? 's' : ''}).`,
-        label: `${iHTML(symX)} =`, unite: '°', calc: true,
-        aide: `${iHTML(symX)} = Arcsin(sin(${iHTML(symX)})) : touche sin<sup>−1</sup> de la calculatrice (SHIFT sin, 2nde sin ou shift sin), en degrés.`,
+        label: `${iHTML(symX)} =`, unite: '°', calc: true,
+        aide: `${iHTML(symX)} = Arcsin(sin(${iHTML(symX)})) : touche sin<sup>−1</sup> de la calculatrice (SHIFT sin, 2nde sin ou shift sin), en degrés.`,
         avant(z) { calculatrice(z, sinEleve != null ? sinEleve : +sinX.toPrecision(3)); },
         verifier(v, t) {
           const ref = sinEleve != null ? asinD(Math.min(1, sinEleve)) : X;
@@ -796,7 +797,7 @@
           return { diag: `Calcule Arcsin(${sig(sinX, 3)}) : touche sin<sup>−1</sup> de la calculatrice, en degrés.` };
         },
         remplir(i) { i.value = ang(X, csA).replace(/\s/g, ''); },
-        solution: `${iHTML(symX)} = Arcsin(${sig(sinX, 3)}) ${X === 0 ? '=' : '≈'} <b>${ang(X, csA)}°</b>`,
+        solution: `${iHTML(symX)} = Arcsin(${sig(sinX, 3)}) ${X === 0 ? '=' : '≈'} <b>${ang(X, csA)}°</b>`,
       });
       return parties;
     }
@@ -808,7 +809,7 @@
     parties.push({
       type: 'nombre', etape: 'indice',
       q: `Calcule l'indice ${nHTML(m2.sym)} (${csN} chiffres significatifs).`,
-      label: c.valeurs ? `${nHTML(m2.sym)} =` : `${nHTML(m2.sym)} = ${fr(`${nHTML(m1.sym)} × sin(${i1T})`, `sin(${i2T})`)} = ${fracN} =`, calc: true,
+      label: c.valeurs ? `${nHTML(m2.sym)} =` : `${nHTML(m2.sym)} = ${fr(`${nHTML(m1.sym)} × sin(${i1T})`, `sin(${i2T})`)} = ${fracN} =`, calc: true,
       aide: c.valeurs ? `Pars de ${egaliteNum()} : divise les deux côtés par sin(${angTxt(c.i2, c.dec)}°). Calculatrice en degrés.` : '',
       avant: degres,
       verifier(v, t) {
@@ -820,13 +821,13 @@
         const ma = malArrondi(v, t, [nX], csN);
         if (ma) return { diag: ma };
         if (Math.abs(v - nRad) <= 0.01) return { diag: 'Ta calculatrice est en radians : mets-la en degrés (bouton « Régler ma calculatrice en degrés »).' };
-        if (Math.abs(v - nInv) <= 0.01) return { diag: `Tu as renversé la fraction : ${nHTML(m2.sym)} = ${nHTML(m1.sym)} × sin(${i1T}) / sin(${i2T}).` };
+        if (Math.abs(v - nInv) <= 0.01) return { diag: `Tu as renversé la fraction : ${nHTML(m2.sym)} = ${nHTML(m1.sym)} × sin(${i1T}) / sin(${i2T}).` };
         if (Math.abs(v - c.i1 / c.i2) <= 0.01) return { diag: `Il manque le sinus : divise sin(${angTxt(c.i1, c.dec)}°) par sin(${angTxt(c.i2, c.dec)}°), pas les angles.` };
         if (v < 1) return { diag: 'Un indice de réfraction est toujours supérieur ou égal à 1.' };
         return { diag: `Calcule ${f2(n1)} × sin(${angTxt(c.i1, c.dec)}°) ÷ sin(${angTxt(c.i2, c.dec)}°), calculatrice en degrés.` };
       },
       remplir(i) { i.value = sig(nX, csN).replace(/\s/g, ''); },
-      solution: `${nHTML(m2.sym)} = ${fracN} ≈ <b>${sig(nX, csN)}</b>`,
+      solution: `${nHTML(m2.sym)} = ${fracN} ≈ <b>${sig(nX, csN)}</b>`,
     });
     return parties;
   }
@@ -861,13 +862,13 @@
         return;
       }
       if (v.n2 != null && pres(v.n1, m2.n, 0.0051) && pres(v.n2, m1.n, 0.0051) && m1.n !== m2.n)
-        return api.erreur(`Les indices sont échangés : le milieu 1 est celui du rayon incident (${m1.le}), donc ${nHTML(m1.sym)} = ${f2(m1.n)}.`);
+        return api.erreur(`Les indices sont échangés : le milieu 1 est celui du rayon incident (${m1.le}), donc ${nHTML(m1.sym)} = ${f2(m1.n)}.`);
       if (v.a1 != null && v.a2 != null && pres(v.a1, c.i2, 0.051) && pres(v.a2, c.i1, 0.051))
         return api.erreur(`Les angles sont échangés : ${iHTML(ctx.sym1)} (angle d'incidence) va avec le milieu 1, ${iHTML(ctx.sym2)} (angle de réfraction) avec le milieu 2.`);
-      if (!okN('n1')) return api.erreur(`Dans la première case, l'indice du milieu 1 (${m1.le}) : ${nHTML(m1.sym)} = ${f2(m1.n)}.`);
-      if (!okN('n2')) return api.erreur(`Après le « = », l'indice du milieu 2 (${m2.le}) : ${nHTML(m2.sym)} = ${f2(m2.n)}.`);
+      if (!okN('n1')) return api.erreur(`Dans la première case, l'indice du milieu 1 (${m1.le}) : ${nHTML(m1.sym)} = ${f2(m1.n)}.`);
+      if (!okN('n2')) return api.erreur(`Après le « = », l'indice du milieu 2 (${m2.le}) : ${nHTML(m2.sym)} = ${f2(m2.n)}.`);
       const k = !okA('a1') ? 'a1' : 'a2', s = k === 'a1' ? ctx.sym1 : ctx.sym2;
-      return api.erreur(`Regarde les données : ${iHTML(s)} = ${fmt(attendu[k], c.dec)}°. Dans sin( ), écris l'angle en degrés.`);
+      return api.erreur(`Regarde les données : ${iHTML(s)} = ${fmt(attendu[k], c.dec)}°. Dans sin( ), écris l'angle en degrés.`);
     }
     box.querySelector('[data-a="ok"]').onclick = valider;
     champs.forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); valider(); } }));

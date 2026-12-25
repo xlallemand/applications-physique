@@ -1,5 +1,5 @@
 /* ============================================================
-   Banque de réactions des entraînements (modules 3 et 4)
+   Banque de réactions des entraînements (modules 3, 4 et 5)
 
    Deux groupes de difficulté, chacun divisé en trois sous-groupes
    de difficulté croissante. Avant le dernier sous-groupe, aucune
@@ -90,6 +90,41 @@ window.BANQUE = {
       { r: ['Al2(SO4)3', 'NaOH'], p: ['Al(OH)3', 'Na2SO4'], c: [1, 6, 2, 3], nom: "Précipitation de l'hydroxyde d'aluminium" },
       { r: ['CaCO3', 'HCl'], p: ['CaCl2', 'CO2', 'H2O'], c: [1, 2, 1, 1, 1], nom: "Action de l'acide chlorhydrique sur le calcaire" },
       { r: ['NaHCO3'], p: ['Na2CO3', 'CO2', 'H2O'], c: [2, 1, 1, 1], nom: "Décomposition de l'hydrogénocarbonate de sodium" },
+    ]},
+  ],
+
+  /* ---------- Module 5 : équations avec des ions (atomes et charge) ----------
+     Précipitations, dissolutions, réactions avec un acide : aucune ne demande d'écrire
+     des demi-équations. 4 réactions dans le 1er sous-groupe, 3 dans chacun des deux autres. */
+  ions: [
+    { titre: 'Un seul nombre stœchiométrique égal à 2', tirage: 4, reactions: [
+      { r: ['Cu^2+', 'HO-'], p: ['Cu(OH)2'], c: [1, 2, 1], nom: 'Test des ions cuivre(II) avec la soude' },
+      { r: ['Fe^2+', 'HO-'], p: ['Fe(OH)2'], c: [1, 2, 1], nom: 'Test des ions fer(II) avec la soude' },
+      { r: ['Zn^2+', 'HO-'], p: ['Zn(OH)2'], c: [1, 2, 1], nom: 'Test des ions zinc avec la soude' },
+      { r: ['Mg^2+', 'HO-'], p: ['Mg(OH)2'], c: [1, 2, 1], nom: "Précipitation de l'hydroxyde de magnésium" },
+      { r: ['Pb^2+', 'I-'], p: ['PbI2'], c: [1, 2, 1], nom: "Précipitation de l'iodure de plomb (pluie d'or)" },
+      { r: ['Ca^2+', 'F-'], p: ['CaF2'], c: [1, 2, 1], nom: 'Précipitation du fluorure de calcium' },
+      { r: ['Ag+', 'CrO4^2-'], p: ['Ag2CrO4'], c: [2, 1, 1], nom: "Précipitation du chromate d'argent" },
+      { r: ['CaCl2'], p: ['Ca^2+', 'Cl-'], c: [1, 1, 2], nom: 'Dissolution du chlorure de calcium' },
+      { r: ['Na2SO4'], p: ['Na+', 'SO4^2-'], c: [1, 2, 1], nom: 'Dissolution du sulfate de sodium' },
+    ]},
+    { titre: 'Des nombres égaux à 3, ou une réaction avec un acide', tirage: 3, reactions: [
+      { r: ['Fe^3+', 'HO-'], p: ['Fe(OH)3'], c: [1, 3, 1], nom: 'Test des ions fer(III) avec la soude' },
+      { r: ['Al^3+', 'HO-'], p: ['Al(OH)3'], c: [1, 3, 1], nom: 'Test des ions aluminium avec la soude' },
+      { r: ['Ag+', 'PO4^3-'], p: ['Ag3PO4'], c: [3, 1, 1], nom: "Précipitation du phosphate d'argent" },
+      { r: ['FeCl3'], p: ['Fe^3+', 'Cl-'], c: [1, 1, 3], nom: 'Dissolution du chlorure de fer(III)' },
+      { r: ['Zn', 'H+'], p: ['Zn^2+', 'H2'], c: [1, 2, 1, 1], nom: "Action d'un acide sur le zinc" },
+      { r: ['Fe', 'H+'], p: ['Fe^2+', 'H2'], c: [1, 2, 1, 1], nom: "Action d'un acide sur le fer" },
+      { r: ['Mg', 'H+'], p: ['Mg^2+', 'H2'], c: [1, 2, 1, 1], nom: "Action d'un acide sur le magnésium" },
+    ]},
+    { titre: 'Plusieurs nombres à trouver', tirage: 3, reactions: [
+      { r: ['Ca^2+', 'PO4^3-'], p: ['Ca3(PO4)2'], c: [3, 2, 1], nom: 'Précipitation du phosphate de calcium' },
+      { r: ['Al2(SO4)3'], p: ['Al^3+', 'SO4^2-'], c: [1, 2, 3], nom: "Dissolution du sulfate d'aluminium" },
+      { r: ['Fe2(SO4)3'], p: ['Fe^3+', 'SO4^2-'], c: [1, 2, 3], nom: 'Dissolution du sulfate de fer(III)' },
+      { r: ['Cu(OH)2', 'H+'], p: ['Cu^2+', 'H2O'], c: [1, 2, 1, 2], nom: "Action d'un acide sur l'hydroxyde de cuivre(II)" },
+      { r: ['Fe(OH)3', 'H+'], p: ['Fe^3+', 'H2O'], c: [1, 3, 1, 3], nom: "Action d'un acide sur l'hydroxyde de fer(III)" },
+      { r: ['CaCO3', 'H+'], p: ['Ca^2+', 'CO2', 'H2O'], c: [1, 2, 1, 1, 1], nom: "Action d'un acide sur le calcaire" },
+      { r: ['CO3^2-', 'H3O+'], p: ['CO2', 'H2O'], c: [1, 2, 1, 3], nom: "Action d'un acide sur les ions carbonate" },
     ]},
   ],
 };

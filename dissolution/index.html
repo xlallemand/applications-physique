@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dissolution d'un solide ionique</title>
+<meta name="description" content="Simulateur : un solide ionique se dissout dans l'eau, équation de dissolution, concentration en soluté apporté et concentration de chaque ion.">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="modules/ds.css">
+<link rel="stylesheet" href="../assets/plein-ecran.css">
+<link rel="stylesheet" href="../assets/sommaire.css">
+<script src="../assets/sommaire.js"></script>
+<script src="../assets/plein-ecran.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<!-- Écran unique : l'animation en haut et l'équation en bas à gauche, les calculs et le bilan à droite -->
+<div class="er-page ds-page" id="ds-zone"></div>
+<script>
+// titre court sur téléphone (classes som-court et som-long de assets/sommaire.css)
+SOM.init({ nom: '<span class="som-court">Dissolution</span><span class="som-long">Dissolution d\'un solide ionique</span>', id: 'dissolution', plan: [] });
+SOM.menu('accueil');
+PLEIN.bouton();   // bouton plein écran commun (assets/plein-ecran.js), dans le bandeau du haut
+</script>
+<script src="modules/ds.js"></script>
+</body>
+</html>

@@ -7,7 +7,7 @@
    niveau : 2de, 1re et Tle), sans points.
 
    Écran (ordinateur) : à gauche, la situation (titre, énoncé), le schéma
-   et le diagramme objet-action côte à côte (l'un sous l'autre si la place
+   et le diagramme objet-interaction côte à côte (l'un sous l'autre si la place
    est plus haute que large), puis les messages ; à droite, un panneau à
    onglets : « Étapes » (l'étape en cours du bilan), « Situations »
    (pastilles, filtre de niveau), « Bilan » (ce qu'il faut retenir).
@@ -17,7 +17,7 @@
    Les étapes forment la méthode du cours : elles restent dans l'ordre
    (refus expliqué si l'on touche une étape suivante) :
      1. actions à distance, 2. objets qui touchent le système (diagramme
-     objet-action), 3. force de l'air négligeable ou non (si l'air touche
+     objet-interaction), 3. force de l'air négligeable ou non (si l'air touche
      le système), 4. tracé de chaque force (point de départ : sur le
      schéma ou par un bouton ; direction et sens : flèches, directions
      propres, ou glisser depuis le point), 5. noms, 6. compensation.
@@ -58,7 +58,7 @@
           </div>
           <div class="bf-at-outils">
             <div class="bf-at-vue" role="group" aria-label="Figure affichée"><button type="button" data-vue="schema" aria-pressed="true">Schéma</button><button type="button" data-vue="do" aria-pressed="false">Diagramme</button></div>
-            <button type="button" class="bf-at-r" data-a="optR" aria-pressed="false" hidden><span class="vec-nom">R</span> = <span class="vec-nom">R</span><sub>N</sub> + <span class="vec-nom">f</span> <span class="bf-niv">1re et Tle</span></button>
+            <button type="button" class="bf-at-r" data-a="optR" aria-pressed="false" hidden><span class="vec-nom">R</span> = <span class="vec-nom">R</span><sub>N</sub> + <span class="vec-nom">f</span> <span class="bf-niv">1re et Tle</span></button>
           </div>
           <div class="bf-at-figs" data-a="figs">
             <div class="bf-at-fig bf-at-sc" data-a="sc"></div>
@@ -102,10 +102,10 @@
 
     /* ---------- Bilan (ce qu'il faut retenir) ---------- */
     blocBilan.innerHTML = `<div class="bf-at-retenir">
-      <p><b>Diagramme objet-action</b> : le système au centre ; la Terre (toujours), plus rarement un aimant ou un objet électrisé : trait en pointillés ; une bulle pour <b>chaque objet qui touche</b> le système, l'air compris : trait plein ; trait barré : force négligeable.</p>
+      <p><b>Diagramme objet-interaction</b> : le système au centre ; la Terre (toujours), plus rarement un aimant ou un objet électrisé : trait en pointillés ; une bulle pour <b>chaque objet qui touche</b> le système, l'air compris : trait plein ; trait barré : force négligeable.</p>
       <p><b>Tracé</b> : une force à distance part du centre G ; une force de contact, du point de contact. Pour chacune : direction, sens, nom.</p>
       <p><b>Air</b> : force négligée, sauf frottements (${nomV('Fair')}) ou poussée d'Archimède (${nomV('Farchi')}) non négligeables.</p>
-      <p><b>Support</b> : sans frottement, réaction perpendiculaire au support ; ${nomV('R')} = ${nomV('RN')} + ${nomV('f')}, ${nomV('f')} opposée au glissement qu'il y aurait sans frottement.</p>
+      <p><b>Support</b> : sans frottement, réaction perpendiculaire au support ; ${nomV('R')} = ${nomV('RN')} + ${nomV('f')}, ${nomV('f')} opposée au glissement qu'il y aurait sans frottement.</p>
       <p><b>Pièges</b> : un objet qui ne touche plus le système n'exerce plus de force ; le moteur ou les freins font partie de la voiture.</p>
       <p><b>Compensation</b> : somme nulle ⇔ immobile ou mouvement rectiligne uniforme.</p></div>
       <a class="btn-primary bf-at-suite" href="module_6_questions.html">Questions de synthèse →</a>`;
@@ -115,7 +115,7 @@
     function dessinerSits() {
       const faits = lireFaits(), nbFaits = ORDRE.filter(id => faits[id]).length;
       blocSits.innerHTML = `<div class="bf-at-filtre" role="group" aria-label="Niveau">${[{ id: 'tous', nom: 'Tous' }].concat(B.NIVEAUX).map(n => `<button type="button" data-f="${n.id}" aria-pressed="${filtre === n.id}">${n.nom}</button>`).join('')}</div>
-        <p class="bf-at-compte">${nbFaits} / ${ORDRE.length} situations réussies</p>
+        <p class="bf-at-compte">${nbFaits} / ${ORDRE.length} situations réussies</p>
         ${B.NIVEAUX.filter(n => filtre === 'tous' || filtre === n.id).map(n => `<div class="bf-at-groupe"><p class="bf-at-groupe-t">${n.nom}</p><div class="bf-at-pastilles">${ORDRE.map((id, k) => (S[id].niv !== n.id ? '' :
           `<button type="button" data-k="${k}" class="${faits[id] ? 'fait' : ''}" aria-current="${k === courant}" title="${S[id].titre}" aria-label="Situation ${k + 1} : ${S[id].titre}${faits[id] ? ', réussie' : ''}">${faits[id] ? '✓' : k + 1}</button>`)).join('')}</div></div>`).join('')}
         <p class="bf-at-ici">Situation ${courant + 1} : ${S[ORDRE[courant]].titre}</p>`;
@@ -129,7 +129,7 @@
       return apres.find(k => !faits[ORDRE[k]] && k !== courant) ?? apres[0];
     }
 
-    /* ---------- figure : schéma et diagramme objet-action ---------- */
+    /* ---------- figure : schéma et diagramme objet-interaction ---------- */
     const figs = $('figs'), scZ = $('sc'), doZ = $('do');
     let vue = 'schema', vueChoisie = false;
     function montrerVue() {
@@ -173,7 +173,7 @@
       if (s.comp) etapes.push('comp');
       st = { etapes, etape: 'dist', dist: [], contacts: [], distOk: false, contactOk: false, air: null, erreurs: 0, sel: 0, fini: false,
         pos: s.forces.map(() => ({ pt: null, ang: null, etat: '', ok: false })), noms: s.forces.map(() => null), objets: melanger(verif.objets(s)) };
-      $('num').textContent = `Situation ${k + 1} / ${ORDRE.length}`;
+      $('num').textContent = `Situation ${k + 1} / ${ORDRE.length}`;
       $('niv').textContent = B.NIVEAUX.find(n => n.id === s.niv).nom;
       $('titre').textContent = s.titre;
       $('enonce').textContent = s.enonce || '';
@@ -219,7 +219,7 @@
       const n = st.etapes.indexOf(e);
       const puces = st.etapes.map((x, i) => `<button type="button" class="bf-at-puce${i < n || st.fini ? ' fait' : ''}${i === n && !st.fini ? ' ici' : ''}" data-e="${x}" aria-label="Étape ${i + 1} : ${ETAPES[x]}${i < n || st.fini ? ', faite' : ''}">${i < n || st.fini ? '✓' : i + 1}</button>`).join('');
       const tete = `<div class="bf-at-etapes"><div class="bf-at-puces" role="group" aria-label="Étapes du bilan">${puces}</div>
-        <p class="bf-at-etape-t">${st.fini ? 'Bilan terminé' : `Étape ${n + 1} / ${st.etapes.length} : ${ETAPES[e]}`}</p></div>`;
+        <p class="bf-at-etape-t">${st.fini ? 'Bilan terminé' : `Étape ${n + 1} / ${st.etapes.length} : ${ETAPES[e]}`}</p></div>`;
       blocEtapes.innerHTML = tete + '<div class="bf-at-corps-etape" data-a="etape"></div><div class="bf-at-actions" data-a="actions"></div>';
       blocEtapes.dataset.etape = st.fini ? 'fin' : e;
       blocEtapes.querySelectorAll('[data-e]').forEach(b => {
@@ -446,7 +446,7 @@
       });
       const finir = vue => {
         if (vue) s.forces.forEach((f, i) => { if (f.noms.indexOf(st.noms[i]) === -1) st.noms[i] = f.noms[0]; });
-        reussie(`<p>${s.forces.length <= 3 ? s.forces.map((f, i) => `${cap(f.lib)} : ${nomV(st.noms[i])}`).join(' ; ') + '.' : 'Les noms sont écrits sur le schéma et sur le diagramme objet-action.'}</p>`, vue);
+        reussie(`<p>${s.forces.length <= 3 ? s.forces.map((f, i) => `${cap(f.lib)} : ${nomV(st.noms[i])}`).join(' ; ') + '.' : 'Les noms sont écrits sur le schéma et sur le diagramme objet-interaction.'}</p>`, vue);
       };
       actions(() => {
         const sans = st.noms.findIndex(k => !k);
@@ -479,7 +479,7 @@
     function finie(z) {
       const k = suivante(), tous = ORDRE.every(id => lireFaits()[id]);
       z.innerHTML = `<p class="bf-at-bravo">✓ Situation réussie${tous ? ' : toutes les situations sont réussies !' : '.'}</p>
-        <p class="bf-at-q">Le diagramme objet-action et toutes les forces sont dessinés.${reactions(s).length ? ` En 1re et en Terminale, touche « ${nomV('R')} = ${nomV('RN')} + ${nomV('f')} » pour voir la réaction de chaque support.` : ''}</p>`;
+        <p class="bf-at-q">Le diagramme objet-interaction et toutes les forces sont dessinés.${reactions(s).length ? ` En 1re et en Terminale, touche « ${nomV('R')} = ${nomV('RN')} + ${nomV('f')} » pour voir la réaction de chaque support.` : ''}</p>`;
       const a = blocEtapes.querySelector('[data-a="actions"]');
       a.innerHTML = `<button type="button" class="btn-primary" data-b="suite">Situation ${k + 1} →</button><button type="button" class="btn-small" data-b="re">↺ Refaire</button>`;
       a.querySelector('[data-b="suite"]').onclick = () => charger(k);

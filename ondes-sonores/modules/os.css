@@ -97,12 +97,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
 .ph-exposant { margin-top: -16px; }
 .ph-exposant .ph-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
-.ph-exposant .ph-pm { width: 30px; height: 34px; font-size: .95rem; }
+.ph-exposant .ph-pm { width: 32px; height: 38px; font-size: .95rem; }
 @media (max-width: 400px) {
   .ph-champ-box.petit .ph-champ, .ph-sci .ph-champ-box.petit .ph-champ { width: 64px; }
   .ph-exposant .ph-champ { width: 48px; }
-  .ph-champ-box.petit .ph-pm { width: 28px; }
-  .ph-exposant .ph-pm { width: 26px; }
   .ph-x10 { font-size: 1.05rem; }
 }
 
@@ -124,7 +122,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte .er-contexte { color: var(--ink); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 /* tableaux (séries, exercices, corrections : repris de cinematique/modules/cin.css) */
 .ph-tableau { border-collapse: collapse; margin: 10px auto; font-variant-numeric: tabular-nums; }
@@ -260,9 +258,11 @@ sub, sup { font-size: .7em; line-height: 0; }
 .os-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 6px auto; font-family: var(--font-sans); }
 .os-svg text { font-family: var(--font-sans); }
 .os-txt-fig { font-size: 15px; font-weight: 800; fill: var(--ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.os-sphere { fill: none; stroke: var(--accent); stroke-width: 1.4; opacity: .55; }   /* contour d'une sphère centrée sur la source */
+.os-rappel { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 4; }
 .os-rayon { stroke: var(--ink-3); stroke-width: 1.4; stroke-dasharray: 6 4; }
-.os-carre { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 2; }
-.os-case { stroke: var(--accent); stroke-width: 1; opacity: .7; }
+.os-carre { fill: var(--cle-bg); fill-opacity: .82; stroke-linejoin: round; stroke: var(--accent); stroke-width: 2; }
+.os-case { fill: none; stroke: var(--accent); stroke-width: 1; opacity: .7; }
 .os-cote { stroke: var(--ink-2); stroke-width: 1.4; }
 .os-source { fill: var(--accent); }
 /* paroi */
@@ -344,7 +344,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .os-reussi { font-weight: 800; color: var(--success-text); }
 /* outil « mesurer une période » */
 .os-mesure-n { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
-.os-mesure-n .ph-lab { font-size: 1.05rem; }
+.os-mesure-n .ph-lab { font-size: 1.05rem; white-space: normal; }
 /* bouton « Écouter dans le simulateur » (exercices) */
 .os-voir { margin: 10px 0 0; }
 .os-voir-l { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -407,6 +407,15 @@ sub, sup { font-size: .7em; line-height: 0; }
 .son-b-nat.pur { background: var(--cle-bg); color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--accent); }
 .son-b-att { flex-basis: 100%; font-size: .85rem; color: var(--ink-2); }
 
+/* ---------- échelle de niveaux sonores (cours 3, fiche 3) ---------- */
+.os-echelle { max-width: 440px; margin: 10px auto; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.os-echelle p { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: center; margin: 0; padding: 8px 14px; background: var(--sheet); color: var(--ink); }
+.os-echelle p + p { border-top: 1px solid var(--line); }
+.os-echelle b { text-align: right; white-space: nowrap; }
+.os-echelle .os-ech-4 { background: color-mix(in srgb, var(--danger) 26%, var(--sheet)); }
+.os-echelle .os-ech-3 { background: color-mix(in srgb, var(--danger) 16%, var(--sheet)); }
+.os-echelle .os-ech-2 { background: color-mix(in srgb, var(--danger) 7%, var(--sheet)); }
+
 /* ---------- animation de l'air (SON.air) ---------- */
 .son-air { background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; padding: 8px 8px 10px; margin: 8px 0; }
 .son-air-svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; font-family: var(--font-sans); }
@@ -435,3 +444,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 /* rappel d'un chapitre précédent, discret (module 1 : longueur d'onde) */
 .os-rappel { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--line-strong); background: var(--paper-2); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: .95rem; }
 .os-rappel p { margin: 0; }
+
+/* ---------- exercice repris en route : questions déjà faites, repliées ---------- */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }

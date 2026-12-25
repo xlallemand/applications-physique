@@ -338,8 +338,15 @@
     memo[id] = st;
     return st;
   }
-  // prérequis maîtrisés (ceux de la classe choisie seulement : CO8, proposée en 1re, n'attend pas CO7, de Terminale)
-  function prerequisOk(id, memo) { return R[id].prerequis.every(p => !permise(p) || statut(p, memo) === 'm'); }
+  // prérequis dans la classe choisie : un prérequis d'une classe suivante est remplacé par ses propres prérequis
+  // (CO8, proposée en 1re, n'attend pas CO7, de Terminale, mais CO4, CO5 et CO6)
+  function prerequisDe(id) {
+    const l = [];
+    R[id].prerequis.forEach(p => (permise(p) ? [p] : prerequisDe(p)).forEach(x => { if (l.indexOf(x) < 0) l.push(x); }));
+    return l;
+  }
+  // prérequis maîtrisés
+  function prerequisOk(id, memo) { return prerequisDe(id).every(p => statut(p, memo) === 'm'); }
   const taux = id => stats(id).taux;
   // 3 compétences prioritaires (de la classe choisie) : à travailler ou fragiles, prérequis maîtrisés
   function priorites() {
@@ -355,7 +362,8 @@
     return s.taux < 0.8 || s.n < MIN_OCC ? 2 : 3;
   }
   /* Plan d'une séance de 5 questions : [{ comp, raison }]
-     - ids donnés (adresse #comp=…) ou réglage « Je choisis » : ces compétences, à tour de rôle ;
+     - ids donnés (adresse #comp=…) ou réglage « Je choisis » : ces compétences, à tour de rôle
+       (plus de 5 : les 5 vues le moins récemment, les autres viennent aux séances suivantes) ;
      - automatique : compétences de la classe dont les prérequis sont maîtrisés. D'abord celles à
        retravailler, sinon une nouvelle compétence (la plus basse dans la progression) ; 3 ou 4 questions
        dessus, une autre compétence à travailler ou nouvelle, et une compétence maîtrisée à réviser. */
@@ -364,7 +372,7 @@
     const choisis = ids && ids.length ? ids.filter(id => R[id]) : (!S.auto ? compsChoisies() : []);
     const plan = [];
     if (choisis.length) {
-      const l = choisis.slice().sort((a, b) => R[a].niveau - R[b].niveau);
+      const l = choisis.slice().sort((a, b) => (choisis.length > 5 ? stats(a).der - stats(b).der : 0) || R[a].niveau - R[b].niveau);
       for (let i = 0; plan.length < 5; i++) plan.push({ comp: l[i % l.length], raison: 'choisie' });
       return plan.sort((a, b) => R[a.comp].niveau - R[b.comp].niveau);
     }
@@ -476,7 +484,7 @@
     const memo = {}, st = id => statut(id, memo);
     const nb = suivi.notes.length;
     const ctx = document.querySelector('#entete .er-contexte');
-    if (ctx) ctx.innerHTML = nb ? 'Calculé sur tes <b>' + pluriel(nb, 'séance') + '</b> et ta Découverte (les 10 dernières questions de chaque compétence). Une compétence se débloque quand ses prérequis sont maîtrisés.'
+    if (ctx) ctx.innerHTML = nb ? 'Calculé sur tes <b>' + pluriel(nb, 'séance') + '</b> (les 10 dernières questions de chaque compétence). Une compétence se débloque quand ses prérequis sont maîtrisés.'
       : 'Fais la Découverte puis tes premières séances : chaque question est rangée avec sa compétence. Une compétence se débloque quand ses prérequis sont maîtrisés.';
     zone.innerHTML = '';
     // priorités
@@ -525,7 +533,7 @@
         const l = el('div', 'pm-ligne-r' + (s === 'v' ? ' pm-plus-tard' : ''), '<span class="pm-puce pm-s-' + s + '" aria-hidden="true"></span><span>' + x.titre + tagClasse(x) +
           ' <span class="pm-sr">(' + LIBS[s].toLowerCase() + ')</span></span><span class="pm-pct">' + (s === 'v' ? 'plus tard' : s === 'n' ? 'pas encore vue'
           : Math.round(taux(x.id) * 100) + ' % <small>(' + pluriel(stats(x.id).n, 'question') + ')</small>') + '</span>');
-        if (s === 'v') l.title = 'D’abord : ' + x.prerequis.filter(p => st(p) !== 'm').map(p => R[p].titre.replace(/<[^>]+>/g, '')).join(' ; ');
+        if (s === 'v') l.title = 'D’abord : ' + prerequisDe(x.id).filter(p => st(p) !== 'm').map(p => R[p].titre.replace(/<[^>]+>/g, '')).join(' ; ');
         cc.appendChild(l);
       });
       g.appendChild(cc);
@@ -571,6 +579,8 @@
       d.id = c.id;
       const t = bouton('pm-fr-t', '<span>' + c.titre + tagClasse(c) + ' <span class="pm-niv">niv. ' + c.niveau + '</span></span><span class="pm-chev" aria-hidden="true">▾</span>', () => {
         FI.comp = FI.comp === c.id ? null : c.id;
+        // l'adresse suit la fiche ouverte : un lien vers une fiche déjà ouverte puis refermée marche encore
+        history.replaceState(null, '', '#' + (FI.comp || FI.choix));
         dessiner();
         if (FI.comp) versVue(document.getElementById(c.id));
       });

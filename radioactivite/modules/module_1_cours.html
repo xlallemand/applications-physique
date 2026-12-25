@@ -38,8 +38,8 @@ const { o, nuc, n, partieTableau } = RAD;
 function composition(A, Z, s, titre) {
   return { titre, enonce: `<p class="crs-calc rad-lisible">Noyau ${nuc(A, Z, s)}</p>`, parties: [{ type: 'champs', q: 'Combien de protons et de neutrons ?', ligne: true,
     champs: [{ label: 'protons :', valeur: Z, tol: 0, entier: true, signe: false }, { label: 'neutrons :', valeur: A - Z, tol: 0, entier: true, signe: false }],
-    diag: v => (v[0] === A ? 'Le nombre de protons est Z, le nombre du bas.' : v[1] === A ? 'A compte tous les nucléons ; pour les neutrons seuls, retire les protons : A − Z.' : v[1] === A + Z ? 'Neutrons = A − Z, pas A + Z.' : 'Protons : Z ; neutrons : A − Z.'),
-    solution: `<p>${Z} protons et ${A} − ${Z} = <b>${A - Z} neutrons</b>.</p>` }] };
+    diag: v => (v[0] === A ? 'Le nombre de protons est Z, le nombre du bas.' : v[1] === A ? 'A compte tous les nucléons ; pour les neutrons seuls, retire les protons : A − Z.' : v[1] === A + Z ? 'Neutrons = A − Z, pas A + Z.' : 'Protons : Z ; neutrons : A − Z.'),
+    solution: `<p>${Z} protons et ${A} − ${Z} = <b>${A - Z} neutrons</b>.</p>` }] };
 }
 
 /* ---------- 1. Radioactivité naturelle et artificielle ---------- */
@@ -53,18 +53,18 @@ function etape1(c) {
       <div class="crs-defile"><table class="crs-tab">
         <tr><th colspan="4">Sources radioactives naturelles</th></tr>
         <tr><td>Eau de pluie</td><td>0,5 Bq/L</td><td>Eau de mer</td><td>14 Bq/L</td></tr>
-        <tr><td>Lait</td><td>70 Bq/L</td><td>Poisson</td><td>100 Bq/L</td></tr>
-        <tr><td>Pommes de terre</td><td>150 Bq/kg</td><td>Corps humain</td><td>120 Bq/L</td></tr>
+        <tr><td>Lait</td><td>70 Bq/L</td><td>Poisson</td><td>100 Bq/kg</td></tr>
+        <tr><td>Pommes de terre</td><td>150 Bq/kg</td><td>Corps humain</td><td>120 Bq/kg</td></tr>
         <tr><td>Terre sédimentaire</td><td>400 Bq/kg</td><td>Engrais phosphatés</td><td>3 000 Bq/kg</td></tr>
-        <tr><td>Terre granitique</td><td>8 000 Bq/kg</td><td>Uranium 238 (t<sub>1/2</sub> ≈ 4,5 milliards d'années)</td><td>37,2 MBq/kg</td></tr>
+        <tr><td>Terre granitique</td><td>8 000 Bq/kg</td><td>Uranium 238 (t<sub>1/2</sub> ≈ 4,5 milliards d'années)</td><td>12 MBq/kg</td></tr>
+        <tr><td colspan="3">Radium 226 (t<sub>1/2</sub> ≈ 1 600 ans), issu de l'uranium 238</td><td>37 TBq/kg</td></tr>
       </table></div>
       <div class="crs-defile"><table class="crs-tab">
         <tr><th colspan="2">Sources radioactives artificielles</th></tr>
-        <tr><td>Radium 226 (t<sub>1/2</sub> ≈ 1 600 ans)</td><td>330 TBq/kg</td></tr>
-        <tr><td>Césium 137 (t<sub>1/2</sub> ≈ 30 ans)</td><td>3 200 TBq/kg</td></tr>
-        <tr><td>Plutonium 239 (t<sub>1/2</sub> ≈ environ 24 000 ans)</td><td>2,3 TBq/kg</td></tr>
+        <tr><td>Césium 137 (t<sub>1/2</sub> ≈ 30 ans)</td><td>3 200 TBq/kg</td></tr>
+        <tr><td>Plutonium 239 (t<sub>1/2</sub> ≈ 24 000 ans)</td><td>2,3 TBq/kg</td></tr>
       </table></div>
-      <p>Nous sommes radioactifs : un litre de notre corps a une activité d'environ 120 Bq. Les sources artificielles du tableau se comptent en térabecquerels (1 TBq = 10<sup>12</sup> Bq) par kilogramme.</p>`)}`);
+      <p>Nous sommes radioactifs : un litre de notre corps a une activité d'environ 120 Bq. Les sources artificielles du tableau se comptent en térabecquerels (1 TBq = 10<sup>12</sup> Bq) par kilogramme.</p>`)}`);
   c.aToi(carte, [
     { parties: [{ type: 'choix', q: 'La radioactivité a-t-elle été inventée par l\'homme ?', melanger: false,
       options: [o('non', 'Non, c\'est un phénomène naturel'), o('oui', 'Oui, avec les centrales nucléaires')], bonne: 'non',
@@ -93,20 +93,20 @@ function etape2(c) {
           <li><b>A</b> : nombre de <b>nucléons</b> (protons + neutrons).</li></ul>
         <p>Nombre de neutrons : <b>A − Z</b>.</p></div>
     </div>
-    ${exemple(`<p class="crs-calc rad-lisible">${nuc(56, 26, 'Fe')} : 26 protons et 56 − 26 = <span class="c">30 neutrons</span></p>
-      <p class="crs-calc rad-lisible">${nuc(238, 92, 'U')} : 92 protons et 238 − 92 = <span class="c">146 neutrons</span></p>`, 'Exemples du cours')}`);
+    ${exemple(`<p class="crs-calc rad-lisible">${nuc(56, 26, 'Fe')} : 26 protons et 56 − 26 = <span class="c">30 neutrons</span></p>
+      <p class="crs-calc rad-lisible">${nuc(238, 92, 'U')} : 92 protons et 238 − 92 = <span class="c">146 neutrons</span></p>`, 'Exemples du cours')}`);
   c.aToi(carte, [
     composition(12, 6, 'C', 'Composition d\'un noyau'),
     composition(235, 92, 'U'),
     composition(60, 27, 'Co'),
     { titre: 'Écrire le symbole', enonce: '<p>Un noyau d\'oxygène (O) contient 8 protons et 9 neutrons.</p>', parties: [
-      { type: 'nombre', q: 'Combien a-t-il de nucléons ?', label: 'A =', valeur: 17, tol: 0, entier: true, signe: false,
-        diag: v => (v === 1 ? 'A = protons + neutrons, pas la différence.' : v === 8 || v === 9 ? 'A compte tous les nucléons : protons et neutrons.' : 'A = 8 + 9.'),
-        solution: 'A = 8 + 9 = 17 nucléons.' },
+      { type: 'nombre', q: 'Combien a-t-il de nucléons ?', label: 'A =', valeur: 17, tol: 0, entier: true, signe: false,
+        diag: v => (v === 1 ? 'A = protons + neutrons, pas la différence.' : v === 8 || v === 9 ? 'A compte tous les nucléons : protons et neutrons.' : 'A = 8 + 9.'),
+        solution: 'A = 8 + 9 = 17 nucléons.' },
       { type: 'choix', q: 'Quel est son symbole ?',
         options: [o('ok', `<span class="rad-lisible">${nuc(17, 8, 'O')}</span>`), o('inv', `<span class="rad-lisible">${nuc(8, 17, 'O')}</span>`), o('n', `<span class="rad-lisible">${nuc(9, 8, 'O')}</span>`), o('np', `<span class="rad-lisible">${nuc(17, 9, 'O')}</span>`)], bonne: 'ok',
         indices: { inv: 'A (les nucléons) s\'écrit en haut, Z (les protons) en bas.', n: 'En haut, on écrit A, le nombre de nucléons, pas le nombre de neutrons.', np: 'En bas, on écrit Z, le nombre de protons.' },
-        solution: `<span class="rad-lisible">${nuc(17, 8, 'O')}</span> : A = 17 en haut, Z = 8 en bas.` }] },
+        solution: `<span class="rad-lisible">${nuc(17, 8, 'O')}</span> : A = 17 en haut, Z = 8 en bas.` }] },
   ]);
   return carte;
 }
@@ -123,7 +123,7 @@ function etape3(c) {
   const iso = (a, b, oui, titre) => ({ titre, enonce: `<p class="crs-calc rad-lisible">${nuc(a.A, a.Z, a.s)} et ${nuc(b.A, b.Z, b.s)}</p>`, parties: [{ type: 'choix', q: 'Ces deux noyaux sont-ils isotopes ?', melanger: false,
     options: [o('oui', 'Oui'), o('non', 'Non')], bonne: oui ? 'oui' : 'non',
     indices: { oui: a.Z !== b.Z ? 'Regarde les nombres du bas : des isotopes ont le même Z.' : 'Ils ont le même Z mais aussi le même A : c\'est le même noyau.', non: 'Même Z (même élément) et A différents : ce sont des isotopes.' },
-    solution: oui ? `Même Z = ${a.Z}, A différents (${a.A} et ${b.A}) : isotopes.` : `Z différents (${a.Z} et ${b.Z}) : ce ne sont pas des isotopes, pas le même élément.` }] });
+    solution: oui ? `Même Z = ${a.Z}, A différents (${a.A} et ${b.A}) : isotopes.` : `Z différents (${a.Z} et ${b.Z}) : ce ne sont pas des isotopes, pas le même élément.` }] });
   c.aToi(carte, [
     iso(n(235, 92), n(238, 92), true, 'Isotopes ou non ?'),
     iso(n(14, 6), n(14, 7), false),

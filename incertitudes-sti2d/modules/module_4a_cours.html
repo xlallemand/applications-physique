@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : utiliser un outil numérique — Incertitudes de mesure (STI2D)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="sti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/notice.js"></script>
+<script src="sti.js"></script>
+<script src="glisser.js"></script>
+<script src="comparer.js"></script>
+<script src="outil.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · COURS</span>
+    <h2 class="er-titre">Incertitude d'une grandeur calculée</h2>
+    <p class="er-contexte">P = U × I, v = d ÷ Δt… La grandeur n'est pas mesurée, elle est <b>calculée</b>. Chaque mesure a son incertitude-type : un outil numérique donne celle du résultat.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours du module 4, première partie : incertitude-type composée avec un outil numérique (outil.js).
+   1. Ce que fait l'outil   2. S'en servir : glisser les valeurs, lancer, lire
+   Aucune formule de composition : elle n'est pas au programme de STI2D.
+   ============================================================ */
+const { exemple } = COURS;
+const { o, fr, demo, versCours, calcul, donneesCalcul, partiesOutil } = INC;
+
+function etape1(c_) {
+  const carte = c_.carte('1. Ce que fait l\'outil');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>On calcule P = U × I. U et I ont chacune une incertitude-type. Quelle est celle de P ?</p>
+      <div class="cle"><p>L'outil simule un très grand nombre d'expériences :</p>
+        <p><b class="cle-titre">1.</b> il tire au hasard une valeur de U et une valeur de I, en tenant compte de u(U) et de u(I) ;</p>
+        <p><b class="cle-titre">2.</b> il calcule P ;</p>
+        <p><b class="cle-titre">3.</b> il recommence 100 000 fois, puis donne la <b>moyenne</b> et l'<b>écart-type</b> des valeurs de P.</p></div>
+      <p>Cette méthode s'appelle la simulation de Monte-Carlo.</p>
+      <div class="cle"><p>Moyenne → <b>P</b></p><p>Écart-type → <b>u(P)</b>, directement</p></div>
+    </div>
+    ${exemple(`<p>U = 12,47 V avec u(U) = 0,053 V ; I = 2,45 A avec u(I) = 0,057 A.</p><p>L'outil affiche :</p>
+      <div class="sti-res"><p>moyenne : <b>30,552 W</b></p><p>écart-type : <b>0,7230 W</b></p></div>
+      ${demo(['> 2 chiffres significatifs :', 'u(P) = 0,72 W', '> Même dernière décimale :', 'P = 30,55 W'])}<p class="inc-res">P = 30,55 W avec l'incertitude-type u(P) = 0,72 W</p>`)}`);
+  c_.aToi(carte, [{ titre: 'Lire l\'affichage', enonce: `<p>Pour une vitesse v = ${fr('d', 'Δt')}, l'outil affiche :</p><div class="sti-res"><p>moyenne : <b>13,819 m·s<sup>−1</sup></b></p><p>écart-type : <b>0,3061 m·s<sup>−1</sup></b></p></div>`, parties: [
+    versCours({ type: 'choix', q: 'Que vaut u(v) ?', options: [o('e', 'l\'écart-type'), o('r', 'l\'écart-type divisé par √n'), o('m', 'la moyenne')], bonne: 'e', colonne: true, indices: { r: 'On divise par √n pour la moyenne de n vraies mesures (type A). Ici, l\'écart-type simulé est directement u(v).', m: 'La moyenne donne v.' }, solution: '<p>L\'écart-type est directement u(v).</p>' }),
+    versCours({ type: 'resultat', q: 'Écris le résultat.', nom: 'v', x: 13.819, u: .3061, unite: INC.MS, solution: demo([`u(v) = 0,31 ${INC.MS}`, '> 2 décimales :', `v = 13,82 ${INC.MS}`]) }) ] }]);
+  return carte;
+}
+function etape2(c_) {
+  const carte = c_.carte('2. Se servir de l\'outil'), R = calcul('resistance'), V = calcul('vitesse');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">1.</b> Je place chaque <b>valeur</b> et chaque <b>incertitude-type</b> dans l'outil.</p><p><b class="cle-titre">2.</b> Je lance la simulation.</p><p><b class="cle-titre">3.</b> J'écris le résultat avec les bons arrondis.</p></div>
+      <div class="crs-attention"><p><b class="cle-titre">La précision Δ n'est pas l'incertitude-type.</b></p><p>Si la notice donne Δ, je calcule d'abord u = ${fr('Δ', INC.rac('3'))}.</p></div>
+    </div>`);
+  c_.aToi(carte, [{ titre: V.titre, enonce: donneesCalcul(V), parties: partiesOutil(V).map(versCours) }, { titre: R.titre, enonce: donneesCalcul(R), parties: partiesOutil(R).map(versCours) }]);
+  return carte;
+}
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Dans l'outil : les valeurs et les <b>incertitudes-types</b>, pas les précisions Δ.</p></div><div class="cle"><p>Moyenne → valeur de la grandeur. Écart-type → son incertitude-type.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4_outil.html">S'entraîner avec l'outil →</a><a class="btn-secondary" style="text-decoration:none" href="module_4b_cours.html">Suite du cours : sources d'erreur</a><a class="btn-secondary" style="text-decoration:none" href="fiche_4.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+INC.menu('module_4a_cours');
+</script>
+</body>
+</html>

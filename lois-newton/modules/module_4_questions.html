@@ -28,36 +28,36 @@
    conversions km/h → m/s ; énoncé et unités de la deuxième loi.
    Valeurs choisies pour tomber juste (vérifiées par un script).
    ============================================================ */
-const { o, fq, fmt, cs, sci, hasard, melanger, partieAcc } = BF;
-const { V, SF, SFX, NUL, CALC, chrono } = LN;
+const { o, fq, cs, hasard, melanger, partieAcc } = BF;
+const { V, SF, SFX, NUL, CALC, chrono, demo, partieOrdre, n, fmt, moins, brut, res } = LN;
 const MS2 = 'm·s<sup>−2</sup>', MS = 'm·s<sup>−1</sup>';
 const rad = d => d * Math.PI / 180;
 const Maj = t => t[0].toUpperCase() + t.slice(1);
 
-// a à partir des forces : [système, m (kg), F (N), f (N)]
-const POUSSEES = [['une caisse', 25, 100, 40], ['un traîneau', 40, 90, 30], ['un palet', 0.20, 1.5, 0.30], ['une barque', 150, 400, 250], ['un chariot', 8.0, 30, 6.0]];
+// a à partir des forces : [système, m (kg), F (N), f (N)] (accord du participe : une… → tirée)
+const POUSSEES = [['une caisse', 25, 100, 40], ['un traîneau', 40, 90, 30], ['un palet', n('0,20'), 1.5, n('0,30')], ['une malle', 150, 400, 250], ['un chariot', n('8,0'), 30, n('6,0')]];
 function forcesA() {
-  const d = hasard(POUSSEES), S = d[2] - d[3], a = S / d[1];
-  return { theme: 'Accélération connaissant les forces', enonce: `<p>${Maj(d[0])} de masse ${fmt(d[1])} kg est tiré horizontalement par une force F = ${fmt(d[2])} N ; les frottements valent f = ${fmt(d[3])} N ; le poids et la réaction normale se compensent (référentiel terrestre supposé galiléen).</p>`,
-    parties: [fq.nombre('a) Valeur de la résultante des forces :', 'Σ F<sub>ext</sub> =', S, 'N', { signe: false, rel: .005, diag: x => (Math.abs(x - d[2] - d[3]) < 1e-9 ? 'Les frottements s\'opposent au mouvement : on soustrait.' : 'Σ F<sub>ext</sub> = F − f.'), solution: `<p>Σ F<sub>ext</sub> = F − f = ${fmt(d[2])} − ${fmt(d[3])} = ${fmt(S)} N</p>` }),
-      fq.nombre('b) Valeur de l\'accélération :', 'a =', a, MS2, { signe: false, rel: .01, calc: true, diag: x => (Math.abs(x - d[2] / d[1]) < 1e-9 ? 'Utilise la résultante, pas seulement F.' : Math.abs(x - S * d[1]) < 1e-6 ? 'a = Σ F / m : on divise.' : 'D\'après la deuxième loi de Newton, a = Σ F<sub>ext</sub> / m.'),
-        solution: `<p>Dans le référentiel terrestre supposé galiléen, d'après la deuxième loi de Newton : a = Σ F<sub>ext</sub> / m = ${fmt(S)} / ${fmt(d[1])} = ${fmt(a)} ${MS2}</p>` })] };
+  const d = hasard(POUSSEES), S = moins(d[2], d[3]), a = S / d[1];
+  return { theme: 'Accélération connaissant les forces', enonce: `<p>${Maj(d[0])} de masse ${fmt(d[1])} kg est ${d[0].startsWith('une ') ? 'tirée' : 'tiré'} horizontalement par une force F = ${fmt(d[2])} N ; les frottements valent f = ${fmt(d[3])} N ; le poids et la réaction normale se compensent (référentiel terrestre supposé galiléen).</p>`,
+    parties: [fq.nombre('a) Valeur de la résultante des forces :', 'Σ F<sub>ext</sub> =', +S, 'N', { affiche: fmt(S), signe: false, rel: .005, diag: x => (Math.abs(x - (+d[2] + +d[3])) < 1e-9 ? 'Les frottements s\'opposent au mouvement : on soustrait.' : 'Σ F<sub>ext</sub> = F − f.'), solution: demo(`Σ F<sub>ext</sub> = F − f = ${fmt(d[2])} − ${fmt(d[3])} = ${fmt(S)} N`) }),
+      fq.nombre('b) Valeur de l\'accélération :', 'a =', a, MS2, { affiche: brut(a, 2), signe: false, rel: .01, calc: true, diag: x => (Math.abs(x - d[2] / d[1]) < 1e-9 ? 'Utilise la résultante, pas seulement F.' : Math.abs(x - S * d[1]) < 1e-6 ? 'a = Σ F / m : on divise.' : 'D\'après la deuxième loi de Newton, a = Σ F<sub>ext</sub> / m.'),
+        solution: `<p>Dans le référentiel terrestre supposé galiléen, d'après la deuxième loi de Newton, ${SFX} = m ${V('a')}, donc :</p>${demo(`a = Σ F<sub>ext</sub> / m = ${fmt(S)} / ${fmt(d[1])} = ${res(a, 2, MS2)}`)}` })] };
 }
 // Σ F à partir du mouvement : [système, m (kg), v1 (km/h), v2 (km/h), Δt (s)]
-const MOUVEMENTS = [['une moto', 200, 0, 72, 4.0], ['une voiture', 1200, 72, 0, 4.0], ['un bus', 1.2e4, 0, 36, 10], ['un scooter', 120, 0, 54, 6.0], ['une voiture', 1000, 90, 0, 5.0]];
+const MOUVEMENTS = [['une moto', 200, 0, 72, n('4,0')], ['une voiture', 1200, 72, 0, n('4,0')], ['un bus', n('1,2 × 10<sup>4</sup>', 1.2e4), 0, 36, 10], ['un scooter', 120, 0, 54, n('6,0')], ['une voiture', 1000, 90, 0, n('5,0')]];
 function mouvementF() {
   const d = hasard(MOUVEMENTS), v1 = d[2] / 3.6, v2 = d[3] / 3.6, a = (v2 - v1) / d[4], F = d[1] * Math.abs(a), frein = v2 < v1;
   return { theme: 'Résultante connaissant le mouvement', enonce: `<p>${Maj(d[0])} de masse ${fmt(d[1])} kg passe en ligne droite de ${fmt(d[2])} km/h à ${fmt(d[3])} km/h en ${fmt(d[4])} s, avec une accélération constante (référentiel terrestre supposé galiléen).</p>`,
-    parties: [fq.nombre(`a) Valeur de l'accélération (a = |Δv| / Δt, vitesses en ${MS}) :`, 'a =', Math.abs(a), MS2, { signe: false, rel: .01, calc: true,
-        diag: x => (Math.abs(x - Math.abs(d[3] - d[2]) / d[4]) < 1e-6 ? 'Convertis d\'abord les vitesses en m·s<sup>−1</sup> (on divise par 3,6).' : 'a = |v<sub>2</sub> − v<sub>1</sub>| / Δt, vitesses en m·s<sup>−1</sup>.'),
-        solution: `<p>${fmt(Math.max(d[2], d[3]))} km/h = ${fmt(Math.max(v1, v2))} ${MS} ; a = ${fmt(Math.max(v1, v2))} / ${fmt(d[4])} = ${fmt(Math.abs(a))} ${MS2}</p>` }),
-      fq.nombre('b) Valeur de la résultante des forces :', 'Σ F<sub>ext</sub> =', F, 'N', { signe: false, rel: .01, calc: true, diag: () => 'D\'après la deuxième loi de Newton, Σ F<sub>ext</sub> = m × a.',
-        solution: `<p>Σ F<sub>ext</sub> = m × a = ${fmt(d[1])} × ${fmt(Math.abs(a))} = ${F >= 1e4 ? sci(F, 2) : fmt(F)} N</p>` }),
+    parties: [fq.nombre(`a) Valeur de l'accélération (a = |Δv| / Δt, vitesses en ${MS}) :`, 'a =', Math.abs(a), MS2, { affiche: brut(a < 0 ? -a : a, 2), signe: false, rel: .01, calc: true,
+        diag: x => (Math.abs(x - Math.abs(d[3] - d[2]) / d[4]) < 1e-6 ? 'Convertis d\'abord les vitesses en m·s<sup>−1</sup> (on divise par 3,6).' : 'a = |v<sub>2</sub> − v<sub>1</sub>| / Δt, vitesses en m·s<sup>−1</sup>.'),
+        solution: demo(`${fmt(Math.max(d[2], d[3]))} km/h = ${fmt(Math.max(v1, v2))} ${MS} ; a = ${fmt(Math.max(v1, v2))} / ${fmt(d[4])} = ${res(Math.abs(a), 2, MS2)}`) }),
+      fq.nombre('b) Valeur de la résultante des forces :', 'Σ F<sub>ext</sub> =', F, 'N', { affiche: brut(F, 2), signe: false, rel: .01, calc: true, diag: () => 'D\'après la deuxième loi de Newton, Σ F<sub>ext</sub> = m × a.',
+        solution: demo(`Σ F<sub>ext</sub> = m × a = ${fmt(d[1])} × ${brut(Math.abs(a), 2)} = ${res(F, 2, 'N')}`) }),
       fq.choix(`c) Sens de ${SF} :`, [o('avant', 'dans le sens du mouvement'), o('arriere', 'dans le sens opposé au mouvement')], frein ? 'arriere' : 'avant', { melanger: false,
         indice: `${SF} a le sens de Δ${V('v')} : la vitesse augmente-t-elle ou diminue-t-elle ?`, solution: `<p>${frein ? 'Le véhicule ralentit : Σ <span class="vec-nom">F</span> est vers l\'arrière.' : 'Le véhicule accélère : Σ <span class="vec-nom">F</span> est vers l\'avant.'}</p>` })] };
 }
 const CHRONOS = [['accelere', 'avant', 'La vitesse augmente : Σ <span class="vec-nom">F</span> dans le sens du mouvement.'], ['ralenti', 'arriere', 'La vitesse diminue : Σ <span class="vec-nom">F</span> dans le sens opposé au mouvement.'],
-  ['uniforme', 'nulle', 'Mouvement rectiligne uniforme : Σ <span class="vec-nom">F</span> = <span class="vec-nom">0</span>.'], ['courbe', 'interieur', 'Trajectoire courbe : Σ <span class="vec-nom">F</span> vers l\'intérieur de la courbe.']];
+  ['uniforme', 'nulle', 'Mouvement rectiligne uniforme : Σ <span class="vec-nom">F</span> = <span class="vec-nom">0</span>.'], ['courbe', 'interieur', 'Trajectoire courbe : Σ <span class="vec-nom">F</span> vers l\'intérieur de la courbe.']];
 function chronoQ(c) {
   return { theme: 'Sens de la résultante', enonce: `<p>Chronophotographie d'un système, positions à intervalles de temps égaux (référentiel terrestre supposé galiléen).</p>${chrono({ type: c[0], sens: hasard([1, -1]) })}`,
     parties: [fq.choix(`Comment est dirigée ${SF} ?`, [o('avant', 'dans le sens du mouvement'), o('arriere', 'dans le sens opposé au mouvement'), o('interieur', 'vers l\'intérieur de la courbe'), o('nulle', 'elle est nulle')], c[1],
@@ -66,41 +66,87 @@ function chronoQ(c) {
 const FORCES = [[[0, 2], [3, 0], [0, -2]], [[-1, 0], [0, 3], [0, -1], [3, 0]], [[0, -3], [2, 0], [0, 1]], [[0, 2], [-2, 0], [0, -4]], [[2, 0], [0, -1], [-4, 0]]];
 function traceA() {
   return { theme: 'Sens de la résultante', enonce: `<p>Des forces s'exercent sur un système ; leur somme ${SF} est tracée en noir.</p>`,
-    parties: [partieAcc({ forces: hasard(FORCES).map((x, i) => ({ nom: `F_${i + 1}`, coord: x })), etendue: 4, solution: `<p>${V('a')} = ${SF} / m : même direction et même sens.</p>` })] };
+    parties: [partieAcc({ forces: hasard(FORCES).map((x, i) => ({ nom: `F_${i + 1}`, coord: x })), etendue: 4, solution: `<p>${V('a')} = ${SF} / m : même direction et même sens.</p>` })] };
 }
-const VECTEURS = [[10, 30], [20, 60], [15, 40], [12, 20], [8.0, 50], [25, 35]];
+const VECTEURS = [[10, 30], [20, 60], [15, 40], [12, 20], [n('8,0'), 50], [25, 35]];
 function projection() {
   const v = hasard(VECTEURS), Fx = v[0] * Math.cos(rad(v[1])), Fy = v[0] * Math.sin(rad(v[1]));
-  return { theme: 'Projections', enonce: `<p>Une force de valeur F = ${fmt(v[0])} N fait un angle α = ${v[1]}° avec l'axe Ox, vers le haut et la droite.</p>`,
-    parties: [fq.nombre('a) Coordonnée sur Ox (3 chiffres significatifs) :', 'F<sub>x</sub> =', Fx, 'N', { rel: .015, calc: true, cs: 3, diag: x => (Math.abs(x - Fy) < .02 * Fy ? 'Sur l\'axe de l\'angle, c\'est le cosinus.' : 'F<sub>x</sub> = F × cos α (calculatrice en degrés).'), solution: `<p>F<sub>x</sub> = ${fmt(v[0])} × cos ${v[1]}° = ${cs(Fx, 3)} N</p>` }),
-      fq.nombre('b) Coordonnée sur Oy :', 'F<sub>y</sub> =', Fy, 'N', { rel: .015, calc: true, cs: 3, diag: x => (Math.abs(x - Fx) < .02 * Fx ? 'Sur Oy, c\'est le sinus de l\'angle avec Ox.' : 'F<sub>y</sub> = F × sin α.'), solution: `<p>F<sub>y</sub> = ${fmt(v[0])} × sin ${v[1]}° = ${cs(Fy, 3)} N</p>` })] };
+  return { theme: 'Projections', enonce: `<p>Une force de valeur F = ${fmt(v[0])} N fait un angle α = ${v[1]}° avec l'axe Ox, vers le haut et la droite.</p>`,
+    parties: [fq.nombre('a) Coordonnée sur Ox (2 chiffres significatifs) :', 'F<sub>x</sub> =', Fx, 'N', { rel: .045, calc: true, affiche: brut(Fx, 2), diag: x => (Math.abs(x - Fy) < .02 * Fy ? 'Sur l\'axe de l\'angle, c\'est le cosinus.' : 'F<sub>x</sub> = F × cos α (calculatrice en degrés).'), solution: demo(`F<sub>x</sub> = ${fmt(v[0])} × cos ${v[1]}° = ${res(Fx, 2, 'N')}`) }),
+      fq.nombre('b) Coordonnée sur Oy :', 'F<sub>y</sub> =', Fy, 'N', { rel: .045, calc: true, affiche: brut(Fy, 2), diag: x => (Math.abs(x - Fx) < .02 * Fx ? 'Sur Oy, c\'est le sinus de l\'angle avec Ox.' : 'F<sub>y</sub> = F × sin α.'), solution: demo(`F<sub>y</sub> = ${fmt(v[0])} × sin ${v[1]}° = ${res(Fy, 2, 'N')}`) })] };
 }
 const PENTES = [10, 15, 20, 25, 30];
 function pente() {
   const al = hasard(PENTES), a = 9.81 * Math.sin(rad(al));
-  return { theme: 'Plan incliné', enonce: `<p>Un skieur descend une piste rectiligne inclinée de α = ${al}° sur l'horizontale, sans frottements ; g = 9,81 N·kg<sup>−1</sup>. Axe x le long de la pente, vers le bas (référentiel terrestre supposé galiléen).</p>`,
-    parties: [fq.nombre('Valeur de son accélération (3 chiffres significatifs) :', 'a<sub>x</sub> =', a, MS2, { signe: false, rel: .015, calc: true, cs: 3,
-      diag: x => (Math.abs(x - 9.81 * Math.cos(rad(al))) < .02 * 9.81 ? 'Le long de la pente : P<sub>x</sub> = P sin α, donc a<sub>x</sub> = g sin α.' : Math.abs(x - 9.81) < .05 ? 'Seule la composante du poids le long de la pente fait accélérer le skieur.' : 'Projette la deuxième loi sur x : m g sin α = m a<sub>x</sub>.'),
-      solution: `<p>Sur x : m × g × sin α + 0 = m × a<sub>x</sub>, donc a<sub>x</sub> = g sin α = 9,81 × sin ${al}° = ${cs(a, 3)} ${MS2}</p>` })] };
+  return { theme: 'Plan incliné', enonce: `<p>Un skieur descend une piste rectiligne inclinée de α = ${al}° sur l'horizontale, sans frottements ; g = 9,81 N·kg<sup>−1</sup>. Axe x le long de la pente, vers le bas (référentiel terrestre supposé galiléen).</p>`,
+    parties: [fq.nombre('Valeur de son accélération (3 chiffres significatifs) :', 'a<sub>x</sub> =', a, MS2, { signe: false, rel: .015, calc: true, cs: 3,
+      diag: x => (Math.abs(x - 9.81 * Math.cos(rad(al))) < .02 * 9.81 ? 'Le long de la pente : P<sub>x</sub> = P sin α, donc a<sub>x</sub> = g sin α.' : Math.abs(x - 9.81) < .05 ? 'Seule la composante du poids le long de la pente fait accélérer le skieur.' : 'Projette la deuxième loi sur x : m g sin α = m a<sub>x</sub>.'),
+      solution: `<p>En projection sur x :</p>${demo(`P<sub>x</sub> + R<sub>N,x</sub> = m × a<sub>x</sub> ⟺ m × g × sin α + 0 = m × a<sub>x</sub> ⟺ a<sub>x</sub> = g × sin α = 9,81 × sin ${al}° = <span class="c">${cs(a, 3)} ${MS2}</span>`)}` })] };
+}
+// pente avec frottements : [système, m (kg), α (°), f (N)]
+const PENTES_F = [['un skieur', 80, 20, 60], ['une luge', 60, 15, 50], ['un skieur', 75, 25, 90], ['une caisse', 25, 30, 40]];
+function penteFrottements() {
+  const d = hasard(PENTES_F), Px = d[1] * 9.81 * Math.sin(rad(d[2])), S = Px - d[3], a = S / d[1];
+  return { theme: 'Plan incliné', enonce: `<p>${Maj(d[0])} de masse m = ${d[1]} kg descend en ligne droite une pente inclinée de α = ${d[2]}° sur l'horizontale. Les frottements, opposés au mouvement, valent f = ${d[3]} N ; g = 9,81 N·kg<sup>−1</sup>. Axe x le long de la pente, vers le bas (référentiel terrestre supposé galiléen).</p>`,
+    parties: [fq.nombre('a) Coordonnée sur x de la résultante des forces (3 chiffres significatifs) :', 'Σ F<sub>x</sub> =', S, 'N', { signe: false, rel: .015, calc: true, cs: 3,
+        diag: x => (Math.abs(x - Px) < .01 * Px ? 'Tu as oublié les frottements, opposés au mouvement.' : Math.abs(x - Px - d[3]) < .01 * Px ? 'Les frottements sont opposés à l\'axe x : on soustrait f.' : Math.abs(x - d[1] * 9.81 * Math.cos(rad(d[2])) + d[3]) < .01 * d[1] * 9.81 ? 'Le long de la pente, c\'est P × sin α.' : 'Σ F<sub>x</sub> = m × g × sin α − f (la réaction normale a une coordonnée nulle sur x).'),
+        solution: demo(`Σ F<sub>x</sub> = m × g × sin α − f = ${d[1]} × 9,81 × sin ${d[2]}° − ${d[3]} = <span class="c">${cs(S, 3)} N</span>`) }),
+      fq.nombre('b) Valeur de l\'accélération (2 chiffres significatifs) :', 'a<sub>x</sub> =', a, MS2, { signe: false, rel: .03, calc: true, affiche: brut(a, 2),
+        diag: x => (Math.abs(x - 9.81 * Math.sin(rad(d[2]))) < .05 ? 'g × sin α, c\'est sans frottements.' : 'm × a<sub>x</sub> = Σ F<sub>x</sub> : divise par la masse.'),
+        solution: demo(`m × a<sub>x</sub> = Σ F<sub>x</sub> ⟺ a<sub>x</sub> = Σ F<sub>x</sub> / m = ${cs(S, 3)} / ${d[1]} = <span class="c">${brut(a, 2)} ${MS2}</span>`) })] };
+}
+// rédaction : [énoncé, étapes de la copie (système, référentiel, bilan, loi, projection, calcul)]
+const ETAPES = [['sys', 'le système', 'Le système est défini en premier : c\'est lui qui subit les forces.', 1], ['ref', 'le référentiel', 'Le référentiel galiléen est annoncé dès le début, avec le système.', 1],
+  ['bil', 'le bilan des forces', 'Le bilan des forces vient après le système et le référentiel, et avant la deuxième loi.', 2], ['loi', 'la deuxième loi de Newton', 'La deuxième loi (vecteurs) s\'écrit après le bilan des forces, avant de projeter.', 3],
+  ['pro', 'la projection', 'On projette la relation vectorielle : la projection vient juste après la deuxième loi.', 4], ['cal', 'le calcul', 'L\'application numérique vient en dernier.', 5]];
+const COPIES = [
+  [`Une caisse de masse 25 kg est tirée sur un sol horizontal par une force horizontale F = 100 N ; les frottements valent f = 40 N. On cherche son accélération.`,
+    ['Système : {caisse}.', 'Référentiel terrestre supposé galiléen.', `Bilan des forces : ${V('P')}, ${V('R', 'N')}, ${V('F')} et ${V('f')}.`, `D'après la deuxième loi de Newton, ${V('P')} + ${V('R', 'N')} + ${V('F')} + ${V('f')} = m ${V('a')}.`,
+      'Sur l\'axe x (sens du mouvement) : 0 + 0 + F − f = m × a<sub>x</sub>.', `a<sub>x</sub> = (100 − 40) / 25 = 2,4 ${MS2}.`]],
+  [`Un skieur descend une piste rectiligne inclinée de α = 20°, sans frottements. On cherche son accélération.`,
+    ['Système : {skieur}.', 'Référentiel terrestre supposé galiléen.', `Bilan des forces : ${V('P')} et ${V('R', 'N')}.`, `D'après la deuxième loi de Newton, ${V('P')} + ${V('R', 'N')} = m ${V('a')}.`,
+      'Sur l\'axe x (le long de la pente, vers le bas) : m × g × sin α + 0 = m × a<sub>x</sub>.', `a<sub>x</sub> = 9,81 × sin 20° = 3,36 ${MS2}.`]],
+];
+function ordre(c) {
+  return { theme: 'Rédaction', enonce: `<p>${c[0]}</p>`,
+    parties: [partieOrdre({ q: 'Remets la rédaction dans l\'ordre : touche les étapes, de la première à la dernière.', etapes: c[1].map((t, i) => ({ t, rang: ETAPES[i][3], ind: ETAPES[i][2] })) })] };
+}
+function oubli(c) {
+  const k = Math.floor(Math.random() * 5);      // étape oubliée (jamais le calcul)
+  return { theme: 'Rédaction', enonce: `<p>${c[0]}</p><p>Copie d'un élève :</p><div class="ln-copie">${c[1].filter((t, i) => i !== k).map(t => `<p>${t}</p>`).join('')}</div>`,
+    parties: [fq.choix('Quelle étape a été oubliée ?', ETAPES.slice(0, 5).map(e => o(e[0], e[1])), ETAPES[k][0], { melanger: false, colonne: true,
+      indices: ETAPES.slice(0, 5).reduce((r, e, i) => (i === k ? r : Object.assign(r, { [e[0]]: `Cette étape est dans la copie : « ${c[1][i]} »` })), {}),
+      solution: `<p>Il manque ${ETAPES[k][1]} : « ${c[1][k]} »</p>` })] };
 }
 const VITESSES = [36, 54, 72, 90, 108, 126, 50];
 function conversion() {
   const v = hasard(VITESSES);
-  return { theme: 'Conversion', parties: [fq.nombre(`Convertis ${v} km/h en ${MS}.`, 'v =', v / 3.6, MS, { signe: false, rel: .01, cs: 3, calc: v % 18 !== 0,
-    diag: x => (Math.abs(x - v * 3.6) < 1e-6 ? 'Pour passer des km/h aux m/s, on divise par 3,6.' : '1 km/h = 1 000 m / 3 600 s : on divise par 3,6.'), solution: `<p>v = ${v} / 3,6 = ${cs(v / 3.6, 3)} ${MS}</p>` })] };
+  return { theme: 'Conversion', parties: [fq.nombre(`Convertis ${v} km/h en ${MS}.`, 'v =', v / 3.6, MS, { signe: false, rel: .01, cs: 3, calc: v % 18 !== 0,
+    diag: x => (Math.abs(x - v * 3.6) < 1e-6 ? 'Pour passer des km/h aux m/s, on divise par 3,6.' : '1 km/h = 1 000 m / 3 600 s : on divise par 3,6.'), solution: demo(`v = ${v} / 3,6 = ${cs(v / 3.6, 3)} ${MS}`) })] };
 }
 function enonceQ() {
-  return { theme: 'Énoncé', parties: [fq.choix('Dans la deuxième loi de Newton, Σ F<sub>ext</sub> = m × a, les unités sont :', [o('ok', `N, kg, ${MS2}`), o('g', `N, g, ${MS2}`), o('ms', `N, kg, ${MS}`), o('kgf', `kg, N, ${MS2}`)], 'ok',
-    { indices: { g: 'La masse est en kilogrammes.', ms: 'L\'accélération est en m·s<sup>−2</sup>.', kgf: 'La force est en newtons, la masse en kilogrammes.' }, solution: `<p>F en N, m en kg, a en ${MS2} (1 N = 1 kg·${MS2}).</p>` })] };
+  return { theme: 'Énoncé', parties: [fq.choix('Dans la deuxième loi de Newton, Σ F<sub>ext</sub> = m × a, les unités sont :', [o('ok', `N, kg, ${MS2}`), o('g', `N, g, ${MS2}`), o('ms', `N, kg, ${MS}`), o('kgf', `kg, N, ${MS2}`)], 'ok',
+    { indices: { g: 'La masse est en kilogrammes.', ms: 'L\'accélération est en m·s<sup>−2</sup>.', kgf: 'La force est en newtons, la masse en kilogrammes.' }, solution: `<p>F en N, m en kg, a en ${MS2} (1 N = 1 kg·${MS2}).</p>` })] };
 }
 
 BF.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 4 · QUESTIONS', titre: 'Deuxième loi de Newton',
-  intro: '<p class="er-contexte">10 questions : accélération à partir des forces, résultante à partir du mouvement, sens de la résultante, projections, plan incliné, conversions. Garde ta calculatrice à portée de main.</p>',
+  intro: '<p class="er-contexte">10 questions : accélération à partir des forces, résultante à partir du mouvement, sens de la résultante, projections, plan incliné (avec et sans frottements), rédaction. Garde ta calculatrice à portée de main.</p>',
   questions: () => {
-    const ch = melanger(CHRONOS);
-    return melanger([forcesA(), forcesA(), mouvementF(), mouvementF(), chronoQ(ch[0]), traceA(), projection(), pente(), conversion(), enonceQ()]);
+    const ch = melanger(CHRONOS), cop = melanger(COPIES);
+    return melanger([forcesA(), penteFrottements(), mouvementF(), ordre(cop[0]), oubli(cop[1]), chronoQ(ch[0]), traceA(), projection(), pente(), hasard([conversion, enonceQ])()]);
+  },
+  // cours à revoir pour chaque thème raté (écran de fin)
+  cours: {
+    'Accélération connaissant les forces': ['module_4c_cours.html', 'Cours : accélération connaissant les forces'],
+    'Résultante connaissant le mouvement': ['module_4b_cours.html', 'Cours : résultante connaissant le mouvement'],
+    'Sens de la résultante': ['module_4d_cours.html', 'Cours : sens et direction de la résultante'],
+    'Projections': ['module_4e_cours.html', 'Cours : projections sur des axes'],
+    'Plan incliné': ['module_4e_cours.html', 'Cours : projections sur des axes'],
+    'Rédaction': ['module_4c_cours.html', 'Cours : accélération connaissant les forces'],
+    'Conversion': ['module_4b_cours.html', 'Cours : résultante connaissant le mouvement'],
+    'Énoncé': ['module_4a_cours.html', 'Cours : énoncé de la deuxième loi'],
   },
   revoir: { href: 'module_4a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'module_5.html', label: 'Module 5 : exercices →' },

@@ -28,7 +28,7 @@
   const n3 = v => (Math.abs(v) < 1e-3 && v !== 0 ? CU.sci(v, 2) : fmt(+v.toPrecision(3)));
 
   function simTir(zone) {
-    const st = { v0: 8, al: 50, h: 2, astre: 'terre', objet: 'bille', cible: 'panier', t: 0, joue: false, vit: 1, plusieurs: false, courbe: 'y', lances: [] };
+    const st = { v0: 8, al: 50, h: 2, astre: 'terre', objet: 'bille', cible: 'panier', t: 0, joue: false, vit: 1, plusieurs: false, courbe: 'y', lances: [], pause: false };   // pause : animation arrêtée par l'élève
     const c = CU.cadre(zone, {
       badge: 'MODULE 3 · SIMULATEUR', titre: 'Tir dans le champ de pesanteur',
       bande: '<div class="cu-eqs" data-a="eqs"></div>',
@@ -47,21 +47,23 @@
         { id: 'courbes', html: `<div class="cu-seg" role="group" aria-label="Courbe affichée">${[['x', 'x(t)'], ['y', 'y(t)'], ['vx', 'v<sub>x</sub>(t)'], ['vy', 'v<sub>y</sub>(t)']].map(([k, n]) => `<button type="button" data-courbe="${k}" aria-pressed="${k === st.courbe}">${n}</button>`).join('')}</div>
             <svg class="cu-mini" data-a="graphe" viewBox="0 0 300 170" role="img" aria-label="Courbe en fonction du temps, avec la date actuelle"></svg><p class="cu-petit" data-a="grTxt"></p>` },
         { id: 'defis', html: '<div data-a="defis"></div>' },
-        { id: 'bilan', html: `<div class="cu-bilan"><div class="cle"><p>Chute libre : ${V('a')} = ${V('g')}, la même pour tous les objets (la masse ne joue aucun rôle sans air).</p></div>
-            <div class="cle"><p>x(t) = (v<sub>0</sub> cos α) t : v<sub>x</sub> est <b>constante</b> ; y(t) = −½ g t² + (v<sub>0</sub> sin α) t + h ; trajectoire : parabole, dans le plan vertical de ${V('v', '0')}.</p></div>
-            <div class="cle"><p>Au sommet, v<sub>y</sub> = 0. Pour h = 0, la portée est maximale pour α = 45°.</p></div>
+        { id: 'bilan', html: `<div class="cu-bilan"><div class="cle"><p>Chute libre : ${V('a')} = ${V('g')}, la même pour tous les objets (la masse ne joue aucun rôle sans air).</p></div>
+            <div class="cle"><p>x(t) = (v<sub>0</sub> cos α) t : v<sub>x</sub> est <b>constante</b> ; y(t) = −½ g t² + (v<sub>0</sub> sin α) t + h ; trajectoire : parabole, dans le plan vertical de ${V('v', '0')}.</p></div>
+            <div class="cle"><p>Au sommet, v<sub>y</sub> = 0. Pour h = 0, la portée est maximale pour α = 45°.</p></div>
             <div class="cle"><p>Plus g est faible (Lune, Mars, comète), plus le vol est long et haut.</p></div></div>` },
       ],
-      surOnglet: id => { if (id === 'bilan') window.SOM.marquer({ fait: true }); if (id === 'courbes') { courbe(); verifier(); } },
+      surOnglet: id => { if (id === 'courbes') { courbe(); verifier(); } },
     });
     const $ = c.$;
     const g = () => ASTRES.find(a => a.id === st.astre).g;
 
     /* ---------- Modèle ---------- */
     function modele() {
-      const a = rad(st.al), vx = st.v0 * Math.cos(a), vy = st.v0 * Math.sin(a), G = g();
+      // les erreurs d'arrondi de l'ordinateur (cos 90° = 6 × 10⁻¹⁷) sont ramenées à 0
+      const net = (v, ref) => (Math.abs(v) < 1e-9 * ref ? 0 : v);
+      const a = rad(st.al), vx = net(st.v0 * Math.cos(a), st.v0), vy = net(st.v0 * Math.sin(a), st.v0), G = g();
       const tc = (vy + Math.sqrt(vy * vy + 2 * G * st.h)) / G || 0;
-      return { vx, vy, G, tc, pos: t => [vx * t, st.h + vy * t - G * t * t / 2], vit: t => [vx, vy - G * t] };
+      return { vx, vy, G, tc, pos: t => [vx * t, net(st.h + vy * t - G * t * t / 2, st.h + st.v0)], vit: t => [vx, net(vy - G * t, st.v0 + Math.sqrt(G * st.h))] };
     }
     // durée de l'animation : temps réel, ou comprimé à 4 s pour un vol long
     const facteur = m => Math.max(1, m.tc / 4);
@@ -112,15 +114,19 @@
       sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
       sv.innerHTML = d;
       valeurs(m);
+      if (c.zone.querySelector('[data-s="courbes"].actif')) courbe();      // le point suit la balle sur la courbe affichée
     }
     function valeurs(m) {
       const p = m.pos(st.t), v = m.vit(st.t);
-      $('val').innerHTML = `t = <b>${n3(st.t)} s</b> · x = <b>${n3(p[0])} m</b> · y = <b>${n3(Math.max(0, p[1]))} m</b> · v<sub>x</sub> = <b>${n3(v[0])}</b> · v<sub>y</sub> = <b>${n3(v[1])}</b> m·s<sup>−1</sup>` +
+      $('val').innerHTML = `t = <b>${n3(st.t)} s</b> · x = <b>${n3(p[0])} m</b> · y = <b>${n3(Math.max(0, p[1]))} m</b> · v<sub>x</sub> = <b>${n3(v[0])}</b> · v<sub>y</sub> = <b>${n3(v[1])}</b> m·s<sup>−1</sup>` +
         (facteur(m) > 1.01 ? ` <span class="cu-petit">(animation accélérée × ${n3(facteur(m))})</span>` : '');
       const vx = m.vx, vy = m.vy, G = m.G, sg = k => (k < 0 ? ' − ' : ' + ');
       const k2 = G / (2 * vx * vx);
-      $('eqs').innerHTML = `x(t) = ${n3(vx)} t &nbsp;·&nbsp; y(t) = −${n3(G / 2)} t<sup>2</sup>${sg(vy)}${n3(Math.abs(vy))} t + ${n3(st.h)}` +
-        (Math.abs(vx) > 1e-9 ? ` &nbsp;·&nbsp; trajectoire : y = −${n3(k2)} x<sup>2</sup>${sg(vy / vx)}${n3(Math.abs(vy / vx))} x + ${n3(st.h)}` : ' &nbsp;·&nbsp; tir vertical : x = 0');
+      // terme « + k u » (rien si k est nul à l'affichage) ; membre sans terme : 0
+      const nul = k => !(Math.abs(k) > 1e-9), terme = (k, u) => (nul(k) ? '' : `${sg(k)}${n3(Math.abs(k))}${u}`);
+      const xt = nul(vx) ? '0' : `${n3(vx)} t`;
+      $('eqs').innerHTML = `x(t) = ${xt} &nbsp;·&nbsp; y(t) = −${n3(G / 2)} t<sup>2</sup>${terme(vy, ' t')}${terme(st.h, '')}` +
+        (Math.abs(vx) > 1e-9 ? ` &nbsp;·&nbsp; trajectoire : y = −${n3(k2)} x<sup>2</sup>${terme(vy / vx, ' x')}${terme(st.h, '')}` : ` &nbsp;·&nbsp; ${nul(vy) ? 'chute verticale' : 'tir vertical'} : x = 0`);
     }
     function courbe() {
       const m = modele(), sv = $('graphe'), W = 300, H = 170, mg = 34;
@@ -131,13 +137,13 @@
       const T = Math.max(m.tc, 1e-6), X = t => mg + t / T * (W - mg - 10), Y = y => 12 + (ymax - y) / (ymax - ymin) * (H - 40);
       let d = `<line x1="${mg}" y1="${Y(0)}" x2="${W - 6}" y2="${Y(0)}" stroke="${ENCRE}" stroke-width="1.2"/><line x1="${mg}" y1="${Y(ymin)}" x2="${mg}" y2="6" stroke="${ENCRE}" stroke-width="1.2"/>`;
       [ymin, ymax].forEach(y => { if (Math.abs(y) > 1e-9) d += txt(mg - 4, Y(y) + 4, n3(y), { t: 10, a: 'end' }) + `<line x1="${mg - 3}" y1="${Y(y)}" x2="${W - 6}" y2="${Y(y)}" stroke="${COUL.grille}" stroke-dasharray="3 3"/>`; });
-      d += txt(X(T), Y(0) + 14, n3(T), { t: 10, a: 'middle' }) + txt(W - 6, Y(0) - 5, 't (s)', { t: 10, a: 'end', c: ENCRE, g: 700 });
+      d += txt(X(T), Y(0) + 14, n3(m.tc), { t: 10, a: 'middle' }) + txt(W - 6, Y(0) - 5, 't (s)', { t: 10, a: 'end', c: ENCRE, g: 700 });
       let p = '';
       for (let k = 0; k <= 60; k++) { const t = T * k / 60; p += `${k ? 'L' : 'M'}${X(t).toFixed(1)},${Y(f(t)).toFixed(1)}`; }
       d += `<path d="${p}" fill="none" stroke="${COUL.traj}" stroke-width="2.4"/><circle cx="${X(Math.min(st.t, T))}" cy="${Y(f(Math.min(st.t, T)))}" r="4" fill="${COUL.v}"/>`;
       sv.innerHTML = d;
       const unite = st.courbe[0] === 'v' ? 'm·s<sup>−1</sup>' : 'm';
-      $('grTxt').innerHTML = { x: 'x(t) = (v<sub>0</sub> cos α) t : une droite.', y: 'y(t) : une parabole (le sommet correspond à v<sub>y</sub> = 0).', vx: 'v<sub>x</sub>(t) = v<sub>0</sub> cos α : constante.', vy: 'v<sub>y</sub>(t) = −g t + v<sub>0</sub> sin α : droite de pente −g.' }[st.courbe] + ` Ordonnées en ${unite}.`;
+      $('grTxt').innerHTML = { x: 'x(t) = (v<sub>0</sub> cos α) t : une droite.', y: 'y(t) : une parabole (le sommet correspond à v<sub>y</sub> = 0).', vx: 'v<sub>x</sub>(t) = v<sub>0</sub> cos α : constante.', vy: 'v<sub>y</sub>(t) = −g t + v<sub>0</sub> sin α : droite de pente −g.' }[st.courbe] + ` Ordonnées en ${unite}.`;
     }
 
     /* ---------- Animation ---------- */
@@ -147,7 +153,7 @@
     function finVol(m) {
       st.t = m.tc; arreter();
       st.lances.push({ v0: st.v0, al: st.al, h: st.h, astre: st.astre, objet: st.objet });
-      c.message(`Arrivée au sol après ${n3(m.tc)} s, à x = ${n3(m.vx * m.tc)} m.`, 'info');
+      c.message(`Arrivée au sol après ${n3(m.tc)} s, à x = ${n3(m.vx * m.tc)} m.`, 'info');
     }
     function boucle(ts) {
       const m = modele();
@@ -160,7 +166,7 @@
     }
     function lancer() {
       const m = modele();
-      if (st.joue) { arreter(); verifier(); return; }
+      if (st.joue) { arreter(); st.pause = true; verifier(); st.pause = false; return; }
       if (st.t >= m.tc) st.t = 0;
       c.message('');
       if (reduit) { pas(); return; }
@@ -170,8 +176,8 @@
       const m = modele();
       arreter();
       if (st.t >= m.tc) st.t = 0;
-      st.t = Math.min(m.tc, st.t + m.tc / 20);
-      if (st.t >= m.tc) finVol(m);
+      st.t = st.t + m.tc / 20;
+      if (st.t >= m.tc * (1 - 1e-9)) finVol(m);
       dessiner(); verifier(); majBoutons();
     }
     function recommencer() { arreter(); st.t = 0; c.message(''); dessiner(); verifier(); }
@@ -210,15 +216,19 @@
         ok: () => { const m = modele(), y = hauteurEn(m, 4.6), t = 4.6 / m.vx; return terre() && st.t >= m.tc && y != null && Math.abs(y - 3) < .2 && m.vit(t)[1] < 0; } },
       { t: 'Fais passer le ballon <b>sous la barre</b> du but (2,44 m, à 16 m), sans qu\'il touche le sol avant : lance-le.', preparer: prep({ cible: 'but', astre: 'terre', h: 0, v0: 16, al: 35 }),
         ok: () => { const m = modele(), y = hauteurEn(m, 16); return terre() && st.t >= m.tc && y != null && y > .2 && y < 2.44; } },
-      { t: 'Avec h = 0, trouve l\'angle qui donne la <b>portée maximale</b>, puis lance.', preparer: prep({ cible: 'aucune', h: 0, v0: 12, al: 30 }),
-        ok: () => st.h === 0 && st.al === 45 && st.v0 > 0 && st.t >= modele().tc },
+      { t: 'Avec h = 0, trouve l\'angle qui donne la <b>portée maximale</b> : compare plusieurs lancers, avec la même valeur de v<sub>0</sub>.', preparer: prep({ cible: 'aucune', h: 0, v0: 12, al: 30 }),
+        ok: () => st.h === 0 && st.al === 45 && st.v0 > 0 && st.t >= modele().tc && st.lances.some(a => a.h === 0 && a.v0 === st.v0 && a.astre === st.astre && a.al !== 45),
+        question: { q: 'Avec h = 0 et la même valeur de v<sub>0</sub>, quels angles donnent tous les deux la même portée ?', choix: [{ id: 'a', t: '30° et 45°' }, { id: 'b', t: '45° et 60°' }, { id: 'c', t: '30° et 60°' }], bonne: 'c', indice: 'Lance avec 30°, puis 45°, puis 60°, et lis x à l\'arrivée.' } },
       { t: 'Mets l\'animation en <b>pause au sommet</b> : vérifie que v<sub>y</sub> y est nulle (à 0,3 m·s<sup>−1</sup> près).', preparer: prep({ cible: 'aucune', astre: 'terre', h: 2, v0: 10, al: 60 }),
-        ok: () => { const m = modele(); return !st.joue && st.t > 0 && st.t < m.tc && m.vy > 1 && Math.abs(m.vit(st.t)[1]) <= .3; } },
-      { t: 'Montre que <b>v<sub>x</sub> reste constante</b> : affiche la courbe v<sub>x</sub>(t) (onglet « Courbes »).', preparer: () => { st.courbe = 'vx'; majReglages(); c.onglet('courbes'); courbe(); verifier(); },
-        ok: () => st.courbe === 'vx' && !!c.zone.querySelector('[data-s="courbes"].actif') },
+        ok: () => { const m = modele(); return (st.pause || defis.choisi() === 3) && !st.joue && st.t > 0 && st.t < m.tc && m.vy > 1 && Math.abs(m.vit(st.t)[1]) <= .3; },
+        question: { q: 'Au sommet, la vitesse de la balle est-elle nulle ?', choix: [{ id: 'oui', t: 'oui' }, { id: 'non', t: 'non, elle est horizontale' }], bonne: 'non', indice: 'Regarde le vecteur vitesse orange et la valeur de v<sub>x</sub>.' } },
+      { t: 'Trouve la grandeur qui <b>reste constante</b> pendant tout le vol : lance, puis compare les quatre courbes (onglet « Courbes »).', preparer: () => { prep({ cible: 'aucune', astre: 'terre', h: 2, v0: 10, al: 50, courbe: 'y' })(); c.onglet('courbes'); },
+        ok: () => st.courbe === 'vx' && st.t > 0 && Math.abs(modele().vx) > .5 && modele().vy > 1 && !!c.zone.querySelector('[data-s="courbes"].actif'),
+        question: { q: 'Pourquoi v<sub>x</sub> reste-t-elle constante ?', choix: [{ id: 'p', t: 'le poids est constant' }, { id: 'h', t: 'aucune force horizontale : a<sub>x</sub> = 0' }, { id: 'm', t: 'la balle est légère' }], bonne: 'h', indice: 'Quelle est la direction de la seule force qui agit ?' } },
       { t: 'Lance une <b>bille</b> puis une <b>plume</b> avec les mêmes réglages (sans air) : compare leurs mouvements.', preparer: prep({ objet: 'plume' }),
-        ok: () => st.lances.some(a => a.objet === 'bille' && st.lances.some(b => b.objet === 'plume' && b.v0 === a.v0 && b.al === a.al && b.h === a.h && b.astre === a.astre)) },
-    ], { bilan: '<b>Tous les défis sont réussis !</b> Ouvre le « Bilan ».', surReussite: () => { if (c.tel()) setTimeout(() => c.onglet('defis'), 0); } });
+        ok: () => st.lances.some(a => a.objet === 'bille' && st.lances.some(b => b.objet === 'plume' && b.v0 === a.v0 && b.al === a.al && b.h === a.h && b.astre === a.astre)),
+        question: { q: 'Laquelle a touché le sol en premier ?', choix: [{ id: 'b', t: 'la bille' }, { id: 'm', t: 'aucune : même durée' }, { id: 'p', t: 'la plume' }], bonne: 'm', indice: 'Compare les durées affichées à l\'arrivée des deux lancers.' } },
+    ], { bilan: '<b>Tous les défis sont réussis !</b> Ouvre le « Bilan ».', cle: 'champ-uniforme-defis-tir', surChangement: (r, ouverts) => { if (c.tel() || ouverts.length) setTimeout(() => c.onglet('defis'), 0); } });
     function verifier() { defis.verifier(); }
 
     const redim = () => dessiner();

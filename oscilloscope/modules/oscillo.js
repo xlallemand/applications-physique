@@ -169,7 +169,7 @@
   // ligne i du menu : titre, case (valeur ou flèche ↻ des curseurs)
   function ligneMenu(i, nom, val, coul) {
     const y = Y0 + i * ME, choisi = val === 'sel';
-    let h = `<text x="${MX + MW / 2}" y="${y + 6}" font-size="4" font-weight="700" text-anchor="middle" fill="var(--paper-3)">${nom}</text>`;
+    let h = `<text x="${MX + MW / 2}" y="${y + 6}" font-size="4.3" font-weight="700" text-anchor="middle" fill="var(--paper-3)">${nom}</text>`;
     h += `<rect x="${MX + 2}" y="${y + 8}" width="${MW - 4}" height="8.4" rx="1.4" fill="${choisi ? 'var(--sheet)' : 'var(--ink)'}" stroke="${choisi ? 'var(--sheet)' : 'var(--ink-3)'}" stroke-width=".4"/>`;
     if (val === 'sel' || val === 'non') h += `<g color="${choisi ? 'var(--ink)' : 'var(--paper-3)'}">${fleche(MX + MW / 2, y + 13.6)}</g>`;
     else h += `<text x="${MX + MW / 2}" y="${y + 13.8}" font-size="4.2" font-weight="800" text-anchor="middle" fill="${coul || 'var(--sheet)'}">${val}</text>`;
@@ -231,10 +231,12 @@
       const y = yRep(V);
       // deux repères qui se superposeraient : le repère 2 à droite du repère 1, à la même hauteur
       const dx = k && Math.abs(y - yRep(o.voies[0])) < 5.6 ? 4.4 : 0;
-      h += `<path d="M${.9 + dx},${y - 2.6} h1.6 l2.2,2.6 l-2.2,2.6 h-1.6z" fill="${COUL[k]}"/>
-        <text x="${2 + dx}" y="${y + 1.3}" font-size="3.4" font-weight="800" text-anchor="middle" fill="${k ? 'var(--sheet)' : 'var(--ink)'}">${k + 1}</text>`;
+      h += `<g class="osc-rep${dx ? ' osc-rep-d' : ''}"><path d="M${.9 + dx},${y - 2.6} h1.6 l2.2,2.6 l-2.2,2.6 h-1.6z" fill="${COUL[k]}"/>
+        <text x="${2 + dx}" y="${y + 1.55}" font-size="4.2" font-weight="800" text-anchor="middle" fill="${k ? 'var(--sheet)' : 'var(--ink)'}">${k + 1}</text></g>`;
     });
-    // sous l'écran : sensibilités verticales (CH1, CH2) à gauche, base de temps (Time) à droite
+    // en bas de l'écran : sensibilités verticales (CH1, CH2) à gauche, base de temps (Time) à droite
+    // (cachées sur téléphone, où elles sont écrites sous l'écran : voir reglagesHTML)
+    h += '<g class="osc-bas">';
     let x = X0;
     o.voies.forEach((V, k) => {
       h += `<rect x="${x}" y="${H - 9.6}" width="7.6" height="5.6" rx=".8" fill="${COUL[k]}"/>
@@ -242,9 +244,12 @@
         <text x="${x + 9.6}" y="${H - 5.2}" font-size="4.2" font-weight="700" fill="var(--sheet)">${sensTexte(V.sens)}</text>`;
       x += 31;
     });
-    h += `<text x="${X0 + NX * CAR}" y="${H - 5.2}" font-size="4.2" font-weight="700" text-anchor="end" fill="var(--sheet)">Time ${baseTexte(b)}</text>`;
+    h += `<text x="${X0 + NX * CAR}" y="${H - 5.2}" font-size="4.2" font-weight="700" text-anchor="end" fill="var(--sheet)">Time ${baseTexte(b)}</text></g>`;
     return h;
   }
+  // téléphone : les mêmes réglages en HTML, à taille normale, sous l'écran
+  const reglagesHTML = o => o.voies.map((V, k) => `<span class="osc-regl-v"><span class="osc-src osc-src-${k + 1}">CH${k + 1}</span> <b>${sensTexte(V.sens)}</b></span>`).join('') +
+    `<span class="osc-regl-v osc-regl-t">Time <b>${baseTexte(o.baseTemps)}</b></span>`;
   function dessinLigne(e, sens) {
     if (e.ligne == null) return '';
     if (sens === 'h') return `<line x1="${X0}" y1="${yDe(e.ligne)}" x2="${X0 + NX * CAR}" y2="${yDe(e.ligne)}" stroke="var(--sheet)" stroke-width=".45" stroke-dasharray="1.5,1.1"/>`;
@@ -260,7 +265,7 @@
   function svg(o, e) {
     o = normal(Object.assign({}, o));
     e = Object.assign(etatVide(), e || {});
-    return `<svg class="osc-svg" viewBox="0 0 ${W} ${H}" xmlns="${NS}" role="img" aria-label="Écran d'oscilloscope${NB}: 10 carreaux en largeur, 8 en hauteur">${dessinFond(o)}${dessinMenu(e)}${dessinCurseurs(e)}${dessinLigne(e, e.sensLigne)}${e.motif || ''}</svg>`;
+    return `<svg class="osc-svg" viewBox="0 0 ${W} ${H}" xmlns="${NS}" role="img" aria-label="Écran d'oscilloscope${NB}: 10 carreaux en largeur, 8 en hauteur">${dessinFond(o)}${dessinMenu(e)}${dessinCurseurs(e)}${dessinLigne(e, e.sensLigne)}${e.motif || ''}</svg><div class="osc-regl">${reglagesHTML(o)}</div>`;
   }
   // morceau de trace (voie k) surligné entre deux positions (carreaux) et double flèche au-dessus
   function motif(o, a, b, texte, k) {
@@ -324,7 +329,7 @@
     // sans décimale : séparateur des milliers (1 200 µs)
     const fmt = L.dec ? v => OS.fmt(v, L.dec) : v => OS.fmt(Math.round(v));
     const src = L.type === 'Y' ? `<span class="osc-src osc-src-${e.source + 1}">CH${e.source + 1}</span>` : '';
-    return `${src}<span>CurA = <b>${fmt(L.va)} ${L.u}</b></span><span>CurB = <b>${fmt(L.vb)} ${L.u}</b></span><span class="osc-delta">${L.type === 'X' ? 'ΔX' : 'ΔY'} = <b>${fmt(L.delta)} ${L.u}</b></span>`;
+    return `${src}<span>CurA = <b>${fmt(L.va)} ${L.u}</b></span><span>CurB = <b>${fmt(L.vb)} ${L.u}</b></span><span class="osc-delta">${L.type === 'X' ? 'ΔX' : 'ΔY'} = <b>${fmt(L.delta)} ${L.u}</b></span>`;
   }
 
   /* ============================================================
@@ -347,6 +352,7 @@
         <div class="osc-corps">
           <div class="osc-ecran"><svg class="osc-svg" viewBox="0 0 ${W} ${H}" xmlns="${NS}" role="img" aria-label="Écran d'oscilloscope${NB}: 10 carreaux en largeur, 8 en hauteur"></svg></div>
           <div class="osc-soft">${TOUCHES.map((t, i) => `<button type="button" class="osc-touche" data-t="${i}" aria-label="${t.aria}" style="top:${((Y0 + i * ME + .6) / H * 100).toFixed(2)}%;height:${((ME - 1.2) / H * 100).toFixed(2)}%"></button>`).join('')}</div>
+          <div class="osc-regl"></div>
           <div class="osc-panneau">
             <div class="osc-groupe osc-g-cur"><span class="osc-groupe-t">Réglage</span>
               <button type="button" class="osc-bouton" data-a="bouton" aria-label="Bouton de réglage${NB}: tourne-le (ou appuie sur sa moitié gauche ou droite) pour déplacer le curseur sélectionné"><span class="osc-bouton-ind"></span></button>
@@ -365,12 +371,13 @@
           <button type="button" class="btn-secondary osc-fl" data-a="bPlus" aria-label="Base de temps plus grande">+</button></div>` : ''}`;
     zone.appendChild(box);
     const svgE = box.querySelector('svg'), $ = a => box.querySelector(`[data-a="${a}"]`);
-    const mes = box.querySelector('.osc-mesures');
+    const mes = box.querySelector('.osc-mesures'), regl = box.querySelector('.osc-regl');
 
     function peindre() {
       const deux = o.voies.length > 1;
       svgE.innerHTML = dessinFond(o) + (o.curseurs ? dessinMenu(e, deux) + dessinCurseurs(e) : dessinMenu(Object.assign({}, e, { menu: false }), deux))
         + (o.trait ? dessinLigne(e, o.trait) : '') + gMotif;
+      regl.innerHTML = reglagesHTML(o);
       mes.innerHTML = o.curseurs ? (mesuresHTML(o, e) || `<span class="osc-mes-vide">Curseurs fermés${NB}: appuie sur Cursor, puis règle le Mode sur Manuel.</span>`) : '';
       mes.hidden = !o.curseurs;
       box.classList.toggle('osc-sans-curseurs', !o.curseurs);
@@ -583,15 +590,15 @@
     champs.className = 'osc-champs';
     champs.innerHTML = `<div data-a="pCompte">
         ${champ('car', 'Nombre de carreaux de n périodes :', 'carreaux')}
-        ${champ('n', 'Nombre de périodes : n =', 'périodes', true)}
+        ${champ('n', 'Nombre de périodes : n =', 'périodes', true)}
         <div class="er-actions"><button type="button" class="btn-primary" data-a="vCompte">Vérifier</button></div></div>
       <div data-a="pT" hidden>
         <p class="osc-rappel" data-a="rappel"></p>
-        ${champ('T', 'T = (nombre de carreaux × base de temps) / n =', '', false, true)}
+        ${champ('T', 'T = (nombre de carreaux × base de temps) / n =', '', false, true)}
         <div class="er-actions"><button type="button" class="btn-primary" data-a="vT">Vérifier</button></div></div>
       <div data-a="pCur" hidden>
-        ${champ('nc', 'Nombre de périodes entre les curseurs A et B : n =', 'périodes', true)}
-        ${champ('Tc', 'T = ΔX / n =', '', false, true)}
+        ${champ('nc', 'Nombre de périodes entre les curseurs A et B : n =', 'périodes', true)}
+        ${champ('Tc', 'T = ΔX / n =', '', false, true)}
         <div class="er-actions"><button type="button" class="btn-primary" data-a="vCur">Vérifier</button></div></div>
       <div data-a="msg" aria-live="polite"></div>`;
     zC.appendChild(champs);
@@ -634,12 +641,12 @@
       if (avecCarreaux && (p(v, c / n) || p(v, c))) d.push('Tu as donné des carreaux, pas une durée : multiplie le nombre de carreaux par la base de temps (Time).');
       if (avecCarreaux && (p(v, c * sv / n) || p(v, c * sv))) d.push('Tu as utilisé la sensibilité verticale (CH1, en V/carreau) : pour une durée, on utilise la base de temps (Time).');
       const duree = avecCarreaux ? c * b : c;
-      if (n > 1 && p(v, duree)) d.push(`Tu as la durée de ${n} périodes : divise par n = ${n}.`);
+      if (n > 1 && p(v, duree)) d.push(`Tu as la durée de ${n} périodes : divise par n = ${n}.`);
       if (n > 1 && p(v, duree * n)) d.push('Il faut diviser par n, pas multiplier.');
       if (u() === 'µs' && p(v, duree / n / 1000)) d.push('La base de temps est en µs : écris T en µs.');
       if (!d.length && avecCarreaux && (p(v, c / b / n) || p(v, c / b))) d.push('On multiplie le nombre de carreaux par la base de temps, on ne divise pas.');
-      if (d.length > 1) return ['T = (nombre de carreaux × base de temps) / n : vérifie les points suivants.', ...d.map(x => '<br>· ' + x)];
-      return [d[0] || (avecCarreaux ? 'T = (nombre de carreaux × base de temps) / n, avec la base de temps lue après « Time ».' : 'T = ΔX / n, avec ΔX lu sous l\'écran.')];
+      if (d.length > 1) return ['T = (nombre de carreaux × base de temps) / n : vérifie les points suivants.', ...d.map(x => '<br>· ' + x)];
+      return [d[0] || (avecCarreaux ? 'T = (nombre de carreaux × base de temps) / n, avec la base de temps lue après « Time ».' : 'T = ΔX / n, avec ΔX lu sous l\'écran.')];
     }
     // une période entière ne tient pas sur l'écran : base de temps à augmenter
     const tropLong = () => {
@@ -706,7 +713,7 @@
       marque('T', ok);
       if (!ok) { erreur(diagT(v, c, n, true)); return; }
       inp('T').disabled = true; refs.vT.disabled = true;
-      msg(`<p class="ph-ok">✓ T = (${fmt(c)} × ${fmt(bU())}) / ${n} = ${fmt(+T.toPrecision(3))} ${u()}</p>`);
+      msg(`<p class="ph-ok">✓ T = (${fmt(c)} × ${fmt(bU())}) / ${n} = ${fmt(+T.toPrecision(3))} ${u()}</p>`);
       finir(n, T, 'carreaux');
     }
     /* ----- Avec les curseurs : n et T = ΔX / n ----- */
@@ -736,7 +743,7 @@
       ['nc', 'Tc'].forEach(x => { inp(x).disabled = true; });
       refs.vCur.disabled = true;
       ecran.activerBase(false);
-      msg(`<p class="ph-ok">✓ T = ${fmt(dX, dec)} / ${k} ${OS.egal(T)} ${OS.court(T)} ${u()}</p>${conseil(k)}`);
+      msg(`<p class="ph-ok">✓ T = ${fmt(dX, dec)} / ${k} ${OS.egal(T)} ${OS.court(T)} ${u()}</p>${conseil(k)}`);
       finir(k, v, 'curseurs');
     }
     refs.vCompte.onclick = verifierCompte;

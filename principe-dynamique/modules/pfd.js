@@ -15,9 +15,9 @@
    PFD.couleurs(noms)                   une couleur différente pour chaque force d'un dessin
    PFD.scene(s, o), PFD.sceneRemplie(s) dessin d'une situation (SVG), avec ses forces (flèches superposées décalées)
    PFD.diagramme(sys, objets), PFD.diagrammeDe(s, etat)
-                                        diagramme objet-action (SVG)
+                                        diagramme objet-interaction (SVG)
    PFD.bilan(s, opts)                   bilan des forces étape par étape (situations : modules/situations.js),
-                                        méthode du diagramme objet-action : actions à distance, objets qui
+                                        méthode du diagramme objet-interaction : actions à distance, objets qui
                                         touchent le système, force de l'air négligeable ou non, puis tracé
                                         des forces sur le schéma, noms, compensation
    PFD.infoForces()                     infographie : forces à distance, forces de contact
@@ -179,19 +179,31 @@
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
+    if (p.entier || p.dec != null) return fmt(p.valeur, p.entier ? 0 : p.dec);
     if (p.cs) return cs(p.valeur, p.cs);
-    if (p.dec != null) return fmt(p.valeur, p.dec);
-    if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
-    return fmt(p.valeur);
+    const v = p.valeur, n = (/(\d|deux|trois) chiffres significatifs(?! au plus)/.exec(p.q || '') || [])[1];
+    if (n && v) {                                              // « 2 chiffres significatifs » : 3,0 et pas 3
+      const k = { deux: 2, trois: 3 }[n] || +n, r = +v.toPrecision(k), d = k - 1 - Math.floor(Math.log10(Math.abs(r)) + 1e-9);
+      return d > 0 ? fmt(r, d) : fmt(r);
+    }
+    if (p.tol != null && p.tol >= 1e-4) {                      // zéros inutiles retirés (14 et pas 14,00), sauf arrondi demandé
+      const d = Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9));
+      return !/dixième|centième|décimale/.test(p.q || '') && Math.abs(+v.toFixed(d) - v) < 1e-9 ? fmt(v) : fmt(v, d);
+    }
+    // sinon : la valeur exacte si elle est courte, 3 chiffres significatifs si elle ne l'est pas
+    return Number.isInteger(v) || p.tol != null || p.rel < .005 || Math.abs(v - +v.toPrecision(4)) < 1e-9 * Math.abs(v) ? fmt(v) : fmt(+v.toPrecision(3));
   }
 
-  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.diag(v), p.indice
+  // icône calculatrice après l'unité (p.calc : valeur qui se calcule à la calculatrice, charte §7)
+  const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
+  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.calc, p.diag(v), p.indice
   function pNombre(zone, p, api) {
     const d = el('div', 'ph-valeur');
     if (p.label) d.appendChild(el('span', 'ph-lab', p.label));
     const ch = champ({ signe: p.signe });
     d.appendChild(ch.el);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     ch.input.addEventListener('input', () => api.effacer());
@@ -223,6 +235,7 @@
       const c = champ({ petit: true, aria: m.aria || 'Nombre à compléter' });
       c.m = m; champs.push(c); grp.appendChild(c.el);
     });
+    if (p.calc) grp.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     champs.forEach((c, k) => {
@@ -262,6 +275,7 @@
     s.appendChild(a.el); s.appendChild(el('span', 'ph-x10', '× 10')); s.appendChild(n.el);
     d.appendChild(s);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     [a, n].forEach(c => {
@@ -519,6 +533,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -534,7 +549,21 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
+        const c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.PFD.tout) inst.deplier();
   }
 
@@ -556,7 +585,7 @@
       app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(opts.questions); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -602,7 +631,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -706,7 +735,7 @@
   const SENS_NOM = {
     P: `${nomV('P')} est le <b>poids</b> : la force exercée par la Terre.`,
     RN: `${nomV('RN')} est la <b>réaction normale</b> du support, perpendiculaire au support (N comme normale).`,
-    R: `${nomV('R')} est la <b>réaction</b> du support (<span class="vec-nom">R</span> = <span class="vec-nom">R</span><sub>N</sub> + <span class="vec-nom">f</span>).`,
+    R: `${nomV('R')} est la <b>réaction</b> du support (<span class="vec-nom">R</span> = <span class="vec-nom">R</span><sub>N</sub> + <span class="vec-nom">f</span>).`,
     f: `${nomV('f')} désigne les <b>frottements</b>.`,
     T: `${nomV('T')} est la <b>tension</b> d'un fil, d'un ressort ou d'une corde.`,
     Farchi: `${nomV('Farchi')} est la <b>poussée d'Archimède</b> exercée par un fluide (eau, huile, air…), verticale vers le haut.`,
@@ -855,7 +884,7 @@
   }
 
   /* ============================================================
-     DIAGRAMME OBJET-ACTION (SVG, repère 360 × 200)
+     DIAGRAMME OBJET-INTERACTION (SVG, repère 360 × 200)
      Le système au centre ; autour, chaque objet qui agit sur lui, relié
      par un trait en pointillés (action à distance) ou plein (action de
      contact) ; trait barré : force négligeable. Le nom des forces est
@@ -879,10 +908,13 @@
     const f1 = v => v.toFixed(1);
     const S = { x: 180, y: 100, rx: Math.min(112, lgTexte(sys) / 2 + 18), ry: 20 };
     const haut = [], bas = [];
-    objets.forEach((ob, i) => { if (i === 0) haut.push(ob); else if (bas.length < 3) bas.push(ob); else haut.unshift(ob); });
-    const XH = [[], [280], [80, 280]], XB = [[], [180], [92, 268], [62, 180, 298]];
-    const pl = haut.map((ob, k) => ({ ob, x: XH[haut.length][k], y: 32, max: 150 }))
-      .concat(bas.map((ob, k) => ({ ob, x: XB[bas.length][k], y: 170, max: bas.length === 3 ? 114 : 160 })));
+    const nBas = objets.length > 7 ? 4 : 3;                    // l'élève peut dessiner toutes les bulles proposées
+    objets.forEach((ob, i) => { if (i === 0) haut.push(ob); else if (bas.length < nBas) bas.push(ob); else haut.unshift(ob); });
+    const XH = [[], [280], [80, 280], [62, 180, 298]], XB = [[], [180], [92, 268], [62, 180, 298]];
+    // plus de bulles que de places prévues : réparties sur toute la largeur, plus étroites
+    const place = (X, n, k) => (X[n] ? X[n][k] : 48 + k * 264 / (n - 1)), large = (n, max) => (n > 3 ? 264 / (n - 1) - 6 : n === 3 ? 114 : max);
+    const pl = haut.map((ob, k) => ({ ob, x: place(XH, haut.length, k), y: 32, max: large(haut.length, 150) }))
+      .concat(bas.map((ob, k) => ({ ob, x: place(XB, bas.length, k), y: 170, max: large(bas.length, 160) })));
     // point du bord d'une ellipse, dans la direction (dx, dy)
     const bord = (e, dx, dy) => { const l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, t = 1 / Math.hypot(ux / e.rx, uy / e.ry); return [e.x + t * ux, e.y + t * uy]; };
     // nom dans une bulle (resserré s'il est trop long)
@@ -927,7 +959,7 @@
       });
       if (ob.note) noms += `<text x="${f1(x + 6)}" y="${f1(yb)}" class="pfd-do-neg">${ob.note}</text>`;
     });
-    const aria = o.aria || `Diagramme objet-action du système ${sys} : ` + objets.map(ob => `${ob.nom}, ${ob.type === 'distance' ? 'action à distance' : ob.type === 'contact' ? 'action de contact' : 'type à choisir'}${ob.neglige ? ', force négligeable' : ''}`).join(' ; ');
+    const aria = o.aria || `Diagramme objet-interaction du système ${sys} : ` + objets.map(ob => `${ob.nom}, ${ob.type === 'distance' ? 'action à distance' : ob.type === 'contact' ? 'action de contact' : 'type à choisir'}${ob.neglige ? ', force négligeable' : ''}`).join(' ; ');
     // o.cadre = [x0, x1] : cadre imposé (diagrammes côte à côte, à la même échelle)
     const x0 = o.cadre ? o.cadre[0] : Math.max(0, Math.floor(xmin - 8)), x1 = o.cadre ? o.cadre[1] : Math.min(360, Math.ceil(xmax + 8));
     return `<svg viewBox="${x0} 0 ${x1 - x0} ${HD}" class="pfd-do" style="max-width:${Math.round(440 * (x1 - x0) / 360)}px" role="img" aria-label="${aria}">${traits}${bulles}${noms}</svg>`;
@@ -972,7 +1004,7 @@
   /* ============================================================
      BILAN DES FORCES : une situation, étape par étape
      PFD.bilan(s, opts) → { enonce, parties } : question pour PFD.question ou COURS
-     Méthode du diagramme objet-action : on dessine d'abord le diagramme, bulle par bulle,
+     Méthode du diagramme objet-interaction : on dessine d'abord le diagramme, bulle par bulle,
      puis les forces sur le schéma.
        1. les actions à distance : parmi les trois possibles (la Terre, toujours ; un aimant ;
           un objet électrisé), lesquelles ? (trait en pointillés)
@@ -991,7 +1023,7 @@
      Format d'une situation : voir modules/situations.js.
      ============================================================ */
   const MANQUE = 'Il manque un objet : cherche <b>chaque objet qui touche</b> le système (l\'air aussi).';
-  // diagramme objet-action d'une étape : il remplace celui des étapes déjà finies
+  // diagramme objet-interaction d'une étape : il remplace celui des étapes déjà finies
   function figDo(zone, st) {
     const fig = el('div', 'pfd-do-cadre');
     zone.appendChild(fig);
@@ -1026,7 +1058,7 @@
   // 1. les actions à distance : il n'y en a que trois possibles
   function partieDistance(s, st, distants) {
     const presentes = distants.map(a => sorteDist(s, a));
-    return { type: 'perso', q: `Dessine le <b>diagramme objet-action</b>. D'abord les actions <b>à distance</b> : il n'y en a que trois possibles. Lesquelles s'exercent sur ${s.systeme} ? Sélectionne-les, puis valide.`,
+    return { type: 'perso', q: `Dessine le <b>diagramme objet-interaction</b>. D'abord les actions <b>à distance</b> : il n'y en a que trois possibles. Lesquelles s'exercent sur ${s.systeme} ? Sélectionne-les, puis valide.`,
       solution: `<p>${distants.map(a => `${cap(a.nom)} : ${a.pourquoi}`).join(' ; ')}. Dans le diagramme : trait en <b>pointillés</b>.</p>`,
       monter(zone, api) {
         const fig = figDo(zone, st);
@@ -1223,7 +1255,7 @@
   }
   function partieNoms(s, st) {
     const cands = s.nomsProposes, cols = couleursForces(s.forces);
-    return { type: 'perso', q: 'Donne le <b>nom</b> de chaque vecteur force (il s\'écrit aussi sur le diagramme objet-action).',
+    return { type: 'perso', q: 'Donne le <b>nom</b> de chaque vecteur force (il s\'écrit aussi sur le diagramme objet-interaction).',
       solution: `<p>${s.forces.map((f, i) => `${i + 1}. ${cap(f.lib)} : ${nomV(f.noms[0])}`).join(' ; ')}.</p>`,
       monter(zone, api) {
         const d = el('div', 'pfd-noms');
@@ -1324,7 +1356,7 @@
      PFD.infoForces() → HTML : deux colonnes (une seule sur téléphone),
      dans l'ordre de la méthode : d'abord les forces à distance (trois
      possibles, flèche depuis le centre, pointillés dans le diagramme
-     objet-action), puis les forces de contact (chaque objet qui touche,
+     objet-interaction), puis les forces de contact (chaque objet qui touche,
      l'air compris ; flèche depuis le point de contact, trait plein).
      ============================================================ */
   function infoForces() {
@@ -1334,8 +1366,8 @@
         <rect x="48" y="36" width="54" height="30" class="pfd-sc-sys"/>
         ${dist ? fleche(75, 51, 270, '', 0, 46, COUL.P).svg + '<circle cx="75" cy="51" r="3.5" class="pfd-pt-m"/><text x="81" y="47" class="pfd-pt-t">G</text>'
     : fleche(75, 66, 90, '', 0, 52, COUL.RN).svg + '<circle cx="75" cy="66" r="3.5" class="pfd-pt-m"/><text x="81" y="82" class="pfd-pt-t">A</text>'}</svg>`;
-    // petit diagramme objet-action : un objet relié au système
-    const mini = (obj, dist) => `<svg viewBox="0 0 170 38" class="pfd-info-do" role="img" aria-label="Diagramme objet-action : ${obj} relié au système par un trait ${dist ? 'en pointillés' : 'plein'}">
+    // petit diagramme objet-interaction : un objet relié au système
+    const mini = (obj, dist) => `<svg viewBox="0 0 170 38" class="pfd-info-do" role="img" aria-label="Diagramme objet-interaction : ${obj} relié au système par un trait ${dist ? 'en pointillés' : 'plein'}">
         <line x1="58" y1="19" x2="104" y2="19" class="pfd-do-l${dist ? ' dist' : ''}"/>
         <ellipse cx="32" cy="19" rx="28" ry="14" class="pfd-do-obj"/><text x="32" y="23" text-anchor="middle" class="pfd-do-t">${obj}</text>
         <ellipse cx="134" cy="19" rx="32" ry="15" class="pfd-do-sys"/><text x="134" y="23" text-anchor="middle" class="pfd-do-t">système</text></svg>`;
@@ -1354,14 +1386,14 @@
           <li>${ic.aimant}<span><b>la force magnétique</b> ${nomV('Fmag')}<small>s'il y a des aimants</small></span></li>
           <li>${ic.charges}<span><b>la force électrique</b> ${nomV('Felec')}<small>s'il y a des charges + ou −</small></span></li></ul>
         <div class="pfd-info-fig">${bloc(true)}<p>La flèche part du <b>centre</b> G du système.</p></div>
-        <div class="pfd-info-fig">${mini('Terre', true)}<p>Diagramme objet-action : trait en <b>pointillés</b>.</p></div>
+        <div class="pfd-info-fig">${mini('Terre', true)}<p>Diagramme objet-interaction : trait en <b>pointillés</b>.</p></div>
       </section>
       <section class="pfd-info-c" aria-label="Puis les forces de contact">
         <p class="pfd-info-t"><span class="pfd-info-n">2</span><span>Puis : les forces <b>de contact</b></span></p>
         <p class="pfd-info-s"><b>Chaque objet qui touche</b> le système exerce une force :</p>
         <ul class="pfd-info-chips"><li>le support (sol, table…)</li><li>un fil, une corde, un ressort</li><li>une main, un pied</li><li>un liquide (eau, huile…)</li><li><b>l'air</b>, toujours</li></ul>
         <div class="pfd-info-fig">${bloc(false)}<p>La flèche part du <b>point de contact</b> A.</p></div>
-        <div class="pfd-info-fig">${mini('sol', false)}<p>Diagramme objet-action : trait <b>plein</b>.</p></div>
+        <div class="pfd-info-fig">${mini('sol', false)}<p>Diagramme objet-interaction : trait <b>plein</b>.</p></div>
       </section>
     </div>`;
   }
@@ -1427,6 +1459,39 @@
       if (bt) bt.onclick = jouer;
       jouer();
     });
+  }
+
+  /* ============================================================
+     COURBE v(t) : segments de droite sur un quadrillage (cours 3 F,
+     questions et fiche du module 3).
+     g : { pts: [[t, v]…], tmax, dt, vmax, dv, marques: [{ t, v, nom }] (points à lire, avec leurs
+     pointillés), phases: true (A, B, C… au-dessus de chaque segment), pente: { txt } (triangle Δt, Δv
+     entre les deux marques) }
+     ============================================================ */
+  function courbeV(g) {
+    const L = 360, H = 250, x0 = 46, y0 = 212, x1 = 330, y1 = 34;
+    const X = t => x0 + t / g.tmax * (x1 - x0), Y = v => y0 - v / g.vmax * (y0 - y1);
+    let s = '';
+    for (let t = 0; t <= g.tmax + 1e-9; t += g.dt) s += `<line x1="${X(t)}" y1="${y0}" x2="${X(t)}" y2="${y1}" class="pfd-cv-gr"/><text x="${X(t)}" y="${y0 + 17}" text-anchor="middle" class="pfd-cv-n">${fmt(t)}</text>`;
+    for (let v = g.dv; v <= g.vmax + 1e-9; v += g.dv) s += `<line x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}" class="pfd-cv-gr"/><text x="${x0 - 7}" y="${Y(v) + 4.5}" text-anchor="end" class="pfd-cv-n">${fmt(v)}</text>`;
+    // axes fléchés (pointes dans l'axe des traits)
+    s += `<line x1="${x0}" y1="${y0}" x2="${x1 + 14}" y2="${y0}" class="pfd-cv-ax"/><path d="M${x1 + 22},${y0} l-10,-4.5 v9 Z" class="pfd-cv-pt"/>` +
+      `<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1 - 12}" class="pfd-cv-ax"/><path d="M${x0},${y1 - 20} l-4.5,10 h9 Z" class="pfd-cv-pt"/>` +
+      `<text x="${x0 + 10}" y="${y1 - 12}" class="pfd-cv-l">v (m/s)</text><text x="${x1 + 22}" y="${y0 + 34}" text-anchor="end" class="pfd-cv-l">t (s)</text>`;
+    const m = g.marques || [];
+    if (g.pente && m.length === 2) {
+      const [a, b] = m, bas = b.v > a.v;   // côté horizontal au niveau du premier point, puis côté vertical
+      s += `<path d="M${X(a.t)},${Y(a.v)} H${X(b.t)} V${Y(b.v)}" class="pfd-cv-tri"/>` +
+        `<text x="${(X(a.t) + X(b.t)) / 2}" y="${Y(a.v) + (bas ? 17 : -8)}" text-anchor="middle" class="pfd-cv-tx">Δt</text><text x="${X(b.t) + 7}" y="${(Y(a.v) + Y(b.v)) / 2 + 5}" class="pfd-cv-tx">Δv</text>`;
+    } else m.forEach(p => { s += `<path d="M${X(p.t)},${y0} V${Y(p.v)} H${x0}" class="pfd-cv-pn"/>`; });
+    s += `<polyline points="${g.pts.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}" class="pfd-cv-c"/>`;
+    m.forEach(p => { s += `<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="4.5" class="pfd-cv-m"/>${p.nom ? `<text x="${X(p.t) + (p.dx == null ? -8 : p.dx)}" y="${Y(p.v) - 9}" text-anchor="middle" class="pfd-cv-tx">${p.nom}</text>` : ''}`; });
+    if (g.phases) g.pts.slice(1).forEach((p, k) => {
+      const q = g.pts[k];
+      if (k) s += `<line x1="${X(q[0])}" y1="${y0}" x2="${X(q[0])}" y2="${Y(q[1])}" class="pfd-cv-pn"/>`;
+      s += `<text x="${(X(q[0]) + X(p[0])) / 2}" y="${y0 - 10}" text-anchor="middle" class="pfd-cv-ph">${'ABCD'[k]}</text>`;
+    });
+    return `<div class="pfd-cv"><svg viewBox="0 0 ${L} ${H}" role="img" aria-label="${g.aria || 'Courbe de la vitesse v en fonction du temps t'}">${s}</svg></div>`;
   }
 
   /* ============================================================
@@ -1570,20 +1635,21 @@
   const PLAN = [
     { n: 1, titre: 'Référentiel et nature du mouvement', desc: 'Référentiel galiléen, décrire un mouvement en deux mots (trajectoire, vitesse)', fiche: 'fiche_1',
       parties: [{ nom: 'Référentiel et nature du mouvement', cours: 'module_1_cours', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Faire un bilan des forces', desc: 'À savoir faire : le diagramme objet-action (actions à distance, objets qui touchent le système, force de l\'air négligeable ou non), puis chaque force sur le schéma (point de départ, direction, sens, nom : poids, réaction du support, frottements…), enfin : les forces se compensent-elles ?',
+    { n: 2, titre: 'Faire un bilan des forces', desc: 'À savoir faire : le diagramme objet-interaction (actions à distance, objets qui touchent le système, force de l\'air négligeable ou non), puis chaque force sur le schéma (point de départ, direction, sens, nom : poids, réaction du support, frottements…), enfin : les forces se compensent-elles ?',
       // page externe ↗ : l'atelier de l'application « Bilan des forces » (qui reprend et complète l'ancien module 2)
       parties: [{ nom: 'Bilan des forces', externe: { app: 'bilan-forces', page: 'module_6_simulation', nom: 'Atelier : bilan des forces', appNom: 'Bilan des forces' } }] },
-    { n: 3, titre: 'Accélération', desc: 'a = dv/dt ; a = Δv / Δt en m·s<sup>−2</sup>', fiche: 'fiche_3',
-      // cinq sous-modules de cours, puis les questions et la fiche
+    { n: 3, titre: 'Accélération', desc: 'a = dv/dt ; a = Δv / Δt en m·s<sup>−2</sup>', fiche: 'fiche_3',
+      // six sous-modules de cours, puis les questions et la fiche
       sousModules: true,
       parties: [
         { nom: 'Définition de l\'accélération', slug: 'definition', cours: 'module_3a_cours', noms: { cours: 'Cours : définition de l\'accélération' } },
         { nom: 'Dériver la vitesse', slug: 'derivee', cours: 'module_3b_cours', noms: { cours: 'Cours : dériver la vitesse' } },
-        { nom: 'Vitesse constante', slug: 'constante', cours: 'module_3c_cours', noms: { cours: 'Cours : vitesse constante' } },
+        { nom: 'Mouvement rectiligne uniforme', slug: 'constante', cours: 'module_3c_cours', noms: { cours: 'Cours : mouvement rectiligne uniforme' } },
         { nom: 'Accélération constante', slug: 'delta', cours: 'module_3d_cours', noms: { cours: 'Cours : accélération constante' } },
+        { nom: 'Lire l\'accélération sur un graphique', slug: 'graphique', cours: 'module_3f_cours', noms: { cours: 'Cours : lire a sur un graphique' } },
         { nom: 'Accélération et forces', slug: 'forces', cours: 'module_3e_cours', noms: { cours: 'Cours : accélération et forces' } },
         { nom: 'Accélération', questions: 'module_3_questions' }] },
-    { n: 4, titre: 'Principe fondamental de la dynamique', desc: 'Σ <span class="vec-nom">F</span> = m <span class="vec-nom">a</span>, principe d\'inertie, résultante des forces', fiche: 'fiche_4',
+    { n: 4, titre: 'Principe fondamental de la dynamique', desc: 'Σ <span class="vec-nom">F</span> = m <span class="vec-nom">a</span>, principe d\'inertie, résultante des forces', fiche: 'fiche_4',
       // quatre sous-modules de cours, puis l'atelier, les questions et la fiche
       sousModules: true,
       parties: [
@@ -1599,10 +1665,13 @@
   const accueil = zone => window.SOM.accueil(zone);
   const marquer = info => window.SOM.marquer(info);
 
+  // « = » si l'arrondi à 3 chiffres est la valeur exacte, « ≈ » sinon
+  const eg = v => (Math.abs(v - +v.toPrecision(3)) < 1e-9 * Math.abs(v) + 1e-12 ? '=' : '≈');
+
   window.PFD = Object.assign(window.PFD || {}, {
-    MOINS, fmt, cs, sci, lire, proche, fr, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES,
+    eg, MOINS, fmt, cs, sci, lire, proche, fr, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES,
     question, serie, confettis, fig, monter, outil, cap, V, NOMS, nomV, nomSVG, DIR_TXT, texteDir, ecartAngle, scene, sceneRemplie, bilan,
     COUL, COUL_LIBRES, couleurs, couleursForces, court, diagramme, diagrammeDe, diagrammesDe, typeDe, DIST, sorteDist, REGLE_AIR, OPTS_AIR, bonneAir, infoForces,
-    positions, chrono, partieMouvement, MOTS_VIT, motVit, somme, partieResultante, partieAcc, PLAN, menu, accueil, marquer,
+    positions, chrono, partieMouvement, MOTS_VIT, motVit, somme, partieResultante, partieAcc, courbeV, PLAN, menu, accueil, marquer,
   });
 })();

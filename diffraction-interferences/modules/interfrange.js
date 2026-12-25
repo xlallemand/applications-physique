@@ -30,16 +30,16 @@
   const ETIQ = [-1, 0, 1, 2, -0.5, 0.5, 1.5].map(r => ({ r, txt: `δ${NB}=${NB}${rLambda(r)}`, court: rLambda(r) }));
   // grandeurs qui peuvent être cachées (onglet Mesure) et leurs valeurs possibles (i entre 1,5 et 4,5 mm)
   const CACHE = {
-    lam: { nom: 'λ', unite: 'nm', vals: [450, 520, 590, 633, 680], label: 'λ =' },
-    a: { nom: 'a', unite: 'mm', vals: [0.30, 0.40, 0.60, 0.75], label: 'a =' },
-    D: { nom: 'D', unite: 'm', vals: [1.20, 1.50, 1.80, 2.40], label: 'D =' }
+    lam: { nom: 'λ', unite: 'nm', vals: [450, 520, 590, 633, 680], label: 'λ =' },
+    a: { nom: 'a', unite: 'mm', vals: [0.30, 0.40, 0.60, 0.75], label: 'a =' },
+    D: { nom: 'D', unite: 'm', vals: [1.20, 1.50, 1.80, 2.40], label: 'D =' }
   };
   const N_MIN = 5;          // nombre d'interfranges au moins pour une mesure précise
   const LECTURE = 0.5;      // précision de lecture de la règle (mm)
 
   function simInterfrange(zone) {
     const C = DI.cadre(zone, {
-      badge: 'MODULE 3 · SIMULATEUR', titre: 'Établir i = λD / a', cls: 'di-proj di-if',
+      badge: 'MODULE 3 · SIMULATEUR', titre: 'Établir i = λD / a', cls: 'di-proj di-if',
       bande: '<div class="di-bande" data-a="bande" aria-live="polite"></div>',
       onglets: [
         { id: 'mes', nom: 'Mesure', sections: ['mes'] },
@@ -61,7 +61,7 @@
                 <button type="button" class="btn-small" data-a="razEtiq">Reprendre les étiquettes</button></div></div>
             <div class="di-boite"><p class="di-boite-t">2. Établir i${NB}=${NB}λD${NB}/${NB}a</p>
               <div data-a="raisQ"></div>
-              <div class="di-bilan-b" data-a="bilan" hidden>${DI.fenetre('Bilan', 'Bilan : i = λD / a', bilanHTML())}</div></div>` },
+              <div class="di-bilan-b" data-a="bilan" hidden>${DI.fenetre('Bilan', 'Bilan : i = λD / a', bilanHTML())}</div></div>` },
         { id: 'pas', html: `<span class="di-lab">Faire sauter M</span>
             <div class="di-fleches">
               <button type="button" class="di-fleche" data-a="moins" aria-label="Frange précédente (vers le bas)">▼</button>
@@ -89,10 +89,10 @@
       lam: { aff: v => v + NB + 'nm' },
       a: { aff: v => fmt(v, 2) + NB + 'mm' },
       D: { aff: v => fmt(v, 2) + NB + 'm' }
-    }, () => { regler(); dessiner(); });
-    // paramètres : réglages (Simulation, Raisonner) ; valeurs par défaut et grandeur cachée (Mesure)
+    }, () => { regler(); if (geo) { geo = geometrie(); borner(); } dessiner(); });   // M reste sur la figure quand l'interfrange grandit
+    // paramètres : réglages (Simulation) ; valeurs par défaut (Raisonner : les franges k = 0 à 3 restent visibles) ; valeurs par défaut et grandeur cachée (Mesure)
     function regler() {
-      const v = vue() === 'mes' && inco ? Object.assign({}, DEF, { [inco.id]: inco.val }) : R.lire();
+      const v = vue() === 'mes' && inco ? Object.assign({}, DEF, { [inco.id]: inco.val }) : vue() === 'rais' ? DEF : R.lire();
       p = { lam: v.lam * 1e-9, a: v.a * 1e-3, D: v.D, nm: v.lam, amm: v.a };
       motif = null;
     }
@@ -287,7 +287,8 @@
       return cv.toDataURL();
     }
     function borner() {
-      const g = geo || geometrie(), lim = Math.floor(((g.yB - g.yT) / 2 - 12) / g.is * 2) / 2;
+      // dernier arrêt visible : une frange brillante quand M saute de frange brillante en frange brillante
+      const g = geo || geometrie(), pas = vue() === 'rais' ? 0.5 : pasSaut, lim = Math.floor(((g.yB - g.yT) / 2 - 12) / g.is / pas) * pas;
       r = Math.max(-lim, Math.min(lim, r)); rAff = Math.max(-lim, Math.min(lim, rAff));
     }
 
@@ -527,7 +528,7 @@
       const z = $('trouver'), g = CACHE[inco.id];
       z.innerHTML = `<div class="callout-accent di-trouver"><p><b>Grandeur cachée${NB}: ${g.nom}.</b> On connaît ${connues()}. Mesure i avec A et B, puis calcule ${g.nom} avec i${NB}=${NB}${fr('λD', 'a')}.</p>
         <div class="ph-valeur"><span class="ph-lab">i${NB}=</span><span data-c="i"></span><span class="ph-unite">mm</span>${DI.CALC}<button type="button" class="btn-small" data-v="i">Valider</button></div>
-        <div class="ph-valeur"><span class="ph-lab">${g.label.replace(' =', NB + '=')}</span><span data-c="g"></span><span class="ph-unite">${g.unite}</span>${DI.CALC}<button type="button" class="btn-small" data-v="g">Valider</button></div>
+        <div class="ph-valeur"><span class="ph-lab">${g.label.replace(' =', NB + '=')}</span><span data-c="g"></span><span class="ph-unite">${g.unite}</span>${DI.CALC}<button type="button" class="btn-small" data-v="g">Valider</button></div>
         <div data-a="retourTrouver" aria-live="polite"></div>
         <button type="button" class="btn-small" data-a="autre">Nouvelle grandeur à trouver</button></div>`;
       const ch = { i: DI.champ({ signe: false, aria: 'Interfrange en mm' }), g: DI.champ({ signe: false, aria: g.nom + ' en ' + g.unite }) };

@@ -48,6 +48,12 @@
 .ttr-acc { fill: var(--accent-ink); font: 800 15px var(--font-sans); font-variant-numeric: tabular-nums; }
 .ttr-grad { stroke: var(--ink); stroke-width: .7; }
 .ttr-grad-txt { fill: var(--ink-2); font: 600 9px var(--font-sans); }
+/* téléphone : une graduation chiffrée sur deux (0, 10, 20 mL), plus grosse ; volumes de la verrerie plus gros */
+@media (max-width: 520px) {
+  .ttr-grad-txt { font-size: 15px; transform: translateY(2px); }
+  .ttr-grad-5 { display: none; }
+  .ttr-verrerie-txt { font-size: 9.5px !important; }
+}
 .ttr-cable { stroke: var(--ink-2); stroke-width: 2; fill: none; stroke-linecap: round; }
 .ttr-barreau { fill: var(--ink); }
 .ttr-tourne { transform-box: fill-box; transform-origin: center; animation: ttr-tourne .6s linear infinite; }

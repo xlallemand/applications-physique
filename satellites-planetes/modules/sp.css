@@ -92,12 +92,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
 .ph-exposant { margin-top: -16px; }
 .ph-exposant .ph-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
-.ph-exposant .ph-pm { width: 30px; height: 34px; font-size: .95rem; }
+.ph-exposant .ph-pm { width: 32px; height: 38px; font-size: .95rem; }
 @media (max-width: 400px) {
   .ph-champ-box.petit .ph-champ, .ph-sci .ph-champ-box.petit .ph-champ { width: 64px; }
   .ph-exposant .ph-champ { width: 48px; }
-  .ph-champ-box.petit .ph-pm { width: 28px; }
-  .ph-exposant .ph-pm { width: 26px; }
   .ph-x10 { font-size: 1.05rem; }
 }
 
@@ -142,7 +140,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte .er-contexte { color: var(--ink); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 /* ---------- Saisies propres à l'application ---------- */
 .ph-partie-fig:empty, .ph-atoi-fig:empty { display: none; }
@@ -184,6 +182,9 @@ sub, sup { font-size: .7em; line-height: 0; }
   fill: none; stroke: currentColor; stroke-width: var(--rac-ep); stroke-linejoin: round; stroke-linecap: round; }
 .racine-sous { align-self: baseline; border-top: var(--rac-ep) solid currentColor; padding: .12em .15em 0 .12em; }
 .racine-lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* racine cubique : le petit 3 dans le creux du signe, sur la gauche */
+.racine-3 { margin-left: .3em; }
+.racine-ind { position: absolute; right: 62%; bottom: 52%; font-size: .68em; line-height: 1; font-weight: 700; }
 .sp-nobr { white-space: nowrap; display: inline-block; }
 
 /* tableaux du cours */
@@ -322,6 +323,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .sp-puce.fait[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--success); }
 .sp-defi-t { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: .88rem; line-height: 1.4; }
 .sp-essayer { min-height: 40px; }
+.sp-defi-q { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.sp-defi-choix { display: flex; flex-wrap: wrap; gap: 6px; }
+.sp-defi-choix .btn-secondary { min-height: 40px; padding: 6px 12px; font-size: .88rem; text-align: left; }
+.sp-defi-ind:empty { display: none; }
 .sp-defis-bilan:empty { display: none; }
 .sp-bilan { display: flex; flex-direction: column; gap: 8px; font-size: .88rem; line-height: 1.4; }
 .sp-bilan .cle { margin: 0; padding: 8px 12px; }
@@ -605,10 +610,43 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte { background: var(--cle-bg); border-color: var(--cle-line); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 /* question complexe : un champ, puis les étapes si l'élève ne sait pas par où commencer */
 .sp-complexe { display: flex; flex-direction: column; gap: 8px; }
 .sp-complexe-etapes { border-top: 1.5px dashed var(--paper-3); padding-top: 8px; }
 /* grandes parenthèses autour d'une fraction (exercices) */
 .sp-par { font-size: 1.6em; font-weight: 300; line-height: 0; vertical-align: -.12em; }
+
+/* ---------- Remettre la démonstration dans l'ordre (exercice D) ---------- */
+.sp-ordre { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.sp-ordre-e { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 7px 12px; text-align: left; border: 1.5px solid var(--paper-3); border-radius: 14px;
+  background: var(--sheet); color: var(--ink); font: 600 .95rem/1.45 var(--font-sans); cursor: pointer; }
+.sp-ordre-n { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px dashed var(--paper-3); display: grid; place-items: center; font-weight: 800; }
+.sp-ordre-e.pris { border-color: var(--accent); background: var(--cle-bg); }
+.sp-ordre-e.pris .sp-ordre-n { border: none; background: var(--accent); color: var(--sheet); }
+.sp-ordre-e:disabled { cursor: default; }
+.sp-ordre-e:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sp-ordre-e > span:last-child { line-height: 1.9; }
+.sp-ordre-e.intrus { opacity: .6; text-decoration: line-through; }
+
+/* fin de série : thèmes ratés et cours à revoir */
+.sp-revoir { text-align: left; background: var(--paper); border-radius: 14px; padding: 12px 16px; margin: 14px 0 4px; }
+.sp-revoir ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.sp-revoir li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 14px; padding: 4px 0; }
+.sp-revoir li + li { border-top: 1px solid var(--paper-3); }
+.sp-revoir a { font-weight: 700; color: var(--accent-ink); padding: 7px 0; }
+
+/* exercice repris en route : questions déjà faites, repliées */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }
+.ph-ex-rappel { margin-top: 12px; padding: 0; }
+.ph-bilan + .cle { margin-top: 12px; }
+
+/* ---------- Programme Python (cours 2b) ---------- */
+.sp-prog { background: var(--sheet); border: 1.5px solid var(--paper-3); border-radius: 14px; margin: 10px 0; overflow: hidden; }
+.sp-prog pre { margin: 0; padding: 12px 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; font: 500 .86rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink); }
+.sp-prog code, .sp-code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.sp-prog-com { color: var(--accent-dark, var(--accent)); }
+.sp-code { display: inline-block; font-size: .9em; background: var(--paper); border-radius: 6px; padding: 1px 5px; }

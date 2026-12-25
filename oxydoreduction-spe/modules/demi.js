@@ -147,7 +147,7 @@
     const L = trier(T.filter(t => t.cote === c && q(t.f)));
     const tot = fq(charges(T, c));
     if (!L.length || (L.length === 1 && L[0].coef === 1)) return tot;
-    return L.map(t => (t.coef > 1 ? `${t.coef} × (${fq(q(t.f))})` : `(${fq(q(t.f))})`)).join(' + ') + ' = ' + tot;
+    return L.map(t => (t.coef > 1 ? `${t.coef} × (${fq(q(t.f))})` : `(${fq(q(t.f))})`)).join(' + ') + ' = ' + tot;
   }
   // éléments autres que O et H du couple, dans l'ordre d'écriture
   function autres(cp) {
@@ -171,7 +171,7 @@
     const inv = o.sens === 'ox', reactif = !!o.reactif;
     const cote = c => ((c === 'g') !== inv ? 'à gauche' : 'à droite');
     const de = c => ((c === 'g') !== inv ? 'de gauche' : 'de droite');
-    return { inv, reactif, signe: '=', du: 'du signe =', cote, de };
+    return { inv, reactif, signe: '=', du: 'du signe =', cote, de };
   }
 
   /* ============================================================
@@ -195,7 +195,7 @@
     };
     // 1. éléments autres que O et H
     const X = autres(cp)[0];
-    let c1 = `Glisse l'oxydant ${nOx} ${cote('g')} ${du} et le réducteur ${nRed} ${cote('d')}.`;
+    let c1 = `Glisse l'oxydant ${nOx} ${cote('g')} ${du}&nbsp;et le réducteur ${nRed} ${cote('d')}.`;
     if (X) {
       const a = compo(cp.ox)[X], b = compo(cp.red)[X], g = pgcd(a, b);
       T[0].coef = b / g; T[1].coef = a / g;
@@ -251,8 +251,8 @@
     const c = n > 0 ? 'g' : 'd';
     ajouter('e', E, c, Math.abs(n));
     textes.push(c === 'g'
-      ? `Sans les électrons, la charge totale vaut ${fq(G0)} ${cote('g')} et ${fq(D0)} ${cote('d')}. Avec ${n}&nbsp;e<sup>−</sup> ${cote('g')}, cette charge devient ${fq(G0)} − ${n} = ${fq(D0)}.`
-      : `Sans les électrons, la charge totale vaut ${fq(G0)} ${cote('g')} et ${fq(D0)} ${cote('d')}. Avec ${-n}&nbsp;e<sup>−</sup> ${cote('d')}, cette charge devient ${fq(D0)} − ${-n} = ${fq(G0)}.`);
+      ? `Sans les électrons, la charge totale vaut ${fq(G0)} ${cote('g')} et ${fq(D0)} ${cote('d')}. Avec ${n}&nbsp;e<sup>−</sup> ${cote('g')}, cette charge devient ${fq(G0)} − ${n} = ${fq(D0)}.`
+      : `Sans les électrons, la charge totale vaut ${fq(G0)} ${cote('g')} et ${fq(D0)} ${cote('d')}. Avec ${-n}&nbsp;e<sup>−</sup> ${cote('d')}, cette charge devient ${fq(D0)} − ${-n} = ${fq(G0)}.`);
     consignes.push(`Charge totale ${cote('g')} : ${dG} ; ${cote('d')} : ${dD}. Un électron porte la charge −1 : glisse e<sup>−</sup> ${cote(c)}, du côté où la charge est la plus grande, puis règle leur nombre sur <b>${Math.abs(n)}</b> (l'écart entre ${fq(G0)} et ${fq(D0)}). Valide l'étape.`);
     etapes.push(copie());
     return { etapes, textes, consignes, html: ecrire(reel(T, M.inv), M.signe) };
@@ -266,7 +266,7 @@
     const M = mots(o || {}), { inv, reactif, du, cote, de } = M;
     const ref = solution(cp);
     const nOx = html(cp.ox), nRed = html(cp.red);
-    const forme = inv ? 'Red = Ox + n e<sup>−</sup>' : 'Ox + n e<sup>−</sup> = Red';
+    const forme = inv ? 'Red = Ox + n e<sup>−</sup>' : 'Ox + n e<sup>−</sup> = Red';
     const nb = (T, c, el) => atomes(T, c)[el] || 0;
     // nombre d'espèces f ajoutées d'un côté (sans celles du couple : H2O de H2O2 / H2O, H+ de H+ / H2)
     const ajoutes = (T, f, c) => T.filter(t => t.f === f && t.cote === c).reduce((x, t) => x + t.coef - (t.base || 0), 0);
@@ -278,12 +278,12 @@
     // 1. placement de l'oxydant et du réducteur, éléments autres que O et H
     function v1(T) {
       const ox = role(T, 'ox'), red = role(T, 'red');
-      if (!ox || !red) return { format: true, msg: `Glisse l'oxydant et le réducteur du couple ${nOx} / ${nRed} dans la demi-équation.` };
+      if (!ox || !red) return { format: true, msg: `Glisse l'oxydant et le réducteur du couple ${nOx} / ${nRed} dans la demi-équation.` };
       if (ox.cote === red.cote) return { code: 'placement', msg: `L'oxydant et le réducteur ne vont pas du même côté ${du} : l'oxydant ${nOx} ${cote('g')}, le réducteur ${nRed} ${cote('d')}.` };
       if (ox.cote === 'd') {
         if (reactif && inv) return { code: 'placement', msg: `Le réactif est ${nRed} : il s'écrit à gauche du signe =, et l'oxydant ${nOx} qu'il forme à droite. C'est une oxydation : ${forme}.` };
         if (reactif) return { code: 'placement', msg: `Le réactif est ${nOx} : il s'écrit à gauche du signe =, et le réducteur ${nRed} qu'il forme à droite. C'est une réduction : ${forme}.` };
-        return { code: 'placement', msg: `Tu as inversé l'oxydant et le réducteur. On écrit l'oxydant ${nOx} ${cote('g')} ${du} et le réducteur ${nRed} ${cote('d')} : ${forme}. Dans le couple ${nOx} / ${nRed}, l'oxydant est écrit en premier.` };
+        return { code: 'placement', msg: `Tu as inversé l'oxydant et le réducteur. On écrit l'oxydant ${nOx} ${cote('g')} ${du}&nbsp;et le réducteur ${nRed} ${cote('d')} : ${forme}. Dans le couple ${nOx} / ${nRed}, l'oxydant est écrit en premier.` };
       }
       const els = autres(cp);
       if (!els.length) {
@@ -319,7 +319,7 @@
       if (!a) return { code: code + '-cote', msg: `Tu as mis ${html(f)} ${cote(autre(m))}, où il y a déjà le plus d'atomes ${el} (${Math.max(G0, D0)} contre ${Math.min(G0, D0)}). Il faut l'ajouter ${cote(m)}, là où il en manque.` };
       // H : chaque molécule d'eau de l'autre côté comptée pour un seul atome H
       const w = el === 'H' ? molecules(T, EAU, autre(m)) : 0;
-      if (w && a === ecart - w) return { code: 'h-eau', msg: `Chaque molécule H<sub>2</sub>O contient 2 atomes H : ${w}&nbsp;H<sub>2</sub>O, c'est ${w} × 2 = ${2 * w} atomes H.` };
+      if (w && a === ecart - w) return { code: 'h-eau', msg: `Chaque molécule H<sub>2</sub>O contient 2 atomes H : ${w}&nbsp;H<sub>2</sub>O, c'est ${w} × 2 = ${2 * w} atomes H.` };
       if (a < ecart) return { code, msg: `${compte} : il en manque encore ${cote(m)}. Chaque ${html(f)} apporte un seul atome ${el}.` };
       return { code, msg: `Il y a maintenant trop d'atomes ${el} ${cote(m)} : ${m === 'g' ? G : D} contre ${m === 'g' ? D : G} ${cote(autre(m))}. Chaque ${html(f)} apporte un seul atome ${el}.` };
     }
@@ -343,7 +343,7 @@
       const d = diagCharge(T, eG, G0, D0);
       if (d) return d;
       return { code: 'e-nombre', msg: deja
-        ? `Sans les électrons, la charge totale vaut ${fq(G0)} ${cote('g')} et ${fq(D0)} ${cote('d')}. Avec ${eG}&nbsp;e<sup>−</sup> ${cote('g')}, la charge ${de('g')} devient ${fq(G0)} − ${eG} = ${fq(G0 - eG)} : elle doit être égale à ${fq(D0)}.`
+        ? `Sans les électrons, la charge totale vaut ${fq(G0)} ${cote('g')} et ${fq(D0)} ${cote('d')}. Avec ${eG}&nbsp;e<sup>−</sup> ${cote('g')}, la charge ${de('g')} devient ${fq(G0)} − ${eG} = ${fq(G0 - eG)} : elle doit être égale à ${fq(D0)}.`
         : `Ce n'est pas le bon nombre d'électrons. Calcule la charge totale de chaque côté, sans les électrons : chaque e<sup>−</sup> ajouté ${cote('g')} fait baisser la charge ${de('g')} de 1.` };
     }
     // k électrons du côté de l'oxydant au lieu de G0 − D0 : on cherche l'erreur de calcul qui donne k
@@ -359,7 +359,7 @@
       }
       const multi = L.find(t => t.coef > 1);
       if (multi && k === Math.abs(somme(t => q(t.f)))) {
-        pistes.push({ code: 'charge-coef', msg: `N'oublie pas de multiplier la charge d'un ion par son nombre stœchiométrique : ${kf(multi.coef, multi.f)}, c'est ${multi.coef} × (${fq(q(multi.f))}) = ${fq(multi.coef * q(multi.f))}.` });
+        pistes.push({ code: 'charge-coef', msg: `N'oublie pas de multiplier la charge d'un ion par son nombre stœchiométrique : ${kf(multi.coef, multi.f)}, c'est ${multi.coef} × (${fq(q(multi.f))}) = ${fq(multi.coef * q(multi.f))}.` });
       }
       if (D0 && k === Math.abs(G0 + D0)) pistes.push({ code: 'charge-somme', msg: `Tu as additionné les charges des deux côtés (${fq(G0)} et ${fq(D0)}). Les électrons doivent faire passer la charge ${de('g')} de ${fq(G0)} à ${fq(D0)} : de combien doit-elle baisser ?` });
       if (D0 && k === Math.abs(G0)) pistes.push({ code: 'charge-seul', msg: `Tu as fait comme si la charge ${de('g')} devait arriver à 0. Elle doit devenir égale à la charge ${de('d')}, ${fq(D0)}.` });
@@ -402,7 +402,7 @@
     });
     for (const t of T) {
       t.role = t.f === cp.ox ? 'ox' : t.f === cp.red ? 'red' : t.f === EAU ? 'eau' : t.f === HP ? 'h' : t.f === E ? 'e' : null;
-      if (!t.role) return { code: 'espece', msg: `${html(t.f)} n'appartient pas au couple ${html(cp.ox)} / ${html(cp.red)} : cette demi-équation ne contient que les espèces de ce couple et, si besoin, H<sub>2</sub>O, H<sup>+</sup> et e<sup>−</sup>.` };
+      if (!t.role) return { code: 'espece', msg: `${html(t.f)} n'appartient pas au couple ${html(cp.ox)} / ${html(cp.red)} : cette demi-équation ne contient que les espèces de ce couple et, si besoin, H<sub>2</sub>O, H<sup>+</sup> et e<sup>−</sup>.` };
     }
     const deux = T.find(t => T.some(u => u !== t && u.f === t.f && u.cote !== t.cote));
     if (deux) return { code: deux.role === 'e' ? 'e-deux' : 'placement', msg: `${html(deux.f)} figure des deux côtés ${du} : il ne doit figurer que d'un seul côté.` };
@@ -504,10 +504,10 @@
     }
     // consigne de l'étape en cours (détaillée en mode « explique »)
     function consigne() {
-      if (libre) return opts.consigne || `Écris la demi-équation du couple ${nOx} / ${nRed} : glisse les espèces, règle les nombres avec les flèches, puis valide une seule fois, quand tout est équilibré.`;
+      if (libre) return opts.consigne || `Écris la demi-équation du couple ${nOx} / ${nRed} : glisse les espèces, règle les nombres avec les flèches, puis valide une seule fois, quand tout est équilibré.`;
       if (opts.explique) return `<b>Étape ${etape + 1}.</b> ${ref.consignes[etape]}`;
       const c = [
-        `Glisse l'oxydant ${cote('g')} ${du} et le réducteur ${cote('d')}. Puis, avec les flèches, équilibre les éléments autres que O et H.`,
+        `Glisse l'oxydant ${cote('g')} ${du}&nbsp;et le réducteur ${cote('d')}. Puis, avec les flèches, équilibre les éléments autres que O et H.`,
         'Équilibre l\'élément O : glisse H<sub>2</sub>O du côté où il manque des atomes O, puis règle le nombre de molécules d\'eau. Si O est déjà équilibré, valide directement.',
         'Équilibre l\'élément H : glisse H<sup>+</sup> du côté où il manque des atomes H, puis règle leur nombre. Si H est déjà équilibré, valide directement.',
         `Équilibre les charges : glisse des électrons e<sup>−</sup> (charge −1 chacun) d'un côté ${du}, puis règle leur nombre pour avoir la même charge totale des deux côtés.`,
@@ -567,7 +567,7 @@
       const parElement = modeAides === 'element', visible = parElement || aides;
       box.classList.toggle('hidden', !visible);
       b.classList.toggle('hidden', parElement || modeAides === 'aucune');
-      b.textContent = aides ? 'Masquer les aides' : modeAides === 'payant' && !aidesVues ? 'Afficher les aides (1 point de moins)' : 'Afficher les aides';
+      b.textContent = aides ? 'Masquer les aides' : modeAides === 'payant' && !aidesVues && !fini() ? 'Afficher les aides (1 point de moins)' : 'Afficher les aides';
       b.setAttribute('aria-expanded', String(aides));
       if (!visible) return;
       if (!T.length) { box.innerHTML = '<p class="ox-aide-vide">Glisse les espèces : l\'aide compte alors les atomes de chaque côté.</p>'; return; }
@@ -601,7 +601,7 @@
       // aides payantes (séries) : la question ne rapporte plus qu'un point au plus
       if (aides && !aidesVues) {
         aidesVues = true;
-        if (modeAides === 'payant') {
+        if (modeAides === 'payant' && !fini()) {          // demi-équation terminée : les aides ne coûtent plus rien
           if (api && compter) api.compterErreur();
           if (opts.onAide) opts.onAide();
         }
@@ -724,7 +724,7 @@
     const def = serie ? { compter: true, montrerEtape: false, final: false, recommencer: false } : { compter: false };
     const p = {
       type: 'perso', outil: 'demi', o,
-      q: o.q || `Équilibre la demi-équation du couple ${html(o.couple.ox)} / ${html(o.couple.red)}.`,
+      q: o.q || `Équilibre la demi-équation du couple ${html(o.couple.ox)} / ${html(o.couple.red)}.`,
       solution: '',
     };
     p.monter = (zone, api) => outil(zone, Object.assign(def, o, { api, part: p }));

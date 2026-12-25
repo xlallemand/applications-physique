@@ -19,7 +19,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 2 / 2</span>
+    <span class="er-badge">MODULE 1 · COURS 2 / 2</span>
     <h2 class="er-titre">Diagramme (N, Z) et stabilité</h2>
     <p class="er-contexte">Sur le <b>diagramme (N, Z)</b>, chaque noyau a sa case. Les noyaux <b>stables</b> forment la <b>vallée de stabilité</b> ; les autres sont <b>radioactifs</b>.</p>
   </div>
@@ -57,7 +57,7 @@ function etape1(c) {
       ${LEGENDE}
       <p class="tn-note">Diagramme simplifié : seuls quelques noyaux radioactifs de part et d'autre de la vallée sont représentés, avec leur type de radioactivité principal (module 2).</p>
     </div>
-    ${exemple(`<p>Pour les noyaux légers, la vallée suit la droite N = Z (autant de neutrons que de protons : ${L(nuc(12, 6, 'C'))}, ${L(nuc(16, 8, 'O'))}).</p>
+    ${exemple(`<p>Pour les noyaux légers, la vallée suit la droite N = Z (autant de neutrons que de protons : ${L(nuc(12, 6, 'C'))}, ${L(nuc(16, 8, 'O'))}).</p>
       <p>Pour les noyaux lourds, elle passe sous cette droite : il faut plus de neutrons que de protons pour que le noyau reste stable (${L(nuc(206, 82, 'Pb'))} : 82 protons et 124 neutrons).</p>`)}`);
   c.aToi(carte, [
     { titre: 'Stabilité', parties: [{ type: 'choix', q: 'Pourquoi les protons d\'un noyau se repoussent-ils ?', colonne: true,
@@ -69,8 +69,8 @@ function etape1(c) {
         indices: { elec: 'Entre protons, elle est répulsive : elle tend à disperser le noyau.', grav: 'Elle est négligeable à l\'échelle du noyau.' },
         solution: 'L\'interaction forte, plus forte que la répulsion électrique entre protons.' }] },
     { parties: [{ type: 'choix', q: 'Où sont les noyaux radioactifs sur le diagramme (N, Z) ?', colonne: true,
-      options: [o('hors', 'Hors de la vallée de stabilité'), o('dans', 'Dans la vallée de stabilité'), o('droite', 'Exactement sur la droite N = Z')], bonne: 'hors',
-      indices: { dans: 'La vallée de stabilité, en noir, est faite des noyaux stables.', droite: 'Beaucoup de noyaux légers stables sont sur N = Z ; les radioactifs sont de part et d\'autre de la vallée.' },
+      options: [o('hors', 'Hors de la vallée de stabilité'), o('dans', 'Dans la vallée de stabilité'), o('droite', 'Exactement sur la droite N = Z')], bonne: 'hors',
+      indices: { dans: 'La vallée de stabilité, en noir, est faite des noyaux stables.', droite: 'Beaucoup de noyaux légers stables sont sur N = Z ; les radioactifs sont de part et d\'autre de la vallée.' },
       solution: 'Hors de la vallée : trop de neutrons ou trop de protons pour être stables.' }] },
   ]);
   return carte;
@@ -80,29 +80,29 @@ function etape1(c) {
 function etape2(c) {
   const carte = c.carte('2. Lire le diagramme (N, Z)');
   c.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><ul class="er-liste"><li>Un noyau est dans la <b>ligne Z</b> (son nombre de protons) et la <b>colonne N = A − Z</b> (son nombre de neutrons).</li>
+      <div class="cle"><ul class="er-liste"><li>Un noyau est dans la <b>ligne Z</b> (son nombre de protons) et la <b>colonne N = A − Z</b> (son nombre de neutrons).</li>
         <li>Les <b>isotopes</b> d'un élément sont sur une <b>même ligne</b> : même Z.</li>
         <li>Les <b>isotopes radioactifs</b> d'un élément sont les cases de cette ligne qui ne sont pas noires.</li></ul></div>
       ${extrait([5, 6, 7, 8, 9, 10], [4, 5, 6, 7, 8, 9, 10, 11, 12], { aria: 'Extrait du diagramme (N, Z), Z de 5 à 10, N de 4 à 12 : chaque case porte son noyau ; les stables sont en noir' })}
       ${LEGENDE}
     </div>
-    ${exemple(`<p>${L(nuc(14, 6, 'C'))} : ligne Z = 6, colonne N = 14 − 6 = 8. Sa case n'est pas noire (β<sup>−</sup>) : le carbone 14 est radioactif.</p>
-      <p>Sur la ligne Z = 6 : ${L(nuc(12, 6, 'C'))} et ${L(nuc(13, 6, 'C'))} sont stables ; les isotopes radioactifs du carbone sont ${L(nuc(10, 6, 'C'))}, ${L(nuc(11, 6, 'C'))}, ${L(nuc(14, 6, 'C'))} et ${L(nuc(15, 6, 'C'))}… (ceux de l'extrait).</p>`)}`);
+    ${exemple(`<p>${L(nuc(14, 6, 'C'))} : ligne Z = 6, colonne N = 14 − 6 = 8. Sa case n'est pas noire (β<sup>−</sup>) : le carbone 14 est radioactif.</p>
+      <p>Sur la ligne Z = 6 : ${L(nuc(12, 6, 'C'))} et ${L(nuc(13, 6, 'C'))} sont stables ; les isotopes radioactifs du carbone sont ${L(nuc(10, 6, 'C'))}, ${L(nuc(11, 6, 'C'))}, ${L(nuc(14, 6, 'C'))} et ${L(nuc(15, 6, 'C'))}… (ceux de l'extrait).</p>`)}`);
   // un noyau de l'extrait, pris au hasard
   const k = COURS.hasard([[8, 7], [7, 9], [9, 8], [10, 12]].map(([Z, N]) => noyauNZ(Z, N)));
   c.aToi(carte, [
     { titre: 'Placer un noyau', enonce: `<p class="crs-calc tn-lisible">Noyau ${nuc(k.A, k.Z, k.s)}</p>`, parties: [{ type: 'champs', q: 'Dans quelle ligne (Z) et quelle colonne (N) est-il ?', ligne: true,
-      champs: [{ label: 'ligne Z =', valeur: k.Z, tol: 0, entier: true, signe: false }, { label: 'colonne N =', valeur: k.N, tol: 0, entier: true, signe: false }],
-      diag: v => (v[1] === k.A ? 'La colonne est le nombre de neutrons N = A − Z, pas A.' : v[0] === k.N && v[1] === k.Z ? 'Tu as inversé : la ligne est Z, la colonne est N.' : 'Ligne : Z ; colonne : N = A − Z.'),
-      solution: `<p>Ligne Z = ${k.Z} ;</p><p>colonne N = ${k.A} − ${k.Z} = ${k.N}.</p>` }] },
-    { titre: 'Isotopes radioactifs', parties: [{ type: 'choix', q: 'D\'après l\'extrait, lesquels sont des isotopes radioactifs de l\'oxygène (Z = 8) ?', colonne: true,
+      champs: [{ label: 'ligne Z =', valeur: k.Z, tol: 0, entier: true, signe: false }, { label: 'colonne N =', valeur: k.N, tol: 0, entier: true, signe: false }],
+      diag: v => (v[1] === k.A ? 'La colonne est le nombre de neutrons N = A − Z, pas A.' : v[0] === k.N && v[1] === k.Z ? 'Tu as inversé : la ligne est Z, la colonne est N.' : 'Ligne : Z ; colonne : N = A − Z.'),
+      solution: `<p>Ligne Z = ${k.Z} ;</p><p>colonne N = ${k.A} − ${k.Z} = ${k.N}.</p>` }] },
+    { titre: 'Isotopes radioactifs', parties: [{ type: 'choix', q: 'D\'après l\'extrait, lesquels sont des isotopes radioactifs de l\'oxygène (Z = 8) ?', colonne: true,
       options: [o('ok', `${L(nuc(14, 8, 'O'))}, ${L(nuc(15, 8, 'O'))}, ${L(nuc(19, 8, 'O'))} et ${L(nuc(20, 8, 'O'))}`), o('stables', `${L(nuc(16, 8, 'O'))}, ${L(nuc(17, 8, 'O'))} et ${L(nuc(18, 8, 'O'))}`), o('col', `${L(nuc(15, 7, 'N'))}, ${L(nuc(16, 8, 'O'))} et ${L(nuc(17, 9, 'F'))}`)], bonne: 'ok',
-      indices: { stables: 'Ces trois cases sont noires : ce sont les isotopes stables.', col: 'Ces noyaux sont dans une même colonne (N = 8), pas sur la ligne de l\'oxygène.' },
-      solution: 'Sur la ligne Z = 8, les cases qui ne sont pas noires : ¹⁴O, ¹⁵O (β⁺), ¹⁹O et ²⁰O (β⁻).' }] },
-    { parties: [{ type: 'choix', q: `La case de la ligne Z = 9, colonne N = 10 est noire. Quel noyau est-ce, et est-il stable ?`, colonne: true,
+      indices: { stables: 'Ces trois cases sont noires : ce sont les isotopes stables.', col: 'Ces noyaux sont dans une même colonne (N = 8), pas sur la ligne de l\'oxygène.' },
+      solution: 'Sur la ligne Z = 8, les cases qui ne sont pas noires : ¹⁴O, ¹⁵O (β⁺), ¹⁹O et ²⁰O (β⁻).' }] },
+    { parties: [{ type: 'choix', q: `La case de la ligne Z = 9, colonne N = 10 est noire. Quel noyau est-ce, et est-il stable ?`, colonne: true,
       options: [o('ok', `${L(nuc(19, 9, 'F'))}, stable`), o('a10', `${L(nuc(10, 9, 'F'))}, stable`), o('ne', `${L(nuc(19, 10, 'Ne'))}, stable`), o('rad', `${L(nuc(19, 9, 'F'))}, radioactif`)], bonne: 'ok',
-      indices: { a10: 'A = Z + N = 9 + 10.', ne: 'La ligne donne Z = 9 : c\'est le fluor.', rad: 'Une case noire est un noyau stable.' },
-      solution: 'Z = 9 (fluor), A = 9 + 10 = 19 : ¹⁹F, stable (case noire).' }] },
+      indices: { a10: 'A = Z + N = 9 + 10.', ne: 'La ligne donne Z = 9 : c\'est le fluor.', rad: 'Une case noire est un noyau stable.' },
+      solution: 'Z = 9 (fluor), A = 9 + 10 = 19 : ¹⁹F, stable (case noire).' }] },
   ], 'Ce qu\'il faut retenir →');
   return carte;
 }
@@ -111,8 +111,9 @@ function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p>Noyaux stables : cohésion assurée par l'interaction forte (plus forte que la répulsion électrique entre protons) ; ils forment la <b>vallée de la stabilité</b> du diagramme (N, Z).</p></div>
     <div class="cle"><p>Noyaux instables, hors de la vallée : ils se transforment spontanément en un autre noyau en émettant des particules : ils sont <b>radioactifs</b>.</p></div>
-    <div class="cle"><p>Diagramme (N, Z) : ligne Z, colonne N = A − Z ; les isotopes d'un élément sont sur une même ligne.</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_simulation.html">Atelier : diagramme de Segré →</a>
+    <div class="cle"><p>Diagramme (N, Z) : ligne Z, colonne N = A − Z ; les isotopes d'un élément sont sur une même ligne.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="../../diagramme-segre/index.html" target="_blank" rel="noopener">Atelier : diagramme de Segrè ↗</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_1_questions.html">Questions sur le module 1</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#diagramme">Fiche récapitulative</a></div>`);
   return carte;
 }

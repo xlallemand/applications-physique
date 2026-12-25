@@ -23,91 +23,125 @@
    W = F × AB × cos α (calculatrice en degrés : diagnostic radians ;
    sin au lieu de cos ; cos oublié ; angle repéré par rapport à la
    verticale), signe du travail, conversions, travail du poids (montée,
-   descente), W = qU (signe pour un électron), travail nul, chemin suivi.
+   descente), W = ± |q|U (signe d'après le sens de la force), travail nul, chemin suivi.
    ============================================================ */
-const { o, fq, fmt, cs, sci, proche, hasard, entre, melanger, W, nomV, V, figTravail } = ET;
+const { o, don, fq, fmt, cs, sci, proche, hasard, entre, melanger, W, nomV, V, figTravail, demo } = ET;
 const cosd = a => Math.cos(a * Math.PI / 180), sind = a => Math.sin(a * Math.PI / 180);
 const WF = W('F'), WP = W('P'), WE = `W<sub>AB</sub>(${V('F', 'él')})`, G = 'm·s<sup>−2</sup>';
 const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .01, calc: true }, opts);
 const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, cs: 2, rel: .03, calc: true }, opts);
-const r3 = v => fmt(+v.toPrecision(3));
+const r3 = v => cs(v, 3);
 function diagW(F, AB, a) {
   const w = F * AB * cosd(a);
-  return v => (proche(v, F * AB * Math.cos(a), .02) ? `Ta calculatrice est en <b>radians</b> (cos ${a} ≈ ${r3(Math.cos(a))} au lieu de cos ${a}° ≈ ${r3(cosd(a))}) : passe-la en <b>degrés</b>.`
+  return v => (proche(v, F * AB * Math.cos(a), .02) ? `Ta calculatrice est en <b>radians</b> (cos ${a} ≈ ${r3(Math.cos(a))} au lieu de cos ${a}° ≈ ${r3(cosd(a))}) : passe-la en <b>degrés</b>.`
     : Math.abs(w) > 1e-9 && proche(v, -w, .02) ? `Regarde le signe de cos ${a}°.`
     : proche(v, F * AB * sind(a), .02) ? 'C\'est <b>cos</b> α, pas sin α.'
-    : proche(v, F * AB, .02) ? 'N\'oublie pas cos α.' : `${WF} = F × AB × cos α.`);
+    : proche(v, F * AB, .02) ? 'N\'oublie pas cos α.' : `${WF} = F × AB × cos α.`);
 }
 
 function calcul() {
   const F = entre(2, 9) * 10, AB = hasard([2.0, 3.5, 5.0, 8.0]), a = hasard([20, 35, 50, 70]), w = F * AB * cosd(a);
-  return { theme: 'Calculer un travail', enonce: `<p>Une force constante de ${F} N fait un angle α = ${a}° avec le déplacement AB = ${fmt(AB)} m.</p>${figTravail({ alpha: a, W: 300, H: 130 })}`,
-    parties: [nb(`Calcule ${WF} (3 chiffres significatifs).`, `${WF} =`, w, 'J', { diag: diagW(F, AB, a), solution: `<p>${WF} = ${F} × ${fmt(AB)} × cos ${a}° = ${r3(w)} J</p>` })] };
+  return { theme: 'Calculer un travail', enonce: `<p>Une force constante de ${F} N fait un angle α = ${a}° avec le déplacement AB = ${don(AB)} m.</p>${figTravail({ alpha: a, W: 300, H: 130 })}`,
+    parties: [nb(`Calcule ${WF} (3 chiffres significatifs).`, `${WF} =`, w, 'J', { diag: diagW(F, AB, a), solution: demo([`${WF} = ${F} × ${don(AB)} × cos ${a}° = ${r3(w)} J`]) })] };
 }
 function resistant() {
-  const F = hasard([15, 40, 120]), AB = hasard([1.5, 2.0, 6.0]), a = hasard([110, 135, 160]), w = F * AB * cosd(a);
-  return { theme: 'Angle obtus', enonce: `<p>F = ${F} N, AB = ${fmt(AB)} m, α = ${a}°.</p>`,
-    parties: [nb(`a) Calcule ${WF} (3 chiffres significatifs).`, `${WF} =`, w, 'J', { diag: diagW(F, AB, a), solution: `<p>${WF} = ${F} × ${fmt(AB)} × cos ${a}° = ${r3(w)} J</p>` }),
-      fq.choix('b) Ce travail est :', [o('r', 'résistant'), o('m', 'moteur'), o('n', 'nul')], 'r', { melanger: false, indice: '90° < α ≤ 180° : cos α < 0.', solution: '<p>W < 0 : travail résistant, la force ne favorise pas le déplacement.</p>' })] };
+  const F = hasard([15, 40, 120]), AB = hasard([1.5, 2.0, 6.0]), a = hasard([50, 75, 110, 135, 160]), w = F * AB * cosd(a), mot = a < 90;
+  return { theme: 'Valeur et signe du travail', enonce: `<p>F = ${F} N, AB = ${don(AB)} m, α = ${a}°.</p>`,
+    parties: [nb(`a) Calcule ${WF} (3 chiffres significatifs).`, `${WF} =`, w, 'J', { diag: diagW(F, AB, a), solution: demo([`${WF} = ${F} × ${don(AB)} × cos ${a}° = ${r3(w)} J`]) }),
+      fq.choix('b) Ce travail est :', [o('m', 'moteur'), o('r', 'résistant'), o('n', 'nul')], mot ? 'm' : 'r', { melanger: false, indice: 'Regarde le signe de cos α : moteur si W > 0, résistant si W < 0.',
+        solution: mot ? '<p>W > 0 : travail moteur, la force favorise le déplacement.</p>' : '<p>W < 0 : travail résistant, la force ne favorise pas le déplacement.</p>' })] };
 }
 function signe() {
   const a = hasard([0, 45, 90, 100, 180]), bonne = a < 90 ? 'm' : a === 90 ? 'n' : 'r';
-  return { theme: 'Moteur, résistant ou nul', parties: [fq.choix(`Une force fait un angle α = ${a}° avec le déplacement. Son travail est :`, [o('m', 'moteur'), o('r', 'résistant'), o('n', 'nul')], bonne,
-    { melanger: false, indice: 'Moteur si 0° ≤ α < 90°, nul si α = 90°, résistant si 90° < α ≤ 180°.', solution: `<p>cos ${a}° ${a < 90 ? '> 0 : travail moteur' : a === 90 ? '= 0 : travail nul' : '< 0 : travail résistant'}.</p>` })] };
+  return { theme: 'Moteur, résistant ou nul', parties: [fq.choix(`Une force fait un angle α = ${a}° avec le déplacement. Son travail est :`, [o('m', 'moteur'), o('r', 'résistant'), o('n', 'nul')], bonne,
+    { melanger: false, indice: 'Moteur si 0° ≤ α < 90°, nul si α = 90°, résistant si 90° < α ≤ 180°.', solution: `<p>cos ${a}° ${a < 90 ? '> 0 : travail moteur' : a === 90 ? '= 0 : travail nul' : '< 0 : travail résistant'}.</p>` })] };
 }
 function verticale() {
   const F = hasard([30, 50, 80]), AB = hasard([2.0, 4.0, 10]), b = hasard([20, 30, 40]), a = 90 - b, w = F * AB * cosd(a);
-  return { theme: 'Repérer l\'angle', enonce: `<p>On tire une caisse sur un sol horizontal, de A à B (AB = ${fmt(AB)} m), avec une corde qui fait un angle de ${b}° avec la <b>verticale</b> ; la tension de la corde vaut F = ${F} N.</p>`,
-    parties: [fq.choix('a) Quel angle α faut-il utiliser dans la formule du travail ?', [o('ok', `α = ${a}°`), o('b', `α = ${b}°`), o('c', `α = ${180 - b}°`)], 'ok',
-      { melanger: false, indices: { b: 'Cet angle est mesuré par rapport à la verticale : α se mesure par rapport au déplacement (horizontal).', c: 'La corde tire vers l\'avant et vers le haut : α est aigu.' }, solution: `<p>Le déplacement est horizontal : α = 90° − ${b}° = ${a}°.</p>` }),
-      nb(`b) Calcule ${WF} (3 chiffres significatifs).`, `${WF} =`, w, 'J', { diag: v => (proche(v, F * AB * cosd(b), .02) ? 'Tu as utilisé l\'angle avec la verticale.' : diagW(F, AB, a)(v)), solution: `<p>${WF} = ${F} × ${fmt(AB)} × cos ${a}° = ${r3(w)} J</p>` })] };
+  return { theme: 'Repérer l\'angle', enonce: `<p>On tire une caisse sur un sol horizontal, de A à B (AB = ${don(AB)} m), avec une corde qui fait un angle de ${b}° avec la <b>verticale</b> ; la tension de la corde vaut F = ${F} N.</p>`,
+    parties: [fq.choix('a) Quel angle α faut-il utiliser dans la formule du travail ?', [o('ok', `α = ${a}°`), o('b', `α = ${b}°`), o('c', `α = ${180 - b}°`)], 'ok',
+      { indices: { b: 'Cet angle est mesuré par rapport à la verticale : α se mesure par rapport au déplacement (horizontal).', c: 'La corde tire vers l\'avant et vers le haut : α est aigu.' }, solution: `<p>Le déplacement est horizontal : α = 90° − ${b}° = ${a}°.</p>` }),
+      nb(`b) Calcule ${WF} (3 chiffres significatifs).`, `${WF} =`, w, 'J', { diag: v => (proche(v, F * AB * cosd(b), .02) ? 'Tu as utilisé l\'angle avec la verticale.' : diagW(F, AB, a)(v)), solution: demo([`${WF} = ${F} × ${don(AB)} × cos ${a}° = ${r3(w)} J`]) })] };
 }
 function conversion() {
   const F = hasard([20, 60, 150]), d = hasard([1.2, 2.5, 4.0]), a = hasard([10, 25, 30]), w = F * 1e3 * d * 1e3 * cosd(a);
-  return { theme: 'Avec des conversions', enonce: `<p>Un câble tire une péniche sur ${fmt(d)} km avec une force de ${F} kN qui fait un angle de ${a}° avec le déplacement.</p>`,
-    parties: [sc(`Calcule ${WF}.`, `${WF} =`, w, 'J', { diag: v => (proche(v, w / 1e3, .05) || proche(v, w / 1e6, .05) ? 'Convertis : 1 kN = 10<sup>3</sup> N et 1 km = 10<sup>3</sup> m.' : proche(v, F * d * 1e6 * Math.cos(a), .05) ? 'Calculatrice en radians : passe-la en degrés.' : `${WF} = F × AB × cos α.`),
-      solution: `<p>${WF} = ${F} × 10<sup>3</sup> × ${fmt(d)} × 10<sup>3</sup> × cos ${a}° = ${sci(w, 2)} J</p>` })] };
+  return { theme: 'Avec des conversions', enonce: `<p>Un câble tire une péniche sur ${don(d)} km avec une force de ${F} kN qui fait un angle de ${a}° avec le déplacement.</p>`,
+    parties: [sc(`Calcule ${WF}.`, `${WF} =`, w, 'J', { diag: v => (proche(v, w / 1e3, .05) || proche(v, w / 1e6, .05) ? 'Convertis : 1 kN = 10<sup>3</sup> N et 1 km = 10<sup>3</sup> m.' : proche(v, F * d * 1e6 * Math.cos(a), .05) ? 'Calculatrice en radians : passe-la en degrés.' : `${WF} = F × AB × cos α.`),
+      solution: demo([`${WF} = ${F} × 10<sup>3</sup> × ${don(d)} × 10<sup>3</sup> × cos ${a}° = ${sci(w, 2)} J`]) })] };
 }
 function poidsDescente() {
   const m = hasard([60, 75, 90]), zA = hasard([2100, 1850, 1620]), dz = hasard([150, 240, 320]), w = m * 9.81 * dz;
-  return { theme: 'Travail du poids', enonce: `<p>Un skieur de ${m} kg descend de A (altitude ${fmt(zA)} m) à B (altitude ${fmt(zA - dz)} m) ; g = 9,81 ${G}.</p>`,
-    parties: [sc(`Calcule ${WP}.`, `${WP} =`, w, 'J', { diag: v => (proche(v, -w, .03) ? 'Le skieur descend : travail moteur, positif.' : proche(v, m * 9.81 * zA, .03) ? 'h est l\'altitude <b>descendue</b> : z<sub>A</sub> − z<sub>B</sub>.' : `${WP} = m g (z<sub>A</sub> − z<sub>B</sub>).`),
-      solution: `<p>${WP} = m g (z<sub>A</sub> − z<sub>B</sub>) = ${m} × 9,81 × ${dz} = ${sci(w, 2)} J (moteur)</p>` })] };
+  return { theme: 'Travail du poids', enonce: `<p>Un skieur de ${m} kg descend de A (altitude ${fmt(zA)} m) à B (altitude ${fmt(zA - dz)} m) ; g = 9,81 ${G}.</p>`,
+    parties: [sc(`Calcule ${WP}.`, `${WP} =`, w, 'J', { diag: v => (proche(v, -w, .03) ? 'Le skieur descend : travail moteur, positif.' : proche(v, m * 9.81 * zA, .03) ? 'h est l\'altitude <b>descendue</b> : z<sub>A</sub> − z<sub>B</sub>.' : `${WP} = m g (z<sub>A</sub> − z<sub>B</sub>).`),
+      solution: demo([`${WP} = m g (z<sub>A</sub> − z<sub>B</sub>) = ${m} × 9,81 × ${dz} = ${sci(w, 2)} J`, '> moteur : le système descend']) })] };
 }
 function poidsMontee() {
   const m = hasard([0.5, 1.2, 2.0]), h = hasard([1.5, 2.4, 5.0]), w = -m * 9.81 * h;
-  return { theme: 'Travail du poids, montée', enonce: `<p>On monte un objet de ${fmt(m)} kg sur une étagère située ${fmt(h)} m plus haut, en le faisant passer par un chemin quelconque ; g = 9,81 ${G}.</p>`,
-    parties: [nb(`Calcule ${WP} (3 chiffres significatifs, avec son signe).`, `${WP} =`, w, 'J', { diag: v => (proche(v, -w, .02) ? 'L\'objet <b>monte</b> : h, altitude descendue, est <b>négative</b> ; le travail est résistant.' : `${WP} = m g h, avec h = −${fmt(h)} m.`),
-      solution: `<p>${WP} = m g h = ${fmt(m)} × 9,81 × (−${fmt(h)}) = ${r3(w)} J : travail résistant, quel que soit le chemin.</p>` })] };
+  return { theme: 'Travail du poids, montée', enonce: `<p>On monte un objet de ${don(m)} kg sur une étagère située ${don(h)} m plus haut, en le faisant passer par un chemin quelconque ; g = 9,81 ${G}.</p>`,
+    parties: [nb(`Calcule ${WP} (3 chiffres significatifs, avec son signe).`, `${WP} =`, w, 'J', { diag: v => (proche(v, -w, .02) ? 'L\'objet <b>monte</b> : h, altitude descendue, est <b>négative</b> ; le travail est résistant.' : `${WP} = m g h, avec h = −${don(h)} m.`),
+      solution: demo([`${WP} = m g h = ${don(m)} × 9,81 × (−${don(h)}) = ${r3(w)} J`, '> travail résistant, quel que soit le chemin']) })] };
 }
 function electrique() {
   const U = hasard([500, 1200, 4000]), q = hasard([1, 2]), w = q * 1.6e-19 * U;
-  return { theme: 'Travail d\'une force électrique', enonce: `<p>Un ion de charge q = ${q === 1 ? 'e' : '2e'} (e = 1,60 × 10<sup>−19</sup> C) va de l'armature + à l'armature − d'un condensateur soumis à U = ${fmt(U)} V.</p>`,
-    parties: [sc(`Calcule ${WE}.`, `${WE} =`, w, 'J', { diag: v => (proche(v, -w, .03) ? 'La force pousse l\'ion vers l\'armature − : travail moteur, positif.' : proche(v, w / q, .03) ? `q = ${q}e = ${fmt(q * 1.6)} × 10<sup>−19</sup> C.` : 'W = q U.'),
-      solution: `<p>${WE} = q U = ${fmt(q * 1.6)} × 10<sup>−19</sup> × ${fmt(U)} = ${sci(w, 2)} J</p>` })] };
+  return { theme: 'Travail d\'une force électrique', enonce: `<p>Un ion de charge q = ${q === 1 ? 'e' : '2e'} (e = 1,60 × 10<sup>−19</sup> C) va de l'armature + à l'armature − d'un condensateur soumis à U = ${fmt(U)} V.</p>`,
+    parties: [sc(`Calcule ${WE}.`, `${WE} =`, w, 'J', { diag: v => (proche(v, -w, .03) ? 'La force pousse l\'ion vers l\'armature − : travail moteur, positif.' : proche(v, w / q, .03) ? `q = ${q}e = ${fmt(q * 1.6)} × 10<sup>−19</sup> C.` : 'Travail moteur : W = + |q| U.'),
+      solution: `<p>L'ion, positif, est poussé vers l'armature − : travail moteur, signe +.</p>${demo([`${WE} = + |q| U`, `= ${cs(q * 1.6, 3)} × 10<sup>−19</sup> × ${fmt(U)}`, `= ${sci(w, 2)} J`])}` })] };
 }
 function electron() {
   const U = hasard([200, 800, 3000]), freine = Math.random() < .5, w = (freine ? -1 : 1) * 1.6e-19 * U;
-  return { theme: 'Électron dans un condensateur', enonce: `<p>Un électron (q = −e, e = 1,60 × 10<sup>−19</sup> C) traverse un condensateur soumis à U = ${fmt(U)} V, de l'armature ${freine ? '+ vers l\'armature −' : '− vers l\'armature +'}.</p>`,
+  return { theme: 'Électron dans un condensateur', enonce: `<p>Un électron (q = −e, e = 1,60 × 10<sup>−19</sup> C) traverse un condensateur soumis à U = ${fmt(U)} V, de l'armature ${freine ? '+ vers l\'armature −' : '− vers l\'armature +'}.</p>`,
     parties: [fq.choix('a) La force électrique sur l\'électron est :', [o('m', 'motrice : elle favorise son déplacement'), o('r', 'résistante : elle s\'oppose à son déplacement')], freine ? 'r' : 'm',
       { melanger: false, colonne: true, indice: 'L\'électron, négatif, est attiré par l\'armature +.', solution: `<p>L'électron est attiré par l'armature + : ${freine ? 'il s\'en éloigne, la force est résistante' : 'il s\'en approche, la force est motrice'}.</p>` }),
-      sc(`b) Calcule ${WE}, avec son signe.`, `${WE} =`, w, 'J', { diag: v => (proche(v, -w, .03) ? 'Le signe : + si la force est motrice, − si elle est résistante.' : '|q| U, puis le signe.'), solution: `<p>${WE} = ${freine ? '−' : ''}e U = ${sci(w, 2)} J</p>` })] };
+      sc(`b) Calcule ${WE}, avec son signe.`, `${WE} =`, w, 'J', { diag: v => (proche(v, -w, .03) ? 'Le signe : + si la force est motrice, − si elle est résistante.' : '|q| U, puis le signe.'), solution: demo([`${WE} = ${freine ? '−' : '+'} |q| U`, `= ${freine ? '−' : ''}1,60 × 10<sup>−19</sup> × ${fmt(U)}`, `= ${sci(w, 2)} J`]) })] };
 }
+// travail nul, moteur ou résistant d'une force dans une situation concrète : [texte, bonne réponse, solution]
+const SITUATIONS = [
+  ['Un satellite est en orbite circulaire autour de la Terre. Le travail de l\'attraction de la Terre', 'n', 'Elle est dirigée vers le centre de l\'orbite, donc toujours perpendiculaire au mouvement.'],
+  ['La bille d\'un pendule oscille. Le travail de la tension du fil', 'n', 'Le fil est toujours perpendiculaire à la trajectoire.'],
+  ['Un palet glisse sur une table horizontale. Le travail du poids', 'n', 'Le poids est vertical et le déplacement horizontal.'],
+  ['Un skieur descend une piste. Le travail de la réaction normale de la neige', 'n', 'Elle est perpendiculaire à la piste, donc au mouvement, même sur une pente.'],
+  ['Une luge descend une pente. Le travail du poids', 'm', 'La luge descend : son altitude diminue, W = m g h avec h > 0.'],
+  ['Un parachutiste descend verticalement. Le travail du poids', 'm', 'Le poids et le mouvement ont le même sens (α = 0°).'],
+  ['Un cycliste monte une côte. Le travail du poids', 'r', 'Le cycliste monte : son altitude augmente, W = m g h avec h < 0.'],
+  ['Un parachutiste descend verticalement. Le travail des frottements de l\'air', 'r', 'Les frottements sont opposés au mouvement (α = 180°).'],
+];
 function nul() {
-  const s = hasard([['un satellite en orbite circulaire autour de la Terre : l\'attraction de la Terre', 'ok'], ['la bille d\'un pendule : la tension du fil', 'ok'], ['un palet qui glisse sur une table horizontale : le poids', 'ok']]);
-  return { theme: 'Travail nul', parties: [fq.choix(`Pour ${s[0]}, le travail au cours du mouvement est :`, [o('ok', 'nul : la force est toujours perpendiculaire au mouvement'), o('m', 'moteur'), o('r', 'résistant')], 'ok',
-    { melanger: false, colonne: true, indice: 'Regarde l\'angle entre la force et la vitesse, à chaque instant.', solution: '<p>Force toujours perpendiculaire au mouvement : travail toujours nul.</p>' })] };
+  const s = hasard(hasard([SITUATIONS.filter(x => x[1] === 'n'), SITUATIONS.filter(x => x[1] !== 'n')]));
+  return { theme: 'Force perpendiculaire ou non', parties: [fq.choix(`${s[0]} est :`, [o('m', 'moteur : la force favorise le mouvement'), o('r', 'résistant : la force s\'oppose au mouvement'), o('n', 'nul : la force est toujours perpendiculaire au mouvement')], s[1],
+    { melanger: false, colonne: true, indice: 'Regarde l\'angle entre la force et la vitesse, à chaque instant.', solution: `<p>${s[2]} Le travail est ${s[1] === 'n' ? '<b>nul</b>' : s[1] === 'm' ? '<b>moteur</b>' : '<b>résistant</b>'}.</p>` })] };
 }
 function chemin() {
-  return { theme: 'Chemin suivi', parties: [fq.choix('Un enfant descend d\'un toboggan droit, puis du même point, d\'un toboggan en spirale qui arrive au même endroit. Le travail de son poids est :', [o('ok', 'le même dans les deux cas'), o('s', 'plus grand pour la spirale (trajet plus long)'), o('d', 'plus grand pour le toboggan droit')], 'ok',
-    { melanger: false, colonne: true, indices: { s: 'Le travail du poids ne dépend que de l\'altitude descendue, pas de la longueur du trajet.', d: 'Le travail du poids ne dépend pas du chemin suivi.' }, solution: `<p>${WP} = m g h : seule l'altitude descendue compte.</p>` })] };
+  const c = hasard([
+    { q: 'Un enfant descend d\'un toboggan droit, puis, du même point, d\'un toboggan en spirale qui arrive au même endroit. Le travail de son poids est :', b: 'ok',
+      op: [['ok', 'le même dans les deux cas'], ['s', 'plus grand pour la spirale (trajet plus long)'], ['d', 'plus grand pour le toboggan droit']], fin: 'la même altitude descendue, donc le même travail.' },
+    { q: 'Deux randonneurs de même masse vont du refuge au sommet : l\'un par le sentier direct, l\'autre par le chemin en lacets, deux fois plus long. Le travail du poids est :', b: 'ok',
+      op: [['ok', 'le même pour les deux'], ['s', 'deux fois plus grand (en valeur absolue) par les lacets'], ['d', 'plus grand (en valeur absolue) par le sentier direct, plus raide']], fin: 'la même altitude gagnée, donc le même travail (résistant).' },
+    { q: 'Deux skieurs de même masse partent du même point. Le premier descend de 200 m d\'altitude par une piste raide de 600 m ; le second, de 100 m d\'altitude par une piste douce de 1 500 m. Le travail du poids est :', b: 'd',
+      op: [['ok', 'le même pour les deux'], ['s', 'plus grand pour le second (piste plus longue)'], ['d', 'plus grand pour le premier (il descend plus bas)']], fin: 'le premier descend deux fois plus d\'altitude : le travail est deux fois plus grand.' },
+    { q: 'On transporte un carton sur un sol horizontal, d\'abord sur 5 m, puis sur 20 m. Le travail de son poids est :', b: 'n',
+      op: [['n', 'nul dans les deux cas'], ['s', 'quatre fois plus grand sur 20 m'], ['d', 'le même dans les deux cas, mais pas nul']], fin: 'l\'altitude ne change pas (h = 0), donc W = 0.' }]);
+  return { theme: 'Chemin suivi', parties: [fq.choix(c.q, c.op.map(x => o(x[0], x[1])), c.b,
+    { colonne: true, indice: 'Le travail du poids ne dépend que de l\'altitude descendue ou gagnée, pas de la longueur du trajet.', solution: `<p>${WP} = m g h : ${c.fin}</p>` })] };
 }
 
 ET.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 1 · QUESTIONS', titre: 'Travail d\'une force',
-  intro: '<p class="er-contexte">10 questions : W = F × AB × cos α (calculatrice en <b>degrés</b>), signe du travail, travail du poids, travail d\'une force électrique, travail nul.</p>',
+  intro: '<p class="er-contexte">10 questions : W = F × AB × cos α (calculatrice en <b>degrés</b>), signe du travail, travail du poids, travail d\'une force électrique, force perpendiculaire au mouvement.</p>',
   questions: () => melanger([calcul(), resistant(), signe(), hasard([verticale, conversion])(), poidsDescente(), poidsMontee(), electrique(), electron(), nul(), chemin()]),
+  cours: {
+    'Calculer un travail': ['module_1a_cours.html', 'Définition et formule'],
+    'Valeur et signe du travail': ['module_1a_cours.html', 'Définition et formule'],
+    'Repérer l\'angle': ['module_1a_cours.html', 'Définition et formule'],
+    'Avec des conversions': ['module_1a_cours.html', 'Définition et formule'],
+    'Moteur, résistant ou nul': ['module_1b_cours.html', 'Travail moteur, résistant ou nul'],
+    'Travail du poids': ['module_1c_cours.html', 'Travail du poids'],
+    'Travail du poids, montée': ['module_1c_cours.html', 'Travail du poids'],
+    'Chemin suivi': ['module_1c_cours.html', 'Travail du poids'],
+    'Travail d\'une force électrique': ['module_1d_cours.html', 'Travail d\'une force électrique'],
+    'Électron dans un condensateur': ['module_1d_cours.html', 'Travail d\'une force électrique'],
+    'Force perpendiculaire ou non': ['module_1e_cours.html', 'Force perpendiculaire au mouvement'],
+  },
   revoir: { href: 'module_1a_cours.html', label: 'Revoir les cours' },
   suite: { href: 'fiche_1.html', label: 'Fiche récapitulative →' },
 });

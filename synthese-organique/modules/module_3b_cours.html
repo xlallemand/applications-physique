@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : protection et synthèse multi-étapes — Synthèse organique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sor.css">
+<link rel="stylesheet" href="../../assets/orga.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sor.js"></script>
+<script src="../../assets/orga.js"></script>
+<script src="../../assets/orga-dessin.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 2 / 3</span>
+    <h2 class="er-titre">Protection et synthèse multi-étapes</h2>
+    <p class="er-contexte">Une molécule cible s'obtient souvent en <b>plusieurs étapes</b>, choisies dans une banque de réactions. Quand une molécule porte plusieurs groupes qui peuvent réagir, on <b>protège</b> celui qu'on veut garder intact.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3b : protection et synthèse multi-étapes.
+   1. Protection / déprotection : 3-hydroxybutanal → acide 3-hydroxybutanoïque ; KMnO4 oxyderait aussi
+      le groupe hydroxyle (cétone) ; protection par estérification, oxydation, déprotection (hydrolyse)
+   2. Modification de la chaîne carbonée : R–Cl + CN⁻ → R–CN + Cl⁻ (un atome de carbone de plus)
+   3. Synthèse multi-étapes : éthanol → acide éthanoïque (oxydoréduction) → chlorure d'éthanoyle
+      (SOCl2, substitution) → N-méthyléthanamide (méthanamine, substitution)
+      (le résumé du cours écrit « N-méthylméthanamide » ; la figure montre CH3–CO–NH–CH3, le N-méthyléthanamide)
+   ============================================================ */
+const { exemple } = COURS;
+const { o, demo, reaction: R, optionsCat } = SOR;
+
+/* ---------- 1. Protection et déprotection ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Protéger un groupe');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>On veut oxyder le groupe <b>carbonyle</b> (aldéhyde) du 3-hydroxybutanal en groupe carboxyle. Mais l'ion permanganate oxyde aussi le groupe <b>hydroxyle</b> :</p>
+      ${R([{ s: 'CC(O)CC=O', nom: '3-hydroxybutanal', entourer: true }, { fleche: 'KMnO<sub>4</sub>' }, { s: 'CC(=O)CC(=O)O', nom: 'acide 3-oxobutanoïque (pas la cible)' }])}
+      <div class="cle"><p><b class="cle-titre">Protection.</b> On transforme d'abord le groupe à garder en un groupe qui ne réagit pas (ici un ester) ; on fait la réaction voulue ; puis on <b>déprotège</b> : on retrouve le groupe de départ.</p></div>
+    </div>
+    ${exemple(`${R([{ s: 'CC(O)CC=O', nom: '3-hydroxybutanal' }, { fleche: 'protection', sous: 'estérification' }, { s: 'CC(OC(C)=O)CC=O', nom: 'OH protégé' }])}
+      ${R([{ fleche: 'KMnO<sub>4</sub>', sous: 'oxydation' }, { s: 'CC(OC(C)=O)CC(=O)O' }, { fleche: 'déprotection', sous: 'hydrolyse' }, { s: 'CC(O)CC(=O)O', nom: 'acide 3-hydroxybutanoïque' }])}
+      ${demo(['Protection : l\'hydroxyle devient un ester, que KMnO<sub>4</sub> n\'oxyde pas.', 'Oxydation : seul l\'aldéhyde devient un acide carboxylique.', 'Déprotection : l\'hydrolyse de l\'ester redonne le groupe hydroxyle.'])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Protection', parties: [
+      { type: 'choix', q: 'Pourquoi protège-t-on le groupe hydroxyle avant l\'oxydation ?', options: [o('o', 'parce que l\'oxydant l\'oxyderait aussi'), o('v', 'pour accélérer l\'oxydation'), o('r', 'pour augmenter le rendement de l\'estérification')], bonne: 'o', colonne: true,
+        indices: { v: 'La protection n\'agit pas sur la vitesse.', r: 'L\'estérification n\'est qu\'un moyen de protéger.' }, solution: '<p>KMnO<sub>4</sub> oxyderait l\'alcool secondaire en cétone : on le protège.</p>' },
+      { type: 'choix', q: 'La dernière étape, la déprotection :', options: [o('r', 'redonne le groupe de départ'), o('n', 'forme un nouveau groupe caractéristique')], bonne: 'r', colonne: true,
+        indice: 'On veut retrouver le groupe hydroxyle.', solution: '<p>La déprotection redonne le groupe protégé, ici le groupe hydroxyle.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Modifier la chaîne carbonée ---------- */
+function etapeChaine(c_) {
+  const carte = c_.carte('2. Modifier la chaîne carbonée');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Une étape de synthèse peut modifier trois choses :</p>
+      <ul class="er-liste"><li>un <b>groupe caractéristique</b> : le nombre d'atomes de carbone de la chaîne ne change pas ;</li>
+        <li>la <b>chaîne carbonée</b> : elle gagne ou perd des atomes de carbone ;</li>
+        <li>une <b>polymérisation</b> : un très grand nombre de molécules se lient (cours suivant).</li></ul>
+      <div class="cle"><p><b class="cle-titre">Reconnaître.</b> On compte les atomes de carbone de la chaîne avant et après. L'ion cyanure CN<sup>−</sup> allonge la chaîne d'<b>un</b> atome de carbone : R–Cl + CN<sup>−</sup> → R–CN + Cl<sup>−</sup>.</p></div>
+    </div>
+    ${exemple(`${R([{ s: 'CCCCl', nom: '1-chloropropane' }, '+', { t: 'CN<sup>−</sup>' }, '→', { s: 'CCCC#N', nom: 'butanenitrile' }, '+', { t: 'Cl<sup>−</sup>' }])}
+      ${demo(['Avant : 3 atomes de carbone.', 'Après : 4 atomes de carbone.', '> La chaîne carbonée est modifiée : elle s\'allonge d\'un atome de carbone.'])}`)}`);
+  // tirage : chaîne modifiée ou seulement le groupe caractéristique
+  const [termes, bonne, av, ap, q] = COURS.hasard([
+    [[{ s: 'CCBr', nom: 'bromoéthane' }, '+', { t: 'CN<sup>−</sup>' }, '→', { s: 'CCC#N', nom: 'propanenitrile' }, '+', { t: 'Br<sup>−</sup>' }], 'c', 2, 3, 'l\'ion cyanure a apporté un atome de carbone'],
+    [[{ s: 'CCCCCl', nom: '1-chlorobutane' }, '+', { t: 'CN<sup>−</sup>' }, '→', { s: 'CCCCC#N', nom: 'pentanenitrile' }, '+', { t: 'Cl<sup>−</sup>' }], 'c', 4, 5, 'l\'ion cyanure a apporté un atome de carbone'],
+    [[{ s: 'CCCO', nom: 'propan-1-ol' }, { fleche: 'MnO<sub>4</sub><sup>−</sup>, H<sup>+</sup>' }, { s: 'CCC(=O)O', nom: 'acide propanoïque' }], 'g', 3, 3, 'seul le groupe hydroxyle est devenu un groupe carboxyle'],
+  ]);
+  c_.aToi(carte, [
+    { titre: 'Groupe ou chaîne ?', parties: [
+      { type: 'choix', q: `${R(termes)}<p>Cette étape modifie :</p>`, options: [o('c', 'la chaîne carbonée'), o('g', 'seulement un groupe caractéristique')], bonne, colonne: true, melanger: false,
+        indice: 'Compte les atomes de carbone de la chaîne avant et après.', solution: `<p>${av} atomes de carbone avant, ${ap} après : ${q}.</p>` }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Synthèse multi-étapes ---------- */
+function etape2(c_) {
+  const carte = c_.carte('3. Une synthèse en plusieurs étapes');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Pour aller d'une molécule de départ à la molécule cible, on cherche dans une <b>banque de réactions</b> celles qui transforment, une à une, les groupes caractéristiques.</p>
+      <div class="cle"><p>Méthode : comparer le départ et la cible (chaîne carbonée, groupes caractéristiques), puis remonter ou descendre étape par étape ; vérifier qu'aucune réaction ne touche un autre groupe (sinon : protection).</p></div>
+    </div>
+    ${exemple(`<p>Synthèse du N-méthyléthanamide à partir de l'éthanol :</p>
+      ${R([{ s: 'CCO', nom: 'éthanol' }, { fleche: 'Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>, H<sup>+</sup>', sous: 'oxydoréduction' }, { s: 'CC(=O)O', nom: 'acide éthanoïque' }])}
+      ${R([{ fleche: 'SOCl<sub>2</sub>, Δ', sous: 'substitution' }, { s: 'CC(=O)Cl', nom: 'chlorure d\'éthanoyle' }, { fleche: 'CH<sub>3</sub>NH<sub>2</sub>', sous: 'substitution' }, { s: 'CC(=O)NC', nom: 'N-méthyléthanamide' }])}
+      ${demo(['Étape 1 : l\'alcool est oxydé en acide carboxylique.', 'Étape 2 : OH remplacé par Cl.', 'Étape 3 : Cl remplacé par NH–CH<sub>3</sub>.'])}`)}`);
+  c_.aToi(carte, [
+    { titre: 'Synthèse en trois étapes', parties: [
+      { type: 'choix', q: `${R([{ s: 'CC(=O)Cl', nom: 'chlorure d\'éthanoyle' }, { fleche: 'CH<sub>3</sub>NH<sub>2</sub>' }, { s: 'CC(=O)NC', nom: 'N-méthyléthanamide' }, '+', { t: 'HCl' }])}<p>Catégorie de cette étape :</p>`, options: optionsCat(), bonne: 'substitution', melanger: false,
+        indice: 'Compare les deux molécules : quel atome a été remplacé ?', solution: '<p>Cl est remplacé par –NH–CH<sub>3</sub> : substitution.</p>' },
+      { type: 'choix', q: 'Pourquoi commence-t-on par oxyder l\'éthanol ?', options: [o('a', 'pour obtenir le groupe carboxyle, que SOCl<sub>2</sub> transforme en chlorure d\'acyle'), o('c', 'pour allonger la chaîne carbonée'), o('p', 'pour protéger le groupe hydroxyle')], bonne: 'a', colonne: true,
+        indices: { c: 'La chaîne garde 2 atomes de carbone.', p: 'Le groupe hydroxyle disparaît : il n\'est pas protégé.' }, solution: '<p>Il faut un acide carboxylique pour former le chlorure d\'acyle, puis l\'amide.</p>' }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p><b>Protection</b> : quand une réaction toucherait aussi un groupe à garder, on le transforme d'abord (ex. hydroxyle → ester), on fait la réaction, puis on <b>déprotège</b>.</p></div>
+    <div class="cle"><p><b>Chaîne carbonée</b> : elle est modifiée si le nombre d'atomes de carbone change (R–Cl + CN<sup>−</sup> → R–CN + Cl<sup>−</sup> : un de plus).</p></div>
+    <div class="cle"><p><b>Synthèse multi-étapes</b> : une suite de réactions choisies dans une banque ; chaque étape a sa catégorie (éthanol → acide éthanoïque → chlorure d'éthanoyle → N-méthyléthanamide : oxydoréduction, substitution, substitution).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3c_cours.html">Cours : polymères et chimie verte →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#protection">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etapeChaine, etape2, aRetenir]);
+SOR.menu('module_3b_cours');
+</script>
+</body>
+</html>

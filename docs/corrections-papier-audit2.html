@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second audit : exercices et corrections papier à modifier</title>
+<style>
+  /* Fichier autonome : mêmes noms de couleurs que assets/theme.css */
+  :root { --paper:#f3f1ec; --sheet:#fff; --ink:#16181d; --ink-2:#55585f; --line:#dfdbd2; --accent:#2952c8;
+    --cle-bg:#e6ecf9; --success-bg:#e7f3ed; --success-text:#075c40; --danger-bg:#fbecea; --danger-text:#8f2821; --encours-bg:#f8e9dc; --encours-text:#8f3f08; }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 1.2rem; margin: 0 0 12px; }
+  h3 { font-size: 1rem; margin: 16px 0 4px; }
+  p { margin: 6px 0; max-width: 80ch; }
+  nav, section { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin: 16px 0; }
+  nav ul { margin: 0; padding: 0; list-style: none; columns: 3; column-gap: 24px; }
+  nav a { color: var(--accent); text-decoration: none; display: block; padding: 5px 0; }
+  nav a:hover { text-decoration: underline; }
+  nav span { color: var(--ink-2); font-size: .85rem; white-space: nowrap; }
+  /* filtres, toujours visibles en haut */
+  .filtres { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
+  .filtres label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; }
+  .filtres b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+  input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th { text-align: left; font-size: .85rem; color: var(--ink-2); font-weight: 600; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+  td { vertical-align: top; padding: 9px 8px; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .case { width: 52px; } .ex { width: 116px; } .doc { width: 100px; font-size: .92rem; } .pq { width: 25%; font-size: .92rem; color: var(--ink-2); }
+  .dE, .dC { font-weight: 600; }
+  .dE { color: var(--accent); } .dC { color: var(--success-text); }
+  .apres { font-weight: 600; }
+  .t { display: inline-block; font-size: .8rem; font-weight: 600; padding: 1px 8px; border-radius: 6px; margin-right: 4px; }
+  .err { background: var(--danger-bg); color: var(--danger-text); }
+  .aj { background: var(--encours-bg); color: var(--encours-text); }
+  .fac { background: var(--paper); color: var(--ink-2); }
+  .u { white-space: nowrap; }
+  sub, sup { line-height: 0; font-size: .75em; }
+  tr.fait td:not(.case) { opacity: .45; }
+  [hidden] { display: none !important; }
+  .choix { background: var(--cle-bg); }
+  .choix ul { margin: 4px 0 10px; padding-left: 22px; }
+  /* téléphone : une fiche par modification */
+  @media (max-width: 760px) {
+    html { scroll-padding-top: 100px; }
+    nav ul { columns: 1; }
+    section { padding: 14px; }
+    thead { display: none; }
+    table, tbody { display: block; }
+    tr { display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    td { display: block; padding: 0; border: 0; width: auto !important; }
+    .doc { text-align: right; }
+    .avant, .apres, .pq { grid-column: 2 / 4; }
+    .avant::before, .apres::before { content: attr(data-t); display: block; font-size: .8rem; font-weight: 400; color: var(--ink-2); }
+  }
+  /* impression A4 */
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: none; font-size: 10pt; line-height: 1.35; }
+    main { max-width: none; padding: 0; }
+    .filtres, nav { display: none; }
+    section { border: 0; padding: 0; margin: 14px 0; background: none; }
+    h2 { break-after: avoid; } tr { break-inside: avoid; }
+    td { padding: 5px 6px; } .case { width: 34px; } .ex { width: 92px; } .doc { width: 80px; }
+    .t { border: 1px solid currentColor; }
+    input { width: 14px; height: 14px; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Second audit : exercices et corrections papier à modifier</h1>
+<p>58 modifications, Terminale spécialité et Terminale STI2D. Elles s’ajoutent aux deux listes précédentes. Les cases cochées restent enregistrées dans ce navigateur.</p>
+<p><span class="t err">À corriger</span> erreur ou faute &nbsp; <span class="t aj">À ajouter</span> chiffre de plus dans un calcul &nbsp; <span class="t fac">Facultatif</span> parenthèses, arrondi</p>
+<section class="choix" id="choix"><h2>À savoir avant de commencer</h2>
+<ul><li>Tes feuilles ne sont pas dans le dépôt : « Écrit actuellement » vient du texte repris dans les applications. Ta feuille peut être écrite autrement : dans ce cas, rien à changer.</li>
+<li>Les réponses attendues ne changent pas, sauf Tle spé, chapitre 3 (exercice 12), chapitre 11 (bac, question 2), chapitre 14 (masse de KNO₃) et chapitre 16 (exercice 8), et TSTI2D, chapitre 5 (exercice 16).</li>
+<li>Chapitres absents de cette liste : rien de nouveau à reporter.</li></ul>
+</section>
+<nav aria-label="Chapitres"><ul><li><a href="#s3">Tle spé, 3. Analyse physique <span data-c="s3"></span></a></li><li><a href="#s5">Tle spé, 5. Cinématique <span data-c="s5"></span></a></li><li><a href="#s7">Tle spé, 7. Lois de Newton <span data-c="s7"></span></a></li><li><a href="#s8">Tle spé, 8. Mouvement dans un champ uniforme <span data-c="s8"></span></a></li><li><a href="#s10">Tle spé, 10. Force des acides et des bases <span data-c="s10"></span></a></li><li><a href="#s11">Tle spé, 11. Ondes sonores, effet Doppler <span data-c="s11"></span></a></li><li><a href="#s14">Tle spé, 14. Circuit RC <span data-c="s14"></span></a></li><li><a href="#s16">Tle spé, 16. Transformations nucléaires <span data-c="s16"></span></a></li><li><a href="#s17">Tle spé, 17. Thermodynamique <span data-c="s17"></span></a></li><li><a href="#s18">Tle spé, 18. Équilibre et piles <span data-c="s18"></span></a></li><li><a href="#s20">Tle spé, 20. Mouvement d’un fluide <span data-c="s20"></span></a></li><li><a href="#s22">Tle spé, 22. Photons <span data-c="s22"></span></a></li><li><a href="#s23">Tle spé, 23. Électrolyse <span data-c="s23"></span></a></li><li><a href="#t5">TSTI2D, 5. Flux et transferts thermiques <span data-c="t5"></span></a></li><li><a href="#t6">TSTI2D, 6. Principe fondamental de la dynamique <span data-c="t6"></span></a></li><li><a href="#t10">TSTI2D, 10. Énergie transportée par la lumière <span data-c="t10"></span></a></li><li><a href="#t12">TSTI2D, 12. Radioactivité <span data-c="t12"></span></a></li><li><a href="#t13">TSTI2D, 13. Énergie nucléaire <span data-c="t13"></span></a></li><li><a href="#t19">TSTI2D, 19. Ondes électromagnétiques <span data-c="t19"></span></a></li></ul></nav>
+<div class="filtres">
+<label><input type="radio" name="doc" value="" checked> Tout</label>
+<label><input type="radio" name="doc" value="E"> Énoncés</label>
+<label><input type="radio" name="doc" value="C"> Corrections</label>
+<label><input type="checkbox" id="fac" checked> Afficher le facultatif</label>
+<b id="compte" aria-live="polite"></b>
+</div>
+<section id="s3"><h2>Tle spé, chapitre 3 : Analyse physique d’un système chimique</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="s3-0">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 3, Ex. 12, ligne 1"></td>
+<td class="ex"><b>Ex. 12</b><br>q. 2</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">k ≈ 9,0 × 10⁻⁴ L·µmol⁻¹<br>A = 9,0 × 10⁻⁴ × c</td><td class="apres" data-t="À écrire">k ≈ 8,95 × 10⁻⁴ L·µmol⁻¹<br>A = 8,95 × 10⁻⁴ × c</td>
+<td class="pq"><span class="t err">À corriger</span> un chiffre de plus : c se calcule avec 3 chiffres</td></tr>
+<tr class="C e" data-cle="s3-1">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 3, Ex. 12, ligne 2"></td>
+<td class="ex"><b>Ex. 12</b><br>q. 3</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">c = 0,514 / (9,0 × 10⁻⁴)<br>≈ 571 µmol·L⁻¹</td><td class="apres" data-t="À écrire">c = 0,514 / (8,95 × 10⁻⁴)<br>≈ 574 µmol·L⁻¹</td>
+<td class="pq"><span class="t err">À corriger</span> résultat avec k ≈ 8,95 × 10⁻⁴</td></tr>
+</tbody></table></section>
+<section id="s5"><h2>Tle spé, chapitre 5 : Cinématique</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E e" data-cle="s5-0">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 5, Ex. 15, ligne 1"></td>
+<td class="ex"><b>Ex. 15</b><br>énoncé</td>
+<td class="doc"><span class="dE">Énoncé</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">chute libre de 4 000 m à 1 000 m</td><td class="apres" data-t="À écrire">chute libre de 4 000 m à 1 800 m</td>
+<td class="pq"><span class="t err">À corriger</span> le graphique montre l’ouverture du parachute à 1 800 m</td></tr>
+</tbody></table></section>
+<section id="s7"><h2>Tle spé, chapitre 7 : Lois de Newton</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="s7-0">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 7, Ex. 20, ligne 1"></td>
+<td class="ex"><b>Ex. 20</b><br>q. 5</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">u(Cₓ) = 2 × 5,5 × 10⁻² × (1 / 11)<br>= 9,97 × 10⁻³</td><td class="apres" data-t="À écrire">u(Cₓ) = 2 × 5,5 × 10⁻² × (1 / 11)<br>= 1,0 × 10⁻²</td>
+<td class="pq"><span class="t err">À corriger</span> le calcul écrit donne 1,0 × 10⁻² ; u(Cₓ) = 0,01 ne change pas</td></tr>
+</tbody></table></section>
+<section id="s8"><h2>Tle spé, chapitre 8 : Mouvement dans un champ uniforme</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="s8-0">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 8, Ex. 11, ligne 1"></td>
+<td class="ex"><b>Ex. 11</b><br>q. b, conclusion</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">poids près de 10¹⁵ fois plus faible</td><td class="apres" data-t="À écrire">poids plus de 10¹⁴ fois plus faible</td>
+<td class="pq"><span class="t err">À corriger</span> le rapport calculé vaut 1,8 × 10¹⁴</td></tr>
+<tr class="C e" data-cle="s8-1">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 8, Ex. 14, ligne 2"></td>
+<td class="ex"><b>Ex. 14</b><br>q. c, écart relatif</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">(9,14 − 9,11) / 9,11 ≈ 0,4 %</td><td class="apres" data-t="À écrire">(9,14 − 9,11) / 9,11<br>≈ 0,3 %</td>
+<td class="pq"><span class="t err">À corriger</span> le calcul donne 0,33 %</td></tr>
+</tbody></table></section>
+<section id="s10"><h2>Tle spé, chapitre 10 : Force des acides et des bases</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C f" data-cle="s10-0">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 10, Ex. 3, ligne 1"></td>
+<td class="ex"><b>Ex. 3</b><br>q. 3</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">pH = −log(10⁻¹⁴ / 1,0 × 10⁻³)</td><td class="apres" data-t="À écrire">pH = −log(10⁻¹⁴ / (1,0 × 10⁻³))</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C f" data-cle="s10-1">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 10, Ex. 16, ligne 2"></td>
+<td class="ex"><b>Ex. 16</b><br>q. b</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">pH′ = −log(1,0 × 10⁻⁴ / 200 × 10⁻³)</td><td class="apres" data-t="À écrire">pH′ = −log(1,0 × 10⁻⁴ / (200 × 10⁻³))</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C f" data-cle="s10-2">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 10, Ex. 18, ligne 3"></td>
+<td class="ex"><b>Ex. 18</b><br>q. 3.e</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">(…) / 20,0 × 10⁻³<br>2,63 × 10⁻⁵ / 20,0 × 10⁻³</td><td class="apres" data-t="À écrire">(…) / (20,0 × 10⁻³)<br>2,63 × 10⁻⁵ / (20,0 × 10⁻³)</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C e" data-cle="s10-3">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 10, Ex. 1, ligne 4"></td>
+<td class="ex"><b>Ex. 1</b><br>effet de la dilution</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">diluer 10 fois augmente le pH de 1</td><td class="apres" data-t="À écrire">diluer 10 fois cette solution d’acide fort augmente le pH de 1</td>
+<td class="pq"><span class="t err">À corriger</span> c’est faux pour un acide faible</td></tr>
+</tbody></table></section>
+<section id="s11"><h2>Tle spé, chapitre 11 : Ondes sonores, effet Doppler</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="s11-0">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 11, Ex. 12, ligne 1"></td>
+<td class="ex"><b>Ex. 12</b><br>q. 2</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">19,0 × 3,6 ≈ 68,3 km·h⁻¹</td><td class="apres" data-t="À écrire">19,0 × 3,6 ≈ 68,4 km·h⁻¹</td>
+<td class="pq"><span class="t err">À corriger</span> 19,0 × 3,6 = 68,4</td></tr>
+<tr class="C e" data-cle="s11-1">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 11, Bac, ligne 2"></td>
+<td class="ex"><b>Bac</b><br>q. 2</td>
+<td class="doc"><span class="dC">Correction</span><br>sujet (violon)</td>
+<td class="avant" data-t="Écrit actuellement">f = 1 / (2,6 × 10⁻³)<br>≈ 384 Hz</td><td class="apres" data-t="À écrire">f = 1 / (2,6 × 10⁻³)<br>≈ 385 Hz</td>
+<td class="pq"><span class="t err">À corriger</span> le calcul écrit donne 385 Hz</td></tr>
+</tbody></table></section>
+<section id="s14"><h2>Tle spé, chapitre 14 : Circuit RC</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C f" data-cle="s14-0">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 14, Ex. 4, ligne 1"></td>
+<td class="ex"><b>Ex. 4</b><br>q. 2</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">Δt = 1,39 × 10⁻² / 2,0 × 10⁻³</td><td class="apres" data-t="À écrire">Δt = 1,39 × 10⁻² / (2,0 × 10⁻³)<br>= 6,9 s</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C f" data-cle="s14-1">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 14, Ex. 6, ligne 2"></td>
+<td class="ex"><b>Ex. 6</b><br>q. 4.a</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">C = 8,85 × 10⁻¹² × 7,9 × 10⁻³ / 1 × 10⁻³</td><td class="apres" data-t="À écrire">C = (8,85 × 10⁻¹² × 7,9 × 10⁻³)<br>/ (1 × 10⁻³)<br>= 7,0 × 10⁻¹¹ F</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C f" data-cle="s14-2">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 14, Ex. 13, ligne 3"></td>
+<td class="ex"><b>Ex. 13</b><br>q. 2</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">C = 2,0 × 10⁻³ / 1,0 × 10³</td><td class="apres" data-t="À écrire">C = 2,0 × 10⁻³ / (1,0 × 10³)<br>= 2,0 × 10⁻⁶ F</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C f" data-cle="s14-3">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 14, Ex. 17, ligne 4"></td>
+<td class="ex"><b>Ex. 17</b><br>q. 4</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">r = 0,5 / 470 × 10⁻⁶</td><td class="apres" data-t="À écrire">r = 0,5 / (470 × 10⁻⁶)<br>≈ 1,1 kΩ</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C f" data-cle="s14-4">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 14, Sujet de bac airbag, ligne 5"></td>
+<td class="ex"><b>Sujet de bac<br>airbag</b><br>q. 1.5</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">u<sub>C</sub>(τ) = 0,63 × 5,0 = 3,16 V</td><td class="apres" data-t="À écrire">u<sub>C</sub>(τ) = 0,632 × 5,0<br>= 3,16 V</td>
+<td class="pq"><span class="t fac">Facultatif</span> 0,63 × 5,0 donne 3,15 V</td></tr>
+<tr class="C f" data-cle="s14-5">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 14, Sujet de bac airbag, ligne 6"></td>
+<td class="ex"><b>Sujet de bac<br>airbag</b><br>q. 1.5, fin</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">R = 0,1 / 1 × 10⁻⁶</td><td class="apres" data-t="À écrire">R = 0,1 / (1 × 10⁻⁶)<br>= 1 × 10⁵ Ω</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C f" data-cle="s14-6">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 14, Sujet de bac airbag, ligne 7"></td>
+<td class="ex"><b>Sujet de bac<br>airbag</b><br>vitesse de la voiture</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">v = 0,41 / 24 × 10⁻³</td><td class="apres" data-t="À écrire">v = 0,41 / (24 × 10⁻³)<br>≈ 17 m·s⁻¹</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C e" data-cle="s14-7">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 14, Sujet de bac airbag, ligne 8"></td>
+<td class="ex"><b>Sujet de bac<br>airbag</b><br>masse de KNO₃</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">101 / 65,0 / 5 × 101,1 = 31,5 g</td><td class="apres" data-t="À écrire">101 / 65,0 / 5 × 101,1<br>= 31,4 g</td>
+<td class="pq"><span class="t err">À corriger</span> le calcul écrit donne 31,4 g</td></tr>
+<tr class="C e" data-cle="s14-8">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 14, Sujet de bac airbag, ligne 9"></td>
+<td class="ex"><b>Sujet de bac<br>airbag</b><br>vitesse en km·h⁻¹</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">v = 17 × 3,6 ≈ 62 km·h⁻¹</td><td class="apres" data-t="À écrire">d ≈ 0,412 m<br>v ≈ 17,2 m·s⁻¹<br>v = 17,2 × 3,6 ≈ 62 km·h⁻¹</td>
+<td class="pq"><span class="t aj">À ajouter</span> 17 × 3,6 donne 61 km·h⁻¹</td></tr>
+</tbody></table></section>
+<section id="s16"><h2>Tle spé, chapitre 16 : Transformations nucléaires</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="s16-0">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 16, Ex. 8, ligne 1"></td>
+<td class="ex"><b>Ex. 8</b><br>q. 3</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">au bout de 30 ans : 0,27 kg<br>soit 6,8 × 10²³ noyaux</td><td class="apres" data-t="À écrire">N = (0,27 × 10³ / 241) × 6,02 × 10²³<br>≈ 6,7 × 10²³ noyaux</td>
+<td class="pq"><span class="t err">À corriger</span> la liste précédente indiquait 6,8 × 10²³ : cette ligne la remplace (elle est corrigée aussi dans la liste de Tle spé)</td></tr>
+<tr class="C f" data-cle="s16-1">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 16, Ex. 11, ligne 2"></td>
+<td class="ex"><b>Ex. 11</b><br>q. 2</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">N₀ = 1,0 × 10¹⁰ / 4,17 × 10⁻⁹</td><td class="apres" data-t="À écrire">N₀ = 1,0 × 10¹⁰ / (4,17 × 10⁻⁹)<br>≈ 2,4 × 10¹⁸ noyaux</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C e" data-cle="s16-2">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 16, Ex. 6, ligne 3"></td>
+<td class="ex"><b>Ex. 6</b><br>q. 2</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">N = 10¹⁸ × exp(−2,3 × 10⁻² × 100)<br>≈ 9,9 × 10¹⁶</td><td class="apres" data-t="À écrire">N = 10¹⁸ × exp(−(ln 2 / 30) × 100)<br>≈ 9,9 × 10¹⁶</td>
+<td class="pq"><span class="t aj">À ajouter</span> avec 2,3 × 10⁻², on trouve 1,0 × 10¹⁷</td></tr>
+</tbody></table></section>
+<section id="s17"><h2>Tle spé, chapitre 17 : Thermodynamique</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C f" data-cle="s17-0">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 17, Ex. 1, ligne 1"></td>
+<td class="ex"><b>Ex. 1</b><br>q. 1.c</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">P = 0,26 × 8,31 × 290 / 4,8 × 10⁻³</td><td class="apres" data-t="À écrire">P = 0,26 × 8,31 × 290 / (4,8 × 10⁻³)<br>= 1,3 × 10⁵ Pa</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C f" data-cle="s17-1">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 17, Ex. 1, ligne 2"></td>
+<td class="ex"><b>Ex. 1</b><br>q. 2.b</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">P′ = 0,26 × 8,31 × 307 / 4,8 × 10⁻³</td><td class="apres" data-t="À écrire">P′ = 0,26 × 8,31 × 307 / (4,8 × 10⁻³)<br>= 1,4 × 10⁵ Pa</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C e" data-cle="s17-2">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 17, Ex. 2, ligne 3"></td>
+<td class="ex"><b>Ex. 2</b><br>q. 2.c</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">Δn = 0,13 − 8,9 × 10⁻²<br>= 4,4 × 10⁻² mol</td><td class="apres" data-t="À écrire">Δn = 0,133 − 8,88 × 10⁻²<br>= 4,4 × 10⁻² mol<br>m = 0,18 g</td>
+<td class="pq"><span class="t aj">À ajouter</span> avec les valeurs écrites, on trouve 4,1 × 10⁻² mol et 0,16 g</td></tr>
+<tr class="C f" data-cle="s17-3">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 17, Ex. 3, ligne 4"></td>
+<td class="ex"><b>Ex. 3</b><br>q. 1.c</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">V<sub>m</sub> = 8,0 × 10⁻⁴ / 3,3 × 10⁻²</td><td class="apres" data-t="À écrire">V<sub>m</sub> = 8,0 × 10⁻⁴ / (3,3 × 10⁻²)<br>= 2,4 × 10⁻² m³·mol⁻¹</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C f" data-cle="s17-4">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 17, Ex. 3, ligne 5"></td>
+<td class="ex"><b>Ex. 3</b><br>q. 1.d</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">V<sub>m</sub> = 8,31 × 263 / 1,013 × 10⁵</td><td class="apres" data-t="À écrire">V<sub>m</sub> = 8,31 × 263 / (1,013 × 10⁵)<br>= 2,2 × 10⁻² m³·mol⁻¹</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C f" data-cle="s17-5">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 17, Ex. 3, ligne 6"></td>
+<td class="ex"><b>Ex. 3</b><br>q. 2.c</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">V<sub>m</sub> = 5,9 × 10⁻⁴ / 2,5 × 10⁻²</td><td class="apres" data-t="À écrire">V<sub>m</sub> = 5,9 × 10⁻⁴ / (2,5 × 10⁻²)<br>= 2,4 × 10⁻² m³·mol⁻¹</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C f" data-cle="s17-6">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 17, Ex. 8, ligne 7"></td>
+<td class="ex"><b>Ex. 8</b><br>q. 2.c</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">η = 7,11 × 10⁸ / 2,4 × 10⁸</td><td class="apres" data-t="À écrire">η = 7,11 × 10⁸ / (2,4 × 10⁸)<br>= 3,0</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C f" data-cle="s17-7">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 17, Ex. 12, ligne 8"></td>
+<td class="ex"><b>Ex. 12</b><br>q. 1.b</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">Φ = (20 − 5,0) / 7,5 × 10⁻³</td><td class="apres" data-t="À écrire">Φ = (20 − 5,0) / (7,5 × 10⁻³)<br>= 2 000 W</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+</tbody></table></section>
+<section id="s18"><h2>Tle spé, chapitre 18 : Équilibre et piles</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C a" data-cle="s18-0">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 18, Ex. 9, ligne 1"></td>
+<td class="ex"><b>Ex. 9</b><br>q. 3.e</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">Q = 1,71 × 10⁻² × 9,63 × 10⁴<br>≈ 1,64 × 10³ C</td><td class="apres" data-t="À écrire">Q = 1,706 × 10⁻² × 9,63 × 10⁴<br>≈ 1,643 × 10³ C<br>≈ 1,64 × 10³ C</td>
+<td class="pq"><span class="t aj">À ajouter</span> avec 1,71 × 10⁻², on trouve 1,65 × 10³ C</td></tr>
+<tr class="C a" data-cle="s18-1">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 18, Ex. 9, ligne 2"></td>
+<td class="ex"><b>Ex. 9</b><br>q. 3.f</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">Δt = 1,64 × 10³ / (50 × 10⁻³)<br>≈ 3,29 × 10⁴ s</td><td class="apres" data-t="À écrire">Δt = 1,643 × 10³ / (50 × 10⁻³)<br>≈ 3,29 × 10⁴ s</td>
+<td class="pq"><span class="t aj">À ajouter</span> avec 1,64 × 10³ C, on trouve 3,28 × 10⁴ s</td></tr>
+</tbody></table></section>
+<section id="s20"><h2>Tle spé, chapitre 20 : Mouvement d’un fluide</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C f" data-cle="s20-0">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 20, Ex. 5, ligne 1"></td>
+<td class="ex"><b>Ex. 5</b><br>q. 2.c</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">360 Pa ; 2,2 × 10³ N</td><td class="apres" data-t="À écrire">ΔF = 3,6 × 10² × 6,0<br>≈ 2,2 × 10³ N</td>
+<td class="pq"><span class="t fac">Facultatif</span> rien à changer si ta feuille a gardé ces valeurs. La liste précédente proposait 356 Pa et 2,1 × 10³ N : c’est juste aussi, les deux sont acceptés</td></tr>
+<tr class="C e" data-cle="s20-1">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 20, Ex. 5, ligne 2"></td>
+<td class="ex"><b>Ex. 5</b><br>q. 2.d</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">m = 2,1 × 10³ / 9,81 = 2,2 × 10² kg</td><td class="apres" data-t="À écrire">m = 2,2 × 10³ / 9,81<br>≈ 2,2 × 10² kg</td>
+<td class="pq"><span class="t aj">À ajouter</span> avec 2,1 × 10³ N, on trouve 2,1 × 10² kg</td></tr>
+<tr class="E e" data-cle="s20-2">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 20, Ex. 2, ligne 3"></td>
+<td class="ex"><b>Ex. 2</b><br>énoncé</td>
+<td class="doc"><span class="dE">Énoncé</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">le 19 octobre 1793</td><td class="apres" data-t="À écrire">le 19 octobre 1783</td>
+<td class="pq"><span class="t err">À corriger</span> premier vol habité en 1783 ; Pilâtre de Rozier est mort en 1785</td></tr>
+</tbody></table></section>
+<section id="s22"><h2>Tle spé, chapitre 22 : Photons</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="s22-0">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 22, Ex. 5, ligne 1"></td>
+<td class="ex"><b>Ex. 5</b><br>q. 3</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">W<sub>ext</sub> = 1,16 × 10⁻¹⁸ − 4,48 × 10⁻¹⁹<br>= 7,15 × 10⁻¹⁹ J</td><td class="apres" data-t="À écrire">W<sub>ext</sub> = 1,163 × 10⁻¹⁸ − 4,48 × 10⁻¹⁹<br>= 7,15 × 10⁻¹⁹ J</td>
+<td class="pq"><span class="t aj">À ajouter</span> un chiffre de plus dans le calcul : l’élève qui le refait retrouve le résultat, qui ne change pas</td></tr>
+</tbody></table></section>
+<section id="s23"><h2>Tle spé, chapitre 23 : Électrolyse</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="s23-0">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 23, Ex. 3, ligne 1"></td>
+<td class="ex"><b>Ex. 3</b><br>q. 4.a</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">m(Ag) = 4,7 × 10⁻³ × 107,9</td><td class="apres" data-t="À écrire">m(Ag) = 4,66 × 10⁻³ × 107,9<br>≈ 0,50 g</td>
+<td class="pq"><span class="t aj">À ajouter</span> un chiffre de plus dans le calcul : l’élève qui le refait retrouve le résultat, qui ne change pas</td></tr>
+<tr class="C e" data-cle="s23-1">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 23, Ex. 3, ligne 2"></td>
+<td class="ex"><b>Ex. 3</b><br>q. 4.b</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">V(O₂) = 1,2 × 10⁻³ × 24,0</td><td class="apres" data-t="À écrire">V(O₂) = 1,17 × 10⁻³ × 24,0<br>≈ 2,8 × 10⁻² L</td>
+<td class="pq"><span class="t aj">À ajouter</span> un chiffre de plus dans le calcul : l’élève qui le refait retrouve le résultat, qui ne change pas</td></tr>
+<tr class="C e" data-cle="s23-2">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 23, Ex. 4, ligne 3"></td>
+<td class="ex"><b>Ex. 4</b><br>q. 4.a</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">m(Rh) = 1,7 × 10⁻³ × 102,9</td><td class="apres" data-t="À écrire">m(Rh) = 1,66 × 10⁻³ × 102,9<br>≈ 0,17 g</td>
+<td class="pq"><span class="t aj">À ajouter</span> un chiffre de plus dans le calcul : l’élève qui le refait retrouve le résultat, qui ne change pas</td></tr>
+<tr class="C e" data-cle="s23-3">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 23, Ex. 4, ligne 4"></td>
+<td class="ex"><b>Ex. 4</b><br>q. 4.b</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">V(O₂) = 1,2 × 10⁻³ × 24,0</td><td class="apres" data-t="À écrire">V(O₂) = 1,24 × 10⁻³ × 24,0<br>≈ 3,0 × 10⁻² L</td>
+<td class="pq"><span class="t aj">À ajouter</span> un chiffre de plus dans le calcul : l’élève qui le refait retrouve le résultat, qui ne change pas</td></tr>
+<tr class="C e" data-cle="s23-4">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 23, Ex. 6, ligne 5"></td>
+<td class="ex"><b>Ex. 6</b><br>q. 5.b</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">m(Sn) = (1,9 × 10⁻² / 2) × 119,0</td><td class="apres" data-t="À écrire">m(Sn) = (1,87 × 10⁻² / 2) × 119,0<br>≈ 1,1 g</td>
+<td class="pq"><span class="t aj">À ajouter</span> un chiffre de plus dans le calcul : l’élève qui le refait retrouve le résultat, qui ne change pas</td></tr>
+<tr class="C e" data-cle="s23-5">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 23, Ex. 6, ligne 6"></td>
+<td class="ex"><b>Ex. 6</b><br>q. 5.c</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">V(Cl₂) = (1,9 × 10⁻² / 2) × 24,0</td><td class="apres" data-t="À écrire">V(Cl₂) = (1,87 × 10⁻² / 2) × 24,0<br>≈ 0,22 L</td>
+<td class="pq"><span class="t aj">À ajouter</span> un chiffre de plus dans le calcul : l’élève qui le refait retrouve le résultat, qui ne change pas</td></tr>
+<tr class="C e" data-cle="s23-6">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 23, Ex. 7, ligne 7"></td>
+<td class="ex"><b>Ex. 7</b><br>q. 3</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">m(O₂) = 11 × 32,0</td><td class="apres" data-t="À écrire">m(O₂) = 11,2 × 32,0<br>≈ 3,6 × 10² g</td>
+<td class="pq"><span class="t aj">À ajouter</span> un chiffre de plus dans le calcul : l’élève qui le refait retrouve le résultat, qui ne change pas</td></tr>
+<tr class="C e" data-cle="s23-7">
+<td class="case"><input type="checkbox" aria-label="Fait : Tle spé, chapitre 23, Ex. 7, ligne 8"></td>
+<td class="ex"><b>Ex. 7</b><br>q. 4</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">N = 9 × 0,91 / 0,36</td><td class="apres" data-t="À écrire">N = 9 × 0,91 / 0,358<br>≈ 22,9, soit 23 cellules</td>
+<td class="pq"><span class="t aj">À ajouter</span> un chiffre de plus dans le calcul : l’élève qui le refait retrouve le résultat, qui ne change pas</td></tr>
+</tbody></table></section>
+<section id="t5"><h2>TSTI2D, chapitre 5 : Flux et transferts thermiques</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="t5-0">
+<td class="case"><input type="checkbox" aria-label="Fait : TSTI2D, chapitre 5, Ex. 19, ligne 1"></td>
+<td class="ex"><b>Ex. 19</b><br>q. d</td>
+<td class="doc"><span class="dC">Correction</span><br>manuel p. 77</td>
+<td class="avant" data-t="Écrit actuellement">Q<sub>B</sub> = 68 × 24 × 3 600 ≈ 5,8 × 10⁶ J</td><td class="apres" data-t="À écrire">Q<sub>B</sub> = 67,7 × 24 × 3 600<br>≈ 5,8 × 10⁶ J</td>
+<td class="pq"><span class="t aj">À ajouter</span> avec 68 W, on trouve 5,9 × 10⁶ J</td></tr>
+<tr class="E e" data-cle="t5-1">
+<td class="case"><input type="checkbox" aria-label="Fait : TSTI2D, chapitre 5, Ex. 16, ligne 2"></td>
+<td class="ex"><b>Ex. 16</b><br>q. b</td>
+<td class="doc"><span class="dE">Énoncé</span><br>manuel p. 76</td>
+<td class="avant" data-t="Écrit actuellement">résistance thermique de l’aluminium :<br>2,1 × 10⁻² K·W⁻¹</td><td class="apres" data-t="À écrire">résistance thermique de l’aluminium :<br>7,0 × 10⁻³ K·W⁻¹</td>
+<td class="pq"><span class="t err">À corriger</span> valeur du manuel : l’aluminium conduirait moins bien que l’acier</td></tr>
+<tr class="C e" data-cle="t5-2">
+<td class="case"><input type="checkbox" aria-label="Fait : TSTI2D, chapitre 5, Ex. 16, ligne 3"></td>
+<td class="ex"><b>Ex. 16</b><br>q. b</td>
+<td class="doc"><span class="dC">Correction</span><br>manuel p. 76</td>
+<td class="avant" data-t="Écrit actuellement">Φ = 20 / (2,1 × 10⁻²)<br>≈ 952 W</td><td class="apres" data-t="À écrire">Φ = 20 / (7,0 × 10⁻³)<br>≈ 2 860 W</td>
+<td class="pq"><span class="t err">À corriger</span> résultat avec la nouvelle résistance</td></tr>
+<tr class="C e" data-cle="t5-3">
+<td class="case"><input type="checkbox" aria-label="Fait : TSTI2D, chapitre 5, Ex. 16, ligne 4"></td>
+<td class="ex"><b>Ex. 16</b><br>q. d</td>
+<td class="doc"><span class="dC">Correction</span><br>manuel p. 76</td>
+<td class="avant" data-t="Écrit actuellement">cuivre (4 900 W), contre 2 000 W pour l’acier et 952 W pour l’aluminium</td><td class="apres" data-t="À écrire">cuivre (4 900 W), contre 2 860 W pour l’aluminium et 2 000 W pour l’acier</td>
+<td class="pq"><span class="t err">À corriger</span> la conclusion ne change pas : le cuivre</td></tr>
+</tbody></table></section>
+<section id="t6"><h2>TSTI2D, chapitre 6 : Principe fondamental de la dynamique</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E e" data-cle="t6-0">
+<td class="case"><input type="checkbox" aria-label="Fait : TSTI2D, chapitre 6, Ex. 5, 9 et 11, ligne 1"></td>
+<td class="ex"><b>Ex. 5, 9 et 11</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>manuel p. 84 à 86</td>
+<td class="avant" data-t="Écrit actuellement">sans soucis d’échelle</td><td class="apres" data-t="À écrire">sans souci d’échelle</td>
+<td class="pq"><span class="t err">À corriger</span> faute d’orthographe ; à corriger seulement si elle est sur ta feuille</td></tr>
+</tbody></table></section>
+<section id="t10"><h2>TSTI2D, chapitre 10 : Énergie transportée par la lumière</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="t10-0">
+<td class="case"><input type="checkbox" aria-label="Fait : TSTI2D, chapitre 10, Ex. 15, ligne 1"></td>
+<td class="ex"><b>Ex. 15</b><br>q. c</td>
+<td class="doc"><span class="dC">Correction</span><br>manuel p. 131</td>
+<td class="avant" data-t="Écrit actuellement">P<sub>T</sub> = 342 × 2,2 × 10² ≈ 7,6 × 10⁴ W</td><td class="apres" data-t="À écrire">P = 29,7 × 7,5 ≈ 223 W<br>P<sub>T</sub> = 342 × 223<br>≈ 7,6 × 10⁴ W</td>
+<td class="pq"><span class="t aj">À ajouter</span> avec 2,2 × 10² W, on trouve 7,5 × 10⁴ W</td></tr>
+</tbody></table></section>
+<section id="t12"><h2>TSTI2D, chapitre 12 : Radioactivité</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E e" data-cle="t12-0">
+<td class="case"><input type="checkbox" aria-label="Fait : TSTI2D, chapitre 12, Activité, ligne 1"></td>
+<td class="ex"><b>Activité</b><br>doc. 2</td>
+<td class="doc"><span class="dE">Énoncé</span><br>activité</td>
+<td class="avant" data-t="Écrit actuellement">Poisson : 100 Bq/L<br>Corps humain : 120 Bq/L</td><td class="apres" data-t="À écrire">Poisson : 100 Bq/kg<br>Corps humain : 120 Bq/kg</td>
+<td class="pq"><span class="t err">À corriger</span> ce ne sont pas des liquides : l’activité se rapporte à la masse</td></tr>
+</tbody></table></section>
+<section id="t13"><h2>TSTI2D, chapitre 13 : Énergie nucléaire</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C f" data-cle="t13-0">
+<td class="case"><input type="checkbox" aria-label="Fait : TSTI2D, chapitre 13, Ex. 3, ligne 1"></td>
+<td class="ex"><b>Ex. 3</b><br>q. 3, 4.a et 5</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">8,64 × 10⁻¹³ / 1,602177 × 10⁻¹⁹<br>5,00 × 10⁻³ / 5,0064 × 10⁻²⁷<br>8,63 × 10¹¹ / 42 × 10⁶</td><td class="apres" data-t="À écrire">8,64 × 10⁻¹³ / (1,602177 × 10⁻¹⁹)<br>5,00 × 10⁻³ / (5,0064 × 10⁻²⁷)<br>8,63 × 10¹¹ / (42 × 10⁶)</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C f" data-cle="t13-1">
+<td class="case"><input type="checkbox" aria-label="Fait : TSTI2D, chapitre 13, Ex. 4, ligne 2"></td>
+<td class="ex"><b>Ex. 4</b><br>q. c, d et f</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">2,95872 × 10⁻¹¹ / 1,602177 × 10⁻¹⁹<br>5,00 × 10⁻³ / 3,90216 × 10⁻²⁵<br>3,79 × 10¹¹ / 42 × 10⁶</td><td class="apres" data-t="À écrire">2,95872 × 10⁻¹¹ / (1,602177 × 10⁻¹⁹)<br>5,00 × 10⁻³ / (3,90216 × 10⁻²⁵)<br>3,79 × 10¹¹ / (42 × 10⁶)</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C f" data-cle="t13-2">
+<td class="case"><input type="checkbox" aria-label="Fait : TSTI2D, chapitre 13, Ex. 5, ligne 3"></td>
+<td class="ex"><b>Ex. 5</b><br>q. e et f</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">2,8311 × 10⁻¹² / 1,602177 × 10⁻¹⁹<br>5,0 × 10⁻³ / 3,3436 × 10⁻²⁷</td><td class="apres" data-t="À écrire">2,8311 × 10⁻¹² / (1,602177 × 10⁻¹⁹)<br>5,0 × 10⁻³ / (3,3436 × 10⁻²⁷)</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+<tr class="C f" data-cle="t13-3">
+<td class="case"><input type="checkbox" aria-label="Fait : TSTI2D, chapitre 13, Ex. 7, ligne 4"></td>
+<td class="ex"><b>Ex. 7</b><br>q. 2.a</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">4 400 / 8,828 × 10⁻¹³</td><td class="apres" data-t="À écrire">4 400 / (8,828 × 10⁻¹³)<br>= 4,98 × 10¹⁵ désintégrations par seconde</td>
+<td class="pq"><span class="t fac">Facultatif</span> tapé tel quel à la calculatrice, le quotient est faux ; rien à changer si ta feuille utilise un trait de fraction ou des parenthèses</td></tr>
+</tbody></table></section>
+<section id="t19"><h2>TSTI2D, chapitre 19 : Ondes électromagnétiques</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E e" data-cle="t19-0">
+<td class="case"><input type="checkbox" aria-label="Fait : TSTI2D, chapitre 19, Bac 2 talkie-walkie, ligne 1"></td>
+<td class="ex"><b>Bac 2<br>talkie-walkie</b><br>q. 2.2, tableau des notes</td>
+<td class="doc"><span class="dE">Énoncé</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">fa₄ : 689,5 Hz</td><td class="apres" data-t="À écrire">fa₄ : 698,5 Hz</td>
+<td class="pq"><span class="t err">À corriger</span> chiffres inversés</td></tr>
+</tbody></table></section>
+</main>
+<script>
+(function () {
+  'use strict';
+  // cases cochées gardées dans le navigateur (sans effet si le stockage est bloqué)
+  const CLE = 'corrections-papier-audit2';
+  let faits = {};
+  try { faits = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { /* stockage bloqué */ }
+  const lignes = [...document.querySelectorAll('tbody tr')];
+  const NB = '\u00a0';
+
+  // applique les filtres et met à jour les compteurs
+  function maj() {
+    const doc = document.querySelector('[name=doc]:checked').value, fac = document.getElementById('fac').checked;
+    lignes.forEach(l => {
+      l.hidden = (doc && !l.classList.contains(doc)) || (!fac && l.classList.contains('f'));
+      l.classList.toggle('fait', !!faits[l.dataset.cle]);
+    });
+    document.querySelectorAll('section[id]:not(.choix)').forEach(s => {
+      const v = [...s.querySelectorAll('tbody tr')].filter(l => !l.hidden), n = v.filter(l => l.classList.contains('fait')).length;
+      s.hidden = !v.length;
+      document.querySelector('[data-c=' + s.id + ']').textContent = '(' + n + NB + '/' + NB + v.length + ')';
+    });
+    const v = lignes.filter(l => !l.hidden);
+    document.getElementById('compte').textContent = v.filter(l => l.classList.contains('fait')).length + NB + '/' + NB + v.length + ' faites';
+  }
+  lignes.forEach(l => {
+    const c = l.querySelector('input');
+    c.checked = !!faits[l.dataset.cle];
+    c.addEventListener('change', () => {
+      if (c.checked) faits[l.dataset.cle] = 1; else delete faits[l.dataset.cle];
+      try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch (e) { /* stockage bloqué */ }
+      maj();
+    });
+  });
+  document.querySelector('.filtres').addEventListener('change', maj);
+  maj();
+})();
+</script>
+</body>
+</html>

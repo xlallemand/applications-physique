@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions — Incertitudes de mesure</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="inc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="inc.js"></script>
+<script src="figures.js"></script>
+<script src="variantes.js"></script>
+<script src="situations.js"></script>
+<script src="calculatrices.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 2 : 10 questions.
+   1. rôle de l'écart-type      2. quel écart-type lire (écran de SA calculatrice)   3. que vérifier : n
+   4. série : moyenne            5. même série : écart-type       6. même série : u     7. écrire ce résultat
+   8. u à partir de σ et n       9. effet du nombre de mesures   10. un résultat bizarre : trouver la cause
+   ============================================================ */
+const { o, fq, fr, rac, demo, fmt, cs, hasard, melanger, entre, SIG, tirerSerie, ecrireSerie, partiesSerie, SERIES_A, diagSerie, proche } = INC;
+
+function lireEcran() {
+  const m = INC.maCalculatrice() || INC.CALCULATRICES[0], st = tirerSerie(SERIES_A[1], 6).st, a = v => String(+v.toPrecision(6)).replace('.', m.sep);
+  const L = melanger([['ok', st.s], ['sig', st.sigma]]);
+  return { theme: 'Lire l\'écran', enonce: `<p>Une calculatrice ${m.nom} affiche, entre autres :</p>`, figure: z => { z.innerHTML = `<div class="inc-cal" style="max-width:420px"><div class="inc-ecran inc-ecran-fx inc-ecran-lu"><div class="corps">${[[m.nomMoy, a(st.moy)], [m.nomSig, a(st.sigma)], [m.nomS, a(st.s)], [m.nomN, st.n]].map(x => `<div class="inc-l"><span>${x[0]}</span><b>= ${x[1]}</b></div>`).join('')}</div></div></div>`; },
+    parties: [fq.choix(`Quelle ligne donne l'écart-type ${SIG} ?`, [o('sig', m.nomSig), o('ok', m.nomS), o('m', m.nomMoy)], 'ok', { indices: { sig: 'Celui-là divise par n. Il faut le plus grand des deux écarts-types.', m: 'C\'est la moyenne.' }, solution: `<p>${SIG} se lit sur la ligne <b>${m.nomS}</b> : c'est le plus grand des deux écarts-types.</p>` })] };
+}
+function verifierN() {
+  const n = entre(7, 10), k = hasard([1, 3, 5]);
+  return { theme: 'Vérifier n', enonce: `<p>Tu as fait ${n} mesures. Ta calculatrice affiche n = ${n + k}.</p>`, parties: [fq.choix('Que s\'est-il passé ?', [o('v', 'Une ancienne série n\'a pas été effacée en entier.'), o('o', 'Une mesure a été oubliée.'), o('r', 'Rien : n n\'est pas le nombre de mesures.')], 'v', { colonne: true, indices: { o: 'Avec une mesure oubliée, n serait trop petit.', r: 'n est bien le nombre de valeurs prises en compte.' }, solution: `<p>Il y a ${k} valeur${k > 1 ? 's' : ''} de trop : efface la liste et recommence.</p>` })] };
+}
+let C, S;
+function deLaSerie(k) {
+  const p = k < 3 ? partiesSerie(S.st, { unite: C.unite, nom: C.gr, moy: C.moy, dec: C.dec })[k] : { type: 'resultat', q: 'Écris le résultat.', nom: C.gr, x: S.st.moy, u: S.st.u, unite: C.unite, solution: `<p class="inc-res">${INC.resultat(C.gr, S.st.moy, S.st.u, C.unite)}</p>` };
+  const rappel = [`${C.moy} = ${cs(S.st.moy, 6)} ${C.unite}`, `${SIG} = ${cs(S.st.s, 4)} ${C.unite}`, `u(${C.gr}) = ${cs(S.st.u, 4)} ${C.unite}`];
+  if (k === 1) p.q = `Même série : ${p.q.charAt(0).toLowerCase()}${p.q.slice(1)}`;
+  return { theme: ['Moyenne', 'Écart-type', 'Incertitude-type', 'Écrire le résultat'][k], enonce: k < 2 ? `<p>${C.txt(S.L.length)}</p>${ecrireSerie(S.L, C.dec)}<p class="er-petit">Valeurs en ${C.unite}, n = ${S.L.length}.</p>` : `<p>Pour les ${S.L.length} mesures précédentes :</p>${demo(k === 2 ? [rappel[1], `n = ${S.L.length}`] : [rappel[0], rappel[2]])}`, parties: [p] };
+}
+function depuisSigma() {
+  const n = hasard([4, 9, 12, 16, 25]), s = hasard([.24, .036, 1.8, .52]), u = s / Math.sqrt(n);
+  return { theme: 'Calculer u', enonce: `<p>${n} mesures d'une masse donnent ${SIG} = ${fmt(s)} g.</p>`, parties: [fq.nombre('Calcule l\'incertitude-type, avec 2 chiffres significatifs.', 'u(m) =', u, 'g', { signe: false, calc: true, tol: Math.pow(10, -INC.decimales(u)) * .51, affiche: INC.ecrireU(u),
+    diag: v => (proche(v, s / n, .03) ? `Tu as divisé par n : il faut diviser par √${n}.` : proche(v, s * Math.sqrt(n), .03) ? 'Il faut diviser par √n, pas multiplier.' : proche(v, s / Math.sqrt(n - 1), .02) ? 'Divise par √n : le n − 1 est déjà dans l\'écart-type.' : ''),
+    solution: demo([`u(m) = ${fr(SIG, rac('n'))}`, `= ${fr(fmt(s), rac(n))}`, `= ${INC.ecrireU(u)} g`]) })] };
+}
+function nombre() {
+  const k = hasard([[4, 2], [9, 3], [100, 10]]);
+  return { theme: 'Nombre de mesures', parties: [fq.choix(`On fait ${k[0]} fois plus de mesures, avec la même dispersion. L'incertitude-type est :`, [o('r', `divisée par ${k[1]}`), o('n', `divisée par ${k[0]}`), o('m', 'inchangée'), o('p', `multipliée par ${k[1]}`)], 'r', { indices: { n: 'On divise par √n, pas par n.', m: 'n intervient dans u = σ ÷ √n.', p: 'Plus de mesures : l\'incertitude-type diminue.' }, solution: demo([`${rac(k[0])} = ${k[1]}`, `> u(x) est divisée par ${k[1]}.`]) })] };
+}
+function bizarre() {
+  const Q = hasard([
+    { t: 'Tu traites 8 volumes proches de 12,4 mL. La calculatrice affiche x̄ = 165,2.', b: 'v', i: 'La moyenne de valeurs proches de 12,4 doit être proche de 12,4.' },
+    { t: 'Tu lis s = 0,0010 alors que tes 5 pesées vont de 22,79 g à 22,87 g.', b: 'c', i: 'L\'écart-type devrait être de quelques centièmes : 0,032. Son carré vaut 0,0010.' },
+    { t: 'Tu fais 6 mesures de période. La calculatrice affiche n = 5.', b: 'o', i: 'n compte les valeurs présentes dans la liste.' }]);
+  return { theme: 'Résultat bizarre', enonce: `<p>${Q.t}</p>`, parties: [fq.choix('Quelle est la cause la plus probable ?', [o('v', 'Une valeur a été tapée sans son séparateur décimal.'), o('c', 'La variance a été lue à la place de l\'écart-type.'), o('o', 'Une valeur a été oubliée.'), o('d', 'La calculatrice est en radians.')], Q.b, { colonne: true, indices: { d: 'Degrés ou radians : aucun effet sur les statistiques.' }, indice: Q.i, solution: `<p>${Q.i}</p>` })] };
+}
+INC.serie({ app: document.getElementById('app'), badge: 'MODULE 2 · QUESTIONS', titre: 'Incertitude de type A', intro: '<p class="er-contexte">Prends ta calculatrice : il y a une série de mesures à traiter. Le mode d\'emploi reste disponible avec le bouton « Ma calculatrice ».</p>',
+  questions: () => { C = hasard(SERIES_A); S = tirerSerie(C, entre(6, 9)); return [INC.VAR.dispersion(), lireEcran(), verifierN(), deLaSerie(0), deLaSerie(1), deLaSerie(2), deLaSerie(3), depuisSigma(), nombre(), bizarre()]; },
+  revoir: { href: 'module_2_calculatrice.html', label: 'Revoir ma calculatrice' }, suite: { href: 'module_3a_cours.html', label: 'Module 3 : type B →' } });
+INC.menu('module_2_questions');
+</script>
+</body>
+</html>

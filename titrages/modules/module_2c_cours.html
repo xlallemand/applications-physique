@@ -60,17 +60,17 @@ function etape1(c_) {
 function etape2(c_) {
   const carte = c_.carte('2. Pourquoi ajouter de l\'eau distillée${NB}?'.replace('${NB}', NB));
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p>On ajoute souvent <b>beaucoup d'eau distillée</b> dans le bécher (≈ 200 mL). Cela permet que le volume versé à la burette change peu le volume total. La dilution est ainsi négligeable et les points sont bien alignés.</p>
+      <div class="cle"><p>On ajoute souvent <b>beaucoup d'eau distillée</b> dans le bécher (≈ 200 mL). Cela permet que le volume versé à la burette change peu le volume total. La dilution est ainsi négligeable et les points sont bien alignés.</p>
         <p>L'eau ne change <b>pas les quantités de matière</b>${NB}: dans la relation à l'équivalence, on utilise le volume <b>prélevé à la pipette</b>, pas le volume total.</p></div>
     </div>
     ${exemple(`<p>On prélève V<sub>0</sub> = 20,0 mL d'une solution de ${TI.esp('chlorure de sodium')}, on ajoute 200 mL d'eau, puis on titre par le ${TI.esp('nitrate d\'argent')} (c = 2,0 × 10<sup>−2</sup> ${MOLL})${NB}: V<sub>éq</sub> = 11,4 mL.</p>
-      ${demo([`${fr('n<sub>Ag⁺</sub>', 1)} = ${fr('n<sub>Cl⁻</sub>', 1)}`, `⟺ c${NB}×${NB}V<sub>éq</sub> = c<sub>0</sub>${NB}×${NB}V<sub>0</sub>`, `⟺ c<sub>0</sub> = ${fr(`c${NB}×${NB}V<sub>éq</sub>`, 'V<sub>0</sub>')}`, `= ${fr('2,0 × 10<sup>−2</sup> × 11,4', '20,0')}`, `≈ 1,1 × 10<sup>−2</sup> ${MOLL}`, '> V<sub>0</sub> = 20,0 mL${NB}: les 200 mL d\'eau ne comptent pas'.replace('${NB}', NB)])}`)}`);
+      ${demo([`${fr('n<sub>Ag⁺</sub>', 1)} = ${fr('n<sub>Cl⁻</sub>', 1)}`, `⟺ c${NB}×${NB}V<sub>éq</sub> = c<sub>0</sub>${NB}×${NB}V<sub>0</sub>`, `⟺ c<sub>0</sub> = ${fr(`c${NB}×${NB}V<sub>éq</sub>`, 'V<sub>0</sub>')}`, `= ${fr('2,0 × 10<sup>−2</sup> × 11,4', '20,0')}`, `≈ 1,1 × 10<sup>−2</sup> ${MOLL}`, '> V<sub>0</sub> = 20,0 mL${NB}: les 200 mL d\'eau ne comptent pas'.replace('${NB}', NB)])}`)}`);
   const V0 = hasard([10.0, 20.0]), c = hasard([1.0e-2, 2.0e-2]), veq = hasard([8.6, 10.8, 12.2, 14.4]), Ve = hasard([150, 200]);
   const c0 = c * veq / V0;
   c_.aToi(carte, [{ titre: 'Avec de l\'eau ajoutée', enonce: `<p>On prélève ${fmt(V0, 1)} mL d'${TI.esp('acide chlorhydrique')}, on ajoute ${Ve} mL d'eau distillée et on titre par la ${TI.esp('soude')} de concentration ${TI.sci(c, 2)} ${MOLL}. L'intersection des droites donne V<sub>éq</sub> = ${fmt(veq, 1)} mL.</p>`, parties: [
     { type: 'sci', q: 'Calcule la concentration de l\'acide chlorhydrique prélevé.', label: 'c<sub>a</sub> =', valeur: c0, cs: 2, rel: .02, unite: MOLL, calc: true,
       diag: v => (TI.proche(v, c * veq / (V0 + Ve), .03) || TI.proche(v, c * veq / Ve, .03) ? `L'eau ajoutée ne change pas la quantité d'acide${NB}: divise par le volume prélevé (${fmt(V0, 1)} mL).` : TI.proche(v, c * V0 / veq, .03) ? 'V<sub>éq</sub> et le volume prélevé sont échangés.' : 'Écris la relation à l\'équivalence, puis isole c<sub>a</sub>.').replace('${NB}', NB),
-      solution: demo([`c${NB}×${NB}V<sub>éq</sub> = c<sub>a</sub>${NB}×${NB}V<sub>a</sub>`, `⟺ c<sub>a</sub> = ${fr(`c${NB}×${NB}V<sub>éq</sub>`, 'V<sub>a</sub>')}`, `= ${fr(`${TI.sci(c, 2)} × ${fmt(veq, 1)}`, fmt(V0, 1))}`, `≈ ${TI.sci(c0, 2)} ${MOLL}`]) }].map(TI.versCours) }]);
+      solution: demo([`c${NB}×${NB}V<sub>éq</sub> = c<sub>a</sub>${NB}×${NB}V<sub>a</sub>`, `⟺ c<sub>a</sub> = ${fr(`c${NB}×${NB}V<sub>éq</sub>`, 'V<sub>a</sub>')}`, `= ${fr(`${TI.sci(c, 2)} × ${fmt(veq, 1)}`, fmt(V0, 1))}`, `≈ ${TI.sci(c0, 2)} ${MOLL}`]) }].map(TI.versCours) }]);
   return carte;
 }
 

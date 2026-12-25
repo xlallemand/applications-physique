@@ -48,8 +48,8 @@ function etape1(c_) {
       <div class="cle"><p><b class="cle-titre">Vecteur force.</b> Une action mécanique se modélise par une force : un vecteur avec un <b>point d'application</b>, une <b>direction</b>, un <b>sens</b> et une <b>valeur</b> (en newtons, N).</p></div>
       <div class="cle"><p><b class="cle-titre">Forces à distance, forces de contact.</b> À distance : le poids ${nomV('P')} (vertical, vers le bas, appliqué en G), les forces électrique et magnétique. De contact : <b>chaque objet qui touche</b> le système exerce une force (réaction du support, tension d'un fil, force de l'air, poussée d'Archimède…).</p></div>
       ${infoForces()}
-      <div class="cle"><p><b class="cle-titre">Diagramme objet-action.</b> Le système au centre, les actions à distance (pointillés), puis chaque objet qui le touche (trait plein) : une flèche du diagramme = une force. On n'en oublie pas, on n'en invente pas.</p></div>
-      <div class="cle"><p><b class="cle-titre">Frottements.</b> La réaction d'un support se décompose : ${nomV('R')} = ${nomV('RN')} + ${nomV('f')}. ${nomV('RN')} est perpendiculaire au support ; les frottements ${nomV('f')} sont parallèles au support, opposés au glissement. Sans frottements, ${nomV('R')} est perpendiculaire au support.</p></div>
+      <div class="cle"><p><b class="cle-titre">Diagramme objet-interaction.</b> Le système au centre, les actions à distance (pointillés), puis chaque objet qui le touche (trait plein) : une flèche du diagramme = une force. On n'en oublie pas, on n'en invente pas.</p></div>
+      <div class="cle"><p><b class="cle-titre">Frottements.</b> La réaction d'un support se décompose : ${nomV('R')} = ${nomV('RN')} + ${nomV('f')}. ${nomV('RN')} est perpendiculaire au support ; les frottements ${nomV('f')} sont parallèles au support, opposés au glissement. Sans frottements, ${nomV('R')} est perpendiculaire au support.</p></div>
     </div>
     ${exemple(`<p>Un skieur descend une piste en prenant de la vitesse (action de l'air négligée) : la Terre (à distance) et la neige (contact) agissent sur lui. La réaction de la neige ${nomV('R')} (en noir) est la somme de ${nomV('RN')} et des frottements ${nomV('f')}.</p>
       <div class="bf-noms-figs"><div class="bf-do-cadre">${diagrammeDe(S.skieur)}</div><div class="bf-sc-cadre">${sceneRemplie(S.skieur, { reaction: true })}</div></div>`)}
@@ -62,7 +62,7 @@ function etape1(c_) {
 /* ---------- À retenir ---------- */
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Bilan des forces : on choisit le <b>système</b>, on fait le <b>diagramme objet-action</b> (actions à distance, puis chaque objet qui touche), puis on dessine chaque force (point d'application, direction, sens). Avec frottements : ${nomV('R')} = ${nomV('RN')} + ${nomV('f')}.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Bilan des forces : on choisit le <b>système</b>, on fait le <b>diagramme objet-interaction</b> (actions à distance, puis chaque objet qui touche), puis on dessine chaque force (point d'application, direction, sens). Avec frottements : ${nomV('R')} = ${nomV('RN')} + ${nomV('f')}.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="../../bilan-forces/modules/module_6_simulation.html" target="_blank" rel="noopener">Atelier : bilan des forces ↗</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_2_cours.html">Module 2 : troisième loi →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);

@@ -54,7 +54,7 @@
     function rendre(nv) {
       if (nv) opts = Object.assign({}, opts, nv);
       const etat = { atomes: mol.atomes.map((a, i) => ({ el: a.el, x: pos[i].x, y: pos[i].y, d: a.d })), liaisons: mol.liaisons };
-      const r = LW.rendu(etat, { f, cache, choisi: opts.choisi, marques: opts.marques, etiquettes: opts.etiquettes });
+      const r = LW.rendu(etat, { f, cache, choisi: opts.choisi, marques: opts.marques, etiquettes: opts.etiquettes, charges: opts.charges, lacunes: opts.lacunes });
       svg.innerHTML = r.html;
       geo = r.geo;
     }
@@ -236,6 +236,8 @@
       if (!nCar) return ko('Relie la conclusion et la raison par « car ».');
       if (nCar > 1) return ko('Un seul « car » suffit : relie ensuite les raisons par « et ».');
       if (toks[1].id !== 'car') return ko('« car » se place juste après la conclusion.');
+      // « et » relie deux raisons : ni au début, ni à la fin, ni deux fois de suite
+      if (toks.some((t, k) => t.id === 'et' && (!toks[k - 1].r || !(toks[k + 1] && toks[k + 1].r)))) return ko('« et » se place entre deux raisons : retire celui qui est en trop, ou ajoute une raison.');
       const fausse = rs.find(t => !t.r.vraie);
       if (fausse) return ko(`« ${fausse.r.t} » : ${fausse.r.diag}`);
       const hors = rs.find(t => (dit === 'faux' ? t.r.sorte !== 'defaut' : t.r.sorte !== 'regle'));

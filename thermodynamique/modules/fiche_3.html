@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="th.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="th.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 3 */
+const { fr, UNITES, Rth } = TH;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Résistance thermique</h2></div>
+
+  <section class="er-card" id="resistance">
+    <h3 class="cours-titre">Flux à travers une paroi</h3>
+    <div class="cle"><p class="som-formule">Φ = ${fr('T<sub>c</sub> − T<sub>f</sub>', Rth)}</p><p>Φ en W, du côté chaud vers le côté froid, par conduction ; T<sub>c</sub> − T<sub>f</sub> en K (= θ<sub>c</sub> − θ<sub>f</sub>) ; ${Rth} en ${UNITES.Rth}.</p></div>
+    <div class="cle"><p class="som-formule">${Rth} = ${fr('e', 'λ S')}</p><p>(fournie) e en m, S en m<sup>2</sup>, λ en ${UNITES.lam}. Bon isolant : λ faible, e grande.</p></div>
+    <div class="cle"><p>Couches accolées : les résistances s'ajoutent, ${Rth} = R<sub>1</sub> + R<sub>2</sub> + …</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur la résistance thermique</a></div>`;
+TH.menu('fiche_3');
+</script>
+</body>
+</html>

@@ -61,10 +61,10 @@
       const lc = estX(L.g) ? L.ld : L.lg;
       if (lc.a.n !== 0) return { fini: false, msg: 'Ligne juste. Il reste des x dans les deux membres : regroupe-les dans un seul membre.' };
       const e = ecrite(sx);
-      if (!e) return { fini: false, msg: 'C’est juste. Calcule maintenant l’autre membre : la dernière ligne doit être x = un nombre.' };
+      if (!e) return { fini: false, msg: 'C’est juste. Calcule maintenant l’autre membre : la dernière ligne doit être x = un nombre.' };
       if (!e.frac) return { fini: true };
       if (s.d === 1) {
-        if (e.d === 1 || e.d === -1) return { fini: false, msg: 'C’est juste. Une fraction de dénominateur 1 s’écrit simplement : x = ' + X.m(Q.ecrire(s)) + '.' };
+        if (e.d === 1 || e.d === -1) return { fini: false, msg: 'C’est juste. Une fraction de dénominateur 1 s’écrit simplement : x = ' + X.m(Q.ecrire(s)) + '.' };
         return { fini: false, msg: 'C’est juste. Termine le calcul : cette fraction est égale à un nombre entier.' };
       }
       if (e.denNeg && !e.numNeg && !e.devant) return { fini: false, msg: 'C’est juste. Place le signe − devant la fraction (ou au numérateur), pas au dénominateur.' };
@@ -77,10 +77,10 @@
     if (xg && xd) return { fini: false, msg: 'Ligne juste. Regroupe maintenant les termes en x dans un seul membre.' };
     const lx = xg ? L.lg : L.ld;
     if (lx.b.n === 0) {
-      if (Q.egal(lx.a, Q.UN)) return { fini: false, msg: 'C’est juste. Simplifie chaque membre : la dernière ligne doit être x = un nombre.' };
-      if (Q.egal(lx.a, Q.opp(Q.UN))) return { fini: false, msg: 'C’est juste. Il reste −x : change le signe des deux membres (−x = 3 donne x = −3).' };
+      if (Q.egal(lx.a, Q.UN)) return { fini: false, msg: 'C’est juste. Simplifie chaque membre : la dernière ligne doit être x = un nombre.' };
+      if (Q.egal(lx.a, Q.opp(Q.UN))) return { fini: false, msg: 'C’est juste. Il reste −x : change le signe des deux membres (−x = 3 donne x = −3).' };
       if (lx.a.d === 1) return { fini: false, msg: 'C’est juste. Il reste ' + X.m(X.ecrireLin(lx)) + ' : divise maintenant les deux membres par ' + X.m(Q.ecrire(lx.a)) + '.' };
-      return { fini: false, msg: 'C’est juste. Continue jusqu’à x = un nombre.' };
+      return { fini: false, msg: 'C’est juste. Continue jusqu’à x = un nombre.' };
     }
     return { fini: false, msg: 'Ligne juste. Continue : isole x.' };
   }
@@ -123,13 +123,13 @@
       const vaut = w => { try { return Q.egal(w(), sN); } catch (e) { return false; } };
       if (b.n === 0 && !Q.egal(a, Q.UN)) {
         if (Q.egal(a, R(-1))) {
-          if (vaut(() => c)) return 'Si −x = ' + ecrQ(c) + ', alors x est l’opposé : change le signe des deux membres, x = ' + ecrQ(Q.opp(c)) + '.';
+          if (vaut(() => c)) return 'Si −x = ' + ecrQ(c) + ', alors x est l’opposé : change le signe des deux membres, x = ' + ecrQ(Q.opp(c)) + '.';
         } else if (a.d === 1) {
           const A = ecrQ(a);
           if (vaut(() => Q.sous(c, a))) return m(X.ecrireLin(lx)) + ', c’est ' + A + ' × x : pour isoler x, on divise les deux membres par ' + A + ', on ne soustrait pas ' + A + '.';
           if (vaut(() => Q.add(c, a)) && a.n < 0) return m(X.ecrireLin(lx)) + ', c’est ' + A + ' × x : pour isoler x, on divise les deux membres par ' + A + ', on n’ajoute pas ' + ecrQ(Q.opp(a)) + '.';
           if (vaut(() => Q.mul(c, a))) return 'x est multiplié par ' + A + ' : pour l’isoler, on divise par ' + A + ', on ne multiplie pas.';
-          if (vaut(() => Q.div(a, c))) return 'Tu as divisé dans le mauvais sens : ' + m(X.ecrireLin(lx) + ' = ' + Q.ecrire(c)) + ' donne x = ' + m('[' + Q.ecrire(c) + '|' + Q.ecrire(a) + ']') + ' (le nombre seul divisé par le coefficient de x).';
+          if (vaut(() => Q.div(a, c))) return 'Tu as divisé dans le mauvais sens : ' + m(X.ecrireLin(lx) + ' = ' + Q.ecrire(c)) + ' donne x = ' + m('[' + Q.ecrire(c) + '|' + Q.ecrire(a) + ']') + ' (le nombre seul divisé par le coefficient de x).';
           if (a.n < 0 && vaut(() => Q.div(c, Q.opp(a)))) return 'Attention au signe : on divise par ' + A + ', avec son signe −.';
         } else if (a.n === 1 || a.n === -1) {
           // x divisé par un nombre : [x|n] = c
@@ -186,7 +186,7 @@
     const passe = (ap, an, D, avecX) => {
       const depuisGauche = an.n === 0 || Math.abs(an.n / an.d) < Math.abs(ap.n / ap.d);
       const t = depuisGauche ? Q.opp(D) : D;
-      return 'Le terme ' + signe(t, avecX) + ' est passé de l’autre côté du signe = sans changer de signe : dans l’autre membre, il devient ' + signe(Q.opp(t), avecX) + '.';
+      return 'Le terme ' + signe(t, avecX) + ' est passé de l’autre côté du signe = sans changer de signe : dans l’autre membre, il devient ' + signe(Q.opp(t), avecX) + '.';
     };
     if ((okA || invA) && (okB || invB) && (invA || invB)) {
       if (invB) return passe(gP.b, gN.b, DgB, false);
@@ -218,7 +218,7 @@
       // a x = c → x = un nombre faux : le quotient est mal calculé
       const lx = P.lg.a.n !== 0 && cst(P.ld) ? P.lg : P.ld.a.n !== 0 && cst(P.lg) ? P.ld : null;
       if (lx && lx.b.n === 0 && lx.a.d === 1 && !Q.egal(lx.a, Q.UN) && (estX(N.g) || estX(N.d)))
-        return 'Divise les deux membres par ' + ecrQ(lx.a) + ' : x = ' + m('[' + Q.ecrire(lx === P.lg ? P.ld.b : P.lg.b) + '|' + Q.ecrire(lx.a) + ']') + '. Vérifie ce calcul.';
+        return 'Divise les deux membres par ' + ecrQ(lx.a) + ' : x = ' + m('[' + Q.ecrire(lx === P.lg ? P.ld.b : P.lg.b) + '|' + Q.ecrire(lx.a) + ']') + '. Vérifie ce calcul.';
     }
     if (sN.n !== 0 && Q.egal(sN, Q.opp(q.valeur))) return 'Attention au signe : ta ligne donne l’opposé de la bonne solution. Vérifie chaque signe (un terme qui change de membre change de signe ; on divise par un nombre avec son signe).';
     return 'Ta ligne n’a pas la même solution que la ligne précédente. Vérifie chaque transformation, ou demande un indice.';
@@ -242,16 +242,27 @@
      Séance
      ===================================================================== */
   const ligneHTML = (html, cls) => '<div class="eq-l' + (cls ? ' ' + cls : '') + '">' + html + '</div>';
-  const solutionHTML = q => '<div class="eq-feuille-s">' + ligneHTML(X.m(q.depart), 'eq-l0') + q.solution.map(l => ligneHTML(X.m(l))).join('') + '</div>';
+  // résolution détaillée, suivie de la vérification de la solution ; question « test » : les deux membres et la conclusion
+  const solutionHTML = q => q.type === 'test' ? '<div class="eq-feuille-s">' + ligneHTML(X.m(q.depart), 'eq-l0') + '<div class="eq-verif">' + EQ.testHTML(q.depart, q.essai) + '</div></div>'
+    : resolutionHTML(q) + '<div class="eq-verif"><p><b>Vérification.</b> On remplace x par ' + X.m(Q.ecrire(q.valeur)) + ' dans l’équation de départ\u00a0:</p>' + C.verification(q.depart, q.valeur).map(l => '<p>' + l + '</p>').join('') + '<p>Les deux membres sont égaux\u00a0: c’est bien la solution.</p></div>';
+  const resolutionHTML = q => '<div class="eq-feuille-s">' + ligneHTML(X.m(q.depart), 'eq-l0') + q.solution.map(l => ligneHTML(X.m(l))).join('') + '</div>';
   const RAISONS = { 'à travailler': 'à retravailler', fragile: 'à consolider', 'en cours': 'à continuer', nouvelle: 'nouvelle', 'révision': 'révision', choisie: '' };
 
   function seance(zone) {
     const demande = (/#comp=([A-Z0-9,]+)/.exec(location.hash) || [])[1];
     let plan, k, points, res;
-    EQ.noteReglages = 'Les changements de compétences et de nombres s’appliquent à la prochaine séance.';
+    const NOTE_SUITE = 'Les changements de compétences et de nombres s’appliquent à la prochaine séance.';
+    // séance pas encore commencée (sauf compétences demandées par l'adresse) : un changement de compétences refait aussitôt la proposition
+    let proposee = false;
+    const bReglages = bouton('btn-small', '⚙ Changer les compétences', EQ.ouvrirReglages);   // le même bouton à chaque fois : il reprend la main quand les réglages se ferment
+    const commencer = () => { proposee = false; EQ.noteReglages = NOTE_SUITE; };
+    EQ.noteReglages = NOTE_SUITE;
+    EQ.surReglages(cle => { if (proposee && ['auto', 'comps'].indexOf(cle) >= 0) intro(); });
     const pave = () => !(EQ.reglages().pave === 'non' && matchMedia('(hover: hover) and (pointer: fine)').matches);
 
     function intro() {
+      proposee = !demande;
+      if (proposee) EQ.noteReglages = 'Les changements de compétences s’appliquent tout de suite à la séance proposée.';
       plan = EQ.planSeance(demande ? demande.split(',') : null);
       k = 0; points = 0; res = [];
       zone.innerHTML = '';
@@ -269,10 +280,12 @@
       });
       c.appendChild(ul);
       c.appendChild(el('div', 'cle', '<b class="cle-titre">Barème.</b> 2 points pour une équation résolue sans erreur, 1 point après une erreur, 0 si tu affiches la solution. Le rappel, les indices et l’exemple sont gratuits. Note sur 20.'));
-      c.appendChild(el('p', 'eq-petit', 'Écris ta résolution ligne par ligne, comme sur ta feuille : une équation par ligne, jusqu’à x = un nombre. Avec le pavé, la touche ' + '<b class="eq-x">x</b>' + ' (en couleur) écrit l’inconnue, la touche × multiplie. ' + X.AIDE_CLAVIER));
+      c.appendChild(el('p', 'eq-petit eq-mode', 'Écris ta résolution ligne par ligne, comme sur ta feuille : une équation par ligne, jusqu’à x = un nombre. Avec le pavé, la touche ' + '<b class="eq-x">x</b>' + ' (en couleur) écrit l’inconnue, la touche × multiplie.'));
+      // raccourcis : seulement avec un vrai clavier (ordinateur)
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) c.appendChild(el('p', 'eq-petit', '<b>Au clavier :</b> x pour l’inconnue, « = », « * » pour ×, « : » pour ÷, « / » pour une fraction, flèches pour te déplacer, Entrée pour vérifier.'));
       const r = el('div', 'er-actions');
       r.appendChild(bouton('btn-primary', 'Commencer →', () => question()));
-      r.appendChild(bouton('btn-small', '⚙ Changer les compétences', EQ.ouvrirReglages));
+      r.appendChild(bReglages);
       c.appendChild(r);
       zone.appendChild(c);
     }
@@ -289,6 +302,7 @@
     }
 
     function question() {
+      commencer();
       const p = plan[k], q = C.question(p.comp, niveau(p.comp)), comp = C.R[p.comp];
       EQ.questionEnCours = q;                     // question affichée (tests automatiques)
       let erreurs = 0, fini = false, precedent = X.lire(q.depart), nInd = 0;
@@ -296,6 +310,9 @@
       // lignes écrites (la première : l'équation de départ) et celles écrites par l'aide ; aide « opération des deux côtés » active ?
       const ecrites = [precedent], auto = [false];
       let mo = false;
+      // question « tester un nombre » : membre de gauche, membre de droite, puis conclusion
+      const test = q.type === 'test', mb = test ? C.membres(q.depart, q.essai) : null;
+      let cote = 'g';
       zone.innerHTML = '';
       // en-tête : numéro, score, barre de progression
       const t = el('div', 'er-card eq-entete-q');
@@ -314,7 +331,7 @@
         const oui = !zRap.firstChild;
         if (oui) aide = true;
         zRap.innerHTML = '';
-        if (oui) { zRap.appendChild(EQ.blocRappel(q.comp)); EQ.versVue(zRap); }
+        if (oui) { zRap.appendChild(EQ.blocRappel(q.comp)); lire(zRap); } else if (!aideOuverte()) replier(false);
         bRap.setAttribute('aria-expanded', oui);
       });
       bRap.setAttribute('aria-expanded', 'false');
@@ -325,7 +342,7 @@
         zInd.appendChild(d);
         nInd++;
         majInd();
-        EQ.versVue(d);
+        lire(d);
       });
       const majInd = () => {
         bInd.innerHTML = nInd >= q.indices.length ? '💡 Tous les indices sont affichés' : nInd ? '💡 Indice suivant (' + (nInd + 1) + '/' + q.indices.length + ')' : '💡 Indice';
@@ -335,12 +352,13 @@
       // à droite de la flèche de droite ; elle se fait des deux côtés et le terme visé disparaît
       const bMo = bouton('btn-small eq-mo-bt', '↙↘ Opération des deux côtés', () => {
         mo = !mo;
+        replier(false);
         if (mo) aide = true;
         bMo.setAttribute('aria-pressed', mo);
         edOp.vider();
         dessinerFeuille();
         if (mo && zLignes.querySelector('.eq-mo-saisie')) cibler(edOp, true); else cibler(ed, true);
-        if (mo) EQ.versVue(zMo.firstChild);
+        if (mo) montrer(cour);
       });
       bMo.setAttribute('aria-pressed', 'false');
       const bEx = bouton('btn-small', '✎ Exemple', () => montrerExemple());
@@ -352,10 +370,10 @@
         b.innerHTML = '<p class="eq-rappel-t">Exemple avec d’autres nombres</p>' + (e.consigne !== q.consigne ? '<p>' + e.consigne + '</p>' : '') + solutionHTML(e);
         const r2 = el('div', 'eq-rangee');
         r2.appendChild(bouton('btn-small', '↻ Un autre exemple', montrerExemple));
-        r2.appendChild(bouton('btn-small', 'Fermer', () => { zEx.innerHTML = ''; }));
+        r2.appendChild(bouton('btn-small', 'Fermer', () => { zEx.innerHTML = ''; if (!aideOuverte()) replier(false); montrer(cour); }));
         b.appendChild(r2);
         zEx.appendChild(b);
-        EQ.versVue(b);
+        lire(b);
       }
       const bSol = bouton('btn-small', 'Afficher la solution', () => {
         if (fini) return;
@@ -363,9 +381,9 @@
         zSol.appendChild(el('div', 'callout', '<b>Réponse.</b> Une résolution détaillée (0 point pour cette question) :' + solutionHTML(q)));
         terminer(0);
       });
-      [bMo, bRap, bInd, bEx, bSol].forEach(b => barre.appendChild(b));
+      (test ? [bRap, bInd, bEx, bSol] : [bMo, bRap, bInd, bEx, bSol]).forEach(b => barre.appendChild(b));
       c.appendChild(barre);
-      c.appendChild(zMo); c.appendChild(zRap); c.appendChild(zInd); c.appendChild(zEx);
+      c.appendChild(zMo);
       // la feuille : équation de départ, lignes écrites, ligne en cours
       const feuille = el('div', 'eq-feuille');
       // lignes écrites : alignées sur le signe =, flèches « même opération » quand l'aide est active
@@ -380,7 +398,16 @@
         const g = zLignes.querySelector('.eq-mo-lab-g');
         if (g) g.innerHTML = edOp.modele.length ? X.html(edOp.modele) : '';
       }
+      const NOM_COTE = { g: 'à gauche', d: 'à droite' };
       function dessinerFeuille() {
+        if (test) {
+          const faits = cote === 'g' ? [] : cote === 'd' ? ['g'] : ['g', 'd'];
+          zLignes.className = 'eq-essai';
+          zLignes.innerHTML = '<div class="eq-l0">' + X.html(q.depart) + '</div><p>Pour x\u00a0=\u00a0' + X.html(Q.ecrire(q.essai)) + '\u00a0:</p>' +
+            faits.map(k => '<p>' + NOM_COTE[k] + '\u00a0: ' + X.html(Q.ecrire(mb[k].v)) + ' <span class="eq-coche" aria-label="juste">✓</span></p>').join('');
+          zNom.textContent = NOM_COTE[cote] ? NOM_COTE[cote] + '\u00a0:' : '';
+          return;
+        }
         const saisie = mo && !fini && X.opPertinente(precedent);
         zLignes.innerHTML = X.calcul(ecrites.map((l, i) => ({ l, cls: i ? '' : 'eq-mo-l0', apres: i && !auto[i] ? '<span class="eq-coche" aria-label="ligne juste">✓</span>' : '' })),
           { coche: true, fleches: mo, saisie });
@@ -390,7 +417,8 @@
           (fini || saisie ? '' : '<br><i>Pour l’instant, pas d’opération utile : calcule ou développe d’abord, puis écris la ligne.</i>') + '</div>';
       }
       const cour = el('div', 'eq-l eq-cour');
-      const zEd = el('div');
+      const zEd = el('div'), zNom = el('span', 'eq-test-nom');
+      if (test) cour.appendChild(zNom);
       cour.appendChild(zEd);
       const bVide = bouton('eq-vider', '✕', () => { ed.touche('vider'); if (matchMedia('(hover: hover)').matches) zEd.focus({ preventScroll: true }); }, 'Effacer la ligne');
       bVide.addEventListener('mousedown', e => e.preventDefault());   // la ligne garde le focus (clavier)
@@ -401,6 +429,8 @@
       const retour = el('div', 'eq-retour');
       retour.setAttribute('aria-live', 'polite');
       c.appendChild(retour);
+      // rappel, indices et exemple : sous la feuille, l'équation reste au-dessus
+      c.appendChild(zRap); c.appendChild(zInd); c.appendChild(zEx);
       c.appendChild(zSol);
       const ed = new X.Editeur(zEd, { surValider: valider, surChange: () => { cour.classList.remove('eq-ko'); garderVisible(); } });
       // le pavé écrit dans la ligne ou dans la case de l'opération : celle qui a été touchée en dernier
@@ -415,15 +445,31 @@
         if ((a === zEd || a === zOp) && a !== e.zone) a.blur();
         if (matchMedia('(hover: hover)').matches && e.actif && e.zone.isConnected) e.zone.focus({ preventScroll: true });
       }
-      [ed, edOp].forEach(e => ['focus', 'pointerdown'].forEach(ev => e.zone.addEventListener(ev, () => cibler(e, false))));
+      [ed, edOp].forEach(e => ['focus', 'pointerdown'].forEach(ev => e.zone.addEventListener(ev, () => { cibler(e, false); if (ev === 'pointerdown') replier(false); })));
       cibler(ed, false);
       dessinerFeuille();
       const zPave = el('div', 'eq-pave-z');
-      zPave.appendChild(X.pave(cible));
+      const zTouches = el('div');
+      zTouches.appendChild(X.pave(cible));
+      // pavé replié (téléphone, aide ouverte) : la dernière ligne écrite reste visible en bas, avec un bouton pour continuer
+      const zPli = el('div', 'eq-pli');
+      const zPliL = el('div', 'eq-pli-l');
+      zPli.appendChild(zPliL);
+      zPli.appendChild(bouton('btn-primary', 'Continuer', () => { replier(false); montrer(cour); }));
+      zPli.hidden = true;
+      zPave.appendChild(zTouches); zPave.appendChild(zPli);
       zPave.hidden = !pave();
       c.appendChild(zPave);
       const act = el('div', 'er-actions eq-suite');
       c.appendChild(act);
+      function replier(oui) {
+        oui = oui && !fini && matchMedia('(max-width: 700px)').matches;
+        zTouches.hidden = oui; zPli.hidden = !oui;
+        if (oui) zPliL.innerHTML = X.html(precedent) + (test ? '<small>x = ' + X.html(Q.ecrire(q.essai)) + '</small>' : '');
+      }
+      // une aide à lire est ouverte : pavé replié, puis l'aide amenée à l'écran
+      function lire(n) { replier(true); if (n.offsetHeight > innerHeight * .6) EQ.versVue(n, 'start'); else montrer(n); }
+      const aideOuverte = () => zRap.firstChild || zEx.firstChild;
       // un clic sur une aide (ou un bouton dans une aide) ne retire pas le focus de la ligne : on continue à taper au clavier
       c.addEventListener('mousedown', e => { if (e.target.closest('button') && e.target.closest('.eq-aides, .eq-aide')) e.preventDefault(); });
       zone.appendChild(c);
@@ -448,6 +494,7 @@
       function valider() {
         if (fini) return;
         const modele = X.copie(ed.modele);
+        if (test) { validerMembre(modele); return; }
         // une opération tapée sur la ligne (+ 7, ÷ 4…) : avec l'aide « opération des deux côtés », elle se fait des deux côtés
         let op = null;
         try { op = X.lireOp(modele); } catch (e) { message(e.msg); return; }
@@ -464,6 +511,42 @@
           return;
         }
         ecrireLigne(modele, v, false);
+      }
+      // question « test » : valeur d'un membre pour x = essai
+      function validerMembre(modele) {
+        if (!modele.length) { message('Écris la valeur du membre ' + (cote === 'g' ? 'de gauche' : 'de droite') + '.'); return; }
+        let v, a;
+        try { a = X.analyser(modele); v = X.lin(a); } catch (e) { message(e.msg || 'Écriture incomplète.'); return; }
+        if (v.a.n !== 0) { message('Il reste un x : remplace-le par ' + X.m(Q.ecrire(q.essai)) + '.'); return; }
+        if (Q.egal(v.b, mb[cote].v)) {
+          if (!ecrite(a)) { message('C’est juste. Termine le calcul : écris un seul nombre.'); return; }
+          cote = cote === 'g' ? 'd' : 'fin';
+          dessinerFeuille();
+          ed.vider();
+          if (cote === 'd') { retour.innerHTML = '<div class="callout-accent eq-msg">Juste. Calcule maintenant le membre de droite.</div>'; cibler(ed, true); montrer(zPave.hidden ? cour : retour); return; }
+          conclure();
+          return;
+        }
+        erreurs++;
+        cour.classList.remove('er-secoue'); void cour.offsetWidth; cour.classList.add('er-secoue', 'eq-ko');
+        retour.innerHTML = '<div class="callout-danger eq-msg"><b>Ce n’est pas ça.</b> ' + q.diagMembre(cote, v.b) + '</div>';
+        montrer(retour);
+      }
+      function conclure() {
+        cour.remove(); zPave.hidden = true;
+        const n = X.m(Q.ecrire(q.essai)), oui = Q.egal(mb.g.v, mb.d.v);
+        retour.innerHTML = '<div class="callout-accent eq-msg">' + n + ' est-il solution de l’équation\u00a0?</div>';
+        const ch = el('div', 'er-actions');
+        [['Oui, il est solution', true], ['Non, il n’est pas solution', false]].forEach(([t, r2]) => ch.appendChild(bouton('btn-secondary', t, () => {
+          if (fini) return;
+          if (r2 !== oui) erreurs++;
+          const pts = r2 !== oui ? (erreurs > 1 ? 0 : 1) : erreurs ? 1 : 2;
+          retour.innerHTML = '<div class="' + (r2 === oui ? 'callout-success' : 'callout-danger') + ' eq-msg"><b>' + (r2 !== oui ? 'Ce n’est pas ça.' : erreurs ? 'C’est juste.' : 'Juste\u00a0!') + '</b> ' + EQ.pluriel(pts, 'point') + '.<br>' +
+            X.m(Q.ecrire(mb.g.v)) + (oui ? ' = ' : ' ≠ ') + X.m(Q.ecrire(mb.d.v)) + '\u00a0: les deux membres sont ' + (oui ? 'égaux, ' + n + ' est solution.' : 'différents, ' + n + ' n’est pas solution.') + '</div>';
+          terminer(pts);
+        })));
+        retour.appendChild(ch);
+        montrer(retour);
       }
       function message(t) {
         retour.innerHTML = '<div class="callout eq-msg">' + t + '</div>';

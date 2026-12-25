@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 5 · COURS 1 / 2</span>
+    <span class="er-badge">MODULE 5 · COURS 1 / 2</span>
     <h2 class="er-titre">Accélération dans un condensateur</h2>
     <p class="er-contexte">Une particule chargée lâchée sans vitesse près d'une armature est <b>accélérée en ligne droite</b> vers l'autre. Ce qu'il faut savoir refaire : la <b>méthode</b> qui donne sa <b>vitesse de sortie</b>, étape par étape.</p>
   </div>
@@ -39,7 +39,7 @@
       polarité inversée
    ============================================================ */
 const { exemple, hasard } = COURS;
-const { V, fmt, cs, sci, sys, fr, rac, MS, MS2, VM, CALC, E_CH, M_P, M_E, svg, fl, nom, txt, COUL, ENCRE, ENCRE2, newton, integ, ci, figCI, etapeM, trad, aide6 } = CU;
+const { V, fmt, don, cs, sci, sys, fr, rac, MS, MS2, VM, CALC, E_CH, M_P, M_E, svg, fl, nom, txt, COUL, ENCRE, ENCRE2, newton, integ, ci, figCI, etapeM, trad, aide6, demo, arr, relArr } = CU;
 const o = (id, label) => ({ id, label });
 const t2 = 't<sup>2</sup>';
 
@@ -70,58 +70,59 @@ function etape1(c) {
   c.ajouter(carte, `<div class="cours-bloc">
       <p>Une particule de charge q > 0 est placée en O, sans vitesse initiale, dans un condensateur plan de largeur L, soumis à la tension U. On cherche sa vitesse en sortant par l'autre armature. On applique la méthode habituelle.</p>
       ${etapeM(1, 'Schéma de la situation, repère et conditions initiales', `<p>Axe x perpendiculaire aux armatures, dans le sens de ${V('E')}, origine O au point de départ. La particule part au repos.</p>${figCI(figAcc(), ci({ v: ['0'], p: ['0'], ax: ['x'] }))}`)}
-      ${etapeM(2, 'Bilan des forces', `<p>Poids négligé : Σ ${V('F', 'ext')} = ${V('F', 'él')} = q ${V('E')}.</p>`)}
-      ${etapeM(3, 'Seconde loi de Newton', `<p>${newton('la particule', `q ${V('E')}`, fr(`q ${V('E')}`, 'm'))} ${V('E')} est porté par l'axe x, dans son sens : a<sub>x</sub>(t) = ${fr('qE', 'm')}.</p>`)}
-      ${etapeM(4, 'Vitesse', integ('v', [`v<sub>x</sub>(t) = ${fr('qE', 'm')} t + C<sub>1</sub>`], ['C<sub>1</sub> = v<sub>x</sub>(0) = 0'], [`v<sub>x</sub>(t) = ${fr('qE', 'm')} t`]))}
-      ${etapeM(5, 'Position', integ('p', [`x(t) = ${fr('qE', '2m')} ${t2} + C<sub>2</sub>`], ['C<sub>2</sub> = x(0) = 0'], [`x(t) = ${fr('qE', '2m')} ${t2}`]))}
-      ${etapeM(6, 'Traduire la question : la sortie', `${trad('La particule atteint l\'autre armature (x = L sur le schéma)', 'x(t<sub>sortie</sub>) = L')}
-        <p class="crs-calc">${fr('qE', '2m')} t<sub>sortie</sub><sup>2</sup> = L ⟺ t<sub>sortie</sub> = ${rac(fr('2mL', 'qE'))}</p>
-        ${trad('Vitesse de sortie', 'v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>)')}
-        <p class="crs-calc">v<sub>sortie</sub> = ${fr('qE', 'm')} × ${rac(fr('2mL', 'qE'))} = ${rac(fr('2qEL', 'm'))} &nbsp; et &nbsp; E = ${fr('U', 'L')} &nbsp; donc &nbsp; v<sub>sortie</sub> = ${rac(fr('2qU', 'm'))}</p>`)}
+      ${etapeM(2, 'Bilan des forces', `<p>Poids négligé : Σ ${V('F', 'ext')} = ${V('F', 'él')} = q ${V('E')}.</p>`)}
+      ${etapeM(3, 'Seconde loi de Newton', `<p>${newton('la particule', `q ${V('E')}`, fr(`q ${V('E')}`, 'm'))} ${V('E')} est porté par l'axe x, dans son sens : a<sub>x</sub>(t) = ${fr('qE', 'm')}.</p>`)}
+      ${etapeM(4, 'Vitesse', integ('v', [`v<sub>x</sub>(t) = ${fr('qE', 'm')} t + C<sub>1</sub>`], ['C<sub>1</sub> = v<sub>x</sub>(0) = 0'], [`v<sub>x</sub>(t) = ${fr('qE', 'm')} t`]))}
+      ${etapeM(5, 'Position', integ('p', [`x(t) = ${fr('qE', '2m')} ${t2} + C<sub>2</sub>`], ['C<sub>2</sub> = x(0) = 0'], [`x(t) = ${fr('qE', '2m')} ${t2}`]))}
+      ${etapeM(6, 'Traduire la question : la sortie', `${trad('La particule atteint l\'autre armature (x = L sur le schéma)', 'x(t<sub>sortie</sub>) = L')}
+        ${CU.demo(`${fr('qE', '2m')} t<sub>sortie</sub><sup>2</sup> = L ⟺ t<sub>sortie</sub> = ${rac(fr('2mL', 'qE'))}`)}
+        ${trad('Vitesse de sortie', 'v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>)')}
+        ${CU.demo([`v<sub>sortie</sub> = ${fr('qE', 'm')} × ${rac(fr('2mL', 'qE'))} = ${rac(fr('2qEL', 'm'))}`, `> E = ${fr('U', 'L')}, donc EL = U :`, `v<sub>sortie</sub> = ${rac(fr('2qU', 'm'))}`])}`)}
       <div class="cle"><p><b class="cle-titre">Récapitulatif : pour exprimer v<sub>sortie</sub>.</b> L'expression finale n'est pas à connaître ; ce qu'il faut savoir refaire :</p>
         <ol class="cu-methode">
-          <li>Poids négligé, seconde loi de Newton : a<sub>x</sub> = qE / m.</li>
-          <li>Départ au repos en O : on intègre deux fois, v<sub>x</sub>(t) = (qE / m) t et x(t) = (qE / 2m) ${t2}.</li>
-          <li>Sortie sur l'autre armature : <b>x(t<sub>sortie</sub>) = L</b> donne t<sub>sortie</sub>.</li>
-          <li><b>v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>)</b>.</li>
-          <li>On remplace E par <b>U / L</b> : L se simplifie, la vitesse de sortie ne dépend que de U, q et m.</li>
+          <li>Poids négligé, seconde loi de Newton : a<sub>x</sub> = qE / m.</li>
+          <li>Départ au repos en O : on intègre deux fois, v<sub>x</sub>(t) = (qE / m) t et x(t) = (qE / 2m) ${t2}.</li>
+          <li>Sortie sur l'autre armature : <b>x(t<sub>sortie</sub>) = L</b> donne t<sub>sortie</sub>.</li>
+          <li><b>v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>)</b>.</li>
+          <li>On remplace E par <b>U / L</b> : L se simplifie, la vitesse de sortie ne dépend que de U, q et m.</li>
         </ol></div>
     </div>
-    ${exemple(`<p>Proton (m<sub>p</sub> = 1,67 × 10<sup>−27</sup> kg), U = 10 kV, L = 5,0 cm, en suivant les étapes :</p>
-      <p class="crs-calc">E = ${fr('1,0 × 10<sup>4</sup>', '5,0 × 10<sup>−2</sup>')} = 2,0 × 10<sup>5</sup> ${VM} ; a<sub>x</sub> = ${fr('1,60 × 10<sup>−19</sup> × 2,0 × 10<sup>5</sup>', '1,67 × 10<sup>−27</sup>')} = 1,92 × 10<sup>13</sup> ${MS2}</p>
-      <p class="crs-calc">t<sub>sortie</sub> = ${rac(fr('2 × 5,0 × 10<sup>−2</sup>', '1,92 × 10<sup>13</sup>'))} = 7,2 × 10<sup>−8</sup> s ; v<sub>sortie</sub> = 1,92 × 10<sup>13</sup> × 7,2 × 10<sup>−8</sup> = <span class="c">1,4 × 10<sup>6</sup> ${MS}</span></p>`)}`);
+    ${exemple(`<p>Proton (m<sub>p</sub> = 1,67 × 10<sup>−27</sup> kg), U = 10 kV, L = 5,0 cm, en suivant les étapes :</p>
+      ${CU.demo([`E = ${fr('1,0 × 10<sup>4</sup>', '5,0 × 10<sup>−2</sup>')} = 2,0 × 10<sup>5</sup> ${VM}`, `a<sub>x</sub> = ${fr('1,60 × 10<sup>−19</sup> × 2,0 × 10<sup>5</sup>', '1,67 × 10<sup>−27</sup>')} = 1,92 × 10<sup>13</sup> ${MS2}`, `t<sub>sortie</sub> = ${rac(fr('2 × 5,0 × 10<sup>−2</sup>', '1,92 × 10<sup>13</sup>'))} = 7,2 × 10<sup>−8</sup> s`, `v<sub>sortie</sub> = 1,92 × 10<sup>13</sup> × 7,2 × 10<sup>−8</sup> = <span class="c">1,4 × 10<sup>6</sup> ${MS}</span>`])}`)}`);
   const U = hasard([100, 500, 2000, 5000]), L = hasard([2.0, 4.0, 5.0]), E = U / (L / 100), a = E_CH * E / M_E, ts = Math.sqrt(2 * (L / 100) / a), v = a * ts;
+  // les mêmes calculs avec les valeurs arrondies déjà écrites par l'élève : acceptés aussi
+  const Er = arr(E), ar = arr(E_CH * Er / M_E), tr = arr(Math.sqrt(2 * (L / 100) / ar)), c1 = h => `<span class="c">${h}</span>`;
   c.aToi(carte, [
-    { titre: 'Exprime t<sub>sortie</sub>', enonce: `<p class="er-consigne">La sortie se traduit par x(t<sub>sortie</sub>) = L, soit ${fr('qE', '2m')} t<sub>sortie</sub><sup>2</sup> = L. Dans l'éditeur, isole t<sub>sortie</sub> : glisse les grandeurs d'un membre à l'autre, puis utilise l'outil √ sur les deux membres.</p>`,
-      parties: [EQ.partie(EQ.exercice({ eq: '[q E|deux m] t^2 = L', g: GV, cible: 't', outils: ['sqrt'], valeurs: valeursV,
+    { titre: 'Exprime t<sub>sortie</sub>', enonce: `<p class="er-consigne">La sortie se traduit par x(t<sub>sortie</sub>) = L, soit ${fr('qE', '2m')} t<sub>sortie</sub><sup>2</sup> = L. Dans l'éditeur, isole t<sub>sortie</sub> : glisse les grandeurs d'un membre à l'autre, puis utilise l'outil √ sur les deux membres.</p>`,
+      parties: [EQ.partie(EQ.exercice({ eq: '[q E|deux m] t^2 = L', g: GV, cible: 't', outils: ['sqrt'], valeurs: valeursV,
         aides: ['q et E multiplient t<sup>2</sup> : glisse-les de l\'autre côté, ils diviseront L.', '2m divise t<sup>2</sup> : glisse 2 et m de l\'autre côté, ils multiplieront L.', 'Applique √ aux deux membres pour passer de t<sup>2</sup> à t.'] }),
-      { solution: `<p>t<sub>sortie</sub> = ${rac(fr('2mL', 'qE'))}</p>` })] },
-    { titre: 'Exprime v<sub>sortie</sub>', enonce: `<p class="er-consigne">v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>) = ${fr('qE', 'm')} t<sub>sortie</sub>. Dans l'éditeur :</p>
-        <ol class="cu-methode"><li>remplace t<sub>sortie</sub> par son expression (glisse l'outil « t<sub>sortie</sub> = … » sur t<sub>sortie</sub>) ;</li>
+      { solution: `<p>t<sub>sortie</sub> = ${rac(fr('2mL', 'qE'))}</p>` })] },
+    { titre: 'Exprime v<sub>sortie</sub>', enonce: `<p class="er-consigne">v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>) = ${fr('qE', 'm')} t<sub>sortie</sub>. Dans l'éditeur :</p>
+        <ol class="cu-methode"><li>remplace t<sub>sortie</sub> par son expression (glisse l'outil « t<sub>sortie</sub> = … » sur t<sub>sortie</sub>) ;</li>
           <li>fais entrer q, E et m sous la racine : glisse-les sur la racine, ils y entrent <b>au carré</b> ;</li>
           <li>simplifie : touche une grandeur du numérateur, puis la même au dénominateur (elles se barrent) ;</li>
-          <li>remplace E par U / L, puis simplifie encore ; vérifie chaque étape.</li></ol>`,
-      parties: [EQ.partie(EQ.exercice({ eq: 'v = [q E|m] t', g: GV, cible: 'v', valeurs: valeursV,
+          <li>remplace E par U / L, puis simplifie encore ; vérifie chaque étape.</li></ol>`,
+      parties: [EQ.partie(EQ.exercice({ eq: 'v = [q E|m] t', g: GV, cible: 'v', valeurs: valeursV,
         remplacements: [{ id: 't', par: 'sqrt([deux m L|q E])' }, { id: 'E', par: '[U|L]' }], racineOuverte: true, simplifier: true, reserveSeule: true,
-        forme: 'v = sqrt([deux q U|m])', objectif: 'Objectif\u00a0: v<sub>sortie</sub> en fonction de q, U et m, simplifiée',
+        forme: 'v = sqrt([deux q U|m])', objectif: 'Objectif\u00a0: v<sub>sortie</sub> en fonction de q, U et m, simplifiée',
         consigne: 'Remplace, fais entrer sous la racine et simplifie, puis vérifie l\'étape.',
-        messages: { CONTINUE: 'Étape correcte, continue : il doit rester v<sub>sortie</sub> = √(…), avec seulement q, U et m, simplifiée.' },
-        aides: ['Glisse l\'outil « t<sub>sortie</sub> = … » de la réserve sur t<sub>sortie</sub>.', 'Glisse q, E (au numérateur) et m (au dénominateur) sur la racine : ils y entrent au carré.', 'Sous la racine, touche q au numérateur, puis q au dénominateur : ils se barrent. Fais de même avec E et m, puis vérifie l\'étape : les termes barrés s\'effacent.', 'Glisse l\'outil « E = … » sur E, puis simplifie L.'] }),
-      { solution: `<p class="crs-calc">v<sub>sortie</sub> = ${fr('qE', 'm')} ${rac(fr('2mL', 'qE'))} = ${rac(fr('q<sup>2</sup>E<sup>2</sup> × 2mL', 'm<sup>2</sup> × qE'))} = ${rac(fr('2qEL', 'm'))} = ${rac(fr('2qUL', 'mL'))} = ${rac(fr('2qU', 'm'))}</p>` })] },
-    { titre: 'Étape par étape', enonce: `<p>Un électron (m<sub>e</sub> = 9,11 × 10<sup>−31</sup> kg) part sans vitesse initiale de l'armature − d'un condensateur de largeur L = ${fmt(L)} cm, soumis à U = ${fmt(U)} V. Calculs à 2 chiffres significatifs.</p>`,
-      parties: [{ type: 'sci', q: 'Valeur du champ, E = U / L :', label: 'E =', valeur: E, cs: 2, unite: VM + CALC,
-        diag: x => (Math.abs(x / (U / L) - 1) < .05 ? 'Convertis L en mètres.' : 'E = U / L, avec L en mètres.'), solution: `<p>E = ${fmt(U)} / ${fmt(L / 100)} = ${sci(E, 2)} ${VM}</p>` },
-      { type: 'sci', q: 'Valeur de l\'accélération, a = eE / m<sub>e</sub> (seconde loi de Newton, poids négligé) :', label: 'a =', valeur: a, cs: 2, unite: MS2 + CALC,
-        diag: x => (Math.abs(x / (E_CH * E) - 1) < .05 ? 'Tu as calculé la force : divise par la masse.' : 'a = e E / m<sub>e</sub>.'), solution: `<p>a = 1,60 × 10<sup>−19</sup> × ${sci(E, 2)} / 9,11 × 10<sup>−31</sup> = ${sci(a, 2)} ${MS2}</p>` },
-      { type: 'sci', q: 'Date de sortie : x(t<sub>sortie</sub>) = L, avec x(t) = ½ a t² :', label: 't<sub>sortie</sub> =', valeur: ts, cs: 2, unite: 's' + CALC,
-        diag: x => (Math.abs(x / (ts * ts) - 1) < .05 ? 'Tu as calculé t² : prends la racine carrée.' : Math.abs(x / (ts / Math.SQRT2) - 1) < .05 ? '½ a t² = L donne t² = 2L / a.' : aide6('la sortie', 'x(t<sub>sortie</sub>) = L, soit ½ a t<sub>sortie</sub><sup>2</sup> = L')),
-        solution: `<p>½ a t<sub>sortie</sub><sup>2</sup> = L ⟺ t<sub>sortie</sub> = ${rac(fr('2L', 'a'))} = ${sci(ts, 2)} s</p>` },
-      { type: 'sci', q: 'Vitesse de sortie, v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>) = a t<sub>sortie</sub> :', label: 'v =', valeur: v, cs: 2, rel: .03, unite: MS + CALC,
-        diag: () => 'v<sub>x</sub>(t) = a t : remplace t par t<sub>sortie</sub>.', solution: `<p>v<sub>sortie</sub> = ${sci(a, 2)} × ${sci(ts, 2)} = ${sci(v, 2)} ${MS}</p>` }] },
-    { titre: 'Et la largeur ?', parties: [{ type: 'choix', q: 'On double la distance L entre les armatures, à tension U égale. La vitesse de sortie :', colonne: false, melanger: false,
+        messages: { CONTINUE: 'Étape correcte, continue : il doit rester v<sub>sortie</sub> = √(…), avec seulement q, U et m, simplifiée.' },
+        aides: ['Glisse l\'outil « t<sub>sortie</sub> = … » de la réserve sur t<sub>sortie</sub>.', 'Glisse q, E (au numérateur) et m (au dénominateur) sur la racine : ils y entrent au carré.', 'Sous la racine, touche q au numérateur, puis q au dénominateur : ils se barrent. Fais de même avec E et m, puis vérifie l\'étape : les termes barrés s\'effacent.', 'Glisse l\'outil « E = … » sur E, puis simplifie L.'] }),
+      { solution: `${CU.demo(`v<sub>sortie</sub> = ${fr('qE', 'm')} ${rac(fr('2mL', 'qE'))} = ${rac(fr('q<sup>2</sup>E<sup>2</sup> × 2mL', 'm<sup>2</sup> × qE'))} = ${rac(fr('2qEL', 'm'))} = ${rac(fr('2qUL', 'mL'))} = ${rac(fr('2qU', 'm'))}`)}` })] },
+    { titre: 'Étape par étape', enonce: `<p>Un électron (m<sub>e</sub> = 9,11 × 10<sup>−31</sup> kg) part sans vitesse initiale de l'armature − d'un condensateur de largeur L = ${don(L)} cm, soumis à U = ${don(U)} V. Résultats à 2 chiffres significatifs ; garde les valeurs non arrondies dans ta calculatrice pour la suite.</p>`,
+      parties: [{ type: 'sci', q: 'Valeur du champ, E = U / L :', label: 'E =', valeur: E, cs: 2, unite: VM + CALC,
+        diag: x => (Math.abs(x / (U / L) - 1) < .05 ? 'Convertis L en mètres.' : 'E = U / L, avec L en mètres.'), solution: demo(`E = ${fr('U', 'L')} = ${fr(don(U), sci(L / 100, 2))} = ${c1(`${sci(E, 3)} ${VM}`)}`) },
+      { type: 'sci', q: 'Valeur de l\'accélération, a = eE / m<sub>e</sub> (seconde loi de Newton, poids négligé) :', label: 'a =', valeur: a, cs: 2, rel: relArr(a, ar), unite: MS2 + CALC,
+        diag: x => (Math.abs(x / (E_CH * E) - 1) < .05 ? 'Tu as calculé la force : divise par la masse.' : 'a = e E / m<sub>e</sub>.'), solution: demo(`a = ${fr('eE', 'm<sub>e</sub>')} = ${fr(`1,60 × 10<sup>−19</sup> × ${sci(E, 3)}`, '9,11 × 10<sup>−31</sup>')} = ${sci(a, 3)} ${MS2} ≈ ${c1(`${sci(a, 2)} ${MS2}`)}`) },
+      { type: 'sci', q: 'Date de sortie : x(t<sub>sortie</sub>) = L, avec x(t) = ½ a t² :', label: 't<sub>sortie</sub> =', valeur: ts, cs: 2, rel: relArr(ts, tr), unite: 's' + CALC,
+        diag: x => (Math.abs(x / (ts * ts) - 1) < .05 ? 'Tu as calculé t² : prends la racine carrée.' : Math.abs(x / (ts / Math.SQRT2) - 1) < .05 ? '½ a t² = L donne t² = 2L / a.' : aide6('la sortie', 'x(t<sub>sortie</sub>) = L, soit ½ a t<sub>sortie</sub><sup>2</sup> = L')),
+        solution: demo([`½ a t<sub>sortie</sub><sup>2</sup> = L ⟺ t<sub>sortie</sub> = ${rac(fr('2L', 'a'))}`, `t<sub>sortie</sub> = ${rac(fr(`2 × ${sci(L / 100, 2)}`, sci(a, 3)))} = ${sci(ts, 3)} s ≈ ${c1(`${sci(ts, 2)} s`)}`]) },
+      { type: 'sci', q: 'Vitesse de sortie, v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>) = a t<sub>sortie</sub> :', label: 'v =', valeur: v, cs: 2, rel: relArr(v, ar * tr), unite: MS + CALC,
+        diag: () => 'v<sub>x</sub>(t) = a t : remplace t par t<sub>sortie</sub>.', solution: demo(`v<sub>sortie</sub> = a t<sub>sortie</sub> = ${sci(a, 3)} × ${sci(ts, 3)} = ${c1(`${sci(v, 2)} ${MS}`)}`) }] },
+    { titre: 'Et la largeur ?', parties: [{ type: 'choix', q: 'On double la distance L entre les armatures, à tension U égale. La vitesse de sortie :', colonne: false,
       options: [o('ok', 'ne change pas'), o('d', 'double'), o('m', 'est divisée par 2')], bonne: 'ok',
-      indices: { d: 'E = U / L est divisé par 2, mais la particule est accélérée sur une distance deux fois plus grande.', m: 'Refais la dernière étape : en remplaçant E par U / L, L se simplifie.' },
-      solution: `<p>v<sub>sortie</sub> = ${rac(fr('2qEL', 'm'))} et EL = U : L se simplifie.</p>` }] },
+      indices: { d: 'E = U / L est divisé par 2, mais la particule est accélérée sur une distance deux fois plus grande.', m: 'Refais la dernière étape : en remplaçant E par U / L, L se simplifie.' },
+      solution: `<p>v<sub>sortie</sub> = ${rac(fr('2qEL', 'm'))} et EL = U : L se simplifie.</p>` }] },
   ]);
   return carte;
 }
@@ -130,15 +131,15 @@ function etape1(c) {
 function etape2(c) {
   const carte = c.carte('2. Quelle tension, dans quel sens ?');
   c.ajouter(carte, `<div class="cours-bloc">
-      <p>Pour atteindre une vitesse v donnée, on reprend l'expression obtenue par la méthode, v<sup>2</sup> = 2qU / m, et on isole U : U = m v<sup>2</sup> / (2q).</p>
+      <p>Pour atteindre une vitesse v donnée, on reprend l'expression obtenue par la méthode et on isole U :</p>${CU.demo([`v<sup>2</sup> = ${fr('2qU', 'm')} ⟺ U = ${fr('m v<sup>2</sup>', '2q')}`])}
       <div class="cle"><p>La particule doit partir de l'armature qui la <b>repousse</b> : armature <b>+</b> pour une charge positive (proton, ion positif), armature <b>−</b> pour un électron. Pour accélérer un électron, on <b>inverse la polarité</b> par rapport au proton.</p></div>
     </div>
-    ${exemple(`<p class="crs-calc">Proton à v = 1,0 × 10<sup>6</sup> ${MS} : U = ${fr('1,67 × 10<sup>−27</sup> × (1,0 × 10<sup>6</sup>)<sup>2</sup>', '2 × 1,60 × 10<sup>−19</sup>')} = <span class="c">5,2 × 10<sup>3</sup> V</span></p>`)}`);
+    ${exemple(`<p>Proton à v = 1,0 × 10<sup>6</sup> ${MS} :</p>${CU.demo([`U = ${fr('1,67 × 10<sup>−27</sup> × (1,0 × 10<sup>6</sup>)<sup>2</sup>', '2 × 1,60 × 10<sup>−19</sup>')} = <span class="c">5,2 × 10<sup>3</sup> V</span>`])}`)}`);
   const v = hasard([2.0e6, 3.0e6, 5.0e5]), U = M_P * v * v / (2 * E_CH);
   c.aToi(carte, [
-    { titre: 'La tension', parties: [{ type: 'sci', q: `Quelle tension faut-il pour accélérer un proton, sans vitesse initiale, jusqu'à ${sci(v, 1)} ${MS} ? (2 chiffres significatifs)`, label: 'U =', valeur: U, cs: 2, unite: 'V' + CALC,
-      diag: x => (Math.abs(x / (2 * U) - 1) < .05 ? 'U = m v² / (2q) : divise aussi par 2.' : 'U = m<sub>p</sub> v<sup>2</sup> / (2e).'), solution: `<p>U = 1,67 × 10<sup>−27</sup> × (${sci(v, 1)})<sup>2</sup> / (2 × 1,60 × 10<sup>−19</sup>) = ${sci(U, 2)} V</p>` }] },
-    { titre: 'Polarité', parties: [{ type: 'choix', q: 'Un électron est lâché sans vitesse près d\'une armature. Pour qu\'il soit accéléré vers l\'autre, cette armature de départ doit être :', colonne: false, melanger: false,
+    { titre: 'La tension', parties: [{ type: 'sci', q: `Quelle tension faut-il pour accélérer un proton, sans vitesse initiale, jusqu'à ${sci(v, 2)} ${MS} ? (2 chiffres significatifs)`, label: 'U =', valeur: U, cs: 2, unite: 'V' + CALC,
+      diag: x => (Math.abs(x / (2 * U) - 1) < .05 ? 'U = m v² / (2q) : divise aussi par 2.' : 'U = m<sub>p</sub> v<sup>2</sup> / (2e).'), solution: `${CU.demo([`U = ${fr('m<sub>p</sub> v<sup>2</sup>', '2e')} = ${fr(`1,67 × 10<sup>−27</sup> × (${sci(v, 2)})<sup>2</sup>`, '2 × 1,60 × 10<sup>−19</sup>')} = ${sci(U, 2)} V`])}` }] },
+    { titre: 'Polarité', parties: [{ type: 'choix', q: 'Un électron est lâché sans vitesse près d\'une armature. Pour qu\'il soit accéléré vers l\'autre, cette armature de départ doit être :', colonne: false,
       options: [o('m', 'négative'), o('p', 'positive')], bonne: 'm', indice: 'L\'électron est attiré par l\'armature + : elle doit être en face.', solution: '<p>Départ près de l\'armature −, qui le repousse vers l\'armature +.</p>' }] },
   ]);
   return carte;
@@ -147,9 +148,10 @@ function etape2(c) {
 function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p><b>Pour exprimer v<sub>sortie</sub></b> (la méthode, pas la formule) :</p>
-      <ol class="cu-methode"><li>seconde loi de Newton, poids négligé : a<sub>x</sub> = qE / m ;</li><li>on intègre deux fois avec les conditions initiales nulles ;</li>
-        <li>la sortie se traduit par <b>x(t<sub>sortie</sub>) = L</b> ;</li><li><b>v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>)</b>, puis E = U / L.</li></ol></div>
+      <ol class="cu-methode"><li>seconde loi de Newton, poids négligé : a<sub>x</sub> = qE / m ;</li><li>on intègre deux fois avec les conditions initiales nulles ;</li>
+        <li>la sortie se traduit par <b>x(t<sub>sortie</sub>) = L</b> ;</li><li><b>v<sub>sortie</sub> = v<sub>x</sub>(t<sub>sortie</sub>)</b>, puis E = U / L.</li></ol></div>
     <div class="cle"><p>La vitesse de sortie dépend de U, q et m, pas de L. La particule part de l'armature qui la repousse.</p></div>
+    ${CU.lienEnergie('La même vitesse de sortie se trouve en deux lignes avec le théorème de l\'énergie cinétique : le travail de la force électrique vaut |q| U.')}
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_5b_cours.html">Cours : accélérateur linéaire et applications →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_5.html#acceleration">Fiche récapitulative</a></div>`);
   return carte;

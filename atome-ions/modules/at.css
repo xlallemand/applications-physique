@@ -127,6 +127,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .at-defis-c { display: flex; flex-direction: column; gap: 8px; }
 .at-defi-go { min-height: 34px; padding: 2px 12px; flex-shrink: 0; font-size: .82rem; }
 .at-defis-bilan:empty { display: none; }
+.at-refaire { margin-top: 6px; }
 .at-bilan { margin-top: 8px; padding: 8px 14px; border-radius: 14px; font-size: .9rem; line-height: 1.45; }
 .at-defis-puces { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .at-puce {
@@ -141,6 +142,9 @@ sub, sup { font-size: .7em; line-height: 0; }
 .at-defi-c-t .atm-nota { font-size: 1.1em; }
 
 /* module 3 : ion, charges, gaz nobles */
+/* stabilité en un mot, sur téléphone (l'encadré complet est dans l'onglet « Charges ») */
+.at-ion-stab { display: none; }
+@media (max-width: 899px) { .at-ion-stab { display: inline; } }
 .at-ion-tete { font-size: .95rem; line-height: 1.4; color: var(--ink-2); }
 .at-ion-tete b { color: var(--accent-ink); font-weight: 800; }
 .at-ion-tete .at-ion-nom { color: var(--ink); font-weight: 700; }
@@ -155,6 +159,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .at-stab { padding: 6px 10px; border-radius: 12px; font-size: .9rem; line-height: 1.35; background: var(--paper); }
 .at-stab.at-stab-ok { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); }
 .at-stab b { color: var(--accent-ink); }
+.at-aussi { margin-top: 5px !important; font-size: .8rem; color: var(--ink-2); }
 .at-chemins { font-size: .84rem; line-height: 1.4; color: var(--ink-2); }
 .at-chemins b { color: var(--ink); }
 
@@ -173,13 +178,15 @@ sub, sup { font-size: .7em; line-height: 0; }
 
 /* téléphone et tablette : dessins en haut, réglages dessous, un onglet à la fois */
 @media (max-width: 899px) {
-  .at-sim { height: calc(100vh - 54px - 36px); height: calc(100dvh - 54px - 36px); min-height: 520px; gap: 8px; }   /* 54 px : bandeau du sommaire */
+  /* tout l'écran s'il est assez haut (54 px : bandeau du sommaire) ; sinon la page défile et le dessin garde au moins 185 px */
+  .at-sim { height: auto; min-height: calc(100vh - 54px - 36px); min-height: calc(100dvh - 54px - 36px); gap: 8px; }
   .at-sim-tete { display: none; }          /* le bandeau du sommaire dit déjà où l'on est */
-  .at-sim-corps { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 262px; gap: 8px; }
+  .at-sim-corps { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(min-content, 1fr) minmax(262px, max-content); flex: 1 0 auto; gap: 8px; }
   .at-sim-onglets .pe-bouton { flex: 0 0 auto; min-height: 40px; padding: 0 10px; }
   .at-sim-scene { padding: 6px 8px; gap: 4px; }
-  .at-sim-dessins { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 4px; min-height: 260px; }
+  .at-sim-dessins { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(185px, 1fr) auto; flex: 1 0 auto; gap: 4px; min-height: 0; }
   .at-sim-droite { overflow: visible; gap: 4px; }
+  .at-sim-couches { left: 86px; }          /* place de l'écriture du noyau : jamais sous les cercles */
   .at-sim-nota { gap: 1px; }
   .at-nota-x { font-size: 2.2rem; }
   .at-nota-nom { font-size: .88rem; }
@@ -200,7 +207,9 @@ sub, sup { font-size: .7em; line-height: 0; }
   .at-sim-bloc + .at-sim-bloc { border-top: none; margin-top: 0; padding-top: 0; }
   .at-sim-bloc-t { display: none; }
   .at-aide-t { display: none; }
+  .at-aide-t.at-aide-tel { display: block; }
   .at-ligne-res { flex-wrap: nowrap; }
+  .at-ligne-res.at-ligne-ion { flex-wrap: wrap; }
   .at-ligne-res .at-reserve-gros { flex: 1 1 auto; }
   .at-ligne-res .at-b { flex: 0 0 auto; padding-left: 14px; padding-right: 14px; }
   .at-reserve-gros .atm-reserve { min-height: 52px; padding: 4px 10px 4px 8px; }
@@ -279,12 +288,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
 .ph-exposant { margin-top: -16px; }
 .ph-exposant .ph-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
-.ph-exposant .ph-pm { width: 30px; height: 34px; font-size: .95rem; }
+.ph-exposant .ph-pm { width: 32px; height: 38px; font-size: .95rem; }
 @media (max-width: 420px) {
   .ph-champ-box.petit .ph-champ, .ph-sci .ph-champ-box.petit .ph-champ { width: 64px; }
   .ph-exposant .ph-champ { width: 48px; }
-  .ph-champ-box.petit .ph-pm { width: 28px; }
-  .ph-exposant .ph-pm { width: 26px; }
   .ph-x10 { font-size: 1.05rem; }
 }
 .at-saisie-l { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 800; }
@@ -308,7 +315,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 
 /* plein écran sans l'API du navigateur (iPhone) : le bandeau du sommaire est caché, la simulation prend sa place */
 @media (max-width: 899px) {
-  html.pe-actif .at-sim { height: calc(100vh - 36px); height: calc(100dvh - 36px); }
+  html.pe-actif .at-sim { min-height: calc(100vh - 36px); min-height: calc(100dvh - 36px); }
 }
 .at-nota-saisie .ph-champ.at-ko { box-shadow: inset 0 0 0 2px var(--danger); background: var(--danger-bg); }
 .ph-choix button small { font-size: .78em; font-weight: 600; color: var(--ink-2); }
@@ -323,3 +330,13 @@ sub, sup { font-size: .7em; line-height: 0; }
   html.projection .atm-case-nb { font-size: 22px; }
   html.projection .atm-k-couche { font-size: 20px; }
 }
+
+/* fiches récapitulatives */
+.som-fiche .er-card p + p { margin-top: 4px; }
+.som-fiche .cle + .cle { margin-top: 10px; }
+.at-fiche-nota { font-size: 2.2rem; text-align: center; }
+.at-fiche-ordre { text-align: center; font-weight: 800; font-size: 1.15rem; color: var(--accent-ink); }
+.at-fiche-tab { border-collapse: collapse; margin: 4px 0 8px; }
+.at-fiche-tab td { padding: 6px 14px 6px 0; }
+.at-fiche-tab td:nth-child(odd) { font-weight: 800; color: var(--accent-ink); font-size: 1.1em; }
+.som-tab.at-fiche-ent td { white-space: normal; }   /* téléphone : les trois colonnes tiennent à l'écran */

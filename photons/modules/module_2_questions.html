@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions — Photons et effet photoélectrique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="pho.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/bulle.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="pho.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/bulle.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+<script>
+/* ============================================================
+   Série du module 2 : 10 questions (valeurs tirées au hasard).
+   1. absorption ou émission (diagramme)       2. énergie du photon ΔE (eV)
+   3. longueur d'onde émise ou absorbée (nm)    4. niveau atteint après absorption
+   5. spectroscopie UV-visible ou IR            6. puissance lumineuse reçue φ × S
+   7. puissance électrique U × I                8. rendement d'une cellule
+   9. énergie électrique produite (η × E_lum)   10. choix d'un capteur
+   ============================================================ */
+const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, H, C, EV, MS, nomDomaine } = PHO;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .015, calc: true, signe: false }, opts);
+const WM2 = 'W·m<sup>−2</sup>';
+const HT = '6,63 × 10<sup>−34</sup>', CT = '3,00 × 10<sup>8</sup>', EVT = '1,60 × 10<sup>−19</sup>';
+
+/* niveaux d'énergie (eV) : hydrogène, sodium, mercure */
+const ATOMES = [
+  { nom: 'l\'atome d\'hydrogène', n: [{ e: -13.6 }, { e: -3.40, t: '−3,40' }, { e: -1.51 }, { e: -0.85 }] },
+  { nom: 'l\'atome de sodium', n: [{ e: -5.14 }, { e: -3.03 }, { e: -1.94 }, { e: -1.52 }] },
+  { nom: 'l\'atome de mercure', n: [{ e: -10.44 }, { e: -5.54 }, { e: -4.99 }, { e: -3.73 }] },
+];
+ATOMES.forEach(a => a.n.forEach((x, k) => { x.nom = `E<sub>${k + 1}</sub>`; }));
+const et = n => n.t || fmt(n.e);
+// transition au hasard entre deux niveaux distincts (λ entre 100 nm et 2 000 nm) ;
+// espacee (espacée) : niveaux assez écartés sur le diagramme pour y dessiner la flèche et le photon
+function transition(espacee) {
+  for (;;) {
+    const at = hasard(ATOMES), i = Math.floor(Math.random() * 4), j = Math.floor(Math.random() * 4);
+    if (i === j) continue;
+    const a = at.n[i], b = at.n[j], d = Math.abs(b.e - a.e), l = H * C / (d * EV) * 1e9;
+    const ecartFig = d / (Math.max(0, at.n[3].e) - at.n[0].e);
+    if (espacee && ecartFig < .2) continue;
+    if (l > 100 && l < 2000) return { at, i, j, a, b, d, l, em: b.e < a.e };
+  }
+}
+const figAt = (t, fleche) => PHO.figNiveaux(Object.assign({ niveaux: t.at.n, titre: `Niveaux d'énergie de ${t.at.nom}` }, fleche ? { de: t.i, vers: t.j, sorte: t.em ? 'emission' : 'absorption', lambda: t.l } : {}));
+
+/* ---------- 1. absorption ou émission ---------- */
+function sorte() {
+  const t = transition();
+  return { theme: 'Absorption ou émission ?', enonce: `<p>Diagramme des niveaux d'énergie de ${t.at.nom}. L'atome passe du niveau ${t.a.nom} au niveau ${t.b.nom}.</p>${figAt(t)}`,
+    parties: [fq.choix('Que se passe-t-il ?', [o('abs', 'l\'atome absorbe un photon'), o('em', 'l\'atome émet un photon')], t.em ? 'em' : 'abs', { melanger: false,
+      indice: 'Monter vers un niveau d\'énergie plus haut demande de l\'énergie ; descendre en libère.',
+      solution: `<p>${t.b.nom} = ${et(t.b)} eV ${t.em ? '<' : '>'} ${t.a.nom} = ${et(t.a)} eV : l'atome ${t.em ? 'descend, il émet' : 'monte, il absorbe'} un photon.</p>` })] };
+}
+
+/* ---------- 2 et 3. énergie et longueur d'onde du photon ---------- */
+function ecart() {
+  const t = transition(), haut = t.em ? t.a : t.b, bas = t.em ? t.b : t.a;
+  return { theme: 'Énergie du photon', enonce: `<p>${t.at.nom[0].toUpperCase() + t.at.nom.slice(1)} passe du niveau ${t.a.nom} = ${et(t.a)} eV au niveau ${t.b.nom} = ${et(t.b)} eV.</p>`,
+    parties: [nb(`Calcule l'énergie ΔE du photon ${t.em ? 'émis' : 'absorbé'}, en eV.`, 'ΔE =', t.d, 'eV', { calc: false, tol: .015, affiche: fmt(t.d),
+      diag: v => (proche(v, Math.abs(t.a.e + t.b.e), .02) ? 'Fais la différence des deux énergies, pas leur somme.' : 'ΔE = E<sub>haut</sub> − E<sub>bas</sub>, positive.'),
+      solution: demo([`ΔE = ${haut.nom} − ${bas.nom}`, `= ${et(haut)} − (${et(bas)})`, `= ${fmt(t.d)} eV`]) })] };
+}
+function onde() {
+  const t = transition(true);
+  return { theme: 'Longueur d\'onde', enonce: `${figAt(t, true)}<p>Lors de la transition représentée, ${t.at.nom} ${t.em ? 'émet' : 'absorbe'} un photon d'énergie ΔE = ${fmt(t.d)} eV (h = ${HT} J·s ; c = ${CT} ${MS} ; 1 eV = ${EVT} J).</p>`,
+    parties: [nb('Calcule la longueur d\'onde λ de ce photon, en nanomètres.', 'λ =', t.l, 'nm', { affiche: fmt(Math.round(t.l)),
+      diag: v => (proche(v, t.l * EV, .05) ? 'Convertis d\'abord ΔE en joules.' : proche(v, t.l * 1e-9, .05) ? 'Tu as la valeur en mètres : 1 m = 10<sup>9</sup> nm.' : `λ = ${fr('hc', 'ΔE')}, avec ΔE en joules.`),
+      solution: demo([`ΔE = ${fmt(t.d)} × ${EVT} ≈ ${sci(t.d * EV, 4)} J`, `λ = ${fr('hc', 'ΔE')}`, `= ${fr(`${HT} × ${CT}`, sci(t.d * EV, 4))}`, `≈ ${sci(t.l * 1e-9, 3)} m ≈ ${fmt(Math.round(t.l))} nm`, `> ${nomDomaine(t.l)}.`]) })] };
+}
+
+/* ---------- 4. niveau atteint ---------- */
+function niveau() {
+  const at = hasard(ATOMES), j = 1 + Math.floor(Math.random() * 3), a = at.n[0], b = at.n[j], d = b.e - a.e;
+  return { theme: 'Niveau atteint', enonce: `<p>${at.nom[0].toUpperCase() + at.nom.slice(1)}, dans son état fondamental E<sub>1</sub> = ${et(a)} eV, absorbe un photon d'énergie ${fmt(+d.toFixed(2))} eV.</p>${PHO.figNiveaux({ niveaux: at.n, titre: `Niveaux d'énergie de ${at.nom}` })}`,
+    parties: [nb('Calcule l\'énergie du niveau atteint, en eV.', 'E =', b.e, 'eV', { calc: false, signe: true, rel: 0, tol: .015, affiche: et(b),
+      diag: v => (proche(v, a.e - d, .02) ? 'En absorbant, l\'atome gagne de l\'énergie : son énergie augmente.' : proche(v, -b.e, .02) ? 'Les énergies des niveaux sont négatives.' : `E = E<sub>1</sub> + ΔE.`),
+      solution: demo([`E = E<sub>1</sub> + ΔE`, `= ${et(a)} + ${fmt(+d.toFixed(2))}`, `= ${et(b)} eV`, `> c'est le niveau ${b.nom}.`]) })] };
+}
+
+/* ---------- 5. spectroscopie ---------- */
+function spectro() {
+  const cas = hasard([
+    { t: 'On veut savoir si une molécule possède une liaison C=O.', b: 'ir', s: 'Les liaisons absorbent dans l\'infrarouge (vibrations) : spectroscopie IR.' },
+    { t: 'On veut doser une solution colorée de permanganate de potassium.', b: 'uv', s: 'Une espèce colorée absorbe dans le visible : spectroscopie UV-visible (loi de Beer-Lambert).' },
+    { t: 'On veut repérer la bande d\'une liaison O−H dans un alcool.', b: 'ir', s: 'Les liaisons absorbent dans l\'infrarouge (vibrations) : spectroscopie IR.' }]);
+  return { theme: 'Quelle spectroscopie ?', enonce: `<p>${cas.t}</p>`,
+    parties: [fq.choix('Quelle spectroscopie choisir ?', [o('uv', 'spectroscopie UV-visible'), o('ir', 'spectroscopie infrarouge')], cas.b, { melanger: false,
+      indice: 'UV-visible : changements de niveaux des électrons (couleur) ; IR : vibrations des liaisons.', solution: `<p>${cas.s}</p>` })] };
+}
+
+/* ---------- 6 à 9. cellule photovoltaïque ---------- */
+function puissanceRecue() {
+  const S = hasard([0.50, 1.2, 1.6, 2.0, 2.5]), phi = hasard([500, 650, 800, 1000]), P = S * phi;
+  return { theme: 'Puissance lumineuse reçue', enonce: `<p>Un panneau photovoltaïque de surface S = ${cs(S, 2)} m² reçoit un éclairement φ = ${fmt(phi)} ${WM2}.</p>`,
+    parties: [nb('Calcule la puissance lumineuse P<sub>lum</sub> reçue par le panneau.', 'P<sub>lum</sub> =', P, 'W', { rel: .01, affiche: fmt(P),
+      diag: v => (proche(v, phi / S, .02) ? 'φ est une puissance par m² : on multiplie par la surface.' : 'P<sub>lum</sub> = φ × S.'),
+      solution: demo(['P<sub>lum</sub> = φ × S', `= ${fmt(phi)} × ${cs(S, 2)}`, `= ${fmt(P)} W`]) })] };
+}
+function puissanceElec() {
+  const U = hasard([12, 18, 24, 30, 36]), I = hasard([2.5, 4.0, 5.5, 7.2, 8.4]), P = U * I;
+  return { theme: 'Puissance électrique', enonce: `<p>Un panneau photovoltaïque alimente un appareil sous une tension U = ${U} V ; il débite un courant I = ${cs(I, 2)} A.</p>`,
+    parties: [nb('Calcule la puissance électrique P<sub>élec</sub> fournie.', 'P<sub>élec</sub> =', P, 'W', { rel: .01, affiche: fmt(+P.toFixed(1)),
+      diag: () => 'P<sub>élec</sub> = U × I.', solution: demo(['P<sub>élec</sub> = U × I', `= ${U} × ${cs(I, 2)}`, `= ${fmt(+P.toFixed(1))} W`]) })] };
+}
+function rendement() {
+  const Pl = hasard([800, 1200, 1500, 2000]), eta = hasard([.12, .15, .17, .19, .21]), Pe = Math.round(Pl * eta);
+  return { theme: 'Rendement d\'une cellule', enonce: `<p>Un panneau reçoit une puissance lumineuse P<sub>lum</sub> = ${fmt(Pl)} W et fournit une puissance électrique P<sub>élec</sub> = ${fmt(Pe)} W.</p>`,
+    parties: [nb('Calcule son rendement η, en pourcentage.', 'η =', Pe / Pl * 100, '%', { rel: 0, tol: .6, affiche: fmt(Math.round(Pe / Pl * 100)),
+      diag: v => (proche(v, Pe / Pl, .03) ? 'Multiplie par 100 pour avoir η en %.' : proche(v, Pl / Pe * 100, .03) || proche(v, Pl / Pe, .03) ? `η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}, pas l'inverse.` : `η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}.`),
+      solution: demo([`η = ${fr('P<sub>élec</sub>', 'P<sub>lum</sub>')}`, `= ${fr(fmt(Pe), fmt(Pl))}`, `≈ ${fmt(+(Pe / Pl).toFixed(3))} ≈ ${fmt(Math.round(Pe / Pl * 100))} %`]) }),
+      fq.choix('Où passe le reste de l\'énergie lumineuse reçue ?', [o('t', 'surtout en énergie thermique (échauffement) et en lumière réfléchie'), o('s', 'elle est stockée dans le panneau'), o('e', 'elle est transformée en électrons')], 't', { colonne: true,
+        indice: 'Un panneau au soleil chauffe et réfléchit une partie de la lumière.', solution: '<p>L\'énergie non convertie est perdue : échauffement du panneau (transfert thermique) et lumière réfléchie ou non absorbée.</p>' })] };
+}
+function energieProduite() {
+  const S = hasard([8, 12, 15, 20, 25]), Em = hasard([1200, 1350, 1500, 1600]), eta = hasard([.15, .18, .20]), El = S * Em, Ee = eta * El;
+  return { theme: 'Énergie électrique produite', enonce: `<p>Des panneaux de surface totale S = ${S} m² et de rendement η = ${Math.round(eta * 100)} % reçoivent en un an ${fmt(Em)} kWh d'énergie lumineuse par mètre carré.</p>`,
+    parties: [nb('Calcule l\'énergie lumineuse E<sub>lum</sub> reçue en un an.', 'E<sub>lum</sub> =', El, 'kWh', { rel: .01, affiche: fmt(El),
+      diag: () => 'E<sub>lum</sub> = énergie reçue par m² × S.', solution: demo([`E<sub>lum</sub> = ${fmt(Em)} × ${S}`, `= ${fmt(El)} kWh`]) }),
+      nb('Calcule l\'énergie électrique E<sub>élec</sub> produite en un an.', 'E<sub>élec</sub> =', Ee, 'kWh', { rel: .01, affiche: fmt(Math.round(Ee)),
+        diag: v => (proche(v, El / eta, .02) ? `η = ${fr('E<sub>élec</sub>', 'E<sub>lum</sub>')}, donc E<sub>élec</sub> = η × E<sub>lum</sub>.` : 'E<sub>élec</sub> = η × E<sub>lum</sub>, avec η sous forme décimale.'),
+        solution: demo([`η = ${fr('E<sub>élec</sub>', 'E<sub>lum</sub>')}`, '⟺ E<sub>élec</sub> = η × E<sub>lum</sub>', `= ${fmt(eta)} × ${fmt(El)}`, `= ${fmt(Math.round(Ee))} kWh`]) })] };
+}
+
+/* ---------- 10. choix d'un capteur ---------- */
+function capteur() {
+  const cas = hasard([
+    { t: 'Un luxmètre doit délivrer un courant proportionnel à la puissance lumineuse reçue.', b: 'pd', s: 'La photodiode délivre un courant proportionnel à la puissance lumineuse reçue.' },
+    { t: 'Un circuit allume une veilleuse quand la résistance d\'un capteur augmente dans l\'obscurité.', b: 'pr', s: 'La résistance d\'une photorésistance augmente quand l\'éclairement diminue.' },
+    { t: 'Un abri de jardin isolé doit produire l\'énergie électrique de son éclairage.', b: 'pv', s: 'La cellule photovoltaïque convertit l\'énergie lumineuse en énergie électrique.' }]);
+  return { theme: 'Choisir un capteur', enonce: `<p>${cas.t}</p>`,
+    parties: [fq.choix('Quel composant choisir ?', [o('pr', 'une photorésistance'), o('pd', 'une photodiode'), o('pv', 'une cellule photovoltaïque')], cas.b, { melanger: false,
+      indice: 'Photorésistance : sa résistance dépend de l\'éclairement. Photodiode : courant proportionnel à la lumière reçue. Cellule photovoltaïque : produit de l\'énergie.', solution: `<p>${cas.s}</p>` })] };
+}
+
+PHO.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 2 · QUESTIONS', titre: 'Interaction photon-matière',
+  intro: '<p class="er-contexte">Transitions entre niveaux d\'énergie, spectroscopies, puissance lumineuse reçue, rendement d\'une cellule photovoltaïque, choix d\'un capteur. Les valeurs changent à chaque série.</p>',
+  questions: () => [sorte(), ecart(), onde(), niveau(), spectro(), puissanceRecue(), puissanceElec(), rendement(), energieProduite(), capteur()],
+  revoir: { href: 'module_2a_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_3.html', label: 'Module 3 : exercices →' },
+});
+PHO.menu('module_2_questions');
+</script>
+</body>
+</html>

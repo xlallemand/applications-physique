@@ -1,6 +1,6 @@
 /* ============================================================
    Banque de questions — application « Spectres et étoiles »
-   BANQUE.module1() : 20 questions ; BANQUE.module2() … module4() : 10 questions, tirées au hasard,
+   BANQUE.module1() … module4() : 10 questions tirées au hasard,
    de difficulté croissante (voir assets du moteur : exo.js).
    ============================================================ */
 (function () {
@@ -16,8 +16,15 @@
     return a;
   }
   const LETTRES = ['A', 'B', 'C', 'D', 'E', 'F'];
+  // nom d'un élément avec l'article ou « de » : « l'hydrogène », « de l'hydrogène », « d'hydrogène » ; « le fer », « du fer », « de fer »
   const nomMin = el => E[el].nom.toLowerCase();
-  const deg = T => `${milliers(T)} °C`;
+  const muet = nom => /^[haeiouéè]/i.test(nom);
+  const leNom = nom => (/^élément /i.test(nom) ? `l'élément ${nom.slice(8)}` : (muet(nom) ? 'l\'' : 'le ') + nom.toLowerCase());
+  const duNom = nom => (muet(nom) ? 'de l\'' : 'du ') + nom.toLowerCase();
+  const deEl = el => (muet(E[el].nom) ? 'd\'' : 'de ') + nomMin(el);
+  // nom d'une étoile après « de » : « du Soleil », « d'Antarès », « de Véga »
+  const deEtoile = nom => (nom.startsWith('le ') ? 'du ' + nom.slice(3) : (/^[AEIOUÉ]/.test(nom) ? 'd\'' : 'de ') + nom);
+  const deg = T => `${milliers(T)} °C`;
 
   /* ---------- Spectres ---------- */
   // raies d'absorption d'un élément : plus il est abondant (ab de 0,5 à 1), plus elles sont noires
@@ -152,7 +159,7 @@
     ['On observe la lumière blanche d\'une lampe après qu\'elle a traversé une vapeur de sodium froide.', 'absorption', 'La lumière blanche a traversé un gaz qui en absorbe une partie : c\'est un spectre d\'absorption.'],
     ['On observe la lumière émise par le filament d\'une lampe à incandescence.', 'emission', 'La lumière vient directement du filament chauffé : c\'est un spectre d\'émission (continu).'],
     ['On observe la lumière blanche après qu\'elle a traversé une solution bleue de sulfate de cuivre.', 'absorption', 'La lumière blanche a traversé une solution qui absorbe certaines couleurs : c\'est un spectre d\'absorption.'],
-    ['On observe la lumière des tubes au néon du plafond.', 'emission', 'La lumière vient directement du gaz excité dans les tubes : c\'est un spectre d\'émission.'],
+    ['On observe la lumière rouge d\'une enseigne au néon.', 'emission', 'La lumière vient directement du gaz excité dans le tube de l\'enseigne : c\'est un spectre d\'émission.'],
   ];
   const SITU_CR = [
     ['La lumière du filament d\'une lampe à incandescence.', 'continu', 'Un corps chauffé émet toutes les couleurs : spectre continu.'],
@@ -221,8 +228,8 @@
   function qSource(cible, el) {
     const sources = {
       emc: `la lumière d'un corps chauffé à ${deg(6000)}`,
-      emr: `la lumière d'une lampe spectrale à vapeur de ${nomMin(el)}`,
-      abr: `la lumière blanche après la traversée d'une vapeur froide de ${nomMin(el)}`,
+      emr: `la lumière d'une lampe spectrale à vapeur ${deEl(el)}`,
+      abr: `la lumière blanche après la traversée d'une vapeur froide ${deEl(el)}`,
       abb: 'la lumière blanche après la traversée d\'une solution colorée',
     };
     const ordre = melanger(Object.keys(TYPES));
@@ -245,37 +252,35 @@
       spectres: [{ nom: 'Émission', o: S.emr(el) }],
       options: opts.map((x, k) => ({ id: x, label: `Spectre ${LETTRES[k]}`, spectre: S.abr(x) })),
       bonne: el,
-      explication: `Le spectre ${LETTRES[opts.indexOf(el)]} a ses raies noires exactement aux mêmes longueurs d'onde que les raies colorées du spectre d'émission (c'est le ${nomMin(el)}) : un élément absorbe les radiations qu'il est capable d'émettre.`,
+      explication: `Le spectre ${LETTRES[opts.indexOf(el)]} a ses raies noires exactement aux mêmes longueurs d'onde que les raies colorées du spectre d'émission (c'est ${leNom(E[el].nom)}) : un élément absorbe les radiations qu'il est capable d'émettre.`,
       aides: [A.corrRappel, A.corrVisuel],
     };
   }
 
-  // 20 questions : 6 émission/absorption, 6 continu/raies, 4 types, 2 sources, 2 correspondances
+  // 10 questions : 2 émission / absorption, 2 continu / raies, 2 types, 2 sources, 2 correspondances
   function module1() {
-    const qs = [];
     const types = () => melanger(Object.keys(TYPES));
-    // 1 à 6 : émission ou absorption (chaque type de spectre une fois, et deux situations)
-    const ea = types(), sEA = melanger(SITU_EA);
-    ea.slice(0, 2).forEach(t => qs.push(qEA(t))); qs.push(qSituEA(sEA[0]));
-    ea.slice(2).forEach(t => qs.push(qEA(t))); qs.push(qSituEA(sEA[1]));
-    // 7 à 12 : continu ou de raies
-    const cr = types(), sCR = melanger(SITU_CR);
-    cr.slice(0, 2).forEach(t => qs.push(qCR(t))); qs.push(qSituCR(sCR[0]));
-    cr.slice(2).forEach(t => qs.push(qCR(t))); qs.push(qSituCR(sCR[1]));
-    // 13 à 16 : les quatre types
-    types().forEach(t => qs.push(q4Types(t)));
-    // 17 et 18 : une source → son spectre
     const els = melanger(['Na', 'Hg', 'H', 'He', 'Li']);
-    types().slice(0, 2).forEach((t, k) => qs.push(qSource(t, els[k])));
-    // 19 et 20 : spectre d'absorption correspondant
-    melanger(['H', 'He', 'Na', 'Hg', 'Li', 'Ba', 'Ca']).slice(0, 2).forEach(el => qs.push(qCorr(el)));
-    return qs;
+    return [
+      // 1 et 2 : émission ou absorption (un spectre, une situation)
+      qEA(types()[0]), qSituEA(choisir(SITU_EA)),
+      // 3 et 4 : continu ou de raies (un spectre, une situation)
+      qCR(types()[0]), qSituCR(choisir(SITU_CR)),
+      // 5 et 6 : les quatre types
+      ...types().slice(0, 2).map(q4Types),
+      // 7 et 8 : une source → son spectre
+      ...types().slice(0, 2).map((t, k) => qSource(t, els[k])),
+      // 9 et 10 : spectre d'absorption correspondant
+      ...melanger(ELS_RAIES).slice(0, 2).map(qCorr),
+    ];
   }
 
   /* ============================================================
      MODULE 2 : température d'un corps chauffé
      ============================================================ */
   const ECHELLE = [900, 1300, 1800, 2500, 3500, 5000, 7500, 12000];
+  // étoiles : les moins chaudes ont une température de surface d'environ 2 500 °C
+  const ECHELLE_ETOILES = [2500, 3000, 3700, 4700, 6000, 8500, 13000, 22000];
   const COULEURS = [
     { id: 'rouge', label: 'Étoile rouge', T: 2800 },
     { id: 'orange', label: 'Étoile orange', T: 3800 },
@@ -283,11 +288,11 @@
     { id: 'blanche', label: 'Étoile blanche', T: 7500 },
     { id: 'bleue', label: 'Étoile bleue', T: 22000 },
   ];
-  // indices croissants, espacés d'au moins « ecart » dans ECHELLE
-  function tirerEchelle(n, ecart) {
+  // indices croissants, espacés d'au moins « ecart » dans l'échelle
+  function tirerEchelle(n, ecart, echelle = ECHELLE) {
     for (;;) {
-      const ix = melanger(ECHELLE.map((_, i) => i)).slice(0, n).sort((a, b) => a - b);
-      if (ix.every((v, k) => !k || v - ix[k - 1] >= ecart)) return ix.map(i => ECHELLE[i]);
+      const ix = melanger(echelle.map((_, i) => i)).slice(0, n).sort((a, b) => a - b);
+      if (ix.every((v, k) => !k || v - ix[k - 1] >= ecart)) return ix.map(i => echelle[i]);
     }
   }
   function qOrdre(temps, theme, quoi) {
@@ -316,15 +321,15 @@
   function qComparateur(T, theme, o, nom) {
     return {
       type: 'comparateur', theme, T, o,
-      consigne: `${nom ? `Voici le spectre de ${nom}.` : 'Voici le spectre de la lumière d\'une étoile.'} Règle la température du corps chauffé pour obtenir le même fond coloré, puis valide.`,
-      explication: `La température de surface ${nom ? `de ${nom}` : 'de l\'étoile'} est d'environ ${deg(T)} (réponse acceptée à 15 % près).`,
+      consigne: `${nom ? `Voici le spectre ${deEtoile(nom)}.` : 'Voici le spectre de la lumière d\'une étoile.'} Règle la température du corps chauffé pour obtenir le même fond coloré, puis valide.`,
+      explication: `La température de surface ${nom ? `${deEtoile(nom)}` : 'de l\'étoile'} est d'environ ${deg(T)} (réponse acceptée à 15 % près).`,
       aides: [A.compRappel, A.compVisuel],
     };
   }
   function qProfil(T, theme, nom) {
     return {
       type: 'profil', theme, T,
-      consigne: `Voici le profil d'intensité de la lumière ${nom ? `de ${nom}` : 'd\'une étoile'}. Lis sa température de surface sur l'échelle, sans calcul.`,
+      consigne: `Voici le profil d'intensité de la lumière ${nom ? `${deEtoile(nom)}` : 'd\'une étoile'}. Lis sa température de surface sur l'échelle, sans calcul.`,
       explication: `Le sommet de la courbe correspond à une température de surface d'environ ${deg(T)} (réponse acceptée à 12 % près).`,
       aides: [A.profRappel, A.profVisuel],
     };
@@ -332,8 +337,8 @@
 
   function module2() {
     const qs = [];
-    // 1 : filament le plus chaud
-    const [f1, f2] = choisir([[900, 1800], [1300, 2500], [1300, 3500]]);
+    // 1 : filament le plus chaud (le tungstène fond à 3 422 °C)
+    const [f1, f2] = choisir([[900, 1800], [1300, 2500], [1300, 3000]]);
     qs.push(qPlusChaud(f1, f2, 'Le plus chaud',
       'On augmente l\'intensité du courant qui traverse le filament d\'une lampe : il chauffe de plus en plus. Quel spectre correspond au filament le plus chaud ?', 'Spectre'));
     // 2 : étoile la plus chaude
@@ -341,7 +346,7 @@
     qs.push(qPlusChaud(e1, e2, 'Le plus chaud', 'Voici les spectres (fond continu) de deux étoiles. Laquelle a la température de surface la plus élevée ?', 'Étoile'));
     // 3 et 4 : classer
     qs.push(qOrdre(tirerEchelle(3, 2), 'Classer selon la température', 'Spectre'));
-    qs.push(qOrdre(tirerEchelle(4, 2), 'Classer selon la température', 'Étoile'));
+    qs.push(qOrdre(tirerEchelle(4, 2, ECHELLE_ETOILES), 'Classer selon la température', 'Étoile'));
     // 5 : couleurs des étoiles
     const cs = melanger(COULEURS).slice(0, 4).sort((a, b) => a.T - b.T);
     const its = melanger(cs).map(c => ({ id: c.id, label: c.label, etoile: c.T }));
@@ -399,10 +404,13 @@
     throw new Error('composition impossible');
   }
   function qElements(c, theme, consigne, nom, outil) {
-    const noms = c.presents.map(id => c.refs.find(r => r.id === id).nom.toLowerCase());
+    const noms = c.presents.map(id => leNom(c.refs.find(r => r.id === id).nom));
+    const seul = noms.length === 1, autres = c.refs.length - c.presents.length;
+    const debut = `${nom ? capital(nom) : 'L\'étoile'} contient ${seul ? noms[0] : `${noms.slice(0, -1).join(', ')} et ${noms[noms.length - 1]}`}`;
+    const reste = !autres ? '' : autres === 1 ? ' L\'autre élément a au moins une raie absente du spectre de l\'étoile.' : ' Chacun des autres éléments a au moins une raie absente du spectre de l\'étoile.';
     return {
       type: 'elements', theme, consigne, o: c.o, refs: c.refs, presents: c.presents, outil: outil || 'B',
-      explication: `${nom ? `${capital(nom)} contient` : 'L\'étoile contient'} : ${noms.join(', ')}. Toutes leurs raies se retrouvent en raies noires dans le spectre${c.refs.length > c.presents.length ? ' ; chacun des autres éléments a au moins une raie absente du spectre de l\'étoile' : ''}.`,
+      explication: `${debut} : toutes ${seul ? 'ses' : 'leurs'} raies se retrouvent en raies noires dans le spectre.${reste}`,
       aides: [A.elRappel, A.elVisuel],
     };
   }
@@ -448,7 +456,7 @@
       spectres: [{ nom: 'Étoile', o: c.o }].concat(c.presents.map(id => ({ nom: E[id].nom, o: { fond: 'noir', emission: E[id].raies, hauteur: 30, axe: false } }))),
       options: c.presents.map(id => ({ id, label: E[id].nom })),
       bonne: plus,
-      explication: `Les raies du ${nomMin(plus)} sont les plus noires : c'est l'élément le plus abondant dans les couches superficielles de l'étoile.`,
+      explication: `Les raies ${duNom(E[plus].nom)} sont les plus noires : c'est l'élément le plus abondant dans les couches superficielles de l'étoile.`,
       aides: [A.abRappel],
     });
     // 10 : trois parmi six
@@ -488,7 +496,7 @@
     // étoile 1 : type de spectre
     qs.push({
       type: 'choix', theme: `${s1.Nom} · Type de spectre`,
-      consigne: `Voici le spectre de la lumière de ${s1.nom}. De quel type est ce spectre ?`,
+      consigne: `Voici le spectre de la lumière ${deEtoile(s1.nom)}. De quel type est ce spectre ?`,
       spectres: [{ nom: s1.Nom, o: s1.c.o }],
       options: Object.keys(TYPES).map(id => ({ id, label: TYPES[id].label })),
       bonne: 'abr',
@@ -496,11 +504,11 @@
       aides: [A.t4Rappel, A.etRappel],
     });
     qs.push(temperature(s1));
-    qs.push(qElements(s1.c, `${s1.Nom} · Composition`, `Quels éléments chimiques sont présents dans les couches superficielles de ${s1.nom} ?`, s1.nom));
+    qs.push(qElements(s1.c, `${s1.Nom} · Composition`, `Quels éléments chimiques sont présents dans les couches superficielles ${deEtoile(s1.nom)} ?`, s1.nom));
     // étoile 2 : origine du fond continu
     qs.push({
       type: 'choix', theme: `${s2.Nom} · Le fond continu`,
-      consigne: `Voici le spectre de ${s2.nom}. D'où provient le fond coloré continu de ce spectre ?`,
+      consigne: `Voici le spectre ${deEtoile(s2.nom)}. D'où provient le fond coloré continu de ce spectre ?`,
       spectres: [{ nom: s2.Nom, o: s2.c.o }],
       options: melanger([
         { id: 'int', label: 'Des régions internes de l\'étoile, très chaudes' },
@@ -512,11 +520,11 @@
       aides: [A.etRappel],
     });
     qs.push(temperature(s2));
-    qs.push(qElements(s2.c, `${s2.Nom} · Composition`, `Quels éléments chimiques sont présents dans les couches superficielles de ${s2.nom} ?`, s2.nom));
+    qs.push(qElements(s2.c, `${s2.Nom} · Composition`, `Quels éléments chimiques sont présents dans les couches superficielles ${deEtoile(s2.nom)} ?`, s2.nom));
     // étoile 3 : origine des raies noires
     qs.push({
       type: 'choix', theme: `${s3.Nom} · Les raies noires`,
-      consigne: `Voici le spectre de ${s3.nom}. Pourquoi observe-t-on des raies noires ?`,
+      consigne: `Voici le spectre ${deEtoile(s3.nom)}. Pourquoi observe-t-on des raies noires ?`,
       spectres: [{ nom: s3.Nom, o: s3.c.o }],
       options: melanger([
         { id: 'abs', label: 'Les éléments des couches superficielles absorbent certaines radiations' },
@@ -528,7 +536,7 @@
       aides: [A.etRappel],
     });
     qs.push(temperature(s3));
-    qs.push(qElements(s3.c, `${s3.Nom} · Composition`, `Quels éléments chimiques sont présents dans les couches superficielles de ${s3.nom} ?`, s3.nom));
+    qs.push(qElements(s3.c, `${s3.Nom} · Composition`, `Quels éléments chimiques sont présents dans les couches superficielles ${deEtoile(s3.nom)} ?`, s3.nom));
     // classement des trois étoiles
     const tri = stars.slice().sort((a, b) => a.T - b.T);
     qs.push({
@@ -543,5 +551,7 @@
     return qs;
   }
 
-  window.BANQUE = { module1, module2, module3, module4, A, S, composition };
+  // fabriques de questions, reprises dans les « À toi » des cours (lecon.js)
+  const Q = { qEA, qCR, qSituEA, qSituCR, q4Types, qSource, qCorr, qOrdre, qPlusChaud, qComparateur, qProfil, qElements };
+  window.BANQUE = { module1, module2, module3, module4, A, S, Q, COULEURS, SITU_EA, SITU_CR, composition };
 })();

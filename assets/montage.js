@@ -20,8 +20,10 @@
      dipoles: [{ id, type, x, y, rot, valeur, nom, mesure, inverse, com }],
        type : generateur | resistance (valeur en Ω, ou texte écrit tel quel : 'R') | lampe | interrupteur | del | moteur | amperemetre | voltmetre
               | condensateur | source (source idéale de tension, cercle traversé) | inverseur (interrupteur trois voies :
-                borne commune 'b' en (16, 0), plots 1 en (−12, −10) et 2 en (−12, 10) avant rotation ; état { position: 1 | 2 })
-                (condensateur, source et inverseur : schéma seulement, ajoutés par « Circuit RC »)
+                borne commune 'b' en (16, 0), plot 1 'a' en (−12, −10) et plot 2 'c' en (−12, 10) avant rotation ; état { position: 1 | 2 })
+                condensateur : valeur (texte : '100 µF') et capacite (F) ; source : schéma seulement.
+                Circuit avec condensateur : l'écran de l'oscilloscope montre les tensions au cours du temps
+                (balayage : durée d'une division, 1 s par défaut), charge et décharge vérifiées avec l'inverseur
               | voie (voie de l'oscilloscope : voie 1 ou 2, dir 'haut'|'bas'|'gauche'|'droite' ; x, y : point
                 où arrive la flèche CH1 ou CH2 ; borne 'a' : ce point ; borne 'b' : la masse, en masse: [x, y])
        bornes du symbole : 'a' (côté gauche avant rotation) et 'b' ;
@@ -51,7 +53,7 @@
                proche (nœud ou croisement : seulement dans son cercle)
    MONTAGE.graphe(circuit)                       sommets (points électriques), arêtes (dipôles), jonctions
    MONTAGE.verifierBoucle(circuit, choisis)      { ok, dips, sommets } ou { ok: false, diag, cerne }
-   MONTAGE.calculer(scene)                       tensions des bornes, intensités, et état du matériel
+   MONTAGE.calculer(scene, dt)                   tensions des bornes, intensités, et état du matériel
    MONTAGE.lireValeur(texte)                     « 16,3 mA » → { v (unités SI), famille: 'A' | 'V' } ou null
    MONTAGE.monter(zone, circuit, options) → poste de montage complet (schéma, table, consigne, déroulé) :
      options = {
@@ -83,6 +85,8 @@
 
   const NS = 'http://www.w3.org/2000/svg';
   const fr = (v, d) => (d == null ? String(v) : Number(v).toFixed(d)).replace('.', ',').replace('-', '−');
+  // résistance pour l'affichage : 390 Ω, 10 kΩ
+  const ohms = v => (typeof v === 'string' ? v : v >= 1000 ? fr(v / 1000) + ' kΩ' : v + ' Ω');
   const indice = n => String(n || '').replace(/_(\w+)/, '<sub>$1</sub>');
   const R_LAMPE = 75, R_MOTEUR = 20, SEUIL_DEL = 2, P_LAMPE = .48;   // lampe 6 V – 80 mA
 
@@ -131,6 +135,16 @@
     voieMasse: 'La borne noire est la masse de l\'oscilloscope : elle se branche au point marqué du symbole de masse sur le schéma.',
     masseCourt: 'Les deux bornes noires sont reliées entre elles dans l\'oscilloscope : branchées à deux points différents du circuit, elles feraient un court-circuit.',
     voieInutile: k => `Le schéma n'utilise pas la voie CH${k} de l'oscilloscope.`,
+    // inverseur (interrupteur à deux positions) et condensateur
+    invBorne: t => (t === 'a' ? 'D\'après le schéma, ce fil arrive sur le plot <b>1</b> de l\'inverseur.'
+      : 'D\'après le schéma, ce fil arrive sur la borne commune de l\'inverseur, celle qui est seule de son côté.'),
+    plot2: 'Le plot <b>2</b> de l\'inverseur n\'est pas dans la boucle du générateur : on le relie une fois la boucle fermée.',
+    cPlot2: 'Relie le plot <b>2</b> de l\'inverseur au point du circuit où il arrive sur le schéma : c\'est par là que le condensateur se déchargera.',
+    cCharger: 'Bascule l\'inverseur en position <b>1</b> (touche son levier) et regarde l\'écran de l\'oscilloscope : le condensateur se charge.',
+    cCharge: 'Le condensateur se charge à travers la résistance : attends que la tension ne varie plus à l\'écran.',
+    cDecharger: 'Le condensateur est chargé : la tension à ses bornes est égale à celle du générateur. Bascule l\'inverseur en position <b>2</b>.',
+    cDecharge: 'Le condensateur se décharge dans la résistance : la tension à ses bornes diminue jusqu\'à zéro.',
+    finRC: 'Le montage est conforme au schéma et il fonctionne : en position 1, le condensateur se charge ; en position 2, il se décharge. Tu peux encore basculer l\'inverseur.',
     // vérification, générateur allumé
     delEnvers: 'La DEL ne s\'éclaire pas : elle est branchée à l\'envers. Elle ne laisse passer le courant que dans un sens : sa borne + doit être du côté de la borne + du générateur. Retire ses deux fils et rebranche-la dans l\'autre sens.',
     ampEnvers: x => `${cap(x)} est branché à l'envers : le courant doit entrer par la borne 10A et sortir par la borne COM, reliée du côté de la borne − du générateur. Il indiquerait une valeur négative. Retire ses deux fils et inverse-les.`,
@@ -194,8 +208,8 @@
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const de = n => n.replace(/^le /, 'du ').replace(/^la /, 'de la ').replace(/^l'/, 'de l\'');
   const a = n => n.replace(/^le /, 'au ').replace(/^la /, 'à la ').replace(/^l'/, 'à l\'');
-  const NOMS = { generateur: 'le générateur', resistance: d => `la résistance de ${d.valeur} Ω`, lampe: 'la lampe', interrupteur: 'l\'interrupteur',
-                 del: 'la DEL', moteur: 'le moteur', amperemetre: d => d.mesure ? `l'ampèremètre de ${indice(d.mesure)}` : 'l\'ampèremètre',
+  const NOMS = { generateur: 'le générateur', resistance: d => `la résistance de ${ohms(d.valeur)}`, lampe: 'la lampe', interrupteur: 'l\'interrupteur',
+                 del: 'la DEL', moteur: 'le moteur', condensateur: 'le condensateur', inverseur: 'l\'inverseur', amperemetre: d => d.mesure ? `l'ampèremètre de ${indice(d.mesure)}` : 'l\'ampèremètre',
                  voltmetre: d => d.mesure ? `le voltmètre de ${indice(d.mesure)}` : 'le voltmètre',
                  voie: d => `la voie CH${d.voie} de l'oscilloscope` };
   const nomDe = d => d.nom || (typeof NOMS[d.type] === 'function' ? NOMS[d.type](d) : NOMS[d.type]);
@@ -372,7 +386,7 @@
         <rect class="mt-face" x="8" y="8" width="${w - 16}" height="${h - 16}" rx="13"/>
         <rect class="mt-ecran" x="20" y="18" width="130" height="48" rx="6"/>
         ${afficheur(40, 27, 30, o.position === 'OFF' ? '' : (o.affiche == null ? '0.00' : o.affiche), 4, true)}
-        ${cadran(85, 142, 24, 48, 65, 6.5, o.position || 'OFF')}
+        ${cadran(85, 142, 24, 48.5, 66, 7.2, o.position || 'OFF')}
         <text class="mt-b-nom" x="19" y="216" text-anchor="middle">10A</text>
         <text class="mt-b-nom" x="63" y="216" text-anchor="middle">mA</text>
         <rect class="mt-com-cadre" x="91" y="206" width="32" height="13" rx="3"/>
@@ -393,7 +407,28 @@
         <rect class="mt-corps" x="33" y="19" width="46" height="14" rx="6"/>
         <rect class="mt-anneau-r" x="41" y="19" width="3" height="14"/><rect class="mt-anneau-r" x="48" y="19" width="3" height="14"/>
         <rect class="mt-anneau-r" x="55" y="19" width="3" height="14"/><rect class="mt-anneau-r" x="68" y="19" width="3" height="14"/>
-        <text class="mt-valeur" x="56" y="58" text-anchor="middle">${o.valeur} Ω</text>`);
+        <text class="mt-valeur" x="56" y="58" text-anchor="middle">${ohms(o.valeur)}</text>`);
+    },
+    // condensateur : o.valeur, texte de la capacité (« 100 µF ») ; o.uc : tension à ses bornes (V), tenue à jour par calculer
+    condensateur(o) {
+      return MAT._plaquette(76, 54, `
+        <path class="mt-piste" d="M24 54 V24 H34 M88 54 V24 H78"/>
+        <rect class="mt-corps" x="32" y="10" width="48" height="28" rx="5"/>
+        <text class="mt-valeur" x="56" y="28" text-anchor="middle">${o.valeur}</text>
+        <path class="mt-armatures" d="M44 54 H53 M59 54 H68 M53 46 V62 M59 46 V62"/>`);
+    },
+    // inverseur : bornes 1 et 3 = plots 1 et 2 (à gauche), borne 2 = borne commune (à droite) ; o.position : 1 ou 2
+    inverseur(o) {
+      const p = MAT._plaquette(108, 54, `
+        <path class="mt-piste" d="M24 24 H44 M24 84 H44 M88 54 H70"/>
+        <rect class="mt-contact" x="38" y="17" width="12" height="14" rx="3"/><rect class="mt-contact" x="38" y="77" width="12" height="14" rx="3"/>
+        <circle class="mt-pivot" cx="70" cy="54" r="6"/>
+        <g transform="rotate(${o.position === 1 ? 49 : -49} 70 54)"><rect class="mt-lame" x="30" y="50.5" width="42" height="7" rx="3.5"/><circle class="mt-manette" cx="31" cy="54" r="7"/></g>
+        <circle class="mt-rivet" cx="70" cy="54" r="2.4"/>
+        <text class="mt-valeur" x="24" y="48" text-anchor="middle">1</text><text class="mt-valeur" x="24" y="69" text-anchor="middle">2</text>`,
+      { bascule: { x: 56, y: 54, r: 25 } });
+      p.bornes = { 1: { x: 24, y: 24, genre: 'neutre' }, 2: { x: 88, y: 54, genre: 'neutre' }, 3: { x: 24, y: 84, genre: 'neutre' } };
+      return p;
     },
     lampe(o) {
       const e = o.eclat || 0;
@@ -436,7 +471,8 @@
           `<path class="mt-sens-pointe" d="${o.tourne > 0 ? 'M92.5 45.5 L86 35 L97 34 Z' : 'M19.5 45.5 L15 34 L26 35 Z'}"/>` : ''}`);
     },
     // oscilloscope à deux voies (sans bornes : ses entrées sont les deux fiches, objets « fiche » posés dessus) ;
-    // o.u : tensions des voies CH1 et CH2 (V), o.sens : sensibilités (V/div) ; boutons sans réglage
+    // o.u : tensions des voies CH1 et CH2 (V), o.sens : sensibilités (V/div) ; boutons sans réglage ;
+    // o.balayage : durée d'une division (s) si l'écran montre les tensions au cours du temps (o.trace, voir traceOsc)
     oscilloscope(o) {
       const w = 300, h = 232, u = o.u || [0, 0], sens = o.sens || [2, 2];
       // écran : 10 × 8 divisions ; zéro de CH1 une division sous le centre, zéro de CH2 trois divisions sous le centre
@@ -452,11 +488,12 @@
       // traces (tension continue : droite horizontale) ; zéro de chaque voie repéré à gauche de l'écran
       [0, 1].forEach(k => {
         const yz = y0 + zero[k] * dy, yt = Math.max(ey + 1, Math.min(ey + eh - 1, yz - (u[k] || 0) / sens[k] * dy));
-        s += `<line class="mt-osc-t${k + 1}" x1="${ex}" y1="${yt.toFixed(1)}" x2="${ex + ew}" y2="${yt.toFixed(1)}"/>`;
+        s += o.balayage ? `<path class="mt-osc-t${k + 1}" data-trace="${k}" d="${traceOsc(o, k)}"/>`
+          : `<line class="mt-osc-t${k + 1}" x1="${ex}" y1="${yt.toFixed(1)}" x2="${ex + ew}" y2="${yt.toFixed(1)}"/>`;
         s += `<path class="mt-osc-c${k + 1}" d="M${ex} ${yz - 5} h7 l5 5 l-5 5 h-7 z"/><text class="mt-osc-zero" x="${ex + 4.5}" y="${yz + 2.4}" text-anchor="middle">${k + 1}</text>`;
         s += `<text class="mt-osc-info v${k + 1}" x="${ex + 2 + k * 50}" y="155">CH${k + 1} ${fr(sens[k])} V/div</text>`;
       });
-      s += `<text class="mt-osc-info base" x="${ex + ew - 2}" y="155" text-anchor="end">1 ms/div</text>`;
+      s += `<text class="mt-osc-info base" x="${ex + ew - 2}" y="155" text-anchor="end">${o.balayage ? fr(o.balayage) + ' s' : '1 ms'}/div</text>`;
       // pastille de couleur d'une voie
       const pastille = (cx, cy, k) => `<rect class="mt-osc-c${k}" x="${cx - 15}" y="${cy - 6.5}" width="30" height="13" rx="6.5"/>
         <text class="mt-osc-pastille-t v${k}" x="${cx}" y="${cy + 3}" text-anchor="middle">CH${k}</text>`;
@@ -480,6 +517,17 @@
   };
   // position des fiches des voies CH1 et CH2 sur l'oscilloscope (coin haut gauche, repère de l'oscilloscope)
   const ENTREES_OSC = [{ x: 57, y: 185 }, { x: 187, y: 185 }];
+  // tracé d'une voie au cours du temps : o.trace[k] = tensions relevées toutes les PAS secondes (la plus ancienne à gauche)
+  const PAS = .02;
+  function traceOsc(o, k) {
+    const l = (o.trace || [])[k] || [], n = 10 * o.balayage / PAS, dy = 14, yz = 84 + [1, 3][k] * dy;
+    let d = '';
+    for (let i = 0; i < l.length; i += (i + 5 < l.length || i === l.length - 1 ? 5 : l.length - 1 - i)) {
+      const y = Math.max(29, Math.min(139, yz - l[i] / (o.sens || [2, 2])[k] * dy));
+      d += `${d ? 'L' : 'M'}${(16 + 168 * i / n).toFixed(1)} ${y.toFixed(1)}`;
+    }
+    return d;
+  }
   const descMat = m => MAT[m.type](m);
 
   /* ---------- Fils souples ---------- */
@@ -539,7 +587,7 @@
     materiel.forEach((m, i) => {
       const d = descMat(m);
       const plaque = !auFond(m.type);
-      if (plaque && i > 0 && !['interrupteur', 'resistance', 'lampe', 'del', 'moteur'].includes(materiel[i - 1].type)) fin();
+      if (plaque && i > 0 && auFond(materiel[i - 1].type)) fin();
       if (rangee.length && larg + gap + d.w > W) fin();
       larg += (rangee.length ? gap : 0) + d.w;
       rangee.push({ m, d });
@@ -726,7 +774,7 @@
       if (t.dataset.cmd) {
         const [id, nom] = t.dataset.cmd.split('.');
         fermerTout();
-        if (nom === 'levier' || nom === 'marche') { if (opt.onCommande) opt.onCommande(id, nom); }
+        if (nom === 'levier' || nom === 'marche' || nom === 'bascule') { if (opt.onCommande) opt.onCommande(id, nom); }
         else st.reglage = id;
         dessiner(); return;
       }
@@ -778,6 +826,11 @@
 
     return {
       dessiner,
+      // oscilloscope au cours du temps : seules les courbes changent (le reste du dessin garde ses gestes en cours)
+      tracer() {
+        const o = scene.materiel.find(m => m.type === 'oscilloscope' && m.balayage);
+        if (o) svg.querySelectorAll('[data-trace]').forEach(p => p.setAttribute('d', traceOsc(o, +p.dataset.trace)));
+      },
       get scene() { return scene; },
       set scene(s) { scene = s; },
       refus(borne, html) { st.message = borne ? { borne, html } : null; dessiner(); },
@@ -801,7 +854,7 @@
       case 'voltmetre': return [`<circle class="ms-trait ms-fond" r="11"/>${up('V')}`, 11];
       case 'moteur': return [`<circle class="ms-trait ms-fond" r="11"/>${up('M')}`, 11];
       case 'lampe': return [`${et && et.allumee ? '<circle class="ms-halo" r="17"/>' : ''}<circle class="ms-trait ms-fond" r="10"/><path class="ms-trait" d="M-7.1 -7.1 L7.1 7.1 M-7.1 7.1 L7.1 -7.1"/>`, 10];
-      case 'resistance': return [`<rect class="ms-trait ms-fond" x="-21" y="-8" width="42" height="16"/><text class="ms-valeur" transform="rotate(${-(d.rot || 0)})" x="0" y="0" dy=".35em" text-anchor="middle">${typeof d.valeur === 'string' ? d.valeur : d.valeur + ' Ω'}</text>`, 21];
+      case 'resistance': return [`<rect class="ms-trait ms-fond" x="-21" y="-8" width="42" height="16"/><text class="ms-valeur" transform="rotate(${-(d.rot || 0)})" x="0" y="0" dy=".35em" text-anchor="middle">${ohms(d.valeur)}</text>`, 21];
       case 'interrupteur': {
         const ouvert = et && et.ouvert != null ? et.ouvert : true;
         return [(ouvert ? '<path class="ms-trait" d="M-14 0 L-10 0 L9 -11"/>' : '<path class="ms-trait" d="M-14 0 L-10 0 L11 -3.2"/>')
@@ -815,9 +868,9 @@
       // (avant rotation) ; et.position : 1 ou 2 (2 par défaut)
       case 'inverseur': {
         const pos = et && et.position === 1 ? 1 : 2, yb = pos === 1 ? -10 : 10;
-        const t = (k, y) => `<text class="ms-lab" transform="translate(-17 ${y}) rotate(${-(d.rot || 0)})" x="0" y="0" dy=".35em" text-anchor="middle">${k}</text>`;
+        const t = (k, x, y) => `<text class="ms-lab" transform="translate(${x} ${y}) rotate(${-(d.rot || 0)})" x="0" y="0" dy=".35em" text-anchor="middle">${k}</text>`;
         return [`<path class="ms-trait" d="M16 0 H10 M10 0 L-10.4 ${(yb * .82).toFixed(1)}"/><circle class="ms-pt" cx="10" r="1.8"/>
-          <circle class="ms-pt" cx="-12" cy="-10" r="1.8"/><circle class="ms-pt" cx="-12" cy="10" r="1.8"/>${t('1', -15)}${t('2', 15)}`, 16];
+          <circle class="ms-pt" cx="-12" cy="-10" r="1.8"/><circle class="ms-pt" cx="-12" cy="10" r="1.8"/>${t('1', -17, -18)}${t('2', -20, 15)}`, 16];
       }
       case 'del': return [`<path class="ms-trait ms-fond" d="M-7 -8 L-7 8 L7 0 Z"/><path class="ms-trait" d="M-12 0 H-7 M7 -8 V8 M7 0 H12"/>
         <path class="ms-trait ms-fin" d="M1 -10 L7 -16 M5 -7 L11 -13"/><path class="ms-pointe" d="M7 -16 l-4 1 l3 3 z M11 -13 l-4 1 l3 3 z"/>`, 12];
@@ -840,8 +893,10 @@
   // position d'une borne de symbole ('a' à gauche, 'b' à droite avant rotation) ; voie : son point et la masse
   function borneSchema(d, t) {
     if (d.type === 'voie') return t === 'a' ? [d.x, d.y] : d.masse.slice();
-    const [, L] = symbole(d), r = (d.rot || 0) * Math.PI / 180, lx = t === 'a' ? -L : L;
-    return [d.x + lx * Math.cos(r), d.y + lx * Math.sin(r)];
+    const [, L] = symbole(d), r = (d.rot || 0) * Math.PI / 180;
+    // inverseur : 'a' plot 1, 'b' borne commune, 'c' plot 2
+    const [lx, ly] = d.type === 'inverseur' ? { a: [-12, -10], b: [16, 0], c: [-12, 10] }[t] : [t === 'a' ? -L : L, 0];
+    return [d.x + lx * Math.cos(r) - ly * Math.sin(r), d.y + lx * Math.sin(r) + ly * Math.cos(r)];
   }
   const nomHTML = n => String(n).replace(/_(\w+)/, '<tspan class="ms-ind" dy="3">$1</tspan>');
 
@@ -863,7 +918,7 @@
       c.dipoles.forEach(d => {
         if (!dans(opt.boucle, d.id) || d.type === 'voie') return;
         const [, L] = symbole(d);
-        fond += `<g transform="translate(${d.x} ${d.y}) rotate(${d.rot || 0})"><path class="ms-boucle" d="M${-L - 2} 0 H${L + 2}"/></g>`;
+        fond += `<g transform="translate(${d.x} ${d.y}) rotate(${d.rot || 0})"><path class="ms-boucle" d="${d.type === 'inverseur' ? 'M-13 -10 H-12 L10 0 H18' : `M${-L - 2} 0 H${L + 2}`}"/></g>`;
       });
       const etat = id => dans(opt.choisis, id) ? ' choisi' : dans(opt.derivs, id) ? ' deriv' : dans(opt.branches, id) ? ' branche' : '';
       c.fils.forEach(f => {
@@ -970,15 +1025,17 @@
      arêtes = dipôles. Une jonction est un sommet où arrivent au moins 3 bornes.
      ============================================================ */
   const plusDe = d => (d.inverse ? 'b' : 'a');   // borne + du générateur, anode de la DEL
+  // inverseur : l'arête va du plot 1 ('a') à la borne commune ('b') ; le plot 2 ('c') est une borne en plus, hors de la boucle
+  const bornesDip = d => (d.type === 'inverseur' ? ['a', 'b', 'c'] : ['a', 'b']);
   function graphe(c) {
     const par = {};
     const f = x => { if (par[x] == null) par[x] = x; while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
-    c.dipoles.forEach(d => { f(d.id + '.a'); f(d.id + '.b'); });
+    c.dipoles.forEach(d => bornesDip(d).forEach(t => f(d.id + '.' + t)));
     (c.noeuds || []).forEach(n => f(n.id));
     c.fils.forEach(w => { par[f(w.a)] = f(w.b); });
     const sommet = e => f(e);
     const deg = {};
-    c.dipoles.forEach(d => ['a', 'b'].forEach(t => { const s = sommet(d.id + '.' + t); deg[s] = (deg[s] || 0) + 1; }));
+    c.dipoles.forEach(d => bornesDip(d).forEach(t => { const s = sommet(d.id + '.' + t); deg[s] = (deg[s] || 0) + 1; }));
     const G = c.dipoles.find(d => d.type === 'generateur');
     return {
       sommet, deg, G,
@@ -1099,13 +1156,15 @@
   const entreeA = (scene, m) => filSur(scene, m.id + '.10A') ? '10A' : filSur(scene, m.id + '.mA') ? 'mA' : null;
 
   // tensions de chaque borne (référence : borne − du générateur) et intensités ; met à jour l'état du matériel
-  function calculer(scene) {
+  // dt : durée écoulée (s) depuis le calcul précédent ; sans dt, les condensateurs gardent leur tension
+  function calculer(scene, dt) {
     const par = {};
     const f = x => { if (par[x] == null) par[x] = x; while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
     const bornes = [];
     scene.materiel.forEach(m => Object.keys(descMat(m).bornes).forEach(b => { bornes.push(m.id + '.' + b); f(m.id + '.' + b); }));
     scene.fils.forEach(([p, q]) => { par[f(p)] = f(q); });
     scene.materiel.forEach(m => { if (m.type === 'interrupteur' && m.ferme) par[f(m.id + '.1')] = f(m.id + '.2'); });
+    scene.materiel.forEach(m => { if (m.type === 'inverseur') par[f(m.id + (m.position === 1 ? '.1' : '.3'))] = f(m.id + '.2'); });
     // oscilloscope : les bornes noires (masses) des deux fiches sont reliées dans l'appareil
     const fiches = scene.materiel.filter(m => m.type === 'fiche');
     fiches.slice(1).forEach(m => { par[f(m.id + '.2')] = f(fiches[0].id + '.2'); });
@@ -1122,6 +1181,8 @@
       if (m.type === 'generateur') sources.push({ id: m.id, p: 'G.plus', q: 'G.moins', e: m.marche ? m.tension || 0 : 0 });
       if (m.type === 'multimetre') { const ea = entreeA(scene, m); if (ea && filSur(scene, m.id + '.COM')) sources.push({ id: m.id, p: m.id + '.' + ea, q: m.id + '.COM', e: 0 }); }
     });
+    // condensateur (méthode d'Euler implicite) : conductance C/dt en parallèle avec une source de courant C/dt × u
+    const conds = scene.materiel.filter(m => m.type === 'condensateur').map(m => ({ m, g: (m.capacite || 1e-4) / (dt || 1e-6) }));
     const dels = scene.materiel.filter(m => m.type === 'del'), on = {};
     let sol = null, tours = 0;
     while (tours++ < 6) {
@@ -1132,6 +1193,12 @@
         const i = I(id + '.1'), j = I(id + '.2'), g = 1 / r;
         if (i != null) A[i][i] += g;
         if (j != null) A[j][j] += g;
+        if (i != null && j != null) { A[i][j] -= g; A[j][i] -= g; }
+      });
+      conds.forEach(({ m, g }) => {
+        const i = I(m.id + '.1'), j = I(m.id + '.2'), u = m.uc || 0;
+        if (i != null) { A[i][i] += g; z[i] += g * u; }
+        if (j != null) { A[j][j] += g; z[j] -= g * u; }
         if (i != null && j != null) { A[i][j] -= g; A[j][i] -= g; }
       });
       src.forEach((s, k) => {
@@ -1156,6 +1223,11 @@
     bornes.forEach(b => { res.V[b] = sol.V(b); });
     resist.forEach(([id, r]) => { res.I[id] = (sol.V(id + '.1') - sol.V(id + '.2')) / r; });
     Object.assign(res.I, sol.Is);
+    conds.forEach(({ m, g }) => {
+      const u = sol.V(m.id + '.1') - sol.V(m.id + '.2');
+      res.I[m.id] = dt ? g * (u - (m.uc || 0)) : 0;
+      if (dt) m.uc = u;
+    });
     // état du matériel
     scene.materiel.forEach(m => {
       if (m.type === 'lampe') { const p = R_LAMPE * res.I[m.id] ** 2; m.eclat = p > .03 ? Math.min(1, p / P_LAMPE) : 0; }
@@ -1205,7 +1277,7 @@
   const comS = d => (d.com === -1 ? 'a' : 'b');      // borne du schéma côté COM (com : 1 → b, −1 → a)
   // b : borne de la table ; t : borne du schéma à laquelle elle serait reliée (voie : 'a' = flèche, 'b' = masse)
   const borneValide = (d, b, t) => (d.type === 'amperemetre' ? ['10A', 'COM'].includes(b) : d.type === 'voltmetre' ? ['V', 'COM'].includes(b)
-    : d.type === 'voie' ? (b === '1') === (t === 'a') : true);
+    : d.type === 'voie' ? (b === '1') === (t === 'a') : d.type === 'inverseur' ? b === (t === 'a' ? '1' : '2') : true);
 
   // lecture d'une saisie « 16,3 mA » → { v (unités SI), famille 'A' | 'V' } ou null
   function lireValeur(t) {
@@ -1221,6 +1293,7 @@
     const mesure = opts.mode === 'mesurer';
     const gr = graphe(c), G = gr.G;
     const sch = id => gr.dip(id);
+    const rc = c.dipoles.some(d => d.type === 'condensateur');      // circuit RC : tensions au cours du temps
     const plusS = G.id + '.' + plusDe(G), moinsS = G.id + '.' + autreT(plusDe(G));
     // nom d'un dipôle du schéma ; « l'ampèremètre » tout court s'il est le seul de son type
     const nomS = id => { const d = sch(id); return ['amperemetre', 'voltmetre'].includes(d.type) && c.dipoles.filter(x => x.type === d.type).length === 1 ? NOMS[d.type]({}) : nomDe(d); };
@@ -1241,12 +1314,12 @@
       c.dipoles.filter(d => genre(d.type) === 'multimetre').forEach(() => l.push({ id: 'M' + (++k), type: 'multimetre', position: 'OFF', sorte: 'multimetre', reglable: mesure }));
       // oscilloscope et ses deux fiches (CH1, CH2), même si le schéma n'utilise qu'une voie
       if (c.dipoles.some(d => d.type === 'voie')) {
-        l.push({ id: 'O', type: 'oscilloscope', sens: c.sens || [2, 2], sorte: 'oscilloscope' });
+        l.push({ id: 'O', type: 'oscilloscope', sens: c.sens || [2, 2], sorte: 'oscilloscope', balayage: rc ? c.balayage || 1 : 0, trace: [[], []] });
         [1, 2].forEach(v => l.push({ id: 'O' + v, type: 'fiche', voie: v, sorte: 'fiche' + v }));
       }
       let plaq = c.dipoles.filter(d => !['generateur', 'amperemetre', 'voltmetre', 'voie'].includes(d.type));
       plaq = c.table ? c.table.map(id => sch(id)) : ordreSchema(plaq);
-      plaq.forEach((d, i) => l.push({ id: 'P' + (i + 1), type: d.type, valeur: d.valeur, ferme: mesure, sorte: sorte(d) }));
+      plaq.forEach((d, i) => l.push({ id: 'P' + (i + 1), type: d.type, valeur: d.valeur, capacite: d.capacite, position: d.type === 'inverseur' ? 2 : undefined, ferme: mesure, sorte: sorte(d) }));
       return l;
     }
 
@@ -1290,6 +1363,7 @@
       if (id === 'G') return b === 'plus' ? plusS : moinsS;
       const f = st.aff[id];
       if (!f) return null;
+      if (mat(id).type === 'inverseur') return f.dip + '.' + { 1: 'a', 2: 'b', 3: 'c' }[b];
       if (mat(id).type !== 'multimetre') return f.dip + '.' + (b === '1' ? f.t1 : autreT(f.t1));
       if (b === 'COM') return f.dip + '.' + f.com;
       const amp = sch(f.dip).type === 'amperemetre';
@@ -1303,6 +1377,7 @@
       const [id, b] = t.split('.'), it = itemDe(id);
       if (!it) return null;
       const f = st.aff[it];
+      if (mat(it).type === 'inverseur') return it + '.' + { a: 1, b: 2, c: 3 }[b];
       if (mat(it).type !== 'multimetre') return it + '.' + (b === f.t1 ? '1' : '2');
       return b === f.com ? it + '.COM' : bornesItem(it)[1];
     }
@@ -1416,7 +1491,7 @@
       if (l.length === 1) return { msg: estG ? T.premier(nx, noms[0]) : T.suivant(nx, noms[0]), borne, cerne: l[0].id };
       return { msg: estG ? T.premierOu(nx, noms) : T.suivantOu(nx, noms), borne };
     }
-    const msgBorne = (d, b) => (d.type === 'amperemetre' ? (b === 'mA' ? T.dixA : T.ampBornes) : d.type === 'voie' ? (b === '1' ? T.voieRouge(d.voie) : T.voieMasse) : T.voltBornes);
+    const msgBorne = (d, b, t) => (d.type === 'inverseur' ? T.invBorne(t) : d.type === 'amperemetre' ? (b === 'mA' ? T.dixA : T.ampBornes) : d.type === 'voie' ? (b === '1' ? T.voieRouge(d.voie) : T.voieMasse) : T.voltBornes);
     // une autre borne noire de l'oscilloscope est-elle déjà branchée ? (court-circuit si on branche celle-ci ailleurs)
     const autreMasse = ref => st.scene.materiel.some(m => m.type === 'fiche' && m.id + '.2' !== ref && nbFils(m.id + '.2'));
     // fiche de l'oscilloscope mal placée : borne rouge hors du point de sa flèche, borne noire hors de la masse
@@ -1440,6 +1515,7 @@
       if (affP && affQ) return evaluerRelie(p, q, A);
       return affP ? evaluerNouveau(p, q, A) : evaluerNouveau(q, p, A);
     }
+    const plot2 = ref => ref.endsWith('.3') && mat(ref.split('.')[0]).type === 'inverseur';
     // borne d'un appareil déjà branché qui ne convient pas à sa fonction
     function borneRefusee(ref) {
       const it = ref.split('.')[0], f = st.aff[it];
@@ -1452,6 +1528,8 @@
       if (sq == null) return { msg: borneRefusee(q), borne: q };
       for (const t of [p, q]) { const f = st.aff[t.split('.')[0]]; if (f && sch(f.dip).type === 'amperemetre' && t.endsWith('.mA')) return { msg: T.dixA, borne: t }; }
       if (!A.dansG(p) && !A.dansG(q)) return { msg: T.attacher, borne: q };
+      const p2 = [p, q].find(plot2);
+      if (p2 && !A.ferme) return { msg: T.plot2, borne: p2 };
       if ((sp === gr.plus && sq === gr.moins) || (sp === gr.moins && sq === gr.plus)) return { msg: T.court, borne: q };
       if (sp !== sq) {
         const rf = refusFiche(p, sq) || refusFiche(q, sp);
@@ -1484,7 +1562,7 @@
       const cands = suivants(x, A).filter(d => !used.has(d.id) && sorte(d) === M.sorte);
       const valides = cands.filter(d => borneValide(d, b, tDe(d)));
       if (valides.length) { const d = valides[0]; return { ok: true, x, y, d: d.id, t: tDe(d) }; }
-      if (cands.length) return { msg: msgBorne(cands[0], b), borne: y };
+      if (cands.length) return { msg: msgBorne(cands[0], b, tDe(cands[0])), borne: y, cerne: cands[0].type === 'inverseur' ? cands[0].id : null };
       // dipôles de même sorte reliés au point de x, mais refusés pour la boucle principale
       const adj = c.dipoles.filter(d => d.id !== G.id && !used.has(d.id) && sorte(d) === M.sorte && (gr.sommet(d.id + '.a') === sx || gr.sommet(d.id + '.b') === sx));
       if (!A.ferme && adj.length && A.libres.includes(x)) {
@@ -1503,7 +1581,7 @@
       const used = dipsAff();
       if (c.dipoles.some(d => d.id !== G.id && !(exclus && exclus.has(d.id)) && !used.has(d.id))) return false;
       const grp = {}, refs = ['G.plus', 'G.moins'];
-      Object.keys(st.aff).forEach(id => refs.push(...bornesItem(id)));
+      Object.keys(st.aff).forEach(id => { refs.push(...bornesItem(id)); if (mat(id).type === 'inverseur') refs.push(id + '.3'); });
       for (const t of refs) { const s = sommetDe(t), r = A.W.f(t); if (grp[s] == null) grp[s] = r; else if (grp[s] !== r) return false; }
       return true;
     }
@@ -1745,10 +1823,16 @@
       apresChangement();
     }
     function commande(id, nom, v) {
-      if (st.phase === 'fin' && !mesure) return;
+      if (st.phase === 'fin' && !mesure && nom !== 'bascule') return;
       const m = mat(id);
       if (nom === 'levier') m.ferme = !m.ferme;
       if (nom === 'marche') m.marche = !m.marche;
+      if (nom === 'bascule') m.position = m.position === 1 ? 2 : 1;
+      if (rc && ['marche', 'bascule'].includes(nom)) {
+        // une décharge ne compte que si elle part d'un condensateur chargé ; montage terminé : on relance le tracé
+        if (tensionC() < .5 * gen().tension || !gen().marche) st.charge = false;
+        if (st.phase === 'fin') { if (st.pause) mat('O') && (mat('O').trace = [[], []]); st.pause = false; st.reste = 6; }
+      }
       if (nom === 'position') m.position = v;
       if (nom === 'tension') m.tension = v;
       apresChangement();
@@ -1763,17 +1847,42 @@
         st.sensKO = null;
         if (st.phase === 'verif' && gen().marche && !interrupteursOuverts()) {
           const pb = problemesSens();
-          if (pb.length) { st.sensKO = pb; st.cerne = pb[0].id; } else st.phase = 'fin';
+          if (pb.length) { st.sensKO = pb; st.cerne = pb[0].id; } else if (!rc || st.decharge) st.phase = 'fin';
         }
       }
       maj();
       if (opts.onChange) opts.onChange(api);
       if (st.phase === 'fin' && !st.finSignale) {
         st.finSignale = true;
-        vTab.actif(false);
+        if (!rc) vTab.actif(false);                     // circuit RC : l'inverseur reste utilisable
         if (opts.onFin) opts.onFin({ refus: st.refus, mesures: Object.assign({}, st.lu) });
       }
     }
+
+    // ---------- circuit RC : charge et décharge au cours du temps ----------
+    const tensionC = () => { const m = st.scene.materiel.find(x => x.type === 'condensateur'); return m ? Math.abs(m.uc || 0) : 0; };
+    // avance le temps de la durée écoulée entre deux images, relève les tensions des deux voies et redessine les courbes
+    function tourner(t) {
+      if (!zTab.isConnected) return;                      // une autre page du simulateur est affichée
+      requestAnimationFrame(tourner);
+      const duree = Math.min(.1, (t - (st.t0 || t)) / 1000) + (st.report || 0);
+      st.t0 = t;
+      if (st.phase === 'verif' && gen().marche) st.releve = true;
+      if (!st.releve || st.pause) return;
+      const n = Math.floor(duree / PAS), O = mat('O'), inv = st.scene.materiel.find(m => m.type === 'inverseur');
+      st.report = duree - n * PAS;
+      if (!n) return;
+      for (let i = 0; i < n; i++) {
+        st.res = calculer(st.scene, PAS);
+        if (O) O.trace.forEach((l, k) => { l.push(O.u[k]); if (l.length > 10 * O.balayage / PAS + 1) l.shift(); });
+      }
+      vTab.tracer();
+      if (st.phase === 'fin') { st.reste -= n * PAS; st.pause = st.reste <= 0; return; }
+      if (st.phase !== 'verif' || !gen().marche || !inv) return;
+      if (inv.position === 1 && !st.charge && tensionC() >= .99 * gen().tension) { st.charge = true; apresChangement(); }
+      else if (inv.position === 2 && st.charge && tensionC() <= .01 * gen().tension) { st.decharge = true; apresChangement(); }
+    }
+    const consigneRC = () => { const p1 = st.scene.materiel.some(m => m.type === 'inverseur' && m.position === 1); return st.charge ? (p1 ? T.cDecharger : T.cDecharge) : p1 ? T.cCharge : T.cCharger; };
 
     // ---------- affichage ----------
     // boucle principale réalisée : la plus ancienne suite de dipôles (ordre de pose) qui relie les deux bornes du générateur
@@ -1829,6 +1938,7 @@
       Object.keys(st.aff).forEach(id => {
         const d = sch(st.aff[id].dip), m = mat(id);
         if (d.type === 'interrupteur') etats[d.id] = { ouvert: !m.ferme };
+        if (d.type === 'inverseur') etats[d.id] = { position: m.position };
         if (d.type === 'lampe') etats[d.id] = { allumee: !!m.eclat };
       });
       // surlignage : éléments branchés (fils du schéma correspondant aux fils de la table) et boucle principale
@@ -1858,6 +1968,7 @@
         if (m.type === 'fiche') return l[0].endsWith('.1') ? T.cVoieRouge(m.voie) : T.cVoieMasse(m.voie);
         return pointAtteint(l[0], A) ? T.cRejoindre(nomBorne(l[0])) : T.cDerivSuite(nomBorne(l[0]));
       }
+      if (st.scene.materiel.some(m => m.type === 'inverseur' && st.aff[m.id] && !nbFils(m.id + '.3'))) return T.cPlot2;
       const reste = c.dipoles.filter(d => d.id !== G.id && !dipsAff().has(d.id));
       return !reste.length ? T.cReprendre : reste.every(d => d.type === 'voie') ? T.cOscillo : T.cDeriv;
     }
@@ -1876,7 +1987,7 @@
       else if (E.e === 'lire') {
         const n = d.mesure || (d.type === 'amperemetre' ? 'I' : 'U');
         h = `<p>${T.cLire((d.type === 'amperemetre' ? 'l\'intensité ' : 'la tension ') + indice(n))}</p>
-          <div class="mt-lecture"><span class="mt-lab">${indice(n)} =</span><input type="text" class="mt-champ" inputmode="text" autocomplete="off" spellcheck="false"
+          <div class="mt-lecture"><span class="mt-lab">${indice(n)} =</span><input type="text" class="mt-champ" inputmode="text" autocomplete="off" spellcheck="false"
             aria-label="Valeur lue avec son unité" placeholder="${d.type === 'amperemetre' ? '16,3 mA' : '6,37 V'}"><button type="button" class="btn-primary mt-lire-ok" data-a="lire">Valider</button></div>`;
         if (st.retourLu) h += `<div class="${st.retourLu.faux ? 'callout-danger' : 'callout'} mt-diag">${st.retourLu.faux ? '<b>Ce n\'est pas ça.</b> ' : ''}${st.retourLu.msg}</div>`;
       }
@@ -1890,15 +2001,16 @@
       if (st.phase === 'boucle') {
         h = `<p>${T.cBoucle}</p><div class="mt-cons-actions"><button type="button" class="btn-small" data-a="verifier">Vérifier</button></div>`;
         if (st.diagBoucle) h += `<div class="callout-danger mt-diag"><b>Ce n'est pas ça.</b> ${st.diagBoucle}</div>`;
-      } else if (st.phase === 'fin') h = `<p class="mt-ok"><b>Juste !</b> ${!mesure ? T.fin : opts.mesurer.every(id => sch(id).type === 'voie') ? T.finOsc : 'Les mesures sont faites.'}</p>`;
+      } else if (st.phase === 'fin') h = `<p class="mt-ok"><b>Juste !</b> ${!mesure ? (rc ? T.finRC : T.fin) : opts.mesurer.every(id => sch(id).type === 'voie') ? T.finOsc : 'Les mesures sont faites.'}</p>`;
       else if (mesure) h = consigneMesure();
       else if (st.phase === 'verif') {
         if (st.sensKO) h = st.sensKO.map(p => `<div class="callout-danger mt-diag"><b>Ce n'est pas ça.</b> ${p.msg}</div>`).join('');
         else if (gen().marche && interrupteursOuverts()) h = `<p>${T.cInterrupteur}</p>`;
+        else if (gen().marche && rc) h = `<p>${consigneRC()}</p>`;
         else h = `<p>${T.cVerifier(interrupteursOuverts())}</p>`;
       } else h = `<p>${consigneFils(A)}</p>`;
       if (mesure && st.sensKO) h += st.sensKO.map(p => `<div class="callout-danger mt-diag"><b>Ce n'est pas ça.</b> ${p.msg}</div>`).join('');
-      const lus = Object.keys(st.lu).map(id => `<span>${indice(sch(id).mesure || id)} = ${st.lu[id]}</span>`);
+      const lus = Object.keys(st.lu).map(id => `<span>${indice(sch(id).mesure || id)} = ${st.lu[id]}</span>`);
       if (lus.length) h += `<p class="mt-mesures">${lus.join('')}</p>`;
       if (st.info) h = `<p class="mt-info">${st.info}</p>` + h;
       zCons.innerHTML = h;
@@ -1932,8 +2044,11 @@
         if (opts.boucle) l.push(['Surligne la boucle principale sur le schéma.', st.phase !== 'boucle']);
         l.push(['Réalise la boucle principale : pars d\'une borne du générateur et suis les dipôles dans l\'ordre du schéma.', boucleFaite]);
         l.push(['Ferme la boucle sur l\'autre borne du générateur.', A.ferme || fini]);
+        const inv = c.dipoles.find(d => d.type === 'inverseur');
+        if (inv) l.push(['Relie le plot 2 de l\'inverseur au point où il arrive sur le schéma.', fini || (A.ferme && !!refDe(inv.id + '.c') && nbFils(refDe(inv.id + '.c')) > 0)]);
         if (deriv) l.push([c.dipoles.some(d => d.type === 'voie') ? 'Ajoute les dérivations, une par une : chaque voie de l\'oscilloscope en est une, de son point à la masse.' : 'Ajoute les dérivations, une par une.', fini]);
-        l.push([c.dipoles.some(d => d.type === 'interrupteur') ? 'Ferme l\'interrupteur et allume le générateur : le montage est vérifié.' : 'Allume le générateur : le montage est vérifié.', st.phase === 'fin']);
+        if (rc) l.push(['Allume le générateur, puis bascule l\'inverseur en position 1 (charge) et en position 2 (décharge).', st.phase === 'fin']);
+        else l.push([c.dipoles.some(d => d.type === 'interrupteur') ? 'Ferme l\'interrupteur et allume le générateur : le montage est vérifié.' : 'Allume le générateur : le montage est vérifié.', st.phase === 'fin']);
         const i = l.findIndex(x => !x[1]);
         l = l.map((x, j) => [x[0], x[1], j === i]);
       }
@@ -1945,6 +2060,7 @@
       st = { phase: mesure ? 'mesure' : opts.boucle ? 'boucle' : 'fils', choisis: [], imposee: null, diagBoucle: null, cerne: null, info: null,
              aff: {}, ordre: {}, n: 0, refus: 0, retraits: 0, sensKO: null, finSignale: false,
              k: 0, lu: {}, saisie: '', retourLu: null, pontRetire: {}, focusLire: -1,
+             charge: false, decharge: false, releve: false, pause: false, reste: 6, report: 0, t0: 0,
              scene: { W: 360, H: 400, materiel: materielInitial(), fils: [] } };
       L = mesure ? etapesMesure() : [];
       if (mesure) precabler();
@@ -1967,6 +2083,7 @@
       circuit: c,
     };
     init();
+    if (rc) requestAnimationFrame(tourner);
     return api;
   }
 

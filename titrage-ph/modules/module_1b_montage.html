@@ -46,21 +46,21 @@ const ETAPES = [
     resume: 'H₃O⁺ + HO⁻ → 2 H₂O',
     monter: (z, fini) => TPH.equation(z, { fini }) },
   { q: `À l’équivalence, quelle relation lie ${nA} (quantité d’ions H₃O⁺ versés) et ${nB} (quantité d’ions HO⁻ initialement dans le bécher)${NB}?`,
-    resume: `À l’équivalence${NB}: ${fr(nB, '1')} = ${fr(nA, '1')}`, qcm: true,
+    resume: `À l’équivalence${NB}: ${fr(nB, '1')} = ${fr(nA, '1')}`, qcm: true,
     monter: (z, fini) => TPH.qcm(z, [
-      { html: `${fr(nB, '1')} = ${fr(nA, '1')}`, juste: true, diag: `À l’équivalence, les réactifs ont été introduits dans les proportions stœchiométriques${NB}: chaque quantité de matière est divisée par son coefficient dans l’équation (ici 1 et 1).` },
-      { html: `${nB} = ${nA}`, juste: true, diag: 'Les deux coefficients de l’équation valent 1.',
-        avert: 'Écris toujours les coefficients stœchiométriques, ' + fr(nB, 'b') + ' = ' + fr(nA, 'a') + ', même quand ils valent 1' + NB + ': tu ne les oublieras pas le jour où ils ne seront pas égaux à 1.' },
-      { html: `${nB} × 1 = ${nA} × 1`, diag: `On divise chaque quantité de matière par son coefficient${NB}: ${fr(nB, 'b')} = ${fr(nA, 'a')}.` },
-      { html: `${fr(nB, '2')} = ${fr(nA, '1')}`, diag: 'Les coefficients de H₃O⁺ et de HO⁻ dans l’équation valent 1 (le 2 est celui de l’eau).' },
+      { html: `${fr(nB, '1')} = ${fr(nA, '1')}`, juste: true, diag: `À l’équivalence, les réactifs ont été introduits dans les proportions stœchiométriques${NB}: chaque quantité de matière est divisée par son coefficient dans l’équation (ici 1 et 1).` },
+      { html: `${nB} = ${nA}`, juste: true, diag: 'Les deux coefficients de l’équation valent 1.',
+        avert: 'Écris toujours les coefficients stœchiométriques, ' + fr(nB, 'b') + ' = ' + fr(nA, 'a') + ', même quand ils valent 1' + NB + ': tu ne les oublieras pas le jour où ils ne seront pas égaux à 1.' },
+      { html: `${nB} × 1 = ${nA} × 1`, diag: `On divise chaque quantité de matière par son coefficient${NB}: ${fr(nB, 'b')} = ${fr(nA, 'a')}.` },
+      { html: `${fr(nB, '2')} = ${fr(nA, '1')}`, diag: 'Les coefficients de H₃O⁺ et de HO⁻ dans l’équation valent 1 (le 2 est celui de l’eau).' },
     ], fini) },
   { q: 'Écris cette relation avec les concentrations et les volumes.',
-    resume: 'c<sub>0</sub> × V<sub>B</sub> = c<sub>A</sub> × V<sub>eq</sub>', qcm: true,
+    resume: 'c<sub>0</sub> × V<sub>B</sub> = c<sub>A</sub> × V<sub>eq</sub>', qcm: true,
     monter: (z, fini) => TPH.qcm(z, [
-      { html: 'c<sub>0</sub> × V<sub>B</sub> = c<sub>A</sub> × V<sub>eq</sub>', juste: true, diag: `n = c × V${NB}: ${nB} = c<sub>0</sub> × V<sub>B</sub> (S₀ prélevée à la pipette) et ${nA} = c<sub>A</sub> × V<sub>eq</sub> (acide versé à l’équivalence).` },
-      { html: 'c<sub>0</sub> × V<sub>eq</sub> = c<sub>A</sub> × V<sub>B</sub>', diag: 'V<sub>eq</sub> est le volume d’acide versé (c<sub>A</sub>)' + NB + '; V<sub>B</sub> est le volume de S₀ (c<sub>0</sub>)' + NB + ': chaque concentration va avec le volume de sa solution.' },
-      { html: `${fr('c<sub>0</sub>', 'V<sub>B</sub>')} = ${fr('c<sub>A</sub>', 'V<sub>eq</sub>')}`, diag: 'Une quantité de matière est un produit' + NB + ': n = c × V.' },
-      { html: 'c<sub>0</sub> × V<sub>B</sub> = 2 c<sub>A</sub> × V<sub>eq</sub>', diag: 'Les coefficients de H₃O⁺ et de HO⁻ dans l’équation valent 1' + NB + ': pas de 2.' },
+      { html: 'c<sub>0</sub> × V<sub>B</sub> = c<sub>A</sub> × V<sub>eq</sub>', juste: true, diag: `n = c × V${NB}: ${nB} = c<sub>0</sub> × V<sub>B</sub> (S₀ prélevée à la pipette) et ${nA} = c<sub>A</sub> × V<sub>eq</sub> (acide versé à l’équivalence).` },
+      { html: 'c<sub>0</sub> × V<sub>eq</sub> = c<sub>A</sub> × V<sub>B</sub>', diag: 'V<sub>eq</sub> est le volume d’acide versé (c<sub>A</sub>)' + NB + '; V<sub>B</sub> est le volume de S₀ (c<sub>0</sub>)' + NB + ': chaque concentration va avec le volume de sa solution.' },
+      { html: `${fr('c<sub>0</sub>', 'V<sub>B</sub>')} = ${fr('c<sub>A</sub>', 'V<sub>eq</sub>')}`, diag: 'Une quantité de matière est un produit' + NB + ': n = c × V.' },
+      { html: 'c<sub>0</sub> × V<sub>B</sub> = 2 c<sub>A</sub> × V<sub>eq</sub>', diag: 'Les coefficients de H₃O⁺ et de HO⁻ dans l’équation valent 1' + NB + ': pas de 2.' },
     ], fini) },
 ];
 let outilEnCours = null;
@@ -89,7 +89,7 @@ function fin() {
     <div class="cle tph-cle"><b class="cle-titre">✍ Recopie le schéma, la phrase, l’équation et la relation</b>
       Le schéma ci-contre.<br>On trace le pH en fonction du volume V d’acide versé.<br>
       Réaction de titrage${NB}: H₃O⁺ + HO⁻ → 2 H₂O<br>
-      À l’équivalence${NB}: ${fr(nB, '1')} = ${fr(nA, '1')}, soit c<sub>0</sub> × V<sub>B</sub> = c<sub>A</sub> × V<sub>eq</sub></div>
+      À l’équivalence${NB}: ${fr(nB, '1')} = ${fr(nA, '1')}, soit c<sub>0</sub> × V<sub>B</sub> = c<sub>A</sub> × V<sub>eq</sub></div>
     <p class="tph-suite"><a class="btn-primary" href="module_2_titrage.html">Module 2${NB}: réaliser le titrage →</a></p>`;
   SOM.marquer({ fait: true });
   UI.defiler(cote.querySelector('.tph-suite'));

@@ -12,6 +12,7 @@
                                       api.reussi(note) · api.erreur(h) · api.compterErreur() · api.effacer() · api.message(h) · api.fini()
    NOM.question(zone, q, cb, mode)    question en parties successives ('serie', 'exercice', 'cours')
    NOM.serie(opts)                    série de questions notée sur 20
+   NOM.sansDoublon()                  tirage d'une série : jamais deux fois la même molécule
    NOM.confettis()
    NOM.mol(smiles)                    ORGA.lire
    NOM.dessin(smiles ou mol, o)       dessin d'une molécule (ORGA.dessinHTML) dans un cadre blanc
@@ -31,6 +32,9 @@
    NOM.atelier(o)                     atelier « infini » : une tâche à la fois, au hasard ou dans l'ordre (faites gardées dans « nomenclature-ateliers »)
    NOM.aidesAtelier(cle, liste), NOM.aidesNommer(liste)   aides d'un atelier, réglées une à une
    NOM.reglagesAides(zone, aides, surChange)   une case à cocher par aide (carte « Réglages » de l'atelier)
+   NOM.ISOMERES, NOM.partieIsomeres(x, op)   dessiner tous les isomères d'une formule brute, un par un
+   NOM.partieUnIsomere(m, exemple, fb)   dessiner un isomère de m, n'importe lequel
+   NOM.paireIsomeres(cas), NOM.autrement(mol)   deux dessins à comparer : isomères, même molécule ou formules différentes
    NOM.partieAutres(fabriquer, op)    partie à refaire avec une autre molécule (« À toi »)
    NOM.PLAN, NOM.menu(cle), NOM.accueil(zone), NOM.marquer(info)
 
@@ -192,13 +196,22 @@
      mode : 'serie'    bouton « Afficher la réponse » (0 point pour la question)
             'exercice' bouton « Voir la correction » toujours disponible
             'cours'    « Afficher la réponse » proposé après une erreur
+     exercice : une partie par lettre ; les lettres terminées se replient (on garde ouverte la dernière faite) ;
+     q.reprise : détails des parties déjà faites (exercice repris en route), cb.apres(etat) après chaque partie
      cb.fin(points, etat) : 2 sans erreur, 1 après au moins une erreur, 0 si une réponse est affichée
      ============================================================ */
   function question(zone, q, cb, mode) {
     mode = mode || 'serie';
     const etat = { erreurs: 0, vue: false, fini: false, details: [] };
     const n = q.parties.length;
-    let rendues = 0, finies = 0;
+    let rendues = 0, finies = 0, derniere = null;
+    // exercice : range une partie terminée dans un bloc à déplier (« a. : juste (revoir) »)
+    function plier(d, p, x, k) {
+      const nom = (/<b>(.*?)<\/b>/.exec(p.q || '') || [])[1] || `Partie ${k + 1}`;
+      const b = el('details', 'ph-faites', `<summary>${nom.replace(/\.$/, '')} : ${x.vue ? 'correction affichée' : x.erreurs ? 'juste après une erreur' : 'juste ✓'} (revoir)</summary>`);
+      d.replaceWith(b);
+      b.appendChild(d);
+    }
     const libAide = mode === 'exercice' ? 'Voir la correction' : 'Afficher la réponse';
     function partie() {
       const p = q.parties[rendues++];
@@ -211,6 +224,7 @@
       let finie = false, erreursIci = 0;
       const api = {
         fini: () => finie || etat.fini,
+        cadreApres: mode !== 'cours',        // séries et exercices : les groupes ne s'entourent qu'après « Valider »
         effacer() { if (!finie) ret.innerHTML = ''; },
         message(h) { if (!finie) ret.innerHTML = `<p class="ph-msg">${h}</p>`; },
         compterErreur() { etat.erreurs++; erreursIci++; aide.classList.remove('hidden'); },
@@ -233,6 +247,11 @@
           ret.innerHTML = `<div class="${vue ? 'callout' : 'callout-success'} er-retour ph-solution"><p><b class="${vue ? '' : 'er-ok'}">${titre}</b>${note ? ' ' + note : ''}</p>${sol ? `<div>${sol}</div>` : ''}</div>`;
         } else ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         finies++;
+        if (cb.apres) cb.apres(etat);          // exercices : garde les parties déjà faites
+        if (mode === 'exercice') {
+          if (derniere) plier(derniere.d, derniere.p, derniere.x, derniere.k);
+          derniere = { d, p, x: etat.details[etat.details.length - 1], k: finies - 1 };
+        }
         if (finies < n) {
           if (rendues < n) {
             partie();
@@ -245,28 +264,86 @@
         }
       }
     }
+    // exercice repris en route : les parties déjà faites sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    deja.forEach((x, k) => {
+      const p = q.parties[rendues++], d = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.correction || p.solution || ''}</div></div>`);
+      zone.appendChild(d);
+      plier(d, p, x, k);
+      finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+    });
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
   }
 
   /* ============================================================
      SÉRIE DE QUESTIONS NOTÉE SUR 20
      opts = { app, badge, titre, intro, questions: () => [q], revoir, suite }
      q = { theme, consigne, enonce, figure(zone), parties, bilan }
+     Série commencée : gardée dans localStorage « nomenclature-series » : { <page>: { g, r: [points] } }.
+     g est la graine du tirage : la même graine redonne les mêmes questions, on reprend donc à la question
+     où l'on s'est arrêté, sans enregistrer les énoncés.
      ============================================================ */
+  const CLE_SERIES = 'nomenclature-series', PAGE_SERIE = location.pathname.split('/').pop().replace('.html', '');
+  function lireSerie() {
+    try { const x = (JSON.parse(localStorage.getItem(CLE_SERIES)) || {})[PAGE_SERIE]; return x && Array.isArray(x.r) && x.r.length ? x : null; } catch (e) { return null; }
+  }
+  function garderSerie(x) {
+    try {
+      const r = JSON.parse(localStorage.getItem(CLE_SERIES)) || {};
+      if (x) r[PAGE_SERIE] = x; else delete r[PAGE_SERIE];
+      localStorage.setItem(CLE_SERIES, JSON.stringify(r));
+    } catch (e) { /* stockage indisponible : rien à faire */ }
+  }
+  /* Tirage sans doublon : neuve = sansDoublon() ; neuve(fabrique) refait la question tant que sa molécule
+     (q.mol : nom ou texte qui l'identifie) est déjà dans la série. */
+  function sansDoublon() {
+    const vus = new Set();
+    return fabrique => {
+      let q;
+      for (let k = 0; k < 60; k++) { q = fabrique(); if (!vus.has(q.mol)) break; }
+      if (q.mol) vus.add(q.mol);
+      return q;
+    };
+  }
+  // exécute f() avec un hasard reproductible (graine g), puis rend le hasard du navigateur
+  function avecGraine(g, f) {
+    const alea = Math.random;
+    let s = g >>> 0;
+    Math.random = () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    try { return f(); } finally { Math.random = alea; }
+  }
   function serie(opts) {
     const app = opts.app;
-    let qs = [], idx = 0, score = 0, recap = [];
+    let qs = [], idx = 0, score = 0, recap = [], graine = 0;
     const pts = v => `${v} pt${v > 1 ? 's' : ''}`;
 
     function intro() {
+      // série commencée et pas finie : on refait le même tirage
+      let deja = lireSerie();
+      if (deja) { qs = avecGraine(deja.g, () => SOM.sansDoublon(opts.questions)); if (deja.r.length >= qs.length) deja = null; }
       app.innerHTML = `<div class="er-card"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">${opts.titre}</h2>${opts.intro || ''}
         <div class="cle" style="margin:14px 0"><p><b class="cle-titre">Barème</b> · ${opts.nombre || 10} questions, notées sur 20 :</p>
           <ul class="er-liste"><li><b>2 points</b> si tout est juste du premier coup ;</li><li><b>1 point</b> si tu y arrives après au moins une erreur ;</li><li><b>0 point</b> si tu affiches la réponse.</li></ul></div>
-        <button type="button" class="btn-primary" data-a="go">Commencer →</button></div>`;
+        ${deja ? `<p class="ph-partie-q">Tu en étais à la question ${deja.r.length + 1} sur ${qs.length}.</p>
+          <div class="er-actions"><button type="button" class="btn-primary" data-a="reprendre">Reprendre à la question ${deja.r.length + 1} →</button>
+          <button type="button" class="btn-secondary" data-a="go">↺ Commencer une nouvelle série</button></div>`
+          : '<button type="button" class="btn-primary" data-a="go">Commencer →</button>'}</div>`;
       app.querySelector('[data-a="go"]').onclick = demarrer;
+      if (deja) app.querySelector('[data-a="reprendre"]').onclick = () => {
+        graine = deja.g; idx = deja.r.length;
+        recap = deja.r.map((p, k) => ({ n: k + 1, p }));
+        score = deja.r.reduce((s, p) => s + p, 0);
+        afficher();
+      };
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() {
+      garderSerie(null);
+      graine = Math.floor(Math.random() * 4294967296);
+      qs = avecGraine(graine, () => SOM.sansDoublon(opts.questions));
+      idx = 0; score = 0; recap = []; afficher();
+    }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -292,6 +369,7 @@
       question(app.querySelector('[data-a="parties"]'), q, {
         fin(p) {
           score += p; recap.push({ n: idx + 1, p });
+          garderSerie(recap.length < qs.length ? { g: graine, r: recap.map(x => x.p) } : null);
           app.querySelector('[data-a="score"]').textContent = pts(score);
           const titre = p === 2 ? 'Bravo, juste du premier coup !' : p === 1 ? 'C\'est juste, après au moins une erreur.' : 'La réponse a été affichée.';
           app.querySelector('[data-a="retour"]').innerHTML = `<div class="${p ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${p ? 'er-ok' : ''}">${titre}</b> +${pts(p)}</p>${q.bilan ? `<p>${q.bilan}</p>` : ''}</div>`;
@@ -312,7 +390,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -348,7 +426,7 @@
                 recommencer : texte du bouton après la dernière tâche (retour à la première) ;
        tirer  : () → élément au hasard (fabrique) ; id(élément) : pour ne pas refaire le même ;
        tache(élément) → { titre, enonce, parties }, construite avec les réglages du moment ;
-       seuil  : tâches faites pour que l'atelier compte comme fait (page marquée faite, bilan affiché s'il y en a un) ;
+       seuil  : tâches réussies (réponse non affichée) pour que l'atelier compte comme fait (page marquée faite, bilan affiché s'il y en a un) ;
                 par défaut : toute la liste, ou 10 pour une fabrique ;
        suivant : texte du bouton (« Molécule suivante → »).
      Renvoie { refaire() (même élément, nouveaux réglages), nouvelle() (un autre élément) }.
@@ -443,16 +521,20 @@
         ${t.enonce ? `<div class="ph-enonce" style="margin-top:12px">${t.enonce}</div>` : ''}<div data-a="parties"></div><div class="er-actions" data-a="suite"></div>`;
       if (defiler) zone.scrollIntoView({ behavior: 'smooth', block: 'start' });
       question(zone.querySelector('[data-a="parties"]'), t, {
-        fin() {
+        fin(_, etat) {
           const st = etatAtelier(opts.cle), id = idDe(element);
-          if (!st.faits.includes(id)) st.faits.push(id);
-          if (!items && st.faits.length > 200) st.faits = st.faits.slice(-200);
-          st.total++;
-          ecrireAteliers(opts.cle, st);
-          if (st.total >= seuil) afficherBilan();
+          // seules les tâches réussies comptent (avec ou sans erreur), pas celles dont la réponse a été affichée
+          if (!etat.vue) {
+            if (!st.faits.includes(id)) st.faits.push(id);
+            if (!items && st.faits.length > 200) st.faits = st.faits.slice(-200);
+            st.total++;
+            ecrireAteliers(opts.cle, st);
+            if (st.total >= seuil) afficherBilan();
+          }
           const s = zone.querySelector('[data-a="suite"]');
           const dernier = opts.ordre && items.indexOf(element) === items.length - 1;
           s.innerHTML = `<button type="button" class="${dernier ? 'btn-secondary' : 'btn-primary'}">${dernier ? opts.recommencer || '↺ Recommencer depuis le début' : opts.suivant || 'Molécule suivante →'}</button>`;
+          if (etat.vue) s.insertAdjacentHTML('afterbegin', '<p class="er-petit" style="flex-basis:100%">Réponse affichée : cette tâche ne compte pas pour finir l\'atelier.</p>');
           s.querySelector('button').onclick = () => nouvelle(true);
           setTimeout(() => s.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
         },
@@ -496,6 +578,123 @@
   }
 
   /* ============================================================
+     ISOMÈRES DE CONSTITUTION (cours 1d, atelier, série 1, exercice 8)
+     ISOMERES : pour chaque formule brute, toutes les molécules à trouver ; quoi : précision de l'énoncé
+       (« alcools »), hors : ce qu'on répond à un isomère qui n'est pas demandé.
+     partieIsomeres(x, op) : l'élève dessine les isomères un par un ; chaque dessin est comparé
+       (ORGA.meme) à ceux déjà trouvés ; op.combien (false : le nombre d'isomères n'est pas donné) ;
+       x.libre : on demande x.mols.length isomères parmi beaucoup d'autres : toute molécule de la bonne
+       formule brute est acceptée, x.mols donne les exemples de la correction (exercice 8 b).
+     ============================================================ */
+  const ISOMERES = [
+    { id: 'C4H10', mols: ['CCCC', 'CC(C)C'] },
+    { id: 'C3H7Cl', mols: ['CCCCl', 'CC(Cl)C'] },
+    { id: 'C5H12', mols: ['CCCCC', 'CC(C)CC', 'CC(C)(C)C'] },
+    { id: 'C3H8O', mols: ['CCCO', 'CC(O)C', 'CCOC'], note: 'CH₃–CH₂–O–CH₃ n\'est pas un alcool : l\'O est au milieu de la chaîne, entre deux C.' },
+    { id: 'C4H8', quoi: 'avec une double liaison', mols: ['C=CCC', 'CC=CC', 'C=C(C)C'], hors: 'c\'est bien un isomère, mais il est cyclique : ici, on cherche ceux qui ont une double liaison' },
+    { id: 'C3H9N', mols: ['CCCN', 'CC(N)C', 'CCNC', 'CN(C)C'], note: 'Le N fait 3 liaisons : il peut être au bout de la chaîne ou au milieu, lié à deux ou trois C.' },
+    { id: 'C4H10O', quoi: 'avec un groupe –OH', mols: ['CCCCO', 'CCC(O)C', 'CC(C)CO', 'CC(C)(O)C'], hors: 'c\'est bien un isomère, mais il n\'a pas de groupe –OH : ici, l\'O doit être au bout d\'une liaison, avec son H' },
+    { id: 'C4H8O', quoi: 'avec un groupe C=O', mols: ['CCCC=O', 'CC(C)C=O', 'CCC(C)=O'], hors: 'c\'est bien un isomère, mais il n\'a pas de groupe C=O' },
+    { id: 'C6H14', mols: ['CCCCCC', 'CC(C)CCC', 'CCC(C)CC', 'CC(C)(C)CC', 'CC(C)C(C)C'] },
+  ];
+  const bruteHTML = b => O.formuleHTML(b);
+  // un dessin de la liste : semi-développée, avec un numéro
+  const vignette = (m, k) => `<div class="nom-mol"><div class="nom-mol-t">Isomère ${k}</div>${O.dessinHTML(m, { ecriture: 'semi' })}</div>`;
+  function partieIsomeres(x, op) {
+    op = op || {};
+    const cibles = x.mols.map(mol), n = cibles.length, combien = op.combien !== false;
+    const toutes = `<div class="nom-mols nom-isos">${cibles.map((m, k) => vignette(m, k + 1)).join('')}</div>${x.note ? `<p>${x.note}</p>` : ''}`;
+    return {
+      type: 'perso',
+      q: op.q != null ? op.q : `Dessine ${combien ? `les <b>${n}</b>` : '<b>tous</b> les'} isomères de formule brute <b>${bruteHTML(x.id)}</b>${x.quoi ? ` <b>${x.quoi}</b>` : ''}, un par un.`,
+      solution: x.note ? `<p>${x.note}</p>` : '', correction: toutes,
+      monter(zone, api) {
+        const trouves = [];                                      // molécules trouvées par l'élève, dans l'ordre
+        const liste = el('div', 'nom-mols nom-isos'), compte = el('p', 'nom-iso-compte'), z = el('div');
+        zone.append(compte, liste, z);
+        const els = ['C'].concat([...new Set(cibles[0].atomes.map(a => a.el))].filter(e => e !== 'C'));
+        const ed = O.editeur(z, { ecriture: op.ecriture || 'semi', ecritures: ['semi', 'topo'], elements: els, choixH: false, surChange: () => api.effacer() });
+        const act = el('div', 'er-actions orga-actions-partie', `<button type="button" class="btn-primary">Ajouter cet isomère</button>${combien ? '' : '<button type="button" class="btn-secondary">Je les ai tous</button>'}`);
+        zone.appendChild(act);
+        const maj = () => {
+          compte.innerHTML = combien ? `Isomères trouvés : <b>${trouves.length} / ${n}</b>` : `Isomères trouvés : <b>${trouves.length}</b>`;
+          liste.innerHTML = trouves.map((m, k) => vignette(m, k + 1)).join('');
+        };
+        const finir = note => { act.remove(); z.remove(); api.reussi(note); };
+        act.querySelector('.btn-primary').onclick = () => {
+          if (api.fini()) return;
+          const m = ed.mol, b = O.formuleBrute(m);
+          const rate = h => { secouer(ed.zoneSvg); api.erreur(h); };
+          if (b !== x.id) return rate(`Ta molécule a pour formule brute ${bruteHTML(b)}, il faut ${bruteHTML(x.id)}. ${b.replace(/H\d*/, '') === x.id.replace(/H\d*/, '') ? 'Les C sont bons, pas les H : vérifie les doubles liaisons et les cycles.' : 'Compte les atomes.'}`);
+          const c = cibles.find(y => O.meme(y, m)) || (x.libre ? O.copier(m) : null);
+          if (!c) return rate(`Même formule brute : ${x.hors || 'mais cette molécule n\'est pas attendue ici'}.`);
+          const deja = trouves.findIndex(y => O.meme(y, c));
+          if (deja >= 0) {
+            const v = liste.children[deja];
+            v.classList.add('nom-iso-deja'); setTimeout(() => v.classList.remove('nom-iso-deja'), 2500);
+            return rate(`C'est l'<b>isomère ${deja + 1}</b>, dessiné autrement : les atomes y sont liés de la même façon.`);
+          }
+          trouves.push(c); maj(); api.effacer();
+          if (combien && trouves.length === n) return finir(`Tu as trouvé ${x.libre ? '' : 'les '}${n} isomères.`);
+          ed.charger('C', {});
+          api.message(combien ? `Isomère ${trouves.length} ajouté. Il en reste ${n - trouves.length}.` : `Isomère ${trouves.length} ajouté. Continue, ou touche « Je les ai tous ».`);
+        };
+        const bTous = act.querySelector('.btn-secondary');
+        if (bTous) bTous.onclick = () => {
+          if (api.fini()) return;
+          if (trouves.length === n) return finir(`Il y a bien ${n} isomères.`);
+          secouer(bTous);
+          const l = Math.max(...cibles.filter(c => !trouves.includes(c)).map(c => O.cheminsLesPlusLongs(c, c.atomes.map(a => a.el === 'C'))[0].length));
+          api.erreur(trouves.length ? `Il en manque. Cherche du côté d'une chaîne de ${l} C.` : 'Tu n\'en as encore ajouté aucun.');
+        };
+        maj();
+        return { montrer() { act.remove(); z.remove(); compte.remove(); liste.innerHTML = cibles.map((m, k) => vignette(m, k + 1)).join(''); } };
+      },
+    };
+  }
+  // dessiner un isomère de m, n'importe lequel ; solution : un exemple ; fb : formule brute (HTML)
+  const partieUnIsomere = (m, exemple, fb) => ({ type: 'perso', q: '', solution: `<p>Même formule brute ${fb}, atomes liés autrement.</p>`,
+    correction: `<div class="nom-mols">${`<div class="nom-mol"><div class="nom-mol-t">Un isomère possible</div>${O.dessinHTML(exemple, { ecriture: 'semi' })}</div>`}</div><p>Même formule brute ${fb}, atomes liés autrement.</p>`,
+    monter(zone, api) {
+      const ed = O.editeur(zone, { ecriture: 'semi', ecritures: ['semi', 'topo'], choixH: false, surChange: () => api.effacer() });
+      const act = el('div', 'er-actions orga-actions-partie', '<button type="button" class="btn-primary">Valider</button>');
+      zone.appendChild(act);
+      act.firstChild.onclick = () => {
+        if (api.fini()) return;
+        const b = O.formuleBrute(ed.mol), voulue = O.formuleBrute(m);
+        const h = b !== voulue ? `Ta molécule a pour formule brute ${O.formuleHTML(b)}, il faut ${O.formuleHTML(voulue)}.` : O.meme(ed.mol, m) ? 'C\'est la molécule de l\'énoncé, dessinée autrement : change la place d\'un atome.' : null;
+        if (h) { secouer(ed.zoneSvg); return api.erreur(h); }
+        act.remove(); ed.figer(); api.reussi();
+      };
+      return { montrer() { zone.innerHTML = ''; } };
+    } });
+  /* La même molécule dessinée autrement (semi-développée) : un C du bout est replié à angle droit
+     et le dessin est retourné ; renvoie les options de ORGA.dessinHTML. */
+  function autrement(m) {
+    const ech = O.ECHELLES.affichage.semi, pos = O.disposer(m, 'semi', { echelle: ech }).map(p => ({ x: -p.x, y: p.y }));
+    const adj = O.adjacence(m), libre = q => pos.every(p => O.geo.dist(p, q) > .7);
+    for (const i of melanger(m.atomes.map((a, k) => k).filter(k => m.atomes[k].el === 'C' && adj[k].length === 1 && adj[k][0].o === 1))) {
+      const v = pos[adj[i][0].j], a0 = O.geo.angleDe(v, pos[i]);
+      const a = melanger([90, 270, 0, 180]).find(x => O.geo.ecart(x, a0) > 45 && O.geo.ecart(x, a0) < 135 && libre({ x: v.x + O.geo.vec(x).x, y: v.y + O.geo.vec(x).y }));
+      if (a != null) { pos[i] = { x: v.x + O.geo.vec(a).x, y: v.y + O.geo.vec(a).y }; break; }
+    }
+    return { ecriture: 'semi', pos };
+  }
+  // deux dessins à comparer : 'iso' (isomères), 'meme' (même molécule), 'autre' (formules brutes différentes)
+  const PAIRES = [['CCCCO', 'CCC(O)C', 'CCCO'], ['CC(C)CO', 'CC(C)(O)C', 'CCCO'], ['CCC(C)CC', 'CC(C)CCC', 'CCCCC'], ['CCC=O', 'CC(C)=O', 'CCCO'], ['CCC(=O)O', 'CC(=O)OC', 'CC(=O)O'],
+    ['CCNC', 'CCCN', 'CCN'], ['CC(Cl)CC', 'CCCCCl', 'CCCCl'], ['CCC(C)=O', 'CCCC=O', 'CCC(O)C'], ['CC(C)C(C)C', 'CC(C)(C)CC', 'CC(C)CC'], ['CCOC', 'CCCO', 'CCO']];
+  function paireIsomeres(cas) {
+    cas = cas || hasard(['iso', 'iso', 'meme', 'autre']);
+    const p = hasard(PAIRES), a = mol(p[0]), b = cas === 'meme' ? a : mol(p[cas === 'iso' ? 1 : 2]);
+    const fa = bruteHTML(O.formuleBrute(a)), fb = bruteHTML(O.formuleBrute(b));
+    return { mol: p[0], enonce: `<div class="nom-mols">${`<div class="nom-mol"><div class="nom-mol-t">Dessin 1</div>${O.dessinHTML(a, { ecriture: 'semi' })}</div>`}<div class="nom-mol"><div class="nom-mol-t">Dessin 2</div>${O.dessinHTML(b, autrement(b))}</div></div>`,
+      parties: [{ type: 'choix', q: 'Que peux-tu dire de ces deux dessins ?', melanger: false,
+        options: [o('iso', 'ce sont deux isomères'), o('meme', 'c\'est la même molécule'), o('autre', 'ni l\'un ni l\'autre : deux molécules sans rapport')], bonne: cas,
+        indice: 'Écris d\'abord les deux formules brutes. Si elles sont identiques, regarde à quoi chaque atome est lié.',
+        solution: `<p>Dessin 1 : ${fa}</p><p>Dessin 2 : ${fb}</p><p>${{ iso: 'Même formule brute, atomes liés autrement : <b>isomères</b>.', meme: 'Même formule brute, et chaque atome est lié aux mêmes atomes : <b>même molécule</b>, dessinée autrement.', autre: 'Formules brutes différentes : <b>pas isomères</b>.' }[cas]}</p>` }] };
+  }
+
+  /* ============================================================
      AIDES DE RÉDACTION (cours, séries, exercices)
      ============================================================ */
   const EC = { developpee: 'Développée', semi: 'Semi-développée', topo: 'Topologique' };
@@ -515,7 +714,7 @@
     return `<div class="nom-mol">${op.titre ? `<div class="nom-mol-t">${op.titre}</div>` : ''}${d}${nom ? `<div class="nom-mol-n">${nom}</div>` : ''}${op.legende || ''}</div>`;
   }
   // la même molécule dans les trois écritures, côte à côte
-  const trois = (s, op) => `<div class="nom-mols nom-mols-3">${['developpee', 'semi', 'topo'].map(ec => molHTML(s, Object.assign({ titre: EC[ec], ecriture: ec }, op))).join('')}</div>`;
+  const trois = (s, op) => `<div class="nom-mols nom-mols-3">${['developpee', 'semi', 'topo'].map(ec => molHTML(s, Object.assign({ titre: EC[ec] + (ec === 'developpee' ? ' (schéma de Lewis)' : ''), ecriture: ec }, op))).join('')}</div>`;
   /* ---------- Familles et groupes caractéristiques côte à côte (présentation du cours 3a) ----------
      familles(cles, op) → HTML : une ligne par famille : la famille ; le groupe écrit et entouré, son nom, une précision.
      op.exemples : true : une colonne de plus, un exemple en topologique, groupe entouré, avec son nom (fiche).
@@ -524,7 +723,7 @@
     alcane: ['alcanes', '', 'aucun groupe', 'seulement des C et des H, liaisons simples', 'CCC(C)C'],
     alcene: ['alcènes', 'C=C', 'double liaison C=C', '', 'C=CCC(C)C'],
     alcool: ['alcools', '–OH', 'groupe hydroxyle', 'sur un C qui ne porte pas de =O', 'CC(C)(C)O'],
-    halogeno: ['halogénoalcanes', '–X', 'groupe halogéno', 'X = F, Cl, Br ou I', 'CCC(C)CC(C)Br'],
+    halogeno: ['halogénoalcanes', '–X', 'groupe halogéno', 'X = F, Cl, Br ou I', 'CCC(C)CC(C)Br'],
     amine: ['amines', '–N', 'groupe amine', 'N lié seulement à des C (et à des H), sans C=O', 'CCCCCN'],
     aldehyde: ['aldéhydes', 'C=O', 'groupe carbonyle', 'C=O en bout de chaîne (le C porte un H)', 'CC=O'],
     cetone: ['cétones', 'C=O', 'groupe carbonyle', 'C=O entre deux C', 'CCCC(C)=O'],
@@ -656,7 +855,7 @@
     const lignesH = Cs.map(i => {
       const nv = O.adjacence(m)[i].length, traits = O.somme(m, i), h = O.nbH(m, i), dbl = traits > nv;
       const quoi = nv === 1 ? 'bout de trait' : 'sommet';
-      return `<li><b>${nomC(i)}</b> (${quoi}) : ${traits} trait${traits > 1 ? 's' : ''}${dbl ? ' (une double liaison compte pour 2)' : ''} → 4 − ${traits} = <b>${h} H</b></li>`;
+      return `<li><b>${nomC(i)}</b> (${quoi}) : ${traits} trait${traits > 1 ? 's' : ''}${dbl ? ' (une double liaison compte pour 2)' : ''} → 4 − ${traits} = <b>${h} H</b></li>`;
     }).join('');
     const autres = m.atomes.map((a, i) => i).filter(i => m.atomes[i].el !== 'C');
     const txtAutres = autres.length ? autres.map(i => { const h = O.nbH(m, i); return `<b>${O.etiquetteH(m.atomes[i].el, h, true)}</b> : 1 ${m.atomes[i].el}${h ? ` et ${h} H` : ''}`; }).join(' ; ') : 'aucun';
@@ -747,6 +946,7 @@
           let finie = false;
           const sous = {
             fini: () => finie || fini || api.fini(),
+            cadreApres: api.cadreApres,
             effacer() { if (!finie) { ret.innerHTML = ''; api.effacer(); } },
             message: h => { if (!finie) api.message(h); },
             compterErreur: () => api.compterErreur(),
@@ -785,15 +985,17 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Représenter les molécules', desc: 'Combien de liaisons ; formules développée, semi-développée et topologique ; passer de l\'une à l\'autre', fiche: 'fiche_1',
+    { n: 1, titre: 'Représenter les molécules', desc: 'Combien de liaisons ; formules développée, semi-développée et topologique ; passer de l\'une à l\'autre ; isomères de constitution', fiche: 'fiche_1',
       sousModules: true,
       parties: [
         { nom: 'Combien de liaisons ?', slug: 'liaisons', cours: 'module_1a_cours', noms: { cours: 'Cours : combien de liaisons ?' } },
         { nom: 'Les trois écritures', slug: 'ecritures', cours: 'module_1b_cours', noms: { cours: 'Cours : les trois écritures' } },
         { nom: 'Passer d\'une écriture à l\'autre', slug: 'passer', cours: 'module_1c_cours', noms: { cours: 'Cours : passer d\'une écriture à l\'autre' } },
+        { nom: 'Isomères de constitution', slug: 'isomeres', cours: 'module_1d_cours', noms: { cours: 'Cours : isomères de constitution' } },
         { nom: 'Prise en main de l\'outil de dessin', simulation: 'module_1_dessin', noms: { simulation: 'Atelier : prise en main de l\'outil de dessin des molécules' } },
         { nom: 'Dessin libre', simulation: 'module_1_libre', noms: { simulation: 'Atelier : dessin libre de molécules' } },
         { nom: 'Changer d\'écriture', simulation: 'module_1_conversion', noms: { simulation: 'Atelier : changer d\'écriture' } },
+        { nom: 'Trouver tous les isomères', simulation: 'module_1_isomeres', noms: { simulation: 'Atelier : trouver tous les isomères' } },
         { nom: 'Représenter les molécules', questions: 'module_1_questions' }] },
     { n: 2, titre: 'Nommer les alcanes', desc: 'Les dix alcanes linéaires, nommer un alcane ramifié et le dessiner à partir de son nom, alcanes cycliques', fiche: 'fiche_2',
       sousModules: true,
@@ -817,7 +1019,7 @@
         { nom: 'Nommer une molécule', simulation: 'module_3_nommer', noms: { simulation: 'Atelier : nommer une molécule' } },
         { nom: 'Dessiner à partir du nom', simulation: 'module_3_dessiner', noms: { simulation: 'Atelier : dessiner une molécule à partir de son nom' } },
         { nom: 'Les familles', questions: 'module_3_questions' }] },
-    { n: 4, titre: 'Exercices', desc: 'Exercices 2 à 10 de la feuille, guidés pas à pas', exercices: 'module_4', exNom: 'Exercices 2 à 10', nbEx: 9 },
+    { n: 4, titre: 'Exercices', desc: 'Exercices 2 à 10 de la feuille, guidés pas à pas', exercices: 'module_4', exNom: 'Exercices 2 à 10', nbEx: 10 },
   ];
   window.SOM.init({ nom: 'Nomenclature', id: 'nomenclature', cleEx: 'nomenclature-exercices', plan: PLAN, flashcards: true });
   const menu = cle => window.SOM.menu(cle);
@@ -826,8 +1028,9 @@
 
   window.NOM = Object.assign(window.NOM || {}, {
     MOINS, fmt, lire, el, secouer, melanger, hasard, entre, o, mol, dessin, PARTIES,
-    question, serie, confettis, atelier, aidesAtelier, aidesNommer, reglagesAides, partieAutres, CLE_AIDES: 'nomenclature-aides',
+    question, serie, sansDoublon, confettis, atelier, aidesAtelier, aidesNommer, reglagesAides, partieAutres, CLE_AIDES: 'nomenclature-aides',
     EC, video, molHTML, trois, familles, partieNom, enchainer, motif, classif, NOMS_EL, diagBrute, partieBrute, nomsFaux, aideTopo, PLUSIEURS, partiesPlusieurs,
+    ISOMERES, partieIsomeres, partieUnIsomere, paireIsomeres, autrement,
     PLAN, menu, accueil, marquer,
   });
 })();

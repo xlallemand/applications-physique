@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : questions — Lunette astronomique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="la.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="la.js"></script>
+<script src="construction.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 2 : 10 questions (situations tirées au hasard).
+   1 à 4. les quatre cas construits sur la figure (axe, foyer, incliné, plan focal objet)
+   5. la bonne figure : faisceau parallèle incliné
+   6. la bonne figure : point du plan focal objet
+   7. règle d'un des quatre cas                 8. faisceau parallèle à l'axe : distance de convergence
+   9. image d'une étoile dans le plan focal     10. deux lentilles : la lunette (figure)
+   ============================================================ */
+const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, CAS } = LA;
+const V = OPT.V;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .02, calc: true, signe: false }, opts);
+
+/* ---------- 1 à 4, 10 : constructions sur la figure ---------- */
+const ENONCES = {
+  axe: 'Un faisceau parallèle à l\'axe optique arrive sur la lentille. Construis son image.',
+  foyer: 'Des rayons issus du point A, placé au foyer objet, arrivent sur la lentille. Construis le faisceau qui sort.',
+  incline: 'Un faisceau parallèle incliné (point B à l\'infini) arrive sur la lentille. Construis son image B′.',
+  plan: 'Des rayons issus du point B, placé dans le plan focal objet, arrivent sur la lentille. Construis le faisceau qui sort.',
+  lunette: 'Un faisceau parallèle issu du point B d\'un astre arrive sur l\'objectif d\'une lunette afocale. Construis son trajet jusqu\'à la sortie de l\'oculaire.',
+};
+function construire(type) {
+  const c = LA.construction(LA.situation(type));
+  return { theme: CAS[type].nom, enonce: `<p>${ENONCES[type]}</p>`, figure: z => c.monter(z), parties: c.parties,
+    bilan: CAS[type].regle };
+}
+
+/* ---------- 5 et 6 : la bonne figure ---------- */
+// faisceau incliné (pente −0,5) sur une lentille f′ = 3 : rayons qui convergent en P, ou qui restent parallèles
+function figIncline(P) {
+  const f = 3, t = -0.5, ys = [2, -1];
+  return LA.dessin({ lentilles: [{ x: 0, f, h: 2.6 }], xmin: -5, xmax: 7, ymax: 3, pas: 18, largeurMax: 300, aria: 'Faisceau parallèle incliné qui traverse la lentille' }, F => {
+    const d = V.norm([1, t]), sur = ys.map(y => [0, y]), dep = sur.map(I => F.bord(I, V.mul(d, -1)));
+    F.poly('fond', [dep[0], sur[0], sur[1], dep[1]]);
+    sur.forEach((I, k) => {
+      F.rayon('rayons', dep[k], I);
+      const e = P ? V.norm(V.sub(P, I)) : d;
+      F.rayon('rayons', I, F.bord(I, e));
+    });
+    if (P) F.S.cercle('textes', F.c(P), 3.5, 'opt-pose');
+  });
+}
+function choixIncline() {
+  const opts = [o('ok', figIncline([3, -1.5])), o('fp', figIncline([3, 0])), o('loin', figIncline([5, -2.5])), o('par', figIncline(null))];
+  return { theme: 'La bonne figure : faisceau incliné', parties: [fq.choix('Un faisceau parallèle incliné traverse la lentille. Quelle figure est juste ?', opts, 'ok', { cls: 'la-choix-fig',
+    indices: { fp: 'Seul un faisceau parallèle à l\'axe converge en F′. Incliné, il converge dans le plan focal image, à la verticale de F′.', loin: 'L\'image d\'un faisceau parallèle est dans le plan focal image (à la verticale de F′).', par: 'Une lentille convergente fait converger un faisceau parallèle : il ne ressort pas parallèle.' },
+    solution: '<p>Le faisceau converge en B′, dans le plan focal image, sur le rayon qui passe par O.</p>' })] };
+}
+// point B du plan focal objet (f′ = 3, hauteur 1,5) : faisceau émergent de direction e, ou convergent en P
+function figPlan(e, P) {
+  const f = 3, B = [-3, 1.5], ys = [2, -1];
+  return LA.dessin({ lentilles: [{ x: 0, f, h: 2.6 }], xmin: -5, xmax: 7, ymax: 3, pas: 18, largeurMax: 300, aria: 'Rayons issus d\'un point du plan focal objet qui traversent la lentille' }, F => {
+    const sur = ys.map(y => [0, y]);
+    F.poly('fond', [B, sur[0], sur[1]]);
+    F.point('textes', B, 'B', { dy: 0.45 });
+    sur.forEach(I => {
+      F.rayon('rayons', B, I);
+      const d = P ? V.norm(V.sub(P, I)) : V.norm(e);
+      F.rayon('rayons', I, F.bord(I, d));
+    });
+  });
+}
+function choixPlan() {
+  const opts = [o('ok', figPlan([3, -1.5])), o('fp', figPlan(null, [3, 0])), o('axe', figPlan([1, 0])), o('sym', figPlan(null, [3, -1.5]))];
+  return { theme: 'La bonne figure : point du plan focal objet', parties: [fq.choix('Des rayons issus du point B du plan focal objet traversent la lentille. Quelle figure est juste ?', opts, 'ok', { cls: 'la-choix-fig',
+    indices: { fp: 'Les rayons ne convergent pas en F′ : B est dans le plan focal objet, son image est à l\'infini.', axe: 'Le faisceau ne sort parallèle à l\'axe que si B est au foyer objet F. Ici, il sort parallèle au rayon BO.', sym: 'B est dans le plan focal objet : l\'image est à l\'infini, les rayons ne se croisent pas.' },
+    solution: '<p>B est dans le plan focal objet : le faisceau sort parallèle au rayon BO, qui n\'est pas dévié.</p>' })] };
+}
+
+/* ---------- 7 : règle ---------- */
+const REGLES = {
+  axe: ['L\'image d\'un faisceau parallèle à l\'axe optique est :', [o('ok', 'le foyer image F′'), o('pf', 'un point du plan focal image, hors de l\'axe'), o('inf', 'à l\'infini'), o('f', 'le foyer objet F')]],
+  incline: ['L\'image d\'un faisceau parallèle incliné sur l\'axe est :', [o('ok', 'dans le plan focal image, sur le rayon qui passe par O'), o('fp', 'le foyer image F′'), o('inf', 'à l\'infini'), o('pfo', 'dans le plan focal objet')]],
+  foyer: ['Des rayons issus du foyer objet F sortent de la lentille :', [o('ok', 'parallèles à l\'axe optique'), o('fp', 'en convergeant en F′'), o('o', 'parallèles au rayon qui passe par O, incliné'), o('div', 'en divergeant')]],
+  plan: ['Des rayons issus d\'un point B du plan focal objet (hors de l\'axe) sortent de la lentille :', [o('ok', 'parallèles au rayon BO'), o('axe', 'parallèles à l\'axe optique'), o('fp', 'en convergeant en F′'), o('pf', 'en convergeant dans le plan focal image')]],
+};
+function regle() {
+  const t = hasard(Object.keys(REGLES)), [q, opts] = REGLES[t];
+  return { theme: 'Foyers et infini', parties: [fq.choix(q, opts, 'ok', { colonne: true, indice: CAS[t].regle, solution: `<p>${CAS[t].regle}</p>` })] };
+}
+
+/* ---------- 8 : faisceau parallèle à l'axe ---------- */
+function convergence() {
+  const C = hasard([2.0, 4.0, 5.0, 8.0, 10, 20]), f = 100 / C;
+  return { theme: 'Faisceau parallèle à l\'axe', enonce: `<p>Un faisceau de lumière parallèle à l'axe optique arrive sur une lentille convergente de vergence C = ${cs(C, 2)} δ.</p>`,
+    parties: [fq.choix('Le faisceau converge :', [o('fp', 'au foyer image F′'), o('f', 'au foyer objet F'), o('inf', 'à l\'infini')], 'fp', { indice: 'Un objet à l\'infini sur l\'axe a son image en F′.', solution: '<p>Il converge au foyer image F′.</p>' }),
+      nb('À quelle distance de la lentille, en centimètres ?', 'OF′ =', f, 'cm', { affiche: cs(f, 3),
+        diag: v => (proche(v, f / 100, .02) ? 'Convertis en centimètres.' : 'OF′ = f′ = 1 / C (en m).'),
+        solution: demo(['f′ = ' + fr('1', 'C'), `= ${fr('1', cs(C, 2))}`, `= ${fmt(+(f / 100).toFixed(4))} m`, `= ${cs(f, 3)} cm`]) })] };
+}
+
+/* ---------- 9 : image d'une étoile ---------- */
+function etoile() {
+  const f = hasard([50, 80, 100, 120]), a = hasard([2.0e-3, 4.0e-3, 5.0e-3, 8.0e-3]), h = f * 10 * a;
+  return { theme: 'Image d\'une étoile', enonce: `<p>Deux étoiles sont vues sous un angle α = ${sci(a, 2)} rad. On forme leur image avec une lentille convergente de distance focale f′ = ${f} cm.</p>`,
+    parties: [fq.choix('Les images des deux étoiles sont :', [o('pf', 'dans le plan focal image'), o('fp', 'toutes les deux en F′'), o('inf', 'à l\'infini')], 'pf', { 
+        indice: 'Les étoiles sont à l\'infini : leurs images sont dans le plan focal image.', solution: '<p>Objets à l\'infini : images dans le plan focal image.</p>' }),
+      nb('Calcule la distance entre les deux images, en millimètres (angle petit : tan α ≈ α).', 'd =', h, 'mm', { rel: .02, affiche: cs(h, 2),
+        diag: v => (proche(v, h / 10, .03) ? 'Convertis f′ en millimètres.' : proche(v, f * a, .03) ? 'Le résultat est en cm : convertis en mm.' : 'd = f′ × tan α ≈ f′ × α : chaque image est sur le rayon qui passe par O.'),
+        solution: demo(['d = f′ × tan α', '≈ f′ × α', `= ${f * 10} × ${sci(a, 2)}`, `= ${cs(h, 2)} mm`]) })] };
+}
+
+LA.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 2 · QUESTIONS', titre: 'L\'infini et le plan focal sont conjugués',
+  intro: '<p class="er-contexte">Constructions des quatre cas sur la figure, choix de la bonne figure, foyers et infini. Les situations changent à chaque série.</p>',
+  questions: () => [construire('axe'), construire('foyer'), construire('incline'), construire('plan'), choixIncline(), choixPlan(), regle(), convergence(), etoile(), construire('lunette')],
+  revoir: { href: 'module_2_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_3a_cours.html', label: 'Module 3 : la lunette astronomique →' },
+});
+LA.menu('module_2_questions');
+</script>
+</body>
+</html>

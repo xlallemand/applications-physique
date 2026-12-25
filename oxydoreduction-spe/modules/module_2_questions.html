@@ -61,7 +61,7 @@ function qH() {
   const n = nb(F, 'H^+', 'g') - nb(T, 'H^+', 'g'), w = nb(T, 'H2O', 'd');
   return { theme: `Équilibrer H avec ${HP}`, enonce: `<p>Demi-équation du couple ${OX.couple(C[k])}, après l'étape 2 :</p>${ecr(T)}`,
     parties: [fq.nombre(`Combien d'ions ${HP} ajoutes-tu à gauche ?`, 'Nombre :', n, HP, { signe: false,
-      diag: v => (w && v === n - w ? `Chaque molécule ${H2O} contient <b>2</b> atomes H : ${w}&nbsp;${H2O}, c'est ${w} × 2 = ${2 * w} atomes H.` : 'Compte tous les atomes H de chaque côté, sans oublier ceux de l\'eau ; un ion H<sup>+</sup> apporte un atome H.'),
+      diag: v => (w && v === n - w ? `Chaque molécule ${H2O} contient <b>2</b> atomes H : ${w}&nbsp;${H2O}, c'est ${w} × 2 = ${2 * w} atomes H.` : 'Compte tous les atomes H de chaque côté, sans oublier ceux de l\'eau ; un ion H<sup>+</sup> apporte un atome H.'),
       solution: ecr(F) })] };
 }
 /* ---------- charge totale d'un membre ---------- */
@@ -72,11 +72,11 @@ function qCharge() {
   const det = L.filter(t => q(t.f)).map(t => (t.coef > 1 ? `${t.coef} × (${fc(q(t.f))})` : `(${fc(q(t.f))})`)).join(' + ');
   const neg = L.find(t => q(t.f) < 0), multi = L.find(t => t.coef > 1);
   return { theme: 'Charge totale d\'un membre', enonce: `<p class="ox-eqn">${L.map(t => kf(t.coef, t.f)).join(' + ')}</p>`,
-    parties: [fq.nombre('Quelle est la charge totale de ce membre ?', 'Charge totale =', v, '', { affiche: fc(v),
+    parties: [fq.nombre('Quelle est la charge totale de ce membre ?', 'Charge totale =', v, '', { affiche: fc(v),
       diag: x => (neg && x === signe && signe !== v ? `${h(neg.f)} porte une charge <b>négative</b> : elle compte en moins.`
         : multi && x === coef && coef !== v ? `N'oublie pas de multiplier chaque charge par le nombre stœchiométrique : ${kf(multi.coef, multi.f)}, c'est ${multi.coef} × (${fc(q(multi.f))}).`
         : `Additionne : ${det}.`),
-      solution: `<p class="ox-eqn">${det} = <span class="c">${fc(v)}</span></p>` })] };
+      solution: `<p class="ox-eqn">${det} = <span class="c">${fc(v)}</span></p>` })] };
 }
 /* ---------- électrons : côté et nombre ---------- */
 function qElectrons() {
@@ -87,9 +87,9 @@ function qElectrons() {
       fq.choix('De quel côté ajoutes-tu les électrons ?', [o('g', 'à gauche'), o('d', 'à droite')], 'g', { melanger: false,
         indices: { d: `Charge totale : ${fc(G)} à gauche, ${fc(D)} à droite. Un électron (−1) fait baisser la charge : on les ajoute du côté où elle est la plus grande, celui de l'oxydant.` },
         solution: `<p>${fc(G)} &gt; ${fc(D)} : les électrons vont à gauche, avec l'oxydant.</p>` }),
-      fq.nombre('Combien d\'électrons ajoutes-tu à gauche ?', 'n =', n, EL, { signe: false,
+      fq.nombre('Combien d\'électrons ajoutes-tu à gauche ?', 'n =', n, EL, { signe: false,
         diag: v => (D && v === Math.abs(G + D) ? `Tu as additionné les charges. La charge de gauche (${fc(G)}) doit descendre à ${fc(D)}.`
-          : `Calcule la charge totale de chaque côté. Avec ${v}&nbsp;${EL} à gauche, la charge de gauche devient ${fc(G)} − ${v} = ${fc(G - v)} ; elle doit valoir ${fc(D)}.`),
+          : `Calcule la charge totale de chaque côté. Avec ${v}&nbsp;${EL} à gauche, la charge de gauche devient ${fc(G)} − ${v} = ${fc(G - v)} ; elle doit valoir ${fc(D)}.`),
         solution: ecr(F) }),
     ] };
 }

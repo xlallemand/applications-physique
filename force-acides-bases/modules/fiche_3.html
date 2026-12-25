@@ -33,9 +33,9 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="relation">
     <h3 class="cours-titre">Relation entre pH et pK<sub>a</sub></h3>
-    ${TAB.demo([`${KA} = ${H3O} × ${A} / [AH]`, `⟺ log ${KA} = log ${H3O} + log(${A} / [AH])`, '> log d\'un produit = somme des log', `⟺ ${M}${PKA} = ${M}pH + log(${A} / [AH])`, `⟺ pH = ${PKA} + log(${A} / [AH])`])}
-    <div class="cle"><p class="som-formule">pH = ${PKA} + log<span class="som-fr"><span>${A}</span><span>[AH]</span></span></p>
-      <p>[AH] > ${A} ⇔ pH < ${PKA} ; [AH] < ${A} ⇔ pH > ${PKA} ; [AH] = ${A} ⇔ pH = ${PKA}.</p></div>
+    ${TAB.demo([`${KA} = ${H3O} × ${A} / [AH]`, `⟺ log ${KA} = log ${H3O} + log(${A} / [AH])`, '> log d\'un produit = somme des log', `⟺ ${M}${PKA} = ${M}pH + log(${A} / [AH])`, `⟺ pH = ${PKA} + log(${A} / [AH])`])}
+    <div class="cle"><p class="som-formule">pH = ${PKA} + log<span class="som-fr"><span>${A}</span><span>[AH]</span></span></p>
+      <p>[AH] > ${A} ⇔ pH < ${PKA} ; [AH] < ${A} ⇔ pH > ${PKA} ; [AH] = ${A} ⇔ pH = ${PKA}.</p></div>
   </section>
 
   <section class="er-card" id="predominance">
@@ -49,15 +49,15 @@ document.getElementById('fiche').innerHTML = `
   <section class="er-card" id="distribution">
     <h3 class="cours-titre">Diagramme de distribution</h3>
     ${FAB.distrib({ pKa: [4.8], noms: ['AH', `A<sup>${M}</sup>`], xmax: 10, lectures: [{ x: 4.8, y: 50 }] })}
-    <div class="cle"><p>Intersection des courbes (50 %) : <b>pH = ${PKA}</b>. %AH + %A<sup>${M}</sup> = 100 % ; avec c la concentration apportée : <b>[AH] + ${A} = c</b> (toutes les formes, pour un polyacide).</p></div>
+    <div class="cle"><p>Intersection des courbes (50 %) : <b>pH = ${PKA}</b>. %AH + %A<sup>${M}</sup> = 100 % ; avec c la concentration apportée : <b>[AH] + ${A} = c</b> (toutes les formes, pour un polyacide).</p></div>
   </section>
 
   <section class="er-card" id="particuliers">
     <h3 class="cours-titre">Couples particuliers</h3>
-    <div class="cle"><p><b class="cle-titre">Indicateur coloré.</b> IndH / Ind<sup>${M}</sup> de couleurs différentes ; couleur de IndH si [IndH] > 10 [Ind<sup>${M}</sup>] ; zone de virage ≈ ${PKA} ${M} 1 à ${PKA} + 1.</p>
-      <p>BBT : ${PKA} = 7,1, 6,0 – 7,6, jaune / bleu ; hélianthine : ${PKA} = 3,4, 3,0 – 4,0, rouge / jaune.</p></div>
-    <div class="cle"><p><b class="cle-titre">Solution tampon.</b> pH qui varie peu par ajout modéré d'acide, de base ou par dilution ; acide faible + base conjuguée à des concentrations voisines ; pH ≈ ${PKA}.</p></div>
-    <div class="cle"><p><b class="cle-titre">Acide α-aminé.</b> COOH / COO<sup>${M}</sup> : ${PKA}<sub>1</sub> ≈ 2 à 5 ; NH<sub>3</sub><sup>+</sup> / NH<sub>2</sub> : ${PKA}<sub>2</sub> ≈ 9 à 10. H<sub>2</sub>N–CHR–COOH n'existe pas (abus d'écriture).</p></div>
+    <div class="cle"><p><b class="cle-titre">Indicateur coloré.</b> IndH / Ind<sup>${M}</sup> de couleurs différentes ; couleur de IndH si [IndH] > 10 [Ind<sup>${M}</sup>] ; zone de virage ≈ ${PKA} ${M} 1 à ${PKA} + 1.</p>
+      <p>BBT : ${PKA} = 7,1, 6,0 – 7,6, jaune / bleu ; hélianthine : ${PKA} = 3,4, 3,0 – 4,0, rouge / jaune.</p></div>
+    <div class="cle"><p><b class="cle-titre">Solution tampon.</b> pH qui varie peu par ajout modéré d'acide, de base ou par dilution ; acide faible + base conjuguée à des concentrations voisines ; pH ≈ ${PKA}.</p></div>
+    <div class="cle"><p><b class="cle-titre">Acide α-aminé.</b> COOH / COO<sup>${M}</sup> : ${PKA}<sub>1</sub> ≈ 2 à 5 ; NH<sub>3</sub><sup>+</sup> / NH<sub>2</sub> : ${PKA}<sub>2</sub> ≈ 9 à 10. H<sub>2</sub>N–CHR–COOH n'existe pas (abus d'écriture).</p></div>
     ${FAB.predo({ pKa: [2.3, 9.7], esp: [CAT, ZW, AN], noms: [`${PKA}<sub>1</sub>`, `${PKA}<sub>2</sub>`] })}
     <div class="fab-figs"><figure>${FAB.alanine(2)}<figcaption>cation</figcaption></figure><figure>${FAB.alanine(1)}<figcaption>zwitterion (alanine)</figcaption></figure><figure>${FAB.alanine(0)}<figcaption>anion</figcaption></figure></div>
   </section>

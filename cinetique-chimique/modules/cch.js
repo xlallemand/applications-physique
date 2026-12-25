@@ -93,8 +93,18 @@
   /* Démonstration ou résolution d'équation : une étape par ligne.
      lignes : tableau de chaînes HTML ; une ligne qui commence par « = », « ⟺ » ou « ⟹ » est décalée
      (suite du calcul) ; une ligne qui commence par « > » est un commentaire (« donc », « avec … ») */
+  // une phrase (au moins 4 mots) passe à la ligne ; une équation ne se coupe qu'avant sa flèche → ; une égalité reste entière
+  const phrase = t => ((t.replace(/<[^>]+>/g, '').match(/[a-zàâéèêîôûç]{2,}/gi) || []).length >= 4);
   const demo = lignes => `<div class="cch-demo">${lignes.filter(Boolean).map(l => {
-    const t = String(l).trim();
+    let t = String(l).trim();
+    const f = t.indexOf(' → ');
+    if (t[0] !== '>' && f > 0) {
+      // la mise en valeur éventuelle (<span class="c">…</span>) est refermée puis rouverte autour de la coupure
+      const m = /^<span class="c">/.test(t) ? ['</span>', '<span class="c">'] : ['', ''];
+      t = `<span class="cch-moitie">${t.slice(0, f)}${m[0]}</span> <span class="cch-moitie">${m[1]}${t.slice(f + 1)}</span>`;
+      return `<p class="cch-demo-eq">${t}</p>`;
+    }
+    if (t[0] !== '>' && phrase(t)) return `<p class="cch-demo-ph">${t}</p>`;
     if (t[0] === '>') return `<p class="cch-demo-com">${t.slice(1).trim()}</p>`;
     return /^(=|⟺|⟹|≈)/.test(t) ? `<p class="cch-demo-suite">${t}</p>` : `<p>${t}</p>`;
   }).join('')}</div>`;
@@ -181,14 +191,40 @@
     return b;
   }
   function juste(v, p) {
+    if (p.min != null) return v >= p.min - 1e-12 && v <= p.max + 1e-12;      // lecture : toute valeur de l'intervalle
     if (p.tol != null) return Math.abs(v - p.valeur) <= p.tol + 1e-12;
     return proche(v, p.valeur, p.rel == null ? .005 : p.rel);
   }
+  /* Arrondi écrit dans la correction : dernier résultat (nombre qui suit = ou ≈) qui est un arrondi de la valeur,
+     avec au moins 2 chiffres, et que la question accepte ; '' si la valeur y est écrite en entier ou s'il n'y en a pas */
+  function commeCorrection(p) {
+    if (!p.valeur || p.entier || Number.isInteger(p.valeur) && Math.abs(p.valeur) < 100) return '';
+    const txt = String(p.solution || p.correction || '').replace(/<sup>/g, '^').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ');
+    const re = /[=≈:]\s*[−-]?((?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:,\d+)?)(?:\s*×\s*10\^([−-]?\d+))?(?![\d,]*\s*(?:×|\^|\/|\+|−\s))/g, v = Math.abs(p.valeur);
+    let m, r = '';
+    while ((m = re.exec(txt))) {
+      if (m[2]) {                                              // a × 10ⁿ : écrit en entier dans la case
+        const n = +m[2].replace('−', '-'), y = lire(m[1]) * Math.pow(10, n);
+        if (/^\d(,\d+)?$/.test(m[1]) && n > 0 && n < 7 && Math.abs(y - v) <= .5 * Math.pow(10, n - (m[1].split(',')[1] || '').length) * (1 + 1e-6) && Math.abs(y - v) <= tolere(p, v)) r = fmt(y);
+        continue;
+      }
+      const t = m[1].replace(/\s/g, ''), x = lire(t), d = (t.split(',')[1] || '').length;
+      if (Math.abs(x - v) < 1e-9 * v) { r = m[1]; continue; }
+      const z = d ? 0 : /0*$/.exec(t)[0].length;               // 2 900 : arrondi à la centaine
+      if (t.replace(/^[0,]+|,/g, '').length - z >= 2 && Math.abs(x - v) <= .5 * Math.pow(10, z - d) * (1 + 1e-6) && Math.abs(x - v) <= tolere(p, v)) r = m[1];
+    }
+    return r && (p.valeur < 0 ? '−' : '') + r;
+  }
+  // plus grand écart accepté par la question
+  const tolere = (p, v) => (p.tol != null ? p.tol : v * (p.rel == null ? .005 : p.rel)) + 1e-12;
+
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
     if (p.cs) return cs(p.valeur, p.cs);
     if (p.dec != null) return fmt(p.valeur, p.dec);
+    const arrondi = commeCorrection(p);                        // sinon : arrondie comme dans la correction
+    if (arrondi) return arrondi;
     if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
     return fmt(p.valeur);
   }
@@ -436,6 +472,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -451,7 +488,21 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
+        const c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.CCH.tout) inst.deplier();
   }
 
@@ -478,7 +529,7 @@
       else app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(niv); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(() => opts.questions(niv)); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -524,7 +575,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>${niv ? `<p class="er-meta">Niveau ${nomNiv()}</p>` : ''}
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${niv ? '<button type="button" class="btn-secondary" data-a="niv">Changer de niveau</button>' : ''}
@@ -741,7 +792,7 @@
         { nom: 'Vitesses volumiques', slug: 'vitesses', cours: 'module_2b_cours', noms: { cours: 'Cours : vitesses volumiques' } },
         { nom: 'Atelier', simulation: 'module_2_simulation', noms: { simulation: 'Atelier : lire une courbe cinétique' } },
         { nom: 'Demi-réaction et vitesses', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Loi de vitesse d\'ordre 1', desc: 'Vitesse proportionnelle à la concentration du réactif, trois façons de reconnaître l\'ordre 1, équation différentielle d[R]/dt = −k[R], solution [R]<sub>0</sub>e<sup>−kt</sup>, ln, t<sub>1/2</sub> = ln 2 / k', fiche: 'fiche_3',
+    { n: 3, titre: 'Loi de vitesse d\'ordre 1', desc: 'Vitesse proportionnelle à la concentration du réactif, trois façons de reconnaître l\'ordre 1, équation différentielle d[R]/dt = −k[R], solution [R]<sub>0</sub>e<sup>−kt</sup>, ln, t<sub>1/2</sub> = ln 2 / k', fiche: 'fiche_3',
       sousModules: true,
       parties: [
         { nom: 'Reconnaître l\'ordre 1', slug: 'ordre1', cours: 'module_3a_cours', noms: { cours: 'Cours : loi de vitesse d\'ordre 1' } },
@@ -755,7 +806,7 @@
         { nom: 'Sites donneurs et accepteurs', slug: 'sites', cours: 'module_4c_cours', noms: { cours: 'Cours : sites donneurs et accepteurs' } },
         { nom: 'Atelier', simulation: 'module_4_simulation', noms: { simulation: 'Atelier : dessiner les flèches courbes' } },
         { nom: 'Mécanismes', questions: 'module_4_questions' }] },
-    { n: 5, titre: 'Exercices', desc: 'Les exercices 1 à 28 de la feuille, guidés pas à pas', exercices: 'module_5', exNom: 'Exercices 1 à 28', nbEx: 28 },
+    { n: 5, titre: 'Exercices', desc: 'Les exercices 1 à 28 de la feuille, guidés pas à pas, et un programme Python à compléter', exercices: 'module_5', exNom: 'Exercices 1 à 28 et P', nbEx: 29 },
   ];
   window.SOM.init({ nom: 'Cinétique chimique', id: 'cinetique-chimique', cleEx: 'cinetique-chimique-exercices', plan: PLAN });
   const menu = cle => window.SOM.menu(cle);

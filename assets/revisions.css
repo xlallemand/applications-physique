@@ -376,7 +376,7 @@ html.rev-en-seance .app-topbar, html.rev-en-seance .app-topbar-spacer { display:
 .rev-imp-corps .rev-tab { font-size: .8em; }
 .rev-imp-corps .rev-tab td, .rev-imp-corps .rev-tab th { padding: .8mm 1.6mm; }
 @media print {
-  @page { size: A4; margin: 0; }
+  /* marges de page nulles : posées par revisions.js (pageCartes) sur l'écran d'impression des cartes seulement */
   html.rev-imprimer, html.rev-imprimer body { background: #fff; padding: 0 !important; margin: 0 !important; }
   html.rev-imprimer body * { visibility: hidden; }
   html.rev-imprimer .rev-feuilles, html.rev-imprimer .rev-feuilles * { visibility: visible; }

@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/sommaire.css">
 <link rel="stylesheet" href="../../assets/cours.css">
 <script src="../../assets/sommaire.js"></script>
+<script src="../../assets/calcul-lignes.js"></script>
 <script src="tab.js"></script>
 <script src="proton.js"></script>
 <script src="../../assets/cours.js"></script>
@@ -51,11 +52,11 @@ function etape1(c) {
       ${TAB.demo(['H<sub>2</sub>O : charge 0', '> devient', 'H<sub>3</sub>O<sup>+</sup> : charge 0 + 1 = +1'])}`)}
     <div class="callout"><p><b>Un peu d'histoire.</b> Boyle (1650) définissait les acides par leur saveur aigre, Arrhenius (1884) par les ions qu'ils libèrent dans l'eau. La définition de <b>Brönsted</b> (1923), celle de la Terminale, parle d'échange de <b>protons</b> (exercice 1).</p></div>`);
   c.aToi(carte, [
-    { parties: [{ type: 'choix', q: 'L\'ion H<sup>+</sup> est :', colonne: true, melanger: false,
+    { parties: [{ type: 'choix', q: 'L\'ion H<sup>+</sup> est :', colonne: true,
       options: [o('p', 'un proton : un atome H qui a perdu son électron'), o('e', 'un électron'), o('n', 'un atome H neutre'), o('o', 'l\'ion oxonium')], bonne: 'p',
       indices: { e: 'H<sup>+</sup> a une charge +, un électron a une charge −.', n: 'Le signe + indique qu\'il a perdu son électron : il n\'est plus neutre.', o: 'L\'ion oxonium, c\'est H<sub>3</sub>O<sup>+</sup>.' },
       solution: '<p>H<sup>+</sup> : un atome d\'hydrogène sans son électron, c\'est-à-dire un proton.</p>' }] },
-    { parties: [{ type: 'choix', q: 'Dans l\'eau, H<sup>+</sup> se fixe sur une molécule d\'eau. Il forme :', melanger: false,
+    { parties: [{ type: 'choix', q: 'Dans l\'eau, H<sup>+</sup> se fixe sur une molécule d\'eau. Il forme :',
       options: [o('ok', 'H<sub>3</sub>O<sup>+</sup>'), o('a', 'HO<sup>−</sup>'), o('b', 'H<sub>3</sub>O'), o('c', 'H<sub>2</sub>O<sup>+</sup>')], bonne: 'ok',
       indices: { a: 'HO<sup>−</sup> a un H de moins que l\'eau : ici, l\'eau gagne un H.', b: 'Le proton apporte aussi sa charge + : H<sub>2</sub>O (0) devient chargé +1.', c: 'L\'eau gagne un H : H<sub>2</sub>O devient H<sub>3</sub>…' },
       solution: '<p class="crs-calc">H<sup>+</sup> + H<sub>2</sub>O → <span class="c">H<sub>3</sub>O<sup>+</sup></span> (ion oxonium)</p>' }] },
@@ -113,7 +114,7 @@ function etape3(c) {
       indices: { cote: 'H<sup>+</sup> est du mauvais côté : l\'acide le libère, il apparaît du côté de la base. Compte les H : à gauche 1 + 1 = 2, à droite 0.', ch: 'NO<sub>3</sub> sans charge : en partant, H<sup>+</sup> emporte une charge +, HNO<sub>3</sub> (0) devient NO<sub>3</sub><sup>−</sup> (−1).' },
       solution: `<p>${demi('nitrique', 1)}</p>` }] },
     { parties: [TAB.partieFormule({ id: 'hypochloreux', n: 1, vers: 'base', q: 'Écris la base conjuguée de l\'acide hypochloreux ClOH.' })] },
-    { parties: [{ type: 'choix', q: 'L\'ion hydrogénosulfure HS<sup>−</sup> est la base d\'un couple. Lequel ?', melanger: false,
+    { parties: [{ type: 'choix', q: 'L\'ion hydrogénosulfure HS<sup>−</sup> est la base d\'un couple. Lequel ?',
       options: [o('ok', `${couple('sulfure', 2)}`), o('a', `HS<sup>−</sup>${' '}/${' '}H<sub>2</sub>S`), o('b', `HS<sup>−</sup>${' '}/${' '}S<sup>2−</sup>`)], bonne: 'ok',
       indices: { a: 'Dans un couple, on écrit l\'acide en premier.', b: 'Dans ce couple, HS<sup>−</sup> est l\'acide. Cherche le couple où il est la base : son acide conjugué a un H et une charge + de plus.' },
       solution: `<p>${couple('sulfure', 2)} : ${demi('sulfure', 2)}</p>` }] },

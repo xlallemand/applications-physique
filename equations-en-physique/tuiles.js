@@ -312,11 +312,50 @@
       }
     });
   }
+  // ── équation trop large pour l'écran : éléments réduits, puis écriture sur deux lignes
+  // (membre de gauche, puis « = membre de droite ») ; plus de défilement à l'horizontale ──
+  function ajuster(z, deuxLignes) {
+    const trop = () => {
+      if (z.scrollWidth > z.clientWidth + 1) return true;
+      if (!z.classList.contains('ep-deux')) return false;
+      // sur deux lignes : le signe = et le membre de droite doivent être sur la même
+      const e = z.querySelector(':scope > .eq-sign').getBoundingClientRect(), d = z.children[2].getBoundingClientRect();
+      return e.bottom < d.top + 1 || e.top > d.bottom;
+    };
+    z.classList.remove('ep-deux');
+    z.style.zoom = ''; z.style.removeProperty('--ep-inv');
+    if (!z.clientWidth || !trop()) return;
+    const essai = min => { for (let k = .92; k >= min; k -= .08) { z.style.zoom = k.toFixed(2); z.style.setProperty('--ep-inv', (1 / k).toFixed(3)); if (!trop()) return true; } return false; };
+    if (deuxLignes ? !essai(.76) : !essai(.5)) {
+      if (!deuxLignes) return;
+      z.style.zoom = ''; z.style.removeProperty('--ep-inv');
+      z.classList.add('ep-deux');
+      if (trop()) essai(.5);
+    }
+    // parenthèses à la hauteur de leur contenu (fonction de la page, quand elle en a)
+    if (typeof window.sizeParens === 'function') window.sizeParens(z);
+  }
+  function ajusterTout() {
+    const z = document.getElementById('currentStepZone');
+    if (z && z.firstElementChild) ajuster(z, true);
+    document.querySelectorAll('.step-row.eq-row, .eq-line-static').forEach(l => ajuster(l, false));
+  }
+  let largeur = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== largeur) { largeur = innerWidth; ajusterTout(); } });
+  if (document.fonts) document.fonts.ready.then(ajusterTout);
+
   function demarrer() {
     preparer(document.body);
-    new MutationObserver(liste => liste.forEach(m => m.addedNodes.forEach(n => {
-      if (n.nodeType === 1 && !n.classList.contains('drag-ghost')) preparer(n.parentElement || n);
-    }))).observe(document.body, { childList: true, subtree: true });
+    ajusterTout();
+    new MutationObserver(liste => {
+      let dessin = false;
+      liste.forEach(m => m.addedNodes.forEach(n => {
+        if (n.nodeType !== 1 || n.classList.contains('drag-ghost') || n.classList.contains('ept-croix')) return;
+        preparer(n.parentElement || n);
+        dessin = true;
+      }));
+      if (dessin) ajusterTout();
+    }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.body) demarrer(); else document.addEventListener('DOMContentLoaded', demarrer);
 

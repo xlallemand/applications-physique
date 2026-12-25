@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : exercices — Lunette astronomique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="la.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="la.js"></script>
+<script src="construction.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/exercices-feuille.js"></script>
+<script src="exercices.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Exercices de la feuille : liste, énoncés, reprise à la question
+   où l'on s'est arrêté et scores (assets/exercices-feuille.js) ;
+   contenu dans exercices.js.
+   Résultats gardés dans le navigateur (clé lunette-astronomique-exercices).
+   ============================================================ */
+FEUILLE.init({
+  app: document.getElementById('app'), moteur: LA, cle: 'lunette-astronomique-exercices', badge: 'MODULE 4',
+  intro: 'Les exercices 1 à 11 de la feuille, dans le même ordre et avec la même numérotation. Chaque exercice est guidé question par question ; la <b>correction détaillée</b> est toujours disponible. Les constructions se font sur la figure. Garde ta calculatrice à portée de main.',
+});
+LA.menu('module_4');
+</script>
+</body>
+</html>

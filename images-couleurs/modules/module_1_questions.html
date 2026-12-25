@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : questions, constructions — Images et couleurs</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="ic.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="ic.js"></script>
+<script src="../../lunette-astronomique/modules/construction.js"></script>
+<script src="../../lunette-astronomique/modules/figures.js"></script>
+<script src="../../lunette-astronomique/modules/algebrique.js"></script>
+<script src="construction-image.js"></script>
+<script src="relations.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 1 : 10 questions sur les constructions (situations tirées au hasard).
+   1. rayon parallèle à l'axe      2. rayon par F             3. la bonne figure parmi quatre
+   4. placer F′ et F (échelle)     5. rayon quelconque (passe par B′)
+   6. retrouver F′ avec l'image    7. décrire une image       8. construire : image réelle réduite
+   9. construire : image réelle agrandie                      10. construire : loupe
+   ============================================================ */
+const { o, tirerSit, sitAlg, hasard, melanger } = LA, V = OPT.V;
+const sansDoublon = (liste, n) => melanger(liste).slice(0, n).map(s => tirerSit([s]));
+
+/* ---------- la figure juste : rayon parallèle à l'axe et rayon par F, tracés juste ou avec une erreur ---------- */
+function figDeux(erreur) {
+  const sit = sitAlg({ f: 2, a: -4, h: 1.5 }), B = [-4, 1.5], I1 = [0, 1.5], I2 = [0, -1.5];
+  return LA.dessin({ lentilles: [{ x: 0, f: 2, h: 2.2 }], xmin: -5.2, xmax: 5.6, ymax: 2.7, pas: 22, largeurMax: 280, places: { 'F′': [2.45, 0.55] }, aria: 'Deux rayons issus de B traversent la lentille' }, F => {
+    LA.objetImage(F, sit, { image: false });
+    F.rayon('rayons', B, I1); F.rayon('rayons', B, I2);
+    F.rayon('rayons', I1, F.bord(I1, erreur === 'axe' ? [1, 0] : erreur === 'F' ? V.norm([2, 1.5]) : V.norm([2, -1.5])));
+    F.rayon('rayons', I2, F.bord(I2, erreur === 'foyer' ? V.norm([2, 1.5]) : [1, 0]));
+  });
+}
+const figureJuste = () => ({ theme: 'La bonne figure', parties: [{ type: 'choix', cls: 'la-choix-fig', q: 'Sur quelle figure les deux rayons issus de B sont-ils bien tracés ?', bonne: 'ok',
+  options: ['ok', 'axe', 'F', 'foyer'].map(e => o(e, figDeux(e))),
+  indices: { axe: 'Le rayon parallèle à l\'axe est dévié : il ressort par F′.', F: 'Le rayon parallèle à l\'axe se rapproche de l\'axe : il ressort en passant par F′.', foyer: 'Le rayon qui passe par F ressort parallèle à l\'axe.' },
+  solution: `<p>${IC.RAYONS.parallele.regle}</p><p>${IC.RAYONS.foyer.regle}</p>` }] });
+
+/* ---------- un seul rayon ---------- */
+function unRayon(type, sit) {
+  const pl = IC.Planche(sit);
+  return { theme: type === 'foyer' ? 'Rayon qui passe par le foyer objet' : 'Rayon parallèle à l\'axe', figure: z => pl.monter(z), parties: [pl.rayon(type)] };
+}
+function quelconque(sit) {
+  const pl = IC.Planche(sit, { image: true });
+  return { theme: 'Un rayon quelconque', enonce: '<p>L\'image A′B′ est déjà construite.</p>', figure: z => pl.monter(z), parties: [pl.rayonVersImage(sit.h / 2)] };
+}
+
+/* ---------- foyers ---------- */
+function foyers() {
+  const e = hasard([2, 5, 10]), pl = IC.Planche(tirerSit(IC.REELLES.filter(s => s.f !== 2.5 && s.f !== 1.5), e), { sansFoyers: true });
+  return { theme: 'Placer les foyers', figure: z => pl.monter(z), parties: [pl.foyer(1), pl.foyer(-1)] };
+}
+function retrouverFoyer(sit) {
+  const pl = IC.Planche(sit, { sansFoyers: true, image: true });
+  return { theme: 'Retrouver le foyer image', enonce: '<p>On connaît l\'objet AB et son image A′B′, mais pas les foyers.</p>', figure: z => pl.monter(z),
+    parties: [pl.rayonVersImage(sit.h, 'Trace la suite du rayon issu de B <b>parallèle à l\'axe optique</b>.'), pl.foyer(1, { lire: true })] };
+}
+
+/* ---------- décrire une image ---------- */
+function decrire() {
+  const sit = hasard([() => tirerSit(IC.PETITES), () => tirerSit(IC.GRANDES), () => tirerSit(IC.LOUPES)])(), n = IC.nature(sit), petite = n.taille === 'petite';
+  return { theme: 'Décrire une image', figure: z => { z.insertAdjacentHTML('beforeend', IC.figImage(sit)); }, parties: [
+    { type: 'choix', q: 'L\'image A′B′ est :', bonne: n.reelle ? 'r' : 'v', options: [o('r', 'réelle'), o('v', 'virtuelle')],
+      indices: { r: 'Les rayons qui sortent s\'écartent : seuls leurs prolongements se croisent.', v: 'Les rayons qui sortent de la lentille se croisent vraiment.' },
+      solution: n.reelle ? '<p>Les rayons se croisent après la lentille : image réelle.</p>' : '<p>Seuls les prolongements des rayons se croisent : image virtuelle.</p>' },
+    { type: 'choix', q: 'Par rapport à AB, elle est :', bonne: n.droite ? 'd' : 'r', options: [o('d', 'droite'), o('r', 'renversée')],
+      indices: { d: 'B est au-dessus de l\'axe, B′ est en dessous.', r: 'B et B′ sont du même côté de l\'axe.' }, solution: n.droite ? '<p>B et B′ sont tous les deux au-dessus de l\'axe : image droite.</p>' : '<p>B est au-dessus de l\'axe, B′ en dessous : image renversée.</p>' },
+    { type: 'choix', q: 'Et sa taille ?', bonne: petite ? 'p' : 'g', options: [o('p', 'plus petite que AB'), o('g', 'plus grande que AB')], indice: 'Compare les longueurs des deux flèches.',
+      solution: `<p>La flèche A′B′ est plus ${petite ? 'courte' : 'longue'} que la flèche AB.</p>` }] };
+}
+
+/* ---------- constructions complètes ---------- */
+function construire(theme, sit, types) {
+  const pl = IC.Planche(sit);
+  return { theme, consigne: 'Construis l\'image A′B′ de l\'objet AB.', figure: z => pl.monter(z), parties: pl.construction(types) };
+}
+LA.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 1 · QUESTIONS', titre: 'Construire l\'image d\'un objet',
+  intro: '<p class="er-contexte">Rayons particuliers, foyers, image réelle, loupe : tout se fait sur la figure. Les situations changent à chaque série.</p>',
+  questions() {
+    const [p1, p2, p3] = sansDoublon(IC.PETITES, 3), [g1, g2] = sansDoublon(IC.GRANDES, 2);
+    return [unRayon('parallele', g1), unRayon('foyer', p1), figureJuste(), foyers(), quelconque(tirerSit(IC.GRANDES)), retrouverFoyer(p2), decrire(),
+      construire('Construire une image réelle', p3, hasard([['parallele', 'centre'], ['foyer', 'centre']])), construire('L\'objet se rapproche du foyer', g2, hasard([['parallele', 'centre'], ['parallele', 'foyer']])),
+      construire('La loupe', tirerSit(IC.LOUPES), ['parallele', 'centre'])];
+  },
+  revoir: { href: 'module_1_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_2a_cours.html', label: 'Module 2 : grandeurs algébriques →' },
+});
+IC.menu('module_1_questions');
+</script>
+</body>
+</html>

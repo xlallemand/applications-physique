@@ -183,7 +183,7 @@
   function sensLumiere(F) {
     const y = F.ymax - 0.6, x = F.xmin + 0.4;
     F.S.fleche('textes', F.c([x, y]), F.c([x + 2.2, y]), 'opt-objet lt-sens');
-    F.S.texte('textes', F.c([x + 2.5, y]), 'sens de la lumière', { ancre: 'start', taille: 12, cls: 'lt-g-txt' });
+    F.S.texte('textes', F.c([x + 2.5, y]), F.xmin > -7.4 ? 'lumière' : 'sens de la lumière', { ancre: 'start', taille: 12, cls: 'lt-g-txt' });
   }
 
   Object.assign(LT, { TYPES, TYPES_REBOURS, DIAG_LENTILLE, particulier, rebours, figure, tracer, diagFoyer, sensLumiere });

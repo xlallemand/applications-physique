@@ -170,6 +170,8 @@
   }
   function juste(v, p) {
     if (p.tol != null) return Math.abs(v - p.valeur) <= p.tol + 1e-12;
+    // données à 2 chiffres significatifs : l'arrondi à 2 chiffres est juste aussi (130 mW pour 129)
+    if (p.cs2 && proche(v, +p.valeur.toPrecision(2), 1e-9)) return true;
     return proche(v, p.valeur, p.rel == null ? .005 : p.rel);
   }
   // valeur affichée par « Afficher la réponse »
@@ -178,16 +180,21 @@
     if (p.cs) return cs(p.valeur, p.cs);
     if (p.dec != null) return fmt(p.valeur, p.dec);
     if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
-    return fmt(p.valeur);
+    // la valeur exacte si elle est courte, 3 chiffres significatifs sinon (93,3 et pas 93,3333)
+    const v = p.valeur;
+    return Number.isInteger(v) || p.tol != null || p.rel < .005 || Math.abs(v - +v.toPrecision(4)) < 1e-9 * Math.abs(v) ? fmt(v) : fmt(+v.toPrecision(3));
   }
 
-  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.diag(v), p.indice
+  // icône calculatrice après l'unité (p.calc : valeur qui se calcule à la calculatrice, charte §7)
+  const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
+  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.cs2 (arrondi à 2 chiffres accepté), p.unite, p.calc, p.diag(v), p.indice
   function pNombre(zone, p, api) {
     const d = el('div', 'ph-valeur');
     if (p.label) d.appendChild(el('span', 'ph-lab', p.label));
     const ch = champ({ signe: p.signe });
     d.appendChild(ch.el);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     ch.input.addEventListener('input', () => api.effacer());
@@ -219,6 +226,7 @@
       const c = champ({ petit: true, aria: m.aria || 'Nombre à compléter' });
       c.m = m; champs.push(c); grp.appendChild(c.el);
     });
+    if (p.calc) grp.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     champs.forEach((c, k) => {
@@ -258,6 +266,7 @@
     s.appendChild(a.el); s.appendChild(el('span', 'ph-x10', '× 10')); s.appendChild(n.el);
     d.appendChild(s);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     [a, n].forEach(c => {
@@ -515,6 +524,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -530,7 +540,21 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
+        const c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.EP.tout) inst.deplier();
   }
 
@@ -552,7 +576,7 @@
       app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(opts.questions); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -598,7 +622,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -726,6 +750,12 @@
     // une cote posée sur l'axe des temps (durée Δt) se dessine sous les graduations
     const coteBas = c => Math.abs(c.y1 - c.y2) < 1e-9 && Math.abs(c.y1 - Math.max(o.ymin, Math.min(0, o.ymax))) < 1e-9;
     const m = { g: o.mg, d: 22, h: o.mh, b: (o.cotes || []).some(coteBas) ? 52 : 30 };
+    // place d'une cote verticale écrite à droite de sa flèche (≈ 8 px par caractère), pour qu'elle ne soit jamais coupée
+    (o.cotes || []).forEach(c => {
+      if (Math.abs(c.y1 - c.y2) < 1e-9 || c.pos === 'gauche') return;
+      const f = (c.x1 - o.xmin) / (o.xmax - o.xmin), t = String(c.t || '').length * 8 + 9;
+      m.d = Math.max(m.d, Math.ceil((t - (1 - f) * (W - m.g)) / f));
+    });
     const L = W - m.g - m.d, HH = H - m.h - m.b;
     const px = x => +(m.g + (x - o.xmin) / (o.xmax - o.xmin) * L).toFixed(1);
     const py = y => +(m.h + (o.ymax - y) / (o.ymax - o.ymin) * HH).toFixed(1);
@@ -754,7 +784,9 @@
     s += o.ymin < 0 ? `<text x="${X0 - 6}" y="${Y0 + 4}" text-anchor="end" class="ep-g-grad">0</text>` : `<text x="${X0 - 6}" y="${Y0 + 17}" text-anchor="end" class="ep-g-grad">0</text>`;
     // noms des axes
     s += `<text x="${px(o.xmax) + 16}" y="${Y0 - 9}" text-anchor="end" class="ep-g-nom">${o.nomX || 't (s)'}</text>`;
-    s += `<text x="${X0 - (o.decalNomY || 8)}" y="${py(o.ymax) - 16}" text-anchor="end" class="ep-g-nom">${o.nomY || ''}</text>`;
+    // nom de l'axe vertical à gauche de la flèche, ou aligné sur le bord gauche s'il est trop long (≈ 8 px par caractère)
+    const nY = o.nomY || '', xY = X0 - (o.decalNomY || 8), longY = nY.length * 8 > xY;
+    s += `<text x="${longY ? 2 : xY}" y="${py(o.ymax) - (longY ? 24 : 16)}" text-anchor="${longY ? 'start' : 'end'}" class="ep-g-nom">${nY}</text>`;
     // pointillés
     (o.traits || []).forEach(([x1, y1, x2, y2]) => { s += `<line x1="${px(x1)}" y1="${py(y1)}" x2="${px(x2)}" y2="${py(y2)}" class="ep-g-trait"/>`; });
     // courbes
@@ -794,8 +826,8 @@
      ============================================================ */
   function partieAire(o) {
     const ut = o.ut || 's';
-    return { type: 'perso', aire: o, q: o.q || `Règle le début et la fin de l'intervalle : de t = ${fmt(o.de)} ${ut} à t = ${fmt(o.a)} ${ut}. L'aire sous la courbe se hachure.`,
-      solution: o.solution || `<p>Intervalle de t = ${fmt(o.de)} ${ut} à t = ${fmt(o.a)} ${ut}.</p>`, monter: (zone, api) => outilAire(zone, o, api) };
+    return { type: 'perso', aire: o, q: o.q || `Règle le début et la fin de l'intervalle : de t = ${fmt(o.de)} ${ut} à t = ${fmt(o.a)} ${ut}. L'aire sous la courbe se hachure.`,
+      solution: o.solution || `<p>Intervalle de t = ${fmt(o.de)} ${ut} à t = ${fmt(o.a)} ${ut}.</p>`, monter: (zone, api) => outilAire(zone, o, api) };
   }
   function outilAire(zone, o, api) {
     const g = Object.assign({ mh: 40, decalNomY: 18 }, o.g), pas = o.pas || g.pasX, ut = o.ut || 's';
@@ -831,8 +863,8 @@
       svg.setAttribute('viewBox', `0 0 ${W} ${ech.H}`);
       svg.setAttribute('width', W); svg.setAttribute('height', ech.H);
       svg.innerHTML = ech.contenu;
-      d.querySelector('[data-v="1"]').textContent = `t₁ = ${fmt(t1)} ${ut}`;
-      d.querySelector('[data-v="2"]').textContent = `t₂ = ${fmt(t2)} ${ut}`;
+      d.querySelector('[data-v="1"]').textContent = `t₁ = ${fmt(t1)} ${ut}`;
+      d.querySelector('[data-v="2"]').textContent = `t₂ = ${fmt(t2)} ${ut}`;
     }
     const caler = t => Math.max(xmin, Math.min(xmax, Math.round((t - xmin) / pas) * pas + xmin));
     function bouger(k, t) {
@@ -878,8 +910,8 @@
       if (okA && okB) { t1 = a; t2 = b; figer(); api.reussi(); return; }
       if (a === b) { secouer(boite); api.message('Écarte les deux poignées : l\'intervalle est vide.'); return; }
       const msg = [];
-      if (!okA) msg.push(`le <b>début</b> de l'intervalle doit être à t = ${fmt(o.de)} ${ut} (tu as mis ${fmt(a)} ${ut})`);
-      if (!okB) msg.push(`la <b>fin</b> de l'intervalle doit être à t = ${fmt(o.a)} ${ut} (tu as mis ${fmt(b)} ${ut})`);
+      if (!okA) msg.push(`le <b>début</b> de l'intervalle doit être à t = ${fmt(o.de)} ${ut} (tu as mis ${fmt(a)} ${ut})`);
+      if (!okB) msg.push(`la <b>fin</b> de l'intervalle doit être à t = ${fmt(o.a)} ${ut} (tu as mis ${fmt(b)} ${ut})`);
       api.erreur(msg.join(' ; ').replace(/^l/, 'L') + '. Lis les dates sous l\'axe des temps.');
       secouer(boite);
     };
@@ -992,8 +1024,8 @@
         : `<path d="M${xm + lf / 2},${yl + 18} h-${lf - 10}" class="ep-s-elec"/><path d="M${xm - lf / 2},${yl + 18} l11,-6 v12 z" class="ep-s-elec-f"/>`;
       s += `<text x="${xl}" y="${yl + 42}" text-anchor="end" class="ep-s-t2">${T ? 'électricité produite' : 'électricité consommée'}</text>`;
       // altitudes et noms des bassins
-      s += `<text x="${Math.max(6, xh - lh)}" y="${yh - 26}" class="ep-s-t">Bassin supérieur</text><text x="${Math.max(6, xh - lh)}" y="${yh - 10}" class="ep-s-v">z = 1 590 m</text>`;
-      s += `<text x="${Math.min(W - 6, xb + lb)}" y="${yb + 40}" text-anchor="end" class="ep-s-t">Bassin inférieur</text><text x="${Math.min(W - 6, xb + lb)}" y="${yb + 56}" text-anchor="end" class="ep-s-v">z = 770 m</text>`;
+      s += `<text x="${Math.max(6, xh - lh)}" y="${yh - 26}" class="ep-s-t">Bassin supérieur</text><text x="${Math.max(6, xh - lh)}" y="${yh - 10}" class="ep-s-v">z = 1 590 m</text>`;
+      s += `<text x="${Math.min(W - 6, xb + lb)}" y="${yb + 40}" text-anchor="end" class="ep-s-t">Bassin inférieur</text><text x="${Math.min(W - 6, xb + lb)}" y="${yb + 56}" text-anchor="end" class="ep-s-v">z = 770 m</text>`;
       // débit, dans la montagne sous la pente
       const mx = (xs1 + xs2) / 2 - 16, my = (yh + yb) / 2 + 40;
       s += `<text x="${mx}" y="${my}" text-anchor="end" class="ep-s-v">${T ? '216' : '135'} m³/s</text>`;
@@ -1020,11 +1052,11 @@
      PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js)
      ============================================================ */
   const PLAN = [
-    { n: 1, titre: 'Rendement et schéma de conversion', desc: 'Formes d\'énergie, schéma de conversion, rendement η = P<sub>u</sub> / P<sub>a</sub>', fiche: 'fiche_1',
+    { n: 1, titre: 'Rendement et schéma de conversion', desc: 'Formes d\'énergie, schéma de conversion, rendement η = P<sub>u</sub> / P<sub>a</sub>', fiche: 'fiche_1',
       parties: [{ nom: 'Rendement et schéma de conversion', simulation: 'module_1_simulation', cours: 'module_1_cours', questions: 'module_1_questions', noms: { simulation: 'Activité : la STEP' } }] },
-    { n: 2, titre: 'Puissance moyenne et instantanée', desc: 'P = E / Δt ; la puissance instantanée est la dérivée de l\'énergie', fiche: 'fiche_2',
+    { n: 2, titre: 'Puissance moyenne et instantanée', desc: 'P = E / Δt ; la puissance instantanée est la dérivée de l\'énergie', fiche: 'fiche_2',
       parties: [{ nom: 'Puissance moyenne et instantanée', cours: 'module_2_cours', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Calcul de l\'énergie', desc: 'E = P × Δt, aire sous la courbe P(t), autonomie', fiche: 'fiche_3',
+    { n: 3, titre: 'Calcul de l\'énergie', desc: 'E = P × Δt, aire sous la courbe P(t), autonomie', fiche: 'fiche_3',
       parties: [{ nom: 'Calcul de l\'énergie', cours: 'module_3_cours', questions: 'module_3_questions' }] },
     { n: 4, titre: 'Exercices du manuel', desc: 'Les exercices 7 à 16 (p. 30 à 32), guidés pas à pas', exercices: 'module_4', exNom: 'Exercices 7 à 16', nbEx: 10 },
   ];

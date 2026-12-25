@@ -28,6 +28,7 @@
                                    t : date en ms (unique), ok : 1 juste du premier coup, 0,5 juste après erreur, 0 solution affichée
      calcul-numerique-decouverte   { faits: [<numéro de l'étape>, …] }
      calcul-numerique-test         { themes: { <thème>: date }, acquis: { <id>: date } }
+     calcul-numerique-encours      séance ou test interrompu, à reprendre (modules/seance.js) ; propre à l'appareil
      calcul-numerique-defi         { n, meilleur: { j, t } } (modules/defi.js)
 
    API :
@@ -404,7 +405,8 @@
     return s.taux < 0.8 || s.n < MIN_OCC ? 2 : 3;
   }
   /* Plan d'une séance de 5 questions : [{ comp, raison }]
-     - ids donnés (adresse #comp=…) ou réglage « Je choisis » : ces compétences, à tour de rôle ;
+     - ids donnés (adresse #comp=…) ou réglage « Je choisis » : ces compétences, à tour de rôle
+       (plus de 5 : les 5 vues le moins récemment, les autres viennent aux séances suivantes) ;
      - automatique, dans le thème choisi : compétences du thème dont les prérequis sont maîtrisés,
        et les prérequis d'un autre thème qui bloquent le thème. D'abord celles à retravailler, sinon
        une nouvelle compétence (la plus basse dans la progression) ; 3 ou 4 questions dessus, une autre
@@ -417,7 +419,7 @@
     const plan = [];
     const parNiveau = l => l.sort((a, b) => R[a.comp].niveau - R[b.comp].niveau);
     if (choisis.length) {
-      const l = choisis.slice().sort((a, b) => R[a].niveau - R[b].niveau);
+      const l = choisis.slice().sort((a, b) => (choisis.length > 5 ? stats(a).der - stats(b).der : 0) || R[a].niveau - R[b].niveau);
       for (let i = 0; plan.length < 5; i++) plan.push({ comp: l[i % l.length], raison: 'choisie' });
       return parNiveau(plan);
     }
@@ -654,6 +656,8 @@
       d.id = c.id;
       const t = bouton('cn-fr-t', '<span>' + c.titre + (c.cle ? ' <span class="cn-cle">clé</span>' : '') + ' <span class="cn-niv">niv. ' + c.niveau + '</span></span><span class="cn-chev" aria-hidden="true">▾</span>', () => {
         FI.comp = FI.comp === c.id ? null : c.id;
+        // l'adresse suit la fiche ouverte : un lien vers une fiche déjà ouverte puis refermée marche encore
+        history.replaceState(null, '', '#' + (FI.comp || FI.choix));
         dessiner();
         if (FI.comp) versVue(document.getElementById(c.id));
       });

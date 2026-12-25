@@ -72,21 +72,21 @@ new TE.Cours(document.getElementById('etapes'), [
   (cours) => {
     const k = cours.carte('1. Le courant électrique et le corps humain');
     cours.ajouter(k, `<div class="cours-bloc">
-        <p>Ce n'est pas la tension qui blesse, c'est le <b>courant qui traverse le corps</b>. Le corps humain se comporte comme un conducteur ohmique de résistance R (environ 1 kΩ sous 230 V, peau sèche) : l'intensité vaut I = U / R.</p>
+        <p>Ce n'est pas la tension qui blesse, c'est le <b>courant qui traverse le corps</b>. Le corps humain se comporte comme un conducteur ohmique de résistance R (environ 1 kΩ sous 230 V, peau sèche) : l'intensité vaut I = U / R.</p>
         ${EFFETS}
         <div class="cle"><p><b class="cle-titre">À retenir.</b> Dès 10 mA, on ne peut plus lâcher le conducteur ; à partir de 30 mA, le courant peut être mortel. Le danger augmente avec l'intensité et avec la durée du passage du courant.</p></div>
       </div>
       <div class="cours-exemple">
         <p class="cours-exemple-t">Exemple (exercice 14)</p>
-        <p>Une personne touche un fil sous la tension du secteur, U = 230 V. Sa résistance vaut alors R = 1 kΩ = 1 000 Ω.</p>
-        ${calc(`I = ${TE.fr('U', 'R')} = ${TE.fr('230', '1 000')} = 0,23 A = ${c('230 mA')}`)}
+        <p>Une personne touche un fil sous la tension du secteur, U = 230 V. Sa résistance vaut alors R = 1 kΩ = 1 000 Ω.</p>
+        ${calc(`I = ${TE.fr('U', 'R')} = ${TE.fr('230', '1 000')} = 0,23 A = ${c('230 mA')}`)}
         <p>230 mA dépasse largement le seuil de fibrillation cardiaque (40 à 50 mA) : ce contact est <b>mortel</b>.</p>
       </div>`);
     TE.aToi(k, [
-      { titre: 'Exercice 14 (suite) : sous une tension de contact U = 50 V, la résistance du corps (peau sèche) vaut environ R = 2 kΩ.', parties: [
-        fq.nombre('Calcule l\'intensité du courant qui traverse le corps, en milliampères.', 'I =', 25, 'mA', { diag: v => proche(v, .025) ? 'Exprime le résultat en milliampères : 1 A = 1 000 mA.' : proche(v, 100000) ? 'I = U / R : on divise la tension par la résistance (en ohms).' : 'I = U / R, avec R = 2 000 Ω.', solution: calc(`I = ${TE.fr('50', '2 000')} = 0,025 A = ${c('25 mA')}`) }),
-        fq.choix('Ce courant de 25 mA :', [o('ok', 'dépasse le seuil de non-lâcher : 50 V n\'est pas sans danger'), o('a', 'est trop faible pour être ressenti'), o('b', 'arrête le cœur')], 'ok',
-          { indice: 'Compare 25 mA aux valeurs du tableau.', solution: '25 mA &gt; 10 mA : la personne ne peut plus lâcher. Une tension de 50 V n\'est pas assez basse pour protéger à coup sûr les personnes.' }),
+      { titre: 'Exercice 14 (suite) : sous une tension de contact U = 50 V, la résistance du corps (peau sèche) vaut environ R = 2 kΩ.', parties: [
+        fq.nombre('Calcule l\'intensité du courant qui traverse le corps, en milliampères.', 'I =', 25, 'mA', { diag: v => proche(v, .025) ? 'Exprime le résultat en milliampères : 1 A = 1 000 mA.' : proche(v, 100000) ? 'I = U / R : on divise la tension par la résistance (en ohms).' : 'I = U / R, avec R = 2 000 Ω.', solution: calc(`I = ${TE.fr('50', '2 000')} = 0,025 A = ${c('25 mA')}`) }),
+        fq.choix('Ce courant de 25 mA :', [o('ok', 'dépasse le seuil de non-lâcher : 50 V est une limite haute, pas une tension sans danger'), o('a', 'est trop faible pour être ressenti'), o('b', 'arrête le cœur')], 'ok',
+          { indice: 'Compare 25 mA aux valeurs du tableau.', solution: '<p>25 mA &gt; 10 mA : la personne ne peut plus lâcher.</p><p>50 V est la <b>limite haute</b> de la très basse tension (peau sèche). Quand la peau est mouillée, sa résistance diminue : on choisit alors <b>25 V</b> ou <b>12 V</b>.</p>' }),
       ] },
       { parties: [fq.choix('Ce qui est dangereux pour le corps humain, c\'est avant tout :', [o('ok', 'l\'intensité du courant qui le traverse'), o('a', 'la puissance de l\'appareil'), o('b', 'la fréquence du courant'), o('c', 'la longueur du fil')], 'ok',
         { indice: 'Regarde la première colonne du tableau.', solution: 'Les effets dépendent de l\'intensité du courant qui traverse le corps (et de la durée).' })] },
@@ -105,14 +105,14 @@ new TE.Cours(document.getElementById('etapes'), [
       </div>
       <div class="cours-exemple">
         <p class="cours-exemple-t">Exemple (exercice 12)</p>
-        <p>Un four porte l'indication « 230 V ~ 50 Hz 2 600 W ». C'est une résistance chauffante : k = 1, donc S = P = 2 600 VA.</p>
-        ${calc(`I = ${TE.fr('S', 'U')} = ${TE.fr('2 600', '230')} = ${c('11,3 A')}`)}
+        <p>Un four porte l'indication « 230 V ~ 50 Hz 2 600 W ». C'est une résistance chauffante : k = 1, donc S = P = 2 600 VA.</p>
+        ${calc(`I = ${TE.fr('S', 'U')} = ${TE.fr('2 600', '230')} = ${c('11,3 A')}`)}
         <p>Le disjoncteur (ou le fusible) de 16 A convient : 11,3 A &lt; 16 A.</p>
       </div>`);
     TE.aToi(k, [
       { titre: 'Exercice 17 : on branche sur une multiprise un grille-pain (230 V – 3,5 A) et une bouilloire (230 V – 6,5 A).', parties: [
         fq.choix('Sur la multiprise, les deux appareils sont branchés :', [o('ok', 'en dérivation'), o('a', 'en série')], 'ok', { melanger: false, indice: 'Chaque appareil reçoit les 230 V de la prise.', solution: 'En dérivation : chacun est alimenté sous 230 V.' }),
-        fq.nombre('Calcule l\'intensité du courant qui sort de la prise murale quand les deux fonctionnent.', 'I =', 10, 'A', { diag: v => proche(v, 3) ? 'En dérivation, les intensités s\'additionnent.' : 'I = 3,5 + 6,5.', solution: calc(`I = 3,5 + 6,5 = ${c('10 A')}`) }),
+        fq.nombre('Calcule l\'intensité du courant qui sort de la prise murale quand les deux fonctionnent.', 'I =', 10, 'A', { diag: v => proche(v, 3) ? 'En dérivation, les intensités s\'additionnent.' : 'I = 3,5 + 6,5.', solution: calc(`I = 3,5 + 6,5 = ${c('10 A')}`) }),
         fq.choix('La prise est protégée par un fusible de 25 A. Peut-on faire fonctionner les deux appareils en même temps ?', [o('ok', 'oui, car 10 A &lt; 25 A'), o('a', 'non, car 10 A &lt; 25 A'), o('b', 'non, la multiprise va fondre')], 'ok',
           { indice: 'Le fusible coupe si l\'intensité dépasse 25 A.', solution: '10 A &lt; 25 A : le fusible ne fond pas, on peut faire fonctionner les deux appareils.' }),
       ] },
@@ -136,12 +136,12 @@ new TE.Cours(document.getElementById('etapes'), [
       <div class="cours-exemple">
         <p class="cours-exemple-t">Exemple</p>
         <p>Un lave-linge mal isolé : 10,000 A entrent par la phase, 9,965 A ressortent par le neutre.</p>
-        ${calc(`Fuite : 10,000 − 9,965 = 0,035 A = ${c('35 mA')} &gt; 30 mA : le disjoncteur différentiel coupe.`)}
+        ${calc(`Fuite : 10,000 − 9,965 = 0,035 A = ${c('35 mA')} &gt; 30 mA : le disjoncteur différentiel coupe.`)}
       </div>`);
     TE.aToi(k, [
       { parties: [fq.choix('Le disjoncteur différentiel 30 mA protège :', [o('ok', 'les personnes, contre les fuites de courant'), o('a', 'les biens, contre les surintensités'), o('b', 'les appareils, contre les surtensions')], 'ok',
         { indice: '30 mA est le seuil de paralysie respiratoire.', solution: 'Il détecte une fuite de courant (qui peut passer par une personne) dès 30 mA : il protège les personnes.' })] },
-      { parties: [fq.nombre('Par la phase, 6,000 A entrent dans un appareil ; par le neutre, 5,980 A en ressortent. Calcule le courant de fuite, en milliampères.', 'fuite =', 20, 'mA', { diag: v => proche(v, .02) ? 'Exprime-le en milliampères (× 1 000).' : 'Calcule la différence 6,000 − 5,980.', solution: calc(`6,000 − 5,980 = 0,020 A = ${c('20 mA')}`) }),
+      { parties: [fq.nombre('Par la phase, 6,000 A entrent dans un appareil ; par le neutre, 5,980 A en ressortent. Calcule le courant de fuite, en milliampères.', 'fuite =', 20, 'mA', { diag: v => proche(v, .02) ? 'Exprime-le en milliampères (× 1 000).' : 'Calcule la différence 6,000 − 5,980.', solution: calc(`6,000 − 5,980 = 0,020 A = ${c('20 mA')}`) }),
         fq.choix('Le disjoncteur différentiel 30 mA coupe-t-il ?', [o('non', 'non, car 20 mA &lt; 30 mA'), o('oui', 'oui, car il y a une fuite')], 'non', { melanger: false, indice: 'Il coupe si la fuite dépasse 30 mA.', solution: '20 mA &lt; 30 mA : il ne coupe pas. (La fuite est quand même anormale : il faut faire réparer l\'appareil.)' })] },
       { parties: [fq.choix('Relier la carcasse métallique d\'un appareil à la terre permet :', [o('ok', 'au courant de fuite de passer par le fil de terre plutôt que par une personne'), o('a', 'de diminuer la consommation de l\'appareil'), o('b', 'd\'éviter les surintensités')], 'ok',
         { indice: 'Le courant de fuite cherche à rejoindre la terre.', solution: 'Le fil de terre offre au courant de fuite un chemin facile : il ne passe pas par la personne, et le différentiel détecte la fuite.' })] },
@@ -165,7 +165,7 @@ new TE.Cours(document.getElementById('etapes'), [
       { titre: 'Exercice 16 : utilise le tableau électrique ci-dessus (première rangée).', parties: [
         fq.choix('À partir de quelle valeur du courant de fuite le disjoncteur différentiel se déclenche-t-il ?', [o('ok', '30 mA'), o('a', '40 A'), o('b', '16 A'), o('c', '10 A')], 'ok', { indice: 'C\'est la valeur en milliampères écrite sur le différentiel.', solution: '30 mA.' }),
         fq.choix('Comment s\'appelle l\'élément de protection relié à chaque circuit (prises, éclairage…) ?', [o('ok', 'un disjoncteur (divisionnaire)'), o('a', 'un disjoncteur différentiel'), o('b', 'un transformateur')], 'ok', { indice: 'Il y en a un par circuit, avec un calibre en ampères.', solution: 'Un disjoncteur : il coupe en cas de surintensité (protection des biens, contre l\'incendie).' }),
-        fq.nombre('Jusqu\'à quelle intensité a-t-on accès à la sortie d\'une prise de courant ?', 'I =', 16, 'A', { diag: () => 'Lis le calibre du disjoncteur d\'une prise.', solution: calc(`Les prises sont protégées par des disjoncteurs de ${c('16 A')}.`) }),
+        fq.nombre('Jusqu\'à quelle intensité a-t-on accès à la sortie d\'une prise de courant ?', 'I =', 16, 'A', { diag: () => 'Lis le calibre du disjoncteur d\'une prise.', solution: calc(`Les prises sont protégées par des disjoncteurs de ${c('16 A')}.`) }),
       ] },
     ], () => cours.continuer(k, 'Ce qu\'il faut retenir →'));
     return k;
@@ -174,7 +174,7 @@ new TE.Cours(document.getElementById('etapes'), [
   // ---------- À retenir ----------
   (cours) => {
     const k = cours.carte('À retenir');
-    cours.ajouter(k, `<div class="cle"><p><b class="cle-titre">Danger.</b> C'est l'intensité du courant qui traverse le corps qui est dangereuse : dès 10 mA on ne peut plus lâcher, au-delà de 30 mA le courant peut être mortel. I = U / R, avec R ≈ 1 kΩ sous 230 V.</p></div>
+    cours.ajouter(k, `<div class="cle"><p><b class="cle-titre">Danger.</b> C'est l'intensité du courant qui traverse le corps qui est dangereuse : dès 10 mA on ne peut plus lâcher, au-delà de 30 mA le courant peut être mortel. I = U / R, avec R ≈ 1 kΩ sous 230 V.</p></div>
       <div class="cle"><p><b class="cle-titre">Protection des biens.</b> Les <b>disjoncteurs</b> (ou fusibles) coupent si l'intensité dépasse leur calibre : ils évitent les surintensités, donc l'échauffement des fils et les incendies. Le calibre est adapté à la section des fils.</p></div>
       <div class="cle"><p><b class="cle-titre">Protection des personnes.</b> Relier les appareils à la <b>terre</b> ; utiliser des <b>disjoncteurs différentiels</b> (30 mA) qui coupent s'ils repèrent une fuite de courant.</p></div>
       <div class="er-actions">

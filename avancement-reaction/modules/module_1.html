@@ -43,6 +43,8 @@ const fH = MOL.formuleHTML;
 const fois = n => `Réaction : ${n} fois`;
 const eq = q => `<p class="av-equation">${AV.equationHTML(q)}</p>`;
 // « 3 molécules de O₂ », « 1 molécule de CH₄ »
+// « 3 molécules », « 1 molécule »
+const mols = n => `${n} molécule${n > 1 ? 's' : ''}`;
 const mol = (n, f) => `${n} molécule${n > 1 ? 's' : ''} de ${fH(f)}`;
 
 // Réactions entre molécules pour les « À toi » (r : réactifs, p : produits, c : nombres stœchiométriques)
@@ -117,17 +119,17 @@ function diagFinal(vs, reac, t) {
   if (k < 0) return '';
   const f = esp[k], c = reac.c[k], v = vs[k], F = t.F;
   if (k >= nR) {
-    if (c > 1 && v === F) return `${fH(f)} : tu as oublié le nombre stœchiométrique. À chaque fois, ${c} molécules apparaissent : ${c} × ${F} = ${c * F}.`;
+    if (c > 1 && v === F) return `${fH(f)} : tu as oublié le nombre stœchiométrique. À chaque fois, ${c} molécules apparaissent : ${c} × ${F} = ${c * F}.`;
     return `${fH(f)} est un produit : il en apparaît ${c} à chaque fois, et la réaction a lieu ${F} fois.`;
   }
   const n = t.n0[k];
-  if (c > 1 && v === n - F) return `${fH(f)} : tu as oublié le nombre stœchiométrique. Il en disparaît ${c} à chaque fois, donc ${c} × ${F} = ${c * F} en tout.`;
+  if (c > 1 && v === n - F) return `${fH(f)} : tu as oublié le nombre stœchiométrique. Il en disparaît ${c} à chaque fois, donc ${c} × ${F} = ${c * F} en tout.`;
   if (v === 0 && t.nf[k] > 0) {
     return k === t.L
       ? `${fH(f)} est le réactif limitant, mais il en reste ${t.nf[k]} : pas assez pour que la réaction ait lieu une fois de plus (il en faut ${c}).`
       : `${fH(f)} est en excès : il en reste à la fin.`;
   }
-  if (v === n) return `${fH(f)} a réagi : il en a disparu ${c} × ${F} = ${c * F}.`;
+  if (v === n) return `${fH(f)} a réagi : il en a disparu ${c} × ${F} = ${c * F}.`;
   return `${fH(f)} : ${n} − ${c} × ${F}.`;
 }
 
@@ -137,7 +139,7 @@ function diagFinal(vs, reac, t) {
 function predire(zone, q, o) {
   zone.innerHTML = `<div class="av-predi"><p class="av-predi-q">${o.question}</p>
       <div class="av-choix" data-x="choix"></div>
-      ${o.nombre ? `<div class="av-predi-ligne"><p class="av-predi-q" style="margin:0 !important">${o.nombre}</p><span data-x="nb"></span></div>` : ''}
+      ${o.nombre ? `<div class="av-predi-ligne"><p class="av-predi-q" style="margin:0 !important">${o.nombre}</p><span data-x="nb"></span></div>` : ''}
       <div class="er-actions" data-x="lancer"><button type="button" class="btn-primary" data-x="go" disabled>Lancer la réaction</button></div></div>
     <div data-x="sim"></div><div data-x="fin"></div>`;
   const $ = s => zone.querySelector(s);
@@ -194,7 +196,7 @@ function etape1(c) {
     ${exemple(`${eq(q)}${uneFois(q)}
       <p>À chaque fois que la réaction a lieu : <b>−1</b> CH<sub>4</sub>, <b>−2</b> O<sub>2</sub>, <b>+1</b> CO<sub>2</sub>, <b>+2</b> H<sub>2</sub>O.</p>
       <p>Si la réaction a lieu 3 fois :</p>
-      <p class="crs-calc">CH<sub>4</sub> qui disparaît : 3 × 1 = <span class="c">3 molécules</span><br>O<sub>2</sub> qui disparaît : 3 × 2 = <span class="c">6 molécules</span><br>H<sub>2</sub>O qui apparaît : 3 × 2 = <span class="c">6 molécules</span></p>`)}`);
+      <p class="crs-calc">CH<sub>4</sub> qui disparaît : 3 × 1 = <span class="c">3 molécules</span><br>O<sub>2</sub> qui disparaît : 3 × 2 = <span class="c">6 molécules</span><br>H<sub>2</sub>O qui apparaît : 3 × 2 = <span class="c">6 molécules</span></p>`)}`);
 
   const [r1, r2, r3] = melanger(REACTIONS);
   // a. un réactif avec un nombre stœchiométrique supérieur à 1
@@ -209,16 +211,16 @@ function etape1(c) {
     { titre: 'À chaque fois',
       enonce: eq(r1),
       parties: [{ type: 'nombre', q: `À chaque fois que la réaction a lieu, combien de molécules de ${fH(r1.r[k1])} disparaissent ?`,
-        label: `${fH(r1.r[k1])} :`, unite: 'molécules', valeur: r1.c[k1], tol: 0, entier: true, signe: false,
+        label: `${fH(r1.r[k1])} :`, unite: 'molécule(s)', valeur: r1.c[k1], tol: 0, entier: true, signe: false,
         diag: v => diagCoef(v, r1, k1),
         solution: `<p>Le nombre écrit devant ${fH(r1.r[k1])} est ${r1.c[k1]} : à chaque fois, <b>${mol(r1.c[k1], r1.r[k1])}</b> disparaissent.</p>` }] },
     { titre: `La réaction a lieu ${n} fois`,
       enonce: eq(r2),
       parties: [{ type: 'champs', q: `La réaction a lieu ${n} fois. Combien de molécules de ${fH(fa)} disparaissent ? Combien de molécules de ${fH(fp)} apparaissent ?`,
-        champs: [{ label: `${fH(fa)} qui disparaît :`, valeur: n * r2.c[ka], tol: 0, entier: true, signe: false, unite: 'molécules' },
-          { label: `${fH(fp)} qui apparaît :`, valeur: n * r2.c[kp], tol: 0, entier: true, signe: false, unite: 'molécules' }],
+        champs: [{ label: `${fH(fa)} qui disparaît :`, valeur: n * r2.c[ka], tol: 0, entier: true, signe: false, unite: 'molécule(s)' },
+          { label: `${fH(fp)} qui apparaît :`, valeur: n * r2.c[kp], tol: 0, entier: true, signe: false, unite: 'molécule(s)' }],
         diag: vs => (vs[0] !== n * r2.c[ka] ? diagFois(vs[0], n, r2.c[ka], fa, 'disparaissent') : diagFois(vs[1], n, r2.c[kp], fp, 'apparaissent')),
-        solution: `<p class="crs-calc">${fH(fa)} : ${n} × ${r2.c[ka]} = <span class="c">${n * r2.c[ka]} molécules</span><br>${fH(fp)} : ${n} × ${r2.c[kp]} = <span class="c">${n * r2.c[kp]} molécules</span></p>` }] },
+        solution: `<p class="crs-calc">${fH(fa)} : ${n} × ${r2.c[ka]} = <span class="c">${mols(n * r2.c[ka])}</span><br>${fH(fp)} : ${n} × ${r2.c[kp]} = <span class="c">${mols(n * r2.c[kp])}</span></p>` }] },
     { titre: 'Dans l\'autre sens',
       enonce: `${eq(r3)}<p>Il est apparu ${mol(m3, f3)}.</p>`,
       parties: [
@@ -229,10 +231,10 @@ function etape1(c) {
             if (v === m3 * c3) return `Tu as multiplié. On cherche combien de paquets de ${c3} il y a dans ${m3} : on divise, ${m3} ÷ ${c3}.`;
             return `Divise le nombre de molécules apparues (${m3}) par le nombre stœchiométrique de ${fH(f3)} (${c3}).`;
           },
-          solution: `<p class="crs-calc">${m3} ÷ ${r3.c[k3]} = <span class="c">${n3} fois</span></p>` },
-        { type: 'nombre', q: `Combien de molécules de ${fH(fr3)} ont disparu ?`, label: `${fH(fr3)} :`, unite: 'molécules', valeur: n3 * r3.c[kr3], tol: 0, entier: true, signe: false,
+          solution: `<p class="crs-calc">${m3} ÷ ${r3.c[k3]} = <span class="c">${n3} fois</span></p>` },
+        { type: 'nombre', q: `Combien de molécules de ${fH(fr3)} ont disparu ?`, label: `${fH(fr3)} :`, unite: 'molécule(s)', valeur: n3 * r3.c[kr3], tol: 0, entier: true, signe: false,
           diag: v => diagFois(v, n3, r3.c[kr3], fr3, 'disparaissent'),
-          solution: `<p class="crs-calc">${n3} × ${r3.c[kr3]} = <span class="c">${n3 * r3.c[kr3]} molécules</span></p>` },
+          solution: `<p class="crs-calc">${n3} × ${r3.c[kr3]} = <span class="c">${mols(n3 * r3.c[kr3])}</span></p>` },
       ] },
   ]);
   return carte;
@@ -267,7 +269,7 @@ function etape2(c) {
     reac.r.forEach((f, k) => { if (k !== t.L) indices[k] = diagLimitant(reac, t, k); });
     return { titre, enonce: `${eq(reac)}<p>${depart(reac, t)}</p>`,
       parties: [{ type: 'choix', q: 'Quel est le réactif limitant ?', options, bonne: t.L, indices, melanger: false,
-        solution: `<p>${reac.r.map((f, k) => `Avec ${fH(f)} : ${t.n0[k]} molécules, ${reac.c[k]} à chaque fois, la réaction peut avoir lieu ${t.fs[k]} fois.`).join(' ')} <b>${fH(reac.r[t.L])}</b> est épuisé en premier : c'est le réactif limitant.</p>` }] };
+        solution: `<p>${reac.r.map((f, k) => `Avec ${fH(f)} : ${mols(t.n0[k])}, ${reac.c[k]} à chaque fois, la réaction peut avoir lieu ${t.fs[k]} fois.`).join(' ')} <b>${fH(reac.r[t.L])}</b> est épuisé en premier : c'est le réactif limitant.</p>` }] };
   };
   c.aToi(carte, [
     item('Attention au piège', r1, true),
@@ -299,8 +301,8 @@ function etape3(c) {
       return `<div class="${okL && okN ? 'callout-success' : 'callout'} er-retour">
         <p>${okL ? '<b class="er-ok">Réactif limitant bien prévu.</b>' : '<b class="er-ko">Le réactif limitant est H<sub>2</sub>.</b>'}
           ${okN ? `<b class="er-ok">Nombre de fois bien prévu : ${x}.</b>` : `<b class="er-ko">La réaction a eu lieu ${x} fois (tu avais prévu ${nb}).</b>`}</p>
-        <p>À chaque fois, 3 molécules de H<sub>2</sub> disparaissent : avec 6 molécules, la réaction peut avoir lieu 6 ÷ 3 = <b>2 fois</b>. Avec N<sub>2</sub>, elle aurait pu avoir lieu 3 ÷ 1 = 3 fois : H<sub>2</sub> est épuisé avant.</p>
-        <p>À la fin : 3 − 1 × 2 = 1 molécule de N<sub>2</sub> (en excès), 6 − 3 × 2 = 0 molécule de H<sub>2</sub> et 2 × 2 = 4 molécules de NH<sub>3</sub>.</p></div>`;
+        <p>À chaque fois, 3 molécules de H<sub>2</sub> disparaissent : avec 6 molécules, la réaction peut avoir lieu 6 ÷ 3 = <b>2 fois</b>. Avec N<sub>2</sub>, elle aurait pu avoir lieu 3 ÷ 1 = 3 fois : H<sub>2</sub> est épuisé avant.</p>
+        <p>À la fin : 3 − 1 × 2 = 1 molécule de N<sub>2</sub> (en excès), 6 − 3 × 2 = 0 molécule de H<sub>2</sub> et 2 × 2 = 4 molécules de NH<sub>3</sub>.</p></div>`;
     },
   });
 
@@ -314,7 +316,7 @@ function etape3(c) {
         { type: 'champs', q: 'Pour chaque réactif, combien de fois la réaction pourrait-elle avoir lieu ?',
           champs: r1.r.map((f, k) => ({ label: `Avec ${fH(f)} :`, valeur: t1.fs[k], tol: 0, entier: true, signe: false, unite: 'fois' })),
           diag: vs => { const k = vs.findIndex((v, j) => v !== t1.fs[j]); return diagNbFois(vs[k], t1.n0[k], r1.c[k], r1.r[k]); },
-          solution: `<p class="crs-calc">${r1.r.map((f, k) => `${fH(f)} : ${t1.n0[k]} ÷ ${r1.c[k]}${t1.n0[k] % r1.c[k] ? ` → <span class="c">${t1.fs[k]} fois</span> (il en reste ${t1.n0[k] - r1.c[k] * t1.fs[k]})` : ` = <span class="c">${t1.fs[k]} fois</span>`}`).join('<br>')}</p>` },
+          solution: `<p class="crs-calc">${r1.r.map((f, k) => `${fH(f)} : ${t1.n0[k]} ÷ ${r1.c[k]}${t1.n0[k] % r1.c[k] ? ` → <span class="c">${t1.fs[k]} fois</span> (il en reste ${t1.n0[k] - r1.c[k] * t1.fs[k]})` : ` = <span class="c">${t1.fs[k]} fois</span>`}`).join('<br>')}</p>` },
         { type: 'nombre', q: 'Combien de fois la réaction a-t-elle lieu ?', label: 'Nombre de fois :', valeur: t1.F, tol: 0, entier: true, signe: false,
           diag: v => (v === Math.max(...t1.fs)
             ? 'C\'est la plus grande valeur. La réaction s\'arrête dès que le premier réactif manque : on garde la plus petite.'
@@ -324,11 +326,11 @@ function etape3(c) {
     { titre: 'Les quantités à la fin',
       enonce: `${eq(r2)}<p>${depart(r2, t2)} La réaction a lieu ${t2.F} fois (${fH(r2.r[t2.L])} est le réactif limitant).</p>`,
       parties: [{ type: 'champs', q: 'Combien de molécules de chaque espèce y a-t-il à la fin ?',
-        champs: especes(r2).map((f, k) => ({ label: `${fH(f)} :`, valeur: t2.nf[k], tol: 0, entier: true, signe: false, unite: 'molécules' })),
+        champs: especes(r2).map((f, k) => ({ label: `${fH(f)} :`, valeur: t2.nf[k], tol: 0, entier: true, signe: false, unite: 'molécule(s)' })),
         diag: vs => diagFinal(vs, r2, t2),
         solution: `<p class="crs-calc">${especes(r2).map((f, k) => (k < nR2
-          ? `${fH(f)} : ${t2.n0[k]} − ${r2.c[k]} × ${t2.F} = <span class="c">${t2.nf[k]}</span>`
-          : `${fH(f)} : ${r2.c[k]} × ${t2.F} = <span class="c">${t2.nf[k]}</span>`)).join('<br>')}</p>` }] },
+          ? `${fH(f)} : ${t2.n0[k]} − ${r2.c[k]} × ${t2.F} = <span class="c">${t2.nf[k]}</span>`
+          : `${fH(f)} : ${r2.c[k]} × ${t2.F} = <span class="c">${t2.nf[k]}</span>`)).join('<br>')}</p>` }] },
   ]);
   return carte;
 }
@@ -404,7 +406,7 @@ function etape4(c) {
     </div>
     ${exemple(`<p class="av-equation">CH<sub>4</sub> + <span class="av-c">2</span>&nbsp;O<sub>2</sub> → CO<sub>2</sub> + <span class="av-c">2</span>&nbsp;H<sub>2</sub>O</p>
       <p>Avec <b>2 molécules de CH<sub>4</sub> et 4 molécules de O<sub>2</sub></b> :</p>
-      <p class="crs-calc">CH<sub>4</sub> : 2 ÷ 1 = 2 fois &nbsp;·&nbsp; O<sub>2</sub> : 4 ÷ 2 = 2 fois</p>
+      <p class="crs-calc">CH<sub>4</sub> : 2 ÷ 1 = 2 fois &nbsp;·&nbsp; O<sub>2</sub> : 4 ÷ 2 = 2 fois</p>
       <p>Les deux réactifs sont épuisés en même temps, après 2 fois : ils sont dans les <b>proportions stœchiométriques</b>. Il faut 2 fois plus de molécules de O<sub>2</sub> que de CH<sub>4</sub>.</p>
       <p>Avec 2 CH<sub>4</sub> et 5 O<sub>2</sub>, la réaction a aussi lieu 2 fois, mais il reste 1 molécule de O<sub>2</sub> : elle ne peut pas réagir seule.</p>`)}`);
 
@@ -421,13 +423,13 @@ function etape4(c) {
     { titre: 'Les bonnes proportions',
       enonce: `${eq(rb)}<p>On place ${mol(ng, rb.r[g])}.</p>`,
       parties: [{ type: 'nombre', q: `Combien faut-il de molécules de ${fH(rb.r[o])} pour que les deux réactifs soient épuisés en même temps ?`,
-        label: `${fH(rb.r[o])} :`, unite: 'molécules', valeur: no, tol: 0, entier: true, signe: false,
+        label: `${fH(rb.r[o])} :`, unite: 'molécule(s)', valeur: no, tol: 0, entier: true, signe: false,
         diag: v => {
           if (v === ng) return `Il ne suffit pas d'en mettre autant : à chaque fois, la réaction consomme ${mol(rb.c[o], rb.r[o])} pour 1 molécule de ${fH(rb.r[g])}.`;
           if (v === ng + rb.c[o]) return `On n'additionne pas : la réaction a lieu ${ng} fois (une fois par molécule de ${fH(rb.r[g])}) et consomme ${rb.c[o]} ${fH(rb.r[o])} à chaque fois. On multiplie.`;
           return `La réaction a lieu ${ng} fois (une fois par molécule de ${fH(rb.r[g])}) ; à chaque fois, il faut ${mol(rb.c[o], rb.r[o])}.`;
         },
-        solution: `<p class="crs-calc">${ng} × ${rb.c[o]} = <span class="c">${no} molécules de ${fH(rb.r[o])}</span></p><p>La réaction a lieu ${ng} fois et les deux réactifs sont épuisés en même temps.</p>` }] },
+        solution: `<p class="crs-calc">${ng} × ${rb.c[o]} = <span class="c">${mol(no, rb.r[o])}</span></p><p>La réaction a lieu ${ng} fois et les deux réactifs sont épuisés en même temps.</p>` }] },
     { titre: 'Il en reste un peu',
       enonce: `${eq(rc)}<p>${depart(rc, tc)}</p>`,
       parties: [
@@ -439,9 +441,9 @@ function etape4(c) {
           },
           solution: `<p class="crs-calc">${rc.r.map((f, k) => `${fH(f)} : ${tc.n0[k]} ÷ ${rc.c[k]} → ${tc.fs[k]} fois`).join('<br>')}</p><p>La réaction a lieu <b>${tc.F} fois</b> ; ${fH(rc.r[tc.L])} est le réactif limitant.</p>` },
         { type: 'champs', q: 'Combien de molécules de chaque réactif reste-t-il à la fin ?',
-          champs: rc.r.map((f, k) => ({ label: `${fH(f)} :`, valeur: tc.nf[k], tol: 0, entier: true, signe: false, unite: 'molécules' })),
+          champs: rc.r.map((f, k) => ({ label: `${fH(f)} :`, valeur: tc.nf[k], tol: 0, entier: true, signe: false, unite: 'molécule(s)' })),
           diag: vs => diagFinal(vs.concat(tc.nf.slice(rc.r.length)), rc, tc),
-          solution: `<p class="crs-calc">${rc.r.map((f, k) => `${fH(f)} : ${tc.n0[k]} − ${rc.c[k]} × ${tc.F} = <span class="c">${tc.nf[k]}</span>`).join('<br>')}</p><p>Il reste ${mol(tc.nf[tc.L], rc.r[tc.L])} du réactif limitant : il en faudrait ${rc.c[tc.L]} pour que la réaction ait lieu une fois de plus.</p>` },
+          solution: `<p class="crs-calc">${rc.r.map((f, k) => `${fH(f)} : ${tc.n0[k]} − ${rc.c[k]} × ${tc.F} = <span class="c">${tc.nf[k]}</span>`).join('<br>')}</p><p>Il reste ${mol(tc.nf[tc.L], rc.r[tc.L])} du réactif limitant : il en faudrait ${rc.c[tc.L]} pour que la réaction ait lieu une fois de plus.</p>` },
       ] },
   ]);
   return carte;

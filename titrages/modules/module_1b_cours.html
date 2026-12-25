@@ -51,11 +51,14 @@ function etape1(c_) {
   const PIEGES = { 'HO^-': ['NaOH', 'Na^+', 'H3O^+'], 'H3O^+': ['HCl', 'Cl^-', 'HO^-'], 'CH3COOH': ['CH3COO^-', 'H3O^+', 'HO^-'], 'NH3': ['NH4^+', 'HO^-', 'H3O^+'],
     'CH3COO^-': ['Na^+', 'CH3COOH', 'NaCH3COO'], 'C3H6O3': ['C3H5O3^-', 'H3O^+', 'HO^-'], 'HCO2H': ['HCO2^-', 'H3O^+', 'HO^-'], 'C6H8O6': ['C6H7O6^-', 'H3O^+', 'HO^-'], 'HA': ['A^-', 'H3O^+', 'HO^-'], 'H2SO4': ['SO4^2-', 'HO^-', 'H2O'] };
   const DIAG = { 'NaOH': 'La soude est une solution d\'ions Na<sup>+</sup> et HO<sup>−</sup>${NB}: NaOH n\'existe pas en solution.', 'HCl': 'L\'acide chlorhydrique est une solution d\'ions H<sub>3</sub>O<sup>+</sup> et Cl<sup>−</sup>${NB}: HCl n\'existe pas en solution.' };
+  DIAG.HNO3 = 'L\'acide nitrique est une solution d\'ions H<sub>3</sub>O<sup>+</sup> et NO<sub>3</sub><sup>−</sup>${NB}: HNO<sub>3</sub> n\'existe pas en solution.';
+  // acide nitrique : HNO₃ et NO₃⁻ à la place de HCl et Cl⁻
+  const pieges = n => PIEGES[SOLUTIONS[n].reagit].map(x => (n === 'acide nitrique' ? { HCl: 'HNO3', 'Cl^-': 'NO3^-' }[x] || x : x));
   const noms = melanger(Object.keys(SOLUTIONS).filter(n => n !== 'acide sulfurique')).slice(0, 4);
   c_.aToi(carte, [{ titre: 'Quelle espèce réagit${NB}?'.replace('${NB}', NB), parties: noms.map(n => {
     const s = SOLUTIONS[n], f = s.reagit;
-    return { type: 'choix', q: `Dans la solution ${TI.de(`<b>${esp(n)}</b>`)}, quelle espèce réagit${NB}?`, options: [{ id: f, label: F(f) }].concat(PIEGES[f].map(x => ({ id: x, label: F(x) }))), bonne: f,
-      indices: Object.fromEntries(PIEGES[f].map(x => [x, (DIAG[x] || (TI.SOLUTIONS[n].ions.includes(x) ? `${F(x)} est un ion spectateur de cette solution${NB}: il ne réagit pas.` : `${n.charAt(0).toUpperCase() + n.slice(1)} est ${s.type}${NB}: relis le tableau.`)).replace(/\$\{NB\}/g, NB)])),
+    return { type: 'choix', q: `Dans la solution ${TI.de(`<b>${esp(n)}</b>`)}, quelle espèce réagit${NB}?`, options: [{ id: f, label: F(f) }].concat(pieges(n).map(x => ({ id: x, label: F(x) }))), bonne: f,
+      indices: Object.fromEntries(pieges(n).map(x => [x, (DIAG[x] || (TI.SOLUTIONS[n].ions.includes(x) ? `${F(x)} est un ion spectateur de cette solution${NB}: il ne réagit pas.` : `${TI.avecArticle(n)} est ${/^base/.test(s.type) ? 'une' : 'un'} ${s.type}${NB}: relis le tableau.`)).replace(/\$\{NB\}/g, NB)])),
       solution: `<p>${n}${NB}: ${s.ions.map(F).join(' + ')}${NB}; espèce qui réagit${NB}: <b>${F(f)}</b>.</p>` };
   }) }]);
   return carte;

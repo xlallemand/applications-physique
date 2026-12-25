@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 2 / 2</span>
+    <span class="er-badge">MODULE 1 · COURS 2 / 2</span>
     <h2 class="er-titre">Formules développée et semi-développée</h2>
     <p class="er-contexte">Une même molécule s'écrit de plusieurs façons : formule <b>développée</b> et formule <b>semi-développée</b>, la plus utilisée cette année. On passe de l'une à l'autre en <b>regroupant les H</b>, et on en tire la <b>formule brute</b>.</p>
   </div>
@@ -54,7 +54,7 @@ const IND_EC = {
 // reconnaître l'écriture d'une molécule tirée au hasard
 function reconnaitre(titre) {
   const ec = hasard(['developpee', 'semi']), s = hasard(DIVERSES);
-  return { titre, enonce: `<div class="nom-fig">${ORGA.dessinHTML(NOM.mol(s), { ecriture: ec, label: 'Formule à reconnaître' })}</div>`,
+  return { titre, enonce: `<div class="nom-fig">${ORGA.dessinHTML(NOM.mol(s), { ecriture: ec, doublets: false, label: 'Formule à reconnaître' })}</div>`,
     parties: [{ type: 'choix', q: 'Quelle est cette écriture ?', options: OPTS_EC, bonne: ec, melanger: false,
       indices: Object.fromEntries(OPTS_EC.filter(x => x.id !== ec).map(x => [x.id, IND_EC[ec]])), solution: `<p>Formule <b>${EC[ec].toLowerCase()}</b>.</p>` }] };
 }
@@ -66,12 +66,13 @@ function etape1(c) {
   const carte = c.carte('1. Formules développée et semi-développée');
   c.ajouter(carte, `${video('https://www.youtube.com/watch?v=mObSA3j3svA', 'formules brute, développée, semi-développée')}
     <div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Formule développée</b> (formule de Lewis) : on écrit <b>tous les atomes</b> et <b>tous les doublets</b>, liants (les liaisons) et non liants. C'est la moins pratique.</p></div>
+      <div class="cle"><p><b class="cle-titre">Formule développée</b> : on écrit <b>tous les atomes</b> et <b>toutes les liaisons</b>. C'est la moins pratique.</p>
+        <p>Avec les doublets non liants en plus, c'est le <b>schéma de Lewis</b>.</p></div>
       <div class="cle"><p><b class="cle-titre">Formule semi-développée</b> : on <b>regroupe les H</b> sur l'atome auquel ils sont liés : CH₃, CH₂, CH, OH. C'est la plus utilisée cette année.</p></div>
       <p>On écrit parfois un groupe d'atomes en abrégé : C₂H₅ pour –CH₂–CH₃, (CH₂)₅ pour cinq –CH₂– à la suite. Touche le bouton ⓘ pour l'explication.</p>
     </div>
-    ${exemple(`<div class="nom-mols">${molHTML(MOL, { titre: 'Développée', ecriture: 'developpee' })}${molHTML(MOL, { titre: 'Semi-développée', ecriture: 'semi' })}</div>
-      <p>La même molécule. En développée, chaque H et chaque doublet non liant du O est dessiné ; en semi-développée, les H sont regroupés : H₃C, CH, CH₃, OH.</p>
+    ${exemple(`<div class="nom-mols">${molHTML(MOL, { titre: 'Développée + doublets : Lewis', ecriture: 'developpee' })}${molHTML(MOL, { titre: 'Semi-développée', ecriture: 'semi' })}</div>
+      <p>La même molécule. En développée, chaque H et chaque liaison est dessiné ; ici, on a ajouté les doublets non liants du O : c'est le schéma de Lewis. En semi-développée, les H sont regroupés : H₃C, CH, CH₃, OH.</p>
       <div class="nom-fig">${ORGA.dessinHTML(EX3D, { ecriture: 'semi', label: 'Formule semi-développée avec C2H5 écrit en abrégé' })}</div>
       <p>Ici, C₂H₅ remplace –CH₂–CH₃ : la molécule a 8 C.</p>`)}`);
   c.aToi(carte, [
@@ -106,7 +107,7 @@ function etape3(c) {
       <p>Pour l'écrire, on compte les C, puis on additionne les H de chaque groupe (CH₃ : 3 H, CH₂ : 2 H, CH : 1 H, OH : 1 H), puis les O.</p>
     </div>
     ${exemple(`<div class="nom-mols">${molHTML(MOL, { titre: 'Semi-développée', ecriture: 'semi' })}</div>
-      <p>5 C ; H : 3 + 1 + 3 + 1 + 3 (CH₃, CH, CH₃, CH, CH₃) + 1 (OH) = 12 H ; 1 O. Formule brute : <b>C<sub>5</sub>H<sub>12</sub>O</b>.</p>`)}`);
+      <p>5 C ; H : 3 + 1 + 3 + 1 + 3 (CH₃, CH, CH₃, CH, CH₃) + 1 (OH) = 12 H ; 1 O. Formule brute : <b>C<sub>5</sub>H<sub>12</sub>O</b>.</p>`)}`);
   const [a, b] = melanger(DIVERSES).slice(0, 2);
   c.aToi(carte, [
     reconnaitre('Écriture'),
@@ -121,11 +122,11 @@ function etape3(c) {
 /* ---------- À retenir ---------- */
 function aRetenir(c) {
   const carte = c.carte('À retenir');
-  c.ajouter(carte, `<div class="cle"><p><b>Développée</b> : tous les atomes, toutes les liaisons et les doublets non liants.</p></div>
-    <div class="cle"><p><b>Semi-développée</b> : les H regroupés sur leur atome (CH₃, CH₂, OH). La plus utilisée cette année. Écritures abrégées : C₂H₅ = –CH₂–CH₃ ; (CH₂)₅ = cinq –CH₂– à la suite.</p></div>
+  c.ajouter(carte, `<div class="cle"><p><b>Développée</b> : tous les atomes et toutes les liaisons. Avec les doublets non liants en plus, c'est le <b>schéma de Lewis</b>.</p></div>
+    <div class="cle"><p><b>Semi-développée</b> : les H regroupés sur leur atome (CH₃, CH₂, OH). La plus utilisée cette année. Écritures abrégées : C₂H₅ = –CH₂–CH₃ ; (CH₂)₅ = cinq –CH₂– à la suite.</p></div>
     <div class="cle"><p><b>Développée → semi-développée</b> : ${PHRASE}</p></div>
     <div class="cle"><p><b>Formule brute</b> : le nombre d'atomes de chaque sorte, C, puis H, puis O (C<sub>5</sub>H<sub>12</sub>O).</p></div>
-    <div class="nom-mols">${molHTML(MOL, { titre: 'Développée', ecriture: 'developpee' })}${molHTML(MOL, { titre: 'Semi-développée', ecriture: 'semi' })}</div>
+    <div class="nom-mols">${molHTML(MOL, { titre: 'Développée + doublets : Lewis', ecriture: 'developpee' })}${molHTML(MOL, { titre: 'Semi-développée', ecriture: 'semi' })}</div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_dessin.html">Atelier : prise en main de l'outil de dessin des molécules →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_1_questions.html">Questions</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#ecritures">Fiche récapitulative</a></div>`);

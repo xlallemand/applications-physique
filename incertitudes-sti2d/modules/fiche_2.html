@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Incertitudes de mesure (STI2D)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="sti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/notice.js"></script>
+<script src="sti.js"></script>
+<script src="glisser.js"></script>
+<script src="comparer.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 */
+const { fr, rac, demo, SIG } = INC;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Incertitude de type A</h2></div>
+  <section class="er-card" id="type-a"><h3 class="cours-titre">Beaucoup de mesures</h3>
+    <div class="cle"><p>La calculatrice donne la <b>moyenne</b> x̄ et l'<b>écart-type</b> ${SIG}.</p><p class="ph-formule grand">u(x) = ${fr(SIG, rac('n'))}</p></div>
+    <p>Plus n est grand, plus u(x) est petite.</p></section>
+  <section class="er-card" id="calculatrice"><h3 class="cours-titre">Sur la calculatrice</h3>
+    <div class="ph-defile"><table class="inc-tab"><thead><tr><th>Calculatrice</th><th>À lire</th><th>Pas celui-là</th></tr></thead><tbody>
+      <tr><td>NumWorks</td><td><b>Écart type échantillon s</b></td><td>Écart type σ</td></tr><tr><td>TI-83 Premium CE, TI-82 Advanced</td><td><b>Sx</b></td><td>σx</td></tr>
+      <tr><td>Casio Graph 35+E II, Graph 90+E, Graph Light, fx-92</td><td><b>sx</b></td><td>σx</td></tr><tr><td>Casio Graph Math+</td><td><b>Sx</b></td><td>σx</td></tr></tbody></table></div>
+    <div class="cle" style="margin-top:12px"><p>Réflexes : effacer l'ancienne série, vérifier <b>n</b>, prendre <b>le plus grand</b> des deux écarts-types.</p></div>
+    <div class="er-actions"><button type="button" class="btn-secondary" data-calculatrice="mode">Mode d'emploi de ma calculatrice</button><button type="button" class="btn-secondary" data-calculatrice="souci">Un souci ?</button></div></section>
+  <section class="er-card" id="exemple"><h3 class="cours-titre">Exemple</h3>
+    <p>m = 22,85 ; 22,87 ; 22,81 ; 22,79 ; 22,84 g</p>
+    ${demo(['m̄ = 22,832 g', `${SIG} = 0,03194 g`, `u(m) = ${fr('0,03194', rac('5'))}`, '= 0,014 g'])}
+    <p class="inc-res">m = 22,832 g avec l'incertitude-type u(m) = 0,014 g</p></section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_2_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions du module 2</a></div>`;
+INC.menu('fiche_2');
+</script>
+</body>
+</html>

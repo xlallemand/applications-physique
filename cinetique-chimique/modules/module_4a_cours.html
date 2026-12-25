@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 4 · COURS 1 / 3</span>
+    <span class="er-badge">MODULE 4 · COURS 1 / 3</span>
     <h2 class="er-titre">Mécanisme réactionnel</h2>
     <p class="er-contexte">L'équation d'une réaction donne le bilan. À l'échelle microscopique, la transformation se fait souvent en <b>plusieurs étapes</b> : c'est son mécanisme.</p>
   </div>
@@ -66,7 +66,7 @@ function etape1(c_) {
         ], solution: `<p>${sx('N2O2 et H2O2 sont formés puis consommés : intermédiaires réactionnels. NO et H2 sont les réactifs, N2 et H2O les produits.')}</p>` }),
         { type: 'choix', q: 'Quelle est l\'équation de la réaction ?', options: [o('a', sx('2 NO + 2 H2 → N2 + 2 H2O')), o('b', sx('2 NO + H2 → N2 + H2O2')), o('c', sx('2 NO + 2 H2 + N2O2 + H2O2 → N2O2 + N2 + H2O2 + 2 H2O'))], bonne: 'a',
           indice: 'On additionne les étapes, puis on simplifie les espèces présentes des deux côtés (les intermédiaires).',
-          solution: demo([`somme : ${sx('2 NO + N2O2 + H2 + H2O2 + H2 → N2O2 + N2 + H2O2 + 2 H2O')}`, `> on simplifie ${sx('N2O2 et H2O2')} :`, c(sx('2 NO + 2 H2 → N2 + 2 H2O'))]) }] },
+          solution: demo(['> somme des étapes :', `${sx('2 NO + N2O2 + H2 + H2O2 + H2 → N2O2 + N2 + H2O2 + 2 H2O')}`, `> on simplifie ${sx('N2O2 et H2O2')} :`, c(sx('2 NO + 2 H2 → N2 + 2 H2O'))]) }] },
   ]);
   return carte;
 }
@@ -109,7 +109,7 @@ function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p><b>Acte élémentaire</b> : une étape à l'échelle microscopique ; <b>mécanisme</b> : la succession des actes élémentaires.</p></div>
     <div class="cle"><p><b>Intermédiaire réactionnel</b> : formé puis consommé. <b>Catalyseur</b> : consommé puis régénéré. Aucun des deux n'apparaît dans l'équation de la réaction.</p></div>
-    <div class="cle"><p><b>Équation de la réaction</b> = somme des étapes, après simplification.</p></div>
+    <div class="cle"><p><b>Équation de la réaction</b> = somme des étapes, après simplification.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_4b_cours.html">Cours : flèches courbes →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_4.html">Fiche récapitulative</a></div>`);
   return carte;

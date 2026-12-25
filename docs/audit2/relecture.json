@@ -1,0 +1,1213 @@
+{
+ "relues": [
+  "thermodynamique",
+  "lois-newton",
+  "champ-uniforme",
+  "energie-travail",
+  "satellites-planetes",
+  "rappels-chimie",
+  "nomenclature",
+  "analyse-physique",
+  "transformations-acide-base",
+  "cinematique",
+  "titrages",
+  "force-acides-bases",
+  "ondes-doppler",
+  "diffraction-interferences",
+  "circuit-rc",
+  "cinetique-chimique",
+  "transformations-nucleaires",
+  "equilibre-piles",
+  "lunette-astronomique",
+  "mecanique-fluides",
+  "synthese-organique",
+  "photons",
+  "electrolyse",
+  "lewis",
+  "equilibrer-reactions",
+  "dissolution",
+  "titrage-ph",
+  "titrage-conductimetrique",
+  "bilan-forces",
+  "travail-force",
+  "double-periodicite",
+  "audiogramme",
+  "oscilloscope",
+  "montage-electrique",
+  "diagramme-segre",
+  "decroissance-radioactive",
+  "gaz-parfait",
+  "oxydoreduction-spe",
+  "pile",
+  "banc-optique",
+  "modele-oeil",
+  "chromatographie",
+  "energie-puissance",
+  "piles-accumulateurs",
+  "puissance-active",
+  "transport-electricite",
+  "transferts-thermiques",
+  "principe-dynamique",
+  "energie-cinetique",
+  "mouvements-rotation",
+  "statique-fluides",
+  "energie-lumiere",
+  "changements-etat",
+  "radioactivite",
+  "energie-nucleaire",
+  "rappels-1ere-sti2d",
+  "combustions",
+  "oxydoreduction-STI2D",
+  "acides-bases",
+  "spectre-signal",
+  "ondes-sonores",
+  "ondes-electromagnetiques",
+  "atome-ions",
+  "avancement-reaction",
+  "classification-periodique",
+  "calcul-numerique",
+  "conversions",
+  "dilution",
+  "forces-vitesse",
+  "equations-college",
+  "fractions-college",
+  "equations-en-physique",
+  "equations-physique-mobile",
+  "lentilles",
+  "lecture-graphique",
+  "puissances-10",
+  "periode-frequence",
+  "proportionnalite",
+  "refraction",
+  "spectres-etoiles",
+  "nomenclature-1re",
+  "incertitudes-2de",
+  "incertitudes-1re",
+  "incertitudes",
+  "incertitudes-sti2d"
+ ],
+ "corrections": [
+  {
+   "app": "lois-newton",
+   "t": "Exercice 20 : incertitude-type sur C_x, le calcul écrit ne donne pas le résultat affiché",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "constat": "Question 5 : la correction écrit « 2 × 5,5 × 10⁻² × (1 / 11) = 9,97 × 10⁻³ ». À la calculatrice, on trouve 1,0 × 10⁻² (9,97 × 10⁻³ vient de C_x non arrondi).",
+   "fait": "« = 1,0 × 10⁻² », puis u(C_x) = 0,01 comme avant.",
+   "ou": "exercices.js, exercice 20, question 5",
+   "page": "modules/module_5.html",
+   "papier": true,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "× (1 / 11) = 9,97 × 10<sup>−3</sup>",
+     "× (1 / 11) = 1,0 × 10<sup>−2</sup>"
+    ],
+    [
+     "modules/exercices.js",
+     "On garde un seul chiffre significatif, arrondi par excès : ",
+     "On garde un seul chiffre significatif : "
+    ]
+   ],
+   "fichiers": [
+    "lois-newton/modules/exercices.js"
+   ],
+   "n": 1,
+   "id": "LN2-01"
+  },
+  {
+   "app": "champ-uniforme",
+   "t": "Exercice 11 : « près de 10¹⁵ fois plus faible » contredit la correction (1,8 × 10¹⁴)",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "constat": "Question b (suite) : la bonne réponse dit que le poids est « près de 10¹⁵ fois plus faible » ; la correction calcule F_e / P ≈ 1,8 × 10¹⁴.",
+   "fait": "« plus de 10¹⁴ fois plus faible ».",
+   "ou": "exercices.js, exercice 11, question b",
+   "page": "modules/module_6.html",
+   "papier": true,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "près de 10<sup>15</sup> fois plus faible",
+     "plus de 10<sup>14</sup> fois plus faible"
+    ]
+   ],
+   "fichiers": [
+    "champ-uniforme/modules/exercices.js"
+   ],
+   "n": 2,
+   "id": "CU2-05"
+  },
+  {
+   "app": "champ-uniforme",
+   "t": "Exercice 14 : écart relatif sur la masse de l'électron",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "constat": "(9,14 − 9,11) / 9,11 donne 0,33 %, la correction écrit 0,4 %.",
+   "fait": "« ≈ 0,3 % ».",
+   "ou": "exercices.js, exercice 14, question c",
+   "page": "modules/module_6.html",
+   "papier": true,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "≈ 0,4 %",
+     "≈ 0,3 %"
+    ]
+   ],
+   "fichiers": [
+    "champ-uniforme/modules/exercices.js"
+   ],
+   "n": 3,
+   "id": "CU2-06"
+  },
+  {
+   "app": "champ-uniforme",
+   "t": "Cours 4a : le tube de télévision dévie les électrons avec un champ magnétique",
+   "type": "Erreur",
+   "prio": "moyenne",
+   "constat": "Partie 3, exemple : « Dans un tube de télévision à écran cathodique, les électrons sont déviés vers l'armature chargée positivement. » Dans un téléviseur, la déviation est magnétique (bobines) ; ce sont les oscilloscopes à tube cathodique qui utilisent des armatures.",
+   "fait": "« Dans un ancien oscilloscope (à tube cathodique), les électrons sont déviés vers l'armature chargée positivement. »",
+   "ou": "module_4a_cours.html, partie 3",
+   "page": "modules/module_4a_cours.html",
+   "edits": [
+    [
+     "modules/module_4a_cours.html",
+     "Dans un tube de télévision à écran cathodique, les",
+     "Dans un ancien oscilloscope (à tube cathodique), les"
+    ]
+   ],
+   "fichiers": [
+    "champ-uniforme/modules/module_4a_cours.html"
+   ],
+   "n": 4,
+   "id": "CU2-07"
+  },
+  {
+   "app": "nomenclature",
+   "t": "Cours 2a : préciser « à chaîne ouverte »",
+   "type": "contenu",
+   "prio": "basse",
+   "constat": "« Un alcane a pour formule brute CₙH₁₂ » : sans préciser la chaîne ouverte, le cyclohexane C₆H₁₂ convient aussi (les alcanes cycliques sont vus au cours 2d).",
+   "fait": "Énoncé complété : « Un alcane à chaîne ouverte a pour formule brute… ».",
+   "ou": "Module 2, cours 1, « Combien de C ? »",
+   "page": "modules/module_2a_cours.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_2a_cours.html",
+     "q: `Un alcane a pour formule brute",
+     "q: `Un alcane à chaîne ouverte a pour formule brute"
+    ]
+   ],
+   "fichiers": [
+    "nomenclature/modules/module_2a_cours.html"
+   ],
+   "n": 5,
+   "id": "NO2-01"
+  },
+  {
+   "app": "transformations-acide-base",
+   "t": "Aide : « log 3 + −5 » remplacé par « log 3 − 5 »",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "Module 5, questions, « Calculatrice » : quand la puissance de 10 est négative, l'aide affichait deux signes de suite (« log 3 + −5 »).",
+   "fait": "Le signe est maintenant écrit une seule fois (« log 3 − 5 »).",
+   "ou": "Module 5, questions",
+   "page": "modules/module_5_questions.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_5_questions.html",
+     "= log ${fmt(k)} + ${fmt(n)}.`",
+     "= log ${fmt(k)} ${n < 0 ? '−' : '+'} ${Math.abs(n)}.`"
+    ]
+   ],
+   "fichiers": [
+    "transformations-acide-base/modules/module_5_questions.html"
+   ],
+   "n": 6,
+   "id": "AB2-03"
+  },
+  {
+   "app": "transformations-acide-base",
+   "t": "Dilution : « pH + 1 » réservé aux acides forts",
+   "type": "erreur",
+   "prio": "moyenne",
+   "constat": "Module 6, cours 3 : « Diluer 10 fois une solution acide augmente son pH d'une unité » est faux pour un acide faible (l'éthanoïque ne gagne qu'une demi-unité environ).",
+   "fait": "Les deux phrases à retenir et la question sur la dilution par 100 précisent « acide fort ».",
+   "ou": "Module 6, cours 3",
+   "page": "modules/module_6c_cours.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_6c_cours.html",
+     "Diluer 10 fois une solution acide augmente son pH",
+     "Diluer 10 fois une solution d'acide fort augmente son pH"
+    ],
+    [
+     "modules/module_6c_cours.html",
+     "Diluer 10 fois une solution acide : pH + 1",
+     "Diluer 10 fois une solution d'acide fort : pH + 1"
+    ],
+    [
+     "modules/module_6c_cours.html",
+     "Une solution acide de pH 1,8 est diluée 100 fois.",
+     "Une solution d’acide fort de pH 1,8 est diluée 100 fois."
+    ]
+   ],
+   "fichiers": [
+    "transformations-acide-base/modules/module_6c_cours.html"
+   ],
+   "n": 7,
+   "id": "AB2-04"
+  },
+  {
+   "app": "force-acides-bases",
+   "t": "Exercice 1 : « diluer 10 fois » limité à l'acide fort",
+   "type": "imprecision",
+   "prio": "basse",
+   "constat": "Question sur la dilution : la réponse attendue dit que diluer 10 fois une solution acide augmente le pH de 1, ce qui n'est vrai que pour un acide fort (celui de l'exercice).",
+   "fait": "La réponse précise « diluer 10 fois cette solution d'acide fort augmente le pH de 1 ».",
+   "ou": "Exercice 1, question sur l'effet de la dilution",
+   "page": "modules/module_5.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "il tend vers 7 ; diluer 10 fois augmente le pH de 1",
+     "il tend vers 7 ; diluer 10 fois cette solution d\\'acide fort augmente le pH de 1"
+    ]
+   ],
+   "fichiers": [
+    "force-acides-bases/modules/exercices.js"
+   ],
+   "n": 8,
+   "id": "FA2-03"
+  },
+  {
+   "app": "force-acides-bases",
+   "t": "Soude de pH 8,5 : le quotient affiché ne donne pas le résultat affiché",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "Module 4, cours 1 : « 1,0 × 10⁻¹⁴ / (3,2 × 10⁻⁹) = 3,2 × 10⁻⁶ », alors que ce quotient donne 3,1 × 10⁻⁶ (3,2 × 10⁻⁶ vient de la valeur non arrondie 10⁻⁸·⁵).",
+   "fait": "Le quotient est écrit avec 10⁻⁸·⁵ au dénominateur.",
+   "ou": "Module 4, cours 1, exemple « Concentration d'une soude de pH = 8,5 »",
+   "page": "modules/module_4a_cours.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_4a_cours.html",
+     "`3,2 × 10<sup>${M}9</sup>`)}`, `= <span class=\"c\">3,2 × 10<sup>${M}6",
+     "`10<sup>${M}8,5</sup>`)}`, `= <span class=\"c\">3,2 × 10<sup>${M}6"
+    ]
+   ],
+   "fichiers": [
+    "force-acides-bases/modules/module_4a_cours.html"
+   ],
+   "n": 9,
+   "id": "FA2-04"
+  },
+  {
+   "app": "ondes-doppler",
+   "t": "Exercice 12 : 19,0 × 3,6 = 68,4",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "La correction écrit « soit 19,0 × 3,6 ≈ 68,3 km·h⁻¹ » ; ce produit vaut 68,4.",
+   "fait": "« soit 19,0 × 3,6 ≈ 68,4 km·h⁻¹ ».",
+   "ou": "Exercice 12, question 2, correction",
+   "page": "modules/module_4.html",
+   "papier": true,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "68,3 km",
+     "68,4 km"
+    ]
+   ],
+   "fichiers": [
+    "ondes-doppler/modules/exercices.js"
+   ],
+   "n": 10,
+   "id": "OD2-03"
+  },
+  {
+   "app": "ondes-doppler",
+   "t": "Série du module 3 : message d'erreur de signe jamais affiché",
+   "type": "bug",
+   "prio": "moyenne",
+   "constat": "Fréquence reçue : l'élève qui se trompe de signe au dénominateur (v + v_E au lieu de v − v_E) ne reçoit pas le message prévu ; le test compare sa réponse à la bonne réponse au lieu de l'erreur.",
+   "fait": "Le test reconnaît l'erreur de signe et affiche le bon message (« La source se rapproche : v − v_E au dénominateur » ou « La source s'éloigne : v + v_E au dénominateur »).",
+   "ou": "Module 3, questions, « Fréquence reçue » et « Source qui s'éloigne »",
+   "page": "modules/module_3_questions.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_3_questions.html",
+     "f * V / (V + signe * ve), .004) ? (signe < 0 ? 'La source s\\'éloigne : v + v<sub>E</sub> au dénominateur.' : 'La source se rapproche : v − v<sub>E</sub> au dénominateur.')",
+     "f * V / (V - signe * ve), .004) ? (signe < 0 ? 'La source se rapproche : v − v<sub>E</sub> au dénominateur.' : 'La source s\\'éloigne : v + v<sub>E</sub> au dénominateur.')"
+    ]
+   ],
+   "fichiers": [
+    "ondes-doppler/modules/module_3_questions.html"
+   ],
+   "n": 11,
+   "id": "OD2-04"
+  },
+  {
+   "app": "diffraction-interferences",
+   "t": "« Diffraction marquée ? » : un cas contredit la correction",
+   "type": "erreur",
+   "prio": "moyenne",
+   "constat": "« Onde de cuve (λ = 1 cm) et ouverture de 50 cm » est attendu « négligeable », alors que la correction dit la diffraction marquée pour un rapport a / λ de 1 à 100 (ici 50) et que « lumière 600 nm et fente de 50 µm » (rapport 83) est attendu « marquée ».",
+   "fait": "Ce cas devient « Lumière (λ = 500 nm) et hublot de 20 cm » : rapport immense, diffraction négligeable, en accord avec la correction.",
+   "ou": "Module 1, cours 1, étape 1, « Diffraction marquée ? »",
+   "page": "modules/module_1a_cours.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_1a_cours.html",
+     "Onde de cuve (λ = 1 cm) et ouverture de 50 cm",
+     "Lumière (λ = 500 nm) et hublot de 20 cm"
+    ]
+   ],
+   "fichiers": [
+    "diffraction-interferences/modules/module_1a_cours.html"
+   ],
+   "n": 12,
+   "id": "DI2-03"
+  },
+  {
+   "app": "circuit-rc",
+   "t": "Sujet de bac « L'airbag » : vitesse en km/h",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "La correction écrit « v = 17 × 3,6 ≈ 62 km·h⁻¹ » ; 17 × 3,6 = 61,2.",
+   "fait": "Le calcul garde un chiffre de plus : d ≈ 0,412 m, v ≈ 17,2 m·s⁻¹, puis 17,2 × 3,6 ≈ 62 km·h⁻¹.",
+   "ou": "Sujet de bac A, partie 2, question 1",
+   "page": "modules/module_4.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "'d = 1,6 × 2,50 / 9,7', `≈ ${fmt(EA.d, 2)} m`",
+     "'d = 1,6 × 2,50 / 9,7', `≈ ${fmt(EA.d, 3)} m`"
+    ],
+    [
+     "modules/exercices.js",
+     "`= ${fmt(EA.d, 2)} / (24 × 10<sup>−3</sup>)`, `≈ ${fmt(EA.v, 0)} m",
+     "`= ${fmt(EA.d, 3)} / (24 × 10<sup>−3</sup>)`, `≈ ${fmt(EA.v, 1)} m"
+    ],
+    [
+     "modules/exercices.js",
+     "`v = ${fmt(EA.v, 0)} × 3,6`",
+     "`v = ${fmt(EA.v, 1)} × 3,6`"
+    ]
+   ],
+   "fichiers": [
+    "circuit-rc/modules/exercices.js"
+   ],
+   "n": 13,
+   "id": "RCC2-04"
+  },
+  {
+   "app": "cinetique-chimique",
+   "t": "Exercice 1 : indice sur une espèce C qui n'existe pas",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "L'indice de la réponse « mesurer le pH » dit « Ni A, ni B, ni C n'est un acide ou une base » : il n'y a pas d'espèce C dans l'équation, et ClO⁻ est une base.",
+   "fait": "« Aucun ion H⁺ ou HO⁻ dans l'équation : le pH ne permet pas de suivre la réaction. »",
+   "ou": "Exercice 1, question a, indice",
+   "page": "modules/module_4.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "Ni A, ni B, ni C n\\'est un acide ou une base : le pH ne renseigne pas.",
+     "Aucun ion H<sup>+</sup> ou HO<sup>−</sup> dans l\\'équation : le pH ne permet pas de suivre la réaction."
+    ]
+   ],
+   "fichiers": [
+    "cinetique-chimique/modules/exercices.js"
+   ],
+   "n": 14,
+   "id": "CC2-04"
+  },
+  {
+   "app": "transformations-nucleaires",
+   "t": "Exercice 6 : calcul avec λ non arrondi",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "La correction de la question 2 (100 ans) remplace λ par 2,3 × 10⁻² mais donne 9,9 × 10¹⁶ : avec cette valeur, la calculatrice affiche 1,0 × 10¹⁷.",
+   "fait": "Le calcul est écrit avec λ = ln 2 / 30, comme à la question suivante (1 000 ans) : on trouve bien 9,9 × 10¹⁶ noyaux.",
+   "ou": "Exercice 6, question 2",
+   "page": "modules/module_5.html",
+   "papier": true,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "'= 10<sup>18</sup> × e<sup>−2,3 × 10<sup>−2</sup> × 100</sup>'",
+     "'= 10<sup>18</sup> × e<sup>−(ln 2 / 30) × 100</sup>'"
+    ]
+   ],
+   "fichiers": [
+    "transformations-nucleaires/modules/exercices.js"
+   ],
+   "n": 15,
+   "id": "TN2-05"
+  },
+  {
+   "app": "mecanique-fluides",
+   "t": "Exercice 2 : date du premier vol en montgolfière",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "L'énoncé date le premier vol habité captif (Pilâtre de Rozier, faubourg Saint-Antoine) du 19 octobre 1793. C'était en 1783 : Pilâtre de Rozier est mort en 1785.",
+   "fait": "L'énoncé indique le 19 octobre 1783.",
+   "ou": "Exercice 2, énoncé",
+   "page": "modules/module_4.html",
+   "papier": true,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "Le 19 octobre 1793",
+     "Le 19 octobre 1783"
+    ]
+   ],
+   "fichiers": [
+    "mecanique-fluides/modules/exercices.js"
+   ],
+   "n": 16,
+   "id": "MF2-03"
+  },
+  {
+   "app": "transformations-nucleaires",
+   "t": "Datation : message d'aide qui ne s'affichait jamais",
+   "type": "bug",
+   "prio": "basse",
+   "constat": "Dans « Calcule la date », le message « On divise par λ. » était comparé à une valeur négative : un élève qui multiplie par λ au lieu de diviser recevait le message général.",
+   "fait": "L'élève qui multiplie par λ reçoit maintenant le message « On divise par λ. ».",
+   "ou": "Module 3, cours sur la datation, étape 3, « Calcule la date »",
+   "page": "modules/module_3c_cours.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_3c_cours.html",
+     "proche(x, -Math.log(1 / rap) * l, .05)",
+     "proche(x, Math.log(1 / rap) * l, .05)"
+    ]
+   ],
+   "fichiers": [
+    "transformations-nucleaires/modules/module_3c_cours.html"
+   ],
+   "n": 17,
+   "id": "TN2-06"
+  },
+  {
+   "app": "electrolyse",
+   "t": "Questions du module 2 : « de argent »",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "Quand le métal tiré est l'argent, les questions « Recouvrir une pièce » et « Même nombre d'électrons » écrivent « une couche de argent » et « Dépôt de argent ».",
+   "fait": "Les questions écrivent « d'argent », comme déjà « d'or ».",
+   "ou": "Questions du module 2, « Recouvrir une pièce » et « Même nombre d'électrons »",
+   "page": "modules/module_2_questions.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_2_questions.html",
+     "const deX = X => (X.nom === 'or' ? 'd\\'or' : 'de ' + X.nom);   // « de nickel », « d'or »",
+     "const deX = X => (/^[aeo]/.test(X.nom) ? 'd\\'' + X.nom : 'de ' + X.nom);   // « de nickel », « d'or », « d'argent »"
+    ]
+   ],
+   "fichiers": [
+    "electrolyse/modules/module_2_questions.html"
+   ],
+   "n": 18,
+   "id": "EL2-07"
+  },
+  {
+   "app": "chromatographie",
+   "t": "Allergie à l'aspirine : un conseil dangereux",
+   "type": "erreur",
+   "prio": "haute",
+   "constat": "Dans la série du module 3, la question « Je suis allergique à l'aspirine : quel(s) médicament(s) puis-je utiliser ? » donnait comme bonne réponse le Brufen (ibuprofène) et le Doliprane. En réalité, l'ibuprofène est contre-indiqué en cas d'allergie à l'aspirine : ce sont deux anti-inflammatoires de la même famille.",
+   "fait": "La question porte maintenant sur ce que montre vraiment le chromatogramme (quels médicaments ne contiennent pas d'aspirine) ; la solution ajoute qu'une personne allergique à l'aspirine doit aussi éviter l'ibuprofène et demander l'avis d'un médecin ou d'un pharmacien.",
+   "ou": "Module 3, entraînement : question « Médicaments » avec les trois médicaments",
+   "page": "modules/module_3_questions.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/series.js",
+     "// les trois médicaments : une conclusion, puis « je suis allergique à l'aspirine »",
+     "// les trois médicaments : une conclusion, puis ceux qui ne contiennent pas d'aspirine"
+    ],
+    [
+     "modules/series.js",
+     "q: 'Je suis allergique à l\\'aspirine : quel(s) médicament(s) puis-je utiliser ?'",
+     "q: 'D\\'après le chromatogramme, quel(s) médicament(s) ne contiennent pas d\\'aspirine ?'"
+    ],
+    [
+     "modules/series.js",
+     "il n\\'en contient pas, tu peux le prendre aussi.'",
+     "il n\\'en contient pas non plus.'"
+    ],
+    [
+     "modules/series.js",
+     "elle en contient, c\\'est celle qu\\'il faut éviter.'",
+     "elle en contient.'"
+    ],
+    [
+     "modules/series.js",
+     "Le Brufen 400 et le Doliprane 500 n\\'en contiennent pas.'",
+     "Le Brufen 400 et le Doliprane 500 n\\'en contiennent pas.<br>Attention : une personne allergique à l\\'aspirine doit aussi éviter l\\'ibuprofène, de la même famille de médicaments. Elle demande l\\'avis d\\'un médecin ou d\\'un pharmacien.'"
+    ]
+   ],
+   "fichiers": [
+    "chromatographie/modules/series.js"
+   ],
+   "n": 19,
+   "id": "CM2-01"
+  },
+  {
+   "app": "energie-puissance",
+   "t": "Le pourcentage proposé ne correspondait pas au calcul",
+   "type": "bug",
+   "prio": "moyenne",
+   "constat": "Cours du module 1, « Un résultat impossible » : la troisième réponse proposait toujours « 125 % », alors que le rapport calculé par l'élève vaut 1,33 (soit 133 %) dans trois tirages sur quatre.",
+   "fait": "Le pourcentage est calculé à partir des valeurs tirées au sort.",
+   "ou": "Cours du module 1, étape 5, « Un résultat impossible »",
+   "page": "modules/module_1_cours.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_1_cours.html",
+     "label: 'Il est juste, mais il faut l\\'écrire en % : 125 %' }",
+     "label: `Il est juste, mais il faut l'écrire en % : ${fmt(+(100 * Pa / Pu).toPrecision(3))} %` }"
+    ]
+   ],
+   "fichiers": [
+    "energie-puissance/modules/module_1_cours.html"
+   ],
+   "n": 20,
+   "id": "PU2-04"
+  },
+  {
+   "app": "piles-accumulateurs",
+   "t": "Énergie de la pile bouton : 587 J",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "Cours du module 2 : « 0,163 × 3 600 ≈ 586 J », alors que ce calcul donne 587 J (586,8).",
+   "fait": "Résultat corrigé : 587 J.",
+   "ou": "Cours du module 2, étape 2, exemple",
+   "page": "modules/module_2_cours.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_2_cours.html",
+     "586",
+     "587"
+    ]
+   ],
+   "fichiers": [
+    "piles-accumulateurs/modules/module_2_cours.html"
+   ],
+   "n": 21,
+   "id": "PA2-01"
+  },
+  {
+   "app": "energie-nucleaire",
+   "t": "« À toi » deutérium : valeur intermédiaire mal arrondie",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "Dans « À toi : énergie de 2 g de deutérium », la solution écrit 1,053 × 10²⁵ MeV alors que 5,98 × 10²³ × 17,6 = 1,0525 × 10²⁵.",
+   "fait": "La solution écrit 1,052 × 10²⁵ ; le résultat (1,68 × 10¹² J) ne change pas.",
+   "ou": "energie-nucleaire/modules/module_3a_cours.html",
+   "page": "module_3a_cours.html",
+   "papier": false,
+   "id": "NU2-04",
+   "edits": [
+    [
+     "modules/module_3a_cours.html",
+     "E = 1,053 × 10",
+     "E = 1,052 × 10"
+    ]
+   ],
+   "fichiers": [
+    "energie-nucleaire/modules/module_3a_cours.html"
+   ],
+   "n": 22
+  },
+  {
+   "id": "OR2-02",
+   "app": "oxydoreduction-STI2D",
+   "t": "Deux réactions de l'entraînement du module 2 écrites dans le sens impossible",
+   "type": "erreur",
+   "prio": "moyenne",
+   "constat": "Dans « Écrire les réactions », la question 14 fait réagir I⁻ avec Sn⁴⁺ et la question 18 fait réagir Br⁻ avec Fe³⁺. Ces deux réactions ne se font pas : E°(I₂/I⁻) = 0,54 V est plus grand que E°(Sn⁴⁺/Sn²⁺) = 0,15 V, et E°(Br₂/Br⁻) = 1,09 V plus grand que E°(Fe³⁺/Fe²⁺) = 0,77 V. C'est la réaction inverse qui a lieu.",
+   "fait": "La question 14 fait réagir Sn²⁺ avec I₂ et la question 18 fait réagir Fe²⁺ avec Br₂. Les demi-équations données, la difficulté et le barème ne changent pas ; la solution et les indices sont calculés à partir des réactifs.",
+   "ou": "oxydoreduction-STI2D/modules/module_2_reactions.html",
+   "page": "module_2_reactions.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_2_reactions.html",
+     "reactants:['I<span class=\"sup\">−</span>','Sn<span class=\"sup\">4+</span>']",
+     "reactants:['Sn<span class=\"sup\">2+</span>','I<span class=\"sub\">2</span>']"
+    ],
+    [
+     "modules/module_2_reactions.html",
+     "reactants:['Br<span class=\"sup\">−</span>','Fe<span class=\"sup\">3+</span>']",
+     "reactants:['Fe<span class=\"sup\">2+</span>','Br<span class=\"sub\">2</span>']"
+    ]
+   ],
+   "fichiers": [
+    "oxydoreduction-STI2D/modules/module_2_reactions.html"
+   ],
+   "n": 23
+  },
+  {
+   "id": "SN2-03",
+   "app": "ondes-sonores",
+   "t": "Échelle logarithmique : position de 4 000 Hz",
+   "type": "erreur",
+   "prio": "moyenne",
+   "constat": "L'exemple disait que 4 000 Hz est plus près de 10 000 que de 1 000 en valeur, mais pas en longueur : c'est l'inverse.",
+   "fait": "Phrase corrigée : en valeur, 4 000 est plus près de 1 000 ; en longueur, son trait est plus près de celui de 10 000.",
+   "ou": "modules/module_4a_cours.html, étape 2",
+   "page": "modules/module_4a_cours.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_4a_cours.html",
+     "Le trait de 4 000 Hz est plus près de 10 000 que de 1 000 en valeur, mais pas en longueur : il est presque au milieu.",
+     "En valeur, 4 000 est plus près de 1 000 que de 10 000 ; mais en longueur, son trait est un peu après le milieu, plus près de celui de 10 000."
+    ]
+   ],
+   "fichiers": [
+    "ondes-sonores/modules/module_4a_cours.html"
+   ],
+   "n": 24
+  },
+  {
+   "id": "SN2-04",
+   "app": "ondes-sonores",
+   "t": "Défi 5 : amplitudes du violon et du microcontrôleur",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "L'indice disait que les deux spectres ont trois raies d'amplitudes voisines ; les amplitudes sont environ 100 fois plus petites pour le microcontrôleur (la correction de l'exercice de bac le dit), et il y a d'autres petites raies.",
+   "fait": "L'indice ne parle plus que des fréquences des grandes raies.",
+   "ou": "modules/module_2_simulation.html, étape 5",
+   "page": "modules/module_2_simulation.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_2_simulation.html",
+     "Les deux spectres ont trois raies, à des fréquences et des amplitudes voisines.",
+     "Les harmoniques des deux spectres sont à des fréquences voisines."
+    ]
+   ],
+   "fichiers": [
+    "ondes-sonores/modules/module_2_simulation.html"
+   ],
+   "n": 25
+  },
+  {
+   "id": "EM2-03",
+   "app": "ondes-electromagnetiques",
+   "t": "Bac « talkie-walkie » : fréquence du fa4",
+   "type": "erreur",
+   "prio": "basse",
+   "constat": "Le tableau des notes donne fa4 = 689,5 Hz : chiffres inversés, la fréquence du fa4 est 698,5 Hz (moitié de fa5, 1 397 Hz).",
+   "fait": "fa4 = 698,5 Hz.",
+   "ou": "modules/exercices.js, exercice de bac 2, question 2.2",
+   "page": "modules/module_5.html",
+   "papier": true,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "689.5",
+     "698.5"
+    ]
+   ],
+   "fichiers": [
+    "ondes-electromagnetiques/modules/exercices.js"
+   ],
+   "n": 26
+  },
+  {
+   "id": "EQ2-01",
+   "app": "equations-en-physique",
+   "t": "Question sur ρ : deux réponses qui se prononcent pareil",
+   "type": "contenu",
+   "prio": "basse",
+   "constat": "Module 1, entraînement, question « Comment se prononce le symbole ρ ? » : les réponses « rho » et « ro » se prononcent de la même façon, et « ro » est comptée fausse.",
+   "fait": "« ro » est remplacé par « êta ».",
+   "ou": "equations-en-physique/modules/module_3.html, ligne 748",
+   "page": "equations-en-physique/modules/module_3.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_3.html",
+     "[\"rho\",\"ro\",\"phi\",\"tau\"]",
+     "[\"rho\",\"êta\",\"phi\",\"tau\"]"
+    ]
+   ],
+   "fichiers": [
+    "equations-en-physique/modules/module_3.html"
+   ],
+   "n": 27
+  },
+  {
+   "id": "EQ2-02",
+   "app": "equations-en-physique",
+   "t": "Entraînement du module 4 : renvoi au « module 8 », qui n'existe pas",
+   "type": "contenu",
+   "prio": "basse",
+   "constat": "L'introduction de l'entraînement du module 4 dit « comme vu au module 8 » : l'application n'a que quatre modules (reste de l'ancienne numérotation).",
+   "fait": "« comme vu au module 8 » devient « comme vu dans la méthode de ce module ».",
+   "ou": "equations-en-physique/modules/module_9.html, ligne 1516",
+   "page": "equations-en-physique/modules/module_9.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/module_9.html",
+     "comme vu au module 8",
+     "comme vu dans la méthode de ce module"
+    ]
+   ],
+   "fichiers": [
+    "equations-en-physique/modules/module_9.html"
+   ],
+   "n": 28
+  },
+  {
+   "id": "IN2-02",
+   "app": "incertitudes",
+   "t": "Exercices 6 et 7 : arrondis qui ne redonnent pas le résultat affiché",
+   "type": "exercice",
+   "prio": "basse",
+   "constat": "Exercice 6 : la correction écrit 0,017 / 20,0 = 0,00085 plus haut, puis 0,017 / 20,0 = 0,087 %. Exercice 7 : la racine de 0,0039² + 0,018² est écrite 0,0183, mais la calculatrice affiche 0,0184.",
+   "fait": "Exercice 6 : 0,085 % partout, comme le 0,00085 calculé plus haut. Exercice 7 : 0,081 / 4,52 = 0,0179, et la racine de 0,0039² + 0,0179² donne bien 0,0183.",
+   "ou": "incertitudes/modules/exercices.js (l. 99, 100 et 115)",
+   "page": "incertitudes/modules/module_5.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/exercices.js",
+     "`${fr('0,017', '20,0')} = 0,087 %`",
+     "`${fr('0,017', '20,0')} = 0,085 %`"
+    ],
+    [
+     "modules/exercices.js",
+     "seulement 0,087 %",
+     "seulement 0,085 %"
+    ],
+    [
+     "modules/exercices.js",
+     "`${fr('0,081', '4,52')} = 0,018`",
+     "`${fr('0,081', '4,52')} = 0,0179`"
+    ],
+    [
+     "modules/exercices.js",
+     "0,0039<sup>2</sup> + 0,018<sup>2</sup>",
+     "0,0039<sup>2</sup> + 0,0179<sup>2</sup>"
+    ]
+   ],
+   "fichiers": [
+    "incertitudes/modules/exercices.js"
+   ],
+   "n": 29
+  },
+  {
+   "id": "IN2-03",
+   "app": "incertitudes",
+   "t": "Simulateur Monte-Carlo : écart-type annoncé avec l'éprouvette",
+   "type": "cours",
+   "prio": "basse",
+   "constat": "Défi « Pipette ou éprouvette » : le message de réussite annonce un écart-type de 0,00071, alors que la simulation affiche 0,00070 (0,0500 × 0,01410 = 0,000705).",
+   "fait": "Le message annonce maintenant 0,00070, comme la simulation.",
+   "ou": "incertitudes/modules/montecarlo.js (l. 62)",
+   "page": "incertitudes/modules/module_3_simulation.html",
+   "papier": false,
+   "edits": [
+    [
+     "modules/montecarlo.js",
+     "0,00042 à 0,00071",
+     "0,00042 à 0,00070"
+    ]
+   ],
+   "fichiers": [
+    "incertitudes/modules/montecarlo.js"
+   ],
+   "n": 30
+  }
+ ],
+ "remarques": [
+  {
+   "app": "energie-travail",
+   "t": "Série du module 2 : le tirage peut donner un électron accéléré sous 5 000 V (v ≈ 14 % de c) ; l'erreur du calcul classique reste d'environ 1 %.",
+   "id": "ET2-03"
+  },
+  {
+   "app": "analyse-physique",
+   "t": "Exercice 12 (diiode) : la régression par l'origine donne k = 8,95 × 10⁻⁴ L·µmol⁻¹, écrit 9,0 × 10⁻⁴ partout (cours, fiche, module 4) ; c = 571 au lieu de 574 µmol·L⁻¹. Écart de 0,6 %, laissé tel quel.",
+   "id": "AP2-02"
+  },
+  {
+   "app": "cinematique",
+   "t": "Exercice 15 (parachute) : le graphique (50 m/s atteints, jusqu'à 50 s) correspond à environ 2 200 m de chute, alors que l'énoncé fait chuter de 4 000 m à 1 000 m. Données de la feuille, laissées telles quelles.",
+   "id": "CI2-02"
+  },
+  {
+   "app": "bilan-forces",
+   "t": "Le titre du module écrit « diagramme objets-actions », alors que tous les textes écrivent « diagramme objet-action ». À toi de choisir l'écriture.",
+   "id": "BF2-03"
+  },
+  {
+   "app": "equilibre-piles",
+   "t": "La série du module 3 tire 11 questions au lieu des 10 de la charte.",
+   "id": "EP2-04"
+  },
+  {
+   "app": "synthese-organique",
+   "t": "La série du module 3 tire 11 questions au lieu des 10 de la charte.",
+   "id": "SO2-01"
+  },
+  {
+   "app": "transferts-thermiques",
+   "t": "Exercice 16 (casserole des chefs) : les données du manuel ne sont pas réalistes. Avec R = 2,1 × 10⁻² K/W, l'aluminium conduirait moins bien que l'acier (952 W contre 2 000 W), alors que c'est l'inverse en réalité (λ ≈ 200 contre 50 W/m/K). Le résultat de l'application est juste avec ces données ; je n'ai rien changé.",
+   "id": "TR2-03"
+  },
+  {
+   "app": "ondes-sonores",
+   "t": "Exercice de bac, question 2 : f = 1 / (2,6 × 10⁻³) est affiché ≈ 384 Hz (valeur du corrigé, obtenue avec T non arrondie) ; avec T = 2,6 ms, la calculatrice donne 385 Hz (accepté).",
+   "id": "SN2-05"
+  }
+ ],
+ "simulateurs": {
+  "date": "24/12/2026",
+  "relu": "Code de tous les simulateurs, animations et outils interactifs, moteurs communs compris, et code entier des applications equations-college, fractions-college, equations-physique-mobile et calcul-numerique.",
+  "corrections": [
+   {
+    "id": "GP2-01",
+    "app": "gaz-parfait",
+    "t": "Défis : « Essayer » pouvait valider un autre défi"
+   },
+   {
+    "id": "DR2-01",
+    "app": "decroissance-radioactive",
+    "t": "Activité : la barre touchée n'était pas toujours la bonne"
+   },
+   {
+    "id": "SG2-01",
+    "app": "diagramme-segre",
+    "t": "Double appui sur « Désintégrer » : deux désintégrations identiques comptées"
+   },
+   {
+    "id": "RF2-01",
+    "app": "refraction",
+    "t": "Prisme : la consigne « choisis une seule couleur » restait affichée"
+   },
+   {
+    "id": "CM2-02",
+    "app": "chromatographie",
+    "t": "CCM : « Recommencer » pendant la dissolution des dépôts"
+   },
+   {
+    "id": "DS2-01",
+    "app": "dissolution",
+    "t": "Calculs : « = » devant une valeur arrondie"
+   },
+   {
+    "id": "TC2-01",
+    "app": "titrage-conductimetrique",
+    "t": "Conductimétrie : justification affichée après « Recommencer »"
+   },
+   {
+    "id": "TI2-04",
+    "app": "titrages",
+    "t": "Atelier du schéma : changement d'onglet intempestif"
+   },
+   {
+    "id": "SP2-02",
+    "app": "satellites-planetes",
+    "t": "Onglet Périodes : écart annoncé arrondi au plus proche"
+   },
+   {
+    "id": "PH2-06",
+    "app": "photons",
+    "t": "Expérience de Hallwachs : message faux avec la plaque de verre"
+   },
+   {
+    "id": "FA2-05",
+    "app": "force-acides-bases",
+    "t": "Onglet Tampon : pH faux après plusieurs dilutions"
+   },
+   {
+    "id": "LA2-03",
+    "app": "lunette-astronomique",
+    "t": "Grossissement affiché 99 au lieu de 100"
+   },
+   {
+    "id": "DI2-04",
+    "app": "diffraction-interferences",
+    "t": "Cuve à ondes, fente et franges : valeurs corrigées"
+   },
+   {
+    "id": "DI2-05",
+    "app": "diffraction-interferences",
+    "t": "Différence de marche : parcours guidé après un changement de réglage"
+   },
+   {
+    "id": "OD2-05",
+    "app": "ondes-doppler",
+    "t": "Effet Doppler : valeurs figées en pause"
+   },
+   {
+    "id": "TH2-08",
+    "app": "thermodynamique",
+    "t": "Tasse de thé : ancienne courbe confondue avec la nouvelle"
+   },
+   {
+    "id": "EL2-08",
+    "app": "electrolyse",
+    "t": "Défi « Use la pile » validé sans le faire"
+   },
+   {
+    "id": "AB2-05",
+    "app": "transformations-acide-base",
+    "t": "Schémas de Lewis : le clavier perdait l'atome choisi"
+   },
+   {
+    "id": "CU2-08",
+    "app": "champ-uniforme",
+    "t": "Accélérateur et tir : messages et courbes"
+   },
+   {
+    "id": "LN2-02",
+    "app": "lois-newton",
+    "t": "Atelier et animation d'inertie"
+   },
+   {
+    "id": "LN2-03",
+    "app": "lois-newton",
+    "t": "Atelier : masses incohérentes avec les poids"
+   },
+   {
+    "id": "ET2-04",
+    "app": "energie-travail",
+    "t": "Skieur et balle : mouvements bloqués"
+   },
+   {
+    "id": "IN2-04",
+    "app": "incertitudes",
+    "t": "Répéter une mesure : protocoles bloqués en mode Libre"
+   },
+   {
+    "id": "PD2-03",
+    "app": "principe-dynamique",
+    "t": "Atelier : masses incohérentes avec les poids, message faux"
+   },
+   {
+    "id": "PD2-04",
+    "app": "principe-dynamique",
+    "t": "Atelier inutilisable : la page s'allongeait sans fin"
+   },
+   {
+    "id": "AP2-03",
+    "app": "analyse-physique",
+    "t": "Droite d'étalonnage : point dessiné trop bas"
+   },
+   {
+    "id": "SS2-03",
+    "app": "spectre-signal",
+    "t": "Un simple appui changeait l'amplitude d'une raie"
+   },
+   {
+    "id": "LE2-01",
+    "app": "lewis",
+    "t": "« Recommencer » pendant l'animation laissait la molécule cassée"
+   },
+   {
+    "id": "LE2-02",
+    "app": "lewis",
+    "t": "Une conclusion finissant par « et » était acceptée"
+   },
+   {
+    "id": "LU2-04",
+    "app": "energie-lumiere",
+    "t": "Trait ondulé du photon : la pointe n'était pas dans l'axe"
+   },
+   {
+    "id": "LU2-05",
+    "app": "energie-lumiere",
+    "t": "« h f » sur le trait du niveau du haut"
+   },
+   {
+    "id": "LN2-04",
+    "app": "lois-newton",
+    "t": "Deux pointes au même endroit : la mauvaise force bougeait"
+   },
+   {
+    "id": "PN2-02",
+    "app": "proportionnalite",
+    "t": "Changer de méthode faisait oublier la réponse affichée"
+   },
+   {
+    "id": "OX2-01",
+    "app": "oxydoreduction-spe",
+    "t": "Les aides annonçaient encore un point de moins après la fin"
+   },
+   {
+    "id": "TN2-07",
+    "app": "transformations-nucleaires",
+    "t": "Un double appui sur « Valider » faisait perdre un point dans la lecture de courbe"
+   },
+   {
+    "id": "RA2-05",
+    "app": "radioactivite",
+    "t": "Un double appui sur « Valider » faisait perdre un point dans la lecture de courbe"
+   },
+   {
+    "id": "NO2-02",
+    "app": "nomenclature",
+    "t": "Double appui sur un C à effacer : le message de fin s'affichait deux fois"
+   },
+   {
+    "id": "NU2-05",
+    "app": "energie-nucleaire",
+    "t": "Un bouton « Valider » restait affiché après « Afficher la réponse »"
+   },
+   {
+    "id": "CI2-03",
+    "app": "cinematique",
+    "t": "Le vecteur vitesse était coupé quand le ballon arrive au sol"
+   },
+   {
+    "id": "RCC2-05",
+    "app": "circuit-rc",
+    "t": "« Courbe précédente » : celle du cran d'avant, et non celle d'avant le réglage"
+   },
+   {
+    "id": "DS2-02",
+    "app": "dissolution",
+    "t": "La conclusion contredisait la concentration donnée"
+   },
+   {
+    "id": "EG2-01",
+    "app": "equations-college",
+    "t": "« Je choisis » : au-delà de 5 compétences cochées, les autres n'étaient jamais travaillées"
+   },
+   {
+    "id": "EG2-02",
+    "app": "equations-college",
+    "t": "« ⚙ Changer les compétences » ne changeait pas la séance proposée"
+   },
+   {
+    "id": "EG2-03",
+    "app": "equations-college",
+    "t": "Fiches : le lien « Avant : … » pouvait ne rien faire"
+   },
+   {
+    "id": "FR2-01",
+    "app": "fractions-college",
+    "t": "« Je choisis » : au-delà de 5 compétences cochées, les autres n'étaient jamais travaillées"
+   },
+   {
+    "id": "FR2-02",
+    "app": "fractions-college",
+    "t": "« ⚙ Changer les compétences » ne changeait pas la séance proposée"
+   },
+   {
+    "id": "FR2-03",
+    "app": "fractions-college",
+    "t": "Fiches : le lien « Avant : … » pouvait ne rien faire"
+   },
+   {
+    "id": "EPM2-01",
+    "app": "equations-physique-mobile",
+    "t": "« Je choisis » : au-delà de 5 compétences cochées, les autres n'étaient jamais travaillées"
+   },
+   {
+    "id": "EPM2-02",
+    "app": "equations-physique-mobile",
+    "t": "« ⚙ Changer les compétences » ne changeait pas la séance proposée"
+   },
+   {
+    "id": "EPM2-03",
+    "app": "equations-physique-mobile",
+    "t": "Fiches : le lien « Avant : … » pouvait ne rien faire"
+   },
+   {
+    "id": "CN2-01",
+    "app": "calcul-numerique",
+    "t": "« Je choisis » : au-delà de 5 compétences cochées, les autres n'étaient jamais travaillées"
+   },
+   {
+    "id": "CN2-02",
+    "app": "calcul-numerique",
+    "t": "« ⚙ Changer les compétences » ne changeait pas la séance proposée"
+   },
+   {
+    "id": "CN2-03",
+    "app": "calcul-numerique",
+    "t": "Fiches : le lien « Avant : … » pouvait ne rien faire"
+   },
+   {
+    "id": "FR2-04",
+    "app": "fractions-college",
+    "t": "Consigne « fraction irréductible » quand la réponse est un nombre entier"
+   },
+   {
+    "id": "FR2-05",
+    "app": "fractions-college",
+    "t": "Une touche du pavé perdue après un défilement"
+   },
+   {
+    "id": "EPM2-04",
+    "app": "equations-physique-mobile",
+    "t": "En 1re, « Choisir ses équations » était proposée dès le départ"
+   },
+   {
+    "id": "EPM2-05",
+    "app": "equations-physique-mobile",
+    "t": "Mon suivi disait que la Découverte comptait"
+   },
+   {
+    "id": "EPM2-06",
+    "app": "equations-physique-mobile",
+    "t": "Équation marquée « reportée » après un report annulé"
+   },
+   {
+    "id": "CN2-04",
+    "app": "calcul-numerique",
+    "t": "« 4,5*10^-3 » tapé au clavier donnait 4,5 × 10⁻¹⁰³"
+   },
+   {
+    "id": "CN2-05",
+    "app": "calcul-numerique",
+    "t": "Chiffres significatifs impossibles à deviner pour un nombre entier"
+   },
+   {
+    "id": "CN2-06",
+    "app": "calcul-numerique",
+    "t": "Corrections avec des zéros ambigus"
+   },
+   {
+    "id": "CN2-07",
+    "app": "calcul-numerique",
+    "t": "Réponse validée après l'affichage de la solution"
+   },
+   {
+    "id": "CN2-08",
+    "app": "calcul-numerique",
+    "t": "Bouton « Valider » encore affiché sur une partie finie"
+   },
+   {
+    "id": "CN2-09",
+    "app": "calcul-numerique",
+    "t": "« 1 zéros » dans un indice"
+   }
+  ]
+ }
+}

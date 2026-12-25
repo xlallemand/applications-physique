@@ -68,7 +68,7 @@
   // écriture scientifique avec c chiffres significatifs : 5,9 × 10⁵
   function sci(v, c) {
     if (v === 0) return '0';
-    let e = Math.floor(Math.log10(Math.abs(v)) + 1e-12), m = +(v / Math.pow(10, e)).toFixed((c || 2) - 1);
+    let e = Math.floor(Math.log10(Math.abs(v)) + 1e-12), m = +(v / Math.pow(10, e) * (1 + 1e-12)).toFixed((c || 2) - 1);   // (1 + 1e-12) : 9,405 s'arrondit bien à 9,41
     if (Math.abs(m) >= 10) { m /= 10; e++; }
     return `${fmt(m, (c || 2) - 1)} × 10<sup>${String(e).replace('-', MOINS)}</sup>`;
   }
@@ -180,19 +180,31 @@
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
+    if (p.entier || p.dec != null) return fmt(p.valeur, p.entier ? 0 : p.dec);
     if (p.cs) return cs(p.valeur, p.cs);
-    if (p.dec != null) return fmt(p.valeur, p.dec);
-    if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
-    return fmt(p.valeur);
+    const v = p.valeur, n = (/(\d|deux|trois) chiffres significatifs(?! au plus)/.exec(p.q || '') || [])[1];
+    if (n && v) {                                              // « 2 chiffres significatifs » : 3,0 et pas 3
+      const k = { deux: 2, trois: 3 }[n] || +n, r = +v.toPrecision(k), d = k - 1 - Math.floor(Math.log10(Math.abs(r)) + 1e-9);
+      return d > 0 ? fmt(r, d) : fmt(r);
+    }
+    if (p.tol != null && p.tol >= 1e-4) {                      // zéros inutiles retirés (14 et pas 14,00), sauf arrondi demandé
+      const d = Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9));
+      return !/dixième|centième|décimale/.test(p.q || '') && Math.abs(+v.toFixed(d) - v) < 1e-9 ? fmt(v) : fmt(v, d);
+    }
+    // sinon : la valeur exacte si elle est courte, 3 chiffres significatifs si elle ne l'est pas
+    return Number.isInteger(v) || p.tol != null || p.rel < .005 || Math.abs(v - +v.toPrecision(4)) < 1e-9 * Math.abs(v) ? fmt(v) : fmt(+v.toPrecision(3));
   }
 
-  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.diag(v), p.indice
+  // icône calculatrice après l'unité (p.calc : valeur qui se calcule à la calculatrice, charte §7)
+  const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
+  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.calc, p.diag(v), p.indice
   function pNombre(zone, p, api) {
     const d = el('div', 'ph-valeur');
     if (p.label) d.appendChild(el('span', 'ph-lab', p.label));
     const ch = champ({ signe: p.signe });
     d.appendChild(ch.el);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     ch.input.addEventListener('input', () => api.effacer());
@@ -224,6 +236,7 @@
       const c = champ({ petit: true, aria: m.aria || 'Nombre à compléter' });
       c.m = m; champs.push(c); grp.appendChild(c.el);
     });
+    if (p.calc) grp.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     champs.forEach(c => {
@@ -263,6 +276,7 @@
     s.appendChild(a.el); s.appendChild(el('span', 'ph-x10', '× 10')); s.appendChild(n.el);
     d.appendChild(s);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     [a, n].forEach(c => {
@@ -283,7 +297,7 @@
     bVal.onclick = valider;
     return {
       montrer() {
-        let e = Math.floor(Math.log10(Math.abs(p.valeur)) + 1e-12), m = +(p.valeur / Math.pow(10, e)).toFixed((p.cs || 2) - 1);
+        let e = Math.floor(Math.log10(Math.abs(p.valeur)) + 1e-12), m = +(p.valeur / Math.pow(10, e) * (1 + 1e-12)).toFixed((p.cs || 2) - 1);
         if (Math.abs(m) >= 10) { m /= 10; e++; }
         a.input.value = fmt(m, (p.cs || 2) - 1); n.input.value = String(e).replace('-', MOINS);
         a.desactiver(true); n.desactiver(true); bVal.fermer();
@@ -585,6 +599,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           if (rendues < n) {
             partie();
@@ -597,7 +612,21 @@
         }
       }
     }
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
+        const c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
   }
 
   /* ============================================================
@@ -618,7 +647,7 @@
       app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(opts.questions); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -664,7 +693,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -864,7 +893,8 @@
     /* courbe de chauffage de l'eau T(t) : paliers à 0 °C et 100 °C ; o.etapes : flèches Q₁ … Q₅ du schéma ;
        o.sans : sans les noms des états */
     palier(o) {
-      const W = 560, H = 270, x0 = 52, y0 = 232, Y = T => y0 - (T + 30) * 1.3, X = t => x0 + t * 50;
+      // o.etroit : version des téléphones (paliers plus courts, textes à leur taille)
+      const e = !!o.etroit, W = e ? 340 : 560, H = 270, x0 = e ? 44 : 52, y0 = 232, Y = T => y0 - (T + 30) * 1.3, X = t => x0 + t * (e ? 29 : 50);
       const pts = [[0, -20], [1.2, 0], [3.4, 0], [5, 100], [8.6, 100], [9.4, 120]];
       let s = ligne(x0, Y(0), X(3.4), Y(0), 'ce-repere') + ligne(x0, Y(100), X(8.6), Y(100), 'ce-repere');
       s += ligne(x0, y0, W - 14, y0, 'ph-axe') + ligne(x0, y0, x0, 12, 'ph-axe');
@@ -874,10 +904,10 @@
       s += `<path d="${pts.map((p, k) => (k ? 'L' : 'M') + f1(X(p[0])) + ',' + f1(Y(p[1]))).join('')}" class="ce-courbe"/>`;
       if (!o.sans) {
         // (« glace » sous la montée : ni sur la courbe, ni sur les pointillés de 0 °C)
-        s += txt(X(.85), Y(-22), 'glace', 'ce-t-l') + txt(X(2.3), Y(0) - 10, 'glace + eau', 'ce-t-l', 'middle');
-        s += txt(X(3.9) - 8, Y(55), 'eau', 'ce-t-l', 'end') + txt(X(6.8), Y(100) - 10, 'eau + vapeur', 'ce-t-l', 'middle');
-        s += txt(X(9.1), Y(120) - 8, 'vapeur', 'ce-t-l', 'middle');
-        if (!o.etapes) s += txt(X(2.3), Y(0) + 20, 'fusion', 'ce-t-p', 'middle') + txt(X(6.8), Y(100) + 20, 'ébullition', 'ce-t-p', 'middle');
+        s += txt(X(.85), Y(-22), 'glace', 'ce-t-l') + txt(X(e ? 1.85 : 2.3), Y(0) - 10, 'glace + eau', 'ce-t-l', 'middle');
+        s += txt(X(3.9) - 8, Y(55), 'eau', 'ce-t-l', 'end') + txt(X(e ? 6.2 : 6.8), Y(100) - 10, 'eau + vapeur', 'ce-t-l', 'middle');
+        s += e ? txt(W - 6, Y(120) - 8, 'vapeur', 'ce-t-l', 'end') : txt(X(9.1), Y(120) - 8, 'vapeur', 'ce-t-l', 'middle');
+        if (!o.etapes) s += txt(X(e ? 3.1 : 2.3), Y(0) + 20, 'fusion', 'ce-t-p', 'middle') + txt(X(6.8), Y(100) + 20, 'ébullition', 'ce-t-p', 'middle');
       }
       if (o.etapes) {
         // une étiquette Q par segment : à droite des montées, sous les paliers
@@ -916,8 +946,8 @@
       s += fl(xR - 30, 152, xR - 30, 98, 'ce-f-fin', 9) + txt(xR - 38, 130, 'U', 'ce-t-a', 'end');
       s += fl(xR, 58, xR, 82, 'ce-f-fin', 9) + txt(xR + 8, 76, 'I', 'ce-t-a');
       // appareils M₁ et M₂
-      s += ligne(216, yh, 264, yh, 'ce-fil-cache') + `<circle cx="240" cy="${yh}" r="24" class="ce-app"/>` + txt(240, yh + 6, 'M<tspan dy="4" font-size="11">1</tspan>', 'ce-t-app', 'middle');
-      s += ligne(xM, 96, xM, 144, 'ce-fil-cache') + `<circle cx="${xM}" cy="120" r="24" class="ce-app"/>` + txt(xM, 126, 'M<tspan dy="4" font-size="11">2</tspan>', 'ce-t-app', 'middle');
+      s += ligne(216, yh, 264, yh, 'ce-fil-cache') + `<circle cx="240" cy="${yh}" r="24" class="ce-app"/>` + txt(240, yh + 6, 'M<tspan dy="4" font-size="13">1</tspan>', 'ce-t-app', 'middle');
+      s += ligne(xM, 96, xM, 144, 'ce-fil-cache') + `<circle cx="${xM}" cy="120" r="24" class="ce-app"/>` + txt(xM, 126, 'M<tspan dy="4" font-size="13">2</tspan>', 'ce-t-app', 'middle');
       // bornes
       [[216, yh], [264, yh], [xM, 96], [xM, 144]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="3.6" class="ce-borne"/>`; });
       if (o.com) s += txt(268, yh - 10, 'COM', 'ce-t-com') + txt(xM - 8, 162, 'COM', 'ce-t-com', 'end');
@@ -929,6 +959,8 @@
   };
   function dessin(type, o) {
     const d = DESSINS[type](o || {});
+    // courbe de chauffage : une version large et une version pour téléphone (ce.css affiche la bonne)
+    if (type === 'palier') { const v = DESSINS.palier(Object.assign({}, o, { etroit: true })); return svg(d.W, d.H, d.svg, d.aria, 'ce-dessin ce-d-palier ce-large') + svg(v.W, v.H, v.svg, v.aria, 'ce-dessin ce-d-palier ce-etroit'); }
     return svg(d.W, d.H, d.svg, d.aria, 'ce-dessin ce-d-' + type);
   }
   // dessin avec des cases posées dessus ; sur un écran étroit, les cases passent sous le dessin, repérées par leur numéro
@@ -1023,7 +1055,7 @@
 
   function geoDiag(W) {
     const H = Math.round(Math.min(440, Math.max(300, W * .74)));
-    const g = 68, d = 14, h = 18, b = 36, L = W - g - d, Hh = H - h - b;
+    const g = 68, d = 14, h = 34, b = 36, L = W - g - d, Hh = H - h - b;
     return { W, H, g, d, h, b, L, Hh, xu: u => g + u * L, yv: v => h + Hh - v * Hh, X: T => g + XU(T) * L, Y: P => h + Hh - yP(P) * Hh };
   }
   // tracé d'une courbe v = f(u) ou u = f(v) en pixels
@@ -1079,7 +1111,7 @@
     // axes
     s += ligne(x0, y0, G.xu(1) + 6, y0, 'ph-axe') + ligne(x0, y0, x0, G.yv(1) - 6, 'ph-axe');
     s += `<path d="M${f1(G.xu(1) + 12)},${f1(y0)} l-9,-4.5 v9 Z M${f1(x0)},${f1(G.yv(1) - 12)} l-4.5,9 h9 Z" class="ph-fleche"/>`;
-    s += txt(G.W - 4, G.H - 4, o.livre ? 'température (K)' : 'température (°C)', 'ph-axe-nom', 'end') + txt(x0 + 8, G.yv(1) + 6, o.livre ? 'pression (kPa)' : 'pression (bar)', 'ph-axe-nom');
+    s += txt(G.W - 4, G.H - 4, o.livre ? 'température (K)' : 'température (°C)', 'ph-axe-nom', 'end') + txt(x0 + 8, G.yv(1) - 12, o.livre ? 'pression (kPa)' : 'pression (bar)', 'ph-axe-nom');
     // points triple et critique
     s += `<circle cx="${f1(G.xu(TP[0]))}" cy="${f1(G.yv(TP[1]))}" r="4.5" class="ce-pt-fixe"/><circle cx="${f1(G.xu(CP[0]))}" cy="${f1(G.yv(CP[1]))}" r="4.5" class="ce-pt-fixe"/>`;
     s += txt(G.xu(TP[0]) + 8, G.yv(TP[1]) + 16, 'point triple', 'ce-t-pt');
@@ -1087,7 +1119,7 @@
     // noms des courbes (fusion : à droite de la courbe ; vaporisation : en dessous ; sublimation : au-dessus)
     if (o.courbes) {
       const p = G.W < 440, cc = p ? 'ce-t-courbe petit' : 'ce-t-courbe';
-      s += nomCourbe(C.fus, .74, -14, 'fusion', cc) + nomCourbe(C.vap, .7, -14, 'vaporisation', cc) + nomCourbe(C.sub, p ? .56 : .5, 5, 'sublimation', cc);
+      s += nomCourbe(C.fus, .74, -14, 'fusion', cc) + nomCourbe(C.vap, .7, -14, 'vaporisation', cc) + (p ? txt(x0 + 34, y0 - 5, 'sublimation', cc) : nomCourbe(C.sub, .42, 6, 'sublimation', cc));
     }
     // noms des zones
     if (o.noms !== false) {
@@ -1156,12 +1188,12 @@
     let s = `<path d="${chemin(sub)}" class="ce-courbe"/><path d="${chemin(vap)}" class="ce-courbe"/><path d="${chemin(fus)}" class="ce-courbe"/>`;
     s += ligne(x0, y0, G.xu(1) + 6, y0, 'ph-axe') + ligne(x0, y0, x0, G.yv(1) - 6, 'ph-axe');
     s += `<path d="M${f1(G.xu(1) + 12)},${f1(y0)} l-9,-4.5 v9 Z M${f1(x0)},${f1(G.yv(1) - 12)} l-4.5,9 h9 Z" class="ph-fleche"/>`;
-    s += txt(G.W - 4, G.H - 4, 'température T', 'ph-axe-nom', 'end') + txt(x0 + 8, G.yv(1) + 6, 'pression P', 'ph-axe-nom');
+    s += txt(G.W - 4, G.H - 4, 'température T', 'ph-axe-nom', 'end') + txt(x0 + 8, G.yv(1) - 12, 'pression P', 'ph-axe-nom');
     s += `<circle cx="${f1(G.xu(TPE[0]))}" cy="${f1(G.yv(TPE[1]))}" r="4.5" class="ce-pt-fixe"/><circle cx="${f1(G.xu(CPE[0]))}" cy="${f1(G.yv(CPE[1]))}" r="4.5" class="ce-pt-fixe"/>`;
     s += txt(G.xu(TPE[0]) + 8, G.yv(TPE[1]) + 16, 'point triple', 'ce-t-pt') + txt(G.xu(CPE[0]) + 2, G.yv(CPE[1]) - 9, 'point critique', 'ce-t-pt', 'end');
     if (o.courbes) {
       const cc = G.W < 440 ? 'ce-t-courbe petit' : 'ce-t-courbe';
-      s += nomCourbe(fus, .62, 5, 'fusion', cc) + nomCourbe(vap, .66, -14, 'vaporisation', cc) + nomCourbe(sub, .6, 5, 'sublimation', cc);
+      s += nomCourbe(fus, .62, 5, 'fusion', cc) + nomCourbe(vap, .66, -14, 'vaporisation', cc) + nomCourbe(sub, .5, 6, 'sublimation', cc);
     }
     const cz = G.W < 440 ? 'ce-t-zone petit' : 'ce-t-zone';
     ['s', 'l', 'g'].forEach(e => {
@@ -1267,7 +1299,7 @@
     bVal.onclick = () => {
       if (fini || api.fini()) return;
       if (iT !== iT0 || iP !== iP0) {
-        api.erreur(`Place d'abord le point en T = ${deg(o.T)} et P = ${fmtP(o.P)} (il est en T = ${deg(T_LISTE[iT])} et P = ${fmtP(P_LISTE[iP])}).` +
+        api.erreur(`Place d'abord le point en T = ${deg(o.T)} et P = ${fmtP(o.P)} (il est en T = ${deg(T_LISTE[iT])} et P = ${fmtP(P_LISTE[iP])}).` +
           (iT === iT0 ? ' Règle la pression.' : iP === iP0 ? ' Règle la température.' : ''));
         secouer(fig);
         return;
@@ -1286,7 +1318,7 @@
   };
   function partieDiag(o) {
     const sol = o.solution || `<p>Le point (${deg(o.T)} ; ${fmtP(o.P)}) est ${OU_EST[etatDiag(o.T, o.P)]}.</p>`;
-    return { type: 'perso', q: o.q || `Place le point T = ${deg(o.T)}, P = ${fmtP(o.P)} sur le diagramme, puis dis dans quel état est l'eau.`,
+    return { type: 'perso', q: o.q || `Place le point T = ${deg(o.T)}, P = ${fmtP(o.P)} sur le diagramme, puis dis dans quel état est l'eau.`,
       solution: sol, correction: sol, o, monter: (zone, api) => outilDiag(zone, o, api) };
   }
 
@@ -1358,32 +1390,32 @@
       le: { s: 'la glace', l: 'l\'eau liquide', g: 'la vapeur d\'eau' }, pron: { s: 'la', l: 'la', g: 'la' },
       de: { s: 'de glace', l: 'd\'eau liquide', g: 'de vapeur d\'eau' }, du: { s: 'de la glace', l: 'de l\'eau liquide', g: 'de la vapeur d\'eau' },
       fus: 0, vap: 100, donnees: [
-        { id: 'cs', html: 'c<sub>glace</sub> = 2 090 ' + UC, type: 'c', etat: 's', v: 2090 },
-        { id: 'cl', html: 'c<sub>eau</sub> = 4 180 ' + UC, type: 'c', etat: 'l', v: 4180 },
-        { id: 'cg', html: 'c<sub>vapeur</sub> = 2 010 ' + UC, type: 'c', etat: 'g', v: 2010 },
-        { id: 'Lf', html: 'L<sub>fus</sub> = 334 ' + ULk, type: 'L', trans: 'fus', v: 334e3, k: true },
-        { id: 'Lv', html: 'L<sub>vap</sub> = 2 257 ' + ULk, type: 'L', trans: 'vap', v: 2257e3, k: true }] },
+        { id: 'cs', html: 'c<sub>glace</sub> = 2 090 ' + UC, type: 'c', etat: 's', v: 2090 },
+        { id: 'cl', html: 'c<sub>eau</sub> = 4 180 ' + UC, type: 'c', etat: 'l', v: 4180 },
+        { id: 'cg', html: 'c<sub>vapeur</sub> = 2 010 ' + UC, type: 'c', etat: 'g', v: 2010 },
+        { id: 'Lf', html: 'L<sub>fus</sub> = 334 ' + ULk, type: 'L', trans: 'fus', v: 334e3, k: true },
+        { id: 'Lv', html: 'L<sub>vap</sub> = 2 257 ' + ULk, type: 'L', trans: 'vap', v: 2257e3, k: true }] },
     ethanol: { noms: { l: 'liquide', g: 'gaz' }, etats: { l: 'liquide', g: 'gaz' },
       le: { l: 'l\'éthanol liquide', g: 'l\'éthanol gazeux' }, pron: { l: 'le', g: 'le' },
       de: { l: 'd\'éthanol liquide', g: 'd\'éthanol gazeux' }, du: { l: 'de l\'éthanol liquide', g: 'de l\'éthanol gazeux' },
       vap: 78, donnees: [
-        { id: 'cl', html: 'c<sub>liquide</sub> = 2 440 ' + UC, type: 'c', etat: 'l', v: 2440 },
-        { id: 'cg', html: 'c<sub>gaz</sub> = 1 420 ' + UC, type: 'c', etat: 'g', v: 1420 },
-        { id: 'Lv', html: 'L<sub>vap</sub> = 855 ' + ULk, type: 'L', trans: 'vap', v: 855e3, k: true }] },
+        { id: 'cl', html: 'c<sub>liquide</sub> = 2 440 ' + UC, type: 'c', etat: 'l', v: 2440 },
+        { id: 'cg', html: 'c<sub>gaz</sub> = 1 420 ' + UC, type: 'c', etat: 'g', v: 1420 },
+        { id: 'Lv', html: 'L<sub>vap</sub> = 855 ' + ULk, type: 'L', trans: 'vap', v: 855e3, k: true }] },
     r22: { noms: { l: 'liquide', g: 'gaz' }, etats: { l: 'liquide', g: 'gaz' }, pression: '18 bar',
       le: { l: 'le R22 liquide', g: 'le R22 gazeux' }, pron: { l: 'le', g: 'le' },
       de: { l: 'de fluide R22 liquide', g: 'de fluide R22 gazeux' }, du: { l: 'du R22 liquide', g: 'du R22 gazeux' },
       vap: 49, donnees: [
-        { id: 'Lv', html: 'L<sub>vap</sub> = 233,7 ' + ULk, type: 'L', trans: 'vap', v: 233.7e3, k: true },
-        { id: 'cl', html: 'c<sub>liq</sub> = 1,257 ' + UCk, type: 'c', etat: 'l', v: 1257, k: true },
-        { id: 'cg', html: 'c<sub>gaz</sub> = 0,662 ' + UCk, type: 'c', etat: 'g', v: 662, k: true }] },
+        { id: 'Lv', html: 'L<sub>vap</sub> = 233,7 ' + ULk, type: 'L', trans: 'vap', v: 233.7e3, k: true },
+        { id: 'cl', html: 'c<sub>liq</sub> = 1,257 ' + UCk, type: 'c', etat: 'l', v: 1257, k: true },
+        { id: 'cg', html: 'c<sub>gaz</sub> = 0,662 ' + UCk, type: 'c', etat: 'g', v: 662, k: true }] },
     alu: { noms: { s: 'solide', l: 'liquide' }, etats: { s: 'solide', l: 'liquide' },
       le: { s: 'l\'aluminium solide', l: 'l\'aluminium liquide' }, pron: { s: 'le', l: 'le' },
       de: { s: 'd\'aluminium solide', l: 'd\'aluminium liquide' }, du: { s: 'de l\'aluminium solide', l: 'de l\'aluminium liquide' },
       fus: 660, donnees: [
-        { id: 'cs', html: 'c<sub>solide</sub> = 897 ' + UC, type: 'c', etat: 's', v: 897 },
-        { id: 'cl', html: 'c<sub>liquide</sub> = 1 180 ' + UC, type: 'c', etat: 'l', v: 1180 },
-        { id: 'Lf', html: 'L<sub>fus</sub> = 397 ' + ULk, type: 'L', trans: 'fus', v: 397e3, k: true }] },
+        { id: 'cs', html: 'c<sub>solide</sub> = 897 ' + UC, type: 'c', etat: 's', v: 897 },
+        { id: 'cl', html: 'c<sub>liquide</sub> = 1 180 ' + UC, type: 'c', etat: 'l', v: 1180 },
+        { id: 'Lf', html: 'L<sub>fus</sub> = 397 ' + ULk, type: 'L', trans: 'fus', v: 397e3, k: true }] },
   };
   const NOM_CORPS = { eau: 'l\'eau', ethanol: 'l\'éthanol', r22: 'le fluide R22', alu: 'l\'aluminium' };
 
@@ -1396,7 +1428,7 @@
     pb.c = {}; pb.L = {};
     pb.donnees.forEach(x => { if (x.type === 'c') pb.c[x.etat] = x.v; else pb.L[x.trans] = x.v; });
     // masse en kg : 250 g → 0,250 kg (mêmes chiffres significatifs que l'énoncé)
-    pb.mKg = pb.mKg || (pb.mTxt && / g$/.test(pb.mTxt) ? fmt(pb.m, 3) + ESP + 'kg' : pb.mTxt || fmt(pb.m) + ESP + 'kg');
+    pb.mKg = pb.mKg || (pb.mTxt && /\sg$/.test(pb.mTxt) ? fmt(pb.m, 3) + ESP + 'kg' : pb.mTxt || fmt(pb.m) + ESP + 'kg');
     pb.mTxt = pb.mTxt || pb.mKg;
     pb.sens = RANG[pb.ef] > RANG[pb.ei] || (pb.ef === pb.ei && pb.tf > pb.ti) ? 1 : -1;
     pb.bulles = chaineCanon(pb);
@@ -1455,14 +1487,14 @@
       }
       const tete = `${pb.pression ? pb.pression + ', ' : ''}${b.t == null ? '? °C' : deg(b.t)}`;
       const avecM = k === 0 && o.masse !== false;
-      const dedans = `<span class="ce-sb-e">${b.e == null ? '?' : pb.noms[b.e]}</span>${avecM ? `<span class="ce-sb-m">m = ${pb.mKg}</span>` : ''}`;
+      const dedans = `<span class="ce-sb-e">${b.e == null ? '?' : pb.noms[b.e]}</span>${avecM ? `<span class="ce-sb-m">m = ${pb.mKg}</span>` : ''}`;
       const cls = `ce-sb ce-sb-${b.e || 'x'}${avecM ? ' avec-m' : ''}${o.sel === k ? ' sel' : ''}${o.ko === k ? ' ko' : ''}`;
       h += `<div class="ce-sb-col"><span class="ce-sb-t">${tete}</span>${o.edit
         ? `<button type="button" class="${cls}" data-k="${k}" aria-label="Bulle ${k + 1} : ${b.e == null ? 'état à choisir' : pb.noms[b.e]}, ${b.t == null ? 'température à choisir' : deg(b.t)}">${dedans}</button>`
         : `<div class="${cls}">${dedans}</div>`}</div>`;
     });
     const min = bulles.length * 116 + (bulles.length - 1) * 70 + 16;
-    const aria = 'Schéma des étapes : ' + bulles.map(b => (b.e == null ? '?' : pb.noms[b.e]) + ' à ' + (b.t == null ? '?' : fmt(b.t)) + ' °C').join(', puis ');
+    const aria = 'Schéma des étapes : ' + bulles.map(b => (b.e == null ? 'inconnu' : pb.noms[b.e]) + ' à ' + (b.t == null ? 'température inconnue' : fmt(b.t) + '\u00a0°C')).join(', puis ');
     return `<div class="ce-ligne-cont"><div class="ce-sch" data-min="${min}" role="${o.edit ? 'group' : 'img'}" aria-label="${aria}">${h}</div></div>`;
   }
   // schéma juste du problème, avec les énergies déjà trouvées
@@ -1555,9 +1587,10 @@
       const indices = {};
       ids.forEach(x => {
         if (x === et.n) return;
-        indices[x] = et.n === 'temp' ? `${nomQ(pb, et.k)} : l'état ne change pas (${pb.noms[et.a.e]}), seule la température varie.`
+        indices[x] = et.n === 'temp' ? `${nomQ(pb, et.k)} : les deux bulles ont le même état (${pb.noms[et.a.e]}) : c'est la <b>température</b> qui change.`
           : x === 'temp' ? `${nomQ(pb, et.k)} : l'état change (${pb.noms[et.a.e]} → ${pb.noms[et.b.e]}) à température fixe.`
-            : `${nomQ(pb, et.k)} : ${NOM_ETAT[et.a.e]} → ${NOM_ETAT[et.b.e]}, c'est une ${NOMS_TRANS[et.n]}.`;
+            : { fus: 'sol', sol: 'fus', vap: 'liq', liq: 'vap' }[et.n] === x ? `${nomQ(pb, et.k)} : de ${NOM_ETAT[et.a.e]} à ${NOM_ETAT[et.b.e]}, c'est le <b>sens inverse</b> de la ${NOMS_TRANS[x]}.`
+              : `${nomQ(pb, et.k)} : la ${NOMS_TRANS[x]}, c'est ${{ fus: 'solide → liquide', sol: 'liquide → solide', vap: 'liquide → gaz', liq: 'gaz → liquide' }[x]}. Ici, le corps passe de ${NOM_ETAT[et.a.e]} à ${NOM_ETAT[et.b.e]}.`;
       });
       return { id: 'f' + et.k, label: `${nomQ(pb, et.k)} : ${bulleTxt(pb, et.a)} → ${bulleTxt(pb, et.b)}`, bonne: et.n, indices };
     });
@@ -1570,16 +1603,16 @@
   /* ---------- Outil 3 : une flèche : formule, donnée, calcul de Qᵢ ---------- */
   function calculEtape(pb, et, aff) {
     const dn = pb.donnees.find(x => x.id === et.donnee), Qn = nomQ(pb, et.k), m = pb.mKg.split(ESP)[0];
-    const sym = dn.html.split(' = ')[0];  // « c<sub>glace</sub> », « L<sub>fus</sub> »
+    const sym = dn.html.split(' = ')[0];  // « c<sub>glace</sub> », « L<sub>fus</sub> »
     // donnée écrite en kJ dans l'énoncé : convertie en J (× 10³)
     const val = dn.k ? `${fmt(dn.v / 1000)} × 10<sup>3</sup>` : fmt(dn.v);
     if (et.n === 'temp') {
-      return `<p class="ph-calc">${Qn} = m × ${sym} × (T<sub>f</sub> − T<sub>i</sub>) = ${m} × ${val} × (${fmt(et.b.t)} − ${par(et.a.t)})</p>` +
-        `<p class="ph-calc">${Qn} ${aff ? '≈' : '='} <span class="c">${sci(et.Q, 3)} J</span></p>`;
+      return `<p class="ph-calc">${Qn} = m × ${sym} × (T<sub>f</sub> − T<sub>i</sub>) = ${m} × ${val} × (${fmt(et.b.t)} − ${par(et.a.t)})</p>` +
+        `<p class="ph-calc">${Qn} ${aff ? '≈' : '='} <span class="c">${sci(et.Q, 3)} J</span></p>`;
     }
     const neg = et.n === 'sol' || et.n === 'liq';
-    return `<p class="ph-calc">${Qn} = m × ${neg ? `(−${sym})` : sym} = ${m} × ${neg ? `(−${val})` : val}</p><p class="ph-calc">${Qn} ${aff ? '≈' : '='} <span class="c">${sci(et.Q, 3)} J</span></p>` +
-      (neg ? `<p>Pour une ${NOMS_TRANS[et.n]}, L = −${sym} : le système cède de l'énergie.</p>` : '');
+    return `<p class="ph-calc">${Qn} = m × ${neg ? `(−${sym})` : sym} = ${m} × ${neg ? `(−${val})` : val}</p><p class="ph-calc">${Qn} ${aff ? '≈' : '='} <span class="c">${sci(et.Q, 3)} J</span></p>` +
+      (neg ? `<p>Pour une ${NOMS_TRANS[et.n]}, L<sub>${NOMS_TRANS[et.n]}</sub> = −${sym} : le système cède de l'énergie.</p>` : '');
   }
   function outilFleche(zone, o, api) {
     const pb = o.pb, et = pb.etapes[o.k], Qn = nomQ(pb, o.k);
@@ -1588,11 +1621,11 @@
     const d = el('div', 'ce-fq');
     d.innerHTML = `<p class="ce-fq-t"><b>${Qn}</b> : ${bulleTxt(pb, et.a)} → ${bulleTxt(pb, et.b)}</p>
       <div class="ce-fq-l"><span class="ce-fq-lab">Formule</span><div class="ce-fq-ch" data-g="f">
-        <button type="button" class="ce-tg" data-f="c" aria-pressed="false">${Qn} = m × c × (T<sub>f</sub> − T<sub>i</sub>)</button>
-        <button type="button" class="ce-tg" data-f="L" aria-pressed="false">${Qn} = m × L</button></div></div>
+        <button type="button" class="ce-tg" data-f="c" aria-pressed="false">${Qn} = m × c × (T<sub>f</sub> − T<sub>i</sub>)</button>
+        <button type="button" class="ce-tg" data-f="L" aria-pressed="false">${Qn} = m × L</button></div></div>
       <div class="ce-fq-l"><span class="ce-fq-lab">Donnée</span><div class="ce-fq-ch" data-g="d">${pb.donnees.map(x => `<button type="button" class="ce-tg" data-d="${x.id}" aria-pressed="false">${x.html}</button>`).join('')}</div></div>`;
     const v = el('div', 'ph-valeur ce-fq-v');
-    v.appendChild(el('span', 'ph-lab', `${Qn} =`));
+    v.appendChild(el('span', 'ph-lab', `${Qn} =`));
     const s = el('span', 'ph-sci'), a = champ({ petit: true, aria: 'Nombre devant la puissance de 10' }), n = champ({ petit: true, aria: 'Exposant de la puissance de 10' });
     n.el.classList.add('ph-exposant');
     s.appendChild(a.el); s.appendChild(el('span', 'ph-x10', '× 10')); s.appendChild(n.el);
@@ -1613,16 +1646,16 @@
       if (proche(x, -Q, .01)) {
         if (et.n === 'temp') {
           const dT = et.b.t - et.a.t;
-          return `${dT > 0 ? 'La température monte' : 'La température baisse'} : T<sub>f</sub> − T<sub>i</sub> = ${fmt(et.b.t)} − ${par(et.a.t)} = ${fmt(dT)} °C, donc ${Qn} ${dT > 0 ? '> 0' : '< 0'}.`;
+          return `${dT > 0 ? 'La température monte' : 'La température baisse'} : T<sub>f</sub> − T<sub>i</sub> = ${fmt(et.b.t)} − ${par(et.a.t)} = ${fmt(dT)} °C, donc ${Qn} ${dT > 0 ? '> 0' : '< 0'}.`;
         }
         return et.n === 'fus' || et.n === 'vap' ? `Pour une ${NOMS_TRANS[et.n]}, le système reçoit de l'énergie : L > 0, donc ${Qn} > 0.`
-          : `Pour une ${NOMS_TRANS[et.n]}, L = −L<sub>${et.tr}</sub> : ${Qn} est négative (le système cède de l'énergie).`;
+          : `Pour une ${NOMS_TRANS[et.n]}, L<sub>${NOMS_TRANS[et.n]}</sub> = −L<sub>${et.tr}</sub> : ${Qn} est négative (le système cède de l'énergie).`;
       }
-      if (/g$/.test(pb.mTxt) && !/kg$/.test(pb.mTxt) && proche(x, Q * 1000, .01)) return `La masse doit être en kg : ${pb.mTxt} = ${pb.mKg}.`;
-      if (proche(x, Q / 1000, .01) || proche(x, -Q / 1000, .01)) return dd.k ? `Convertis la donnée en J : ${dd.html} = ${dd.html.split(' = ')[1].replace(/^([\d ,]+) k/, (m0, nb) => `${nb.trim()} × 10<sup>3</sup> `)}.` : `Donne ${Qn} en joules (J).`;
-      if (et.n === 'temp' && (proche(x, pb.m * pb.c[et.a.e] * et.b.t, .01) || proche(x, pb.m * pb.c[et.a.e] * et.a.t, .01))) return `C'est l'écart de température qui compte : T<sub>f</sub> − T<sub>i</sub> = ${fmt(et.b.t)} − ${par(et.a.t)} = ${fmt(et.b.t - et.a.t)} °C.`;
-      if (et.n === 'temp') return `${Qn} = m × c × (T<sub>f</sub> − T<sub>i</sub>) avec m en kg, c en J·kg<sup>−1</sup>·K<sup>−1</sup> et T<sub>f</sub> − T<sub>i</sub> = ${fmt(et.b.t)} − ${par(et.a.t)}.`;
-      return `${Qn} = m × ${et.n === 'sol' || et.n === 'liq' ? '(−L)' : 'L'} avec m en kg et L en J·kg<sup>−1</sup>.`;
+      if (/g$/.test(pb.mTxt) && !/kg$/.test(pb.mTxt) && proche(x, Q * 1000, .01)) return `La masse doit être en kg : ${pb.mTxt} = ${pb.mKg}.`;
+      if (proche(x, Q / 1000, .01) || proche(x, -Q / 1000, .01)) return dd.k ? `Convertis la donnée en J : ${dd.html} = ${dd.html.split(' = ')[1].replace(/^([\d ,]+) k/, (m0, nb) => `${nb.trim()} × 10<sup>3</sup> `)}.` : `Donne ${Qn} en joules (J).`;
+      if (et.n === 'temp' && (proche(x, pb.m * pb.c[et.a.e] * et.b.t, .01) || proche(x, pb.m * pb.c[et.a.e] * et.a.t, .01))) return `C'est l'écart de température qui compte : T<sub>f</sub> − T<sub>i</sub> = ${fmt(et.b.t)} − ${par(et.a.t)} = ${fmt(et.b.t - et.a.t)} °C.`;
+      if (et.n === 'temp') return `${Qn} = m × c × (T<sub>f</sub> − T<sub>i</sub>) avec m en kg, c en J·kg<sup>−1</sup>·K<sup>−1</sup> et T<sub>f</sub> − T<sub>i</sub> = ${fmt(et.b.t)} − ${par(et.a.t)}.`;
+      return `${Qn} = m × ${et.n === 'sol' || et.n === 'liq' ? '(−L)' : 'L'} avec m en kg et L en J·kg<sup>−1</sup>.`;
     }
     function terminer() {
       fini = true;
@@ -1639,7 +1672,7 @@
       if (isNaN(vn) || !Number.isInteger(vn)) { secouer(v); api.message('Écris l\'exposant de la puissance de 10 (un nombre entier).'); return; }
       if (f !== bonF) {
         api.erreur(bonF === 'c' ? `Entre ces deux bulles, l'état ne change pas (${pb.noms[et.a.e]}) : seule la température varie, la formule utilise c et l'écart de température.`
-          : `Entre ces deux bulles, la température ne change pas (ΔT = 0) : c'est une ${NOMS_TRANS[et.n]}, la formule utilise la chaleur latente L.`);
+          : `Entre ces deux bulles, la température ne change pas (ΔT = 0) : c'est une ${NOMS_TRANS[et.n]}, la formule utilise la chaleur latente L.`);
         secouer(d.querySelector('[data-g="f"]'));
         return;
       }
@@ -1661,7 +1694,7 @@
     bVal.onclick = valider;
     return {
       montrer() {
-        let e = Math.floor(Math.log10(Math.abs(et.Q)) + 1e-12), m = +(et.Q / Math.pow(10, e)).toFixed(2);
+        let e = Math.floor(Math.log10(Math.abs(et.Q)) + 1e-12), m = +(et.Q / Math.pow(10, e) * (1 + 1e-12)).toFixed(2);
         if (Math.abs(m) >= 10) { m /= 10; e++; }
         a.input.value = fmt(m, 2); n.input.value = String(e).replace('-', MOINS);
         terminer();
@@ -1677,12 +1710,14 @@
   function partieSomme(pb, o) {
     const Qs = pb.etapes.map(e => e.Q), abs = Qs.reduce((s, x) => s + Math.abs(x), 0), Qn = pb.nomQ;
     const nom = pb.etapes.map(e => nomQ(pb, e.k)).join(' + ');
-    return Object.assign({ type: 'sci', q: `Calcule l'énergie totale ${Qn} = ${nom} (3 chiffres significatifs).`, label: `${Qn} =`, valeur: pb.Q, unite: 'J', cs: 3, rel: .01,
+    // somme écrite : un chiffre de plus (ou deux) si les énergies arrondies ne redonnent pas le total affiché
+    const k3 = [3, 4, 5].find(k => +Qs.reduce((s, x) => s + +x.toPrecision(k), 0).toPrecision(3) === +pb.Q.toPrecision(3)) || 6;
+    return Object.assign({ type: 'sci', calc: true, q: `Calcule l'énergie totale ${Qn} = ${nom} (3 chiffres significatifs).`, label: `${Qn} =`, valeur: pb.Q, unite: 'J', cs: 3, rel: .01,
       figure: z => { z.innerHTML = schemaPb(pb); },
       diag: v => (Qs.some(x => x < 0) && Qs.some(x => x > 0) && proche(v, abs, .01) ? 'Additionne les énergies avec leur signe : une énergie négative se retranche.'
-        : Qs.some((x, k) => proche(v, pb.Q - x, .01)) ? `Il manque une flèche : ${Qn} = ${nom}.`
-          : `${Qn} = ${nom}, chaque énergie avec son signe.`),
-      solution: `<p class="ph-calc">${Qn} = ${nom}</p><p class="ph-calc">${Qn} = ${Qs.map(x => sci(x, 3)).join(' + ').replace(/\+ −/g, '− ')} ≈ <span class="c">${sci(pb.Q, 3)} J</span></p>` }, o);
+        : Qs.some((x, k) => proche(v, pb.Q - x, .01)) ? `Il manque une flèche : ${Qn} = ${nom}.`
+          : `${Qn} = ${nom}, chaque énergie avec son signe.`),
+      solution: `<p class="ph-calc">${Qn} = ${nom}</p><p class="ph-calc">${Qn} = ${Qs.map(x => sci(x, k3)).join(' + ').replace(/\+ −/g, '− ')} ≈ <span class="c">${sci(pb.Q, 3)} J</span></p>` }, o);
   }
   function partieSens(pb, o) {
     const Qn = pb.nomQ, recoit = pb.Q > 0;
@@ -1742,19 +1777,19 @@
      l'exercice 14 ; le sujet de bac blanc écrit c_el = 418, valeur fausse et inutilisée : 4 180). */
   const PROBLEMES = {
     ex14: () => probleme({ corps: 'eau', m: .25, mTxt: '250 g', ei: 's', ti: -23, ef: 'g', tf: 100, donnees: [
-      { id: 'cl', html: 'c<sub>eau liquide</sub> = 4 180 ' + UC, type: 'c', etat: 'l', v: 4180 },
-      { id: 'cg', html: 'c<sub>eau vapeur</sub> = 2 090 ' + UC, type: 'c', etat: 'g', v: 2090 },
-      { id: 'cs', html: 'c<sub>glace</sub> = 1 970 ' + UC, type: 'c', etat: 's', v: 1970 },
-      { id: 'Lv', html: 'L<sub>vap</sub> = 2 257 ' + ULk, type: 'L', trans: 'vap', v: 2257e3, k: true },
-      { id: 'Lf', html: 'L<sub>fus</sub> = 334 ' + ULk, type: 'L', trans: 'fus', v: 334e3, k: true }] }),
+      { id: 'cl', html: 'c<sub>eau liquide</sub> = 4 180 ' + UC, type: 'c', etat: 'l', v: 4180 },
+      { id: 'cg', html: 'c<sub>eau vapeur</sub> = 2 090 ' + UC, type: 'c', etat: 'g', v: 2090 },
+      { id: 'cs', html: 'c<sub>glace</sub> = 1 970 ' + UC, type: 'c', etat: 's', v: 1970 },
+      { id: 'Lv', html: 'L<sub>vap</sub> = 2 257 ' + ULk, type: 'L', trans: 'vap', v: 2257e3, k: true },
+      { id: 'Lf', html: 'L<sub>fus</sub> = 334 ' + ULk, type: 'L', trans: 'fus', v: 334e3, k: true }] }),
     ex15: () => probleme({ corps: 'r22', m: 2, mTxt: '2,00 kg', ei: 'g', ti: 70, ef: 'l', tf: 30, donnees: [
-      { id: 'Lv', html: 'L = 233,7 ' + ULk + ' (vaporisation)', type: 'L', trans: 'vap', v: 233.7e3, k: true },
-      { id: 'cl', html: 'c<sub>liq</sub> = 1,257 ' + UCk, type: 'c', etat: 'l', v: 1257, k: true },
-      { id: 'cg', html: 'c<sub>gaz</sub> = 0,662 ' + UCk, type: 'c', etat: 'g', v: 662, k: true }] }),
+      { id: 'Lv', html: 'L = 233,7 ' + ULk + ' (vaporisation)', type: 'L', trans: 'vap', v: 233.7e3, k: true },
+      { id: 'cl', html: 'c<sub>liq</sub> = 1,257 ' + UCk, type: 'c', etat: 'l', v: 1257, k: true },
+      { id: 'cg', html: 'c<sub>gaz</sub> = 0,662 ' + UCk, type: 'c', etat: 'g', v: 662, k: true }] }),
     bac: () => probleme({ corps: 'eau', m: 2.3, mTxt: '2,3 kg', ei: 's', ti: -10, ef: 'l', tf: 0, nomQ: 'E', donnees: [
-      { id: 'cl', html: 'c<sub>el</sub> = 4 180 ' + UC, type: 'c', etat: 'l', v: 4180 },
-      { id: 'cs', html: 'c<sub>es</sub> = 2 090 ' + UC, type: 'c', etat: 's', v: 2090 },
-      { id: 'Lf', html: 'L<sub>fusion</sub> = 333 ' + ULk, type: 'L', trans: 'fus', v: 333e3, k: true }] }),
+      { id: 'cl', html: 'c<sub>el</sub> = 4 180 ' + UC, type: 'c', etat: 'l', v: 4180 },
+      { id: 'cs', html: 'c<sub>es</sub> = 2 090 ' + UC, type: 'c', etat: 's', v: 2090 },
+      { id: 'Lf', html: 'L<sub>fusion</sub> = 333 ' + ULk, type: 'L', trans: 'fus', v: 333e3, k: true }] }),
   };
   // problème avec toutes ses énergies affichées sur le schéma (exemples)
   const resolu = pb => { pb.trouves = pb.etapes.map(e => e.Q); return pb; };
@@ -1771,11 +1806,11 @@
         { nom: 'Lire le diagramme d\'état', slug: 'diagramme', cours: 'module_2a_cours', noms: { cours: 'Cours : lire le diagramme d\'état' } },
         { nom: 'Changement d\'état et pression', slug: 'pression', cours: 'module_2b_cours', noms: { cours: 'Cours : changement d\'état et pression' } },
         { nom: 'Diagramme d\'état', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Énergie et changement de température', desc: 'Q = m × c × (T<sub>f</sub> − T<sub>i</sub>), c selon l\'état, énergie reçue ou cédée', fiche: 'fiche_3',
+    { n: 3, titre: 'Énergie et changement de température', desc: 'Q = m × c × (T<sub>f</sub> − T<sub>i</sub>), c selon l\'état, énergie reçue ou cédée', fiche: 'fiche_3',
       parties: [{ nom: 'Changement de température', cours: 'module_3_cours', questions: 'module_3_questions' }] },
-    { n: 4, titre: 'Énergie et changement d\'état', desc: 'Q = m × L, température constante, signe de L', fiche: 'fiche_4',
+    { n: 4, titre: 'Énergie et changement d\'état', desc: 'Q = m × L, température constante, signe de L', fiche: 'fiche_4',
       parties: [{ nom: 'Changement d\'état', cours: 'module_4_cours', questions: 'module_4_questions' }] },
-    { n: 5, titre: 'La méthode du schéma des étapes', desc: 'Bulles et flèches, Q = m c ΔT ou Q = m L pour chaque flèche, Q = Q<sub>1</sub> + Q<sub>2</sub> + …', fiche: 'fiche_5',
+    { n: 5, titre: 'La méthode du schéma des étapes', desc: 'Bulles et flèches, Q = m c ΔT ou Q = m L pour chaque flèche, Q = Q<sub>1</sub> + Q<sub>2</sub> + …', fiche: 'fiche_5',
       sousModules: true,
       parties: [
         { nom: 'Une ou deux étapes', slug: 'deux', cours: 'module_5a_cours', noms: { cours: 'Cours : une ou deux étapes' } },

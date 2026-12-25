@@ -53,7 +53,7 @@
   <!-- ============ Étape 4 ============ -->
   <section class="er-card sp-etape" id="e4" hidden>
     <h3 class="cours-titre">4. Construire un créneau</h3>
-    <p class="er-contexte">Un signal <b>créneau</b> passe brusquement d'une valeur haute à une valeur basse. On peut l'approcher avec des sinusoïdes : seulement des harmoniques de <b>rang impair</b>, d'amplitude a<sub>n</sub> = a<sub>1</sub> / n.</p>
+    <p class="er-contexte">Un signal <b>créneau</b> passe brusquement d'une valeur haute à une valeur basse. On peut l'approcher avec des sinusoïdes : seulement des harmoniques de <b>rang impair</b>, d'amplitude a<sub>n</sub> = a<sub>1</sub> / n.</p>
     <div class="ph-question" id="q4"></div>
   </section>
 
@@ -78,8 +78,8 @@
     <div class="cle"><p><b class="cle-titre">Analyse de Fourier.</b> Tout signal périodique est la somme :</p>
       <ul class="er-liste"><li>d'une <b>composante continue</b> a<sub>0</sub>, qui est la <b>valeur moyenne</b> du signal ;</li>
         <li>d'une sinusoïde de fréquence f<sub>1</sub>, le <b>fondamental</b> : f<sub>1</sub> est la <b>fréquence du signal</b> ;</li>
-        <li>de sinusoïdes de fréquences f<sub>n</sub> = n × f<sub>1</sub>, les <b>harmoniques</b> de rang n.</li></ul></div>
-    <div class="cle"><p class="ph-formule">s(t) = a<sub>0</sub> + Σ a<sub>n</sub> × sin(n × ω × t + φ<sub>n</sub>) &nbsp; avec &nbsp; ω = 2πf</p></div>
+        <li>de sinusoïdes de fréquences f<sub>n</sub> = n × f<sub>1</sub>, les <b>harmoniques</b> de rang n.</li></ul></div>
+    <div class="cle"><p class="ph-formule">s(t) = a<sub>0</sub> + Σ a<sub>n</sub> × sin(n × ω × t + φ<sub>n</sub>) &nbsp; avec &nbsp; ω = 2πf</p></div>
     <div class="cle"><p><b class="cle-titre">Spectre.</b> Le spectre donne l'<b>amplitude</b> a<sub>n</sub> de chaque sinusoïde en fonction de sa <b>fréquence</b> : une raie à 0 Hz pour a<sub>0</sub>, une raie à f<sub>1</sub> pour le fondamental, des raies à 2 f<sub>1</sub>, 3 f<sub>1</sub>… pour les harmoniques.</p></div>
     <div class="cle"><p>Ajouter ou retirer des harmoniques change la <b>forme</b> du signal, pas sa <b>fréquence</b>, qui reste celle du fondamental.</p></div>
     <div class="er-actions">
@@ -154,36 +154,36 @@ function attendre(q, conditions, regl, solution, auDebut) {
 
 /* ---------- 1. Une seule sinusoïde ---------- */
 const parties1 = () => [
-  attendre(`Touche le bouton « Sinusoïde pure » (ou règle ${an(1)} = 1 V, toutes les autres amplitudes à 0 et ${an(0)} = 0).`,
-    e => [[`${an(1)} non nulle`, e.a[0] > 0], ['autres amplitudes nulles', autresNulles(e, [1])], [`${an(0)} = 0`, e.a0 === 0]],
+  attendre(`Touche le bouton « Sinusoïde pure » (ou règle ${an(1)} = 1 V, toutes les autres amplitudes à 0 et ${an(0)} = 0).`,
+    e => [[`${an(1)} non nulle`, e.a[0] > 0], ['autres amplitudes nulles', autresNulles(e, [1])], [`${an(0)} = 0`, e.a0 === 0]],
     { predef: 'sinus' }, '<p>Le signal est une sinusoïde.</p>'),
-  { type: 'choix', q: 'Combien de raies le spectre a-t-il ?', options: [o('1', '1'), o('2', '2'), o('10', '10')], bonne: '1', melanger: false,
+  { type: 'choix', q: 'Combien de raies le spectre a-t-il ?', options: [o('1', '1'), o('2', '2'), o('10', '10')], bonne: '1',
     indices: { 2: 'Compte les raies dessinées (les petits cercles en pointillés au pied de l\'axe sont des amplitudes nulles).', 10: 'Les cercles en pointillés sont des raies d\'amplitude nulle : elles ne comptent pas.' },
     solution: `<p>Une seule raie, à la fréquence f<sub>1</sub> de la sinusoïde. Sa hauteur est l'amplitude ${an(1)}.</p>` },
-  attendre('Fais varier f<sub>1</sub> avec son curseur : observe la raie et le signal. Termine sur f<sub>1</sub> = 400 Hz.',
-    e => [['f<sub>1</sub> = 400 Hz', e.f1 === 400], [`seule ${an(1)} non nulle`, e.a[0] > 0 && autresNulles(e, [1]) && e.a0 === 0]],
+  attendre('Fais varier f<sub>1</sub> avec son curseur : observe la raie et le signal. Termine sur f<sub>1</sub> = 400 Hz.',
+    e => [['f<sub>1</sub> = 400 Hz', e.f1 === 400], [`seule ${an(1)} non nulle`, e.a[0] > 0 && autresNulles(e, [1]) && e.a0 === 0]],
     { f1: 400, a0: 0, a: [Math.max(sim.etat().a[0], 1)] }, '<p>Pendant que tu fais glisser le curseur, la raie se déplace le long de l\'axe des fréquences ; quand tu le lâches, l\'axe se recale.</p>'),
   { type: 'choix', colonne: true, q: 'Quand f<sub>1</sub> augmente :',
     options: [o('ok', 'la raie va vers la droite et la période T du signal diminue'), o('grand', 'la raie grandit et la période augmente'), o('fixe', 'la raie ne bouge pas, seul le signal change')], bonne: 'ok',
     indices: { grand: 'La hauteur de la raie, c\'est l\'amplitude : elle ne dépend pas de f<sub>1</sub>. Compte les périodes affichées.', fixe: 'Regarde les graduations de l\'axe des fréquences sous la raie.' },
-    solution: '<p>La raie est à la fréquence f<sub>1</sub> ; la période T = 1 / f<sub>1</sub> diminue quand f<sub>1</sub> augmente : le signal oscille plus vite.</p>' },
-  { type: 'nombre', q: 'Coche « Curseurs de mesure », fais glisser les deux curseurs sur deux sommets voisins, et lis la période T pour f<sub>1</sub> = 400 Hz.', label: 'T =', valeur: 2.5, unite: 'ms', tol: .1, signe: false,
+    solution: '<p>La raie est à la fréquence f<sub>1</sub> ; la période T = 1 / f<sub>1</sub> diminue quand f<sub>1</sub> augmente : le signal oscille plus vite.</p>' },
+  { type: 'nombre', q: 'Coche « Curseurs de mesure », fais glisser les deux curseurs sur deux sommets voisins, et lis la période T pour f<sub>1</sub> = 400 Hz.', label: 'T =', valeur: 2.5, unite: 'ms', tol: .1, signe: false,
     diag: v => (proche(v, .0025, .05) ? 'La durée est affichée en <b>ms</b>.' : proche(v, 5, .05) ? 'Tu as encadré deux périodes : divise par 2, ou place les curseurs sur deux sommets <b>voisins</b>.' : 'Place les curseurs sur deux sommets voisins et lis Δt.'),
-    solution: calc(`T = ${SP.fr('1', 'f<sub>1</sub>')} = ${SP.fr('1', '400 Hz')} = 0,002 5 s = ${c('2,5 ms')}`) + '<p>Les curseurs le confirment.</p>' },
-  attendre(`Fais varier ${an(1)} en faisant glisser la poignée en haut de la raie. Termine sur ${an(1)} = 1,5 V.`,
-    e => [[`${an(1)} = 1,5 V`, egal(e.a[0], 1.5, .001)], ['autres amplitudes nulles', autresNulles(e, [1])]],
+    solution: calc(`T = ${SP.fr('1', 'f<sub>1</sub>')} = ${SP.fr('1', '400 Hz')} = 0,002 5 s = ${c('2,5 ms')}`) + '<p>Les curseurs le confirment.</p>' },
+  attendre(`Fais varier ${an(1)} en faisant glisser la poignée en haut de la raie. Termine sur ${an(1)} = 1,5 V.`,
+    e => [[`${an(1)} = 1,5 V`, egal(e.a[0], 1.5, .001)], ['autres amplitudes nulles', autresNulles(e, [1])]],
     { a: [1.5], a0: 0 }, ''),
   { type: 'choix', colonne: true, q: 'Que devient le signal ?',
     options: [o('ok', 'Il oscille entre −1,5 V et +1,5 V : son amplitude est la hauteur de la raie'), o('vite', 'Il oscille plus vite'), o('haut', 'Il se décale vers le haut sans changer d\'amplitude')], bonne: 'ok',
     indices: { vite: 'La vitesse d\'oscillation dépend de f<sub>1</sub>, que tu n\'as pas changée.', haut: 'Regarde le minimum : il descend aussi.' },
-    solution: `<p>La hauteur de la raie est l'<b>amplitude</b> de la sinusoïde : ${an(1)} = 1,5 V, le signal va de −1,5 V à +1,5 V.</p>` },
+    solution: `<p>La hauteur de la raie est l'<b>amplitude</b> de la sinusoïde : ${an(1)} = 1,5 V, le signal va de −1,5 V à +1,5 V.</p>` },
 ];
 ETAPES.e1 = () => SP.question(document.getElementById('q1'), { parties: parties1() }, { fin() { ouvrir('e2'); } }, 'cours');
 
 /* ---------- 2. La composante continue ---------- */
 const parties2 = () => [
-  attendre(`Garde la sinusoïde (${an(1)} = 1,5 V) et règle la composante continue ${an(0)} = 1 V avec son curseur.`,
-    e => [[`${an(0)} = 1 V`, egal(e.a0, 1, .001)], [`${an(1)} = 1,5 V`, egal(e.a[0], 1.5, .001)], ['autres amplitudes nulles', autresNulles(e, [1])]],
+  attendre(`Garde la sinusoïde (${an(1)} = 1,5 V) et règle la composante continue ${an(0)} = 1 V avec son curseur.`,
+    e => [[`${an(0)} = 1 V`, egal(e.a0, 1, .001)], [`${an(1)} = 1,5 V`, egal(e.a[0], 1.5, .001)], ['autres amplitudes nulles', autresNulles(e, [1])]],
     { a0: 1, a: [1.5] }, ''),
   { type: 'choix', colonne: true, q: 'Qu\'est-il arrivé au signal ?',
     options: [o('ok', 'Il est monté de 1 V sans changer de forme'), o('forme', 'Il a changé de forme'), o('per', 'Sa période a changé')], bonne: 'ok',
@@ -195,47 +195,47 @@ const parties2 = () => [
     solution: '<p>Une tension constante ne varie pas : sa fréquence est nulle. a<sub>0</sub> est la raie à <b>0 Hz</b>.</p>' },
   attendre('Coche « Afficher la valeur moyenne ».', e => [['valeur moyenne affichée', e.moyenne]], { moyenne: true }, ''),
   { type: 'choix', q: 'La droite en pointillés est la valeur moyenne du signal. Que vaut-elle ?',
-    options: [o('ok', `${an(0)} = 1 V`), o('a1', `${an(1)} = 1,5 V`), o('max', '2,5 V'), o('zero', '0 V')], bonne: 'ok', melanger: false,
+    options: [o('ok', `${an(0)} = 1 V`), o('a1', `${an(1)} = 1,5 V`), o('max', '2,5 V'), o('zero', '0 V')], bonne: 'ok',
     indices: { a1: '1,5 V est l\'amplitude de la sinusoïde. Regarde où est la droite en pointillés.', max: '2,5 V est le maximum du signal, pas sa moyenne.', zero: 'La sinusoïde a été décalée : sa moyenne n\'est plus nulle.' },
-    solution: `<p>La sinusoïde est autant au-dessus qu'en dessous de la droite : la valeur moyenne est ${an(0)} = 1 V.</p><p class="sp-complete"><b>Bilan :</b> la composante continue ${an(0)} est la valeur moyenne du signal.</p>` },
+    solution: `<p>La sinusoïde est autant au-dessus qu'en dessous de la droite : la valeur moyenne est ${an(0)} = 1 V.</p><p class="sp-complete"><b>Bilan :</b> la composante continue ${an(0)} est la valeur moyenne du signal.</p>` },
 ];
 ETAPES.e2 = () => SP.question(document.getElementById('q2'), { parties: parties2() }, { fin() { ouvrir('e3'); } }, 'cours');
 
 /* ---------- 3. Ajouter un harmonique ---------- */
 const parties3 = () => [
-  attendre(`Règle ${an(0)} = 0, f<sub>1</sub> = 200 Hz, ${an(1)} = 1 V, puis ajoute l'harmonique de rang 2 : ${an(2)} = 0,5 V.`,
-    e => [[`${an(0)} = 0`, e.a0 === 0], ['f<sub>1</sub> = 200 Hz', e.f1 === 200], [`${an(1)} = 1 V`, egal(e.a[0], 1, .001)], [`${an(2)} = 0,5 V`, egal(e.a[1], .5, .001)], ['autres amplitudes nulles', autresNulles(e, [1, 2])]],
+  attendre(`Règle ${an(0)} = 0, f<sub>1</sub> = 200 Hz, ${an(1)} = 1 V, puis ajoute l'harmonique de rang 2 : ${an(2)} = 0,5 V.`,
+    e => [[`${an(0)} = 0`, e.a0 === 0], ['f<sub>1</sub> = 200 Hz', e.f1 === 200], [`${an(1)} = 1 V`, egal(e.a[0], 1, .001)], [`${an(2)} = 0,5 V`, egal(e.a[1], .5, .001)], ['autres amplitudes nulles', autresNulles(e, [1, 2])]],
     { a0: 0, f1: 200, a: [1, .5] }, ''),
   { type: 'choix', q: 'La forme du signal a-t-elle changé ?', options: [o('ok', 'Oui : ce n\'est plus une sinusoïde'), o('non', 'Non')], bonne: 'ok', melanger: false,
     indices: { non: 'Compare avec la sinusoïde du début : les bosses ne sont plus symétriques.' },
     solution: '<p>La somme de deux sinusoïdes de fréquences différentes n\'est plus une sinusoïde.</p>' },
-  { type: 'nombre', q: 'Mesure la période T avec les curseurs : place-les sur deux points identiques du motif qui se répète (encadre plusieurs périodes, puis divise).', label: 'T =', valeur: 5, unite: 'ms', tol: .15, signe: false,
+  { type: 'nombre', q: 'Mesure la période T avec les curseurs : place-les sur deux points identiques du motif qui se répète (encadre plusieurs périodes, puis divise).', label: 'T =', valeur: 5, unite: 'ms', tol: .15, signe: false,
     diag: v => (proche(v, 2.5, .06) ? 'Tu as mesuré la période de l\'harmonique 2. La période du signal est la durée du <b>motif entier</b> qui se répète : deux sommets les plus hauts.' : 'Place les deux curseurs sur deux sommets les plus hauts voisins.'),
-    solution: calc(`T = ${SP.fr('1', 'f<sub>1</sub>')} = ${SP.fr('1', '200 Hz')} = 0,005 s = ${c('5 ms')}`) },
+    solution: calc(`T = ${SP.fr('1', 'f<sub>1</sub>')} = ${SP.fr('1', '200 Hz')} = 0,005 s = ${c('5 ms')}`) },
   { type: 'choix', colonne: true, q: 'Mesure T : a-t-elle changé en ajoutant l\'harmonique ?',
-    options: [o('ok', 'Non : T = 5 ms = 1 / f<sub>1</sub>, la période reste celle du fondamental'), o('d2', 'Oui : elle est divisée par 2'), o('x2', 'Oui : elle est multipliée par 2')], bonne: 'ok',
+    options: [o('ok', 'Non : T = 5 ms = 1 / f<sub>1</sub>, la période reste celle du fondamental'), o('d2', 'Oui : elle est divisée par 2'), o('x2', 'Oui : elle est multipliée par 2')], bonne: 'ok',
     indices: { d2: 'L\'harmonique a une période deux fois plus petite, mais le motif complet se répète toujours toutes les 5 ms.', x2: 'Mesure de nouveau entre deux sommets les plus hauts.' },
     solution: '<p>Le fondamental impose la période du signal : la fréquence du signal est celle du fondamental, f<sub>1</sub>.</p>' },
-  attendre(`Ajoute maintenant l'harmonique de rang 3 : ${an(3)} = 0,5 V.`,
-    e => [[`${an(3)} = 0,5 V`, egal(e.a[2], .5, .001)], [`${an(1)} = 1 V et ${an(2)} = 0,5 V`, egal(e.a[0], 1, .001) && egal(e.a[1], .5, .001)], ['f<sub>1</sub> = 200 Hz', e.f1 === 200]],
+  attendre(`Ajoute maintenant l'harmonique de rang 3 : ${an(3)} = 0,5 V.`,
+    e => [[`${an(3)} = 0,5 V`, egal(e.a[2], .5, .001)], [`${an(1)} = 1 V et ${an(2)} = 0,5 V`, egal(e.a[0], 1, .001) && egal(e.a[1], .5, .001)], ['f<sub>1</sub> = 200 Hz', e.f1 === 200]],
     { a: [1, .5, .5], f1: 200 }, ''),
-  { type: 'choix', colonne: true, q: 'Avec f<sub>1</sub> = 200 Hz, à quelles fréquences peut-on placer une raie dans le spectre ?',
+  { type: 'choix', colonne: true, q: 'Avec f<sub>1</sub> = 200 Hz, à quelles fréquences peut-on placer une raie dans le spectre ?',
     options: [o('ok', 'Seulement à 400 Hz, 600 Hz, 800 Hz… (2 f<sub>1</sub>, 3 f<sub>1</sub>…)'), o('300', 'À n\'importe quelle fréquence, par exemple 300 Hz'), o('bas', 'Seulement en dessous de 200 Hz')], bonne: 'ok',
     indices: { 300: 'Touche les raies une à une et lis leur fréquence : 300 Hz n\'est pas un multiple de 200 Hz.', bas: 'Les harmoniques sont à droite du fondamental.' },
-    solution: '<p>Les harmoniques sont aux fréquences multiples du fondamental : f<sub>n</sub> = n × f<sub>1</sub>.</p>' },
+    solution: '<p>Les harmoniques sont aux fréquences multiples du fondamental : f<sub>n</sub> = n × f<sub>1</sub>.</p>' },
 ];
 ETAPES.e3 = () => SP.question(document.getElementById('q3'), { parties: parties3() }, { fin() { ouvrir('e4'); sim.regler({ forme: 'creneau' }, true); } }, 'cours');
 
 /* ---------- 4. Construire un créneau ---------- */
 const CREN = [1.5, 0, .5, 0, .3, 0, 1.5 / 7, 0, 1.5 / 9];
 const parties4 = () => [
-  attendre(`Touche « Tout à zéro », puis règle f<sub>1</sub> = 200 Hz et ${an(1)} = 1,5 V.`,
-    e => [['f<sub>1</sub> = 200 Hz', e.f1 === 200], [`${an(1)} = 1,5 V`, egal(e.a[0], 1.5, .001)], [`${an(0)} et autres amplitudes nulles`, e.a0 === 0 && autresNulles(e, [1])]],
+  attendre(`Touche « Tout à zéro », puis règle f<sub>1</sub> = 200 Hz et ${an(1)} = 1,5 V.`,
+    e => [['f<sub>1</sub> = 200 Hz', e.f1 === 200], [`${an(1)} = 1,5 V`, egal(e.a[0], 1.5, .001)], [`${an(0)} et autres amplitudes nulles`, e.a0 === 0 && autresNulles(e, [1])]],
     { f1: 200, a0: 0, a: [1.5], forme: 'creneau' }, '', () => sim.regler({ forme: 'creneau' }, true)),
-  attendre(`Un créneau ne contient que des harmoniques <b>impairs</b>, avec a<sub>n</sub> = ${an(1)} / n. Place ${an(3)} = ${an(1)} / 3 = 1,5 / 3 = 0,5 V.`,
-    e => [[`${an(3)} = 0,5 V`, egal(e.a[2], .5, TOL)], [`${an(1)} = 1,5 V`, egal(e.a[0], 1.5, .001)], ['harmoniques pairs nuls', e.a.every((v, i) => i % 2 === 0 || v === 0)]],
+  attendre(`Un créneau ne contient que des harmoniques <b>impairs</b>, avec a<sub>n</sub> = ${an(1)} / n. Place ${an(3)} = ${an(1)} / 3 = 1,5 / 3 = 0,5 V.`,
+    e => [[`${an(3)} = 0,5 V`, egal(e.a[2], .5, TOL)], [`${an(1)} = 1,5 V`, egal(e.a[0], 1.5, .001)], ['harmoniques pairs nuls', e.a.every((v, i) => i % 2 === 0 || v === 0)]],
     { a: CREN.slice(0, 3) }, ''),
-  attendre(`Continue : ${an(5)} = 1,5 / 5 = 0,3 V ; ${an(7)} = 1,5 / 7 ≈ 0,21 V ; ${an(9)} = 1,5 / 9 ≈ 0,17 V. (Touche la raie, puis écris la valeur dans le réglage précis.)`,
+  attendre(`Continue : ${an(5)} = 1,5 / 5 = 0,3 V ; ${an(7)} = 1,5 / 7 ≈ 0,21 V ; ${an(9)} = 1,5 / 9 ≈ 0,17 V. (Touche la raie, puis écris la valeur dans le réglage précis.)`,
     e => [5, 7, 9].map(n => [`${an(n)}`, egal(e.a[n - 1], 1.5 / n, TOL)]).concat([['harmoniques pairs nuls', e.a.every((v, i) => i % 2 === 0 || v === 0)]]),
     { a: CREN.map(v => Math.round(v * 100) / 100) }, ''),
   attendre('Coche « Afficher la forme idéale » : le créneau apparaît en pointillés gris.', e => [['forme idéale affichée', e.ideale]], { ideale: true, forme: 'creneau' }, ''),
@@ -248,19 +248,19 @@ ETAPES.e4 = () => SP.question(document.getElementById('q4'), { parties: parties4
 
 /* ---------- 5. La bande passante ---------- */
 const parties5 = () => [
-  attendre('Touche « Créneau » (garde f<sub>1</sub> = 200 Hz), puis mets à zéro les harmoniques qui ne sont pas dans la bande passante (au-dessus de 700 Hz).',
-    e => [['f<sub>1</sub> = 200 Hz', e.f1 === 200], [`${an(1)} et ${an(3)} gardés`, e.a[0] > 0 && e.a[2] > 0], ['harmoniques au-dessus de 700 Hz nuls', e.a.every((v, i) => (i + 1) * e.f1 <= 700 || v === 0)], ['harmoniques pairs nuls', e.a.every((v, i) => i % 2 === 0 || v === 0)]],
+  attendre('Touche « Créneau » (garde f<sub>1</sub> = 200 Hz), puis mets à zéro les harmoniques qui ne sont pas dans la bande passante (au-dessus de 700 Hz).',
+    e => [['f<sub>1</sub> = 200 Hz', e.f1 === 200], [`${an(1)} et ${an(3)} gardés`, e.a[0] > 0 && e.a[2] > 0], ['harmoniques au-dessus de 700 Hz nuls', e.a.every((v, i) => (i + 1) * e.f1 <= 700 || v === 0)], ['harmoniques pairs nuls', e.a.every((v, i) => i % 2 === 0 || v === 0)]],
     { f1: 200, a: [1.27, 0, .42], forme: 'creneau', bande: [0, 700] }, '', () => sim.regler({ bande: [0, 700] }, true)),
   { type: 'choix', colonne: true, q: 'La forme du signal transmis :',
     options: [o('ok', 'S\'éloigne du créneau : les fronts sont moins raides'), o('meme', 'Ne change pas'), o('mieux', 'Se rapproche encore plus du créneau')], bonne: 'ok',
     indices: { meme: 'Compare avec la forme idéale (coche-la de nouveau si besoin).', mieux: 'On a retiré des harmoniques : la somme s\'éloigne du créneau.' },
     solution: '<p>Les harmoniques perdus changent la forme du signal transmis.</p>' },
-  { type: 'nombre', q: 'Mesure la période du signal transmis.', label: 'T =', valeur: 5, unite: 'ms', tol: .15, signe: false,
+  { type: 'nombre', q: 'Mesure la période du signal transmis.', label: 'T =', valeur: 5, unite: 'ms', tol: .15, signe: false,
     diag: v => (proche(v, 5 / 3, .06) ? 'Tu as mesuré la période de l\'harmonique 3 : mesure entre deux sommets les plus hauts.' : 'Encadre une ou plusieurs périodes du motif qui se répète.'),
-    solution: calc(`T = ${c('5 ms')} = ${SP.fr('1', '200 Hz')}`) },
+    solution: calc(`T = ${c('5 ms')} = ${SP.fr('1', '200 Hz')}`) },
   { type: 'choix', colonne: true, q: 'La fréquence du signal a-t-elle changé ?',
-    options: [o('ok', 'Non : elle reste celle du fondamental, f<sub>1</sub> = 200 Hz'), o('plus', 'Oui : elle a diminué car il manque des harmoniques'), o('700', 'Oui : elle vaut maintenant 700 Hz')], bonne: 'ok',
-    indices: { plus: 'Tu viens de mesurer T = 5 ms, comme avant : f = 1 / T n\'a pas changé.', '700': '700 Hz est la limite de la bande passante, pas la fréquence du signal.' },
+    options: [o('ok', 'Non : elle reste celle du fondamental, f<sub>1</sub> = 200 Hz'), o('plus', 'Oui : elle a diminué car il manque des harmoniques'), o('700', 'Oui : elle vaut maintenant 700 Hz')], bonne: 'ok',
+    indices: { plus: 'Tu viens de mesurer T = 5 ms, comme avant : f = 1 / T n\'a pas changé.', '700': '700 Hz est la limite de la bande passante, pas la fréquence du signal.' },
     solution: '<p>Supprimer des harmoniques change la <b>forme</b> du signal, pas sa <b>fréquence</b>, qui est celle du fondamental (c\'est la question d de l\'exercice 12).</p>' },
 ];
 ETAPES.e5 = () => SP.question(document.getElementById('q5'), { parties: parties5() }, { fin() { sim.regler({ bande: null, ideale: false }); ouvrir('e6'); } }, 'cours');
@@ -283,7 +283,7 @@ function defi(titre, doc, cible, regl) {
 const parties6 = () => [
   defi('Défi 1 : le signal de l\'exercice 6.', SP.figSpectre(DOCS.ex6.raies, Object.assign({ Wmax: 520, H: 190 }, DOCS.ex6.opts)), SPEC.ex6),
   defi('Défi 2 : le son du moteur de la Porsche 911 (exercice 13). Les amplitudes vont jusqu\'à 4 V : l\'échelle du spectre passe à 5 V.', SP.figSpectre(DOCS.ex13.raies, Object.assign({ Wmax: 520, H: 190 }, DOCS.ex13.opts)), SPEC.ex13, { amax: 5, ymax: 6 }),
-  defi('Défi 3 : l\'exemple du cours. Attention, ce spectre est en mV (1 000 mV = 1 V).', SP.figSpectre(SP.COURS_RAIES_MV(), Object.assign({ Wmax: 520, H: 190 }, SP.COURS_OPTS_SPECTRE)), SP.COURS_EX, { amax: 2, ymax: 4 }),
+  defi('Défi 3 : l\'exemple du cours. Attention, ce spectre est en mV (1 000 mV = 1 V).', SP.figSpectre(SP.COURS_RAIES_MV(), Object.assign({ Wmax: 520, H: 190 }, SP.COURS_OPTS_SPECTRE)), SP.COURS_EX, { amax: 2, ymax: 4 }),
 ];
 ETAPES.e6 = () => SP.question(document.getElementById('q6'), { parties: parties6() }, {
   fin() {

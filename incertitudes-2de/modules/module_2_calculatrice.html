@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : ma calculatrice — Incertitudes de mesure (2de)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/bases.js"></script>
+<script src="donnees.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · MA CALCULATRICE</span>
+    <h2 class="er-titre">Moyenne et écart-type sur ta calculatrice</h2>
+    <p class="er-contexte">Prends ta calculatrice, suis le mode d'emploi, puis vérifie tes résultats plus bas. Il reste disponible sur les autres pages, avec le bouton noir <span class="calc-icone" role="img" aria-label="calculatrice"></span> en bas à droite.</p>
+  </div>
+  <div class="er-card" id="guide"></div>
+  <div class="er-card ph-question" id="verif"></div>
+</div>
+
+<script>
+/* Mode d'emploi du modèle choisi, puis séries à traiter (INC.pageCalculatrice, incertitudes/modules/bases.js) */
+INC.pageCalculatrice({ guide: document.getElementById('guide'), verif: document.getElementById('verif'), tailles: INC.TAILLES, nbParties: 2, suite: ['module_2_questions.html', 'Questions du module 2 →'] });
+INC.menu('module_2_calculatrice');
+</script>
+</body>
+</html>

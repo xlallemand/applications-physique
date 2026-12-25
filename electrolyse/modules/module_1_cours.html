@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : de la pile à l'électrolyse — Électrolyse</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ely.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ely.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS</span>
+    <h2 class="er-titre">De la pile à l'électrolyse</h2>
+    <p class="er-contexte">Un rappel rapide de la <b>pile</b> (transformation <b>spontanée</b>), la <b>pile usée</b>, puis la <b>transformation forcée</b> par un générateur : la pile se recharge.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours du module 1 : de la pile à l'électrolyse (rappels rapides, liens facultatifs
+   vers « Équilibre chimique et piles » et « Schéma d'une pile »).
+   1. Rappel express : la pile cuivre-argent, Q_r → K ; pile usée (Q_r = K, I = 0)
+   2. Transformation forcée : le générateur inverse le sens des électrons ; Q_r s'éloigne de K
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, sci, fr, proche, versCours, CALC, MOLL, E, COUL, figPile } = ELY;
+const c = h => `<span class="c">${h}</span>`;
+const K1 = 2.1e15, QR = 'Q<sub>r</sub>', QRI = 'Q<sub>r,i</sub>';
+// demi-piles de la pile cuivre-argent (argent à gauche, cuivre à droite, comme dans le cours)
+const AG = { electrode: 'Ag', sol: 'Ag<sup>+</sup> + NO<sub>3</sub><sup>−</sup>', couleur: COUL.solution, metal: COUL.argent };
+const CU = { electrode: 'Cu', sol: 'Cu<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup>', couleur: COUL.bleu, metal: COUL.cuivre };
+
+/* ---------- 1. Rappel express : la pile, la pile usée ---------- */
+// états de la pile : concentrations (mol·L⁻¹) et Q_r = [Cu²⁺] / [Ag⁺]²
+const ETATS = [
+  { cu: 0.10, ag: 1.0e-2 }, { cu: 0.50, ag: 1.0e-3 }, { cu: 1.0, ag: 1.0e-5 },
+  { cu: 1.0, ag: 2.2e-8 }, { cu: 0.50, ag: 1.5e-8 },
+];
+function etape1(c_) {
+  const carte = c_.carte('1. Rappel express : la pile, puis la pile usée');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Dans une pile, la réaction est <b>spontanée</b> : ${QR} évolue vers K.</p>
+        <p><b>Anode</b> : oxydation, borne − ; <b>cathode</b> : réduction, borne +.</p>
+        <p>Les électrons vont de l'anode vers la cathode dans les fils, le courant en sens inverse.</p></div>
+      <div class="ph-lien-app"><p>Revois les piles en détail, si tu en as besoin.</p><a class="btn-small" href="../../equilibre-piles/modules/module_3c_cours.html" target="_blank" rel="noopener">Fonctionnement d'une pile →</a><a class="btn-small" href="../../pile/index.html" target="_blank" rel="noopener">Schéma d'une pile →</a></div>
+      ${figPile({ g: AG, d: CU, R: true, anode: 'd', voir: { pol: true, e: true, I: true, ions: true, roles: true }, demiG: `Ag<sup>+</sup> + ${E} → Ag`, demiD: `Cu → Cu<sup>2+</sup> + 2 ${E}` })}
+      <div class="cle"><p>Quand ${QR} = K, l'équilibre est atteint : le système n'évolue plus, la pile ne débite plus (I = 0). La pile est <b>usée</b>.</p></div>
+    </div>
+    ${exemple(`<p>Pile cuivre-argent : Cu(s) + 2 Ag<sup>+</sup>(aq) ⇄ Cu<sup>2+</sup>(aq) + 2 Ag(s), K<sub>1</sub> = 2,1 × 10<sup>15</sup>.</p>
+      <p><b>Pile neuve</b> : [Ag<sup>+</sup>] = [Cu<sup>2+</sup>] = 1,0 × 10<sup>−2</sup> ${MOLL}.</p>
+      ${demo([`${QR} = ${fr('[Cu<sup>2+</sup>]', '[Ag<sup>+</sup>]<sup>2</sup>')}`, `= ${fr('1,0 × 10<sup>−2</sup>', '(1,0 × 10<sup>−2</sup>)<sup>2</sup>')}`, `= ${c('1,0 × 10<sup>2</sup>')}`,
+        `> ${QR} < K<sub>1</sub> : la réaction se fait dans le sens direct, la pile débite.`])}
+      <p><b>Pile usée</b> : Cu / Cu<sup>2+</sup> (1,0 ${MOLL}) // Ag<sup>+</sup> (2,2 × 10<sup>−8</sup> ${MOLL}) / Ag.</p>
+      ${demo([`${QR} = ${fr('1,0', '(2,2 × 10<sup>−8</sup>)<sup>2</sup>')}`, `≈ ${c('2,1 × 10<sup>15</sup>')}`, `> ${QR} = K<sub>1</sub> : l'équilibre est atteint, plus de courant (I = 0 A).`])}`)}`);
+  const s = hasard(ETATS), Q = s.cu / (s.ag * s.ag), use = Math.abs(Math.log10(Q / K1)) < 0.05;
+  c_.aToi(carte, [
+    { titre: 'Pile neuve ou usée ?', enonce: `<p>Pile cuivre-argent (K<sub>1</sub> = 2,1 × 10<sup>15</sup>) : [Cu<sup>2+</sup>] = ${ELY.cs(s.cu, 2)} ${MOLL} ; [Ag<sup>+</sup>] = ${sci(s.ag, 2)} ${MOLL}.</p>`, parties: [
+      versCours({ type: 'sci', q: `Calcule ${QR}.`, label: `${QR} =`, valeur: Q, unite: CALC, cs: 2, rel: .04,
+        diag: v => (proche(v, s.cu / s.ag, .05) ? '[Ag<sup>+</sup>] est élevée au carré (nombre stœchiométrique 2).' : proche(v, 1 / Q, .05) ? 'Produits au numérateur : [Cu<sup>2+</sup>] en haut.' : `${QR} = ${fr('[Cu<sup>2+</sup>]', '[Ag<sup>+</sup>]<sup>2</sup>')}`),
+        solution: demo([`${QR} = ${fr(ELY.cs(s.cu, 2), `(${sci(s.ag, 2)})<sup>2</sup>`)}`, `≈ ${sci(Q, 2)}`]) }),
+      versCours({ type: 'choix', q: 'La pile :', options: [o('d', 'débite encore (sens direct)'), o('u', 'est usée : elle ne débite plus')], bonne: use ? 'u' : 'd', melanger: false,
+        indice: `Compare ${QR} à K<sub>1</sub>.`, solution: use ? `<p>${QR} ≈ K<sub>1</sub> : l'équilibre est atteint, la pile est usée (I = 0).</p>` : `<p>${QR} < K<sub>1</sub> : sens direct, la pile débite encore.</p>` }) ] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Transformation forcée ---------- */
+// piles : métal oxydé pendant la décharge (a) et métal de la cathode (b) ; la recharge les inverse
+const PILES = [
+  { a: 'Zn', b: 'Cu', eq: 'Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu' },
+  { a: 'Cu', b: 'Ag', eq: 'Cu + 2 Ag<sup>+</sup> → Cu<sup>2+</sup> + 2 Ag' },
+  { a: 'Ni', b: 'Ag', eq: 'Ni + 2 Ag<sup>+</sup> → Ni<sup>2+</sup> + 2 Ag' },
+  { a: 'Fe', b: 'Cu', eq: 'Fe + Cu<sup>2+</sup> → Fe<sup>2+</sup> + Cu' },
+];
+function etape2(c_) {
+  const carte = c_.carte('2. Forcer la réaction : la transformation forcée');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Un <b>générateur</b> de tension continue fournit de l'énergie au système : il <b>force les électrons à circuler dans le sens inverse</b>. La réaction se fait alors dans l'autre sens : c'est une <b>transformation forcée</b>.</p></div>
+      <div class="cle"><p>Lors d'une transformation forcée, le quotient de réaction <b>s'éloigne de K</b>.</p></div>
+      <p class="crs-attention">L'anode reste toujours le lieu de l'oxydation et la cathode celui de la réduction : quand le sens de la réaction s'inverse, les deux électrodes échangent leur nom.</p>
+    </div>
+    ${exemple(`<p>On relie la pile cuivre-argent usée à un générateur : la pile se recharge.</p>
+      ${figPile({ g: AG, d: CU, gen: true, anode: 'g', voir: { pol: true, e: true, roles: true }, demiG: `Ag → Ag<sup>+</sup> + ${E}`, demiD: `Cu<sup>2+</sup> + 2 ${E} → Cu` })}
+      ${demo(['> Le générateur force les électrons à aller de l\'argent vers le cuivre :', `Ag → Ag<sup>+</sup> + ${E} (× 2) : oxydation, l'argent est l'anode (reliée à la borne +)`,
+        `Cu<sup>2+</sup> + 2 ${E} → Cu : réduction, le cuivre est la cathode (reliée à la borne −)`, c('Cu<sup>2+</sup> + 2 Ag → Cu + 2 Ag<sup>+</sup>'),
+        `> Au départ, la pile est usée : ${QR} = K<sub>1</sub>.`, `${QR} = ${fr('[Cu<sup>2+</sup>]', '[Ag<sup>+</sup>]<sup>2</sup>')}`,
+        '> Cu<sup>2+</sup> est consommé et Ag<sup>+</sup> est formé : Q<sub>r</sub> diminue, il s\'éloigne de K<sub>1</sub>.'])}`)}`);
+  const P = hasard(PILES);
+  c_.aToi(carte, [
+    { titre: 'Le quotient de réaction', enonce: '<p>On recharge la pile cuivre-argent usée avec un générateur.</p>', parties: [
+      versCours({ type: 'choix', q: `Pendant la recharge, ${QR} = [Cu<sup>2+</sup>] / [Ag<sup>+</sup>]<sup>2</sup> :`, colonne: true,
+        options: [o('ok', 'diminue : il s\'éloigne de K'), o('pr', 'augmente : il se rapproche de K'), o('eg', 'reste égal à K')], bonne: 'ok',
+        indices: { pr: 'C\'est ce qui se passe quand la pile débite (transformation spontanée).', eg: 'La pile est usée au départ (Q<sub>r</sub> = K), mais la réaction forcée change les concentrations.' },
+        solution: '<p>Cu<sup>2+</sup> est consommé, Ag<sup>+</sup> est formé : Q<sub>r</sub> diminue et s\'éloigne de K (transformation forcée).</p>' }) ] },
+    { titre: 'Recharger une autre pile', enonce: `<p>Quand la pile ${P.a}-${P.b} débite : ${P.eq}. On la recharge avec un générateur.</p>`, parties: [
+      versCours({ type: 'choix', q: 'Pendant la recharge, l\'anode (oxydation) est l\'électrode de :', options: [o('a', P.a), o('b', P.b)], bonne: 'b', melanger: false,
+        indice: `Pendant la décharge, ${P.a} est oxydé ; la recharge inverse la réaction : c'est l'autre métal qui est oxydé.`, solution: `<p>La réaction s'inverse : ${P.b} est oxydé, l'électrode de ${P.b} devient l'anode.</p>` }),
+      versCours({ type: 'choix', q: 'La borne + du générateur est reliée à l\'électrode de :', options: [o('a', P.a), o('b', P.b)], bonne: 'b', melanger: false,
+        indice: 'Les électrons partent de l\'anode et entrent dans le générateur par sa borne +.', solution: `<p>L'anode (${P.b}) est reliée à la borne + ; la cathode (${P.a}) à la borne −.</p>` }) ] },
+    { titre: 'Spontanée ou forcée ?', parties: [
+      versCours({ type: 'grille', q: 'Pour chaque situation, la transformation est-elle spontanée ou forcée ?', options: [o('s', 'spontanée'), o('f', 'forcée')],
+        lignes: [
+          { id: 1, label: 'Une pile débite dans une lampe.', bonne: 's' },
+          { id: 2, label: 'On recharge la batterie d\'un téléphone.', bonne: 'f' },
+          { id: 3, label: `${QRI} < K et le système évolue dans le sens direct.`, bonne: 's' },
+          { id: 4, label: `${QR} s'éloigne de K.`, bonne: 'f' }],
+        solution: '<p>Spontanée : Q<sub>r</sub> se rapproche de K (pile qui débite). Forcée : un générateur impose le sens, Q<sub>r</sub> s\'éloigne de K (recharge).</p>' }) ] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Transformation <b>spontanée</b> (pile qui débite) : ${QR} se rapproche de K. Pile usée : ${QR} = K, I = 0.</p></div>
+    <div class="cle"><p>Transformation <b>forcée</b> : un générateur impose le sens de circulation des électrons ; la réaction se fait dans le sens inverse, ${QR} <b>s'éloigne de K</b>.</p></div>
+    <div class="cle"><p>Anode = oxydation, cathode = réduction, toujours.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_simulation.html">Animation : recharger une pile →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#pile">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+ELY.menu('module_1_cours');
+</script>
+</body>
+</html>

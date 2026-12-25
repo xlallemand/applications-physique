@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : fiche récapitulative — Photons et effet photoélectrique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="pho.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="pho.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 1 */
+const { fr, rac, EC, WEXT, MS, NUS, LS } = PHO;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 1 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">L'effet photoélectrique</h2></div>
+
+  <section class="er-card" id="observations">
+    <h3 class="cours-titre">L'effet photoélectrique et ses observations</h3>
+    <div class="cle"><p>Effet photoélectrique : émission d'électrons par un matériau soumis à un rayonnement électromagnétique (Hertz, 1887 ; Hallwachs, 1888 : une lame de zinc chargée négativement se décharge sous UV).</p></div>
+    <div class="cle"><p>1. Si ν < ${NUS} (fréquence seuil, propre au métal), aucun électron n'est arraché, quelle que soit l'intensité.</p>
+      <p>2. Si ν > ${NUS}, les électrons arrachés ont tous la même vitesse.</p>
+      <p>3. Si ν augmente : même nombre d'électrons, plus rapides.</p>
+      <p>4. Si l'intensité augmente : plus d'électrons, même vitesse.</p></div>
+    ${PHO.figTroisCas()}
+  </section>
+
+  <section class="er-card" id="photon">
+    <h3 class="cours-titre">Le photon</h3>
+    <div class="cle"><p>Einstein (1905) : la lumière est formée de quanta d'énergie, les photons ; un photon arrache au plus un électron.</p>
+      <p>Photon : masse nulle, vitesse c = 3,00 × 10<sup>8</sup> ${MS}, énergie</p>
+      <p class="som-formule">E = hν = ${fr('hc', 'λ')}</p>
+      <p>E en J, h = 6,63 × 10<sup>−34</sup> J·s, ν en Hz, λ en m. 1 eV = 1,60 × 10<sup>−19</sup> J.</p></div>
+  </section>
+
+  <section class="er-card" id="bilan">
+    <h3 class="cours-titre">Bilan énergétique et vitesse des électrons</h3>
+    <div class="cle"><p class="som-formule">hν = ${WEXT} + ${EC}</p>
+      <p>${WEXT} = h${NUS} = ${fr('hc', LS)} : travail d'extraction ; effet si ν > ${NUS} (λ < ${LS}).</p>
+      <p>${EC} = hν − ${WEXT} = ½ m v<sup>2</sup>, donc v = ${rac(fr(`2 ${EC}`, 'm'))} (m<sub>électron</sub> = 9,11 × 10<sup>−31</sup> kg).</p></div>
+    ${PHO.figBilan()}
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions du module 1</a></div>`;
+PHO.menu('fiche_1');
+</script>
+</body>
+</html>

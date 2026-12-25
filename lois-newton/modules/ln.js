@@ -10,6 +10,10 @@
 
    LN.SF, LN.SFX, LN.NUL, LN.V(n, s)    écritures : Σ F⃗, Σ F⃗ext, 0⃗, nom de vecteur
    LN.CALC                              icône calculatrice (après l'unité d'un champ)
+   LN.rac(x)                            racine carrée dessinée (avec sa barre)
+   LN.partieOrdre(o)                    partie « remets la rédaction dans l'ordre » (série du module 4)
+   LN.demo(lignes)                      calcul présenté une étape par ligne
+   LN.n, LN.fmt, LN.moins, LN.brut, LN.res   données et résultats avec leurs chiffres significatifs
    LN.partieReciproque(o)               tracer la force réciproque F⃗B/A dans un quadrillage
    LN.PHRASES, LN.COURTES               les six façons d'utiliser le principe d'inertie
                                         (phrases du cours, et version courte)
@@ -28,13 +32,13 @@
 
   /* PLAN DE L'APPLICATION ET NAVIGATION (voir assets/sommaire.js) */
   const PLAN = [
-    { n: 1, titre: 'Bilan des forces', desc: 'À savoir faire : le diagramme objet-action, puis chaque force sur le schéma (point d\'application, direction, sens), la réaction du support décomposée en <span class="vec-nom">R</span><sub>N</sub> + <span class="vec-nom">f</span>', fiche: 'fiche_1',
+    { n: 1, titre: 'Bilan des forces', desc: 'À savoir faire : le diagramme objet-interaction, puis chaque force sur le schéma (point d\'application, direction, sens), la réaction du support décomposée en <span class="vec-nom">R</span><sub>N</sub> + <span class="vec-nom">f</span>', fiche: 'fiche_1',
       // un cours très court, puis l'atelier de l'application « Bilan des forces » (page externe ↗)
       sousModules: true,
       parties: [
         { nom: 'Bilan des forces', slug: 'bilan', cours: 'module_1_cours', noms: { cours: 'Cours : bilan des forces en résumé' } },
         { nom: 'Atelier', externe: { app: 'bilan-forces', page: 'module_6_simulation', nom: 'Atelier : bilan des forces', appNom: 'Bilan des forces' } }] },
-    { n: 2, titre: 'Troisième loi et référentiel galiléen', desc: 'Actions réciproques <span class="vec-nom">F</span><sub>A/B</sub> = −<span class="vec-nom">F</span><sub>B/A</sub> ; référentiels héliocentrique, géocentrique, terrestre', fiche: 'fiche_2',
+    { n: 2, titre: 'Troisième loi et référentiel galiléen', desc: 'Actions réciproques <span class="vec-nom">F</span><sub>A/B</sub> = −<span class="vec-nom">F</span><sub>B/A</sub> ; référentiels héliocentrique, géocentrique, terrestre', fiche: 'fiche_2',
       parties: [{ nom: 'Troisième loi et référentiel galiléen', cours: 'module_2_cours', questions: 'module_2_questions' }] },
     { n: 3, titre: 'Principe d\'inertie', desc: 'Première loi de Newton, système isolé ou pseudo-isolé, les six façons d\'utiliser le principe d\'inertie', fiche: 'fiche_3',
       sousModules: true,
@@ -42,7 +46,7 @@
         { nom: 'Énoncé du principe d\'inertie', slug: 'enonce', cours: 'module_3a_cours', noms: { cours: 'Cours : énoncé du principe d\'inertie' } },
         { nom: 'Six façons de l\'utiliser', slug: 'six', cours: 'module_3b_cours', noms: { cours: 'Cours : six façons d\'utiliser le principe d\'inertie' } },
         { nom: 'Principe d\'inertie', simulation: 'module_3_simulation', questions: 'module_3_questions', noms: { simulation: 'Animation : le principe d\'inertie' } }] },
-    { n: 4, titre: 'Deuxième loi de Newton', desc: 'Σ <span class="vec-nom">F</span><sub>ext</sub> = m <span class="vec-nom">a</span> : résultante connaissant le mouvement, accélération connaissant les forces, sens de la résultante, projections', fiche: 'fiche_4',
+    { n: 4, titre: 'Deuxième loi de Newton', desc: 'Σ <span class="vec-nom">F</span><sub>ext</sub> = m <span class="vec-nom">a</span> : résultante connaissant le mouvement, accélération connaissant les forces, sens de la résultante, projections', fiche: 'fiche_4',
       sousModules: true,
       parties: [
         { nom: 'Énoncé de la deuxième loi', slug: 'enonce', cours: 'module_4a_cours', noms: { cours: 'Cours : énoncé de la deuxième loi' } },
@@ -63,22 +67,74 @@
   // icône calculatrice, à placer après l'unité d'un champ dont la valeur se calcule à la calculatrice (charte §7)
   const CALC = ' <span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
 
+  // racine carrée dessinée : signe √ étiré à la hauteur du contenu, barre au-dessus de tout le contenu
+  const rac = x => '<span class="ln-racine"><span class="ln-racine-signe"><span class="ln-racine-lu">√</span>' +
+    '<svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,62 L2.6,55 L5.6,99 L10,0" vector-effect="non-scaling-stroke"/></svg></span>' +
+    `<span class="ln-racine-sous">${x}</span></span>`;
+
+  /* Calcul présenté une étape par ligne : LN.demo('a = F / m = 4,0 / 2,0 = 2,0 N ; …') ou LN.demo([ligne, …]).
+     Chaque « = », « ≈ » ou « ⟺ » (hors parenthèses et hors balises) ouvre une ligne décalée, chaque « ; » une
+     nouvelle ligne ; une ligne commençant par « > » est un commentaire. */
+  function demo(lignes) {
+    const res = [];
+    (Array.isArray(lignes) ? lignes : [lignes]).forEach(l => {
+      if (l[0] === '>') { res.push(`<p class="ln-demo-com">${l.slice(1).trim()}</p>`); return; }
+      let bal = 0, par = 0, debut = true, ligne = '';      // debut : pas encore de signe sur cette ligne de calcul
+      const poser = () => { const t = ligne.trim(); if (t) res.push(`<p${/^[=≈⟺]/.test(t) ? ' class="ln-demo-suite"' : ''}>${t}</p>`); ligne = ''; };
+      l.split(/(<[^>]+>|&\w+;)/).forEach((m, i) => {
+        if (i % 2) { if (m[0] === '<' && !/\/>$/.test(m)) bal += m[1] === '/' ? -1 : 1; ligne += m; return; }
+        for (const s of m) {
+          if (s === '(') par++; else if (s === ')') par--;
+          if (!bal && !par) {
+            if (s === ';') { poser(); debut = true; continue; }
+            if (s === '⟺') { poser(); debut = true; }
+            else if (s === '=' || s === '≈') { if (debut) debut = false; else poser(); }
+          }
+          ligne += s;
+        }
+      });
+      poser();
+    });
+    return `<div class="ln-demo">${res.join('')}</div>`;
+  }
+
+  /* Données et résultats avec leurs chiffres significatifs.
+     n('8,0') : nombre utilisable dans les calculs, qui garde son écriture (n('4,0 × 10<sup>5</sup>', 4e5) si elle ne se lit pas) ;
+     fmtN(v)  : écriture d'une donnée (celle de n, sinon BF.fmt) ;
+     moins(a, b) : différence, avec le nombre de décimales de la donnée la moins précise ;
+     brut(v, k) : valeur à écrire dans un champ (k chiffres significatifs) ;
+     res(v, k, u) : résultat d'un calcul, « 1,25 ≈ 1,3 m·s⁻² » ou « 900 = 9,0 × 10² N » (résultat arrondi en évidence). */
+  const n = (t, v) => Object.assign(new Number(v == null ? +t.replace(/\s/g, '').replace(',', '.') : v), { txt: t });
+  const fmtN = v => (v && v.txt) || window.BF.fmt(+v);
+  const decim = v => ((v && v.txt) || String(+v).replace('.', ',')).split(',')[1] || '';
+  const moins = (a, b) => { const k = Math.min(decim(a).length, decim(b).length), v = +(a - b).toFixed(9); return n(window.BF.fmt(v, k), v); };
+  // valeur intermédiaire réutilisée dans un calcul : 2 chiffres significatifs, ou plus si elle ne tombe pas juste (1,25)
+  const inter = v => (Math.abs(+(+v).toPrecision(2) - v) < 1e-9 ? brut(v, 2) : window.BF.fmt(+v));
+  const rang = v => Math.floor(Math.log10(Math.abs(v)) + 1e-9);
+  const brut = (v, k) => (rang(v) >= k ? window.BF.fmt(+v) : window.BF.cs(+(+v).toPrecision(k), k));
+  function res(v, k, u) {
+    const BF = window.BF, arrondi = +(+v).toPrecision(k), exact = Math.abs(arrondi - v) <= 1e-9 * Math.abs(v);
+    const fin = rang(v) >= k ? BF.sci(v, k) : BF.cs(arrondi, k), avant = exact ? BF.fmt(+(+v).toPrecision(k)) : BF.cs(+(+v).toPrecision(k + 2), k + 2).replace(/(,\d*?)0+$/, '$1');
+    const r = `<span class="c">${fin}${u ? ' ' + u : ''}</span>`;
+    return exact && rang(v) < k ? r : `${avant} ${exact ? '=' : '≈'} ${r}`;
+  }
+
   // les six façons d'utiliser le principe d'inertie (phrases du cours, telles quelles)
   const PHRASES = [
-    `Le système est immobile / a un mouvement rectiligne uniforme donc, d'après le principe d'inertie, la résultante des forces qui s'exercent sur le système est nulle (${SFX} = ${NUL}).`,
-    `La résultante des forces qui s'exercent sur le système est nulle (${SFX} = ${NUL}) donc, d'après le principe d'inertie, le système reste immobile / a un mouvement rectiligne uniforme.`,
-    `Le système n'a pas un mouvement rectiligne uniforme donc, d'après le principe d'inertie, la résultante des forces qui s'exercent sur le système est non nulle (${SFX} ≠ ${NUL}).`,
-    `La résultante des forces qui s'exercent sur le système n'est pas nulle (${SFX} ≠ ${NUL}) donc, d'après le principe d'inertie, le système ne reste pas immobile / n'a pas un mouvement rectiligne uniforme.`,
-    'Le système est immobile / a un mouvement rectiligne uniforme et la résultante des forces qui s\'exercent sur le système n\'est pas nulle donc, d\'après le principe d\'inertie, le référentiel n\'est pas galiléen.',
+    `Le système est immobile / a un mouvement rectiligne uniforme donc, d'après le principe d'inertie, la résultante des forces qui s'exercent sur le système est nulle (${SFX} = ${NUL}).`,
+    `La résultante des forces qui s'exercent sur le système est nulle (${SFX} = ${NUL}) donc, d'après le principe d'inertie, le système reste immobile / a un mouvement rectiligne uniforme.`,
+    `Le système n'a pas un mouvement rectiligne uniforme donc, d'après le principe d'inertie, la résultante des forces qui s'exercent sur le système est non nulle (${SFX} ≠ ${NUL}).`,
+    `La résultante des forces qui s'exercent sur le système n'est pas nulle (${SFX} ≠ ${NUL}) donc, d'après le principe d'inertie, le système ne reste pas immobile / n'a pas un mouvement rectiligne uniforme.`,
+    'Le système est immobile / a un mouvement rectiligne uniforme et la résultante des forces qui s\'exercent sur le système n\'est pas nulle donc, d\'après le principe d\'inertie, le référentiel n\'est pas galiléen.',
     'Le système n\'a pas un mouvement rectiligne uniforme et la résultante des forces qui s\'exercent sur le système est nulle donc, d\'après le principe d\'inertie, le référentiel n\'est pas galiléen.',
   ];
   const COURTES = [
-    `immobile / MRU, donc ${SF} = ${NUL}`,
-    `${SF} = ${NUL}, donc immobile / MRU`,
-    `pas de MRU, donc ${SF} ≠ ${NUL}`,
-    `${SF} ≠ ${NUL}, donc ni immobile ni MRU`,
-    `immobile / MRU et ${SF} ≠ ${NUL} : référentiel non galiléen`,
-    `pas de MRU et ${SF} = ${NUL} : référentiel non galiléen`,
+    `immobile / MRU, donc ${SF} = ${NUL}`,
+    `${SF} = ${NUL}, donc immobile / MRU`,
+    `pas de MRU, donc ${SF} ≠ ${NUL}`,
+    `${SF} ≠ ${NUL}, donc ni immobile ni MRU`,
+    `immobile / MRU et ${SF} ≠ ${NUL} : référentiel non galiléen`,
+    `pas de MRU et ${SF} = ${NUL} : référentiel non galiléen`,
   ];
 
   /* ============================================================
@@ -179,13 +235,17 @@
      cinematique/modules/vecteurs.js, à charger avant)
      o = { fab: [x, y] (F⃗A/B, appliquée en B), A: [x, y], B: [x, y], nA, nB (noms des objets), solution }
      L'élève trace F⃗B/A depuis le point A (sur l'objet A).
+     A et B doivent être alignés avec la force : les deux forces réciproques sont
+     portées par la même droite.
      ============================================================ */
   function partieReciproque(o) {
     const fba = [-o.fab[0], -o.fab[1]];
+    let fini = false;   // réponse connue : la droite (AB), qui porte les deux forces, est tracée en pointillés
     return { type: 'perso', q: o.q || `Trace la force ${V('F', 'B/A')} exercée par ${o.nB} sur ${o.nA}, depuis le point A (glisse la pointe, ou utilise les flèches), puis valide.`, solution: o.solution,
       monter(zone, api) {
         const rep = new window.VEC.Repere(zone, { xmin: -5, xmax: 5, ymin: -4, ymax: 4, axes: false, unitaires: false, mode: 'mixte',
           points: [{ nom: 'A', x: o.A[0], y: o.A[1], dx: -12, dy: 16 }, { nom: 'B', x: o.B[0], y: o.B[1], dx: 8, dy: 16 }], aria: 'Quadrillage : la force exercée par A sur B est tracée depuis B',
+          extra: g => (fini ? window.VEC.pointille(g.px(o.A[0]), g.py(o.A[1]), g.px(o.B[0]), g.py(o.B[1]), ENCRE3, 1.6) : ''),
           vecteurs: [{ nom: 'F_A/B', dep: o.B, coord: o.fab, fixe: true, coul: '#c2255c' }, { nom: 'F_B/A', dep: o.A, coord: fba }] });
         const bVal = window.BF.boutonValider(zone);
         bVal.onclick = () => {
@@ -194,14 +254,54 @@
           if (!v.fin) { api.message(`Trace d'abord ${V('F', 'B/A')} depuis le point A.`); return; }
           const d = [v.fin[0] - v.dep[0], v.fin[1] - v.dep[1]];
           const r = rep.verifier()[0];
-          if (r.code === 'ok') { bVal.fermer(); api.reussi(); return; }
+          if (r.code === 'ok') { fini = true; rep.dessiner(); bVal.fermer(); api.reussi(); return; }
           api.erreur(d[0] === o.fab[0] && d[1] === o.fab[1] ? `Même direction et même valeur, mais ${V('F', 'B/A')} est de <b>sens opposé</b> à ${V('F', 'A/B')}.`
             : Math.abs(d[0] * fba[1] - d[1] * fba[0]) < 1e-9 && d[0] * fba[0] + d[1] * fba[1] > 0 ? 'La direction et le sens sont bons, mais pas la valeur : les deux forces ont la <b>même valeur</b> (même longueur).'
             : `${V('F', 'B/A')} a la même direction que ${V('F', 'A/B')}, le sens opposé et la même valeur.`);
         };
-        return { montrer() { rep.montrer(); bVal.fermer(); } };
+        return { montrer() { fini = true; rep.montrer(); bVal.fermer(); } };
       } };
   }
 
-  window.LN = { PLAN, CALC, V, SF, SFX, NUL, PHRASES, COURTES, fl, nom, svg, txt, chrono, mur, terreLune, optsPhrases, choixPhrase, partieReciproque, ENCRE, ENCRE2, ENCRE3 };
+  /* ============================================================
+     PARTIE « REMETS LA RÉDACTION DANS L'ORDRE »
+     o = { q, etapes: [{ t (HTML), rang, ind (indice si elle est mal placée) }] } données dans l'ordre ;
+     deux étapes de même rang peuvent être échangées. On touche les étapes dans l'ordre :
+     elles se numérotent ; on retouche une étape pour enlever son numéro.
+     ============================================================ */
+  function partieOrdre(o) {
+    return { type: 'perso', q: o.q, solution: `<ol class="ln-methode">${o.etapes.map(e => `<li>${e.t}</li>`).join('')}</ol>`,
+      monter(zone, api) {
+        const vues = window.BF.melanger(o.etapes), d = document.createElement('div');
+        let ordre = [];                                   // étapes choisies, dans l'ordre
+        d.innerHTML = `<div class="ln-ordre" role="group" aria-label="Étapes de la rédaction">${vues.map((e, i) => `<button type="button" class="ln-ordre-e" data-i="${i}"><span class="ln-ordre-n"></span><span>${e.t}</span></button>`).join('')}</div>
+          <div class="er-actions"><button type="button" class="btn-primary" data-v>Valider</button><button type="button" class="btn-secondary" data-z>Tout effacer</button></div>`;
+        zone.appendChild(d);
+        const boutons = Array.from(d.querySelectorAll('.ln-ordre-e')), bV = d.querySelector('[data-v]'), bZ = d.querySelector('[data-z]');
+        const maj = () => boutons.forEach((b, i) => {
+          const k = ordre.indexOf(vues[i]);
+          b.querySelector('.ln-ordre-n').textContent = k >= 0 ? k + 1 : '';
+          b.classList.toggle('pris', k >= 0);
+          b.setAttribute('aria-pressed', k >= 0 ? 'true' : 'false');
+        });
+        const fermer = () => { boutons.concat(bV, bZ).forEach(b => { b.disabled = true; }); };
+        boutons.forEach((b, i) => { b.onclick = () => {
+          const k = ordre.indexOf(vues[i]);
+          if (k >= 0) ordre.splice(k, 1); else ordre.push(vues[i]);
+          api.effacer(); maj();
+        }; });
+        bZ.onclick = () => { ordre = []; api.effacer(); maj(); };
+        bV.onclick = () => {
+          if (api.fini()) return;
+          if (ordre.length < vues.length) { api.message('Touche toutes les étapes, dans l\'ordre de la rédaction.'); return; }
+          const rangs = o.etapes.map(e => e.rang), k = ordre.findIndex((e, i) => e.rang !== rangs[i]);
+          if (k < 0) { fermer(); api.reussi(); return; }
+          api.erreur(`L'étape que tu as mise en n° ${k + 1} n'est pas à sa place. ${ordre[k].ind}`);
+        };
+        maj();
+        return { montrer() { ordre = o.etapes.slice(); maj(); fermer(); } };
+      } };
+  }
+
+  window.LN = { PLAN, CALC, rac, demo, n, fmt: fmtN, moins, brut, inter, res, V, SF, SFX, NUL, PHRASES, COURTES, fl, nom, svg, txt, chrono, mur, terreLune, optsPhrases, choixPhrase, partieOrdre, partieReciproque, ENCRE, ENCRE2, ENCRE3 };
 })();

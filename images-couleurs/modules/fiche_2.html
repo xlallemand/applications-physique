@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : fiche récapitulative — Images et couleurs</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/optique.css">
+<link rel="stylesheet" href="../../lunette-astronomique/modules/la.css">
+<link rel="stylesheet" href="ic.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/optique.js"></script>
+<script src="../../lunette-astronomique/modules/la.js"></script>
+<script src="ic.js"></script>
+<script src="../../lunette-astronomique/modules/construction.js"></script>
+<script src="../../lunette-astronomique/modules/figures.js"></script>
+<script src="../../lunette-astronomique/modules/algebrique.js"></script>
+<script src="construction-image.js"></script>
+<script src="relations.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 2 */
+const { fr, bar, sitAlg } = LA, B = IC.B;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 2 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Grandissement et relation de conjugaison</h2></div>
+
+  <section class="er-card" id="algebrique">
+    <h3 class="cours-titre">Grandeurs algébriques</h3>
+    <div class="cle"><p>${B.OA} : va de la première lettre (O) à la seconde (A).</p>
+      <p>Vers la droite ou vers le haut : signe +. Vers la gauche ou vers le bas : signe −.</p>
+      <p>${bar('AO')} = −${B.OA}</p></div>
+    ${LA.figAlg(sitAlg({ f: 2, a: -6, h: 2 }), { cotes: ['OA', 'OAp', 'OF', 'OFp', 'AB', 'ApBp'], valeurs: 'valeur' })}
+    <div class="cle"><p>${B.OA} < 0 (objet avant la lentille) ; ${B.OFp} = f′ > 0.</p>
+      <p>${B.OAp} > 0 : image réelle ; ${B.OAp} < 0 : image virtuelle.</p></div>
+  </section>
+
+  <section class="er-card" id="grandissement">
+    <h3 class="cours-titre">Grandissement</h3>
+    <div class="cle"><p class="som-formule">γ = ${fr(B.ApBp, B.AB)} = ${fr(B.OAp, B.OA)}</p>
+      <p>γ > 0 : image droite ; γ < 0 : image renversée.</p>
+      <p><span style="white-space:nowrap">|γ| > 1</span> : plus grande que l'objet ; <span style="white-space:nowrap">|γ| < 1</span> : plus petite.</p>
+      <p>γ n'a pas d'unité.</p></div>
+  </section>
+
+  <section class="er-card" id="conjugaison">
+    <h3 class="cours-titre">Relation de conjugaison</h3>
+    <div class="cle"><p class="som-formule">${IC.CONJ}</p>
+      <p>Même unité pour ${B.OA}, ${B.OAp} et f′ ; ${B.OA} est négatif.</p></div>
+    <p>Un objet à 8,0 cm devant une lentille de distance focale f′ = 3,0 cm :</p>
+    ${IC.demoConj(IC.cas([[3, -8]], 2))}
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_2a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions : relations</a></div>`;
+IC.menu('fiche_2');
+</script>
+</body>
+</html>

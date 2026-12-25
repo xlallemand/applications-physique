@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2 : ma calculatrice — Incertitudes de mesure</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="inc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="inc.js"></script>
+<script src="figures.js"></script>
+<script src="situations.js"></script>
+<script src="calculatrices.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 2 · MA CALCULATRICE</span>
+    <h2 class="er-titre">Moyenne et écart-type sur ta calculatrice</h2>
+    <p class="er-contexte">Prends ta calculatrice, suis le mode d'emploi, puis vérifie tes résultats plus bas. Ce mode d'emploi reste disponible sur toutes les pages, avec le bouton noir <span class="calc-icone" role="img" aria-label="calculatrice"></span> en bas à droite.</p>
+  </div>
+  <div class="er-card" id="guide"></div>
+  <div class="er-card ph-question" id="verif"></div>
+</div>
+
+<script>
+/* ============================================================
+   Page « Ma calculatrice » : mode d'emploi du modèle choisi (modules/calculatrices.js),
+   puis vérification : la série de l'exemple, puis des séries tirées au hasard.
+   Page faite quand deux séries ont été traitées sans afficher la réponse.
+   ============================================================ */
+const { el, stats, question, partiesSerie, tirerSerie, ecrireSerie, SERIES_A, melanger, entre } = INC;
+const zone = document.getElementById('verif');
+const guide = INC.modeEmploi(document.getElementById('guide'));
+let reussies = 0, num = 0, ordre = melanger(SERIES_A);
+
+function serie() {
+  num++;
+  const ex = num === 1, c = ex ? { gr: 'm', moy: 'm̄', unite: 'g', dec: 2 } : ordre[(num - 2) % ordre.length];
+  const t = ex ? { L: INC.SERIE_EX, st: stats(INC.SERIE_EX) } : tirerSerie(c, entre(6, 10));
+  zone.innerHTML = `<h3 class="cours-titre">${ex ? 'Vérifie : la série de l\'exemple' : 'Une autre série'}</h3>
+    <div class="ph-enonce"><p>${ex ? 'On pèse 5 fois le même objet :' : c.txt(t.L.length)}</p>${ecrireSerie(t.L, c.dec)}<p class="er-petit">Valeurs en ${c.unite}. n = ${t.L.length}. ${ex ? '' : 'Efface d\'abord la série précédente !'}</p></div>
+    <div data-p></div><div data-b></div>`;
+  question(zone.querySelector('[data-p]'), { parties: partiesSerie(t.st, { unite: c.unite, nom: c.gr, moy: c.moy, dec: c.dec }) }, {
+    fin(p) {
+      if (p) reussies++;
+      if (reussies >= 2) SOM.marquer({ fait: true });
+      const b = zone.querySelector('[data-b]');
+      b.innerHTML = `<div class="${p ? 'callout-success' : 'callout'} er-retour ph-bilan"><p><b class="${p ? 'er-ok' : ''}">${p ? (reussies >= 2 ? 'Tu maîtrises ta calculatrice.' : 'Série réussie. Encore une pour être sûr.') : 'Réponse affichée : refais une série.'}</b></p></div>
+        <div class="er-actions"><button type="button" class="${reussies >= 2 ? 'btn-secondary' : 'btn-primary'}" data-re>Une autre série →</button>${reussies >= 2 ? '<a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions du module 2 →</a>' : ''}</div>`;
+      b.querySelector('[data-re]').onclick = () => { serie(); zone.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      setTimeout(() => b.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+    },
+  }, 'cours');
+}
+serie();
+INC.menu('module_2_calculatrice');
+</script>
+</body>
+</html>

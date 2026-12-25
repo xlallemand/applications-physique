@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : vocabulaire et écriture d'un résultat — Incertitudes de mesure</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="inc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="inc.js"></script>
+<script src="figures.js"></script>
+<script src="situations.js"></script>
+<script src="calculatrices.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS</span>
+    <h2 class="er-titre">Vocabulaire et écriture d'un résultat</h2>
+    <p class="er-contexte">Aucune mesure n'est parfaite : si tu recommences, tu trouves une valeur un peu différente. L'<b>incertitude-type</b> chiffre cette dispersion.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours du module 1.
+   1. Vocabulaire : x, x_ref, x_exp, u(x), u(x)/x
+   2. Loi normale : 68 % des mesures à moins d'une incertitude-type
+   3. Écrire un résultat : u avec 2 chiffres significatifs, même dernière décimale
+   ============================================================ */
+const { exemple } = COURS;
+const { o, fr, demo, versCours, XREF, XEXP, figGauss, figIntervalle, figDispersion } = INC;
+const NKG = 'N·kg<sup>−1</sup>';
+
+/* ---------- 1. Le vocabulaire ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Le vocabulaire');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">x</b> : la grandeur physique mesurée (une masse m, un volume V…).</p>
+        <p><b class="cle-titre">${XEXP}</b> : la valeur <b>expérimentale</b>, celle que tu mesures.</p>
+        <p><b class="cle-titre">${XREF}</b> : la valeur <b>de référence</b>, attendue (étiquette, table de données).</p>
+        <p><b class="cle-titre">u(x)</b> : l'<b>incertitude-type</b>. Elle estime la variabilité de la mesure, avec la même unité que x.</p>
+        <p><b class="cle-titre">${fr('u(x)', 'x')}</b> : l'<b>incertitude relative</b>, sans unité, souvent en %. Plus elle est faible, moins la mesure est dispersée.</p></div>
+      ${figDispersion()}
+    </div>
+    ${exemple(`<p>Un groupe mesure l'intensité de pesanteur : 9,6 ${NKG}, avec une incertitude-type de 0,2 ${NKG}. Les tables donnent 9,81 ${NKG}.</p>
+      ${demo([`g<sub>exp</sub> = 9,6 ${NKG}`, `g<sub>ref</sub> = 9,81 ${NKG}`, `u(g) = 0,2 ${NKG}`, '> Incertitude relative :', `${fr('u(g)', 'g')} = ${fr('0,2', '9,6')}`, '= 0,021', '= 2,1 %'])}`)}`);
+  c_.aToi(carte, [{ titre: 'Un sérum physiologique', enonce: '<p>L\'étiquette d\'un sérum annonce 9,0 g·L<sup>−1</sup> de chlorure de sodium. Par dosage, un groupe trouve 8,7 g·L<sup>−1</sup>, avec une incertitude-type de 0,2 g·L<sup>−1</sup>.</p>', parties: [
+    versCours({ type: 'grille', q: 'Que représente chaque valeur ?', options: [o('ref', XREF), o('exp', XEXP), o('u', 'u(x)')],
+      lignes: [
+        { id: 1, label: '9,0 g·L<sup>−1</sup>', bonne: 'ref', indices: { exp: '9,0 est écrit sur l\'étiquette, ce n\'est pas une mesure du groupe.', u: 'L\'incertitude-type est petite devant la valeur.' } },
+        { id: 2, label: '8,7 g·L<sup>−1</sup>', bonne: 'exp', indices: { ref: '8,7 est le résultat du dosage.', u: 'L\'incertitude-type est petite devant la valeur.' } },
+        { id: 3, label: '0,2 g·L<sup>−1</sup>', bonne: 'u', indices: { ref: 'La valeur de référence est sur l\'étiquette.', exp: 'La valeur mesurée est le résultat du dosage.' } }],
+      solution: '<p>Étiquette : valeur de référence. Dosage : valeur expérimentale.</p>' }),
+    versCours({ type: 'nombre', q: 'Calcule l\'incertitude relative, en %.', label: `${fr('u(x)', 'x')} =`, valeur: .2 / 8.7 * 100, unite: '%', signe: false, calc: true, rel: .03, affiche: '2,3',
+      diag: v => (INC.proche(v, .2 / 8.7, .03) ? 'C\'est la valeur sans unité : multiplie par 100 pour l\'avoir en %.' : INC.proche(v, 8.7 / .2, .03) || INC.proche(v, 870 / .2, .03) ? 'Tu as inversé : l\'incertitude-type est au numérateur.' : INC.proche(v, .2 / 9 * 100, .012) ? 'Divise par la valeur mesurée (8,7), pas par la valeur de référence.' : INC.proche(v, 10 / 3, .03) ? 'C\'est l\'écart à la valeur de référence, pas l\'incertitude relative.' : ''),
+      solution: demo([`${fr('u(x)', 'x')} = ${fr('0,2', '8,7')}`, '= 0,023', '= 2,3 %']) }) ] }]);
+  return carte;
+}
+
+/* ---------- 2. La loi normale ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Ce que veut dire l\'incertitude-type');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Si on répète une mesure un très grand nombre de fois, les valeurs se répartissent selon une <b>loi normale</b> (courbe de Gauss) : beaucoup près du centre, peu loin.</p>
+      ${figGauss({ nb: 1 })}
+      <div class="cle"><p>Une mesure a environ <b>68 % de chances</b> de tomber entre ${XREF} − u(x) et ${XREF} + u(x).</p>
+        <p>95 % à moins de 2 u(x) ; 99,7 % à moins de 3 u(x).</p></div>
+      <p>La moyenne donne le centre de la courbe ; l'écart-type σ donne sa largeur. Pour une mesure, cette largeur s'appelle l'incertitude-type.</p>
+    </div>
+    ${exemple(`<p>On mesure m = 22,83 g avec u(m) = 0,02 g.</p>
+      ${demo(['m − u(m) = 22,83 − 0,02', '= 22,81 g', 'm + u(m) = 22,83 + 0,02', '= 22,85 g', '> La masse a environ 68 % de chances d\'être entre 22,81 g et 22,85 g.'])}
+      ${figIntervalle({ x: 22.83, u: .02, nom: 'm', unite: 'g', min: 22.77, max: 22.89, pas: .01, dec: 2 })}`)}`);
+  c_.aToi(carte, [{ titre: 'Un volume', enonce: '<p>On mesure V = 24,6 mL avec u(V) = 0,3 mL.</p>', parties: [
+    versCours({ type: 'gabarit', q: 'Entre quelles valeurs le volume a-t-il environ 68 % de chances de se trouver ?', morceaux: ['entre', { v: 24.3, tol: .001, aria: 'borne inférieure' }, 'mL et', { v: 24.9, tol: .001, aria: 'borne supérieure' }, 'mL'],
+      diag: v => (Math.abs(v[0] - 24) < .01 && Math.abs(v[1] - 25.2) < .01 ? 'Là, tu as pris 2 u(V) : c\'est l\'intervalle à 95 %.' : 'Enlève u(V), puis ajoute u(V).'),
+      solution: demo(['24,6 − 0,3 = 24,3 mL', '24,6 + 0,3 = 24,9 mL']) }),
+    versCours({ type: 'choix', q: 'Un autre groupe annonce u(V) = 0,1 mL. Que peut-on dire de sa mesure ?', colonne: true, options: [o('p', 'elle est moins dispersée'), o('j', 'elle est forcément plus proche de la valeur de référence'), o('g', 'elle est plus dispersée')], bonne: 'p',
+      indices: { j: 'Une petite incertitude-type indique des mesures resserrées. Elles peuvent être toutes décalées, avec un appareil mal étalonné.', g: 'C\'est le contraire : u(V) mesure l\'étalement.' }, solution: '<p>Plus u(V) est petite, plus les mesures sont resserrées.</p>' }) ] }]);
+  return carte;
+}
+
+/* ---------- 3. Écrire un résultat ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Écrire un résultat');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">1.</b> Arrondis l'incertitude-type à <b>2 chiffres significatifs</b>.</p>
+        <p><b class="cle-titre">2.</b> Arrondis la valeur à la <b>même dernière décimale</b>.</p>
+        <p><b class="cle-titre">3.</b> Écris : « x = … avec l'incertitude-type u(x) = … », avec les unités.</p></div>
+    </div>
+    ${exemple(`<p>La calculatrice donne m = 0,54 g et u(m) = 0,002813657 g.</p>
+      ${demo(['> 2 chiffres significatifs :', 'u(m) = 0,0028 g', '> u(m) a 4 décimales, donc m aussi : on ajoute des zéros.', 'm = 0,5400 g'])}
+      <p>On écrit :</p><p class="inc-res">m = 0,5400 g avec l'incertitude-type u(m) = 0,0028 g</p>`)}
+    ${exemple(`<p>V = 24,6371 mL et u(V) = 0,1836 mL.</p>
+      ${demo(['u(V) = 0,18 mL', '> 2 décimales, donc 2 décimales pour V :', 'V = 24,64 mL'])}
+      <p class="inc-res">V = 24,64 mL avec l'incertitude-type u(V) = 0,18 mL</p>`)}`);
+  c_.aToi(carte, [
+    { titre: 'Combien de chiffres ?', parties: [
+      versCours({ type: 'grille', q: 'Combien de chiffres significatifs ?', options: [o('1', '1'), o('2', '2'), o('3', '3')],
+        lignes: [{ id: 1, label: '0,0028', bonne: '2', indice: 'Les zéros placés avant le premier chiffre non nul ne comptent pas.' }, { id: 2, label: '0,030', bonne: '2', indice: 'Le zéro de droite compte, ceux de gauche non.' }, { id: 3, label: '0,2', bonne: '1', indice: 'Un seul chiffre après le zéro de gauche.' }, { id: 4, label: '1,25', bonne: '3', indice: 'Tous les chiffres comptent.' }] }) ] },
+    { titre: 'Une température', enonce: '<p>θ = 21,4833 °C et u(θ) = 0,28868 °C.</p>', parties: [
+      versCours({ type: 'resultat', q: 'Écris le résultat.', nom: 'θ', x: 21.4833, u: .28868, unite: '°C', solution: demo(['u(θ) = 0,29 °C', '> 2 décimales :', 'θ = 21,48 °C']) }) ] },
+    { titre: 'Une longueur d\'onde', enonce: '<p>λ = 648,73 nm et u(λ) = 12,42 nm.</p>', parties: [
+      versCours({ type: 'resultat', q: 'Écris le résultat.', nom: 'λ', x: 648.73, u: 12.42, unite: 'nm', solution: demo(['u(λ) = 12 nm', '> Aucune décimale :', 'λ = 649 nm']) }) ] },
+  ]);
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>${XEXP} : valeur mesurée. ${XREF} : valeur de référence. u(x) : incertitude-type, même unité que x.</p></div>
+    <div class="cle"><p>${fr('u(x)', 'x')} : incertitude relative. Plus elle est faible, moins la mesure est dispersée.</p></div>
+    <div class="cle"><p>Environ 68 % des mesures sont à moins d'une incertitude-type du centre.</p></div>
+    <div class="cle"><p>u(x) avec 2 chiffres significatifs, x avec la même dernière décimale :</p><p class="inc-res">m = 0,5400 g avec l'incertitude-type u(m) = 0,0028 g</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions du module 1 →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_2_cours.html">Incertitude de type A</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+INC.menu('module_1_cours');
+</script>
+</body>
+</html>

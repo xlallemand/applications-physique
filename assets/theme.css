@@ -641,3 +641,37 @@ button.bg-slate-700:disabled { background: var(--line-strong); color: #fff; }
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='2' width='16' height='20' rx='2.5' fill='none' stroke='black' stroke-width='2'/%3E%3Crect x='7' y='5' width='10' height='4' rx='.8'/%3E%3Ccircle cx='8.5' cy='13' r='1.25'/%3E%3Ccircle cx='12' cy='13' r='1.25'/%3E%3Ccircle cx='15.5' cy='13' r='1.25'/%3E%3Ccircle cx='8.5' cy='17.2' r='1.25'/%3E%3Ccircle cx='12' cy='17.2' r='1.25'/%3E%3Ccircle cx='15.5' cy='17.2' r='1.25'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='2' width='16' height='20' rx='2.5' fill='none' stroke='black' stroke-width='2'/%3E%3Crect x='7' y='5' width='10' height='4' rx='.8'/%3E%3Ccircle cx='8.5' cy='13' r='1.25'/%3E%3Ccircle cx='12' cy='13' r='1.25'/%3E%3Ccircle cx='15.5' cy='13' r='1.25'/%3E%3Ccircle cx='8.5' cy='17.2' r='1.25'/%3E%3Ccircle cx='12' cy='17.2' r='1.25'/%3E%3Ccircle cx='15.5' cy='17.2' r='1.25'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+
+/* case de l'exposant (× 10ⁿ), relevée de 16 px : place gardée au-dessus, pour qu'elle ne morde pas sur le texte de la question */
+.ph-valeur:has(.ph-exposant), .crs-valeur:has(.crs-exposant) { margin-top: 18px; }
+
+/* ---------- Impression (fiches récapitulatives, cours) ----------
+   Ni bandeau, ni sommaire, ni boutons ; une figure, une formule ou un tableau n'est jamais coupé entre deux pages.
+   Les cartes de révision gardent leur propre mise en page (assets/revisions.css, html.rev-imprimer). */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  .app-topbar, .app-navmenu, .app-navmenu-overlay,
+  .som-barre, .som-barre-esp, .som-voile, .som-som, .cin-barre, .cin-barre-esp, .cin-voile, .cin-som, .te-barre, .te-barre-esp, .te-voile, .te-som,
+  .inc-volet-b, .inc-volet, .som-fiche .ph-lien-app, .som-fiche-liens, .cin-fiche-liens, .te-fiche-liens,
+  .som-fiche button, .som-fiche .btn, .cin-fiche button, .cin-fiche .btn, .te-fiche button, .te-fiche .btn { display: none !important; }
+  html:not(.rev-imprimer) body { padding: 0 !important; background: #fff; }
+  .er-page.som-fiche, .er-page.cin-fiche, .er-page.te-fiche { max-width: none; padding: 0; margin: 0; }
+  .som-fiche .er-card, .cin-fiche .er-card, .te-fiche .er-card { padding: 0; margin: 0 0 14px; border: none; box-shadow: none; }
+  /* un titre reste avec ce qui le suit */
+  h1, h2, h3, h4, .cours-titre, .er-titre, .er-badge, .cle-titre, .cours-exemple-t { break-after: avoid; page-break-after: avoid; }
+  /* blocs jamais coupés */
+  svg, img, canvas, table, p, li, .cle, .callout, .cours-exemple, .som-formule, .crs-formule, .crs-calc, .som-defile, .crs-defile,
+  .som-fiche .er-card > *, .cin-fiche .er-card > *, .te-fiche .er-card > *, .som-fiche .cle > * > *,
+  .som-fiche-figs > div, .cin-fiche-figs > div, .te-fiche-figs > div { break-inside: avoid; page-break-inside: avoid; }
+  .er-card:has(> .er-badge) { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }   /* étiquette et titre de la fiche avec la suite */
+  .te-fiche .sch-cont { zoom: .8; }   /* schéma complet du réseau (vertical) : tient sur une page avec son titre */
+  p, li { orphans: 3; widows: 3; }
+  .som-fiche .cle:has(.nom-familles) { break-inside: auto; page-break-inside: auto; }   /* tableau des familles : plus haut qu'une page, coupé entre deux lignes */
+  /* rien n'est caché derrière un défilement */
+  .som-formule, .crs-formule, .crs-calc, .som-defile, .crs-defile, .orga-defile, .ab-gam, .fi-pan { overflow: visible !important; }
+  .som-fiche .orga-defile svg, .som-fiche .ab-gam svg { min-width: 0 !important; max-width: 100% !important; height: auto !important; }
+  .som-fiche .som-tab { font-size: .84rem; }
+  .som-fiche .som-tab th, .som-fiche .som-tab td { padding: 5px 6px; white-space: normal; }
+  /* aplats de couleur conservés : pastilles, zones des figures, lignes de tableau */
+  .som-fiche, .cin-fiche, .te-fiche { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

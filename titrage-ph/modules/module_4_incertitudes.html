@@ -28,10 +28,12 @@
     <div class="tph-inc">
       <div class="tph-inc-tab">
         <div class="tph-groupes-boite" id="groupes"></div>
+        <p class="tph-refus" id="refus" role="status"></p>
         <div class="tph-actions" style="margin-top:6px">
           <button type="button" class="btn-small" id="plus">+ Groupe</button><button type="button" class="btn-small" id="moins">− Groupe</button>
           <button type="button" class="btn-small" id="simul">Revenir aux valeurs simulées</button>
           <span class="tph-petit">Tu peux remplacer les V<sub>eq</sub> des autres groupes par les vraies valeurs de ta classe.</span>
+          <span class="tph-petit" id="arrondi"></span>
         </div>
       </div>
       <div class="tph-col tph-inc-calc" id="calc"></div>
@@ -56,8 +58,13 @@ function groupes() {
     g = { simules: sim, veq: sim.slice(), n: 9 };
     TPH.tpEcrire({ groupes: g });
   }
+  // une valeur trop éloignée gardée d'une ancienne visite est remplacée par la valeur simulée
+  g.veq = g.veq.map((v, i) => veqPlausible(v) ? v : g.simules[i]);
   return g;
 }
+// volumes acceptés pour un groupe : de la moitié au double du volume équivalent attendu (environ 9 mL)
+const VEQ_MIN = 4.5, VEQ_MAX = 18;
+const veqPlausible = v => isFinite(v) && v >= VEQ_MIN && v <= VEQ_MAX;
 const veqToi = () => TPH.veqEleve();
 function liste() { const g = groupes(); return [veqToi(), ...g.veq.slice(0, g.n - 1)]; }
 // valeur affichée d'un titre (3 chiffres significatifs, comme dans le tableau)
@@ -69,10 +76,18 @@ function tableau() {
     <tr><th>Groupe</th>${L.map((v, i) => `<th>${i === 0 ? '1 (toi)' : i + 1}</th>`).join('')}</tr>
     <tr><th>V<sub>eq</sub> (mL)</th>${L.map(cell).join('')}</tr>
     <tr><th>t (%)</th>${L.map(v => `<td>${tAff(v)}</td>`).join('')}</tr></tbody></table>`;
+  // module 3 : t au nombre de chiffres significatifs de Veq (2 si Veq < 10 mL) ; ici, 3 pour tout le monde
+  document.getElementById('arrondi').innerHTML = veqToi() < 10
+    ? `Au module 3, tu as écrit t = ${cs(titre(veqToi()), 2)}${NB}% (2 chiffres significatifs). Ici, on garde un chiffre de plus pour les calculs statistiques${NB}: on arrondit à la fin.`
+    : 'On garde 3 chiffres significatifs pour les calculs statistiques' + NB + ': on arrondit à la fin.';
   z.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => {
-    const v = TITRAGE.ui.lire(inp.value), gg = groupes();
-    if (isFinite(v) && v > 0 && v < 25) { gg.veq[+inp.dataset.g - 1] = v; TPH.tpEcrire({ groupes: gg }); }
+    const v = TITRAGE.ui.lire(inp.value), gg = groupes(), ok = veqPlausible(v), saisi = inp.value.trim();
+    if (ok) { gg.veq[+inp.dataset.g - 1] = v; TPH.tpEcrire({ groupes: gg }); }
     construire();
+    // valeur refusée : l'ancienne revient dans la case, un message dit pourquoi
+    document.getElementById('refus').textContent = ok ? '' : isFinite(v)
+      ? `${saisi} mL est trop éloigné du volume équivalent attendu${NB}: écris une valeur entre ${fmt(VEQ_MIN)} et ${fmt(VEQ_MAX)} mL.`
+      : 'Écris un volume en mL, avec des chiffres seulement.';
   }));
 }
 // t_i écrits comme dans le tableau ; somme détaillée (toutes les valeurs) et écarts (les trois premiers, …, le dernier)
@@ -82,6 +97,10 @@ function termes(L, f) {
   const T = L.map(f);
   return T.length <= 4 ? T.join(' + ') : `${T.slice(0, 3).join(' + ')} + … + ${T[T.length - 1]}`;
 }
+// nombre de décimales de u écrite avec 2 chiffres significatifs, puis « t = 5,98 % avec u(t) = 0,12 % »
+const decimales = u => Math.max(0, 1 - Math.floor(Math.log10(+u.toPrecision(2)) + 1e-9));
+const virg = (x, k) => x.toFixed(k).replace('.', ',');
+const ecriture = (m, u, k) => `t = ${virg(m, k)}${NB}% avec u(t) = ${virg(u, decimales(u))}${NB}%`;
 function construire() {
   tableau();
   const L = liste().map(v => +tAff(v).replace(',', '.')), n = L.length;
@@ -91,11 +110,11 @@ function construire() {
     valeurs: [
       { id: 'ti', html: `${ti} (ligne t du tableau)`, sym: ti, val: ti, v: L },
       { id: 'veqi', html: 'V<sub>eq</sub> (ligne V<sub>eq</sub>)', sym: ti, val: 'V<sub>eq</sub>', v: liste() },
-      { id: 'n', html: `n = ${n}`, sym: 'n', val: String(n), v: n },
-      { id: 'tref10', html: `${tref} = 10${NB}%`, sym: tref, val: `10${NB}%`, v: 10 },
-      { id: 'tref6', html: `${tref} = 6${NB}%`, sym: tref, val: `6${NB}%`, v: 6 }],
+      { id: 'n', html: `n = ${n}`, sym: 'n', val: String(n), v: n },
+      { id: 'tref10', html: `${tref} = 10${NB}%`, sym: tref, val: `10${NB}%`, v: 10 },
+      { id: 'tref6', html: `${tref} = 6${NB}%`, sym: tref, val: `6${NB}%`, v: 6 }],
     grandeurs: [
-      { id: 'tm', nom: tm, calc: v => v[1].reduce((a, b) => a + b, 0) / v[0], resultat: x => cs(x, 3) + NB + '%', etiquette: x => `${tm} = ${cs(x, 3)}${NB}%`,
+      { id: 'tm', nom: tm, calc: v => v[1].reduce((a, b) => a + b, 0) / v[0], resultat: x => cs(x, 3) + NB + '%', etiquette: x => `${tm} = ${cs(x, 3)}${NB}%`,
         formules: [
           { juste: true, html: `${fr('1', 'n')} Σ ${ti}`, cases: ['n', 'ti'], gabarit: c => `${fr('1', c[0])} Σ ${c[1]}` },
           { html: `Σ ${ti}`, diag: 'Il faut diviser la somme par le nombre de valeurs n.' },
@@ -104,7 +123,7 @@ function construire() {
         diagCase: (a, p) => p === 'veqi' ? `On calcule la moyenne des titres ${ti}, pas des volumes.` : null },
       { id: 'sig', nom: 'σ', libres: [[1, 2]],
         calc: v => { const m = v[2]; return Math.sqrt(v[1].reduce((a, b) => a + (b - m) ** 2, 0) / (v[0] - 1)); },
-        resultat: x => cs(x, 2) + NB + '%', etiquette: x => `σ = ${cs(x, 2)}${NB}%`,
+        resultat: x => cs(x, 2) + NB + '%', etiquette: x => `σ = ${cs(x, 2)}${NB}%`,
         formules: [
           { juste: true, html: rac(`${fr('1', 'n − 1')} Σ (${ti} − ${tm})<sup>2</sup>`), cases: ['n', 'ti', 'tm'], gabarit: c => rac(`${fr('1', c[0] + ' − 1')} Σ (${c[1]} − ${c[2]})<sup>2</sup>`) },
           { html: rac(`${fr('1', 'n')} Σ (${ti} − ${tm})<sup>2</sup>`), diag: 'Pour l’écart-type de n mesures, on divise par n − 1 (données du TP).' },
@@ -113,13 +132,30 @@ function construire() {
         detail: (v, ids) => { const m = ids[1] === 'ti' ? v[2] : v[1], liste_ = ids[1] === 'ti' ? v[1] : v[2];
           return rac(`${fr('1', `${v[0]} − 1`)} × [${termes(liste_, x => ids[1] === 'ti' ? `(${nb(x)} − ${cs(m, 3)})<sup>2</sup>` : `(${cs(m, 3)} − ${nb(x)})<sup>2</sup>`)}]`); },
         diagCase: (a, p) => p === 'veqi' ? `On calcule l’écart-type des titres ${ti}, pas des volumes.` : null },
-      { id: 'u', nom: 'u(t)', calc: v => v[0] / Math.sqrt(v[1]), resultat: x => cs(x, 2) + NB + '%', etiquette: x => `u(t) = ${cs(x, 2)}${NB}%`,
+      { id: 'u', nom: 'u(t)', calc: v => v[0] / Math.sqrt(v[1]), resultat: x => virg(x, decimales(x)) + NB + '%', etiquette: x => `u(t) = ${virg(x, decimales(x))}${NB}%`,
         formules: [
           { juste: true, html: fr('σ', '√n'), cases: ['sig', 'n'], gabarit: c => fr(c[0], '√' + c[1]) },
           { html: fr('σ', 'n'), diag: 'On divise par √n, pas par n.' },
           { html: 'σ × √n', diag: 'Plus il y a de mesures, plus l’incertitude est petite' + NB + ': on divise par √n.' },
-          { html: 'σ', diag: 'u(t) = σ / √n' + NB + ': plus il y a de mesures, plus l’incertitude est petite.' }],
-        detail: v => fr(cs(v[0], 2), '√' + v[1]) },
+          { html: 'σ', diag: 'u(t) = σ / √n' + NB + ': plus il y a de mesures, plus l’incertitude est petite.' }],
+        detail: v => fr(cs(v[0], 2), '√' + v[1]),
+        // écriture du résultat : t̄ arrondi au même nombre de décimales que u(t)
+        apres: (x, zr, suite) => {
+          const m = L.reduce((a, b) => a + b, 0) / n, d = decimales(x);
+          const ec = k => ecriture(m, x, k);
+          const div = document.createElement('div');
+          div.innerHTML = `<p class="tph-etape-t" style="margin-top:8px !important">Écris le résultat${NB}: combien de décimales garder pour t${NB}?</p>`;
+          zr.appendChild(div);
+          const plus = d + 1, moins = Math.max(0, d - 1);
+          TPH.qcm(div, [
+            { html: ec(d), juste: true, diag: `u(t) est arrondie à 2 chiffres significatifs, puis t au même nombre de décimales que u(t)${NB}: ${d}.` },
+            { html: ec(moins), diag: `u(t) a ${d} décimales${NB}: avec ${moins}, on perd de la précision sur t.` },
+            { html: ec(plus), diag: `u(t) a ${d} décimales${NB}: les suivantes de t n’ont pas de sens.` }], () => {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-primary tph-btn'; b.textContent = 'Continuer →'; b.style.marginTop = '8px';
+            b.addEventListener('click', suite); div.appendChild(b); TITRAGE.ui.defiler(b);
+          });
+          TITRAGE.ui.defiler(div);
+        } },
       compat('z10', 'tref10', 10), compat('z6', 'tref6', 6),
     ],
     fini: res => {
@@ -127,9 +163,10 @@ function construire() {
       const f = document.getElementById('fin');
       const conc = z => z <= 2 ? 'compatible' : 'non compatible';
       f.innerHTML = `<div class="cle tph-cle"><b class="cle-titre">✍ Complète ton compte rendu</b>
-        n = ${n}${NB}; ${tm} = ${cs(res.tm, 3)}${NB}%${NB}; σ = ${cs(res.sig, 2)}${NB}%${NB}; u(t) = ${fr('σ', '√n')} = ${cs(res.u, 2)}${NB}%.<br>
-        10${NB}%${NB}: ${fr(abs(`${tm} − 10`), 'u(t)')} = ${cs(res.z10, 2)} ${res.z10 <= 2 ? '≤' : '>'} 2${NB}: ${conc(res.z10)}.<br>
-        6${NB}%${NB}: ${fr(abs(`${tm} − 6`), 'u(t)')} = ${cs(res.z6, 2)} ${res.z6 <= 2 ? '≤' : '>'} 2${NB}: ${conc(res.z6)}.</div>
+        n = ${n}${NB}; ${tm} = ${cs(res.tm, 3)}${NB}%${NB}; σ = ${cs(res.sig, 2)}${NB}%${NB}; u(t) = ${fr('σ', '√n')} = ${virg(res.u, decimales(res.u))}${NB}%.<br>
+        Résultat${NB}: <b>${ecriture(res.tm, res.u, decimales(res.u))}</b>.<br>
+        10${NB}%${NB}: ${fr(abs(`${tm} − 10`), 'u(t)')} = ${cs(res.z10, 2)} ${res.z10 <= 2 ? '≤' : '>'} 2${NB}: ${conc(res.z10)}.<br>
+        6${NB}%${NB}: ${fr(abs(`${tm} − 6`), 'u(t)')} = ${cs(res.z6, 2)} ${res.z6 <= 2 ? '≤' : '>'} 2${NB}: ${conc(res.z6)}.</div>
         <p class="tph-suite"><a class="btn-primary" href="module_2_titrage.html">Refaire un titrage (nouvelle prise d’essai) →</a></p>`;
       TITRAGE.ui.defiler(f.querySelector('.tph-suite'));
     },
@@ -137,20 +174,20 @@ function construire() {
 }
 // compatibilité avec t_ref : |t̄ − t_ref| / u(t) (ou |t_ref − t̄|), puis conclusion choisie par l'élève
 function compat(id, cref, t) {
-  return { id, nom: `${fr(abs(`${tm} − ${t}`), 'u(t)')}`, tete: `Compatibilité de la mesure avec ${tref} = ${t}${NB}%${NB}:`, libres: [[0, 1]],
+  return { id, nom: `${fr(abs(`${tm} − ${t}`), 'u(t)')}`, tete: `Compatibilité de la mesure avec ${tref} = ${t}${NB}%${NB}:`, libres: [[0, 1]],
     calc: v => Math.abs(v[0] - v[1]) / v[2], resultat: x => cs(x, 2),
     formules: [
       { juste: true, html: fr(abs(`${tm} − ${tref}`), 'u(t)'), cases: ['tm', cref, 'u'], gabarit: c => fr(abs(`${c[0]} − ${c[1]}`), c[2]) },
       { html: fr(abs(`${tm} − ${tref}`), 'σ'), diag: 'On compare l’écart à l’incertitude u(t), pas à l’écart-type σ.' },
       { html: abs(`${tm} − ${tref}`), diag: 'Il faut diviser l’écart par u(t) pour le comparer à 2.' }],
     detail: v => fr(abs(`${ecr(v[0])} − ${ecr(v[1])}`), cs(v[2], 2)),
-    diagCase: (a, p) => (p === 'tref10' || p === 'tref6') ? `Ici, on compare à ${tref} = ${t}${NB}%.` : null,
+    diagCase: (a, p) => (p === 'tref10' || p === 'tref6') ? `Ici, on compare à ${tref} = ${t}${NB}%.` : null,
     apres: (x, zr, suite) => {
       const d = document.createElement('div');
       d.innerHTML = `<p class="tph-etape-t" style="margin-top:8px !important">Le résultat est-il compatible avec ${t}${NB}%${NB}?</p>`;
       zr.appendChild(d);
-      TPH.qcm(d, [{ html: 'compatible', juste: x <= 2, diag: x <= 2 ? `${cs(x, 2)} ≤ 2.` : `${cs(x, 2)} > 2${NB}: l’écart est trop grand devant u(t).` },
-                  { html: 'non compatible', juste: x > 2, diag: x > 2 ? `${cs(x, 2)} > 2.` : `${cs(x, 2)} ≤ 2${NB}: l’écart est petit devant u(t).` }], () => {
+      TPH.qcm(d, Object.assign([{ html: 'compatible', juste: x <= 2, diag: x <= 2 ? `${cs(x, 2)} ≤ 2.` : `${cs(x, 2)} > 2${NB}: l’écart est trop grand devant u(t).` },
+                  { html: 'non compatible', juste: x > 2, diag: x > 2 ? `${cs(x, 2)} > 2.` : `${cs(x, 2)} ≤ 2${NB}: l’écart est petit devant u(t).` }], { ordre: true }), () => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-primary tph-btn'; b.textContent = 'Continuer →'; b.style.marginTop = '8px';
         b.addEventListener('click', suite); d.appendChild(b); TITRAGE.ui.defiler(b);
       });

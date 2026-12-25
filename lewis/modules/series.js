@@ -65,7 +65,7 @@
     return {
       theme: 'Construire une molécule',
       mol,
-      consigne: deux ? `Construis <b>une</b> molécule de formule ${mol.f} (il y en a deux possibles).` : `Construis la molécule de ${mol.nom} (${mol.f}).`,
+      consigne: deux ? `Construis <b>une</b> molécule de formule ${mol.f} (il y en a deux possibles).` : `Construis la molécule ${/^[aeiouyéèh]/i.test(mol.nom) ? "d'" : "de "}${mol.nom} (${mol.f}).`,
       parties: [{
         type: 'perso',
         q: 'Relie les traits libres deux à deux : glisse un trait vers un trait d\'un autre atome, ou touche les deux. Glisse un atome pour le déplacer ; touche une liaison pour la défaire.',

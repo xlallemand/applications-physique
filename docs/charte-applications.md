@@ -208,6 +208,7 @@ Pas de lien « Fiche récapitulative » en haut du cours (la fiche est dans le s
 - Une ancre `id="<slug>"` sur la première section de chaque partie du module, pour que le lien Fiche du sommaire ouvre la fiche à la bonne partie.
 - Bas de page : `.er-actions.som-fiche-liens` avec « Revoir le cours » et « Questions sur… ».
 - En fin de cours, un lien vers la fiche du module.
+- **Impression** (A4) : toute fiche s'imprime proprement, sans rien de plus à écrire dans la page, grâce aux règles `@media print` de `assets/theme.css` (seul fichier chargé par toutes les fiches). Ni bandeau, ni sommaire, ni boutons, ni lien vers une autre application (`.ph-lien-app`, `.som-fiche-liens`) ; une figure, une formule, un tableau ou un encadré n'est jamais coupé entre deux pages ; un titre reste avec ce qui le suit ; rien n'est caché derrière un défilement ; les aplats de couleur sont conservés. Pour en profiter, la fiche utilise les classes communes (`som-fiche`, `er-card`, `cle`, `som-formule`, `som-tab` dans `som-defile`, `som-fiche-figs`, `som-fiche-liens`). Une nouvelle application ajoute dans `<pref>.css` un bloc `@media print` seulement pour ce qui lui est propre : conteneur qui défile (`overflow: visible`), commande ou bouton à masquer, figure trop grande à réduire (une page presque vide vient souvent de là).
 
 ### Tableau de proportionnalité
 
@@ -265,7 +266,7 @@ SOM.init({ nom: 'Transformations acide-base', id: 'transformations-acide-base', 
 ```
 
 - Types de pages d'une partie, dans cet ordre : `simulation`, `cours`, `exemple`, `questions`, `entrainement` (icônes `▸`, `C`, `Ex`, `Q`, `E`) ; fiche `≡`, exercices `#`. Chaque type vaut la clé de la page (nom du fichier sans `.html`).
-- **Page externe ↗** (type `externe`) : un module **à faire** qui se trouve dans une autre application, placé à son rang dans le parcours. Une partie `{ nom: 'Double périodicité', externe: { app: 'double-periodicite', page: 'index', nom: 'Simulateur : double périodicité', appNom: "Double périodicité d'une onde" } }` : `app` est le dossier de l'autre application, `page` la clé de la page dans **son** `PLAN` (ou `'index'` pour une application sans plan), `nom` le libellé, `appNom` (facultatif) le nom de l'autre application écrit en petit. Sommaire et accueil : icône ↗, lien `../../<app>/modules/<page>.html` (ou `../../<app>/index.html`) dans une **nouvelle fenêtre**, texte « ouvre l'application … dans une nouvelle fenêtre » pour les lecteurs d'écran. État lu dans `<app>-progression` (✓ ou note ; `'index'` : fait dès que l'application a été ouverte, ce que `SOM.menu('accueil')` enregistre pour une application sans plan), relu au retour sur la fenêtre. Elle compte dans `n/m`, dans le ✓ du module et dans `AVANCEMENT` ; jamais dans « Reprendre » ; pas indexée dans la recherche du portail pour l'application qui la cite (elle l'est dans la sienne). **Résumé très rapide de ce qu'il faut savoir faire** : le `desc` du module qui contient la page ↗ commence par « À savoir faire : » et dit en une phrase ce que l'élève doit savoir faire en sortant de l'autre application (modèle : module 2 de `principe-dynamique/`, « À savoir faire : le diagramme objet-action…, puis chaque force sur le schéma…, enfin : les forces se compensent-elles ? »). Un simple rappel facultatif reste un lien `ph-lien-app` dans le cours (ci-dessous).
+- **Page externe ↗** (type `externe`) : un module **à faire** qui se trouve dans une autre application, placé à son rang dans le parcours. Une partie `{ nom: 'Double périodicité', externe: { app: 'double-periodicite', page: 'index', nom: 'Simulateur : double périodicité', appNom: "Double périodicité d'une onde" } }` : `app` est le dossier de l'autre application, `page` la clé de la page dans **son** `PLAN` (ou `'index'` pour une application sans plan), `nom` le libellé, `appNom` (facultatif) le nom de l'autre application écrit en petit. Sommaire et accueil : icône ↗, lien `../../<app>/modules/<page>.html` (ou `../../<app>/index.html`) dans une **nouvelle fenêtre**, texte « ouvre l'application … dans une nouvelle fenêtre » pour les lecteurs d'écran. État lu dans `<app>-progression` (✓ ou note ; `'index'` : fait dès que l'application a été ouverte, ce que `SOM.menu('accueil')` enregistre pour une application sans plan), relu au retour sur la fenêtre. Elle compte dans `n/m`, dans le ✓ du module et dans `AVANCEMENT` ; jamais dans « Reprendre » ; pas indexée dans la recherche du portail pour l'application qui la cite (elle l'est dans la sienne). **Résumé très rapide de ce qu'il faut savoir faire** : le `desc` du module qui contient la page ↗ commence par « À savoir faire : » et dit en une phrase ce que l'élève doit savoir faire en sortant de l'autre application (modèle : module 2 de `principe-dynamique/`, « À savoir faire : le diagramme objet-interaction…, puis chaque force sur le schéma…, enfin : les forces se compensent-elles ? »). Un simple rappel facultatif reste un lien `ph-lien-app` dans le cours (ci-dessous).
 - `SOM.menu(cle)` dans chaque page : `'accueil'` → bandeau avec le lien vers le portail ; sinon le sommaire, page `cle` encadrée.
 - `SOM.accueil(zone)` sur l'accueil : lignes dépliables, carte « Reprendre ».
 - `SOM.marquer({ fait: true })` en fin de cours, `SOM.marquer({ note })` en fin de série (note sur 20, la meilleure est gardée).
@@ -407,7 +408,7 @@ Variantes de l'exemple trouvé par l'élève : quand l'exemple est donné sous f
 
 - Largeur de référence de test : **390 px** (téléphone) et **1280 px** (ordinateur). Aucun défilement horizontal de la page : formules, tableaux et figures qui dépassent défilent dans leur propre conteneur (`overflow-x: auto`).
 - `touch-action: manipulation` et `-webkit-tap-highlight-color: transparent` sur les boutons ; `touch-action: none` seulement sur les poignées à faire glisser ; `touch-action: pan-y` sur les graphiques pour ne pas bloquer le défilement.
-- Cibles tactiles larges : boutons de choix 46 px de haut au moins, flèches de tracé 58 × 50 px, bouton ± 38 × 42 px (32 × 38 px dans les champs « petit »).
+- Cibles tactiles larges : boutons de choix 46 px de haut au moins, flèches de tracé 58 × 50 px, bouton ± 38 × 42 px (32 × 38 px dans les champs « petit » et les exposants, même sur téléphone), « ← Liste des exercices » 46 px de haut (`min-height: 46px; margin: -8px 0`).
 - Taille de police des champs de saisie **≥ 16 px** (sinon iOS zoome à la mise au point).
 - Après un appui sur ±, **ne pas donner le focus au champ sur téléphone** (le clavier masquerait la question) ; sur ordinateur oui (`matchMedia('(hover: hover)')`).
 - Quand une saisie est faite avec des boutons à l'écran (écriture `a i⃗ + b j⃗`), pas de champ texte : le clavier du téléphone ne s'ouvre pas.
@@ -433,14 +434,26 @@ Avec Playwright / Chromium (déjà installé, ne pas relancer `playwright instal
 3. Mode « Afficher tout le cours » : tout se déplie, la position du bouton ne bouge pas, les réponses ne sont pas affichées.
 4. Aucune erreur dans la console, aucun défilement horizontal de la page.
    Après chaque validation, la question suivante est visible sans remonter dans la page ; chaque champ dont la valeur se calcule à la calculatrice porte l'icône calculatrice (§7).
-   Typographie : `python3 docs/outils/typo.py DOSSIER` ne signale rien, et aucune espace insécable ne manque dans les textes affichés pendant les parcours (`SURVEILLANCE` de `docs/outils/verif-typo.js`, §7).
+   Typographie : `python3 docs/outils/typo.py DOSSIER` ne signale rien, (ajouter `--egal`, aussi pour `verif-typo.js`, pour contrôler les espaces autour de `=` et `/`) et aucune espace insécable ne manque dans les textes affichés pendant les parcours (`SURVEILLANCE` de `docs/outils/verif-typo.js`, §7).
 5. Navigation : la page en cours est encadrée dans le sommaire, déplier un autre module ne change pas de page, chaque lien du sommaire mène à la bonne page, ancres de fiche, sommaire du téléphone (ouverture, fermeture, voile), bouton Reprendre, ✓ et notes (profil persistant), lien vers le portail.
 6. Tous les liens internes pointent vers des pages existantes. Les liens vers une autre application s'ouvrent dans une nouvelle fenêtre.
+   Fiches imprimées : **chaque fiche nouvelle ou modifiée** est imprimée en PDF (`page.pdf({ preferCSSPageSize: true })`) et les pages sont **regardées** : pas de bandeau ni de bouton, rien de caché ni de coupé, pas de page presque vide (§4, « Fiche récapitulative »).
 7. Tracés de vecteurs : glisser à la souris, au doigt (CDP), flèches ; valeur affichée en direct.
 8. Longueur : aucun cours ne dépasse la longueur de référence (§4, « Longueur d'un cours ») ; sinon, des sous-modules.
 9. Portail : `python3 docs/outils/index-recherche.py --verifier` dit l'index de recherche à jour (sinon relancer le script sans `--verifier`) ; sur le portail, une recherche sur le titre d'un module de l'application et la pastille Manipuler (si elle a des simulateurs, animations ou ateliers) le trouvent.
 
 Limite connue : Safari iOS n'est pas testable dans cet environnement ; le dire explicitement dans le compte rendu.
+
+### Audit de fin de développement (obligatoire)
+
+À la fin de **chaque développement** (nouvelle application, module ajouté, modification d'une application), quand tout est codé, auditer en profondeur **toutes les pages créées ou modifiées**, une par une, sans attendre qu'on le demande :
+
+- faire les vérifications 1 à 9 ci-dessus **et** les contrôles de l'étape « 1. Auditer » de [audit/METHODE.md](audit/METHODE.md) (exactitude scientifique, réponse fausse acceptée ou juste refusée, tolérances, diagnostics, chiffres significatifs, notions manquantes…) ;
+- plusieurs tirages de chaque série (questions en double, valeurs aberrantes, noms qui se chevauchent sur les figures), largeurs de 320 à 1920 px et téléphone en paysage, stockage du navigateur refusé ;
+- **regarder** des captures de chaque page, à 1280 px et 390 px ;
+- code partagé modifié (`assets/`, moteur chargé par une autre application) : tester aussi les applications qui l'utilisent.
+
+**Corriger directement** tout ce qui est trouvé, puis refaire les contrôles touchés par les corrections, jusqu'à ce qu'il ne reste rien. Pas de validation à demander, pas de rapport ni de liste des défauts dans un fichier, pas d'étape dans `docs/audit/suivi.js` : cette procédure-là est réservée aux audits demandés par l'enseignant (`docs/audit/METHODE.md`).
 
 ## 11. Mettre une application existante à la charte
 
@@ -468,6 +481,8 @@ Limite connue : Safari iOS n'est pas testable dans cet environnement ; le dire e
 | Exemple de cours avec le moteur commun (pages séparées / une seule page / outils `perso`) | `combustions/modules/module_3_cours.html` / `puissances-10/index.html` / `equilibrer-reactions/modules/module_2.html` |
 | Questions, graphiques, exercices | `cinematique/modules/cin.css` |
 | Moteur de questions, séries | `cinematique/modules/cin.js` |
+| Page des exercices d'une feuille : liste, exercice découpé en parties, reprise à la question où l'élève s'est arrêté (moteur commun `FEUILLE`) | `assets/exercices-feuille.js` ; exemple : `champ-uniforme/modules/module_6.html` |
+| Corrections : une étape de calcul par ligne, découpage automatique des suites d'égalités (`CALCUL_LIGNES`) | `assets/calcul-lignes.js`, à charger après `sommaire.js` ; exemple : `transformations-acide-base/modules/` |
 | Repère et tracé de vecteurs, écritures vectorielles | `cinematique/modules/vecteurs.js` |
 | Figures SVG | `cinematique/modules/figures.js` |
 | Exercices (format des données) | `cinematique/modules/exercices.js`, `module_6.html` |

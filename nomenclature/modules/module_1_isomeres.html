@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : atelier, trouver tous les isomères — Nomenclature</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/orga.css">
+<link rel="stylesheet" href="nom.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/orga.js"></script>
+<script src="../../assets/orga-dessin.js"></script>
+<script src="nom.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · ATELIER</span>
+    <h2 class="er-titre">Trouver tous les isomères</h2>
+    <p class="er-contexte">Neuf formules brutes, de la plus simple à la plus longue. Pour chacune, dessine tous les isomères demandés, un par un : l'éditeur les compare et te dit si tu en as déjà dessiné un.</p>
+    <div class="cle"><p><b class="cle-titre">Rappel.</b> Commence par la chaîne de C la plus longue, puis enlève un C à la fois et accroche-le ailleurs. S'il y a un autre atome, déplace-le sur chaque chaîne.</p></div>
+  </div>
+  <div class="er-card">
+    <h3 class="cours-titre">Réglages</h3>
+    <label class="nom-iso-reg"><input type="checkbox" id="combien" checked> Dire combien il y a d'isomères à trouver</label>
+  </div>
+  <div class="er-card ph-question" id="tache"></div>
+  <div id="bilan" class="er-card" hidden>
+    <span class="er-badge">BILAN</span>
+    <h3 class="er-titre">À retenir</h3>
+    <div class="cle"><p><b class="cle-titre">Isomères.</b> Même formule brute, atomes liés autrement. Pour n'en oublier aucun : la chaîne la plus longue, puis un C de moins à chaque fois.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions du module 1 →</a></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Atelier « Trouver tous les isomères » : les formules brutes de NOM.ISOMERES,
+   dans l'ordre ; l'élève dessine chaque isomère dans l'éditeur (NOM.partieIsomeres).
+   Réglage : dire ou non combien il y en a (sinon, il décide lui-même qu'il les a tous).
+   L'atelier est fait après six formules brutes réussies.
+   ============================================================ */
+const combien = document.getElementById('combien');
+const at = NOM.atelier({ zone: document.getElementById('tache'), cle: 'isomeres', bilan: document.getElementById('bilan'), items: NOM.ISOMERES, ordre: true, seuil: 6, id: x => x.id,
+  suivant: 'Formule brute suivante →',
+  tache: x => ({ titre: `Isomères de ${ORGA.formuleHTML(x.id)}${x.quoi ? ' ' + x.quoi : ''}`, parties: [NOM.partieIsomeres(x, { combien: combien.checked })] }) });
+combien.onchange = () => at.refaire();
+NOM.menu('module_1_isomeres');
+</script>
+</body>
+</html>

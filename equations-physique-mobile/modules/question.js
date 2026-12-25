@@ -61,7 +61,7 @@
     const ctx = el('div', 'pm-contexte');
     ctx.innerHTML = '<p class="pm-intro-q">' + q.eq.intro + '</p><div class="pm-enonce">' + q.enonce() + '</div><p class="pm-leg">' + q.eq.leg + '</p>';
     carte.appendChild(ctx);
-    carte.appendChild(el('p', 'er-consigne pm-consigne', 'Exprime <b class="pm-cible">' + q.nom + '</b> : écris-la <b>seule, à gauche</b> du signe =.'));
+    carte.appendChild(el('p', 'er-consigne pm-consigne', 'Exprime <b class="pm-cible">' + q.nom + '</b>, <b>seule à gauche</b> du signe =.'));
     // aides
     const barre = el('div', 'pm-aides');
     barre.setAttribute('role', 'group'); barre.setAttribute('aria-label', 'Aides');
@@ -84,7 +84,8 @@
       EPM.versVue(d);
     });
     const majInd = () => {
-      bInd.innerHTML = nInd >= E.length ? '💡 Tous les indices sont affichés' : nInd ? '💡 Indice suivant (' + (nInd + 1) + '/' + E.length + ')' : '💡 Indice';
+      bInd.innerHTML = nInd >= E.length ? '💡 Indices ✓' : nInd ? '💡 Indice ' + (nInd + 1) + '/' + E.length : '💡 Indice';
+      bInd.setAttribute('aria-label', nInd >= E.length ? 'Tous les indices sont affichés' : 'Indice ' + (nInd + 1) + ' sur ' + E.length);
       bInd.disabled = nInd >= E.length;
     };
     // exemple : une autre équation de la même compétence, résolue
@@ -105,7 +106,7 @@
       EPM.monterCalc(b);
       EPM.versVue(b);
     }
-    const bSol = bouton('btn-small', 'Afficher la solution', () => {
+    const bSol = bouton('btn-small', '👁 Solution', () => {
       if (fini) return;
       zSol.innerHTML = '';
       const c = el('div', 'callout', '<b>Réponse.</b> Une résolution détaillée (0 point pour cette question) :' + solutionHTML(q));
@@ -113,6 +114,7 @@
       EPM.monterCalc(c);
       terminer(0);
     });
+    bSol.setAttribute('aria-label', 'Afficher la solution');
     majInd();
     (opts.rappel === false ? [bInd, bEx, bSol] : [bRap, bInd, bEx, bSol]).forEach(b => barre.appendChild(b));
     carte.appendChild(barre);

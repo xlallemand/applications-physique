@@ -10,7 +10,7 @@
      mystere (focale cachée), revele, verrou: { f, D, suppr } (réglages imposés par un TP).
 
    API pour les TP (tp.js) :
-     BO.TP[id] = { titre, menu, banc, faisceau (case « Faisceau » cochée au départ),
+     BO.TP[id] = { titre, menu, banc, faisceau (case « Faisceau » cochée au départ), mesures (objet gardé dans le navigateur),
                    montage() → [composants], etapes: [{ titre, rendre(api) }] }
      BO.demarrer(racine)                 construit la page
      BO.composants()                     composants du banc
@@ -106,9 +106,9 @@
   // nom et réglage écrits au-dessus du composant
   function etiquette(c) {
     const n = nom(c);
-    if (c.type === 'cv' || c.type === 'dv') return `${n} · f′ =${c.mystere && !c.revele ? ' ?' : ' ' + fmtF(c.f) + ' cm'}`;
-    if (c.type === 'concave') return `${n} · concave, f = ${fmtF(c.f)} cm`;
-    if (c.type === 'convexe') return `${n} · convexe, f = ${fmtF(c.f)} cm`;
+    if (c.type === 'cv' || c.type === 'dv') return `${n} · f′ =${c.mystere && !c.revele ? ' ?' : ' ' + fmtF(c.f) + ' cm'}`;
+    if (c.type === 'concave') return `${n} · concave, f = ${fmtF(c.f)} cm`;
+    if (c.type === 'convexe') return `${n} · convexe, f = ${fmtF(c.f)} cm`;
     if (c.type === 'plan') return `${n} · plan`;
     if (c.type === 'ecran') {
       const e = ana && ana.els.find(x => x.c === c);
@@ -204,6 +204,7 @@
     dessinerVues();
     barreSel();
     ecouteurs.forEach(f => { try { f(); } catch (e) { console.error(e); } });
+    garderTp();
   }
   function cible(c) {
     return aJour().cibles.find(t => t.comp === c) || null;
@@ -217,6 +218,7 @@
       <div class="bo-outils" role="toolbar" aria-label="Manipulation et composants">
         <label class="bo-choix-tp"><span class="bo-cache-t">Manipulation</span>
           <span class="bo-sel"><select class="bo-select" data-a="tp" aria-label="Manipulation">${Object.keys(BO.TP).map(k => `<option value="${k}">${BO.TP[k].menu}</option>`).join('')}</select></span></label>
+        <div class="bo-place-coches"></div>
         <span class="bo-sep" aria-hidden="true"></span>
         <span class="bo-ajout-t">Ajouter :</span>
         <div class="bo-palette">${PALETTE.map(t => `<button type="button" class="bo-ajout" data-type="${t}" aria-label="Ajouter : ${TYPES[t].nom}" title="Clique pour ajouter, ou glisse sur le banc"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[t]}</svg><span class="bo-long">${TYPES[t].nom}</span><span class="bo-court">${TYPES[t].court}</span></button>`).join('')}</div>
@@ -233,8 +235,8 @@
         <div class="bo-reglages" data-a="reglages">
           <label class="bo-lab">Banc <span class="bo-sel"><select class="bo-select" data-a="banc-l" aria-label="Longueur du banc">${BANCS.map(l => `<option value="${l}">${fmt(l / 100, l % 100 ? 1 : 0)} m</option>`).join('')}</select></span></label>
           <span class="bo-lab">Zoom <button type="button" class="bo-mini" data-a="zMoins" aria-label="Réduire le zoom">−</button><span class="bo-zoom-v" data-a="zoomV">× 1</span><button type="button" class="bo-mini" data-a="zPlus" aria-label="Agrandir le zoom">+</button></span>
-          <label class="bo-coche"><input type="checkbox" data-a="faisceau"> Faisceau</label>
-          <label class="bo-coche"><input type="checkbox" data-a="rayons"> Rayons</label>
+          <span class="bo-coches" data-a="coches"><label class="bo-coche"><input type="checkbox" data-a="faisceau"> Faisceau</label>
+          <label class="bo-coche"><input type="checkbox" data-a="rayons"> Rayons</label></span>
         </div>
       </div>
       <section class="bo-tp" data-a="tpZone" hidden aria-label="Manipulation guidée"></section>
@@ -266,10 +268,11 @@
     document.addEventListener('keydown', clavier);
     // mise en page à la taille de l'écran
     addEventListener('resize', () => { miseEnPage(); maintenant(); });
+    addEventListener('pagehide', () => { if (minuteurTp) ecrireTp(); });
     const mq = matchMedia('(max-height: 520px)');
     court = mq.matches;
-    mq.addEventListener ? mq.addEventListener('change', () => { court = mq.matches; tpReplie = court; miseEnPage(); tpRendreTete(); maintenant(); }) : null;
-    tpReplie = court;
+    mq.addEventListener ? mq.addEventListener('change', () => { court = mq.matches; miseEnPage(); tpRendreTete(); maintenant(); }) : null;
+    tpReplie = false;
     // manipulation demandée dans l'adresse (#conjugaison…)
     const h = location.hash.replace('#', '');
     choisirMode(BO.TP[h] ? h : 'libre', false);
@@ -299,13 +302,19 @@
     // réglages du banc : dans la barre d'outils sur téléphone (une seule rangée de commandes)
     const place = court ? D.racine.querySelector('.bo-place-reglages') : D.racine.querySelector('.bo-selbar');
     if (D.reglages.parentNode !== place) place.appendChild(D.reglages);
+    // cases Faisceau et Rayons : à côté du choix du TP sur téléphone (toujours visibles)
+    const placeC = court ? D.racine.querySelector('.bo-place-coches') : D.reglages;
+    if (D.coches.parentNode !== placeC) placeC.appendChild(D.coches);
     D.racine.classList.toggle('bo-petit', court);
+    // téléphone, TP ouvert : banc sur la moitié gauche, panneau du TP sur la moitié droite (bo.css)
+    const partage = court && !D.tpZone.hidden && !tpReplie;
+    D.racine.classList.toggle('bo-partage', partage);
     const sc = D.scene;
     const pad = court ? 16 : 32;                                 // marges intérieures de la scène
     const H = sc.clientHeight, W0 = sc.clientWidth - pad;
     const cap = court ? 34 : 44;
     // hauteur du banc entre HbMin et HbMax ; les vues prennent le reste (taille T entre Tmin et Tmax)
-    const HbMax = court ? 150 : 300, HbMin = court ? 112 : 170, Tmin = court ? 60 : 96, Tmax = court ? 150 : 240;
+    const HbMax = court ? 150 : 300, HbMin = court ? (partage ? 134 : 112) : 170, Tmin = court ? 60 : 96, Tmax = court ? 150 : 240;
     const T = Math.round(Math.max(Tmin, Math.min(Tmax, H - HbMin - cap - 14)));
     const Hb = Math.round(Math.max(court ? 100 : 120, Math.min(HbMax, H - T - cap - 14)));
     const W = Math.round(W0 * etat.zoom);
@@ -335,7 +344,7 @@
       if (c.type === 'lampe') E = Math.max(E, c.AB + 0.6);
     }
     // place des noms au-dessus (une ligne sur téléphone, deux sinon) et pied sous les composants
-    const haut = court ? 24 : 46, pied = court ? 10 : 18;
+    const haut = court ? (D.racine.classList.contains('bo-partage') ? 42 : 24) : 46, pied = court ? 10 : 18;
     const KY = Math.max(2.5, Math.min(30, (yRail - haut - pied) / (2 * E + 0.2)));
     const YA = yRail - pied - E * KY;
     return { yRail, KY, YA, E };
@@ -408,7 +417,7 @@
       if (Math.abs(kh - 1) > 0.05) s.push(`<text x="${G.W - 8}" y="14" class="s-note">Hauteurs × ${fmt(kh, 1)}</text>`);
     }
     // composants, puis noms (sur deux rangées si deux noms se touchent), poignées
-    const noms = [], rangs = [];
+    const noms = [], rangs = [], places = [];
     const tries = etat.comps.slice().sort((a, b) => a.x - b.x);
     for (const c of tries) {
       const x = X(c.x), sel = c.id === etat.sel;
@@ -447,10 +456,10 @@
       let rang = 0;
       while (rangs[rang] != null && rangs[rang] > xn - larg / 2) rang++;
       rangs[rang] = xn + larg / 2;
-      const yh = haut - 8 - rang * (court ? 16 : 30);
-      // sur téléphone, une seule ligne : nom et position (la focale est dans la barre du composant)
-      noms.push(court ? `<text x="${xn}" y="${yh}" class="s-nom${sel ? ' sel' : ''}">${echapper(nom(c))} · <tspan class="s-pos">${t2}</tspan></text>`
-        : `<text x="${xn}" y="${yh - 14}" class="s-nom${sel ? ' sel' : ''}">${echapper(t1)}</text><text x="${xn}" y="${yh}" class="s-pos">${t2}</text>`);
+      const yh = haut - 8 - (court ? 0 : rang * 30);
+      // sur téléphone, une seule ligne, placée après la boucle (la focale est dans la barre du composant)
+      if (court) places.push({ x: xn, y0: yh, n: nom(c), t2, sel });
+      else noms.push(`<text x="${xn}" y="${yh - 14}" class="s-nom${sel ? ' sel' : ''}">${echapper(t1)}</text><text x="${xn}" y="${yh}" class="s-pos">${t2}</text>`);
       // zone à saisir pour glisser (large, pour le doigt) et poignée sur le rail
       const xp = xn, lz = 30;
       noms.push(`<g class="s-prise${sel ? ' sel' : ''}" data-id="${c.id}" tabindex="0" role="slider" aria-label="${echapper(nom(c))} : ${TYPES[c.type].nom.toLowerCase()}, position" aria-valuemin="0" aria-valuemax="${L}" aria-valuenow="${c.x}" aria-valuetext="${fmt(c.x)} cm">
@@ -459,10 +468,27 @@
         <rect x="${xp - 9}" y="${yRail - 7}" width="18" height="7" rx="2" class="s-cavalier"/>
         <circle cx="${xp}" cy="${yRail + 5}" r="9" class="s-poignee"/></g>`);
     }
+    if (court) noms.push(etiquettesCourtes(places));
     // repère « focus » conservé d'un dessin à l'autre
     const focusId = document.activeElement && document.activeElement.closest && document.activeElement.closest('.s-prise') ? document.activeElement.closest('.s-prise').dataset.id : null;
     D.banc.innerHTML = s.join('') + noms.join('');
     if (focusId) { const f = D.banc.querySelector(`.s-prise[data-id="${focusId}"]`); if (f) f.focus({ preventScroll: true }); }
+  }
+
+  // Téléphone : étiquettes sur une ligne, « nom · position » quand il y a la place, sinon le nom seul
+  // (la position se lit alors dans la barre du composant, ou au-dessus de la vue pour un écran)
+  function etiquettesCourtes(liste) {
+    const demi = (e, long) => (e.n.length + (long ? e.t2.length + 3 : 0)) * 3.3 + (long ? 3 : 2);
+    const libre = (e, d, y) => !liste.some(o => o !== e && o.y != null && Math.abs(o.x - e.x) < d + o.d && Math.abs(o.y - y) < 13);
+    // hauteur libre la plus proche du composant (null : aucune)
+    const hauteur = (e, d) => { for (let y = e.y0; y >= 11; y -= 3) if (libre(e, d, y)) return y; return null; };
+    // d'abord tous les noms, puis la position là où elle tient (composant choisi en premier)
+    liste.forEach(e => { e.d = demi(e, false); const y = hauteur(e, e.d); e.y = y == null ? e.y0 : y; });
+    [...liste].sort((a, b) => (b.sel ? 1 : 0) - (a.sel ? 1 : 0)).forEach(e => {
+      const d = demi(e, true), y = hauteur(e, d);
+      if (y != null) { e.d = d; e.y = y; e.long = true; }
+    });
+    return liste.map(e => `<text x="${e.x}" y="${e.y}" class="s-nom${e.sel ? ' sel' : ''}">${echapper(e.n)}${e.long ? ` · <tspan class="s-pos">${e.t2}</tspan>` : ''}</text>`).join('');
   }
 
   /* ---------- Glisser les composants le long du banc ---------- */
@@ -579,8 +605,8 @@
       <span class="bo-pas" role="group" aria-label="Déplacer"><button type="button" class="bo-mini" data-d="-1">−1 cm</button><button type="button" class="bo-mini" data-d="-0.1">−1 mm</button><button type="button" class="bo-mini" data-d="0.1">+1 mm</button><button type="button" class="bo-mini" data-d="1">+1 cm</button></span>`;
     if (c.type === 'cv' || c.type === 'dv') {
       const sg = c.type === 'dv' ? -1 : 1;
-      if (v.f) h += `<span class="bo-lab">f′ = ${fmtF(c.f)} cm <span class="bo-discret">(imposée)</span></span>`;
-      else if (c.mystere && !c.revele) h += `<span class="bo-lab">f′ = ?</span><button type="button" class="bo-mini" data-a2="reveler">Révéler</button>`;
+      if (v.f) h += `<span class="bo-lab">f′ = ${fmtF(c.f)} cm <span class="bo-discret">(imposée)</span></span>`;
+      else if (c.mystere && !c.revele) h += `<span class="bo-lab">f′ = ?</span><button type="button" class="bo-mini" data-a2="reveler">Révéler</button>`;
       else h += `<label class="bo-lab">f′ <span class="bo-sel"><select class="bo-select" data-a2="f" aria-label="Distance focale">${opt(BOITE.cv.map(x => sg * x), c.f, x => fmtF(x) + ' cm')}<option value="mystere">? (mystère)</option></select></span></label>${c.mystere ? '<span class="bo-discret">révélée</span>' : ''}`;
     } else if (COURBES.includes(c.type)) {
       h += `<label class="bo-lab">f <span class="bo-sel"><select class="bo-select" data-a2="f" aria-label="Distance focale du miroir">${opt(BOITE.miroir, c.f, x => fmtF(x) + ' cm')}</select></span></label>`;
@@ -636,12 +662,12 @@
       sources.push({ m: 1, c0: 0, w: 0, I: 1, AB });
       if (t.lumiere) sources.push(image);
       titre = (t.lumiere ? 'Plaque de la lanterne' : 'Objet') + ` · ${fmt(c.x)} cm`;
-      etatT = t.lumiere ? (t.nette ? '✓ image renvoyée nette' : 'image renvoyée floue') : `lettre F, AB = ${fmt(AB)} cm`;
+      etatT = t.lumiere ? (t.nette ? '✓ image renvoyée nette' : 'image renvoyée floue') : `lettre F, AB = ${fmt(AB)} cm`;
       ok = t.lumiere && t.nette;
     } else {
       if (t.lumiere) sources.push(image);
       titre = `Écran ${nom(c)} · ${fmt(c.x)} cm`;
-      etatT = t.lumiere ? (t.nette ? '✓ image nette' : 'image floue') : 'pas de lumière';
+      etatT = t.lumiere ? (t.nette ? (court ? '✓ nette' : '✓ image nette') : court ? 'floue' : 'image floue') : 'pas de lumière';
       ok = t.lumiere && t.nette;
     }
     return { sources, titre, etatT, ok, champ: champDe(cle), cle };
@@ -829,9 +855,47 @@
      MANIPULATIONS : banc libre et TP guidés (panneau du bas)
      ============================================================ */
   const libreSauve = { comps: null, L: 100 };
+  /* ---------- TP gardés dans le navigateur : étape atteinte, mesures, composants du banc ----------
+     { conjugaison: { etape, faites, mesures, comps, L, prochainId, faisceau }, … } ; « Recommencer » efface le TP. */
+  const CLE_TP = 'banc-optique-tp';
+  let minuteurTp = null;
+  function lireTp() {
+    try { return JSON.parse(localStorage.getItem(CLE_TP)) || {}; } catch (e) { return {}; }
+  }
+  function ecrireTp() {
+    clearTimeout(minuteurTp); minuteurTp = null;
+    const def = BO.TP[etat.mode];
+    if (!def || !def.etapes) return;
+    const t = lireTp();
+    t[etat.mode] = { etape: tpEtape, faites: [...tpFaites], mesures: def.mesures || null, comps: etat.comps, L: etat.L, prochainId: etat.prochainId, faisceau: etat.faisceau };
+    try { localStorage.setItem(CLE_TP, JSON.stringify(t)); } catch (e) { /* pas de stockage : rien n'est gardé */ }
+  }
+  // enregistrement groupé : au plus une écriture toutes les 300 ms pendant qu'on glisse un composant
+  const garderTp = () => { if (!minuteurTp) minuteurTp = setTimeout(ecrireTp, 300); };
+  // remet le TP comme il était ; faux si rien n'est gardé (ou si les données ne sont pas lisibles)
+  function reprendreTp(def) {
+    const s = lireTp()[etat.mode];
+    if (!s || !Array.isArray(s.comps) || !s.comps.length || !s.comps.every(c => c && TYPES[c.type] && isFinite(c.x)) || !def.etapes[s.etape]) return false;
+    etat.comps = s.comps;
+    etat.prochainId = Math.max(+s.prochainId || 1, ...s.comps.map(c => c.id + 1));
+    regleBanc(BANCS.includes(s.L) ? s.L : def.banc || 100);
+    etat.faisceau = !!s.faisceau;
+    D.faisceau.checked = etat.faisceau;
+    if (def.mesures && s.mesures) Object.assign(def.mesures, s.mesures);
+    tpEtape = s.etape;
+    tpFaites = new Set((s.faites || []).filter(i => def.etapes[i]));
+    return true;
+  }
+  function recommencerTp(def) {
+    montage(def); etat.sel = null; tpEtape = 0; tpFaites = new Set();
+    tpRendre(); maintenant(); ecrireTp();
+  }
+
+  let ouvreEtape = false;                 // vrai pendant la construction d'une étape
   let tpEtape = 0, tpFaites = new Set(), tpReplie = false, ecouteursEtape = [];
 
   function choisirMode(mode, parUtilisateur) {
+    if (minuteurTp) ecrireTp();             // TP quitté : dernières mesures gardées
     // le banc libre est gardé quand on passe à un TP
     if (etat.mode === 'libre' && parUtilisateur) { libreSauve.comps = etat.comps; libreSauve.L = etat.L; }
     etat.mode = mode;
@@ -842,6 +906,7 @@
     if (mode === 'libre' && libreSauve.comps) { etat.comps = libreSauve.comps; regleBanc(libreSauve.L); }
     else montage(def);
     tpEtape = 0; tpFaites = new Set();
+    if (def.etapes) reprendreTp(def);
     D.tpZone.hidden = !def.etapes;
     miseEnPage();
     if (def.etapes) tpRendre();
@@ -875,7 +940,9 @@
     const g = D.tpZone.querySelector('[data-a3="g"]'), d = D.tpZone.querySelector('[data-a3="d"]');
     const et = def.etapes[tpEtape];
     g.innerHTML = `<h3 class="bo-tp-h">${tpEtape + 1}. ${et.titre}</h3>`;
-    et.rendre(apiEtape(g, d));
+    // à l'ouverture d'une étape, le panneau reste en haut : il ne défile qu'après une réponse
+    ouvreEtape = true;
+    try { et.rendre(apiEtape(g, d)); } finally { ouvreEtape = false; }
   }
   function tpRendreTete() {
     const def = BO.TP[etat.mode];
@@ -884,12 +951,12 @@
     if (!t) return;
     const n = def.etapes.length;
     t.innerHTML = `<span class="bo-tp-titre">${def.titre}</span>
-      <span class="bo-tp-court">Étape ${tpEtape + 1} / ${n} · ${def.etapes[tpEtape].titre}</span>
+      <span class="bo-tp-court">Étape ${tpEtape + 1} / ${n} · ${def.etapes[tpEtape].titre}</span>
       <span class="bo-etapes" role="list">${def.etapes.map((e, i) => `<button type="button" role="listitem" class="bo-etape${i === tpEtape ? ' cours' : tpFaites.has(i) ? ' fait' : ''}" data-i="${i}"${i === tpEtape ? ' aria-current="step"' : ''}><span>${tpFaites.has(i) && i !== tpEtape ? '✓' : i + 1}</span>${e.titre}</button>`).join('')}</span>
-      <span class="bo-tp-bt"><button type="button" class="bo-mini" data-a3="refaire" title="Remettre le montage de départ et revenir à l'étape 1">↺ Recommencer</button>
-      <button type="button" class="bo-mini" data-a3="plier" aria-expanded="${!tpReplie}">${tpReplie ? '▴ Ouvrir le TP' : '▾ Replier'}</button></span>`;
+      <span class="bo-tp-bt"><button type="button" class="bo-mini" data-a3="refaire" aria-label="Recommencer le TP" title="Remettre le montage de départ et revenir à l'étape 1">↺<span class="bo-bt-t"> Recommencer</span></button>
+      <button type="button" class="bo-mini" data-a3="plier" aria-label="${tpReplie ? 'Ouvrir le TP' : 'Replier le TP'}" aria-expanded="${!tpReplie}">${tpReplie ? '▴ Ouvrir le TP' : '▾<span class="bo-bt-r"> Replier</span>'}</button></span>`;
     t.querySelectorAll('.bo-etape').forEach(b => b.addEventListener('click', () => { tpEtape = +b.dataset.i; tpReplie = false; tpRendre(); miseEnPage(); maintenant(); }));
-    t.querySelector('[data-a3="refaire"]').addEventListener('click', () => { montage(def); etat.sel = null; tpEtape = 0; tpFaites = new Set(); tpRendre(); maintenant(); });
+    t.querySelector('[data-a3="refaire"]').addEventListener('click', () => recommencerTp(def));
     t.querySelector('[data-a3="plier"]').addEventListener('click', () => {
       tpReplie = !tpReplie;
       D.tpZone.classList.toggle('replie', tpReplie);
@@ -923,7 +990,7 @@
         q.parties.forEach(reponseDefaut);
         const z = el('div', 'bo-q');
         zone.appendChild(z);
-        COURS.question(z, q, { fin() { if (fin) fin(); } });
+        COURS.question(z, q, { fin() { if (fin) fin(); garderTp(); } });
         defiler(z);
         return z;
       },
@@ -954,7 +1021,7 @@
         const a = el('div', 'er-actions bo-suite');
         if (der) {
           a.innerHTML = '<button type="button" class="btn-secondary">↺ Recommencer le TP</button><button type="button" class="btn-primary">Banc libre →</button>';
-          a.children[0].addEventListener('click', () => { montage(def); tpEtape = 0; tpFaites = new Set(); tpRendre(); maintenant(); });
+          a.children[0].addEventListener('click', () => recommencerTp(def));
           a.children[1].addEventListener('click', () => { tpFaites.add(tpEtape); choisirMode('libre', true); });
           tpFaites.add(tpEtape); tpRendreTete();
         } else {
@@ -992,10 +1059,12 @@
     });
   }
 
-  // amener à l'écran ce qui vient d'apparaître dans le panneau (sans faire défiler la page)
+  // amener à l'écran ce qui vient d'apparaître dans le panneau (sans faire défiler la page) ;
+  // sur téléphone, les deux colonnes sont l'une sous l'autre : c'est le corps du panneau qui défile
   function defiler(e) {
+    if (ouvreEtape) return;
     setTimeout(() => {
-      const col = e.closest('.bo-tp-col');
+      const col = e.closest(court ? '.bo-tp-corps' : '.bo-tp-col');
       if (!col) return;
       const r = e.getBoundingClientRect(), rc = col.getBoundingClientRect();
       if (r.bottom > rc.bottom) col.scrollTop += r.bottom - rc.bottom + 8;

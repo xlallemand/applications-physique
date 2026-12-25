@@ -20,9 +20,9 @@
   /* ============================================================
      1. PLACER UN ÉLÉMENT D'APRÈS SA CONFIGURATION
      ============================================================ */
-  // classification fournie (Z = 1 à 20, symboles seuls), avec les numéros de lignes et de colonnes
+  // classification fournie (Z = 1 à 20, symboles seuls), avec les numéros de lignes et de colonnes
   function classifHTML() {
-    let h = '<div class="cp-classif" role="img" aria-label="Classification périodique des éléments de Z = 1 à 20">';
+    let h = '<div class="cp-classif" role="img" aria-label="Classification périodique des éléments de Z = 1 à 20">';
     h += '<span></span>' + CP.COLS.map(c => `<span class="cp-classif-num">${c}</span>`).join('');
     for (let l = 1; l <= 4; l++) {
       h += `<span class="cp-classif-num">${l}</span>`;
@@ -48,7 +48,7 @@
             if (vals.l !== p.ligne) return { diag: CP.diagLigne(Z, vals.l), faux };
             return { diag: CP.diagColonne(Z, vals.c), faux };
           },
-          solution: `Couche externe n = ${p.ligne} → <b>ligne ${p.ligne}</b> ; ${pl(v, 'électron')} de valence (${ATOME.configHTML(Z, { entourer: true })}) → <b>colonne ${p.col}</b>${p.col > 2 ? ` (${v} + 10)` : ''}.` },
+          solution: `Couche externe n = ${p.ligne} → <b>ligne ${p.ligne}</b> ; ${pl(v, 'électron')} de valence (${ATOME.configHTML(Z, { entourer: true })}) → <b>colonne ${p.col}</b>${p.col > 2 ? ` (${v} + 10)` : ''}.` },
         { type: 'choix', q: 'Quel est l\'élément qui a cette configuration électronique ?', grand: true,
           options: [Z].concat(voisins).map(z => ({ id: z, label: sym(z) })), bonne: Z,
           indices: Object.fromEntries(voisins.map(z => {
@@ -141,7 +141,7 @@
     const e = ATOME.element(Z), l = CP.liaisons(Z), v = l.valence, g = l.gagner, reste = v - g, gaz = ATOME.element(l.gaz);
     return {
       theme: 'Prévoir le nombre de liaisons',
-      consigne: 'Chaque atome forme autant de liaisons que le nombre d\'électrons qu\'il doit gagner pour avoir la configuration d\'un gaz noble.',
+      consigne: 'Utilise la configuration électronique de l\'atome.',
       enonce: `<p>Atome ${CP.de(Z)} (${e.sym}) : ${conf(Z, { entourer: true })}</p>`,
       parties: [
         { type: 'nombre', entier: true, q: 'Combien d\'électrons doit-il gagner pour avoir la configuration d\'un gaz noble ?', label: 'Électrons à gagner :',
@@ -165,10 +165,10 @@
               return { diag: `Chaque liaison covalente lui fait gagner un électron : autant de liaisons que d'électrons à gagner (${g}).`, faux };
             }
             if (reste && vals.d === reste) return { diag: `Il reste ${pl(reste, 'électron')} de valence : ils se regroupent par deux, soit ${l.doublets} doublet${l.doublets > 1 ? 's' : ''}.`, faux };
-            if (vals.d * 2 === v && v !== reste) return { diag: `Les électrons des liaisons ne comptent pas : il reste ${v} ${MOINS} ${g} = ${pl(reste, 'électron')} → ${l.doublets} doublet${l.doublets > 1 ? 's' : ''} non liant${l.doublets > 1 ? 's' : ''}.`, faux };
-            return { diag: `Il reste ${v} ${MOINS} ${g} = ${pl(reste, 'électron')} de valence, regroupés par deux.`, faux };
+            if (vals.d * 2 === v && v !== reste) return { diag: `Les électrons des liaisons ne comptent pas : il reste ${v} ${MOINS} ${g} = ${pl(reste, 'électron')} → ${l.doublets} doublet${l.doublets > 1 ? 's' : ''} non liant${l.doublets > 1 ? 's' : ''}.`, faux };
+            return { diag: `Il reste ${v} ${MOINS} ${g} = ${pl(reste, 'électron')} de valence, regroupés par deux.`, faux };
           },
-          solution: `<span class="cp-sol-at">${CP.atomeLiaisons(e.sym, l.liaisons, l.doublets)}<span><b>${pl(l.liaisons, 'liaison')}</b> ; il reste ${v} ${MOINS} ${g} = ${pl(reste, 'électron')} → <b>${CP.doublets(l.doublets)}</b>.</span></span>${CP.revois(['lewis'])}` },
+          solution: `<span class="cp-sol-at">${CP.atomeLiaisons(e.sym, l.liaisons, l.doublets)}<span><b>${pl(l.liaisons, 'liaison')}</b> ; il reste ${v} ${MOINS} ${g} = ${pl(reste, 'électron')} → <b>${CP.doublets(l.doublets)}</b>.</span></span>${CP.revois(['lewis'])}` },
       ],
       bilan: `${e.sym} : ${pl(l.liaisons, 'liaison')}, ${CP.doublets(l.doublets)}.`,
     };
@@ -195,10 +195,10 @@
       if (z === X) return;
       const q = CP.position(z), vz = CP.valenceCase(z);
       if (z === 1) indFam[z] = `H est dans la colonne 1, mais l'hydrogène n'est d'aucune famille étudiée ici, et ${L(X)} a ${pl(vX, 'électron')} de valence.`;
-      else if (q.ligne === p.ligne) indFam[z] = `${L(z)} et ${L(X)} ont la même couche externe (n = ${p.ligne}) : même ligne, pas même famille.`;
+      else if (q.ligne === p.ligne) indFam[z] = `${L(z)} et ${L(X)} ont la même couche externe (n = ${p.ligne}) : même ligne, pas même famille.`;
       else indFam[z] = `${L(z)} a ${pl(vz, 'électron')} de valence, ${L(X)} en a ${vX} : pas la même colonne.`;
       if (q.col === p.col && z !== 1) indPer[z] = `${L(z)} et ${L(X)} ont le même nombre d'électrons de valence : même colonne (même famille), pas même ligne.`;
-      else indPer[z] = `La couche externe de ${L(z)} est n = ${q.ligne}, celle de ${L(X)} est n = ${p.ligne} : pas la même ligne.`;
+      else indPer[z] = `La couche externe de ${L(z)} est n = ${q.ligne}, celle de ${L(X)} est n = ${p.ligne} : pas la même ligne.`;
     });
     return {
       theme: 'Reconnaître une famille',
@@ -208,7 +208,7 @@
         { type: 'choix', q: `Quel atome appartient à la même famille que l'atome <b>${L(X)}</b> ?`, colonne: true, options: opts, bonne: Y, indices: indFam,
           solution: `${L(X)} et ${L(Y)} ont ${pl(vX, 'électron')} de valence : même colonne, donc même famille (propriétés chimiques communes).` },
         { type: 'choix', q: `Quel atome appartient à la même période (ligne) que l'atome <b>${L(X)}</b> ?`, colonne: true, options: opts, bonne: R, indices: indPer,
-          solution: `${L(X)} et ${L(R)} ont la même couche externe (n = ${p.ligne}) : même ligne.` },
+          solution: `${L(X)} et ${L(R)} ont la même couche externe (n = ${p.ligne}) : même ligne.` },
       ],
       bilan: 'Même colonne : même famille ; même ligne : même couche externe.',
     };
@@ -253,7 +253,7 @@
             { id: 'couche', label: 'Elles sont similaires : ils ont la même couche externe.' },
             { id: 'rien', label: 'On ne peut rien dire sans faire d\'expérience.' }], bonne: 'ok',
           indices: { nb: 'Ce qui compte pour les propriétés chimiques, ce sont les électrons de valence, pas le nombre total d\'électrons.',
-            couche: `Même couche externe = même ligne. ${sym(X)} et ${sym(Y)} sont dans la même colonne : même nombre d'électrons de valence.`,
+            couche: `Même couche externe = même ligne. ${sym(X)} et ${sym(Y)} sont dans la même colonne : même nombre d'électrons de valence.`,
             rien: 'La position dans le tableau suffit : une même colonne donne le même nombre d\'électrons de valence.' },
           solution: `${sym(X)} et ${sym(Y)} ont ${pl(vX, 'électron')} de valence : même famille, <b>propriétés chimiques similaires</b>.` },
       ],

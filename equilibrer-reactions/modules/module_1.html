@@ -60,11 +60,11 @@ const REGLES = [
   `<b class="cle-titre">Un indice porte sur ce qu'il y a juste avant lui.</b> Si c'est une <b>parenthèse</b>, il porte sur <b>tout ce qu'elle contient</b>.`,
   `On combine les deux règles : on compte d'abord les atomes d'<b>une</b> molécule (indices et parenthèses), puis on multiplie par le <b>nombre stœchiométrique</b>.`,
 ];
-const FORMULE = '<p class="er-formule-cle">nombre d\'atomes = nombre stœchiométrique × indice</p>';
+const FORMULE = '<p class="er-formule-cle">nombre d\'atomes = nombre stœchiométrique × indice</p>';
 // rappels courts donnés quand l'erreur n'est pas reconnue
 const RAPPELS = [
   'L\'indice donne le nombre d\'atomes de l\'élément juste avant lui ; un élément sans indice compte pour 1 atome.',
-  'Le nombre stœchiométrique multiplie toute la molécule : nombre d\'atomes = nombre stœchiométrique × indice.',
+  'Le nombre stœchiométrique multiplie toute la molécule : nombre d\'atomes = nombre stœchiométrique × indice.',
   'Un indice écrit après une parenthèse porte sur tout ce qu\'elle contient.',
   'Compte les atomes d\'une molécule (indices et parenthèses), puis multiplie par le nombre stœchiométrique.',
 ];
@@ -121,7 +121,7 @@ function stoechiometrique(c) {
     ${exemple(`<p>Combien d'atomes de chaque élément dans <b>3 H<sub>2</sub>O</b> ?</p>
       <div style="margin:10px 0" data-x="ex"></div>
       <p>3 H<sub>2</sub>O, ce sont 3 molécules H<sub>2</sub>O. Chacune contient 2 H et 1 O : on multiplie par 3.</p>
-      <p class="crs-calc">3 H<sub>2</sub>O : 3 × 2 = <span class="c">6 H</span> et 3 × 1 = <span class="c">3 O</span></p>`)}`);
+      <p class="crs-calc">3 H<sub>2</sub>O : 3 × 2 = <span class="c">6 H</span> et 3 × 1 = <span class="c">3 O</span></p>`)}`);
   dessin(carte, 'H2O', 3);
   const m = hasard([{ f: 'CH4', c: 2 }, { f: 'NH3', c: 4 }, { f: 'CO2', c: 3 }, { f: 'O2', c: 5 }]);
   const d = hasard([{ f: 'C6H12O6', c: 2 }, { f: 'C2H6O', c: 3 }, { f: 'H2SO4', c: 2 }, { f: 'C3H8', c: 4 }]);
@@ -141,8 +141,8 @@ function parentheses(c) {
     </div>
     ${exemple(`<p>Combien d'atomes de chaque élément dans <b>Cu(OH)<sub>2</sub></b> ?</p>
       <div style="margin:10px 0" data-x="ex"></div>
-      <p>Cu(OH)<sub>2</sub> contient 2 fois le groupe OH : (OH)<sub>2</sub> = OH + OH. L'indice 2 est juste après la parenthèse : il porte sur O et sur H. Le Cu n'a pas d'indice : 1 atome.</p>
-      <p class="crs-calc">Cu(OH)<sub>2</sub> : <span class="c">1 Cu</span>, 2 × 1 = <span class="c">2 O</span> et 2 × 1 = <span class="c">2 H</span></p>`)}`);
+      <p>Cu(OH)<sub>2</sub> contient 2 fois le groupe OH : (OH)<sub>2</sub> = OH + OH. L'indice 2 est juste après la parenthèse : il porte sur O et sur H. Le Cu n'a pas d'indice : 1 atome.</p>
+      <p class="crs-calc">Cu(OH)<sub>2</sub> : <span class="c">1 Cu</span>, 2 × 1 = <span class="c">2 O</span> et 2 × 1 = <span class="c">2 H</span></p>`)}`);
   dessin(carte, 'Cu(OH)2', 1);
   c.aToi(carte, [
     { titre: 'Sur quoi porte l\'indice ?',
@@ -170,7 +170,7 @@ function lesDeux(c) {
     ${exemple(`<p>Combien d'atomes de chaque élément dans <b>2 Cu(OH)<sub>2</sub></b> ?</p>
       <div style="margin:10px 0" data-x="ex"></div>
       <p>Une molécule Cu(OH)<sub>2</sub> contient 1 Cu, 2 O et 2 H. Le nombre 2 devant indique 2 molécules : on multiplie par 2.</p>
-      <p class="crs-calc">2 Cu(OH)<sub>2</sub> : 2 × 1 = <span class="c">2 Cu</span>, 2 × 2 = <span class="c">4 O</span> et 2 × 2 = <span class="c">4 H</span></p>`)}`);
+      <p class="crs-calc">2 Cu(OH)<sub>2</sub> : 2 × 1 = <span class="c">2 Cu</span>, 2 × 2 = <span class="c">4 O</span> et 2 × 2 = <span class="c">4 H</span></p>`)}`);
   dessin(carte, 'Cu(OH)2', 2);
   const m = hasard([{ f: 'Ca(OH)2', c: 3 }, { f: 'Al(OH)3', c: 2 }, { f: 'Fe(OH)3', c: 2 }]);
   const d = hasard([{ f: 'Mg(NO3)2', c: 3 }, { f: 'CH2=C(CH3)2', c: 2 }, { f: 'Ca3(PO4)2', c: 2 }]);

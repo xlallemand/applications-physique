@@ -759,7 +759,8 @@
     const m = 8, b = sc.cadre;
     const x = Math.floor(b.x1 - m), y = Math.floor(b.y1 - m), w = Math.ceil(b.x2 - b.x1 + 2 * m), h = Math.ceil(b.y2 - b.y1 + 2 * m);
     const label = (o.label || (mol.atomes.some(a => a.etiq) ? NOM_EC[ec] : O.formuleBrute(mol))).replace(/"/g, '&quot;');
-    const mini = Math.round(w * .6);
+    // numéros de la chaîne : 11 px au moins à l'écran (au-delà, le dessin défile dans son cadre)
+    const mini = Math.round(w * (sc.numeros.length ? Math.min(1, 11 / (.74 * sc.f)) : .6));
     return `<div class="orga-defile"><svg class="orga-mol orga-${ec}" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}" style="width:${w}px;max-width:100%;min-width:${mini}px;height:auto" role="img" aria-label="${label}">${svgCorps(sc, o)}</svg></div>${o.sansAide ? '' : aidesCondensees(mol)}`;
   }
 
@@ -1246,6 +1247,8 @@
       if (!premier || o.surChangeDebut) { if (o.surChange) o.surChange(ed); }
     }
     ed.changement = changement;
+    // affiche le nom en direct à partir de maintenant (après une première erreur)
+    ed.montrerNom = function () { if (!o.nomDirect) { o.nomDirect = true; ed.nom = O.nommer(ed.mol); changement(true); } };
 
     ed.changerEcriture = function (ec) {
       if (ec === ed.ec) return;
@@ -1530,7 +1533,13 @@
         if (st.effaces.has(i)) return;
         message('');
         const g = svg.querySelector(`.orga-at[data-a="${i}"]`);
-        const fin = () => { st.effaces.add(i); rendre(); if (!aTraiter().length) finPhase(); };
+        // pendant l'estompage : second appui, « Recommencer » ou « Afficher la réponse » → on n'y touche plus
+        const lot = st.effaces;
+        const fin = () => {
+          if (st.effaces !== lot || lot.has(i) || st.fini) return;
+          lot.add(i); rendre();
+          if (!aTraiter().length) finPhase();
+        };
         if (g && animer()) { g.style.transition = 'opacity .25s'; g.style.opacity = '0'; setTimeout(fin, 260); } else fin();
       } else {
         if (el !== 'C') return message(`Au bout de ce trait il y a déjà ${O.etiquetteH(el, nh, true)} : pas de C à ajouter.`);
@@ -1704,6 +1713,7 @@
   const entouresDe = gs => gs.map((g, k) => ({ atomes: g.at, avecH: g.aH, numero: gs.length > 1 ? k + 1 : null }));
   // entourages provisoires pendant que l'élève touche les atomes : chaque groupe dont tous les atomes
   // sont touchés, et toute liaison double ou triple entre deux C touchés, sont entourés tout de suite
+  // (sauf si l'application le demande avec api.cadreApres : questions notées, le cadre donnerait la réponse)
   function entouragesProvisoires(mol, gs, choisis) {
     const res = gs.filter(g => g.at.every(i => choisis.has(i))).map(g => ({ atomes: g.at, avecH: [], provisoire: true }));
     const couverts = new Set(res.flatMap(e => e.atomes));
@@ -1777,8 +1787,9 @@
         const choisis = new Set(), choisisH = new Set();
         let fige = false;
         // groupe dont tous les atomes sont touchés (ou C=C dont les deux C sont touchés) : entouré tout de suite, sans numéro
+        // (api.cadreApres : seulement après « Valider »)
         const rendre = () => da.rendre(fige ? { entourer: entouresDe(gs), fige: true }
-          : { choisis, choisisH, entourer: entouragesProvisoires(md, gs, choisis) });
+          : { choisis, choisisH, entourer: api.cadreApres ? null : entouragesProvisoires(md, gs, choisis) });
         da.surToucher = c => {
           if (fige || api.fini()) return;
           const s = c.type === 'atome' ? choisis : choisisH, k = c.type === 'atome' ? c.i : c.k;
@@ -1972,7 +1983,7 @@
       const gsAt = O.groupes(mol).map(g => Object.assign({}, g, { at: g.atomes, aH: g.avecH }));
       const rendre = () => (md !== mol ? da.rendre({ fige: fini || st.etape === 'nom' }) : da.rendre({
         choisis: st.choisis, couleurs: couleursActuelles(), numeros: st.ordre && !(st.res.cyclo && st.res.ramifs.length < 2) ? st.ordre : null,
-        entourer: st.groupeFait ? O.groupes(mol).map(g => ({ atomes: g.atomes, avecH: g.avecH })) : st.etape === 'groupe' ? entouragesProvisoires(mol, gsAt, st.choisis) : null,
+        entourer: st.groupeFait ? O.groupes(mol).map(g => ({ atomes: g.atomes, avecH: g.avecH })) : st.etape === 'groupe' && !api.cadreApres ? entouragesProvisoires(mol, gsAt, st.choisis) : null,
         fige: fini || st.etape === 'nom' || st.etape === 'groupeNom',
       }));
       const ramifsATrouver = () => st.res.ramifs.map((r, k) => k).filter(k => !st.res.ramifs[k].halo);
@@ -2261,7 +2272,7 @@
        l'élève dessine la molécule cible dans l'écriture demandée ; validation : même molécule
        (et H justes si « H à compléter » ; en topologique, les H des atomes autres que C). o.nom : le nom
        est donné (du nom au dessin) : le nom de ce qui est dessiné s'affiche en direct et sert au diagnostic ;
-       nomDirect : false : pas de nom en direct ; brute : false : pas de formule brute sous le dessin ;
+       nomDirect : false : pas de nom en direct ; 'erreur' : seulement après une première erreur ; brute : false : pas de formule brute sous le dessin ;
        sansAide : ni nom en direct, ni formule brute sous le dessin.
      partieH(mol, { ecriture }) : compléter les H d'une formule donnée (structure figée)
      partieConversion(mol, de, vers, { compterH }) : la conversion guidée par les gestes du cours
@@ -2298,7 +2309,7 @@
       q: o.q != null ? o.q : `Dessine la molécule en ${NOM_EC[o.ecriture].toLowerCase()}, puis valide.`,
       solution: o.nom && !res.horsProgramme ? `<p class="orga-sol-nom">${nomHTML(res.parties)}</p>` : (o.solution || ''),
       monter(zone, api) {
-        const ed = editeur(zone, { ecriture: o.ecriture, ecritures: o.ecritures || [o.ecriture], hydrogenes: o.hydrogenes, choixH: false, elements: o.elements, nomDirect: !!o.nom && !o.sansAide && o.nomDirect !== false, brute: o.brute !== false && !o.sansAide, surChange: () => api.effacer() });
+        const ed = editeur(zone, { ecriture: o.ecriture, ecritures: o.ecritures || [o.ecriture], hydrogenes: o.hydrogenes, choixH: false, elements: o.elements, nomDirect: !!o.nom && !o.sansAide && o.nomDirect !== false && o.nomDirect !== 'erreur', brute: o.brute !== false && !o.sansAide, surChange: () => api.effacer() });
         if (eleve) ed.message(o.ecriture === 'developpee' ? 'Dessine les atomes ; puis choisis « H » et touche chaque atome pour lui ajouter ses H un par un (touche un H pour l\'enlever).'
           : o.ecriture === 'topo' ? 'Dessine les atomes ; puis choisis « H », touche chaque atome autre que C (O, N…) et choisis ses H.' : 'Dessine les atomes ; puis choisis « H », touche chaque atome et choisis ses H.', 'info');
         const act = el('div', 'er-actions orga-actions-partie', '<button type="button" class="btn-primary">Valider</button>');
@@ -2307,7 +2318,7 @@
         act.querySelector('.btn-primary').onclick = () => {
           if (fige || api.fini()) return;
           const m = ed.mol;
-          if (!O.meme(m, cible)) { secouer(ed.zoneSvg); api.erreur(diagDessin(m, cible, o)); return; }
+          if (!O.meme(m, cible)) { secouer(ed.zoneSvg); api.erreur(diagDessin(m, cible, o)); if (o.nom && o.nomDirect === 'erreur') ed.montrerNom(); return; }
           if (eleve && !ed.hJustes()) {
             const i = m.atomes.findIndex((a, j) => ed.hAEcrire(j) && O.diagH(m, j, ed.h[j]));
             ed.sel = i; ed.rendre();

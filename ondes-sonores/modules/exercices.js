@@ -33,7 +33,7 @@
        34 dB ; 500 Hz : 52,5 et 26,5 dB ;
      ex. A : perte de 35 dB à 4 000 Hz (entre les courbes 40 et 60 ans) ;
      ex. 16 : T = 0,008 s, f = 125 Hz ; 250, 375, 500 Hz ; 750, 875 Hz ;
-     bac : 7 motifs en 18,25 ms, T ≈ 2,6 ms, f ≈ 384 Hz ≈ 390 Hz ;
+     bac : 7 motifs en 18,25 ms, T ≈ 2,6 ms, f ≈ 385 Hz ≈ 390 Hz ;
        770 / 390 ≈ 1,97 ≈ 2 ; 1 160 / 390 ≈ 2,97 ≈ 3.
    Écart avec la correction :
      bac 5) la correction écrit « fC / f1 = 770 / 390 » : c'est
@@ -54,10 +54,10 @@
   const sciP = (q, label, valeur, unite, correction, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, correction, cs: 2 }, opts);
   const figSpectre = (raies, opts, W) => window.OS.figSpectre(raies, Object.assign({ Wmax: W || 560 }, opts));
   const figSignal = (spec, opts, W) => window.OS.figSignal(spec, Object.assign({ Wmax: W || 620, H: 220 }, opts));
-  const donnees = '<p class="ph-donnees">Données : L = 10 log(I / I<sub>0</sub>) ; I = I<sub>0</sub> × 10<sup>L/10</sup> ; I<sub>0</sub> = 10<sup>−12</sup> W·m<sup>−2</sup>.</p>';
-  const diagL = (v, I) => (Math.abs(v - 10 * Math.log10(I)) < .6 ? 'Tu as oublié I<sub>0</sub> : L = 10 log(I / I<sub>0</sub>).'
-    : Math.abs(v - 10 * Math.log(I / 1e-12)) < .6 ? 'Touche <b>log</b>, pas ln.' : Math.abs(v - niveau(I) / 10) < .1 ? 'Il manque le facteur 10.' : 'L = 10 log(I / I<sub>0</sub>).');
-  const diagI = (v, L) => (proche(v, Math.pow(10, L / 10), .03) ? 'Il manque I<sub>0</sub> : I = I<sub>0</sub> × 10<sup>L/10</sup>.' : proche(v, 1e-12 * Math.pow(10, L), .03) ? 'L\'exposant est <b>L / 10</b>.' : 'I = I<sub>0</sub> × 10<sup>L/10</sup>.');
+  const donnees = '<p class="ph-donnees">Données : L = 10 log(I / I<sub>0</sub>) ; I = I<sub>0</sub> × 10<sup>L/10</sup> ; I<sub>0</sub> = 10<sup>−12</sup> W·m<sup>−2</sup>.</p>';
+  const diagL = (v, I) => (Math.abs(v - 10 * Math.log10(I)) < .6 ? 'Tu as oublié I<sub>0</sub> : L = 10 log(I / I<sub>0</sub>).'
+    : Math.abs(v - 10 * Math.log(I / 1e-12)) < .6 ? 'Touche <b>log</b>, pas ln.' : Math.abs(v - niveau(I) / 10) < .1 ? 'Il manque le facteur 10.' : 'L = 10 log(I / I<sub>0</sub>).');
+  const diagI = (v, L) => (proche(v, Math.pow(10, L / 10), .03) ? 'Il manque I<sub>0</sub> : I = I<sub>0</sub> × 10<sup>L/10</sup>.' : proche(v, 1e-12 * Math.pow(10, L), .03) ? 'L\'exposant est <b>L / 10</b>.' : 'I = I<sub>0</sub> × 10<sup>L/10</sup>.');
   const raiesDe = l => l.map(([f, a, nom]) => ({ f, a, nom }));
   // raies f1, 2 f1, 3 f1… d'amplitudes a (les amplitudes nulles sont omises)
   const raiesRang = (f1, a) => a.map((x, i) => ({ f: (i + 1) * f1, a: x, n: i + 1 })).filter(r => r.a);
@@ -170,25 +170,25 @@
       choix('1. Le son émis par la Lexus est-il pur ? Justifie.', [o('ok', 'Non : le spectre a trois raies, c\'est un son complexe'), o('pur', 'Oui : le signal est périodique')], 'ok',
         '<p>Le spectre a <b>trois raies</b> (le signal n\'est pas sinusoïdal) : ce n\'est pas un son pur, c\'est un ' + c('son complexe') + '.</p>',
         { indices: { pur: 'Un son pur a un signal <b>sinusoïdal</b> et une seule raie. Être périodique ne suffit pas.' } }),
-      nombre('2. Détermine la fréquence du fondamental.', 'f<sub>1</sub> =', 1000, 'Hz', `<p>Le fondamental est la raie ① (la plus petite fréquence) : f<sub>1</sub> = ${c('1 kHz = 1 000 Hz')}.</p>`,
-        { tol: 40, diag: v => (proche(v, 1) ? 'L\'axe est en kHz : 1 kHz = 1 000 Hz.' : proche(v, 2000, .05) || proche(v, 4000, .05) ? 'Le fondamental est la raie de <b>plus petite</b> fréquence.' : 'Lis la fréquence de la raie ① (1 graduation écrite = 1 kHz).') }),
-      nombre('2 bis. Vérifie que cette fréquence est bien la même que celle que l\'on obtient à partir du signal. Mesure d\'abord la période T.', 'T =', 1, 'ms',
-        `<p>Les deux sommets les plus hauts sont à 0,1 ms et 1,1 ms : T = ${c('1,0 ms')} (le motif se répète 2 fois en 2,0 ms).</p>`,
+      nombre('2. Détermine la fréquence du fondamental.', 'f<sub>1</sub> =', 1000, 'Hz', `<p>Le fondamental est la raie ① (la plus petite fréquence) : f<sub>1</sub> = ${c('1 kHz = 1 000 Hz')}.</p>`,
+        { tol: 40, diag: v => (proche(v, 1) ? 'L\'axe est en kHz : 1 kHz = 1 000 Hz.' : proche(v, 2000, .05) || proche(v, 4000, .05) ? 'Le fondamental est la raie de <b>plus petite</b> fréquence.' : 'Lis la fréquence de la raie ① (1 graduation écrite = 1 kHz).') }),
+      nombre('2 bis. Vérifie que cette fréquence est bien la même que celle que l\'on obtient à partir du signal. Mesure d\'abord la période T.', 'T =', 1, 'ms',
+        `<p>Les deux sommets les plus hauts sont à 0,1 ms et 1,1 ms : T = ${c('1,0 ms')} (le motif se répète 2 fois en 2,0 ms).</p>`,
         { tol: .05, affiche: '1,0', diag: v => (proche(v, .5, .05) ? 'Une période est la durée d\'un motif <b>complet</b> : entre deux sommets les plus hauts voisins.' : proche(v, 2, .05) ? 'C\'est la durée de 2 périodes.' : 'Repère deux sommets les plus hauts voisins (1 ligne verticale tous les 0,1 ms).') }),
-      nombre('En déduire la fréquence du signal.', 'f =', 1000, 'Hz', calc(`f = ${fr('1', 'T')} = ${fr('1', '1,0 × 10<sup>−3</sup> s')} = ${c('1 000 Hz')}`) + '<p>C\'est bien la fréquence du fondamental.</p>',
-        { rel: .02, diag: v => (proche(v, 1, .02) ? 'T doit être en secondes : 1,0 ms = 1,0 × 10<sup>−3</sup> s.' : 'f = 1 / T, avec T en s.') }),
-      gabarit('3. Les fréquences des harmoniques sont-elles compatibles avec celle du fondamental ? Lis d\'abord les fréquences des raies ② et ③.', ['f<sub>②</sub> =', { v: 2000, tol: 60 }, 'Hz et f<sub>③</sub> =', { v: 4000, tol: 60 }, 'Hz'],
-        `<p>Les raies ② et ③ sont à ${c('2 kHz = 2 000 Hz')} et ${c('4 kHz = 4 000 Hz')}.</p>`,
-        { diag: v => (v.some(x => x < 10) ? 'Écris les fréquences en Hz : 1 kHz = 1 000 Hz.' : 'Lis les fréquences des raies ② et ③.') }),
-      choix('Ces harmoniques sont-ils compatibles avec le fondamental ?', [o('ok', 'Oui : 2 000 = 2 × 1 000 (rang 2) et 4 000 = 4 × 1 000 (rang 4)'), o('non', 'Non : il manque l\'harmonique de rang 3'), o('non2', 'Non : les raies devraient être régulièrement espacées')], 'ok',
-        calc(`f<sub>n</sub> = n × f<sub>1</sub> : ${fr('2 000', '1 000')} = 2 et ${fr('4 000', '1 000')} = 4`) + '<p>Ce sont des multiples de f<sub>1</sub> : harmoniques de rangs 2 et 4. Un harmonique peut manquer (ici le rang 3).</p>',
+      nombre('En déduire la fréquence du signal.', 'f =', 1000, 'Hz', calc(`f = ${fr('1', 'T')} = ${fr('1', '1,0 × 10<sup>−3</sup> s')} = ${c('1 000 Hz')}`) + '<p>C\'est bien la fréquence du fondamental.</p>',
+        { rel: .02, diag: v => (proche(v, 1, .02) ? 'T doit être en secondes : 1,0 ms = 1,0 × 10<sup>−3</sup> s.' : 'f = 1 / T, avec T en s.') }),
+      gabarit('3. Les fréquences des harmoniques sont-elles compatibles avec celle du fondamental ? Lis d\'abord les fréquences des raies ② et ③.', ['f<sub>②</sub> =', { v: 2000, tol: 60 }, 'Hz et f<sub>③</sub> =', { v: 4000, tol: 60 }, 'Hz'],
+        `<p>Les raies ② et ③ sont à ${c('2 kHz = 2 000 Hz')} et ${c('4 kHz = 4 000 Hz')}.</p>`,
+        { diag: v => (v.some(x => x < 10) ? 'Écris les fréquences en Hz : 1 kHz = 1 000 Hz.' : 'Lis les fréquences des raies ② et ③.') }),
+      choix('Ces harmoniques sont-ils compatibles avec le fondamental ?', [o('ok', 'Oui : 2 000 = 2 × 1 000 (rang 2) et 4 000 = 4 × 1 000 (rang 4)'), o('non', 'Non : il manque l\'harmonique de rang 3'), o('non2', 'Non : les raies devraient être régulièrement espacées')], 'ok',
+        calc(`f<sub>n</sub> = n × f<sub>1</sub> : ${fr('2 000', '1 000')} = 2 et ${fr('4 000', '1 000')} = 4`) + '<p>Ce sont des multiples de f<sub>1</sub> : harmoniques de rangs 2 et 4. Un harmonique peut manquer (ici le rang 3).</p>',
         { indices: { non: 'Un harmonique peut avoir une amplitude nulle : il manque dans le spectre, ce n\'est pas une erreur.', non2: 'Il suffit que chaque fréquence soit un multiple de f<sub>1</sub>.' } }),
-      sciP('4. Calcule l\'intensité acoustique du son émis par la voiture.', 'I =', I6, 'W·m<sup>−2</sup>', calc(`I = I<sub>0</sub> × 10<sup>L/10</sup> = ${I0f} × 10<sup>100/10</sup> = 10<sup>−12</sup> × 10<sup>10</sup> = ${c('1,0 × 10<sup>−2</sup> W·m<sup>−2</sup>')}`),
+      sciP('4. Calcule l\'intensité acoustique du son émis par la voiture.', 'I =', I6, 'W·m<sup>−2</sup>', calc(`I = I<sub>0</sub> × 10<sup>L/10</sup> = ${I0f} × 10<sup>100/10</sup> = 10<sup>−12</sup> × 10<sup>10</sup> = ${c('1,0 × 10<sup>−2</sup> W·m<sup>−2</sup>')}`),
         { diag: v => diagI(v, 100) }),
-      sciP('5. Une deuxième voiture se gare à côté de la première en émettant le même son avec la même intensité acoustique. Quelle est l\'intensité acoustique totale ?', 'I =', 2 * I6, 'W·m<sup>−2</sup>', calc(`I = I<sub>1</sub> + I<sub>2</sub> = 2 × 1,0 × 10<sup>−2</sup> = ${c('2,0 × 10<sup>−2</sup> W·m<sup>−2</sup>')}`),
-        { diag: v => (proche(v, intensite(200), .05) ? 'Ce sont les intensités qui s\'additionnent, pas les niveaux.' : 'Les intensités s\'additionnent : I = I<sub>1</sub> + I<sub>2</sub> = 2 × I<sub>1</sub>.') }),
-      nombre('Quel est le niveau sonore auquel un amateur de mécanique est soumis ?', 'L =', niveau(2 * I6), 'dB', calc(`L = 10 log${fr('I', 'I<sub>0</sub>')} = 10 log${fr('2,0 × 10<sup>−2</sup>', '10<sup>−12</sup>')} = 10 log(2,0 × 10<sup>10</sup>) ≈ ${c('103 dB')}`) + '<p>Deux sources identiques : + 3 dB (et non 200 dB).</p>',
-        { tol: .3, affiche: '103', diag: v => (Math.abs(v - 200) < 1 ? '<b>Les niveaux ne s\'additionnent pas</b>.' : diagL(v, 2 * I6)) }),
+      sciP('5. Une deuxième voiture se gare à côté de la première en émettant le même son avec la même intensité acoustique. Quelle est l\'intensité acoustique totale ?', 'I =', 2 * I6, 'W·m<sup>−2</sup>', calc(`I = I<sub>1</sub> + I<sub>2</sub> = 2 × 1,0 × 10<sup>−2</sup> = ${c('2,0 × 10<sup>−2</sup> W·m<sup>−2</sup>')}`),
+        { diag: v => (proche(v, intensite(200), .05) ? 'Ce sont les intensités qui s\'additionnent, pas les niveaux.' : 'Les intensités s\'additionnent : I = I<sub>1</sub> + I<sub>2</sub> = 2 × I<sub>1</sub>.') }),
+      nombre('Quel est le niveau sonore auquel un amateur de mécanique est soumis ?', 'L =', niveau(2 * I6), 'dB', calc(`L = 10 log${fr('I', 'I<sub>0</sub>')} = 10 log${fr('2,0 × 10<sup>−2</sup>', '10<sup>−12</sup>')} = 10 log(2,0 × 10<sup>10</sup>) ≈ ${c('103 dB')}`) + '<p>Deux sources identiques : + 3 dB (et non 200 dB).</p>',
+        { calc: true, tol: .3, affiche: '103', diag: v => (Math.abs(v - 200) < 1 ? '<b>Les niveaux ne s\'additionnent pas</b>.' : diagL(v, 2 * I6)) }),
     ],
   };
 
@@ -203,47 +203,47 @@
     parties: [
       choix('a) Le son émis est-il un son pur ?', [o('ok', 'Non : on distingue le fondamental et deux harmoniques'), o('pur', 'Oui')], 'ok',
         '<p>Le spectre a trois raies : le fondamental et deux harmoniques. Ce n\'est pas un son pur, c\'est un ' + c('son complexe') + '.</p>', { indices: { pur: 'Un son pur n\'a qu\'une raie.' } }),
-      nombre('b) Détermine la fréquence du fondamental.', 'f<sub>1</sub> ≈', 1000, 'Hz', `<p>Le fondamental est la raie de plus petite fréquence : f<sub>1</sub> ≈ ${c('1 kHz = 1 000 Hz')}.</p>`,
-        { tol: 60, diag: v => (proche(v, 1, .06) ? 'Écris la fréquence en Hz : 1 kHz = 1 000 Hz.' : proche(v, 5000, .05) ? 'Le fondamental est la raie de <b>plus petite fréquence</b>, même si ce n\'est pas la plus haute.' : proche(v, 2000, .05) ? 'Le fondamental est la <b>première</b> raie.' : 'Lis la fréquence de la première raie (1 graduation écrite = 1 kHz).') }),
+      nombre('b) Détermine la fréquence du fondamental.', 'f<sub>1</sub> ≈', 1000, 'Hz', `<p>Le fondamental est la raie de plus petite fréquence : f<sub>1</sub> ≈ ${c('1 kHz = 1 000 Hz')}.</p>`,
+        { tol: 60, diag: v => (proche(v, 1, .06) ? 'Écris la fréquence en Hz : 1 kHz = 1 000 Hz.' : proche(v, 5000, .05) ? 'Le fondamental est la raie de <b>plus petite fréquence</b>, même si ce n\'est pas la plus haute.' : proche(v, 2000, .05) ? 'Le fondamental est la <b>première</b> raie.' : 'Lis la fréquence de la première raie (1 graduation écrite = 1 kHz).') }),
       choix('c) Le son joué a la fréquence du fondamental. Quelle est la note jouée ?', NOTES8.map(n => o(String(n[1]), n[0])), '988',
         '<p>Le son joué a une fréquence d\'environ 1 kHz : la note la plus proche du tableau est ' + c('Si<sub>4</sub> (988 Hz)') + '.</p>',
         { indices: { 880: '880 Hz est trop loin de 1 000 Hz.', 1046: '1 046 Hz est plus loin de 1 000 Hz que 988 Hz.', 1174: '1 174 Hz est trop loin de 1 000 Hz.' } }),
-      gabarit('d) Détermine la fréquence des harmoniques.', ['f =', { v: 2000, tol: 120 }, 'Hz et f =', { v: 5000, tol: 120 }, 'Hz'],
+      gabarit('d) Détermine la fréquence des harmoniques.', ['f =', { v: 2000, tol: 120 }, 'Hz et f =', { v: 5000, tol: 120 }, 'Hz'],
         `<p>Les deux harmoniques sont à ${c('2 kHz')} et ${c('5 kHz')} environ (2 000 Hz et 5 000 Hz).</p>`,
-        { diag: v => (v.some(x => x < 10) ? 'Écris les fréquences en Hz : 1 kHz = 1 000 Hz.' : 'Lis les fréquences des deuxième et troisième raies.') }),
-      choix('Quelle relation existe entre les fréquences du fondamental et des harmoniques ?', [o('ok', 'f<sub>n</sub> = n × f<sub>1</sub>'), o('plus', 'f<sub>n</sub> = f<sub>1</sub> + n'), o('div', 'f<sub>n</sub> = f<sub>1</sub> / n')], 'ok',
-        '<p>La fréquence de l\'harmonique de rang n est un multiple de celle du fondamental : ' + c('f<sub>n</sub> = n × f<sub>1</sub>') + '.</p>',
+        { diag: v => (v.some(x => x < 10) ? 'Écris les fréquences en Hz : 1 kHz = 1 000 Hz.' : 'Lis les fréquences des deuxième et troisième raies.') }),
+      choix('Quelle relation existe entre les fréquences du fondamental et des harmoniques ?', [o('ok', 'f<sub>n</sub> = n × f<sub>1</sub>'), o('plus', 'f<sub>n</sub> = f<sub>1</sub> + n'), o('div', 'f<sub>n</sub> = f<sub>1</sub> / n')], 'ok',
+        '<p>La fréquence de l\'harmonique de rang n est un multiple de celle du fondamental : ' + c('f<sub>n</sub> = n × f<sub>1</sub>') + '.</p>',
         { indices: { plus: 'Les fréquences des harmoniques sont des <b>multiples</b> de f<sub>1</sub>.', div: 'Les harmoniques ont des fréquences <b>plus grandes</b> que le fondamental.' } }),
-      gabarit('e) Cette relation est-elle vérifiée ? Donne les rangs des deux harmoniques.', ['n =', { v: 2 }, 'et n =', { v: 5 }],
-        calc(`${fr('2 kHz', '1 kHz')} = 2 et ${fr('5 kHz', '1 kHz')} = 5 : la relation est vérifiée pour les harmoniques de rangs ${c('2 et 5')}.`),
-        { diag: v => (v[0] === 2 && v[1] === 3 ? 'Le rang n\'est pas la position de la raie : n = f<sub>n</sub> / f<sub>1</sub>.' : 'n = f<sub>n</sub> / f<sub>1</sub>.') }),
+      gabarit('e) Cette relation est-elle vérifiée ? Donne les rangs des deux harmoniques.', ['n =', { v: 2 }, 'et n =', { v: 5 }],
+        calc(`${fr('2 kHz', '1 kHz')} = 2 et ${fr('5 kHz', '1 kHz')} = 5 : la relation est vérifiée pour les harmoniques de rangs ${c('2 et 5')}.`),
+        { diag: v => (v[0] === 2 && v[1] === 3 ? 'Le rang n\'est pas la position de la raie : n = f<sub>n</sub> / f<sub>1</sub>.' : 'n = f<sub>n</sub> / f<sub>1</sub>.') }),
     ],
   };
 
   /* ---------- Exercice 10 p. 232 : calculer un niveau sonore ---------- */
   const I10 = [1e-5, 4.3e-7, 5e-8];
   const ex10 = {
-    id: '10', groupe: 'feuille', titre: 'Exercice 10 p. 232 : calculer un niveau sonore', desc: 'L = 10 log(I / I₀)',
+    id: '10', groupe: 'feuille', titre: 'Exercice 10 p. 232 : calculer un niveau sonore', desc: 'L = 10 log(I / I₀)',
     contexte: `<p class="er-contexte">Calcule le niveau sonore d'une source sonore si I est égal à (arrondi à l'unité) :</p>
       <ul class="er-liste"><li>a) 1,0 × 10<sup>−5</sup> W·m<sup>−2</sup> ;</li><li>b) 4,3 × 10<sup>−7</sup> W·m<sup>−2</sup> ;</li><li>c) 5,0 × 10<sup>−8</sup> W·m<sup>−2</sup>.</li></ul>${donnees}`,
-    parties: I10.map((I, k) => nombre(`${'abc'[k]}) I = ${sci(I, 2)} W·m<sup>−2</sup> :`, 'L =', niveau(I), 'dB',
-      calc(`L = 10 log${fr('I', 'I<sub>0</sub>')} = 10 log${fr(sci(I, 2), I0f)} = 10 log(${sci(I / 1e-12, 2)}) ≈ ${c(Math.round(niveau(I)) + ' dB')}`),
-      { tol: .6, affiche: String(Math.round(niveau(I))), diag: v => diagL(v, I) })),
+    parties: I10.map((I, k) => nombre(`${'abc'[k]}) I = ${sci(I, 2)} W·m<sup>−2</sup> :`, 'L =', niveau(I), 'dB',
+      calc(`L = 10 log${fr('I', 'I<sub>0</sub>')} = 10 log${fr(sci(I, 2), I0f)} = 10 log(${sci(I / 1e-12, 2)}) ≈ ${c(Math.round(niveau(I)) + ' dB')}`),
+      { calc: true, tol: .6, affiche: String(Math.round(niveau(I))), diag: v => diagL(v, I) })),
   };
 
   /* ---------- Exercice 11 p. 232 : calculer une intensité sonore ---------- */
   const L11 = [45, 130, 90];
   const ex11 = {
-    id: '11', groupe: 'feuille', titre: 'Exercice 11 p. 232 : calculer une intensité acoustique', desc: 'I = I₀ × 10^(L/10)',
+    id: '11', groupe: 'feuille', titre: 'Exercice 11 p. 232 : calculer une intensité acoustique', desc: 'I = I₀ × 10^(L/10)',
     contexte: `<p class="er-contexte">Détermine l'intensité acoustique correspondant à un niveau sonore de :</p>
       <ul class="er-liste"><li>a) 45 dB ;</li><li>b) 130 dB ;</li><li>c) 90 dB.</li></ul>${donnees}`,
-    parties: L11.map((L, k) => sciP(`${'abc'[k]}) L = ${L} dB :`, 'I =', intensite(L), 'W·m<sup>−2</sup>',
-      calc(`I = I<sub>0</sub> × 10<sup>L/10</sup> = ${I0f} × 10<sup>${L}/10</sup> = 10<sup>−12</sup> × 10<sup>${fmt(L / 10)}</sup> ≈ ${c(sci(intensite(L), 2) + ' W·m<sup>−2</sup>')}`),
-      { diag: v => diagI(v, L) })),
+    parties: L11.map((L, k) => sciP(`${'abc'[k]}) L = ${L} dB :`, 'I =', intensite(L), 'W·m<sup>−2</sup>',
+      calc(`I = I<sub>0</sub> × 10<sup>L/10</sup> = ${I0f} × 10<sup>${L}/10</sup> = 10<sup>−12</sup> × 10<sup>${fmt(L / 10)}</sup> ≈ ${c(sci(intensite(L), 2) + ' W·m<sup>−2</sup>')}`),
+      { calc: true, diag: v => diagI(v, L) })),
   };
 
   /* ---------- Exercice 17 p. 233 : béton ou plâtre ---------- */
-  const r17 = f => `béton ≈ ${fmt(palier(BETON, f))} dB, plâtre ≈ ${fmt(palier(PLATRE, f))} dB`;
+  const r17 = f => `béton ≈ ${fmt(palier(BETON, f))} dB, plâtre ≈ ${fmt(palier(PLATRE, f))} dB`;
   const ex17 = {
     id: '17', groupe: 'feuille', titre: 'Exercice 17 p. 233 : béton ou plâtre ?', desc: 'Atténuation selon la fréquence, épaisseur de la paroi, choix d\'un matériau',
     contexte: `<p class="er-contexte">Les mesures d'atténuation acoustique d'un mur de béton de 14 cm d'épaisseur (trait plein) et de carreaux de plâtre de 7 cm d'épaisseur (tirets) sont résumées dans le graphe ci-dessous. Toutes les bandes de fréquences ont la même largeur : l'axe des fréquences est en échelle logarithmique.</p>${figMurs()}`,
@@ -286,7 +286,7 @@
       <div class="os-figs deux"><div>${figFlute(ONDE.mousse, 'Spectre du la4 restitué après passage par un bouchon en mousse')}<p class="os-fig-leg">Après passage par un bouchon en mousse</p></div>
         <div>${figFlute(ONDE.moule, 'Spectre du la4 restitué après passage par un bouchon moulé en silicone')}<p class="os-fig-leg">Après passage par un bouchon moulé en silicone</p></div></div>`,
     parties: [
-      nombre('1. Quelle est sa perte, en dB, pour 4 000 Hz (doc. 1) ?', 'perte =', 35, 'dB', `<p>Sur le doc. 1, à 4 000 Hz, la perte d'auditivité est de ${c('35 dB')}.</p>`,
+      nombre('1. Quelle est sa perte, en dB, pour 4 000 Hz (doc. 1) ?', 'perte =', 35, 'dB', `<p>Sur le doc. 1, à 4 000 Hz, la perte d'auditivité est de ${c('35 dB')}.</p>`,
         { tol: 2.5, diag: v => (proche(v, 50, .06) ? 'C\'est la perte à 8 000 Hz : repère le trait de 4 000 Hz.' : proche(v, 25, .08) ? 'C\'est la perte à 2 000 Hz : repère le trait de 4 000 Hz.' : 'L\'axe vertical est orienté vers le bas (0 dB en haut, un trait tous les 10 dB).') }),
       choix('2. L\'étudiante a-t-elle un problème d\'audition (doc. 2) ? Justifie.', [o('ok', 'Oui : à 4 000 Hz, une perte de 35 dB correspond à une personne de 40 à 60 ans'), o('jeune', 'Non : sa perte est celle d\'une personne de 20 ans'), o('vieux', 'Non : sa perte est plus petite que celle d\'une personne de 90 ans')], 'ok',
         '<p>À 4 000 Hz, une perte de 35 dB se situe entre les courbes ' + c('40 ans et 60 ans') + ' (25 dB et 58 dB). À moins que cette étudiante soit particulièrement âgée, elle a un ' + c('problème d\'audition') + '.</p>',
@@ -314,18 +314,18 @@
       choix('a) Le signal est-il sinusoïdal ? Est-il périodique ? Justifie.', [o('ok', 'Périodique mais pas sinusoïdal'), o('sin', 'Périodique et sinusoïdal'), o('np', 'Non périodique')], 'ok',
         '<p>Le même motif se répète : le signal est ' + c('périodique') + '. Ce motif n\'est pas celui d\'une sinusoïde : il est ' + c('non sinusoïdal') + '.</p>',
         { indices: { sin: 'Une sinusoïde n\'a qu\'une bosse par période ; ici, il y en a plusieurs de hauteurs différentes.', np: 'Le même motif se répète toutes les 8 ms.' } }),
-      nombre('b) Détermine la période T du signal, en secondes.', 'T =', .008, 's', '<p>Deux sommets les plus hauts voisins : t = 8 ms et t = 16 ms. T = 8 ms = ' + c('0,008 s') + '.</p>',
-        { rel: .02, affiche: '0,008', diag: v => (proche(v, 8, .02) ? 'En <b>secondes</b> : 8 ms = 0,008 s.' : proche(v, .004, .03) ? 'Une période va d\'un sommet le plus haut au suivant.' : proche(v, .024, .02) ? 'C\'est la durée de 3 périodes.' : 'Repère la durée d\'un motif complet (1 ligne verticale par ms).') }),
-      nombre('Détermine la fréquence de ce signal.', 'f =', 125, 'Hz', calc(`f = ${fr('1', 'T')} = ${fr('1', '0,008 s')} = ${c('125 Hz')}`),
-        { rel: .02, diag: v => (proche(v, .125, .02) ? 'T doit être en secondes.' : 'f = 1 / T.') }),
+      nombre('b) Détermine la période T du signal, en secondes.', 'T =', .008, 's', '<p>Deux sommets les plus hauts voisins : t = 8 ms et t = 16 ms. T = 8 ms = ' + c('0,008 s') + '.</p>',
+        { rel: .02, affiche: '0,008', diag: v => (proche(v, 8, .02) ? 'En <b>secondes</b> : 8 ms = 0,008 s.' : proche(v, .004, .03) ? 'Une période va d\'un sommet le plus haut au suivant.' : proche(v, .024, .02) ? 'C\'est la durée de 3 périodes.' : 'Repère la durée d\'un motif complet (1 ligne verticale par ms).') }),
+      nombre('Détermine la fréquence de ce signal.', 'f =', 125, 'Hz', calc(`f = ${fr('1', 'T')} = ${fr('1', '0,008 s')} = ${c('125 Hz')}`),
+        { calc: true, rel: .02, diag: v => (proche(v, .125, .02) ? 'T doit être en secondes.' : 'f = 1 / T.') }),
       choix('c) Que représentent les fréquences qui apparaissent sur le spectre 1 ?', [o('ok', 'Les fréquences du fondamental et des harmoniques'), o('notes', 'Quatre notes jouées en même temps')], 'ok',
         '<p>Ce sont les fréquences du ' + c('fondamental') + ' (la première raie) et des ' + c('harmoniques') + ' (fréquences multiples).</p>',
         { indices: { notes: 'Les fréquences des raies sont des multiples de la première : c\'est un seul son, avec ses harmoniques.' } }),
-      gabarit('d) Détermine la fréquence du fondamental et des harmoniques (spectre 1).', ['f<sub>1</sub> =', { v: 125, tol: 10 }, '; f<sub>2</sub> =', { v: 250, tol: 10 }, '; f<sub>3</sub> =', { v: 375, tol: 10 }, '; f<sub>4</sub> =', { v: 500, tol: 10 }, 'Hz'],
-        calc(`f<sub>1</sub> = ${c('125 Hz')} ; f<sub>2</sub> = 2 × 125 = ${c('250 Hz')} ; f<sub>3</sub> = 3 × 125 = ${c('375 Hz')} ; f<sub>4</sub> = 4 × 125 = ${c('500 Hz')}`) + '<p>La relation f<sub>n</sub> = n × f<sub>1</sub> est bien vérifiée.</p>',
-        { diag: () => 'Lis chaque raie (une ligne verticale tous les 50 Hz) ; vérifie avec f<sub>n</sub> = n × f<sub>1</sub>.' }),
+      gabarit('d) Détermine la fréquence du fondamental et des harmoniques (spectre 1).', ['f<sub>1</sub> =', { v: 125, tol: 10 }, '; f<sub>2</sub> =', { v: 250, tol: 10 }, '; f<sub>3</sub> =', { v: 375, tol: 10 }, '; f<sub>4</sub> =', { v: 500, tol: 10 }, 'Hz'],
+        calc(`f<sub>1</sub> = ${c('125 Hz')} ; f<sub>2</sub> = 2 × 125 = ${c('250 Hz')} ; f<sub>3</sub> = 3 × 125 = ${c('375 Hz')} ; f<sub>4</sub> = 4 × 125 = ${c('500 Hz')}`) + '<p>La relation f<sub>n</sub> = n × f<sub>1</sub> est bien vérifiée.</p>',
+        { diag: () => 'Lis chaque raie (une ligne verticale tous les 50 Hz) ; vérifie avec f<sub>n</sub> = n × f<sub>1</sub>.' }),
       gabarit('e) Détermine la fréquence du fondamental et celle des harmoniques (spectre 2), dans l\'ordre.', [{ v: 125, tol: 10 }, ';', { v: 250, tol: 10 }, ';', { v: 375, tol: 10 }, ';', { v: 500, tol: 10 }, ';', { v: 750, tol: 10 }, ';', { v: 875, tol: 10 }, 'Hz'],
-        `<p>f<sub>1</sub> = 125 Hz ; harmoniques : ${c('250, 375, 500, 750 et 875 Hz')} (rangs 2, 3, 4, 6 et 7 : pas de raie de rang 5, à 625 Hz).</p>`,
+        `<p>f<sub>1</sub> = 125 Hz ; harmoniques : ${c('250, 375, 500, 750 et 875 Hz')} (rangs 2, 3, 4, 6 et 7 : pas de raie de rang 5, à 625 Hz).</p>`,
         { diag: v => (v.some(x => Math.abs(x - 625) < 10) ? 'Il n\'y a pas de raie à 625 Hz (rang 5).' : 'Lis chaque raie : une ligne verticale tous les 50 Hz.') }),
       choix('f) Ces deux instruments ont-ils la même hauteur ?', [o('ok', 'Oui : même fondamental, 125 Hz'), o('non', 'Non : le deuxième a des raies plus aiguës')], 'ok',
         '<p>La hauteur est donnée par la fréquence du fondamental : 125 Hz dans les deux cas, ' + c('même hauteur') + '.</p>', { indices: { non: 'La hauteur ne dépend que de la fréquence du fondamental.' } }),
@@ -346,26 +346,26 @@
       <p class="er-contexte">Pour générer un son complexe, l'élève utilise un microcontrôleur. Le son est enregistré et analysé de la même manière que pour le violon. Le spectre d'amplitude du son émis par le haut-parleur est donné ci-dessous.</p>
       <p class="os-fig-leg"><b>Document 3 : spectre d'amplitude du son produit par le microcontrôleur</b></p>${figSpectre(BAC.micro, BAC.optsMicro, 620)}`,
     parties: [
-      nombre('1. Détermine le plus précisément possible la période T du son émis par le violon à l\'aide du chronogramme : mesure d\'abord la durée de 7 motifs.', '7T =', 18.25, 'ms', '<p>Les sommets les plus hauts sont à 1,2 ms et 19,4 ms environ : 7 motifs durent ' + c('18,25 ms') + ' (environ 18,2 à 18,4 ms).</p>',
+      nombre('1. Détermine le plus précisément possible la période T du son émis par le violon à l\'aide du chronogramme : mesure d\'abord la durée de 7 motifs.', '7T =', 18.25, 'ms', '<p>Les sommets les plus hauts sont à 1,2 ms et 19,4 ms environ : 7 motifs durent ' + c('18,25 ms') + ' (environ 18,2 à 18,4 ms).</p>',
         { tol: .3, affiche: '18,25', diag: v => (proche(v, 18.25 / 7, .05) ? 'C\'est la durée d\'un seul motif : lis celle de 7 motifs.' : 'Prends le premier et le dernier des sommets les plus hauts du document : ils sont séparés de 7 motifs.') }),
-      nombre('En déduire la période T.', 'T =', 18.25 / 7, 'ms', calc(`T = ${fr('18,25 ms', '7')} ≈ ${c('2,6 ms')}`),
-        { tol: .05, affiche: '2,6', diag: v => (proche(v, 18.25 * 7, .02) ? 'On <b>divise</b> par 7.' : 'T = durée de 7 motifs / 7.') }),
-      nombre('2. Vérifie que la fréquence du son émis par le violon est voisine de 390 Hz : calcule f.', 'f =', fBac, 'Hz', calc(`f = ${fr('1', 'T')} = ${fr('1', '2,6 × 10<sup>−3</sup> s')} ≈ ${c('384 Hz')}`) + '<p>La fréquence trouvée avoisine bien les 390 Hz, aux incertitudes de mesure près.</p>',
-        { rel: .03, affiche: '384', diag: v => (proche(v, fBac / 1000, .04) ? 'T doit être en secondes : 2,6 ms = 2,6 × 10<sup>−3</sup> s.' : 'f = 1 / T avec T en s.') }),
-      choix('3. Justifie que le pic A correspond au fondamental du signal enregistré.', [o('ok', 'C\'est le pic de plus petite fréquence, à la fréquence du signal (≈ 390 Hz)'), o('haut', 'C\'est le pic le plus haut'), o('prem', 'C\'est le premier pic nommé sur le graphique')], 'ok',
+      nombre('En déduire la période T.', 'T =', 18.25 / 7, 'ms', calc(`T = ${fr('18,25 ms', '7')} ≈ ${c('2,6 ms')}`),
+        { calc: true, tol: .05, affiche: '2,6', diag: v => (proche(v, 18.25 * 7, .02) ? 'On <b>divise</b> par 7.' : 'T = durée de 7 motifs / 7.') }),
+      nombre('2. Vérifie que la fréquence du son émis par le violon est voisine de 390 Hz : calcule f.', 'f =', 1 / 2.6e-3, 'Hz', calc(`f = ${fr('1', 'T')} = ${fr('1', '2,6 × 10<sup>−3</sup> s')} ≈ ${c('385 Hz')}`) + '<p>La fréquence trouvée avoisine bien les 390 Hz, aux incertitudes de mesure près.</p>',
+        { calc: true, rel: .03, affiche: '385', diag: v => (proche(v, 1 / 2.6, .04) ? 'T doit être en secondes : 2,6 ms = 2,6 × 10<sup>−3</sup> s.' : 'f = 1 / T avec T en s.') }),
+      choix('3. Justifie que le pic A correspond au fondamental du signal enregistré.', [o('ok', 'C\'est le pic de plus petite fréquence, à la fréquence du signal (≈ 390 Hz)'), o('haut', 'C\'est le pic le plus haut'), o('prem', 'C\'est le premier pic nommé sur le graphique')], 'ok',
         '<p>Le pic A est le ' + c('plus petit pic en fréquence') + '. Il est situé autour de 390 Hz, qui est bien la fréquence émise par le violon : c\'est le ' + c('fondamental') + '.</p>',
         { indices: { haut: 'Le plus haut est le pic B. Le fondamental n\'est pas forcément le plus grand.', prem: 'Ce qui compte, c\'est sa fréquence : la plus petite, égale à celle du signal.' } }),
-      gabarit('4. Les pics B et C sont associés aux harmoniques du signal enregistré. Donne leurs fréquences.', ['f<sub>B</sub> =', { v: 770, tol: 20 }, 'Hz ; f<sub>C</sub> =', { v: 1160, tol: 20 }, 'Hz'],
-        `<p>Graphiquement, on lit f<sub>B</sub> ≈ ${c('770 Hz')} et f<sub>C</sub> ≈ ${c('1 160 Hz')}.</p>`,
+      gabarit('4. Les pics B et C sont associés aux harmoniques du signal enregistré. Donne leurs fréquences.', ['f<sub>B</sub> =', { v: 770, tol: 20 }, 'Hz ; f<sub>C</sub> =', { v: 1160, tol: 20 }, 'Hz'],
+        `<p>Graphiquement, on lit f<sub>B</sub> ≈ ${c('770 Hz')} et f<sub>C</sub> ≈ ${c('1 160 Hz')}.</p>`,
         { diag: () => 'Une graduation tous les 50 Hz ; nombres écrits tous les 250 Hz.' }),
-      gabarit('5. Vérifie la relation f<sub>n</sub> = n × f<sub>1</sub> : calcule les rapports f<sub>B</sub> / f<sub>1</sub> et f<sub>C</sub> / f<sub>1</sub> (au centième), avec f<sub>1</sub> = 390 Hz.', [`${fr('f<sub>B</sub>', 'f<sub>1</sub>')} =`, { v: 770 / 390, tol: .04 }, `; ${fr('f<sub>C</sub>', 'f<sub>1</sub>')} =`, { v: 1160 / 390, tol: .04 }],
-        calc(`${fr('f<sub>B</sub>', 'f<sub>1</sub>')} = ${fr('770', '390')} ≈ ${c('1,97')} ≈ 2 ; ${fr('f<sub>C</sub>', 'f<sub>1</sub>')} = ${fr('1 160', '390')} ≈ ${c('2,97')} ≈ 3`) +
-          '<p>On ne trouve pas exactement des entiers, à cause des incertitudes de lecture : la relation f<sub>n</sub> = n × f<sub>1</sub> est bien vérifiée.</p><p class="er-petit">Attention : la correction écrit « f<sub>C</sub> / f<sub>1</sub> = 770 / 390 » ; c\'est bien 1 160 / 390.</p>',
-        { diag: v => (Math.abs(v[1] - 770 / 390) < .04 ? 'Pour C, divise f<sub>C</sub> = 1 160 Hz (et non 770 Hz) par f<sub>1</sub>.' : 'Divise chaque fréquence par f<sub>1</sub> = 390 Hz.') }),
-      gabarit('6. Indique les rangs des harmoniques B et C.', ['B : n =', { v: 2 }, '; C : n =', { v: 3 }],
-        '<p>f<sub>B</sub> ≈ 2 × f<sub>1</sub> : l\'harmonique B est de ' + c('rang 2') + ' ; f<sub>C</sub> ≈ 3 × f<sub>1</sub> : l\'harmonique C est de ' + c('rang 3') + '.</p>',
-        { diag: () => 'Le rang est l\'entier le plus proche du rapport f<sub>n</sub> / f<sub>1</sub>.' }),
-      choix('7. Vérifie que le son produit par le microcontrôleur a la même hauteur que la note jouée par le violon.', [o('ok', 'Même hauteur : son fondamental est aussi à ≈ 390 Hz'), o('non', 'Hauteur différente : ses harmoniques sont à 810 Hz et 1 200 Hz')], 'ok',
+      gabarit('5. Vérifie la relation f<sub>n</sub> = n × f<sub>1</sub> : calcule les rapports f<sub>B</sub> / f<sub>1</sub> et f<sub>C</sub> / f<sub>1</sub> (au centième), avec f<sub>1</sub> = 390 Hz.', [`${fr('f<sub>B</sub>', 'f<sub>1</sub>')} =`, { v: 770 / 390, tol: .04 }, `; ${fr('f<sub>C</sub>', 'f<sub>1</sub>')} =`, { v: 1160 / 390, tol: .04 }],
+        calc(`${fr('f<sub>B</sub>', 'f<sub>1</sub>')} = ${fr('770', '390')} ≈ ${c('1,97')} ≈ 2 ; ${fr('f<sub>C</sub>', 'f<sub>1</sub>')} = ${fr('1 160', '390')} ≈ ${c('2,97')} ≈ 3`) +
+          '<p>On ne trouve pas exactement des entiers, à cause des incertitudes de lecture : la relation f<sub>n</sub> = n × f<sub>1</sub> est bien vérifiée.</p>',
+        { diag: v => (Math.abs(v[1] - 770 / 390) < .04 ? 'Pour C, divise f<sub>C</sub> = 1 160 Hz (et non 770 Hz) par f<sub>1</sub>.' : 'Divise chaque fréquence par f<sub>1</sub> = 390 Hz.') }),
+      gabarit('6. Indique les rangs des harmoniques B et C.', ['B : n =', { v: 2 }, '; C : n =', { v: 3 }],
+        '<p>f<sub>B</sub> ≈ 2 × f<sub>1</sub> : l\'harmonique B est de ' + c('rang 2') + ' ; f<sub>C</sub> ≈ 3 × f<sub>1</sub> : l\'harmonique C est de ' + c('rang 3') + '.</p>',
+        { diag: () => 'Le rang est l\'entier le plus proche du rapport f<sub>n</sub> / f<sub>1</sub>.' }),
+      choix('7. Vérifie que le son produit par le microcontrôleur a la même hauteur que la note jouée par le violon.', [o('ok', 'Même hauteur : son fondamental est aussi à ≈ 390 Hz'), o('non', 'Hauteur différente : ses harmoniques sont à 810 Hz et 1 200 Hz')], 'ok',
         '<p>On lit le fondamental du microcontrôleur sur le grand pic vers ' + c('390 Hz') + ' (les petits pics voisins, moins hauts, ne changent pas la hauteur). Le microcontrôleur et le violon ont la même fréquence fondamentale : ils ont la ' + c('même hauteur') + '.</p>',
         { indices: { non: 'La hauteur ne dépend que de la fréquence du fondamental.' } }),
       choix('8. Justifie que le son produit par le microcontrôleur est similaire à celui d\'un violon.', [o('ok', 'Il a aussi des harmoniques autour de 810 Hz et 1 200 Hz : les timbres sont très proches'), o('id', 'Ses pics ont les mêmes amplitudes que ceux du violon'), o('h', 'Il a seulement la même hauteur')], 'ok',

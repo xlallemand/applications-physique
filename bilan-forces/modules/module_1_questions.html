@@ -59,12 +59,12 @@ const QUESTIONS = [
     const pos = { 0: [2, 3], 90: [5, 5], 180: [8, 3], 270: [5, 1] }[ang];
     return { theme: 'Caractéristiques d\'une force', enonce: `${flecheEchelle({ L, ang, x: pos[0], y: pos[1], pt: 'A' })}<p>Échelle : 1 carreau ↔ ${k} N.</p>`,
       parties: [fq.choix('Direction et sens de cette force :', [0, 90, 180, 270].map(a => o(String(a), DIR_TXT[a])), String(ang), { melanger: false, colonne: true, indice: 'Regarde dans quel sens pointe la flèche.', solution: `<p>${cap(DIR_TXT[ang])}.</p>` }),
-        fq.nombre('Valeur de cette force :', 'F =', L * k, 'N', { signe: false, tol: 1e-9, diag: v => (proche(v, L) ? `La flèche mesure ${L} carreaux : multiplie par l'échelle.` : 'Nombre de carreaux × valeur d\'un carreau.'), solution: `<p class="ph-calc">F = ${L} × ${k} = <span class="c">${L * k} N</span></p>` })] };
+        fq.nombre('Valeur de cette force :', 'F =', L * k, 'N', { signe: false, tol: 1e-9, diag: v => (proche(v, L) ? `La flèche mesure ${L} carreaux : multiplie par l'échelle.` : 'Nombre de carreaux × valeur d\'un carreau.'), solution: `<p class="ph-calc">F = ${L} × ${k} = <span class="c">${L * k} N</span></p>` })] };
   },
   function longueur() {
     const [F, k] = hasard([[12, 3], [20, 5], [8, 2], [30, 10], [150, 50], [6, 1.5]]);
     return { theme: 'Échelle', enonce: `<p>Une force a pour valeur ${fmt(F)} N. Échelle : 1 carreau ↔ ${fmt(k)} N.</p>`,
-      parties: [fq.nombre('Longueur de sa flèche :', 'Longueur :', F / k, 'carreaux', { signe: false, rel: .02, diag: v => (proche(v, F * k) ? 'On divise la valeur de la force par la valeur d\'un carreau.' : `Combien de fois ${fmt(k)} N dans ${fmt(F)} N ?`), solution: `<p class="ph-calc">${fmt(F)} ÷ ${fmt(k)} = <span class="c">${fmt(F / k)} carreaux</span></p>` })] };
+      parties: [fq.nombre('Longueur de sa flèche :', 'Longueur :', F / k, 'carreaux', { signe: false, rel: .02, diag: v => (proche(v, F * k) ? 'On divise la valeur de la force par la valeur d\'un carreau.' : `Combien de fois ${fmt(k)} N dans ${fmt(F)} N ?`), solution: `<p class="ph-calc">${fmt(F)} ÷ ${fmt(k)} = <span class="c">${fmt(F / k)} carreaux</span></p>` })] };
   },
   function notation() {
     const n = hasard(NOTATIONS);
@@ -121,7 +121,7 @@ BF.serie({
   intro: '<p class="er-contexte">10 questions : système et milieu extérieur, caractéristiques d\'une force et échelle, notation, actions réciproques, forces à distance et de contact.</p>',
   questions: () => melanger(QUESTIONS.map(f => f())),
   revoir: { href: 'module_1a_cours.html', label: 'Revoir le cours' },
-  suite: { href: 'module_2_cours.html', label: 'Module 2 : le diagramme objets-actions →' },
+  suite: { href: 'module_2_cours.html', label: 'Module 2 : le diagramme objet-interaction →' },
 });
 BF.menu('module_1_questions');
 </script>

@@ -18,7 +18,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 1 · COURS 3 / 4</span>
+    <span class="er-badge">MODULE 1 · COURS 3 / 4</span>
     <h2 class="er-titre">Interprétation microscopique</h2>
     <p class="er-contexte">Pourquoi la température et les concentrations changent-elles la vitesse d'une transformation ? Il faut regarder ce qui se passe à l'échelle des entités (molécules, ions) : elles s'agitent et se heurtent.</p>
   </div>
@@ -84,11 +84,13 @@ function etape2(c_) {
         <ul class="er-liste"><li>elles se rencontrent plus souvent : la <b>fréquence des chocs</b> augmente ;</li>
           <li>elles ont plus d'énergie : la <b>proportion de chocs efficaces</b> augmente.</li></ul>
         <p>Les deux effets s'ajoutent : la température a souvent un effet très important.</p></div>
-      <div class="ph-lien-app"><p>Règle la température et les concentrations, et regarde les chocs s'allumer :</p>
+      <div class="ph-lien-app"><p>Règle la température et les concentrations, et regarde les chocs se produire :</p>
         <span class="er-actions" style="margin:0"><a class="btn-small" href="module_1_simulation.html">Simulateur : chocs efficaces</a></span></div>
     </div>
-    ${exemple(`<p>On dilue le mélange réactionnel (on ajoute du solvant) :</p>
-      ${demo(['> les concentrations diminuent :', 'les entités se rencontrent moins souvent ;', 'la fréquence des chocs diminue ;', `${c('la transformation est plus lente.')}`, '> C\'est un des deux effets de la trempe.'])}`)}`);
+    ${exemple(`<p>Lors d'une trempe, on verse un prélèvement du mélange réactionnel dans de l'eau glacée : on le dilue et on le refroidit.</p>
+      ${demo(['> Dilution : les concentrations diminuent :', 'les entités se rencontrent moins souvent ;', 'la fréquence des chocs diminue.',
+        '> Baisse de température : les entités vont moins vite et ont moins d\'énergie :', 'elles se rencontrent moins souvent : la fréquence des chocs diminue ;', 'moins de chocs ont une énergie suffisante : la proportion de chocs efficaces diminue.',
+        '> Les deux effets s\'ajoutent :', `${c('la transformation est quasiment bloquée.')}`])}`)}`);
   const L = hasard([['T', 'c', 'Tb'], ['c', 'Tb', 'T'], ['Tb', 'T', 'c']]);
   const LIG = {
     T: { label: 'On chauffe le mélange : la proportion de chocs efficaces…', bonne: 'aug', ind: 'Plus chaudes, les entités ont plus d\'énergie : plus de chocs dépassent l\'énergie nécessaire.' },

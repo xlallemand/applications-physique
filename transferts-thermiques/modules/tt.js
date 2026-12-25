@@ -177,13 +177,24 @@
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
+    if (p.entier || p.dec != null) return fmt(p.valeur, p.entier ? 0 : p.dec);
     if (p.cs) return cs(p.valeur, p.cs);
-    if (p.dec != null) return fmt(p.valeur, p.dec);
-    if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
-    return fmt(p.valeur);
+    const v = p.valeur, n = (/(\d|deux|trois) chiffres significatifs(?! au plus)/.exec(p.q || '') || [])[1];
+    if (n && v) {                                              // « 2 chiffres significatifs » : 3,0 et pas 3
+      const k = { deux: 2, trois: 3 }[n] || +n, r = +v.toPrecision(k), d = k - 1 - Math.floor(Math.log10(Math.abs(r)) + 1e-9);
+      return d > 0 ? fmt(r, d) : fmt(r);
+    }
+    if (p.tol != null && p.tol >= 1e-4) {                      // zéros inutiles retirés (14 et pas 14,00), sauf arrondi demandé
+      const d = Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9));
+      return !/dixième|centième|décimale/.test(p.q || '') && Math.abs(+v.toFixed(d) - v) < 1e-9 ? fmt(v) : fmt(v, d);
+    }
+    // sinon : la valeur exacte si elle est courte, 3 chiffres significatifs si elle ne l'est pas
+    return Number.isInteger(v) || p.tol != null || p.rel < .005 || Math.abs(v - +v.toPrecision(4)) < 1e-9 * Math.abs(v) ? fmt(v) : fmt(+v.toPrecision(3));
   }
 
-  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.diag(v), p.indice,
+  // icône calculatrice après l'unité (p.calc : valeur qui se calcule à la calculatrice, charte §7)
+  const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
+  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.calc, p.diag(v), p.indice,
   // p.aussi [{ valeur, note }] : autres réponses justes, avec la remarque ajoutée à « Juste ! »
   function pNombre(zone, p, api) {
     const d = el('div', 'ph-valeur');
@@ -191,6 +202,7 @@
     const ch = champ({ signe: p.signe });
     d.appendChild(ch.el);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     ch.input.addEventListener('input', () => api.effacer());
@@ -225,6 +237,7 @@
       const c = champ({ petit: true, aria: m.aria || 'Nombre à compléter' });
       c.m = m; champs.push(c); grp.appendChild(c.el);
     });
+    if (p.calc) grp.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     champs.forEach((c, k) => {
@@ -265,6 +278,7 @@
     s.appendChild(a.el); s.appendChild(el('span', 'ph-x10', '× 10')); s.appendChild(n.el);
     d.appendChild(s);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     [a, n].forEach(c => {
@@ -525,6 +539,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -540,7 +555,21 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
+        const c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.TT.tout) inst.deplier();
   }
 
@@ -562,7 +591,7 @@
       app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(opts.questions); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -608,7 +637,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -741,7 +770,7 @@
         s += `<text x="${xC + 10}" y="${yy + 5}" class="tt-ech-val${fort ? ' fort' : ''}">${fmt(t)} °C</text>`;
         if (nom) s += `<text x="${(xK + xC) / 2}" y="${yy - 6}" text-anchor="middle" class="tt-ech-nom">${nom}</text>`;
       });
-      return `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="Échelles Kelvin et Celsius côte à côte : 0 K = −273 °C ; 273 K = 0 °C ; 373 K = 100 °C">${s}</svg>`;
+      return `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="Échelles Kelvin et Celsius côte à côte : 0 K = −273 °C ; 273 K = 0 °C ; 373 K = 100 °C">${s}</svg>`;
     });
   }
 
@@ -801,18 +830,18 @@
   const inc = () => '<span class="sc-val inconnue">?</span>';
   function paroi(o) {
     const ligne = (nom, h) => (h ? `<div class="sc-ligne"><span class="sc-nom">${nom}</span>${h}</div>` : '');
-    const cote = (c, k) => `<div class="tt-pa-cote tt-pa-cote${k}"><p class="tt-pa-t">${c.nom}</p>${ligne(c.Tnom || 'T =', c.T)}</div>`;
+    const cote = (c, k) => `<div class="tt-pa-cote tt-pa-cote${k}"><p class="tt-pa-t">${c.nom}</p>${ligne(c.Tnom || 'T =', c.T)}</div>`;
     const couches = o.couches.map((c, i) => {
       const ind = c.ind || String(i + 1);
       return `<div class="tt-pa-c"><div class="tt-pa-motif m-${c.motif || 'beton'}" aria-hidden="true"></div>
-        <div class="tt-pa-info"><p class="tt-pa-nom">${c.nom}</p>${ligne(`e<sub>${ind}</sub> =`, c.e)}${ligne(`λ<sub>${ind}</sub> =`, c.lam)}${ligne(`R<sub>${ind}</sub> =`, c.R)}</div></div>`;
+        <div class="tt-pa-info"><p class="tt-pa-nom">${c.nom}</p>${ligne(`e<sub>${ind}</sub> =`, c.e)}${ligne(`λ<sub>${ind}</sub> =`, c.lam)}${ligne(`R<sub>${ind}</sub> =`, c.R)}</div></div>`;
     }).join('');
     const sens = o.sens === 1 ? ' s1' : o.sens === 2 ? ' s2' : '';
-    const flux = o.phi || o.sens ? `<div class="tt-pa-flux${sens}"><span class="tt-pa-fl" aria-hidden="true"></span>${ligne('Φ =', o.phi || '')}</div>` : '';
+    const flux = o.phi || o.sens ? `<div class="tt-pa-flux${sens}"><span class="tt-pa-fl" aria-hidden="true"></span>${ligne('Φ =', o.phi || '')}</div>` : '';
     const lam = o.couches.some(c => c.lam) ? '<p class="tt-pa-leg">λ en W·m<sup>−1</sup>·K<sup>−1</sup></p>' : '';
     return `<div class="tt-pa" role="group" aria-label="${o.aria || 'Schéma de la paroi en couches, avec les données de l\'énoncé'}">
       <div class="tt-pa-in" style="--n:${o.couches.length}">${cote(o.cotes[0], 1)}${couches}${cote(o.cotes[1], 2)}${flux}</div>
-      <div class="tt-pa-bas">${ligne('S =', o.S)}${ligne('R =', o.R)}</div>${lam}
+      <div class="tt-pa-bas">${ligne('S =', o.S)}${ligne('R =', o.R)}</div>${lam}
     </div>`;
   }
 
@@ -825,7 +854,7 @@
      compte : sens où l'élève a compté le flux (« de l'intérieur vers l'extérieur ») ;
      reel : sens réel du transfert (« de l'extérieur vers l'intérieur »). Remarques ajoutées à « Juste ! ». */
   const noteFluxNeg = (compte, reel) => `Ton flux négatif est juste aussi : il est compté ${compte}, et le signe «&nbsp;−&nbsp;» indique qu'il va en réalité dans le sens contraire, ${reel}. En STI2D, on préfère le donner positif, ${reel}.`;
-  const noteDTNeg = (compte, reel) => `C'est juste aussi si tu comptes le flux ${compte} : ΔT et Φ sont alors négatifs, et le flux va en réalité ${reel}. En STI2D, on préfère ΔT = T<sub>chaud</sub> − T<sub>froid</sub>, positif.`;
+  const noteDTNeg = (compte, reel) => `C'est juste aussi si tu comptes le flux ${compte} : ΔT et Φ sont alors négatifs, et le flux va en réalité ${reel}. En STI2D, on préfère ΔT = T<sub>chaud</sub> − T<sub>froid</sub>, positif.`;
   function partieSens(o) {
     const [a, b] = o.cotes;
     return { type: 'choix', q: o.q || 'Dans quel sens se fait le transfert thermique à travers la paroi ?', melanger: false, colonne: true,
@@ -865,7 +894,7 @@
     });
     return { type: 'schema', titrePalette: 'Données de l\'énoncé', schema, etiquettes,
       q: q || 'Place les données de l\'énoncé sur le schéma de la paroi (les cases « ? » restées vides sont les inconnues).',
-      solution: `<p>${d.couches.map((c, i) => `${c.nom} : e<sub>${i + 1}</sub> = ${c.e}, λ<sub>${i + 1}</sub> = ${c.lamLab || fmt(c.lam)}`).join(' ; ')} ; S = ${d.Slab || labS(d.S)} pour toutes les couches.</p>` };
+      solution: `<p>${d.couches.map((c, i) => `${c.nom} : e<sub>${i + 1}</sub> = ${c.e}, λ<sub>${i + 1}</sub> = ${c.lamLab || fmt(c.lam)}`).join(' ; ')} ; S = ${d.Slab || labS(d.S)} pour toutes les couches.</p>` };
   }
   function paroiRemplie(d, o) {
     o = o || {};
@@ -904,7 +933,7 @@
       <button type="button" class="tt-ex-pas" data-k="${cle}" data-p="1" aria-label="${nom} : augmenter">+</button></div>`;
     d.innerHTML = `<div class="tt-ex-fig"></div><div class="tt-ex-res" aria-live="polite"></div>
       <div class="tt-ex-cmd">${reglage('e', 'Épaisseur e')}${reglage('S', 'Surface S')}${reglage('Ti', 'Intérieur')}${reglage('Te', 'Extérieur')}</div>
-      ${fixe.indexOf('mat') !== -1 ? '' : `<div class="tt-ex-mats" role="group" aria-label="Matériau de la paroi">${mats.map(m => `<button type="button" class="tt-ex-mat" data-m="${m}">${MATERIAUX[m].nom}<small>λ = ${fmt(MATERIAUX[m].lam)}</small></button>`).join('')}</div>`}`;
+      ${fixe.indexOf('mat') !== -1 ? '' : `<div class="tt-ex-mats" role="group" aria-label="Matériau de la paroi">${mats.map(m => `<button type="button" class="tt-ex-mat" data-m="${m}">${MATERIAUX[m].nom}<small>λ = ${fmt(MATERIAUX[m].lam)}</small></button>`).join('')}</div>`}`;
     zone.appendChild(d);
     const figZ = d.querySelector('.tt-ex-fig'), res = d.querySelector('.tt-ex-res');
     const bVal = api && o.cible ? boutonValider(zone) : null;
@@ -924,7 +953,7 @@
       const chaudG = et.Ti >= et.Te;
       // le mur est dessiné par-dessus la flèche (un peu transparent) : le flux le traverse
       const mur = `<rect x="${xm}" y="18" width="${ep}" height="${H - 46}" class="tt-ex-mur m-${MATERIAUX[et.mat].motif}"/>`;
-      let s = `<text x="${xm + ep / 2}" y="${H - 12}" text-anchor="middle" class="tt-ex-t">${MATERIAUX[et.mat].nom} · e = ${fmt(Math.round(et.e * 100))} cm</text>`;
+      let s = `<text x="${xm + ep / 2}" y="${H - 12}" text-anchor="middle" class="tt-ex-t">${MATERIAUX[et.mat].nom} · e = ${fmt(Math.round(et.e * 100))} cm</text>`;
       s += `<text x="10" y="30" class="tt-ex-t">intérieur</text><text x="10" y="50" class="tt-ex-tv">${fmt(et.Ti)} °C</text>`;
       s += `<text x="${W - 10}" y="30" text-anchor="end" class="tt-ex-t">extérieur</text><text x="${W - 10}" y="50" text-anchor="end" class="tt-ex-tv">${fmt(et.Te)} °C</text>`;
       if (c.dT > 0) {
@@ -940,8 +969,8 @@
       const v = (cle, t) => { const x = d.querySelector(`[data-v="${cle}"]`); if (x) x.innerHTML = t; };
       v('e', `${fmt(Math.round(et.e * 100))} cm`); v('S', `${fmt(et.S)} m<sup>2</sup>`); v('Ti', `${fmt(et.Ti)} °C`); v('Te', `${fmt(et.Te)} °C`);
       d.querySelectorAll('.tt-ex-mat').forEach(b => { const on = b.dataset.m === et.mat; b.classList.toggle('actif', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      res.innerHTML = `<span>λ = <b>${fmt(c.lam)}</b> W·m<sup>−1</sup>·K<sup>−1</sup></span><span>R = ${fr('e', 'λ × S')} = <b>${cs(c.R, 3)}</b> K·W<sup>−1</sup></span>` +
-        `<span>ΔT = <b>${fmt(c.dT)}</b> K</span><span>Φ = ${fr('ΔT', 'R')} = <b>${c.dT ? cs(c.phi, 3) : 0}</b> W</span>`;
+      res.innerHTML = `<span>λ = <b>${fmt(c.lam)}</b> W·m<sup>−1</sup>·K<sup>−1</sup></span><span>R = ${fr('e', 'λ × S')} = <b>${cs(c.R, 3)}</b> K·W<sup>−1</sup></span>` +
+        `<span>ΔT = <b>${fmt(c.dT)}</b> K</span><span>Φ = ${fr('ΔT', 'R')} = <b>${c.dT ? cs(c.phi, 3) : 0}</b> W</span>`;
     }
     d.querySelectorAll('.tt-ex-pas').forEach(b => {
       b.onclick = () => {
@@ -991,11 +1020,11 @@
   const PLAN = [
     { n: 1, titre: 'Température et modes de transfert', desc: 'Kelvin et degré Celsius, conduction, convection, rayonnement, sens du transfert', fiche: 'fiche_1',
       parties: [{ nom: 'Température et modes de transfert', cours: 'module_1_cours', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Flux thermique', desc: 'Le flux est une puissance : Φ = Q / Δt comme P = E / Δt ; Q = Φ × Δt comme E = P × Δt', fiche: 'fiche_2',
+    { n: 2, titre: 'Flux thermique', desc: 'Le flux est une puissance : Φ = Q / Δt comme P = E / Δt ; Q = Φ × Δt comme E = P × Δt', fiche: 'fiche_2',
       parties: [{ nom: 'Flux thermique', cours: 'module_2_cours', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Résistance thermique d\'une paroi', desc: 'Φ = ΔT / R<sub>th</sub> et R<sub>th</sub> = e / (λ × S)', fiche: 'fiche_3',
+    { n: 3, titre: 'Résistance thermique d\'une paroi', desc: 'Φ = ΔT / R<sub>th</sub> et R<sub>th</sub> = e / (λ × S)', fiche: 'fiche_3',
       parties: [{ nom: 'Résistance thermique d\'une paroi', cours: 'module_3_cours', questions: 'module_3_questions' }] },
-    { n: 4, titre: 'Parois composées', desc: 'Couches accolées : R = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>, double vitrage, isolation', fiche: 'fiche_4',
+    { n: 4, titre: 'Parois composées', desc: 'Couches accolées : R = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>, double vitrage, isolation', fiche: 'fiche_4',
       parties: [{ nom: 'Parois composées', cours: 'module_4_cours', questions: 'module_4_questions' }] },
     { n: 5, titre: 'Exercices du manuel', desc: 'Exercices 6 à 8 et 13 à 19 (p. 74-77), guidés pas à pas', exercices: 'module_5', exNom: 'Exercices 6 à 19', nbEx: 10 },
   ];
@@ -1004,9 +1033,14 @@
   const accueil = zone => window.SOM.accueil(zone);
   const marquer = info => window.SOM.marquer(info);
 
+  // étiquette d'un isolant : épaisseur e (mm), conductivité λ, résistance surfacique R (null : valeur effacée)
+  const etiquette = (nom, e, l, R) => `<div class="tt-etiq"><b>${nom}</b><span>Épaisseur <i>e = ${e} mm</i></span>` +
+    `<span>Conductivité <i>λ = ${fmt(l, 3)} W·m<sup>−1</sup>·K<sup>−1</sup></i></span>` +
+    `<span>Résistance <i>R = ${R == null ? '…' : fmt(R, 1)} m<sup>2</sup>·K·W<sup>−1</sup></i></span></div>`;
+
   window.TT = Object.assign(window.TT || {}, {
     MOINS, fmt, cs, sci, lire, proche, fr, unite, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES,
-    question, serie, confettis, fig, monter, outil, echelles, modes, MATERIAUX, slot, val, inc, paroi, partieSens, noteFluxNeg, noteDTNeg, schemaParoi, paroiRemplie,
+    question, serie, confettis, fig, monter, outil, echelles, modes, MATERIAUX, slot, val, inc, paroi, partieSens, noteFluxNeg, noteDTNeg, schemaParoi, paroiRemplie, etiquette,
     paroiExplo, partieParoi, outilParoi, PLAN, menu, accueil, marquer,
   });
 })();

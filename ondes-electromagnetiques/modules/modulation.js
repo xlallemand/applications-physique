@@ -144,7 +144,7 @@
   // repère : quadrillage, axes, graduations ; renvoie { X, Y, svg, x0, x1, y0, y1 }
   function repere(o) {
     const W = o.W, H = o.H, mg = o.mg != null ? o.mg : 40, md = o.md != null ? o.md : 12;
-    const mh = o.mh != null ? o.mh : 22, mb = o.mb != null ? o.mb : (o.axeT === false ? 8 : 24);
+    const mh = o.mh != null ? o.mh : 22, mb = o.mb != null ? o.mb : (o.axeT === false ? 8 : o.titreSous ? 42 : 24);   // titreSous : titre de l'axe sous les graduations
     const x0 = mg, x1 = W - md, y0 = mh, y1 = H - mb;
     const X = t => x0 + (t - o.tmin) / (o.tmax - o.tmin) * (x1 - x0);
     const Y = v => y1 - (v - o.ymin) / (o.ymax - o.ymin) * (y1 - y0);
@@ -158,7 +158,7 @@
     (o.etiqY || []).forEach(v => { s += `<text class="mod-txt" x="${x0 - 6}" y="${r1(Y(v) + 4)}" text-anchor="end">${fmt(v)}</text>`; });
     if (o.axeT !== false) {
       (o.etiqT || []).filter(t => !o.titreT || t < o.tmax - 1e-9).forEach(t => { s += `<text class="mod-txt" x="${r1(X(t))}" y="${y1 + 16}" text-anchor="middle">${fmt(t)}</text>`; });
-      if (o.titreT) s += `<text class="mod-txt mod-titre-axe" x="${x1 + 8}" y="${y1 + 16}" text-anchor="end">${o.titreT}</text>`;
+      if (o.titreT) s += `<text class="mod-txt mod-titre-axe" x="${x1 + 8}" y="${y1 + (o.titreSous ? 34 : 16)}" text-anchor="end">${o.titreT}</text>`;
     }
     if (o.titre) s += `<text class="mod-titre" x="${x0 + 8}" y="${y0 - 6}">${o.titre}</text>`;
     return { X, Y, svg: s, x0, x1, y0, y1, yAxe };
@@ -237,7 +237,7 @@
   // courbe quelconque y = f(t) (documents des exercices)
   function svgCourbe(o) {
     const W = Math.max(240, Math.round(o.W || 640)), H = o.H || 220;
-    const g = repere({ W, H, tmin: o.tmin || 0, tmax: o.tmax, pasT: o.pasT, etiqT: o.etiqT, titreT: o.titreT, ymin: o.ymin, ymax: o.ymax, pasY: o.pasY, etiqY: o.etiqY,
+    const g = repere({ W, H, tmin: o.tmin || 0, tmax: o.tmax, pasT: o.pasT, etiqT: o.etiqT, titreT: o.titreT, titreSous: o.titreSous, ymin: o.ymin, ymax: o.ymax, pasY: o.pasY, etiqY: o.etiqY,
       titre: o.titreY, mg: o.mg || 44, mh: 26 });
     const n = o.n || 1500, pts = [];
     for (let i = 0; i <= n; i++) { const t = (o.tmin || 0) + (o.tmax - (o.tmin || 0)) * i / n; pts.push([t, o.f(t)]); }
@@ -284,7 +284,7 @@
       apres: g => {
         let s = '';
         const yA = g.y0 - 16;
-        if (o.bande !== false && e.Um > 0) s += accolade(g.X(d.de), g.X(d.a), yA, `bande occupée : 2 f<tspan dy="3" font-size="0.75em">h</tspan><tspan dy="-3"> = ${fmt(d.bande)} kHz</tspan>`);
+        if (o.bande !== false && e.Um > 0) s += accolade(g.X(d.de), g.X(d.a), yA, `bande occupée : 2 f<tspan dy="3" font-size="0.75em">h</tspan><tspan dy="-3"> = ${fmt(d.bande)} kHz</tspan>`);
         // bandes latérales (sauf avec une deuxième station : la figure resterait chargée)
         if (o.laterales !== false && F2 == null && d.laterales.some(l => l.a > 1e-6) && g.X(e.F) - g.X(d.de) >= 28) {
           const yL = g.Y(.62);
@@ -331,7 +331,7 @@
           <button type="button" class="mod-pill" data-forme="son" aria-pressed="false">Son (3 harmoniques)</button></div>
         <label class="mod-reglage"><span class="mod-reglage-nom" data-n="fm"></span><input type="range" data-r="fm" min="0.5" max="1.5" step="0.1" aria-label="Fréquence du modulant f_m, en kHz"></label>
         <label class="mod-reglage"><span class="mod-reglage-nom" data-n="Um"></span><input type="range" data-r="Um" min="0" max="1.2" step="0.05" aria-label="Amplitude du modulant U_m, en volts">
-          <span class="mod-def-m"><b>Taux de modulation</b> (hors programme) : m = U<sub>m</sub> / U<sub>0</sub>, où U<sub>0</sub> = ${fmt(U0)} V est la tension continue ajoutée au modulant dans le modulateur. Il faut m ≤ 1, sinon il y a surmodulation.</span></label>
+          <span class="mod-def-m"><b>Taux de modulation</b> (hors programme) : m = U<sub>m</sub> / U<sub>0</sub>, où U<sub>0</sub> = ${fmt(U0)} V est la tension continue ajoutée au modulant dans le modulateur. Il faut m ≤ 1, sinon il y a surmodulation.</span></label>
         <label class="mod-reglage"><span class="mod-reglage-nom" data-n="F"></span><input type="range" data-r="F" min="10" max="30" step="1" aria-label="Fréquence de la porteuse F, en kHz"></label>
       </div>
       <div class="mod-bloc mod-spectre">
@@ -342,7 +342,7 @@
           <label class="mod-reglage" data-ecart><span class="mod-reglage-nom" data-n="ecart"></span><input type="range" data-r="ecart" min="2" max="14" step="1" aria-label="Écart entre les porteuses, en kHz"></label></div>
         <p class="mod-fm-note" hidden>En FM, le spectre est plus étendu et plus compliqué : on étudie ici celui de la modulation d'amplitude. Passe en AM pour le voir.</p>
       </div>
-      <div class="callout mod-ordres"><p><b>Ordres de grandeur réels.</b> Voix et musique : de 20 Hz à 20 kHz. Porteuses : vers 200 kHz pour les grandes ondes (AM), vers 100 MHz pour la radio FM. Ici, les fréquences sont réduites (f<sub>m</sub> ≈ 1 kHz, F ≈ 20 kHz) pour que l'on voie les oscillations de la porteuse.</p></div>`;
+      <div class="callout mod-ordres"><p><b>Ordres de grandeur réels.</b> Voix et musique : de 20 Hz à 20 kHz. Porteuses : vers 200 kHz pour les grandes ondes (AM), vers 100 MHz pour la radio FM. Ici, les fréquences sont réduites (f<sub>m</sub> ≈ 1 kHz, F ≈ 20 kHz) pour que l'on voie les oscillations de la porteuse.</p></div>`;
     zone.appendChild(d);
     const $ = s => d.querySelector(s);
     if (!opts.commandes) $('.mod-reglages').hidden = true;
@@ -381,22 +381,22 @@
       const dd = derive(e);
       d.querySelectorAll('.mod-mode').forEach(b => b.setAttribute('aria-pressed', String(!e.comparer && b.dataset.mode === e.mode)));
       $('.mod-comparer').setAttribute('aria-pressed', String(e.comparer));
-      $('.mod-comparer').textContent = e.comparer ? 'Comparaison AM / FM affichée' : 'Comparer AM et FM';
+      $('.mod-comparer').textContent = e.comparer ? 'Comparaison AM / FM affichée' : 'Comparer AM et FM';
       d.querySelectorAll('[data-forme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.forme === e.forme)));
       d.querySelectorAll('input[type="range"]').forEach(i => { i.value = e[i.dataset.r]; });
       $('[data-c="station2"]').checked = e.station2;
       $('[data-ecart]').hidden = !e.station2;
-      $('[data-n="fm"]').innerHTML = `Fréquence du modulant : <b>f<sub>m</sub> = ${fmt(e.fm, 1)} kHz</b>`;
+      $('[data-n="fm"]').innerHTML = `Fréquence du modulant : <b>f<sub>m</sub> = ${fmt(e.fm, 1)} kHz</b>`;
       const fm = e.mode === 'fm' || e.comparer, amv = e.mode === 'am' || e.comparer;
-      $('[data-n="Um"]').innerHTML = `Amplitude du modulant : <b>U<sub>m</sub> = ${fmt(e.Um, 2)} V</b>` +
-        (amv ? ` · taux de modulation <b>m = U<sub>m</sub> / U<sub>0</sub> = ${fmt(dd.m, 2)}</b>` : '') + (fm ? ` · excursion <b>ΔF = ${fmt(dd.dF, 1)} kHz</b>` : '');
+      $('[data-n="Um"]').innerHTML = `Amplitude du modulant : <b>U<sub>m</sub> = ${fmt(e.Um, 2)} V</b>` +
+        (amv ? ` · taux de modulation <b>m = U<sub>m</sub> / U<sub>0</sub> = ${fmt(dd.m, 2)}</b>` : '') + (fm ? ` · excursion <b>ΔF = ${fmt(dd.dF, 1)} kHz</b>` : '');
       $('.mod-def-m').hidden = !amv;                 // définition du taux de modulation : en AM seulement
-      $('[data-n="F"]').innerHTML = `Fréquence de la porteuse : <b>F = ${fmt(e.F)} kHz</b> <span class="mod-ratio">(F / f<sub>m</sub> = ${fmt(+(e.F / e.fm).toFixed(1))})</span>`;
-      $('[data-n="ecart"]').innerHTML = `Écart entre les porteuses : <b>F<sub>2</sub> − F = ${fmt(e.ecart)} kHz</b>`;
+      $('[data-n="F"]').innerHTML = `Fréquence de la porteuse : <b>F = ${fmt(e.F)} kHz</b> <span class="mod-ratio">(F / f<sub>m</sub> = ${fmt(+(e.F / e.fm).toFixed(1))})</span>`;
+      $('[data-n="ecart"]').innerHTML = `Écart entre les porteuses : <b>F<sub>2</sub> − F = ${fmt(e.ecart)} kHz</b>`;
       $('.mod-alerte').hidden = !(dd.surmod && (e.mode === 'am' || e.comparer));
-      const raies = e.forme === 'son' ? `F − 3f<sub>m</sub> … F + 3f<sub>m</sub>` : `F − f<sub>m</sub> = ${fmt(e.F - e.fm)} kHz et F + f<sub>m</sub> = ${fmt(e.F + e.fm)} kHz`;
-      let lec = `Porteuse à F = ${fmt(e.F)} kHz ; raies latérales : ${raies}. Plus haute fréquence du modulant : f<sub>h</sub> = ${fmt(dd.fh)} kHz. <b>Bande occupée = 2 f<sub>h</sub> = ${fmt(dd.bande)} kHz</b>, de ${fmt(dd.de)} à ${fmt(dd.a)} kHz.`;
-      if (e.Um === 0) lec = `Sans modulant, il ne reste que la raie de la porteuse, à F = ${fmt(e.F)} kHz : aucune information n'est transmise.`;
+      const raies = e.forme === 'son' ? `F − 3f<sub>m</sub> … F + 3f<sub>m</sub>` : `F − f<sub>m</sub> = ${fmt(e.F - e.fm)} kHz et F + f<sub>m</sub> = ${fmt(e.F + e.fm)} kHz`;
+      let lec = `Porteuse à F = ${fmt(e.F)} kHz ; raies latérales : ${raies}. Plus haute fréquence du modulant : f<sub>h</sub> = ${fmt(dd.fh)} kHz. <b>Bande occupée = 2 f<sub>h</sub> = ${fmt(dd.bande)} kHz</b>, de ${fmt(dd.de)} à ${fmt(dd.a)} kHz.`;
+      if (e.Um === 0) lec = `Sans modulant, il ne reste que la raie de la porteuse, à F = ${fmt(e.F)} kHz : aucune information n'est transmise.`;
       if (e.station2 && e.Um > 0) lec += e.ecart < dd.bande - 1e-9 ? ` <b>Les deux bandes se chevauchent (hachures) : brouillage.</b> Il faut un écart d'au moins ${fmt(dd.bande)} kHz.`
         : ' Les deux bandes ne se chevauchent pas : pas de brouillage.';
       $('.mod-lecture').innerHTML = lec;

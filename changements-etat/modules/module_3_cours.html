@@ -19,7 +19,7 @@
   <div class="er-card">
     <span class="er-badge">MODULE 3 · COURS</span>
     <h2 class="er-titre">Énergie et changement de température</h2>
-    <p class="er-contexte">Quand un corps change de température <b>sans changer d'état</b>, il reçoit l'énergie <b>Q = m × c × (T<sub>f</sub> − T<sub>i</sub>)</b>. La capacité thermique massique c dépend de l'<b>état</b>, et le <b>signe</b> de Q dit si l'énergie est reçue ou cédée.</p>
+    <p class="er-contexte">Quand un corps change de température <b>sans changer d'état</b>, il reçoit l'énergie <b>Q = m × c × (T<sub>f</sub> − T<sub>i</sub>)</b>. La capacité thermique massique c dépend de l'<b>état</b>, et le <b>signe</b> de Q dit si l'énergie est reçue ou cédée.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -42,16 +42,16 @@ const calc = h => `<p class="crs-calc">${h}</p>`;
 const c_ = h => `<span class="c">${h}</span>`;
 const pr = (a, b) => proche(a, b, .015);
 const Ti = 'T<sub>i</sub>', Tf = 'T<sub>f</sub>', UC = 'J·kg<sup>−1</sup>·K<sup>−1</sup>';
-const DONNEES = `<p class="ph-donnees">c<sub>glace</sub> = 2 090 ${UC} ; c<sub>eau</sub> = 4 180 ${UC} ; c<sub>vapeur</sub> = 2 010 ${UC}</p>`;
+const DONNEES = `<p class="ph-donnees">c<sub>glace</sub> = 2 090 ${UC} ; c<sub>eau</sub> = 4 180 ${UC} ; c<sub>vapeur</sub> = 2 010 ${UC}</p>`;
 // diagnostics des erreurs classiques sur Q = m c (Tf − Ti)
 function diagQ(v, m, c, ti, tf, autres) {
   const Q = m * c * (tf - ti);
-  if (pr(v, -Q)) return `Attention au signe : ${Tf} − ${Ti} = ${CE.fmt(tf)} − ${CE.par(ti)} = ${CE.fmt(tf - ti)} °C.`;
-  if (pr(v, Q * 1000)) return 'La masse doit être en kg (1 g = 10<sup>−3</sup> kg).';
-  if (pr(v, Q / 1000)) return 'c doit être en J·kg<sup>−1</sup>·K<sup>−1</sup> : 1 kJ = 10<sup>3</sup> J.';
+  if (pr(v, -Q)) return `Attention au signe : ${Tf} − ${Ti} = ${CE.fmt(tf)} − ${CE.par(ti)} = ${CE.fmt(tf - ti)} °C.`;
+  if (pr(v, Q * 1000)) return 'La masse doit être en kg (1 g = 10<sup>−3</sup> kg).';
+  if (pr(v, Q / 1000)) return 'c doit être en J·kg<sup>−1</sup>·K<sup>−1</sup> : 1 kJ = 10<sup>3</sup> J.';
   if (pr(v, m * c * tf) || pr(v, m * c * (tf + ti))) return `C'est l'écart ${Tf} − ${Ti} qui compte.`;
   if ((autres || []).some(c2 => pr(Math.abs(v), Math.abs(m * c2 * (tf - ti))))) return 'Prends la capacité thermique massique de l\'état du corps pendant ce chauffage.';
-  return `Q = m × c × (${Tf} − ${Ti}) = ${CE.fmt(m)} × ${CE.fmt(c)} × (${CE.fmt(tf)} − ${CE.par(ti)}).`;
+  return `Q = m × c × (${Tf} − ${Ti}) = ${CE.fmt(m)} × ${CE.fmt(c)} × (${CE.fmt(tf)} − ${CE.par(ti)}).`;
 }
 
 /* ---------- 1. Q = m c (Tf − Ti) ---------- */
@@ -59,22 +59,22 @@ function etape1(c) {
   const carte = c.carte('1. L\'énergie pour changer de température');
   c.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Formule.</b> Quand une masse m d'un corps passe de la température ${Ti} à ${Tf} <b>sans changer d'état</b>, elle reçoit l'énergie :</p>
-        <p class="crs-formule">Q = m × c × (${Tf} − ${Ti})</p>
+        <p class="crs-formule">Q = m × c × (${Tf} − ${Ti})</p>
         <p>Q en <b>J</b>, m en <b>kg</b>, c : capacité thermique massique en ${UC} (ou J·kg<sup>−1</sup>·°C<sup>−1</sup>), ${Tf} − ${Ti} en K ou en °C (un écart est le même dans les deux unités).</p></div>
     </div>
-    ${exemple(`<p>On chauffe 2,0 kg d'eau liquide de 20 °C à 80 °C (c<sub>eau</sub> = 4 180 ${UC}).</p>
-      ${calc(`Q = m × c × (${Tf} − ${Ti}) = 2,0 kg × 4 180 ${UC} × (80 − 20) K`)}
-      ${calc(`Q = ${c_('5,02 × 10<sup>5</sup> J')}`)}`)}
+    ${exemple(`<p>On chauffe 2,0 kg d'eau liquide de 20 °C à 80 °C (c<sub>eau</sub> = 4 180 ${UC}).</p>
+      ${calc(`Q = m × c × (${Tf} − ${Ti}) = 2,0 kg × 4 180 ${UC} × (80 − 20) K`)}
+      ${calc(`Q = ${c_('5,02 × 10<sup>5</sup> J')}`)}`)}
     <div class="ph-lien-app"><p>Revois les conversions d'unités.</p><a class="btn-small" href="../../conversions/index.html" target="_blank" rel="noopener">Conversions →</a></div>`);
   c.aToi(carte, [
-    { titre: 'Masse en grammes', enonce: `<p>On chauffe 500 g d'eau liquide de 15 °C à 45 °C (c<sub>eau</sub> = 4 180 ${UC}).</p>`,
-      parties: [{ type: 'sci', q: 'Calcule Q (3 chiffres significatifs).', label: 'Q =', valeur: .5 * 4180 * 30, unite: 'J', cs: 3, rel: .01,
+    { titre: 'Masse en grammes', enonce: `<p>On chauffe 500 g d'eau liquide de 15 °C à 45 °C (c<sub>eau</sub> = 4 180 ${UC}).</p>`,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule Q (3 chiffres significatifs).', label: 'Q =', valeur: .5 * 4180 * 30, unite: 'J', cs: 3, rel: .01,
         diag: v => diagQ(v, .5, 4180, 15, 45),
-        solution: calc('m = 500 g = 0,500 kg') + calc(`Q = 0,500 × 4 180 × (45 − 15) = ${c_('6,27 × 10<sup>4</sup> J')}`) }] },
-    { titre: 'c en kJ', enonce: `<p>On chauffe 300 g d'éthanol liquide de 20 °C à 70 °C. On donne c<sub>éthanol liquide</sub> = 2,44 kJ·kg<sup>−1</sup>·K<sup>−1</sup>.</p>`,
-      parties: [{ type: 'sci', q: 'Calcule Q, en joules (3 chiffres significatifs).', label: 'Q =', valeur: .3 * 2440 * 50, unite: 'J', cs: 3, rel: .01,
+        solution: calc('m = 500 g = 0,500 kg') + calc(`Q = 0,500 × 4 180 × (45 − 15) = ${c_('6,27 × 10<sup>4</sup> J')}`) }] },
+    { titre: 'c en kJ', enonce: `<p>On chauffe 300 g d'éthanol liquide de 20 °C à 70 °C. On donne c<sub>éthanol liquide</sub> = 2,44 kJ·kg<sup>−1</sup>·K<sup>−1</sup>.</p>`,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule Q, en joules (3 chiffres significatifs).', label: 'Q =', valeur: .3 * 2440 * 50, unite: 'J', cs: 3, rel: .01,
         diag: v => diagQ(v, .3, 2440, 20, 70),
-        solution: calc('c = 2,44 kJ·kg<sup>−1</sup>·K<sup>−1</sup> = 2 440 ' + UC + ' ; m = 0,300 kg') + calc(`Q = 0,300 × 2 440 × (70 − 20) = ${c_('3,66 × 10<sup>4</sup> J')}`) }] },
+        solution: calc('c = 2,44 kJ·kg<sup>−1</sup>·K<sup>−1</sup> = 2 440 ' + UC + ' ; m = 0,300 kg') + calc(`Q = 0,300 × 2 440 × (70 − 20) = ${c_('3,66 × 10<sup>4</sup> J')}`) }] },
   ]);
   return carte;
 }
@@ -87,21 +87,21 @@ function etape2(c) {
         <div class="crs-defile"><table class="crs-tab"><tr><th>état</th><th>glace</th><th>eau liquide</th><th>vapeur</th></tr>
           <tr><th>c (${UC})</th><td>2 090</td><td>4 180</td><td>2 010</td></tr></table></div>
         <p>On prend le c de l'état du corps <b>pendant</b> qu'il change de température.</p></div>
-      <div class="crs-attention"><p><b class="cle-titre">Températures négatives.</b> Écris les parenthèses : 0 − (−20) = 0 + 20 = <b>20</b>.</p></div>
+      <div class="crs-attention"><p><b class="cle-titre">Températures négatives.</b> Écris les parenthèses : 0 − (−20) = 0 + 20 = <b>20</b>.</p></div>
     </div>
     ${exemple(`<p>On chauffe 1,0 kg de glace de −20 °C à −5 °C : c'est de la <b>glace</b> qui chauffe, on prend c<sub>glace</sub>.</p>
-      ${calc(`Q = m × c<sub>glace</sub> × (${Tf} − ${Ti}) = 1,0 × 2 090 × (−5 − (−20))`)}
-      ${calc(`Q = 1,0 × 2 090 × 15 = ${c_('3,14 × 10<sup>4</sup> J')}`)}`)}`);
+      ${calc(`Q = m × c<sub>glace</sub> × (${Tf} − ${Ti}) = 1,0 × 2 090 × (−5 − (−20))`)}
+      ${calc(`Q = 1,0 × 2 090 × 15 = ${c_('3,14 × 10<sup>4</sup> J')}`)}`)}`);
   c.aToi(carte, [
     { titre: 'Le bon c', enonce: '<p>On chauffe de la vapeur d\'eau de 100 °C à 130 °C.</p>',
-      parties: [{ type: 'choix', q: 'Quelle capacité thermique massique utilises-tu ?', melanger: false,
-        options: [o('g', 'c<sub>vapeur</sub> = 2 010 ' + UC), o('l', 'c<sub>eau</sub> = 4 180 ' + UC), o('s', 'c<sub>glace</sub> = 2 090 ' + UC)], bonne: 'g',
+      parties: [{ type: 'choix', q: 'Quelle capacité thermique massique utilises-tu ?',
+        options: [o('g', 'c<sub>vapeur</sub> = 2 010 ' + UC), o('l', 'c<sub>eau</sub> = 4 180 ' + UC), o('s', 'c<sub>glace</sub> = 2 090 ' + UC)], bonne: 'g',
         indices: { l: 'L\'eau est déjà à l\'état de vapeur pendant ce chauffage : prends le c de la vapeur.', s: 'Au-dessus de 100 °C, ce n\'est pas de la glace.' },
-        solution: '<p>Pendant ce chauffage, l\'eau est à l\'état de <b>vapeur</b> : c<sub>vapeur</sub> = 2 010 ' + UC + '.</p>' }] },
+        solution: '<p>Pendant ce chauffage, l\'eau est à l\'état de <b>vapeur</b> : c<sub>vapeur</sub> = 2 010 ' + UC + '.</p>' }] },
     { titre: 'De la glace qui chauffe', enonce: `<p>On chauffe 250 g de glace de −18 °C à 0 °C.</p>${DONNEES}`,
-      parties: [{ type: 'sci', q: 'Calcule Q (3 chiffres significatifs).', label: 'Q =', valeur: .25 * 2090 * 18, unite: 'J', cs: 3, rel: .01,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule Q (3 chiffres significatifs).', label: 'Q =', valeur: .25 * 2090 * 18, unite: 'J', cs: 3, rel: .01,
         diag: v => diagQ(v, .25, 2090, -18, 0, [4180, 2010]),
-        solution: calc('m = 250 g = 0,250 kg') + calc(`Q = 0,250 × 2 090 × (0 − (−18)) = 0,250 × 2 090 × 18 = ${c_('9,41 × 10<sup>3</sup> J')}`) }] },
+        solution: calc('m = 250 g = 0,250 kg') + calc(`Q = 0,250 × 2 090 × (0 − (−18)) = 0,250 × 2 090 × 18 = ${c_('9,41 × 10<sup>3</sup> J')}`) }] },
   ]);
   return carte;
 }
@@ -115,13 +115,13 @@ function etape3(c) {
           <li>Q < 0 : le corps <b>cède</b> de l'énergie, sa température <b>baisse</b> (${Tf} < ${Ti}).</li></ul></div>
     </div>
     ${exemple(`<p>3,0 kg d'eau refroidissent de 80 °C à 30 °C.</p>
-      ${calc(`Q = 3,0 × 4 180 × (30 − 80) = 3,0 × 4 180 × (−50) = ${c_('−6,27 × 10<sup>5</sup> J')}`)}
+      ${calc(`Q = 3,0 × 4 180 × (30 − 80) = 3,0 × 4 180 × (−50) = ${c_('−6,27 × 10<sup>5</sup> J')}`)}
       <p>Q < 0 : l'eau <b>cède</b> 6,27 × 10<sup>5</sup> J au milieu extérieur.</p>`)}`);
   c.aToi(carte, [
-    { titre: 'Un refroidissement', enonce: `<p>Une bouillotte contient 1,5 kg d'eau qui refroidit de 90 °C à 40 °C (c<sub>eau</sub> = 4 180 ${UC}).</p>`,
-      parties: [{ type: 'sci', q: 'Calcule Q (3 chiffres significatifs, signe compris).', label: 'Q =', valeur: 1.5 * 4180 * -50, unite: 'J', cs: 3, rel: .01,
+    { titre: 'Un refroidissement', enonce: `<p>Une bouillotte contient 1,5 kg d'eau qui refroidit de 90 °C à 40 °C (c<sub>eau</sub> = 4 180 ${UC}).</p>`,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule Q (3 chiffres significatifs, signe compris).', label: 'Q =', valeur: 1.5 * 4180 * -50, unite: 'J', cs: 3, rel: .01,
         diag: v => diagQ(v, 1.5, 4180, 90, 40),
-        solution: calc(`Q = 1,5 × 4 180 × (40 − 90) = ${c_('−3,14 × 10<sup>5</sup> J')}`) },
+        solution: calc(`Q = 1,5 × 4 180 × (40 − 90) = ${c_('−3,14 × 10<sup>5</sup> J')}`) },
       { type: 'choix', q: 'L\'eau de la bouillotte…', melanger: false, options: [o('c', 'cède de l\'énergie'), o('r', 'reçoit de l\'énergie')], bonne: 'c',
         indices: { r: 'Q < 0 et la température baisse : l\'énergie sort de l\'eau.' },
         solution: '<p>Q < 0 : l\'eau <b>cède</b> 3,14 × 10<sup>5</sup> J (elle réchauffe le lit).</p>' }] },
@@ -129,19 +129,45 @@ function etape3(c) {
   return carte;
 }
 
+/* ---------- 4. Puissance et durée ---------- */
+function etape4(c) {
+  const carte = c.carte('4. Combien de temps ? Puissance et durée');
+  c.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Un appareil de puissance P fournit l'énergie Q pendant la durée Δt :</p>
+        <p class="crs-formule">Q = P × Δt &nbsp; donc &nbsp; Δt = ${CE.fr('Q', 'P')}</p>
+        <p>Q en <b>J</b>, P en <b>W</b>, Δt en <b>s</b> (si toute l'énergie est transmise au corps, sans pertes).</p></div>
+    </div>
+    ${exemple(`<p>Une bouilloire de <b>2 000 W</b> chauffe 1,5 kg d'eau de 20 °C à 100 °C. Combien de temps faut-il ?</p>
+      ${calc('Q = 1,5 × 4 180 × (100 − 20) ≈ 5,02 × 10<sup>5</sup> J')}
+      ${calc(`Δt = ${CE.fr('Q', 'P')} = ${CE.fr('5,02 × 10<sup>5</sup> J', '2 000 W')} ≈ ${c_('251 s')}`)}
+      <p>Soit un peu plus de 4 minutes (251 = 4 × 60 + 11).</p>`)}`);
+  const Q = .8 * 4180 * 60;
+  c.aToi(carte, [
+    { titre: 'Une plaque électrique', enonce: `<p>Une plaque de <b>1 200 W</b> chauffe 0,80 kg d'eau de 20 °C à 80 °C (c<sub>eau</sub> = 4 180 ${UC}). On néglige les pertes.</p>`,
+      parties: [{ type: 'sci', calc: true, q: 'Calcule l\'énergie Q reçue par l\'eau (3 chiffres significatifs).', label: 'Q =', valeur: Q, unite: 'J', cs: 3, rel: .01,
+        diag: v => diagQ(v, .8, 4180, 20, 80),
+        solution: calc(`Q = 0,80 × 4 180 × (80 − 20) ≈ ${c_('2,01 × 10<sup>5</sup> J')}`) },
+      { type: 'nombre', calc: true, q: 'Calcule la durée du chauffage, en secondes (3 chiffres significatifs).', label: 'Δt =', valeur: Q / 1200, unite: 's', signe: false, rel: .01, affiche: '167',
+        diag: v => (proche(v, Q * 1200, .02) ? 'On <b>divise</b> l\'énergie par la puissance : Δt = Q / P.' : proche(v, 1200 / Q, .02) ? 'C\'est l\'inverse : Δt = Q / P.' : proche(v, Q / 72000, .02) ? 'C\'est en minutes : la question demande des secondes.' : 'Δt = Q / P, avec Q en J et P en W.'),
+        solution: calc(`Δt = ${CE.fr('Q', 'P')} = ${CE.fr('2,01 × 10<sup>5</sup> J', '1 200 W')} ≈ ${c_('167 s')}`) + '<p>Un peu moins de 3 minutes.</p>' }] },
+  ]);
+  return carte;
+}
+
 /* ---------- À retenir ---------- */
 function aRetenir(c) {
   const carte = c.carte('À retenir');
-  c.ajouter(carte, `<div class="cle"><p class="crs-formule">Q = m × c × (${Tf} − ${Ti})</p><p>Q en J, m en kg, c en ${UC} ; ${Tf} − ${Ti} en K ou en °C.</p></div>
+  c.ajouter(carte, `<div class="cle"><p class="crs-formule">Q = m × c × (${Tf} − ${Ti})</p><p>Q en J, m en kg, c en ${UC} ; ${Tf} − ${Ti} en K ou en °C.</p></div>
     <div class="cle"><p>c dépend de l'état : glace 2 090, eau liquide 4 180, vapeur 2 010 ${UC}. Températures négatives : écris les parenthèses.</p></div>
     <div class="cle"><p>Q > 0 : énergie reçue (le corps chauffe) ; Q < 0 : énergie cédée (il refroidit).</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur Q = m c ΔT →</a>
+    <div class="cle"><p>Durée du chauffage : Δt = Q / P (Q en J, P en W, Δt en s).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur Q = m c ΔT →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_4_cours.html">Module 4 : énergie et changement d'état</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html">Fiche récapitulative</a></div>`);
   return carte;
 }
 
-new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, etape4, aRetenir]);
 CE.menu('module_3_cours');
 </script>
 </body>

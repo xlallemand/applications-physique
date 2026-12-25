@@ -22,6 +22,10 @@
    Illustrations de mise en situation : on filme l'onde (graphe du
    haut), un stylo suit le signal sur un papier qui défile (bas).
 
+   Défi « mesurer la célérité » : f, c et la forme sont tirés au hasard
+   et cachés ; l'élève lit T sur le graphe du bas, λ sur celui du haut,
+   puis calcule c = λ / T.
+
    API : DP.etat (lecture seule, pour les tests).
    ============================================================ */
 const DP = (function () {
@@ -29,7 +33,7 @@ const DP = (function () {
 
   const D = 4;                         // distance émetteur – récepteur (m)
   const BASE = 0.5;                    // vitesse de base de l'animation (« × 1 » : 0,5 s simulée par seconde)
-  const NB = ' ';                 // espace insécable
+  const NB = '\u00a0';            // espace insécable
   const UC = 'm·s<sup>−1</sup>';       // unité de la célérité
 
   // ---------- Motifs de période 1 ----------
@@ -58,6 +62,7 @@ const DP = (function () {
     lecture: false, vitesse: 1,         // animation
     masque: false,                      // valeurs T et λ masquées
     demo: null,                         // { phase: 'attente' | 'suivi' | 'fin', t1 }
+    defi: null,                         // défi en cours : { etape, erreurs, T, l } (T et l : valeurs lues par l'élève)
     periodes: false                     // doubles flèches λ et T affichées
   };
   const T = () => 1 / etat.f;
@@ -112,7 +117,8 @@ const DP = (function () {
 
   // tout recommence à t = 0 (changement de réglage, Recommencer)
   function zero() {
-    etat.t = 0; etat.demo = null;
+    etat.t = etat.defi ? t0() + 4 * T() : 0;            // défi : le signal reçu est déjà tracé
+    etat.demo = null;
     rendre();
   }
 
@@ -171,7 +177,7 @@ const DP = (function () {
       const x1 = D, xc = Math.min(Lm, x1 + etat.c * (t - d.t1));     // la crête part de R
       s += `<rect class="dp-bande" x="${n2(X(x1))}" y="${m.h}" width="${n2(X(xc) - X(x1))}" height="${n2(ph)}"/>`;
       const hF = m.h + ph - 12;
-      const txt = d.phase === 'fin' ? (etat.masque ? 'λ' : 'λ = ' + fmt(l) + NB + 'm') : 'distance parcourue';
+      const txt = d.phase === 'fin' ? (etat.masque ? 'λ' : 'λ = ' + fmt(l) + NB + 'm') : 'distance parcourue';
       demoDessus = fleche(X(x1), X(xc), hF) +
         (X(xc) - X(x1) > txt.length * 7.5 + 10 || d.phase === 'fin' ? `<text class="dp-fleche-t" x="${n2((X(x1) + X(xc)) / 2)}" y="${n2(hF - 7)}">${txt}</text>` : '') +
         // animation finie : « distance parcourue » reste affiché au-dessus de λ
@@ -245,7 +251,7 @@ const DP = (function () {
       const ta = Math.max(deb, d.t1), tb = Math.min(t, d.t1 + per);
       s += `<rect class="dp-bande" x="${n2(X(ta))}" y="${m.h}" width="${n2(Math.max(0, X(tb) - X(ta)))}" height="${n2(ph)}"/>`;
       const hF = m.h + ph - 12;
-      const txt = d.phase === 'fin' ? (etat.masque ? 'T' : 'T = ' + fmt(per) + NB + 's') : 'durée écoulée';
+      const txt = d.phase === 'fin' ? (etat.masque ? 'T' : 'T = ' + fmt(per) + NB + 's') : 'durée écoulée';
       demoDessus = fleche(X(ta), X(tb), hF) +
         (X(tb) - X(ta) > txt.length * 7.5 + 10 || d.phase === 'fin' ? `<text class="dp-fleche-t" x="${n2((X(ta) + X(tb)) / 2)}" y="${n2(hF - 7)}">${txt}</text>` : '') +
         // animation finie : « durée écoulée » reste affiché au-dessus de T
@@ -286,9 +292,9 @@ const DP = (function () {
   // ---------- Panneau : valeurs et message ----------
   let dernierMsg = '';
   function panneau() {
-    $('dp-t').textContent = 't = ' + fixe(etat.t, 2) + NB + 's';
-    $('dp-vf').textContent = 'f = ' + fixe(etat.f, 1) + NB + 'Hz';
-    $('dp-vc').innerHTML = 'c = ' + fixe(etat.c, 1) + NB + UC;
+    $('dp-t').textContent = 't = ' + fixe(etat.t, 2) + NB + 's';
+    $('dp-vf').textContent = 'f = ' + fixe(etat.f, 1) + NB + 'Hz';
+    $('dp-vc').innerHTML = 'c = ' + fixe(etat.c, 1) + NB + UC;
     $('dp-vT').innerHTML = etat.masque ? '<span class="dp-cache">?</span>' : fmt(T()) + NB + 's';
     $('dp-vl').innerHTML = etat.masque ? '<span class="dp-cache">?</span>' : fmt(lam()) + NB + 'm';
     const d = etat.demo;
@@ -309,10 +315,10 @@ const DP = (function () {
       classe = 'dp-fin';
       h = etat.masque
         ? `<p>Pendant une période <b>T</b>, la crête marquée a parcouru une longueur d'onde <b>λ</b>.</p>` +
-          `<p>Vitesse = distance / durée : <span class="dp-calc">c = λ / T</span>, donc <span class="dp-calc">λ = c × T = c / f</span>.</p>`
-        : `<p>Pendant une période T = ${fmt(T())}${NB}s, la crête marquée a parcouru ${fmt(lam())}${NB}m : c'est une longueur d'onde <b>λ</b>.</p>` +
-          `<p>Vitesse = distance / durée :<br><span class="dp-calc">c = λ / T = ${fmt(lam())} / ${fmt(T())} = ${fmt(lam() / T())}${NB}${UC}</span></p>` +
-          `<p>Comme T = 1 / f : <span class="dp-calc">λ = c × T = c / f</span>.</p>`;
+          `<p>Vitesse = distance / durée : <span class="dp-calc">c = λ / T</span>, donc <span class="dp-calc">λ = c × T = c / f</span>.</p>`
+        : `<p>Pendant une période T = ${fmt(T())}${NB}s, la crête marquée a parcouru ${fmt(lam())}${NB}m : c'est une longueur d'onde <b>λ</b>.</p>` +
+          `<p>Vitesse = distance / durée :<br><span class="dp-calc">c = λ / T = ${fmt(lam())} / ${fmt(T())} = ${fmt(lam() / T())}${NB}${UC}</span></p>` +
+          `<p>Comme T = 1 / f : <span class="dp-calc">λ = c × T = c / f</span>.</p>`;
     }
     if (h + classe !== dernierMsg) {
       msg.innerHTML = h; msg.className = 'dp-message ' + classe; dernierMsg = h + classe;
@@ -360,16 +366,22 @@ const DP = (function () {
     avancer(T() / 20);
     rendre();
   });
+  // téléphone : les graphes reviennent à l'écran quand on y affiche quelque chose
+  function versGraphes() {
+    if (matchMedia('(max-width: 640px)').matches) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
   $('dp-zero').addEventListener('click', zero);
   bSuivre.addEventListener('click', () => {
     if (etat.demo && etat.demo.phase === 'fin') etat.demo = null;
     suivre();
+    versGraphes();
   });
   bPeriodes.addEventListener('click', () => {
     etat.periodes = !etat.periodes;
     bPeriodes.setAttribute('aria-pressed', etat.periodes);
     bPeriodes.textContent = etat.periodes ? 'Masquer les périodes' : 'Afficher les périodes';
     rendre();
+    if (etat.periodes) versGraphes();
   });
   bMasquer.addEventListener('click', () => {
     etat.masque = !etat.masque;
@@ -378,8 +390,93 @@ const DP = (function () {
     rendre();
   });
 
+  // ---------- Défi : mesurer T et λ, calculer c ----------
+  const zDefi = $('dp-defi'), ecran = document.querySelector('.dp-ecran');
+  const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
+  const proche = (v, x, tol) => Math.abs(v - x) <= Math.abs(x) * tol + 1e-9;
+  // les trois étapes : question, juste ou non, message selon l'erreur
+  const ETAPES = [
+    { nom: 'T', unite: 's', q: 'Mesure la <b>période T</b>.', vrai: () => T(),
+      juste: v => proche(v, T(), 0.1),
+      diag: v => proche(v, lam(), 0.1) ? `${fmt(v)}, c'est la période spatiale λ : tu as lu le graphe du haut (x en m). T se lit sur celui du <b>bas</b>, gradué en secondes.`
+        : proche(v, T() / 2, 0.1) ? 'Tu as mesuré une demi-période : va d\'une crête à la crête <b>suivante</b>.'
+        : [2, 3, 4].some(n => proche(v, n * T(), 0.05)) ? 'Tu as compté plusieurs périodes : divise la durée lue par leur nombre.'
+        : 'Sur le graphe du <b>bas</b>, lis la durée entre deux crêtes voisines (ou sur plusieurs périodes, puis divise).' },
+    { nom: 'λ', unite: 'm', q: 'Mesure la <b>longueur d\'onde λ</b>.', vrai: () => lam(),
+      juste: v => proche(v, lam(), 0.1),
+      diag: v => proche(v, T(), 0.1) ? `${fmt(v)}, c'est la période T : tu as lu le graphe du bas (t en s). λ se lit sur celui du <b>haut</b>, gradué en mètres.`
+        : proche(v, lam() / 2, 0.1) ? 'Tu as mesuré une demi-longueur d\'onde : va d\'une crête à la crête <b>suivante</b>.'
+        : [2, 3, 4].some(n => proche(v, n * lam(), 0.05)) ? 'Tu as compté plusieurs longueurs d\'onde : divise la distance lue par leur nombre.'
+        : proche(v, D, 0.02) ? 'C\'est la distance entre E et R. λ est la distance entre deux crêtes voisines.'
+        : 'Sur le graphe du <b>haut</b>, lis la distance entre deux crêtes voisines.' },
+    { nom: 'c', unite: UC, q: 'Calcule la <b>célérité c</b> de l\'onde avec tes mesures.', calc: true, vrai: () => etat.defi.l / etat.defi.T,
+      juste: v => proche(v, etat.defi.l / etat.defi.T, 0.03),
+      diag: v => proche(v, etat.defi.T / etat.defi.l, 0.03) ? 'Tu as calculé T / λ. Une vitesse est une distance divisée par une durée.'
+        : proche(v, etat.defi.T * etat.defi.l, 0.03) ? 'Tu as multiplié λ par T. Une vitesse est une distance <b>divisée</b> par une durée.'
+        : 'Pendant une période T, l\'onde avance de λ : c = distance / durée.' }
+  ];
+  function tirerDefi() {
+    const hasard = t => t[Math.floor(Math.random() * t.length)];
+    // λ entre 1,3 et 4 m (assez large pour être lue) ; c ≥ 1,3 : T et λ jamais confondus
+    const couples = [];
+    [0.5, 0.8, 1, 1.25, 2].forEach(f => { for (let k = 13; k <= 30; k++) { const l = k / 10 / f; if (l >= 1.3 && l <= 4) couples.push([f, k / 10]); } });
+    const [f, c] = hasard(couples);
+    etat.f = f; etat.c = c; etat.forme = hasard(['sin', 'cplx']);
+    etat.defi = { etape: 0, erreurs: 0, T: 0, l: 0 };
+    lecture(false);
+    zero();
+    ecranDefi();
+    versGraphes();
+  }
+  function ecranDefi() {
+    const d = etat.defi, e = ETAPES[d.etape];
+    const lus = [d.T && `<p class="dp-fait">✓ T = ${fmt(d.T)}${NB}s</p>`, d.l && `<p class="dp-fait">✓ λ = ${fmt(d.l)}${NB}m</p>`].filter(Boolean).join('');
+    zDefi.innerHTML = `<p class="dp-lab">Défi${e ? `${NB}: ${d.etape + 1} sur 3` : ' terminé'}</p>` + lus + (e
+      ? `<p class="dp-q">${e.q}</p>
+         <div class="dp-saisie"><label for="dp-rep">${e.nom} =</label><input id="dp-rep" type="text" inputmode="decimal" autocomplete="off"><span>${e.unite}</span>${e.calc ? CALC : ''}<button type="button" class="btn-primary" data-d="valider">Valider</button></div>`
+      : `<p class="dp-fait">✓ c = λ / T</p><p class="dp-fait">✓ c = ${fmt(d.l)} / ${fmt(d.T)}</p><p class="dp-fait">✓ c ≈ ${fmt(d.l / d.T, 2)}${NB}${UC}</p>
+         <p>Valeur réglée${NB}: c = ${fixe(etat.c, 1)}${NB}${UC}.${fmt(d.l / d.T, 2) === fixe(etat.c, 1) ? '' : ' L\'écart vient de la lecture des graphes.'}</p>`) +
+      `<div class="dp-message" data-d="retour" aria-live="polite" hidden></div>
+       <div class="dp-defi-bas">${e ? '<button type="button" class="btn-small" data-d="reponse" hidden>Afficher la réponse</button>' : '<button type="button" class="btn-primary" data-d="autre">Autre défi</button>'}<button type="button" class="btn-small" data-d="quitter">Quitter le défi</button></div>`;
+    const champ = $('dp-rep');
+    if (champ && matchMedia('(hover: hover)').matches) champ.focus({ preventScroll: true });
+    if (!e && !matchMedia('(min-width: 900px)').matches) zDefi.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  const noter = v => { const d = etat.defi; if (d.etape === 0) d.T = v; else if (d.etape === 1) d.l = v; d.etape++; d.erreurs = 0; ecranDefi(); };
+  function validerDefi() {
+    const e = ETAPES[etat.defi.etape], v = parseFloat($('dp-rep').value.trim().replace(',', '.')), r = zDefi.querySelector('[data-d="retour"]');
+    if (v > 0 && e.juste(v)) return noter(v);
+    r.hidden = false;
+    r.innerHTML = v > 0 ? `<p>${e.diag(v)}</p>` : '<p>Écris un nombre (avec une virgule si besoin).</p>';
+    if (v > 0) { etat.defi.erreurs++; zDefi.querySelector('[data-d="reponse"]').hidden = false; }
+    r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function quitterDefi() {
+    etat.defi = null;
+    zDefi.hidden = true; ecran.classList.remove('en-defi');
+    // on retrouve les réglages affichés dans le panneau
+    etat.f = Number($('dp-f').value); etat.c = Number($('dp-c').value);
+    etat.forme = document.querySelector('[data-forme][aria-pressed="true"]').dataset.forme;
+    lecture(false);
+    zero();
+  }
+  $('dp-bdefi').addEventListener('click', () => {
+    if (etat.periodes) bPeriodes.click();                // les flèches λ et T donneraient la réponse
+    zDefi.hidden = false; ecran.classList.add('en-defi');
+    tirerDefi();
+  });
+  zDefi.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-d]'), a = b && b.dataset.d;
+    if (a === 'valider') validerDefi();
+    else if (a === 'reponse') noter(ETAPES[etat.defi.etape].vrai());
+    else if (a === 'autre') tirerDefi();
+    else if (a === 'quitter') quitterDefi();
+  });
+  zDefi.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'dp-rep') { ev.preventDefault(); validerDefi(); } });
+
   // ---------- Navigation et plein écran ----------
-  SOM.init({ nom: 'Double périodicité d\'une onde', id: 'double-periodicite', plan: [] });
+  // titre court sur téléphone : le bandeau ne le coupe pas
+  SOM.init({ nom: matchMedia('(max-width: 640px)').matches ? 'Double périodicité' : 'Double périodicité d\'une onde', id: 'double-periodicite', plan: [] });
   SOM.menu('accueil');
   PLEIN.bouton();   // bouton plein écran commun (assets/plein-ecran.js), dans le bandeau du haut
 

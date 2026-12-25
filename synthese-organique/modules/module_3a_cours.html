@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : catégories de réactions — Synthèse organique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sor.css">
+<link rel="stylesheet" href="../../assets/orga.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sor.js"></script>
+<script src="../../assets/orga.js"></script>
+<script src="../../assets/orga-dessin.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 1 / 3</span>
+    <h2 class="er-titre">Catégories de réactions</h2>
+    <p class="er-contexte">Pour choisir une réaction dans une synthèse, on la classe dans une <b>catégorie</b> en comparant les réactifs et les produits : substitution, addition, élimination, oxydoréduction ou acide-base.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3a : catégories de réactions (molécules dessinées par ORGA, formules topologiques).
+   1. Substitution (acide salicylique → aspirine) et addition (Br2 sur une C=C ; H2 et ouverture d'un cycle)
+   2. Élimination (cyclohexanol → cyclohexène ; acide hexanedioïque → cyclopentanone + CO2 + H2O)
+   3. Oxydoréduction (alcool → aldéhyde) et acide-base (échange de H+)
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, reaction: R, optionsCat } = SOR;
+const H2O = { t: 'H<sub>2</sub>O' };
+// À toi : une réaction dessinée et sa catégorie
+const partieCat = (termes, bonne, solution) => ({ type: 'choix', q: `${R(termes)}<p>Catégorie de cette réaction :</p>`, options: optionsCat(), bonne, melanger: false,
+  indices: { substitution: 'Un atome ou un groupe a-t-il été remplacé par un autre ?', addition: 'Tous les atomes des réactifs se retrouvent-ils dans un seul produit ?', elimination: 'Une liaison double ou un cycle apparaît-il, avec une petite molécule éliminée ?', redox: 'Y a-t-il un oxydant ou un réducteur (MnO<sub>4</sub><sup>−</sup>, Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>…) ?', acidobase: 'Un ion H<sup>+</sup> est-il échangé ?' },
+  solution: `<p>${solution}</p>` });
+
+/* ---------- 1. Substitution et addition ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Substitution et addition');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Substitution.</b> Un atome ou un groupe d'atomes est <b>remplacé</b> par un autre.</p></div>
+      ${R([{ s: 'OC(=O)C1=CC=CC=C1O', nom: 'acide salicylique', entourer: true }, '+', { s: 'CC(=O)O', nom: 'acide éthanoïque' }, '→', { s: 'CC(=O)OC1=CC=CC=C1C(=O)O', nom: 'aspirine', entourer: true }, '+', H2O])}
+      <p>Le –H du groupe hydroxyle de l'acide salicylique est remplacé par –CO–CH<sub>3</sub>.</p>
+      <div class="cle"><p><b class="cle-titre">Addition.</b> Tous les atomes des réactifs se retrouvent dans <b>un seul produit</b> ; une liaison double (ou un cycle) <b>disparaît</b>.</p></div>
+      ${R([{ s: 'CC=CC', nom: 'but-2-ène' }, '+', { t: 'Br<sub>2</sub>' }, '→', { s: 'CC(Br)C(Br)C', nom: '2,3-dibromobutane' }])}
+      ${R([{ s: 'C1CC1', nom: 'cyclopropane' }, '+', { t: 'H<sub>2</sub>' }, '→', { s: 'CCC', nom: 'propane' }])}
+    </div>`);
+  c_.aToi(carte, [
+    { titre: 'Substitution ou addition ?', parties: [
+      partieCat([{ s: 'CCBr', nom: 'bromoéthane' }, '+', { t: 'HO<sup>−</sup>' }, '→', { s: 'CCO', nom: 'éthanol' }, '+', { t: 'Br<sup>−</sup>' }], 'substitution', 'Br est remplacé par OH : substitution.'),
+      partieCat([{ s: 'CC=C', nom: 'propène' }, '+', H2O, '→', { s: 'CC(C)O', nom: 'propan-2-ol' }], 'addition', 'La double liaison disparaît, un seul produit : addition.')] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Élimination ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Élimination');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Élimination.</b> Une petite molécule (H<sub>2</sub>O, CO<sub>2</sub>, HCl…) est éliminée ; une <b>liaison double</b> ou un <b>cycle apparaît</b>. C'est l'inverse d'une addition.</p></div>
+      ${R([{ s: 'OC1CCCCC1', nom: 'cyclohexanol' }, { fleche: 'H<sup>+</sup>, Δ' }, { s: 'C1=CCCCC1', nom: 'cyclohexène' }, '+', H2O])}
+      ${R([{ s: 'OC(=O)CCCCC(=O)O', nom: 'acide hexanedioïque' }, '→', { s: 'O=C1CCCC1', nom: 'cyclopentanone' }, '+', { t: 'CO<sub>2</sub>' }, '+', H2O])}
+    </div>
+    ${exemple(demo(['Cyclohexanol → cyclohexène : une liaison C=C apparaît, H<sub>2</sub>O est éliminée.', 'Acide hexanedioïque → cyclopentanone : un cycle apparaît.', '> Deux éliminations.']))}`);
+  c_.aToi(carte, [
+    { titre: 'Élimination ou addition ?', parties: [
+      partieCat([{ s: 'CCC(C)(C)O', nom: '2-méthylbutan-2-ol' }, '→', { s: 'CC=C(C)C', nom: '2-méthylbut-2-ène' }, '+', H2O], 'elimination', 'Une double liaison apparaît, l\'eau est éliminée : élimination.'),
+      partieCat([{ s: 'C=C', nom: 'éthène' }, '+', { t: 'HCl' }, '→', { s: 'CCCl', nom: 'chloroéthane' }], 'addition', 'La double liaison disparaît, un seul produit : addition.')] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Oxydoréduction et acide-base ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Oxydoréduction et acide-base');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b class="cle-titre">Oxydoréduction.</b> Transfert d'électrons entre un oxydant et un réducteur. Exemple : un alcool primaire est <b>oxydé</b> en aldéhyde (puis en acide carboxylique) par l'ion permanganate MnO<sub>4</sub><sup>−</sup> ou dichromate Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>.</p></div>
+      ${R([{ s: 'CCCO', nom: 'propan-1-ol' }, { fleche: 'oxydant' }, { s: 'CCC=O', nom: 'propanal' }])}
+      <div class="cle"><p><b class="cle-titre">Acide-base.</b> Échange d'un ion <b>H<sup>+</sup></b> entre un acide et une base.</p></div>
+      <p class="crs-formule">CH<sub>3</sub>COOH + HO<sup>−</sup> → CH<sub>3</sub>COO<sup>−</sup> + H<sub>2</sub>O</p>
+    </div>`);
+  c_.aToi(carte, [
+    { titre: 'Quelle catégorie ?', parties: [
+      partieCat([{ s: 'CC(O)C', nom: 'propan-2-ol' }, { fleche: 'MnO<sub>4</sub><sup>−</sup>' }, { s: 'CC(=O)C', nom: 'propanone' }], 'redox', 'L\'alcool est oxydé par l\'ion permanganate : oxydoréduction.'),
+      { type: 'choix', q: '<p class="crs-formule">C<sub>6</sub>H<sub>5</sub>COOH + HO<sup>−</sup> → C<sub>6</sub>H<sub>5</sub>COO<sup>−</sup> + H<sub>2</sub>O</p><p>Catégorie de cette réaction :</p>', options: optionsCat(), bonne: 'acidobase', melanger: false,
+        indice: 'L\'acide benzoïque cède un ion H<sup>+</sup> à l\'ion hydroxyde.', solution: '<p>Échange d\'un ion H<sup>+</sup> : réaction acide-base.</p>' }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p><b>Substitution</b> : un atome ou groupe remplacé par un autre.</p><p><b>Addition</b> : un seul produit, une liaison double ou un cycle disparaît.</p><p><b>Élimination</b> : une petite molécule éliminée, une liaison double ou un cycle apparaît.</p></div>
+    <div class="cle"><p><b>Oxydoréduction</b> : transfert d'électrons (alcool → aldéhyde, cétone, acide).</p><p><b>Acide-base</b> : échange d'un ion H<sup>+</sup>.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3b_cours.html">Cours : protection et synthèse multi-étapes →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#categories">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+SOR.menu('module_3a_cours');
+</script>
+</body>
+</html>

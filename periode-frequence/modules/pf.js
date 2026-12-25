@@ -27,8 +27,9 @@
   /* ---------- Plan de l'application (sommaire, accueil, progression) ---------- */
   const PLAN = [
     { n: 1, titre: 'Le motif élémentaire', desc: 'Signal périodique ou non, puis repérer le motif qui se répète',
+      fiche: 'fiche_1',
       parties: [{ nom: 'Le motif élémentaire', entrainement: 'module_1_manip', noms: { entrainement: 'Manipulation : le motif élémentaire' } }] },
-    { n: 2, titre: 'Mesurer T et calculer f', desc: 'Une période, plusieurs périodes, puis la règle et le tableau ; f = 1 / T', fiche: 'fiche_2',
+    { n: 2, titre: 'Mesurer T et calculer f', desc: 'Une période, plusieurs périodes, puis la règle et le tableau ; f = 1 / T', fiche: 'fiche_2',
       parties: [{ nom: 'Mesurer T et calculer f', entrainement: 'module_2_manip', noms: { entrainement: 'Manipulation : mesurer T et calculer f' } }] },
     { n: 3, titre: 'Oscilloscope', desc: 'Compter les carreaux, puis utiliser les curseurs ; T puis f', fiche: 'fiche_3', sousModules: true,
       parties: [{ nom: 'Compter les carreaux', slug: 'carreaux', simulation: 'module_3a_carreaux', noms: { simulation: 'Simulateur : compter les carreaux' } },
@@ -242,7 +243,7 @@
     let rendues = 0, finies = 0;
     function partie() {
       const p = q.parties[rendues++];
-      const num = n > 1 && mode === 'serie' ? `<p class="ph-partie-num">Question ${rendues} / ${n}</p>` : '';
+      const num = n > 1 && mode === 'serie' ? `<p class="ph-partie-num">Question ${rendues} / ${n}</p>` : '';
       const d = el('div', 'ph-partie', `${num}${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="ph-partie-zone"></div><div class="ph-partie-retour" aria-live="polite"></div>
         <div class="ph-partie-aide"${mode === 'manip' ? ' hidden' : ''}><button type="button" class="btn-small">Afficher la réponse</button></div>`);
       zone.appendChild(d);
@@ -313,7 +314,7 @@
       app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(opts.questions); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -351,7 +352,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : refais les manipulations des modules 2 et 3, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -389,40 +390,40 @@
     const Ts = o.T * Math.pow(10, k);                          // période de l'élève, en s
     const exS = (o.exact != null ? o.exact : o.T) * Math.pow(10, k);
     const fJ = 1 / Ts, fEx = 1 / exS;
-    const unitePref = u === 'µs' ? '1 µs = 10<sup>−6</sup> s' : '1 ms = 10<sup>−3</sup> s';
+    const unitePref = u === 'µs' ? '1 µs = 10<sup>−6</sup> s' : '1 ms = 10<sup>−3</sup> s';
     const parties = [];
     if (k) {
       parties.push({
         type: 'nombre', sci: true,
         q: `Convertis ${sym} en secondes.`,
-        label: `${sym} = ${fmt(o.T)} ${u} =`, unite: 's',
+        label: `${sym} = ${fmt(o.T)} ${u} =`, unite: 's',
         aide: `Écris le nombre, puis l'exposant de 10 (laisse 0 si tu écris un nombre décimal comme 0,002).`,
         lien: revois(['conversions']),
         verifier(v) {
           if (proche(v, Ts, 0.012) || proche(v, exS, 0.012)) return { ok: true };
           if (proche(v, o.T * Math.pow(10, -k), 0.02)) return { diag: `${unitePref} : ${sym} en secondes est plus petit que ${sym} en ${u}.` };
           if (proche(v, o.T, 0.02)) return { diag: `Tu as recopié la valeur en ${u} : convertis-la en secondes (${unitePref}).` };
-          if (u === 'ms' && proche(v, o.T * 1e-6, 0.02)) return { diag: '1 ms = 10<sup>−3</sup> s (10<sup>−6</sup> s, c\'est 1 µs).' };
-          if (u === 'µs' && proche(v, o.T * 1e-3, 0.02)) return { diag: '1 µs = 10<sup>−6</sup> s (10<sup>−3</sup> s, c\'est 1 ms).' };
+          if (u === 'ms' && proche(v, o.T * 1e-6, 0.02)) return { diag: '1 ms = 10<sup>−3</sup> s (10<sup>−6</sup> s, c\'est 1 µs).' };
+          if (u === 'µs' && proche(v, o.T * 1e-3, 0.02)) return { diag: '1 µs = 10<sup>−6</sup> s (10<sup>−3</sup> s, c\'est 1 ms).' };
           return { diag: `${unitePref} : multiplie ${fmt(o.T)} par 10<sup>${k === -3 ? '−3' : '−6'}</sup>.` };
         },
-        solution: `${sym} = ${fmt(o.T)} ${u} = ${sciCourt(Ts)} s`,
+        solution: `${sym} = ${fmt(o.T)} ${u} = ${sciCourt(Ts)} s`,
         remplir(ins) { ins[0].value = fmt(+(Ts / Math.pow(10, k)).toPrecision(4)); ins[1].value = String(k).replace('-', MOINS); },
       });
     }
     parties.push({
       type: 'nombre',
       q: `Calcule la fréquence f (2 ou 3 chiffres significatifs).`,
-      label: `f = 1 / ${sym} =`, unite: 'Hz', calc: true,
+      label: `f = 1 / ${sym} =`, unite: 'Hz', calc: true,
       verifier(v) {
         if (proche(v, fJ, 0.02) || proche(v, fEx, 0.025)) return { ok: true };
-        if (k && proche(v, 1 / o.T, 0.03)) return { diag: `Tu as gardé ${sym} en ${u} : dans f = 1 / ${sym}, ${sym} doit être en secondes.` };
+        if (k && proche(v, 1 / o.T, 0.03)) return { diag: `Tu as gardé ${sym} en ${u} : dans f = 1 / ${sym}, ${sym} doit être en secondes.` };
         if (k && proche(v, 1 / (o.T * Math.pow(10, -k)), 0.03)) return { diag: `${unitePref} : ${sym} en secondes est plus petit que ${sym} en ${u}.` };
-        if (proche(v, Ts, 0.03) || proche(v, o.T, 0.03)) return { diag: `f = 1 / ${sym} : la fréquence est l'inverse de la période.` };
-        if (proche(v, fJ / 1000, 0.03)) return { diag: 'Donne f en hertz (Hz), pas en kilohertz : 1 kHz = 10<sup>3</sup> Hz.' };
-        return { diag: `f = 1 / ${sym}, avec ${sym} en secondes : calcule 1 / ${k ? `(${sciCourt(Ts)})` : fmt(Ts)}.` };
+        if (proche(v, Ts, 0.03) || proche(v, o.T, 0.03)) return { diag: `f = 1 / ${sym} : la fréquence est l'inverse de la période.` };
+        if (proche(v, fJ / 1000, 0.03)) return { diag: 'Donne f en hertz (Hz), pas en kilohertz : 1 kHz = 10<sup>3</sup> Hz.' };
+        return { diag: `f = 1 / ${sym}, avec ${sym} en secondes : calcule 1 / ${k ? `(${sciCourt(Ts)})` : fmt(Ts)}.` };
       },
-      solution: () => `f = 1 / ${sym} = 1 / ${k ? `(${sciCourt(Ts)})` : fmt(Ts)} ${egal(fJ)} <b>${court(fJ)} Hz</b>`,
+      solution: () => `f = 1 / ${sym} = 1 / ${k ? `(${sciCourt(Ts)})` : fmt(Ts)} ${egal(fJ)} <b>${court(fJ)} Hz</b>`,
       remplir(ins) { ins[0].value = court(fJ).replace(/\s/g, ''); },
     });
     return parties;

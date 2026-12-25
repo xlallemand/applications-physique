@@ -40,7 +40,7 @@ function partieBande(f, q, viaLambda) {
 }
 function qBandeF(liste, theme) {
   const [f, t] = hasard(liste);
-  return { theme, enonce: OEM.figBandes(), parties: [partieBande(f, `Dans quelle bande est une onde radio de fréquence f = ${t} ?`)] };
+  return { theme, enonce: OEM.figBandes(), parties: [partieBande(f, `Dans quelle bande est une onde radio de fréquence f = ${t} ?`)] };
 }
 const qGHz = () => qBandeF([[2.4e9, '2,4 GHz'], [5e9, '5 GHz'], [10e9, '10 GHz'], [26e9, '26 GHz'], [60e9, '60 GHz'], [1.5e9, '1,5 GHz'], [77e9, '77 GHz']], 'Bande d\'une fréquence (GHz)');
 const qMHz = () => qBandeF([[100e6, '100 MHz'], [446e6, '446 MHz'], [27e6, '27 MHz'], [6e6, '6 MHz'], [800e6, '800 MHz'], [150e6, '150 MHz'], [1.2e6, '1,2 MHz'], [13.56e6, '13,56 MHz']], 'Bande d\'une fréquence (MHz)');
@@ -49,9 +49,9 @@ const qKHz = () => qBandeF([[162e3, '162 kHz'], [135e3, '135 kHz'], [77.5e3, '77
 // bande d'une onde de longueur d'onde donnée : f = c / λ d'abord
 function qBandeL(liste, theme) {
   const [l, t] = hasard(liste), f = C / l, nb = parseFloat(t.replace(',', '.'));
-  return { theme, enonce: `<p>Une onde radio a pour longueur d'onde λ = ${t}.</p>${OEM.figBandes()}`, parties: [
-    { type: 'sci', q: 'Calcule sa fréquence f.', label: 'f =', valeur: f, unite: 'Hz', rel: .02, cs: 2, diag: v => OEM.diagFreq(v, l, nb),
-      solution: calc(`f = ${fr('c', 'λ')} = ${fr(C8, sci(l, 2))} = ${c(sci(f, 2) + ' Hz')} = ${OEM.txtF(f, 2)}`) },
+  return { theme, enonce: `<p>Une onde radio a pour longueur d'onde λ = ${t}.</p>${OEM.figBandes()}`, parties: [
+    { type: 'sci', calc: true, q: 'Calcule sa fréquence f.', label: 'f =', valeur: f, unite: 'Hz', rel: .02, cs: 2, diag: v => OEM.diagFreq(v, l, nb),
+      solution: calc(`f = ${fr('c', 'λ')} = ${fr(C8, sci(l, 2))} = ${c(sci(f, 2) + ' Hz')} = ${OEM.txtF(f, 2)}`) },
     partieBande(f, 'Dans quelle bande est cette onde ?')] };
 }
 const qLm = () => qBandeL([[3, '3,0 m'], [2000, '2,0 km'], [50, '50 m'], [300, '300 m'], [.5, '0,50 m'], [20, '20 m']], 'Bande à partir de λ (m)');
@@ -65,15 +65,16 @@ function qBornes() {
   const voisines = [i - 1, i + 1, i + 3, i - 3].filter(k => k >= 0 && k < 7).slice(0, 3);
   return { theme: 'Bornes d\'une bande', parties: [fq.choix(`Entre quelles fréquences s'étend la bande ${b.id} ?`,
     [o('ok', b.bornes)].concat(voisines.map(k => o('b' + k, OEM.BANDES[k].bornes))), 'ok',
-    { indice: 'Bandes, de la plus haute fréquence à la plus basse : EHF, SHF, UHF, VHF, HF, MF, BF ; chacune couvre un facteur 10, avec des bornes « 3 × 10<sup>n</sup> ».',
+    { indices: Object.fromEntries(voisines.map(k => ['b' + k, `De ${OEM.BANDES[k].bornes}, c'est la bande <b>${OEM.BANDES[k].id}</b> : ses fréquences sont plus ${k < i ? 'hautes' : 'basses'} que celles de la bande ${b.id}.`])),
+      indice: 'Bandes, de la plus haute fréquence à la plus basse : EHF, SHF, UHF, VHF, HF, MF, BF ; chacune couvre un facteur 10, avec des bornes « 3 × 10<sup>n</sup> ».',
       solution: `<p>La bande ${b.id} va de ${b.bornes}.</p>` })] };
 }
 function qLambdaMin() {
   const b = hasard(OEM.BANDES.filter(x => ['UHF', 'VHF', 'HF', 'MF', 'SHF'].includes(x.id))), fmax = b.min * 10, l = C / fmax;
   return { theme: 'Longueurs d\'onde d\'une bande', enonce: `<p>La bande ${b.id} va de ${b.bornes}.</p>`,
-    parties: [fq.nombre('Quelle est la plus petite longueur d\'onde des ondes de cette bande ?', 'λ<sub>min</sub> =', l, 'm', { rel: .01, signe: false,
+    parties: [fq.nombre('Quelle est la plus petite longueur d\'onde des ondes de cette bande ?', 'λ<sub>min</sub> =', l, 'm', { rel: .01, signe: false,
       diag: v => (proche(v, l * 10, .02) ? 'La plus petite longueur d\'onde correspond à la plus <b>grande</b> fréquence de la bande.' : OEM.diagLambda(v, fmax)),
-      solution: calc(`λ<sub>min</sub> = ${fr('c', 'f<sub>max</sub>')} = ${fr(C8, sci(fmax, 1))} = ${c(fmt(+l.toPrecision(3)) + ' m')}`) + '<p>La plus grande fréquence donne la plus petite longueur d\'onde.</p>' })] };
+      solution: calc(`λ<sub>min</sub> = ${fr('c', 'f<sub>max</sub>')} = ${fr(C8, sci(fmax, 1))} = ${c(fmt(+l.toPrecision(3)) + ' m')}`) + '<p>La plus grande fréquence donne la plus petite longueur d\'onde.</p>' })] };
 }
 function qPortee() {
   const [a, b] = melanger([[700e6, '700 MHz'], [26e9, '26 GHz'], [2.6e9, '2,6 GHz'], [162e3, '162 kHz'], [100e6, '100 MHz']]).slice(0, 2).sort((x, y) => x[0] - y[0]);
@@ -98,7 +99,7 @@ function tirage() {
 OEM.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 2 · QUESTIONS', titre: 'Fréquences des télécommunications',
-  intro: '<p class="er-contexte">10 questions : bande d\'une fréquence ou d\'une longueur d\'onde, usages à placer, portée et débit. Donnée : c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup>.</p>',
+  intro: '<p class="er-contexte">10 questions : bande d\'une fréquence ou d\'une longueur d\'onde, usages à placer, portée et débit. Donnée : c = 3,00 × 10<sup>8</sup> m·s<sup>−1</sup>.</p>',
   questions: tirage,
   revoir: { href: 'module_2a_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_3_simulation.html', label: 'Module 3 : modulation →' },

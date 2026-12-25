@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : bilan énergétique et vitesse des électrons — Photons et effet photoélectrique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/equations.css">
+<link rel="stylesheet" href="pho.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<link rel="stylesheet" href="../../assets/bulle.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/dragdrop.js"></script>
+<script src="pho.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/equations.js"></script>
+<script src="../../assets/cours.js"></script>
+<script src="../../assets/bulle.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 3 / 3</span>
+    <h2 class="er-titre">Bilan énergétique et vitesse des électrons</h2>
+    <p class="er-contexte">L'énergie du photon sert d'abord à <b>arracher l'électron</b> (travail d'extraction), le reste devient son <b>énergie cinétique</b> : hν = W<sub>ext</sub> + E<sub>c</sub>. On en déduit la <b>fréquence seuil</b> et la <b>vitesse</b> des électrons.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 1c : bilan énergétique.
+   1. hν = W_ext + E_c ; W_ext = hν_s ; effet si ν > ν_s (λ < λ_s)
+      (exemple : zinc, W_ext = 4,31 eV → ν_s ≈ 1,04 × 10¹⁵ Hz, λ_s ≈ 288 nm)
+   2. E_c = hν − W_ext, E_c = ½ m v², v = √(2 E_c / m) (isoler v avec l'éditeur EQ)
+      (exemple : césium, W_ext = 1,94 eV, λ = 400 nm → E_c ≈ 1,87 × 10⁻¹⁹ J, v ≈ 6,4 × 10⁵ m·s⁻¹)
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, versCours, demo, fr, sci, cs, fmt, proche, rac, H, C, EV, ME, EC, WEXT, MS, NUS, LS } = PHO;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Bilan, travail d'extraction, fréquence seuil ---------- */
+const METS = [{ nom: 'césium', w: 1.94 }, { nom: 'potassium', w: 2.29 }, { nom: 'sodium', w: 2.36 }, { nom: 'cuivre', w: 4.71 }, { nom: 'platine', w: 5.65 }, { nom: 'argent', w: 4.26 }];
+function etape1(c_) {
+  const carte = c_.carte('1. Bilan énergétique et fréquence seuil');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Un photon d'énergie hν arrive sur le métal. Une partie de son énergie sert à arracher l'électron : c'est le <b>travail d'extraction</b> ${WEXT}, propre au métal. Le reste devient l'énergie cinétique ${EC} de l'électron.</p>
+      ${PHO.figBilan()}
+      <div class="cle"><p><b class="cle-titre">Bilan énergétique.</b> Énergie du photon incident = énergie pour arracher un électron + énergie cinétique que gagne l'électron :</p>
+        <p class="crs-formule">hν = ${WEXT} + ${EC}</p></div>
+      <div class="cle"><p><b class="cle-titre">Fréquence seuil.</b> Au seuil, le photon a juste l'énergie pour arracher l'électron (${EC} = 0) :</p>
+        <p class="crs-formule">${WEXT} = h${NUS} = ${fr('hc', LS)}</p>
+        <p>L'effet photoélectrique a lieu si ν > ${NUS}, c'est-à-dire si λ < ${LS}.</p></div>
+    </div>
+    ${exemple(`<p>Le travail d'extraction du zinc vaut ${WEXT} = 4,31 eV.</p>
+      ${demo(['> en joules :', `${WEXT} = 4,31 × 1,60 × 10<sup>−19</sup> ≈ 6,90 × 10<sup>−19</sup> J`, `${WEXT} = h${NUS}`, `⟺ ${NUS} = ${fr(WEXT, 'h')}`, `= ${fr('6,90 × 10<sup>−19</sup>', '6,63 × 10<sup>−34</sup>')}`, `≈ ${c('1,04 × 10<sup>15</sup> Hz')}`,
+        `${LS} = ${fr('c', NUS)}`, `= ${fr('3,00 × 10<sup>8</sup>', '1,04 × 10<sup>15</sup>')}`, '≈ 2,88 × 10<sup>−7</sup> m', `= ${c('288 nm')}`, '> λ < 288 nm : seuls les UV arrachent des électrons au zinc.'])}`)}`);
+  const m = hasard(METS), wj = m.w * EV, nus = wj / H, ls = C / nus;
+  const l = hasard([250, 350, 450, 550, 650]), oui = l < ls * 1e9;
+  c_.aToi(carte, [
+    { titre: 'Fréquence seuil', enonce: `<p>Le travail d'extraction du ${m.nom} vaut ${WEXT} = ${fmt(m.w)} eV, soit ${sci(wj, 3)} J.</p>`, parties: [
+      versCours({ type: 'sci', q: `Calcule sa fréquence seuil ${NUS}.`, label: `${NUS} =`, valeur: nus, unite: 'Hz', calc: true, cs: 3,
+        diag: v => (proche(v, m.w / H, .05) ? `${WEXT} doit être en joules.` : proche(v, H / wj, .05) ? `${NUS} = ${fr(WEXT, 'h')}, pas l'inverse.` : `${WEXT} = h${NUS}, donc ${NUS} = ${fr(WEXT, 'h')}.`),
+        solution: demo([`${NUS} = ${fr(WEXT, 'h')}`, `= ${fr(sci(wj, 3), '6,63 × 10<sup>−34</sup>')}`, `≈ ${sci(nus, 3)} Hz`]) }),
+      versCours({ type: 'nombre', q: `Calcule la longueur d'onde seuil ${LS}, en nanomètres.`, label: `${LS} =`, valeur: ls * 1e9, unite: 'nm', calc: true, rel: .01, signe: false, affiche: fmt(Math.round(ls * 1e9)),
+        diag: v => (proche(v, ls, .02) ? 'Tu as la valeur en mètres : 1 m = 10<sup>9</sup> nm.' : `${LS} = ${fr('c', NUS)}.`),
+        solution: demo([`${LS} = ${fr('c', NUS)}`, `= ${fr('3,00 × 10<sup>8</sup>', sci(nus, 3))}`, `≈ ${sci(ls, 3)} m ≈ ${Math.round(ls * 1e9)} nm`]) }),
+      versCours({ type: 'choix', q: `On éclaire le ${m.nom} avec une radiation de longueur d'onde λ = ${l} nm. L'effet photoélectrique a-t-il lieu ?`, melanger: false,
+        options: [o('oui', 'oui'), o('non', 'non')], bonne: oui ? 'oui' : 'non',
+        indice: `Compare λ à ${LS} : l'effet a lieu si λ < ${LS} (photons plus énergétiques).`,
+        solution: `<p>λ = ${l} nm ${oui ? '<' : '>'} ${LS} ≈ ${Math.round(ls * 1e9)} nm : ${oui ? 'les photons ont assez d\'énergie, l\'effet a lieu' : 'les photons n\'ont pas assez d\'énergie, pas d\'effet'}.</p>` }),
+    ] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Énergie cinétique et vitesse ---------- */
+const GV = { Ec: EC, m: 'm', v: 'v', deux: '2' };
+function etape2(c_) {
+  const carte = c_.carte('2. Énergie cinétique et vitesse des électrons');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p class="crs-formule">${EC} = hν − ${WEXT}  et  ${EC} = ½ m<sub>électron</sub> v<sub>électron</sub><sup>2</sup></p>
+        <p>donc v<sub>électron</sub> = ${rac(fr(`2 ${EC}`, 'm<sub>électron</sub>'))}, avec ${EC} en J, m<sub>électron</sub> = 9,11 × 10<sup>−31</sup> kg, v en ${MS}.</p></div>
+    </div>
+    ${exemple(`<p>Du césium (${WEXT} = 1,94 eV = 3,10 × 10<sup>−19</sup> J) est éclairé à λ = 400 nm.</p>
+      ${demo([`hν = ${fr('h c', 'λ')}`, `= ${fr('6,63 × 10<sup>−34</sup> × 3,00 × 10<sup>8</sup>', '400 × 10<sup>−9</sup>')}`, '≈ 4,97 × 10<sup>−19</sup> J',
+        `${EC} = hν − ${WEXT}`, '= 4,97 × 10<sup>−19</sup> − 3,10 × 10<sup>−19</sup>', `≈ ${c('1,87 × 10<sup>−19</sup> J')}`,
+        `v = ${rac(fr(`2 ${EC}`, 'm'))}`, `= ${rac(fr('2 × 1,87 × 10<sup>−19</sup>', '9,11 × 10<sup>−31</sup>'))}`, `≈ ${c('6,4 × 10<sup>5</sup> ' + MS)}`])}`)}`);
+  const cas = hasard([[1.94, 300], [2.29, 350], [2.36, 250], [4.31, 200], [4.71, 220]]), wj = cas[0] * EV, Ej = H * C / (cas[1] * 1e-9), ec = Ej - wj, v = Math.sqrt(2 * ec / ME);
+  c_.aToi(carte, [
+    { titre: 'Isoler v', enonce: '<p class="er-consigne">Dans l\'éditeur, isole v : glisse les grandeurs d\'un membre à l\'autre, puis utilise l\'outil √ sur les deux membres.</p>', parties: [
+      EQ.partie(EQ.exercice({ eq: 'Ec = [1|deux] m v^2', g: GV, cible: 'v', outils: ['sqrt'],
+        valeurs: () => { const mm = 1 + Math.random() * 9, vv = 1 + Math.random() * 9; return { m: mm, v: vv, Ec: mm * vv * vv / 2, deux: 2 }; },
+        aides: ['Le 2 divise : glisse-le de l\'autre côté du signe =, il multipliera E<sub>c</sub>.', 'm multiplie v<sup>2</sup> : glisse-le de l\'autre côté, il divisera.', 'Applique √ aux deux membres pour passer de v<sup>2</sup> à v.'] }),
+        { solution: `<p>v = ${rac(fr(`2 ${EC}`, 'm'))}</p>` }) ] },
+    { titre: 'Énergie cinétique et vitesse', enonce: `<p>Un métal de travail d'extraction ${WEXT} = ${sci(wj, 3)} J est éclairé par des photons d'énergie hν = ${sci(Ej, 3)} J.</p>`, parties: [
+      versCours({ type: 'sci', q: `Calcule l'énergie cinétique ${EC} des électrons arrachés.`, label: `${EC} =`, valeur: ec, unite: 'J', calc: true, cs: 3,
+        diag: x => (proche(x, Ej + wj, .03) ? `${EC} = hν − ${WEXT} : on soustrait.` : `${EC} = hν − ${WEXT}.`),
+        solution: demo([`${EC} = hν − ${WEXT}`, `= ${sci(Ej, 3)} − ${sci(wj, 3)}`, `≈ ${sci(ec, 3)} J`]) }),
+      versCours({ type: 'sci', q: 'Calcule leur vitesse v.', label: 'v =', valeur: v, unite: MS, calc: true, cs: 2,
+        diag: x => (proche(x, v * v, .05) ? 'Tu as v² : prends la racine carrée.' : proche(x, Math.sqrt(ec / ME), .05) ? `N'oublie pas le 2 : v = ${rac(fr(`2 ${EC}`, 'm'))}.` : `v = ${rac(fr(`2 ${EC}`, 'm'))}, avec m = 9,11 × 10<sup>−31</sup> kg.`),
+        solution: demo([`v = ${rac(fr(`2 ${EC}`, 'm'))}`, `= ${rac(fr(`2 × ${sci(ec, 3)}`, '9,11 × 10<sup>−31</sup>'))}`, `≈ ${sci(v, 2)} ${MS}`]) }),
+    ] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Bilan énergétique : hν = ${WEXT} + ${EC}.</p></div>
+    <div class="cle"><p>${WEXT} = h${NUS} = hc / ${LS} ; effet si ν > ${NUS} (λ < ${LS}).</p></div>
+    <div class="cle"><p>${EC} = hν − ${WEXT} = ½ m v<sup>2</sup>, donc v = ${rac(fr(`2 ${EC}`, 'm'))} (${EC} en J, m en kg).</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions du module 1 →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#bilan">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+PHO.menu('module_1c_cours');
+</script>
+</body>
+</html>

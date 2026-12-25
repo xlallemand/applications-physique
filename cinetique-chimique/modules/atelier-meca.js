@@ -2,7 +2,8 @@
    Atelier « dessiner les flèches courbes » (module 4), sur un écran.
    Outil A de assets/orga-meca.js (« départ puis arrivée », choix du professeur) sur la banque
    d'actes CCH.ACTES (mecanismes.js) : exemples du cours puis mécanismes des exercices.
-   Consigne réglable : sites « d » / « a » demandés, charges des produits à placer, δ à placer
+   Zone de gauche : menu déroulant des actes (exemples du cours, mécanismes des exercices, ✓ une fois réussi),
+   au-dessus de l'acte dessiné. Onglet « Flèches » : outil, puis consigne réglable : sites « d » / « a » demandés, charges des produits à placer, δ à placer
    (seulement pour les actes dont une liaison polarisée est marquée).
    Défis, dans n'importe quel ordre : un acte à une flèche, un acte à deux flèches, un acte avec les
    sites, un acte en plaçant les charges, un acte en plaçant les δ, toutes les étapes d'un même mécanisme.
@@ -22,9 +23,13 @@
   const aDeltas = a => a.r.atomes.some(x => x.delta);
 
   function atelierMeca(zone) {
-    const bouton = a => `<button type="button" data-c="${a.id}" aria-pressed="false"><b>${a.nom}</b> <small>${a.titreTexte}</small><span class="cch-mc-ok" hidden> ✓</span></button>`;
-    const liste = `<p class="cch-p cch-petit"><b>Exemples du cours</b></p><div class="cch-lc-liste" role="group" aria-label="Exemples du cours">${CCH.ACTES.filter(a => COURS_IDS.indexOf(a.id) >= 0).map(bouton).join('')}</div>
-      <p class="cch-p cch-petit"><b>Mécanismes des exercices</b></p><div class="cch-lc-liste" role="group" aria-label="Mécanismes des exercices">${CCH.ACTES.filter(a => COURS_IDS.indexOf(a.id) < 0).map(bouton).join('')}</div>`;
+    // menu déroulant des actes, en deux groupes ; « ✓ » ajouté au libellé d'un acte réussi
+    const libelle = (a, ok) => `${a.nom} · ${a.titreTexte}${ok ? ' ✓' : ''}`;
+    const option = a => `<option value="${a.id}">${libelle(a)}</option>`;
+    const menuActes = `<label class="cch-mc-sel"><span>Mécanisme</span><select data-a="choix" aria-label="Choisir un mécanisme">
+        <optgroup label="Exemples du cours">${CCH.ACTES.filter(a => COURS_IDS.indexOf(a.id) >= 0).map(option).join('')}</optgroup>
+        <optgroup label="Mécanismes des exercices">${CCH.ACTES.filter(a => COURS_IDS.indexOf(a.id) < 0).map(option).join('')}</optgroup>
+      </select></label>`;
     const consigne = `<label class="cch-cocher"><input type="checkbox" data-r="sites"> Sites donneurs «${NB}d${NB}» et accepteurs «${NB}a${NB}» demandés</label>
       <label class="cch-cocher"><input type="checkbox" data-r="charges"> Charges des produits à placer</label>
       <label class="cch-cocher"><input type="checkbox" data-r="deltas"> δ+ et δ− à placer <small>(liaison polarisée)</small></label>`;
@@ -34,16 +39,14 @@
       <div class="cle"><p>Charges des produits${NB}: décompte des électrons de valence «${NB}à lui${NB}» de chaque atome.</p></div></div>`;
     const C_ = CCH.cadre(zone, {
       badge: 'MODULE 4 · ATELIER', titre: 'Dessiner les flèches courbes', cls: 'cch-mc',
-      bande: '<div class="cch-bande" data-a="titre"></div>',
+      bande: `${menuActes}<div class="cch-bande" data-a="titre"></div>`,
       onglets: [
-        { id: 'outil', nom: 'Flèches', sections: ['outil'] },
-        { id: 'liste', nom: 'Mécanismes', sections: ['liste', 'consigne'] },
+        { id: 'outil', nom: 'Flèches', sections: ['outil', 'consigne'] },
         { id: 'defis', nom: 'Défis', sections: ['defis'] },
         { id: 'bilan', nom: 'Bilan', sections: ['bilan'] },
       ],
       sections: [
         { id: 'outil', html: '<div class="cch-mc-ctrl" data-a="ctrl"></div>' },
-        { id: 'liste', html: liste },
         { id: 'consigne', html: `<p class="cch-p cch-petit"><b>Consigne</b></p>${consigne}` },
         { id: 'defis', html: '<div data-a="zoneDefis"></div>' },
         { id: 'bilan', html: bilanHTML },
@@ -70,7 +73,7 @@
       lireReglages();
       inst.reglages = Object.assign({}, st.reglages);
       inst.charger(st.acte);
-      zone.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === st.acte.id)));
+      $('choix').value = st.acte.id;
       $('titre').innerHTML = `<span><b>${st.acte.nom}</b> · ${st.acte.titre}</span><span>${consigneTexte()}</span>`;
       C_.message('');
     }
@@ -81,7 +84,7 @@
       if (r.sites) l.push('les sites d et a');
       return `À placer${NB}: ${l.join(', ').replace(/, ([^,]*)$/, ' et $1')}.`;
     }
-    zone.querySelectorAll('[data-c]').forEach(b => { b.onclick = () => { charger(b.dataset.c); C_.onglet('outil'); }; });
+    $('choix').onchange = () => { charger($('choix').value); C_.onglet('outil'); };
     zone.querySelectorAll('[data-r]').forEach(i => { i.onchange = () => charger(st.acte.id); });
 
     // après chaque validation de l'outil : réussite enregistrée si le résultat est juste
@@ -92,8 +95,8 @@
       if (st.reglages.sites) r.sites = true;
       if (st.reglages.charges === 'placer') r.charges = true;
       if (st.reglages.deltas === 'placer') r.deltas = true;
-      const b = zone.querySelector(`[data-c="${st.acte.id}"] .cch-mc-ok`);
-      if (b) b.hidden = false;
+      const opt = $('choix').querySelector(`option[value="${st.acte.id}"]`);
+      if (opt) opt.textContent = libelle(st.acte, true);
       D.verifier({});
     });
 
@@ -107,7 +110,7 @@
       { t: 'Réussis un acte élémentaire à <b>une seule flèche</b> (par exemple l\'ex.' + NB + '1 du cours).', ok: () => reussi(a => a.fleches.length === 1), preparer: choisirEt('ex1') },
       { t: 'Réussis un acte élémentaire à <b>deux flèches</b> (une liaison se forme, une autre se rompt).', ok: () => reussi(a => a.fleches.length === 2), preparer: choisirEt('ex2b') },
       { t: 'Réussis un acte en indiquant aussi les <b>sites donneurs et accepteurs</b> (consigne «' + NB + 'Sites' + NB + '» cochée).', ok: () => reussi((a, r) => r.sites), preparer: choisirEt('ex3b', { sites: true }) },
-      { t: 'Réussis un acte en plaçant toi-même les <b>charges des produits</b> (outil ⊕' + NB + '⊖, aide${NB}: «' + NB + 'Décompte e<sup>−</sup>' + NB + '»).'.replace('${NB}', NB), ok: () => reussi((a, r) => r.charges), preparer: choisirEt('sn1b', { charges: true }) },
+      { t: 'Réussis un acte en plaçant toi-même les <b>charges des produits</b> (outil ⊕' + NB + '⊖, aide' + NB + ': «' + NB + 'Décompte e<sup>−</sup>' + NB + '»).', ok: () => reussi((a, r) => r.charges), preparer: choisirEt('sn1b', { charges: true }) },
       { t: 'Réussis un acte en plaçant <b>δ+ et δ−</b> sur la liaison polarisée des réactifs.', ok: () => reussi((a, r) => r.deltas), preparer: choisirEt('sn1a', { deltas: true }) },
       { t: `Réussis <b>toutes les étapes d'un même mécanisme</b>${NB}: ${MECANISMES.map(m => m.nom).join(', ')}.`, ok: () => MECANISMES.some(m => m.ids.every(id => st.reussis[id])), preparer: choisirEt('sn1a') },
     ], { bilan: 'Tous les défis sont réussis. Tu sais modéliser un mécanisme par des flèches courbes.' });

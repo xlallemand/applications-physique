@@ -71,7 +71,7 @@ const figPerte = pertes => OS.fig(W => OS.svgPerte({ W: Math.min(W, 640), H: W <
 function perte() {
   const pertes = profil(), k = hasard([3, 4, 5, 6]), f = OCTAVES[k];
   return { theme: 'Perte auditive', enonce: `<p>L'audiogramme médical d'une personne donne sa perte auditive à chaque fréquence (0 dB : audition normale).</p>${figPerte(pertes)}`,
-    parties: [fq.nombre(`Quelle est sa perte auditive à ${fmtHz(f)} ?`, 'perte =', pertes[k], 'dB', { tol: 2.5, signe: false,
+    parties: [fq.nombre(`Quelle est sa perte auditive à ${fmtHz(f)} ?`, 'perte =', pertes[k], 'dB', { tol: 2.5, signe: false,
       diag: v => (pertes.some((x, j) => j !== k && Math.abs(x - v) < 1 && Math.abs(pertes[k] - v) > 2.5) ? `Tu as lu la perte à une autre fréquence : repère le trait de ${fmtHz(f)} (graduations 125, 250, 500, 1 000, 2 000, 4 000, 8 000 Hz).` : 'L\'axe vertical est orienté vers le bas : 0 dB en haut, une ligne tous les 10 dB.'),
       solution: `<p>À ${fmtHz(f)}, le point est à ${c(pertes[k] + ' dB')} : pour être entendu, un son de cette fréquence doit être ${pertes[k]} dB plus fort que pour une oreille normale.</p>` })] };
 }
@@ -79,7 +79,7 @@ function perteZone() {
   const pertes = [hasard([0, 5]), 5, 5, 10, hasard([20, 25]), hasard([40, 45]), hasard([50, 55])];
   return { theme: 'Perte auditive', enonce: `<p>Voici l'audiogramme médical d'une personne âgée (0 dB : audition normale).</p>${figPerte(pertes)}`,
     parties: [fq.choix('Quels sons cette personne entend-elle le moins bien ?', [o('ok', 'Les sons aigus'), o('grave', 'Les sons graves'), o('tous', 'Tous les sons de la même façon')], 'ok',
-      { melanger: false, indices: { grave: 'À gauche (sons graves, petites fréquences), la perte est faible.', tous: 'La perte n\'est pas la même à toutes les fréquences.' },
+      { indices: { grave: 'À gauche (sons graves, petites fréquences), la perte est faible.', tous: 'La perte n\'est pas la même à toutes les fréquences.' },
         solution: '<p>La perte est la plus grande aux hautes fréquences : les sons aigus sont les moins bien entendus.</p>' })] };
 }
 
@@ -87,16 +87,16 @@ function perteZone() {
 function attenuation() {
   const Li = hasard([70, 75, 80, 85, 90, 100]), A = hasard([18, 25, 32, 38, 45]), Lt = Li - A;
   return { theme: 'Atténuation', enonce: `<p>Devant une porte, le niveau sonore est ${Li} dB ; derrière, on mesure ${Lt} dB.</p>`,
-    parties: [fq.nombre('Calcule l\'atténuation A de la porte.', 'A =', A, 'dB', { tol: .01,
-      diag: v => (v === -A ? 'A = L<sub>incidente</sub> − L<sub>transmise</sub> : le niveau incident est le plus grand.' : v === Li + Lt ? 'C\'est une <b>différence</b>.' : 'A = L<sub>incidente</sub> − L<sub>transmise</sub>.'),
-      solution: calc(`A = L<sub>incidente</sub> − L<sub>transmise</sub> = ${Li} − ${Lt} = ${c(A + ' dB')}`) })] };
+    parties: [fq.nombre('Calcule l\'atténuation A de la porte.', 'A =', A, 'dB', { tol: .01,
+      diag: v => (v === -A ? 'A = L<sub>incidente</sub> − L<sub>transmise</sub> : le niveau incident est le plus grand.' : v === Li + Lt ? 'C\'est une <b>différence</b>.' : 'A = L<sub>incidente</sub> − L<sub>transmise</sub>.'),
+      solution: calc(`A = L<sub>incidente</sub> − L<sub>transmise</sub> = ${Li} − ${Lt} = ${c(A + ' dB')}`) })] };
 }
 function transmis() {
   const Li = hasard([75, 82, 88, 95]), A = hasard([22, 30, 36, 41]);
-  return { theme: 'Niveau transmis', enonce: `<p>Un mur a une atténuation A = ${A} dB. Le bruit d'une route arrive dessus avec un niveau de ${Li} dB.</p>`,
-    parties: [fq.nombre('Quel niveau sonore entend-on derrière le mur ?', 'L<sub>transmise</sub> =', Li - A, 'dB', { tol: .01, signe: false,
-      diag: v => (v === Li + A ? 'Le mur <b>atténue</b> : le niveau transmis est plus petit.' : 'L<sub>transmise</sub> = L<sub>incidente</sub> − A.'),
-      solution: calc(`L<sub>transmise</sub> = L<sub>incidente</sub> − A = ${Li} − ${A} = ${c((Li - A) + ' dB')}`) })] };
+  return { theme: 'Niveau transmis', enonce: `<p>Un mur a une atténuation A = ${A} dB. Le bruit d'une route arrive dessus avec un niveau de ${Li} dB.</p>`,
+    parties: [fq.nombre('Quel niveau sonore entend-on derrière le mur ?', 'L<sub>transmise</sub> =', Li - A, 'dB', { tol: .01, signe: false,
+      diag: v => (v === Li + A ? 'Le mur <b>atténue</b> : le niveau transmis est plus petit.' : 'L<sub>transmise</sub> = L<sub>incidente</sub> − A.'),
+      solution: calc(`L<sub>transmise</sub> = L<sub>incidente</sub> − A = ${Li} − ${A} = ${c((Li - A) + ' dB')}`) })] };
 }
 function vitrage() {
   const f = hasard([200, 1000, 1500, 2000, 3000, 4000]);
@@ -104,7 +104,7 @@ function vitrage() {
   return { theme: 'Choisir un matériau', enonce: `<p>Atténuation de deux vitrages en fonction de la fréquence :</p>${OS.fig(W => OS.svgVitrages({ W: Math.min(W, 640), H: W < 480 ? 250 : 270 }))}<p class="os-fig-leg">Courbes simplifiées (exemple)</p>`,
     parties: [fq.choix(`Pour atténuer un bruit de ${fmtHz(f)}, quel vitrage vaut-il mieux choisir ?`, [o('simple', 'Le simple vitrage'), o('double', 'Le double vitrage')], b,
       { melanger: false, indices: { simple: `À ${fmtHz(f)}, la courbe du double vitrage est au-dessus.`, double: `À ${fmtHz(f)}, la courbe du simple vitrage est au-dessus.` },
-        solution: `<p>À ${fmtHz(f)} : simple vitrage ≈ ${Math.round(s)} dB, double vitrage ≈ ${Math.round(d)} dB. Le ${b} vitrage atténue le plus.</p>` })] };
+        solution: `<p>À ${fmtHz(f)} : simple vitrage ≈ ${Math.round(s)} dB, double vitrage ≈ ${Math.round(d)} dB. Le ${b} vitrage atténue le plus.</p>` })] };
 }
 
 /* ---------- Groupe 5 : vocabulaire de la paroi ---------- */

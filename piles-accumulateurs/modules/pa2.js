@@ -169,25 +169,57 @@
     return b;
   }
   function juste(v, p) {
+    if (p.aussi && p.aussi.includes(v)) return true;                 // autre arrondi accepté
     if (p.tol != null) return Math.abs(v - p.valeur) <= p.tol + 1e-12;
     return proche(v, p.valeur, p.rel == null ? .005 : p.rel);
   }
+  /* Arrondi écrit dans la correction : dernier résultat (nombre qui suit = ou ≈) qui est un arrondi de la valeur,
+     avec au moins 2 chiffres, et que la question accepte ; '' si la valeur y est écrite en entier ou s'il n'y en a pas */
+  function commeCorrection(p) {
+    if (!p.valeur || p.entier || Number.isInteger(p.valeur) && Math.abs(p.valeur) < 100) return '';
+    const txt = String(p.solution || p.correction || '').replace(/<sup>/g, '^').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ');
+    const re = /[=≈:]\s*[−-]?((?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:,\d+)?)(?:\s*×\s*10\^([−-]?\d+))?(?![\d,]*\s*(?:×|\^|\/|\+|−\s))/g, v = Math.abs(p.valeur);
+    let m, r = '';
+    while ((m = re.exec(txt))) {
+      if (m[2]) {                                              // a × 10ⁿ : écrit en entier dans la case
+        const n = +m[2].replace('−', '-'), y = lire(m[1]) * Math.pow(10, n);
+        if (/^\d(,\d+)?$/.test(m[1]) && n > 0 && n < 7 && Math.abs(y - v) <= .5 * Math.pow(10, n - (m[1].split(',')[1] || '').length) * (1 + 1e-6) && Math.abs(y - v) <= tolere(p, v)) r = fmt(y);
+        continue;
+      }
+      const t = m[1].replace(/\s/g, ''), x = lire(t), d = (t.split(',')[1] || '').length;
+      if (Math.abs(x - v) < 1e-9 * v) { r = m[1]; continue; }
+      const z = d ? 0 : /0*$/.exec(t)[0].length;               // 2 900 : arrondi à la centaine
+      if (t.replace(/^[0,]+|,/g, '').length - z >= 2 && Math.abs(x - v) <= .5 * Math.pow(10, z - d) * (1 + 1e-6) && Math.abs(x - v) <= tolere(p, v)) r = m[1];
+    }
+    return r && (p.valeur < 0 ? '−' : '') + r;
+  }
+  // plus grand écart accepté par la question
+  const tolere = (p, v) => (p.tol != null ? p.tol : v * (p.rel == null ? .005 : p.rel)) + 1e-12;
+
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
+    if (p.entier) return fmt(p.valeur, 0);
     if (p.cs) return cs(p.valeur, p.cs);
     if (p.dec != null) return fmt(p.valeur, p.dec);
+    const arrondi = commeCorrection(p);                        // sinon : arrondie comme dans la correction
+    if (arrondi) return arrondi;
     if (p.tol != null && p.tol >= 1e-4) return fmt(p.valeur, Math.max(0, Math.ceil(-Math.log10(2 * p.tol) - 1e-9)));
-    return fmt(p.valeur);
+    return courte(p.valeur, p);
   }
+  // valeur exacte si elle est courte, 3 chiffres significatifs sinon (45,8 et pas 45,7666)
+  const courte = (v, p) => Number.isInteger(v) || p.tol != null || p.rel < .005 || Math.abs(v - +v.toPrecision(4)) < 1e-9 * Math.abs(v) ? fmt(v) : fmt(+v.toPrecision(3));
 
-  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.diag(v), p.indice
+  // icône calculatrice après l'unité (p.calc : valeur qui se calcule à la calculatrice, charte §7)
+  const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
+  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.calc, p.diag(v), p.indice
   function pNombre(zone, p, api) {
     const d = el('div', 'ph-valeur');
     if (p.label) d.appendChild(el('span', 'ph-lab', p.label));
     const ch = champ({ signe: p.signe });
     d.appendChild(ch.el);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     ch.input.addEventListener('input', () => api.effacer());
@@ -219,6 +251,7 @@
       const c = champ({ petit: true, aria: m.aria || 'Nombre à compléter' });
       c.m = m; champs.push(c); grp.appendChild(c.el);
     });
+    if (p.calc) grp.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     champs.forEach((c, k) => {
@@ -258,6 +291,7 @@
     s.appendChild(a.el); s.appendChild(el('span', 'ph-x10', '× 10')); s.appendChild(n.el);
     d.appendChild(s);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     [a, n].forEach(c => {
@@ -515,6 +549,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -530,7 +565,21 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
+        const c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.PA2.tout) inst.deplier();
   }
 
@@ -552,7 +601,7 @@
       app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = SOM.sansDoublon(opts.questions); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -598,7 +647,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -768,7 +817,7 @@
       secouer(d);
     }
     bVal.onclick = valider;
-    return { montrer() { champs.forEach(c => { c.input.value = fmt(c.m.v); c.el.classList.remove('ko'); c.desactiver(true); }); bVal.fermer(); } };
+    return { montrer() { champs.forEach(c => { c.input.value = affichage(Object.assign({ valeur: c.m.v }, c.m)); c.el.classList.remove('ko'); c.desactiver(true); }); bVal.fermer(); } };
   }
 
   /* ============================================================
@@ -781,7 +830,7 @@
      ============================================================ */
   function partieAssemblage(o) {
     return { type: 'perso', assemblage: o, q: o.q || `Assemble des cellules (${fmt(o.U)} V ; ${fmt(o.Q)} Ah) pour obtenir une batterie de <b>${fmt(o.cible.U)} V</b> et <b>${fmt(o.cible.Q)} Ah</b>.`,
-      solution: o.solution || `<p>${fmt(o.cible.U / o.U)} cellule${o.cible.U / o.U > 1 ? 's' : ''} en série (${fmt(o.cible.U / o.U)} × ${fmt(o.U)} V = ${fmt(o.cible.U)} V) dans chaque branche, et ${fmt(o.cible.Q / o.Q)} branche${o.cible.Q / o.Q > 1 ? 's' : ''} en dérivation (${fmt(o.cible.Q / o.Q)} × ${fmt(o.Q)} Ah = ${fmt(o.cible.Q)} Ah).</p>`,
+      solution: o.solution || `<p>${fmt(o.cible.U / o.U)} cellule${o.cible.U / o.U > 1 ? 's' : ''} en série (${fmt(o.cible.U / o.U)} × ${fmt(o.U)} V = ${fmt(o.cible.U)} V) dans chaque branche, et ${fmt(o.cible.Q / o.Q)} branche${o.cible.Q / o.Q > 1 ? 's' : ''} en dérivation (${fmt(o.cible.Q / o.Q)} × ${fmt(o.Q)} Ah = ${fmt(o.cible.Q)} Ah).</p>`,
       monter: (zone, api) => assemblage(zone, o, api) };
   }
   function assemblage(zone, o, api) {
@@ -823,8 +872,8 @@
       d.querySelector('[data-v="s"]').textContent = s;
       d.querySelector('[data-v="d"]').textContent = n;
       const U = s * o.U, Q = n * o.Q;
-      res.innerHTML = `<span><b>${s * n}</b> cellule${s * n > 1 ? 's' : ''}</span><span>U = ${s} × ${fmt(o.U)} = <b>${fmt(U)} V</b></span>` +
-        `<span>Q = ${n} × ${fmt(o.Q)} = <b>${fmt(Q)} Ah</b></span><span>E = U × Q = <b>${fmt(+(U * Q).toPrecision(4))} Wh</b></span>`;
+      res.innerHTML = `<span><b>${s * n}</b> cellule${s * n > 1 ? 's' : ''}</span><span>U = ${s} × ${fmt(o.U)} = <b>${fmt(U)} V</b></span>` +
+        `<span>Q = ${n} × ${fmt(o.Q)} = <b>${fmt(Q)} Ah</b></span><span>E = U × Q = <b>${fmt(+(U * Q).toPrecision(4))} Wh</b></span>`;
     }
     d.querySelectorAll('.pa2-as-pas').forEach(b => {
       b.onclick = () => {
@@ -844,9 +893,9 @@
       if (okU && okQ) { figer(); api.reussi(); return; }
       let m;
       if (proche(n * o.U, o.cible.U, .001) && proche(s * o.Q, o.cible.Q, .001)) m = 'Tu as inversé : en <b>série</b>, les tensions s\'additionnent ; en <b>dérivation</b>, les capacités s\'additionnent.';
-      else if (okU) m = `La tension est bonne. Pour changer la capacité, change le nombre de <b>branches en dérivation</b> : Q = nombre de branches × ${fmt(o.Q)} Ah.`;
-      else if (okQ) m = `La capacité est bonne. La tension se règle avec le nombre de cellules <b>en série</b> : U = nombre de cellules × ${fmt(o.U)} V.`;
-      else m = `En série, les tensions s'additionnent (U = nombre de cellules en série × ${fmt(o.U)} V) ; en dérivation, les capacités s'additionnent (Q = nombre de branches × ${fmt(o.Q)} Ah).`;
+      else if (okU) m = `La tension est bonne. Pour changer la capacité, change le nombre de <b>branches en dérivation</b> : Q = nombre de branches × ${fmt(o.Q)} Ah.`;
+      else if (okQ) m = `La capacité est bonne. La tension se règle avec le nombre de cellules <b>en série</b> : U = nombre de cellules × ${fmt(o.U)} V.`;
+      else m = `En série, les tensions s'additionnent (U = nombre de cellules en série × ${fmt(o.U)} V) ; en dérivation, les capacités s'additionnent (Q = nombre de branches × ${fmt(o.Q)} Ah).`;
       api.erreur(m);
       secouer(figZ);
     };
@@ -899,14 +948,15 @@
   const TECHNOS = [
     { nom: 'Plomb-acide', em: [30, 50], fem: 2.1, cycles: '400 - 1 200', usage: 'voitures thermiques, alimentations électriques de secours' },
     { nom: 'Ni-Cd', em: [45, 80], fem: 1.2, cycles: '2 000', usage: 'usages industriels : très fiable, longue durée de vie (12 à 15 ans) ; cadmium polluant et toxique' },
-    { nom: 'Ni-MH', em: [60, 110], fem: 1.2, cycles: '1 500', usage: 'appareils portables, voitures hybrides' },
+    { nom: 'Ni-MH', em: [60, 110], fem: 1.2, cycles: '1 500', usage: 'appareils portables, voitures hybrides (le Li-ion les remplace peu à peu)' },
     { nom: 'Li-ion', em: [150, 250], fem: 3.6, cycles: '500 - 1 000', usage: 'électronique portable, voitures électriques' },
   ];
   const NOTE_LIION = 'Le manuel indique 1 500 - 2 500 Wh·kg<sup>−1</sup> pour le Li-ion : c\'est une coquille (un facteur 10). Les accumulateurs Li-ion stockent en réalité 150 à 250 Wh·kg<sup>−1</sup>.';
   // tableau comparatif (usages : true pour ajouter la colonne des usages)
   function tableauTechnos(usages) {
-    return `<div class="ph-defile"><table class="ph-tableau pa2-technos"><tr><th>Type d'accumulateur</th><th>Énergie massique (Wh·kg<sup>−1</sup>)</th><th>f.é.m. (V)</th><th>Nombre de cycles de charge</th>${usages ? '<th>Utilisation</th>' : ''}</tr>
+    return `<div class="ph-defile"><table class="ph-tableau pa2-technos${usages ? ' pa2-large' : ''}"><tr><th>Type d'accumulateur</th><th>Énergie massique (Wh·kg<sup>−1</sup>)</th><th>f.é.m. (V)</th><th>Nombre de cycles de charge</th>${usages ? '<th class="pa2-usage">Utilisation</th>' : ''}</tr>
       ${TECHNOS.map(t => `<tr><td><b>${t.nom}</b></td><td>${t.em[0]} - ${t.em[1]}${t.nom === 'Li-ion' ? ' *' : ''}</td><td>${fmt(t.fem)}</td><td>${t.cycles}</td>${usages ? `<td class="pa2-usage">${t.usage}</td>` : ''}</tr>`).join('')}</table></div>
+      ${usages ? `<ul class="er-liste pa2-usages">${TECHNOS.map(t => `<li><b>${t.nom}</b> : ${t.usage}.</li>`).join('')}</ul>` : ''}
       <p class="pa2-note">* ${NOTE_LIION}</p>`;
   }
 
@@ -916,9 +966,9 @@
   const PLAN = [
     { n: 1, titre: 'Pile ou accumulateur', desc: 'Conversion d\'énergie, réversibilité, tension à vide, capacité, technologies', fiche: 'fiche_1',
       parties: [{ nom: 'Pile ou accumulateur', cours: 'module_1_cours', questions: 'module_1_questions' }] },
-    { n: 2, titre: 'Capacité et énergie disponible', desc: 'Q = I × Δt, E = U × Q en Wh ou en J', fiche: 'fiche_2',
+    { n: 2, titre: 'Capacité et énergie disponible', desc: 'Q = I × Δt, E = U × Q en Wh ou en J', fiche: 'fiche_2',
       parties: [{ nom: 'Capacité et énergie disponible', cours: 'module_2_cours', questions: 'module_2_questions' }] },
-    { n: 3, titre: 'Énergies massique et volumique', desc: 'E<sub>m</sub> = E / m, E<sub>V</sub> = E / V, tableau de proportionnalité', fiche: 'fiche_3',
+    { n: 3, titre: 'Énergies massique et volumique', desc: 'E<sub>m</sub> = E / m, E<sub>V</sub> = E / V, tableau de proportionnalité', fiche: 'fiche_3',
       parties: [{ nom: 'Énergies massique et volumique', cours: 'module_3_cours', questions: 'module_3_questions' }] },
     { n: 4, titre: 'Branchements', desc: 'En série les tensions s\'additionnent, en dérivation les capacités', fiche: 'fiche_4',
       parties: [{ nom: 'Branchements', cours: 'module_4_cours', questions: 'module_4_questions' }] },

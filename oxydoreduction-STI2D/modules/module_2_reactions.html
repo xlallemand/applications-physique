@@ -41,11 +41,11 @@ var RQ=[
   {halfEq1:{ox:'Ag<span class="sup">+</span>',red:'Ag',e:1},halfEq2:{ox:'Zn<span class="sup">2+</span>',red:'Zn',e:2},reactants:['Zn','Ag<span class="sup">+</span>'],help:'none'},
   {halfEq1:{ox:'Cr<span class="sup">3+</span>',red:'Cr',e:3},halfEq2:{ox:'Cu<span class="sup">2+</span>',red:'Cu',e:2},reactants:['Cr','Cu<span class="sup">2+</span>'],help:'none'},
   {halfEq1:{ox:'Pb<span class="sup">2+</span>',red:'Pb',e:2},halfEq2:{ox:'Ag<span class="sup">+</span>',red:'Ag',e:1},reactants:['Pb','Ag<span class="sup">+</span>'],help:'none'},
-  {halfEq1:{ox:'Sn<span class="sup">4+</span>',red:'Sn<span class="sup">2+</span>',e:2},halfEq2:{ox:'I<span class="sub">2</span>',red:'2I<span class="sup">−</span>',e:2},reactants:['I<span class="sup">−</span>','Sn<span class="sup">4+</span>'],help:'none'},
+  {halfEq1:{ox:'Sn<span class="sup">4+</span>',red:'Sn<span class="sup">2+</span>',e:2},halfEq2:{ox:'I<span class="sub">2</span>',red:'2I<span class="sup">−</span>',e:2},reactants:['Sn<span class="sup">2+</span>','I<span class="sub">2</span>'],help:'none'},
   {halfEq1:{ox:'Fe<span class="sup">2+</span>',red:'Fe',e:2},halfEq2:{ox:'2H<span class="sup">+</span>',red:'H<span class="sub">2</span>',e:2},reactants:['Fe','H<span class="sup">+</span>'],help:'none'},
   {halfEq1:{ox:'Br<span class="sub">2</span>',red:'2Br<span class="sup">−</span>',e:2},halfEq2:{ox:'Sn<span class="sup">4+</span>',red:'Sn<span class="sup">2+</span>',e:2},reactants:['Sn<span class="sup">2+</span>','Br<span class="sub">2</span>'],help:'none'},
   {halfEq1:{ox:'Ag<span class="sup">+</span>',red:'Ag',e:1},halfEq2:{ox:'Al<span class="sup">3+</span>',red:'Al',e:3},reactants:['Al','Ag<span class="sup">+</span>'],help:'none'},
-  {halfEq1:{ox:'Fe<span class="sup">3+</span>',red:'Fe<span class="sup">2+</span>',e:1},halfEq2:{ox:'Br<span class="sub">2</span>',red:'2Br<span class="sup">−</span>',e:2},reactants:['Br<span class="sup">−</span>','Fe<span class="sup">3+</span>'],help:'none'},
+  {halfEq1:{ox:'Fe<span class="sup">3+</span>',red:'Fe<span class="sup">2+</span>',e:1},halfEq2:{ox:'Br<span class="sub">2</span>',red:'2Br<span class="sup">−</span>',e:2},reactants:['Fe<span class="sup">2+</span>','Br<span class="sub">2</span>'],help:'none'},
   {halfEq1:{ox:'Sn<span class="sup">2+</span>',red:'Sn',e:2},halfEq2:{ox:'Cu<span class="sup">2+</span>',red:'Cu',e:2},reactants:['Sn','Cu<span class="sup">2+</span>'],help:'none'},
   {halfEq1:{ox:'Cr<span class="sup">3+</span>',red:'Cr',e:3},halfEq2:{ox:'Zn<span class="sup">2+</span>',red:'Zn',e:2},reactants:['Zn','Cr<span class="sup">3+</span>'],help:'none'}
 ];
@@ -99,15 +99,15 @@ function uniqueSpecies(q){
 // --- Affichage des demi-équations ---
 function fmtHalfEq(eq,flipped,mult,help){
   var eStr=eq.e+' e<span class="sup">−</span>';
-  if(help==='none') return eq.ox+' + '+eStr+' = '+eq.red;
+  if(help==='none') return eq.ox+' + '+eStr+' = '+eq.red;
   var left =flipped?eq.red         :eq.ox+' + '+eStr;
   var right=flipped?eq.ox+' + '+eStr:eq.red;
-  if(mult===1) return left+' = '+right;
+  if(mult===1) return left+' = '+right;
   if(help==='full'){
     function ms(side){return side.split(' + ').map(function(t){return multiplySpecies(t.trim(),mult);}).join(' + ');}
-    return ms(left)+' = '+ms(right);
+    return ms(left)+' = '+ms(right);
   }
-  return mult+' &times; ( '+left+' = '+right+' )';
+  return mult+' &times; ( '+left+' = '+right+' )';
 }
 function updateDisplays(){
   var q=RQ[rIdx];
@@ -317,7 +317,7 @@ function loadRQ(){
   rState={m1:1,m2:1,f1:false,f2:false}; rFailed=false;  // nouvelle question : pas encore d'erreur
   app.innerHTML=
     '<div class="er-card"><span class="er-badge">MODULE 2 · ENTRAÎNEMENT</span><h2 class="er-titre">Écrire les réactions</h2>'+
-    '<p class="er-meta">Question '+(rIdx+1)+'/'+RQ.length+' · Score : <b id="rScore">'+rScore+' / '+rIdx+'</b></p>'+
+    '<p class="er-meta">Question '+(rIdx+1)+'/'+RQ.length+' · Score : <b id="rScore">'+rScore+' / '+rIdx+'</b></p>'+
     '<div class="progress-bar"><div class="progress-fill" style="width:'+Math.round(rIdx/RQ.length*100)+'%"></div></div></div>'+
     '<div class="er-card ph-question">'+
     '<p class="er-badge ox-niveau">'+NIVEAUX[q.help]+'</p>'+
@@ -406,7 +406,7 @@ function showSol(){
 function nextReactionQuestion(){rIdx++;loadRQ();}
 function updRScore(){
   var s=document.getElementById('rScore');
-  if(s) s.textContent=rScore+' / '+(rIdx+1);
+  if(s) s.textContent=rScore+' / '+(rIdx+1);
 }
 function showRResults(){
   var note=Math.round(rScore/RQ.length*20*2)/2, pct=Math.round(rScore/RQ.length*100);
@@ -415,7 +415,7 @@ function showRResults(){
     :pct>=50?'Pas mal ! Recommence pour progresser.':'Continue à t\'entraîner : relis le cours, puis recommence.';
   app.innerHTML='<div class="er-card er-fin"><span class="er-badge">MODULE 2 · ENTRAÎNEMENT</span><h2 class="er-titre">Entraînement terminé !</h2>'+
     (rScore===RQ.length?'<p class="er-trophee">🏆 Sans-faute !</p>':'')+
-    '<div class="er-score">'+OX.fmt(note)+' / 20</div><p class="er-score-pct">'+pct+' %</p><p class="er-contexte">'+msg+'</p>'+
+    '<div class="er-score">'+OX.fmt(note)+' / 20</div><p class="er-score-pct">'+pct+' %</p><p class="er-contexte">'+msg+'</p>'+
     '<div class="er-recap">'+rRecap.map(function(p,k){return '<div class="'+(p?'ok':'ko')+'">Q'+(k+1)+'<b>'+p+'/1</b></div>';}).join('')+'</div>'+
     '<div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" id="btn-re">↺ Recommencer</button>'+
     '<a class="btn-secondary" style="text-decoration:none" href="module_2_cours.html">Revoir le cours</a>'+

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="tab.css">
 <link rel="stylesheet" href="../../assets/sommaire.css">
 <script src="../../assets/sommaire.js"></script>
+<script src="../../assets/calcul-lignes.js"></script>
 <script src="tab.js"></script>
 <script src="proton.js"></script>
 </head>
@@ -65,10 +66,11 @@ function couplesDe() {
   const [a, b] = hasard(PAIRES), iA = Math.random() < .5 ? 0 : 1;
   const g = iA === 0 ? a : b, d = iA === 0 ? b : a;
   const cA = couple(a[0], a[1]), cB = couple(b[0], b[1] + 1);
-  const inv = x => x.split(NB + '/' + NB).reverse().join(NB + '/' + NB);
+  // couple écrit à l'envers (piège) : base puis acide, à partir des deux espèces
+  const inv = (id, h) => `${fx([id, h - 1])}${NB}/${NB}${fx([id, h])}`;
   return { theme: 'Couples d\'une réaction (exercices 3 et 5)', enonce: `<p class="tab-f-ligne">${equation(g, d, iA)}</p>`,
     parties: [{ type: 'choix', q: 'Quels sont les couples acide/base mis en jeu ?', colonne: true, melanger: false,
-      options: melanger([o('ok', `${cA} et ${cB}`), o('ord', `${inv(cA)} et ${inv(cB)}`), o('mel', `${fx(a)}${NB}/${NB}${fx(b)} et ${fx([b[0], b[1] + 1])}${NB}/${NB}${fx([a[0], a[1] - 1])}`)]), bonne: 'ok',
+      options: melanger([o('ok', `${cA} et ${cB}`), o('ord', `${inv(a[0], a[1])} et ${inv(b[0], b[1] + 1)}`), o('mel', `${fx(a)}${NB}/${NB}${fx(b)} et ${fx([b[0], b[1] + 1])}${NB}/${NB}${fx([a[0], a[1] - 1])}`)]), bonne: 'ok',
       indices: { ord: 'On écrit l\'acide en premier dans un couple.', mel: 'Un couple réunit une espèce et celle qu\'elle devient : ils ne diffèrent que d\'un H<sup>+</sup>.' },
       solution: `<p>${cA} et ${cB}</p>` }] };
 }

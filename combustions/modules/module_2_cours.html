@@ -54,7 +54,7 @@ const duNom = f => (/^[aeéèiouyh]/i.test(CO.COMB[f].nom) ? 'de l\'' : 'du ') +
 // « combustible + O2 → CO2 + H2O », sans nombres stœchiométriques
 const nonEquilibree = f => `${fH(f)} + ${fH('O2')} → ${fH('CO2')} + ${fH('H2O')}`;
 
-const REGLE_COMPTAGE = 'Le nombre stœchiométrique multiplie tous les atomes de la molécule : nombre d\'atomes = nombre stœchiométrique × indice.';
+const REGLE_COMPTAGE = 'Le nombre stœchiométrique multiplie tous les atomes de la molécule : nombre d\'atomes = nombre stœchiométrique × indice.';
 // Réactions simples du rappel (même liste que l'ancien test de départ et « Faire le point »)
 // (2 Al2O3 + 3 C → 4 Al + 3 CO2 : l'aluminium est obtenu en réduisant son oxyde, les électrodes de carbone sont consommées)
 const DEPART = { r: ['Al2O3', 'C'], p: ['Al', 'CO2'], c: [2, 3, 4, 3], nom: 'Réduction de l\'oxyde d\'aluminium par le carbone' };
@@ -201,10 +201,10 @@ function etape1(c) {
   const carte = c.carte('1. Rappel : compter les atomes');
   c.ajouter(carte, `<div class="cours-bloc">
       <p>Dans une équation, l'<b>indice</b> (en bas, à droite d'un symbole) compte les atomes dans <b>une</b> molécule. Le <b>nombre stœchiométrique</b> (devant la formule) compte les molécules : il multiplie tous leurs atomes.</p>
-      <div class="cle"><p class="co-formule">nombre d'atomes = nombre stœchiométrique × indice</p></div>
+      <div class="cle"><p class="co-formule">nombre d'atomes = nombre stœchiométrique × indice</p></div>
     </div>
     ${exemple(`<p><b>2 ${fH('CO2')}</b> : 2 molécules, chacune avec 1 atome C et 2 atomes O.</p>
-      <p class="crs-calc">C : 2 × 1 = <span class="c">2&nbsp;atomes</span> &nbsp;·&nbsp; O : 2 × 2 = <span class="c">4&nbsp;atomes</span></p>`)}
+      <p class="crs-calc">C : 2 × 1 = <span class="c">2&nbsp;atomes</span> &nbsp;·&nbsp; O : 2 × 2 = <span class="c">4&nbsp;atomes</span></p>`)}
     <p class="co-legende">Besoin de plus d'explications ? ${lienER('modules/module_1.html', 'Équilibrer une réaction · module 1 : compter les atomes')}</p>`);
   c.aToi(carte, [
     { titre: `Dans 3 ${fH('H2O')}`, enonce: `<p>Combien y a-t-il d'atomes de chaque élément dans <b>3 ${fH('H2O')}</b> ? Règle les nombres avec les flèches.</p>`,
@@ -225,7 +225,7 @@ function etape2(c) {
       <div class="cle"><p>Une équation est <b>équilibrée</b> si chaque élément a <b>le même nombre d'atomes</b> dans les réactifs et dans les produits.</p></div>
     </div>
     ${exemple(`<p class="er-eq">${eqHTML(eau.r, eau.p, eau.c)}</p>
-      <p>H : 2 × 2 = 4 dans les réactifs, 2 × 2 = 4 dans les produits. O : 2 dans les réactifs, 2 × 1 = 2 dans les produits.</p>
+      <p>H : 2 × 2 = 4 dans les réactifs, 2 × 2 = 4 dans les produits. O : 2 dans les réactifs, 2 × 1 = 2 dans les produits.</p>
       <div class="crs-defile">${bilan(eau)}</div>
       <p>Chaque élément a autant d'atomes de chaque côté : l'équation est <b>équilibrée</b>.</p>`)}`);
   // les deux équations de l'ancien « Faire le point », dans un ordre au hasard
@@ -237,9 +237,9 @@ function etape2(c) {
   });
   c.aToi(carte, melanger([
     item({ r: ['CH4', 'O2'], p: ['CO2', 'H2O'], c: [1, 2, 1, 2], ok: true },
-      { non: `Compte avec les nombres stœchiométriques. O : 2 × 2 = 4 dans les réactifs ; 2 + 2 × 1 = 4 dans les produits. Fais de même pour C et H : tout est conservé.` }),
+      { non: `Compte avec les nombres stœchiométriques. O : 2 × 2 = 4 dans les réactifs ; 2 + 2 × 1 = 4 dans les produits. Fais de même pour C et H : tout est conservé.` }),
     item({ r: ['N2', 'H2'], p: ['NH3'], c: [1, 1, 2], ok: false },
-      { oui: `Compte les atomes H : 2 dans les réactifs (un seul ${fH('H2')}), mais 2 × 3 = 6 dans les produits (2 ${fH('NH3')}).` }),
+      { oui: `Compte les atomes H : 2 dans les réactifs (un seul ${fH('H2')}), mais 2 × 3 = 6 dans les produits (2 ${fH('NH3')}).` }),
   ]));
   return carte;
 }
@@ -254,8 +254,8 @@ function etape3(c) {
     ${exemple(`<p>Synthèse de l'ammoniac : ${fH('N2')} + ${fH('H2')} → ${fH('NH3')}</p>
       <ol class="er-liste">
         <li>Azote N : 2 dans les réactifs, 1 dans les produits → on met <b>2</b> devant ${fH('NH3')}.</li>
-        <li>Hydrogène H : 2 dans les réactifs, 2 × 3 = 6 dans les produits → on met <b>3</b> devant ${fH('H2')}.</li>
-        <li>On recompte : N : 2 et 2 ; H : 3 × 2 = 6 et 2 × 3 = 6 ✓</li>
+        <li>Hydrogène H : 2 dans les réactifs, 2 × 3 = 6 dans les produits → on met <b>3</b> devant ${fH('H2')}.</li>
+        <li>On recompte : N : 2 et 2 ; H : 3 × 2 = 6 et 2 × 3 = 6 ✓</li>
       </ol>
       <p class="er-eq">${eqHTML(['N2', 'H2'], ['NH3'], [1, 3, 2])}</p>`)}
     <p class="co-legende">Besoin de plus d'explications ? ${lienER('modules/module_2.html', 'Équilibrer une réaction · module 2 : comment équilibrer')}, puis ${lienER('modules/module_3.html', 'module 3 : réactions faciles')}</p>`);
@@ -273,9 +273,11 @@ function etape3(c) {
 function etape4(c) {
   const carte = c.carte('4. L\'équation d\'une combustion');
   c.ajouter(carte, `<div class="cours-bloc">
-      <p>Une combustion dans le dioxygène a toujours la même forme :</p>
+      <p>Quand il y a <b>assez de dioxygène</b>, la combustion est <b>complète</b>. Son équation a toujours la même forme :</p>
       <div class="cle"><p class="co-formule">combustible + O<sub>2</sub> → CO<sub>2</sub> + H<sub>2</sub>O</p>
         <p class="co-legende">Le dioxygène O<sub>2</sub> est toujours un <b>réactif</b> ; le dioxyde de carbone CO<sub>2</sub> et l'eau H<sub>2</sub>O sont toujours les <b>produits</b>.</p></div>
+      <div class="crs-attention"><p><b>S'il manque du dioxygène</b>, la combustion est <b>incomplète</b>. Elle donne aussi du <b>monoxyde de carbone CO</b> et de la <b>suie</b> (carbone).</p>
+        <p>Le monoxyde de carbone est un gaz <b>mortel</b>, sans odeur ni couleur. Il faut aérer la pièce et faire entretenir le chauffage.</p></div>
     </div>
     ${exemple(`<p>Le méthane ${fH('CH4')} brûle dans le dioxygène de l'air :</p>
       <p class="er-eq">${nonEquilibree('CH4')}</p>
@@ -289,6 +291,12 @@ function etape4(c) {
   c.aToi(carte, [
     item(`Combustion ${duNom(f1)}`, f1),
     item(`Combustion ${duNom(f2)}`, f2, `${f2 === 'CH4O' ? 'Le méthanol' : 'L\'éthanol'} est un alcool : sa molécule contient un atome d'oxygène, mais sa combustion donne les mêmes produits.`),
+    { titre: 'Un chauffage mal réglé', enonce: '<p>Dans une pièce mal aérée, la flamme d\'un chauffe-eau au gaz devient jaune et laisse des traces noires.</p>',
+      parties: [{ type: 'choix', q: 'Quel est le danger ?', colonne: true,
+        options: [{ id: 'ok', label: `La combustion est incomplète : du monoxyde de carbone ${fH('CO')} se forme.` }, { id: 'co2', label: `La combustion est complète : elle donne seulement du ${fH('CO2')} et de l'eau.` },
+          { id: 'o2', label: 'Il y a trop de dioxygène dans la pièce.' }], bonne: 'ok',
+        indices: { co2: 'Les traces noires sont de la suie : tout le carbone n\'a pas donné du dioxyde de carbone.', o2: 'La pièce est mal aérée : le dioxygène consommé n\'est pas remplacé.' },
+        solution: `<p>Il manque du dioxygène. La combustion incomplète forme de la suie et du monoxyde de carbone ${fH('CO')}, un gaz mortel.</p><p>Il faut aérer, éteindre l'appareil et sortir.</p>` }] },
   ]);
   return carte;
 }
@@ -306,7 +314,7 @@ function etape5(c) {
       <ol class="er-liste">
         <li><b>C</b> : 1 atome dans ${fH('CH4')} → <b>1</b> ${fH('CO2')}.</li>
         <li><b>H</b> : 4 atomes dans ${fH('CH4')}, 2 dans chaque ${fH('H2O')} → <b>2</b> ${fH('H2O')}.</li>
-        <li><b>O</b> : dans les produits, 1 × 2 + 2 × 1 = 4 atomes ; chaque ${fH('O2')} en apporte 2 → <b>2</b> ${fH('O2')}.</li>
+        <li><b>O</b> : dans les produits, 1 × 2 + 2 × 1 = 4 atomes ; chaque ${fH('O2')} en apporte 2 → <b>2</b> ${fH('O2')}.</li>
       </ol>
       <p class="er-eq">${CO.equation('CH4')}</p>`)}`);
   const f1 = hasard(['C3H8', 'C5H12', 'C2H4']), f2 = hasard(['C2H6O', 'C3H6O', 'C4H10O']);
@@ -330,7 +338,7 @@ function etape6(c) {
       <ol class="er-liste">
         <li><b>C</b> : 2 atomes → <b>2</b> ${fH('CO2')}.</li>
         <li><b>H</b> : 6 atomes → <b>3</b> ${fH('H2O')}.</li>
-        <li><b>O</b> : dans les produits, 2 × 2 + 3 × 1 = 7 atomes → il faudrait 7 / 2 = 3,5 ${fH('O2')} : impossible.</li>
+        <li><b>O</b> : dans les produits, 2 × 2 + 3 × 1 = 7 atomes → il faudrait 7 / 2 = 3,5 ${fH('O2')} : impossible.</li>
         <li>On multiplie tout par 2 : 2 ${fH('C2H6')}, 7 ${fH('O2')}, 4 ${fH('CO2')}, 6 ${fH('H2O')}.</li>
       </ol>
       <p class="er-eq">${CO.equation('C2H6')}</p>`)}`);
@@ -347,8 +355,9 @@ function etape6(c) {
 /* ---------- À retenir ---------- */
 function aRetenir(c) {
   const carte = c.carte('À retenir');
-  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Équilibrer une réaction</b> · nombre d'atomes = nombre stœchiométrique × indice. Une équation est équilibrée si chaque élément a le même nombre d'atomes de chaque côté, avec les plus petits nombres entiers.</p></div>
+  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Équilibrer une réaction</b> · nombre d'atomes = nombre stœchiométrique × indice. Une équation est équilibrée si chaque élément a le même nombre d'atomes de chaque côté, avec les plus petits nombres entiers.</p></div>
     <div class="cle"><p class="co-formule">combustible + O<sub>2</sub> → CO<sub>2</sub> + H<sub>2</sub>O</p>
+      <p>C'est la combustion <b>complète</b>. S'il manque du dioxygène, il se forme aussi du monoxyde de carbone CO, mortel.</p>
       <p>On équilibre dans l'ordre : <b>C</b> (avec CO<sub>2</sub>), puis <b>H</b> (avec H<sub>2</sub>O), puis <b>O en dernier</b> (avec O<sub>2</sub>).</p></div>
     <div class="cle"><p>Que des nombres entiers : s'il faudrait un demi de O<sub>2</sub>, on multiplie tous les nombres par 2.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2.html">Entraînement noté : 10 combustions →</a>

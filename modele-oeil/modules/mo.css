@@ -196,3 +196,26 @@ sub, sup { font-size: .7em; line-height: 0; }
   html.projection .mo-vis-zonule { stroke-width: 2; }
   html.projection .mo-vis-iris { stroke-width: 2.2; }
 }
+
+/* ============================================================
+   MODULE 2 : série de questions
+   ============================================================ */
+.mo-q-tete { padding-top: 14px; padding-bottom: 14px; }
+.mo-q-tete .er-meta { margin: 6px 0 8px; }
+.mo-q-texte { font-size: 1.08rem; font-weight: 700; line-height: 1.45; margin: 8px 0 12px !important; }
+.mo-q-choix { display: flex; flex-direction: column; gap: 8px; }
+.mo-q-choix button { min-height: 46px; padding: 10px 18px; border-radius: 16px; text-align: left; line-height: 1.4; }
+.mo-q-choix button:disabled { cursor: default; opacity: 1; }
+.mo-q-choix button.juste { box-shadow: inset 0 0 0 2px var(--success); background: var(--success-bg); color: var(--success-text); }
+.mo-q-choix button.faux { box-shadow: inset 0 0 0 2px var(--danger); background: var(--danger-bg); color: var(--danger-text); }
+/* schéma de l'œil réduit */
+.mo-q-schema { display: block; width: 100%; max-width: 440px; margin: 6px auto; background: var(--paper); border-radius: 14px; font-family: var(--font-sans); }
+.mo-q-oeil { fill: var(--sheet); stroke: var(--line-strong); stroke-width: 2; }
+.mo-q-axe { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 6 5; }
+.mo-q-rayon { fill: none; stroke: var(--encours); stroke-width: 2.2; stroke-linejoin: round; }
+.mo-q-pointille { stroke-dasharray: 5 4; }
+.mo-q-lentille { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 2; }
+.mo-q-retine { fill: none; stroke: var(--danger); stroke-width: 5; stroke-linecap: round; }
+.mo-q-point { fill: var(--ink); }
+.mo-q-nom { fill: var(--ink); font-size: 16px; font-weight: 800; }
+.mo-q-txt { fill: var(--ink-2); font-size: 14px; font-weight: 700; }

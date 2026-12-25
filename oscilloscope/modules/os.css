@@ -230,3 +230,20 @@ sub, sup { font-size: .7em; line-height: 0; }
 @media (min-width: 900px) and (min-height: 640px) {
   .os-manip-osc .os-manip-fig { position: sticky; top: 16px; }
 }
+
+/* mot, bouton « i » et point : jamais séparés, sans espace avant le point */
+.os-lie { white-space: nowrap; }
+.os-lie .bul-info { margin: 0 -6px 0 -4px; }   /* zone tactile de 36 px, sans blanc visible autour du rond */
+
+/* ---------- Réglages de l'écran (CH1, CH2, Time) ----------
+   écrits dans le dessin ; sur téléphone, sous l'écran à taille normale */
+.osc-regl { display: none; }
+@media (max-width: 640px) {
+  .osc-svg .osc-bas { display: none; }
+  .osc-regl { display: flex; flex-wrap: wrap; gap: 4px 14px; grid-column: 1 / -1; padding: 8px 4px 0; font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .osc-regl-v { white-space: nowrap; }
+  .osc-regl-t { margin-left: auto; }
+  /* repères du 0 V (1 ▸ et 2 ▸) agrandis, côte à côte s'ils sont à la même hauteur */
+  .osc-rep { transform-box: fill-box; transform-origin: left center; transform: scale(1.75); }
+  .osc-rep-d { transform: translateX(3px) scale(1.75); }
+}

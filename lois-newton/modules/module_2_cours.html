@@ -44,7 +44,7 @@ const FAB = V('F', 'A/B'), FBA = V('F', 'B/A');
 /* ---------- 1. Troisième loi de Newton ---------- */
 const PAIRES = [
   ['La Terre attire une pomme avec une force de valeur', 'N', 1.5, 'Quelle est la valeur de la force exercée par la pomme sur la Terre ?', 'F<sub>pomme/Terre</sub>'],
-  ['Un aimant attire un clou avec une force de valeur', 'N', 0.40, 'Quelle est la valeur de la force exercée par le clou sur l\'aimant ?', 'F<sub>clou/aimant</sub>'],
+  ['Un aimant attire un clou avec une force de valeur', 'N', LN.n('0,40'), 'Quelle est la valeur de la force exercée par le clou sur l\'aimant ?', 'F<sub>clou/aimant</sub>'],
   ['Un nageur pousse le mur de la piscine avec une force de valeur', 'N', 350, 'Quelle est la valeur de la force exercée par le mur sur le nageur ?', 'F<sub>mur/nageur</sub>'],
 ];
 /* ---------- La main pousse une porte (« À toi » 3) ---------- */
@@ -99,15 +99,15 @@ function etape1(c_) {
   const carte = c_.carte('1. Troisième loi de Newton : actions réciproques');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Troisième loi de Newton.</b> Si un objet A exerce sur un objet B une force ${FAB}, alors B exerce sur A une force ${FBA} telle que :</p>
-        <p class="crs-formule">${FAB} = −${FBA}</p>
+        <p class="crs-formule">${FAB} = −${FBA}</p>
         <p>Les deux forces ont la <b>même direction</b>, des <b>sens opposés</b> et la <b>même valeur</b>. Elles s'appliquent sur <b>deux objets différents</b> : elles ne se compensent donc jamais.</p></div>
     </div>
     ${exemple(`<p>Une personne pousse un mur : le mur la repousse, avec une force de même valeur, de sens opposé.</p>${mur()}
       <p>La Terre attire la Lune, et la Lune attire la Terre avec une force de même valeur (2,0 × 10<sup>20</sup> N), même si la Terre est bien plus lourde.</p>${terreLune()}`)}`);
   const p = hasard(PAIRES);
   c_.aToi(carte, [
-    { titre: 'Même valeur', enonce: `<p>${p[0]} ${BF.fmt(p[2])} ${p[1]}.</p>`,
-      parties: [{ type: 'nombre', q: p[3], label: `${p[4]} =`, valeur: p[2], unite: p[1], signe: false, indice: 'Troisième loi : les deux forces ont la même valeur.', solution: `<p>D'après la troisième loi de Newton, les deux forces ont la même valeur : ${BF.fmt(p[2])} ${p[1]}.</p>` }] },
+    { titre: 'Même valeur', enonce: `<p>${p[0]} ${LN.fmt(p[2])} ${p[1]}.</p>`,
+      parties: [{ type: 'nombre', q: p[3], label: `${p[4]} =`, valeur: +p[2], affiche: LN.fmt(p[2]), unite: p[1], signe: false, indice: 'Troisième loi : les deux forces ont la même valeur.', solution: `<p>D'après la troisième loi de Newton, les deux forces ont la même valeur : ${LN.fmt(p[2])} ${p[1]}.</p>` }] },
     { titre: 'Se compensent-elles ?', enonce: `<p>Le mur exerce sur la personne une force opposée à celle que la personne exerce sur le mur.</p>`,
       parties: [{ type: 'choix', q: 'Ces deux forces se compensent-elles ?', options: [o('non', 'non : elles s\'appliquent sur deux objets différents'), o('oui', 'oui : elles sont opposées')], bonne: 'non', melanger: false, colonne: true,
         indices: { oui: 'Des forces se compensent quand elles s\'exercent sur le <b>même</b> système. Ici, l\'une s\'exerce sur le mur, l\'autre sur la personne.' }, solution: '<p>Elles s\'appliquent sur deux objets différents (le mur et la personne) : elles ne se compensent pas.</p>' }] },
@@ -160,7 +160,7 @@ function etape2(c_) {
 /* ---------- À retenir ---------- */
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p><b>Troisième loi</b> : ${FAB} = −${FBA} (même direction, sens opposés, même valeur, sur deux objets différents).</p></div>
+  c_.ajouter(carte, `<div class="cle"><p><b>Troisième loi</b> : ${FAB} = −${FBA} (même direction, sens opposés, même valeur, sur deux objets différents).</p></div>
     <div class="cle"><p><b>Référentiel galiléen</b> : le principe d'inertie y est vérifié. Héliocentrique ; géocentrique (quelques jours) ; terrestre (quelques minutes). Un référentiel qui tourne, ralentit ou accélère n'est pas galiléen.</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Module 3 : principe d'inertie →</a>

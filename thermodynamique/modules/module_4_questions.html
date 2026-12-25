@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : questions — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="th.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="th.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 4 : 10 questions (valeurs tirées au hasard).
+   1. corps noir et spectre        2. P = σT⁴                  3. T = (P/σ)^(1/4)
+   4. albédo α = Pr / Pi            5. puissance absorbée        6. p_T = p_s / 4
+   7. température d'une planète (bilan complet)                 8. influence de l'albédo
+   9. effet de serre               10. sans albédo / avec albédo (comparaison)
+   ============================================================ */
+const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, UNITES, SIGMA, K0, rac4 } = TH;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .01, calc: true, signe: false, cs: 3 }, opts);
+const T4 = p => Math.pow(p / SIGMA, .25);
+
+function corpsNoir() {
+  const [q, b, opts, ind] = hasard([
+    ['Un corps noir :', 'a', [o('a', 'absorbe tout le rayonnement qu\'il reçoit'), o('b', 'réfléchit tout le rayonnement qu\'il reçoit'), o('c', 'n\'émet aucun rayonnement')], 'Il absorbe tout ; il émet un rayonnement qui ne dépend que de sa température.'],
+    ['Quand la température d\'un corps noir augmente, la longueur d\'onde de son maximum d\'émission :', 'd', [o('d', 'diminue'), o('a', 'augmente'), o('i', 'ne change pas')], 'Plus chaud : maximum décalé vers les courtes longueurs d\'onde.'],
+    ['La Terre, à environ 288 K, rayonne surtout :', 'ir', [o('ir', 'dans l\'infrarouge'), o('v', 'dans le visible'), o('uv', 'dans l\'ultraviolet')], 'À cette température, le maximum est vers 10 µm : infrarouge.']]);
+  return { theme: 'Corps noir', parties: [fq.choix(q, opts, b, { colonne: true, indice: ind, solution: `<p>${ind}</p>` })] };
+}
+function stefan() {
+  const T = hasard([255, 288, 300, 373, 5800]);
+  const P = SIGMA * T ** 4;
+  return { theme: 'P = σT<sup>4</sup>', parties: [{ type: 'sci', q: `Calcule la puissance surfacique rayonnée par un corps noir à ${fmt(T)} K (σ = 5,67 × 10<sup>−8</sup> ${UNITES.sigma}).`, label: 'P =', valeur: P, unite: UNITES.p, rel: .01, calc: true, cs: 3,
+    diag: v => (proche(v, SIGMA * T * 4, .03) ? 'T<sup>4</sup>, pas 4T.' : 'P = σ T<sup>4</sup>.'), solution: demo(['P = σ T<sup>4</sup>', `= 5,67 × 10<sup>−8</sup> × ${fmt(T)}<sup>4</sup>`, `≈ ${sci(P, 3)} ${UNITES.p}`]) }] };
+}
+function temp() {
+  const P = hasard([238, 340, 150, 500, 64]);
+  const T = T4(P);
+  return { theme: 'Racine quatrième', parties: [nb(`Un corps noir rayonne ${fmt(P)} ${UNITES.p}. Calcule sa température.`, 'T =', T, 'K', {
+    diag: v => (proche(v, Math.sqrt(P / SIGMA), .03) ? 'Racine quatrième, pas carrée.' : proche(v, P / SIGMA / 4, .03) ? 'On prend la racine quatrième de P/σ.' : `T = ${rac4(fr('P', 'σ'))}.`),
+    solution: demo([`T = ${rac4(fr('P', 'σ'))}`, `= ${rac4(fr(fmt(P), '5,67 × 10<sup>−8</sup>'))}`, `≈ ${cs(T, 3)} K`]) })] };
+}
+function albedo() {
+  const [Pi, Pr, nom] = hasard([[1000, 800, 'Une surface de neige fraîche'], [500, 50, 'Une surface d\'océan'], [800, 280, 'Une étendue de sable']]);
+  return { theme: 'Albédo', enonce: `<p>${nom} reçoit ${fmt(Pi)} ${UNITES.p} et en réfléchit ${fmt(Pr)} ${UNITES.p}.</p>`,
+    parties: [nb('Calcule son albédo.', 'α =', Pr / Pi, '', { calc: false, rel: .005, cs: 2,
+      diag: v => (proche(v, Pi / Pr, .01) ? 'C\'est l\'inverse : α = P<sub>r</sub> / P<sub>i</sub>, entre 0 et 1.' : proche(v, 1 - Pr / Pi, .01) ? 'C\'est la part absorbée.' : 'α = P<sub>r</sub> / P<sub>i</sub>.'), solution: `<p>α = ${fmt(Pr)} / ${fmt(Pi)} = ${fmt(Pr / Pi)}.</p>` })] };
+}
+function absorbe() {
+  const [a, p] = hasard([[0.30, 340], [0.10, 340], [0.75, 590], [0.25, 150]]);
+  return { theme: 'Puissance absorbée', enonce: `<p>Une surface d'albédo ${fmt(a)} reçoit en moyenne ${fmt(p)} ${UNITES.p}.</p>`,
+    parties: [nb('Calcule la puissance surfacique absorbée.', 'p<sub>abs</sub> =', (1 - a) * p, UNITES.p, { calc: false, rel: .005,
+      diag: v => (proche(v, a * p, .01) ? 'α × p est la part réfléchie.' : 'p<sub>abs</sub> = (1 − α) p.'), solution: demo(['p<sub>abs</sub> = (1 − α) p', `= ${fmt(1 - a)} × ${fmt(p)}`, `= ${fmt((1 - a) * p)} ${UNITES.p}`]) })] };
+}
+function quart() {
+  const [nom, ps] = hasard([['la Terre', 1360], ['Mars', 590], ['Vénus', 2600]]);
+  return { theme: 'Répartition sur la sphère', enonce: `<p>${nom.charAt(0).toUpperCase() + nom.slice(1)} reçoit, face au Soleil, p<sub>s</sub> = ${fmt(ps)} ${UNITES.p}. La puissance interceptée par un disque π R<sup>2</sup> se répartit sur la sphère 4π R<sup>2</sup>.</p>`,
+    parties: [nb('Calcule la puissance surfacique moyenne reçue par sa surface.', 'p =', ps / 4, UNITES.p, { calc: false, rel: .005,
+      diag: v => (proche(v, ps / 2, .01) ? '4πR<sup>2</sup> / (πR<sup>2</sup>) = 4.' : 'p = p<sub>s</sub> π R<sup>2</sup> / (4π R<sup>2</sup>) = p<sub>s</sub> / 4.'), solution: `<p>p = p<sub>s</sub> / 4 = ${fmt(ps / 4)} ${UNITES.p}.</p>` })] };
+}
+function planete() {
+  const [nom, ps, a] = hasard([['Mars', 590, 0.25], ['la Terre', 1360, 0.30], ['la Lune', 1360, 0.12]]);
+  const p = (1 - a) * ps / 4, T = T4(p);
+  return { theme: 'Température d\'équilibre', enonce: `<p>${nom.charAt(0).toUpperCase() + nom.slice(1)} : p<sub>s</sub> = ${fmt(ps)} ${UNITES.p} ; albédo ${fmt(a)}. On néglige tout effet de serre.</p>`,
+    parties: [nb('Calcule la puissance surfacique absorbée.', 'p<sub>abs</sub> =', p, UNITES.p, {
+        diag: v => (proche(v, (1 - a) * ps, .02) ? 'N\'oublie pas la division par 4 (disque → sphère).' : proche(v, a * ps / 4, .02) ? 'La part absorbée est 1 − α.' : 'p<sub>abs</sub> = (1 − α) p<sub>s</sub> / 4.'),
+        solution: demo(['p<sub>abs</sub> = (1 − α) ' + fr('p<sub>s</sub>', '4'), `= ${fmt(1 - a)} × ${fr(fmt(ps), '4')}`, `≈ ${cs(p, 3)} ${UNITES.p}`]) }),
+      nb('Calcule sa température d\'équilibre, en kelvins.', 'T =', T, 'K', {
+        diag: v => (proche(v, Math.sqrt(p / SIGMA), .03) ? 'Racine quatrième.' : 'σ T<sup>4</sup> = p<sub>abs</sub>.'), solution: demo([`T = ${rac4(fr('p<sub>abs</sub>', 'σ'))}`, `≈ ${cs(T, 3)} K`, `> soit ≈ ${fmt(Math.round(T - K0))} °C`]) })] };
+}
+function influence() {
+  const [q, b, ind] = hasard([
+    ['La banquise fond et laisse place à l\'océan. L\'albédo diminue et la température d\'équilibre :', 'm', 'Moins de rayonnement réfléchi, plus d\'absorbé : T augmente.'],
+    ['Une éruption volcanique envoie des aérosols clairs qui augmentent l\'albédo de la Terre. La température d\'équilibre :', 'd', 'Plus de rayonnement réfléchi : T diminue.'],
+    ['La déforestation remplace des forêts (α ≈ 0,15) par des sols clairs (α ≈ 0,35). Localement, la température d\'équilibre :', 'd', 'L\'albédo augmente : moins d\'énergie absorbée.']]);
+  return { theme: 'Influence de l\'albédo', parties: [fq.choix(q, [o('m', 'augmente'), o('d', 'diminue'), o('i', 'ne change pas')], b, { indice: ind, solution: `<p>${ind}</p>` })] };
+}
+function serre() {
+  const [q, b, opts, ind] = hasard([
+    ['L\'effet de serre est dû à des gaz qui :', 'a', [o('a', 'absorbent une partie de l\'infrarouge émis par le sol'), o('b', 'réfléchissent la lumière du Soleil'), o('c', 'détruisent la couche d\'ozone')], 'Vapeur d\'eau, CO<sub>2</sub>, méthane absorbent l\'infrarouge émis par le sol et en renvoient une partie vers lui.'],
+    ['Si la concentration en CO<sub>2</sub> de l\'atmosphère augmente, la température moyenne de la surface :', 'm', [o('m', 'augmente'), o('d', 'diminue'), o('i', 'ne change pas')], 'Plus d\'effet de serre : température plus élevée.'],
+    ['Sans effet de serre, la température moyenne de la Terre serait d\'environ :', 'f', [o('f', '−18 °C'), o('q', '15 °C'), o('c', '5 °C')], 'Le bilan sans atmosphère donne 255 K ≈ −18 °C ; l\'effet de serre la porte à 15 °C.']]);
+  return { theme: 'Effet de serre', parties: [fq.choix(q, opts, b, { colonne: true, indice: ind, solution: `<p>${ind}</p>` })] };
+}
+function sansAlbedo() {
+  const a = hasard([0.30, 0.20, 0.40]);
+  const T1 = T4((1 - a) * 340), T0 = T4(340);
+  return { theme: 'Avec et sans albédo', enonce: `<p>La Terre reçoit en moyenne 340 ${UNITES.p}. Sans effet de serre :</p>`,
+    parties: [nb(`Calcule sa température d'équilibre avec un albédo de ${fmt(a)}.`, 'T =', T1, 'K', { diag: () => 'σT<sup>4</sup> = (1 − α) × 340.', solution: demo([`T = ${rac4(fr(`${fmt(1 - a)} × 340`, 'σ'))}`, `≈ ${cs(T1, 3)} K`]) }),
+      nb('Calcule-la sans albédo (tout est absorbé).', 'T =', T0, 'K', { diag: () => 'σT<sup>4</sup> = 340.', solution: demo([`T = ${rac4(fr('340', 'σ'))}`, `≈ ${cs(T0, 3)} K`]) })] };
+}
+
+TH.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 4 · QUESTIONS', titre: 'Température de la Terre',
+  intro: `<p class="er-contexte">Corps noir, P = σT<sup>4</sup> dans les deux sens, albédo, puissance absorbée, température d'équilibre d'une planète, effet de serre. σ = 5,67 × 10<sup>−8</sup> ${UNITES.sigma}. Les valeurs changent à chaque série.</p>`,
+  questions: () => [corpsNoir(), stefan(), temp(), albedo(), absorbe(), quart(), planete(), influence(), serre(), sansAlbedo()],
+  revoir: { href: 'module_4a_cours.html', label: 'Revoir les cours' },
+  suite: { href: 'module_5a_cours.html', label: 'Module 5 : loi de Newton →' },
+});
+TH.menu('module_4_questions');
+</script>
+</body>
+</html>

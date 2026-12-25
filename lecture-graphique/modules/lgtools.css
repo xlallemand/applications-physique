@@ -127,6 +127,16 @@ td.lg-inconnue { font-weight: 800; font-size: 1.15rem; color: var(--accent-ink);
 .lg-live { color: var(--ink-3); min-width: 40px; text-align: center; }
 .lg-live.ok { color: var(--accent-ink); }
 
+/* ---------- Solution affichée : deux figures (échelle, grandeur), tableau, un calcul par ligne ---------- */
+.lg-solution { margin-top: 14px; scroll-margin-top: 70px; }
+.lg-sol-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.lg-sol-figs .lg-graph-box { margin: 0; }
+.lg-sol-figs > div > p { font-size: .9rem; color: var(--ink-2); margin-top: 4px; text-align: center; }
+.lg-sol-calc { font-size: 1.08rem; line-height: 2; text-align: center; font-variant-numeric: tabular-nums; }
+.lg-sol-calc b { color: var(--accent-ink); }
+.lg-sol-points { font-weight: 700; margin-top: 6px; }
+@media (max-width: 640px) { .lg-sol-figs { grid-template-columns: 1fr; } }
+
 /* ---------- Messages ---------- */
 .lg-msg { margin-top: 10px; font-weight: 700; font-size: .95rem; }
 .lg-msg ul { margin: 6px 0 0 18px; padding: 0; list-style: disc; font-weight: 500; }

@@ -39,7 +39,7 @@
 .av-tab thead th.av-op-fleche::before { content: '→'; }
 .av-tab thead th.av-esp + th.av-esp { border-left: none; }
 .av-tete-mol { display: flex; justify-content: center; margin-bottom: 4px; --er-k: .95; }
-.av-tab-unite { font-size: .85rem; color: var(--ink-3); margin-top: 4px !important; text-align: right; }
+.av-tab-unite { font-size: .85rem; color: var(--ink-2); margin-top: 4px !important; text-align: right; }
 .av-court { display: none; }
 @media (max-width: 560px) {
   .av-tab { font-size: .82rem; }
@@ -289,3 +289,18 @@
   html.projection .fab-sd-h { font-size: 1.15rem; }
   html.projection .fab-sd-props { font-size: 1.15rem; }
 }
+
+/* ---------- indicateurs colorés en bandes : couleur acide | zone de virage | couleur basique ---------- */
+.fab-bandes { display: grid; gap: 12px; margin: 12px 0; max-width: 560px; }
+.fab-bandes-l { display: grid; grid-template-columns: 1fr 1fr 1fr; text-align: center; font-size: .84rem; color: var(--ink-2); line-height: 1.25; }
+.fab-bande-n { font-weight: 700; margin-bottom: 4px; }
+.fab-bande { display: grid; grid-template-columns: 1fr 1fr 1fr; border: 1px solid var(--ink-3, #8d8f94); border-radius: 10px; overflow: hidden; background: var(--sheet); text-align: center; }
+.fab-bande i { display: block; height: 14px; }
+.fab-bande span { display: block; padding: 3px 4px 5px; white-space: nowrap; }
+.fab-bande > div + div { border-left: 1px solid var(--ink-3, #8d8f94); }
+
+/* ---------- deux cartes côte à côte (réaction équilibrée / totale) ---------- */
+.fab-deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; max-width: 560px; }
+.fab-deux > div { background: var(--sheet); border-radius: 12px; padding: 10px 12px; text-align: center; }
+.fab-deux p { margin: 6px 0 0; }
+.fab-fleche { font-size: 1.3em; color: var(--accent-ink); }

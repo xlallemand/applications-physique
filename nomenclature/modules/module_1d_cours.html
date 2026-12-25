@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : isomères de constitution — Nomenclature</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../assets/orga.css">
+<link rel="stylesheet" href="nom.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="../../assets/orga.js"></script>
+<script src="../../assets/orga-dessin.js"></script>
+<script src="nom.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 1 · COURS 4 / 4</span>
+    <h2 class="er-titre">Isomères de constitution</h2>
+    <p class="er-contexte">Avec les mêmes atomes, on peut construire plusieurs molécules différentes. Tu apprends à les <b>reconnaître</b>, puis à les <b>trouver toutes</b> à partir d'une formule brute.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours par étapes (assets/cours.js) :
+     1. définition (même formule brute, atomes liés autrement) ; À toi : comparer deux dessins (NOM.paireIsomeres) ;
+     2. méthode pour trouver tous les isomères d'une formule brute (chaîne raccourcie d'un C à la fois,
+        puis déplacement de l'autre atome) ; À toi : NOM.partieIsomeres (l'élève dessine chaque isomère) ;
+     3. À retenir.
+   ============================================================ */
+const { exemple } = COURS;
+const { molHTML, partieIsomeres, paireIsomeres, ISOMERES, autrement, mol } = NOM;
+const iso = id => ISOMERES.find(x => x.id === id);
+const carteMol = (titre, dessin, legende) => `<div class="nom-mol"><div class="nom-mol-t">${titre}</div>${dessin}<div class="nom-mol-n">${legende}</div></div>`;
+
+/* ---------- 1. Définition ---------- */
+function etape1(c) {
+  const carte = c.carte('1. Reconnaître des isomères');
+  const a = 'CCCO', b = 'CC(O)C';
+  c.ajouter(carte, `<div class="cours-bloc"><div class="cle"><p><b class="cle-titre">Définition.</b> Deux molécules sont <b>isomères</b> si elles ont la <b>même formule brute</b>, mais des atomes <b>liés autrement</b>.</p></div></div>
+    ${exemple(`<div class="nom-mols">${carteMol('Molécule 1', ORGA.dessinHTML(mol(a), { ecriture: 'semi' }), 'C₃H₈O')}${carteMol('Molécule 2', ORGA.dessinHTML(mol(b), { ecriture: 'semi' }), 'C₃H₈O')}</div>
+      <p>Même formule brute, mais l'O n'est pas lié au même C : ce sont des <b>isomères</b>.</p>`)}
+    <div class="callout-warning"><p><b>Attention.</b> Retourner ou plier le dessin ne change pas la molécule :</p>
+      <div class="nom-mols">${carteMol('Dessin 1', ORGA.dessinHTML(mol(a), { ecriture: 'semi' }), 'O au bout de 3 C')}${carteMol('Dessin 2', ORGA.dessinHTML(mol(a), autrement(mol(a))), 'O au bout de 3 C')}</div>
+      <p>Chaque atome est lié aux mêmes atomes : c'est la <b>même molécule</b>.</p></div>`);
+  c.aToi(carte, ['iso', 'meme'].sort(() => Math.random() - .5).map((cas, k) => {
+    const q = paireIsomeres(cas);
+    return { titre: `Comparer ${k + 1}`, enonce: q.enonce, parties: q.parties };
+  }));
+  return carte;
+}
+
+/* ---------- 2. Méthode ---------- */
+function etape2(c) {
+  const carte = c.carte('2. Trouver tous les isomères');
+  c.ajouter(carte, `<div class="cours-bloc"><p>Pour n'en oublier aucun, on suit toujours le même ordre :</p>
+      <ol class="er-liste">
+        <li>dessiner la chaîne la plus <b>longue</b>, avec tous les C ;</li>
+        <li><b>raccourcir</b> la chaîne d'un C, et accrocher ce C à chaque place possible, sauf aux bouts ;</li>
+        <li><b>recommencer</b> avec un C de moins, tant que c'est possible.</li>
+      </ol></div>
+    ${exemple(`<p>Isomères de formule brute <b>C₅H₁₂</b> :</p><div class="nom-mols nom-isos">
+        ${carteMol('Chaîne de 5 C', ORGA.dessinHTML(mol('CCCCC'), { ecriture: 'semi' }), 'une seule possibilité')}
+        ${carteMol('Chaîne de 4 C', ORGA.dessinHTML(mol('CC(C)CC'), { ecriture: 'semi' }), '1 C à placer')}
+        ${carteMol('Chaîne de 3 C', ORGA.dessinHTML(mol('CC(C)(C)C'), { ecriture: 'semi' }), '2 C à placer')}</div>
+      <p>Avec 4 C, accrocher le C au 2ᵉ ou au 3ᵉ donne la même molécule : on compte à partir du bout le plus proche.</p>
+      <p>Il y a donc <b>3 isomères</b>.</p>`)}
+    <div class="cours-bloc"><div class="cle"><p><b class="cle-titre">Avec un autre atome (O, N, Cl).</b> Pour chaque chaîne de C, on déplace cet atome : sur chaque C, puis, pour O et N, <b>entre deux C</b>.</p></div></div>`);
+  c.aToi(carte, [
+    { titre: 'Une chaîne de C', parties: [partieIsomeres(iso('C4H10'))] },
+    { titre: 'Avec un oxygène', parties: [partieIsomeres(iso('C3H8O'))] },
+  ]);
+  return carte;
+}
+
+/* ---------- À retenir ---------- */
+function aRetenir(c) {
+  const carte = c.carte('À retenir');
+  c.ajouter(carte, `<div class="cle"><p><b>Isomères</b> : même formule brute, atomes liés autrement.</p></div>
+    <div class="cle"><p><b>Même molécule</b> : chaque atome est lié aux mêmes atomes, même si le dessin est retourné ou plié.</p></div>
+    <div class="cle"><p><b>Les trouver tous</b> : la chaîne la plus longue, puis un C de moins à chaque fois ; on déplace ensuite les autres atomes.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_dessin.html">Atelier : prise en main de l'outil de dessin des molécules →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="module_1_isomeres.html">Atelier : trouver tous les isomères</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html#isomeres">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+NOM.menu('module_1d_cours');
+</script>
+</body>
+</html>

@@ -26,7 +26,7 @@
    LW.rendu(etat, o)              code SVG d'un état (positions en px) et géométrie des cibles :
                                   { html, geo: { stubs, doublets, liaisons, atomes } }
      etat : { atomes: [{ el, x, y, d, libres, inconnu }], liaisons } ; o : { f, choisi, marques (Set),
-            etiquettes ([texte]), stubChoisi ({ i, k }), provisoire ({ x1, y1, x2, y2 }), cache (dispositions) }
+            etiquettes ([texte]), charges ([+1 | −1 | 0]), lacunes ([booléen]), stubChoisi ({ i, k }), provisoire ({ x1, y1, x2, y2 }), cache (dispositions) }
    ============================================================ */
 (function () {
   'use strict';
@@ -414,6 +414,23 @@
       const x = a.x + Math.cos(g * RAD) * r, y = a.y + Math.sin(g * RAD) * r;
       out.push(`<text class="lw-ne${t.faux ? ' lw-ne-faux' : ''}" x="${r1(x)}" y="${r1(y)}" dy=".35em" font-size="${r1(Math.max(10.5, f * .5))}">${t.t || t}</text>`);
     });
+    // charges (signe entouré) et lacunes électroniques (petit rectangle vide) : première direction libre
+    if (o.charges || o.lacunes) at.forEach((a, i) => {
+      const occ = angles[i].concat(dispo[i].stubs, dispo[i].doublets);
+      const libre = t => { const x = t.find(y => occ.every(z => ecart(y, z) >= 35)); return x == null ? t[0] : x; };
+      const q = o.charges && o.charges[i];
+      if (o.lacunes && o.lacunes[i]) {
+        const g = libre([270, 90, 0, 180, 315, 45, 135, 225]), r = bord(a.el, f, g, f * .24), w = f * .78, h = f * .26;
+        const x = a.x + Math.cos(g * RAD) * r, y = a.y + Math.sin(g * RAD) * r;
+        occ.push(g);
+        out.push(`<rect class="lw-lac" x="${r1(x - w / 2)}" y="${r1(y - h / 2)}" width="${r1(w)}" height="${r1(h)}" transform="rotate(${r1(g + 90)} ${r1(x)} ${r1(y)})" stroke-width="${r1(ep * .8)}"/>`);
+      }
+      if (q) {
+        const g = libre([315, 45, 225, 135, 0, 180, 270, 90]), r = bord(a.el, f, g, f * .74), R = f * .36;
+        const x = a.x + Math.cos(g * RAD) * r, y = a.y + Math.sin(g * RAD) * r, t = R * .52;
+        out.push(`<g class="lw-chg"><circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(R)}"/><path d="M${r1(x - t)} ${r1(y)} h${r1(2 * t)}${q > 0 ? ` M${r1(x)} ${r1(y - t)} v${r1(2 * t)}` : ''}"/></g>`);
+      }
+    });
     if (o.provisoire) {
       const p = o.provisoire;
       out.push(`<line class="lw-prov" x1="${r1(p.x1)}" y1="${r1(p.y1)}" x2="${r1(p.x2)}" y2="${r1(p.y2)}" stroke-width="${r1(ep)}"/>`);
@@ -492,13 +509,13 @@
     if (x.v !== b.v) {
       if (mode === 'position') {
         const col = b.v <= 2 ? b.v : b.v + 10;
-        if (x.v === n && n !== b.v) return `La ligne ${n} donne la couche externe (n = ${n}), pas le nombre d'électrons de valence : lis la colonne.`;
+        if (x.v === n && n !== b.v) return `La ligne ${n} donne la couche externe (n = ${n}), pas le nombre d'électrons de valence : lis la colonne.`;
         if (x.v === col) return `Colonne ${col} : on retire les 10 colonnes cachées du tableau.`;
         return 'Lis la colonne : colonnes 1 et 2 → 1 et 2 électrons de valence ; colonnes 13 à 18 → 3 à 8.';
       }
-      if (x.v === Z) return `${Z}, c'est le nombre total d'électrons. Les électrons de valence sont ceux de la dernière couche (n = ${n}).`;
-      if (ext.length > 1 && x.v === ext[ext.length - 1][1]) return `Compte toute la couche n = ${n} : ${ext.map(t => `${t[0]}<sup>${t[1]}</sup>`).join(' et ')}.`;
-      return `Les électrons de valence sont ceux de la dernière couche (n = ${n}) : compte-les dans la configuration.`;
+      if (x.v === Z) return `${Z}, c'est le nombre total d'électrons. Les électrons de valence sont ceux de la dernière couche (n = ${n}).`;
+      if (ext.length > 1 && x.v === ext[ext.length - 1][1]) return `Compte toute la couche n = ${n} : ${ext.map(t => `${t[0]}<sup>${t[1]}</sup>`).join(' et ')}.`;
+      return `Les électrons de valence sont ceux de la dernière couche (n = ${n}) : compte-les dans la configuration.`;
     }
     if (x.g !== b.g) {
       if (x.g === b.v) return `C'est son nombre d'électrons de valence. Combien lui en manque-t-il pour en avoir ${s.regle} (${s.regle === 2 ? 'règle du duet, comme He' : 'règle de l\'octet'}) ?`;
@@ -507,9 +524,9 @@
     if (x.l !== b.l) return 'Chaque liaison covalente lui fait gagner un électron : il forme autant de liaisons que d\'électrons à gagner.';
     if (x.d !== b.d) {
       const reste = b.v - b.l;
-      if (reste && x.d === reste) return `Il reste ${b.v} − ${b.l} = ${pl(reste, 'électron')} de valence : ils se regroupent <b>par deux</b>.`;
-      if (x.d * 2 === b.v && b.l) return `Les électrons engagés dans les liaisons ne comptent pas : il reste ${b.v} − ${b.l} = ${pl(reste, 'électron')}, regroupés par deux.`;
-      return reste ? `Il reste ${b.v} − ${b.l} = ${pl(reste, 'électron')} de valence, regroupés par deux.` : 'Tous ses électrons de valence sont engagés dans les liaisons : il ne lui en reste pas.';
+      if (reste && x.d === reste) return `Il reste ${b.v} − ${b.l} = ${pl(reste, 'électron')} de valence : ils se regroupent <b>par deux</b>.`;
+      if (x.d * 2 === b.v && b.l) return `Les électrons engagés dans les liaisons ne comptent pas : il reste ${b.v} − ${b.l} = ${pl(reste, 'électron')}, regroupés par deux.`;
+      return reste ? `Il reste ${b.v} − ${b.l} = ${pl(reste, 'électron')} de valence, regroupés par deux.` : 'Tous ses électrons de valence sont engagés dans les liaisons : il ne lui en reste pas.';
     }
     return '';
   }

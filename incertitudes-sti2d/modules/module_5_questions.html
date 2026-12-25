@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 5 : questions — Incertitudes de mesure (STI2D)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="sti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/variantes.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/notice.js"></script>
+<script src="sti.js"></script>
+<script src="glisser.js"></script>
+<script src="comparer.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 5 : 10 questions.
+   1. ce que veut dire z   2. et 6. reconnaître la question   3. placer les trois valeurs, calculer, conclure   4-5. énoncés complets
+   7. lire un graphique   8. ce qui fait varier z   9. trouver l'erreur d'une copie   10. comparer deux mesures
+   ============================================================ */
+const { o, fq, fr, demo, fmt, cs, hasard, melanger, entre, proche, XREF, XEXP, FZE, figIntervalle, PHRASES, COMPARER, zDe, demoZC, partieTrouver, partieZ, partieConclure, partieTrier } = INC;
+let L, T;
+function sens() {
+  const z = hasard(['1,4', '0,8', '2,6']);
+  return { theme: 'Que veut dire z ?', enonce: `<p>En comparant une mesure à la valeur du constructeur, on trouve z = ${z}.</p>`, parties: [fq.choix('Que signifie ce nombre ?', [o('n', `L'écart entre les deux valeurs vaut ${z} incertitude${z === '2,6' ? 's' : ''}-type${z === '2,6' ? 's' : ''}.`), o('p', `L'écart entre les deux valeurs est de ${z} %.`), o('u', `L'incertitude-type vaut ${z}.`)], 'n', { colonne: true, indices: { p: 'On ne divise pas par la valeur de référence : ce n\'est pas un pourcentage.', u: 'z n\'est pas une incertitude-type : on a divisé l\'écart par elle.' }, solution: `<p>${FZE}</p>` })] };
+}
+const trier = k => ({ theme: 'Reconnaître la question', enonce: '<p>Questions de sujets de bac :</p>', parties: [partieTrier(T.slice(3 * k, 3 * k + 3))] });
+const placer = () => ({ theme: 'Trouver les trois valeurs', enonce: `<p>${L[0].t}</p>`, parties: [partieTrouver(L[0]), partieZ(L[0]), partieConclure(L[0])] });
+const complet = k => ({ theme: 'Répondre à la question', enonce: `<p>${L[k].t}</p><p>« ${L[k].dem} »</p>`, parties: [partieZ(L[k], 'Quel nombre faut-il calculer pour répondre ? Calcule-le.'), partieConclure(L[k])] });
+function copie() {
+  const C = L[3], z = zDe(C), e = Math.abs(C.x - C.r), ok = z <= 2, F = hasard([
+    { id: 'i', t: `z = ${cs(1 / z, 2)}` }, { id: 'r', t: `z = ${cs(e / C.r, 2)}` }, { id: 's', t: `z = ${cs(z, 2)}, donc ${ok ? 'les valeurs ne sont pas compatibles' : 'les valeurs sont compatibles'}` }]);
+  return { theme: 'Trouver l\'erreur', enonce: `<p>${C.t}</p><p>Un élève écrit : <b>${F.t}</b>.</p>`, parties: [fq.choix('Quelle est son erreur ?', [o('i', 'Il a inversé la fraction.'), o('r', 'Il a divisé par la valeur de référence.'), o('s', 'z est juste, mais la conclusion est fausse.')], F.id, { colonne: true, melanger: false, indice: 'Calcule z toi-même, puis compare.', solution: demoZC(C) + `<p>z ${ok ? '≤' : '>'} 2 : les valeurs ${ok ? 'sont' : 'ne sont pas'} compatibles.</p>` })] };
+}
+function deuxMesures() {
+  const S = hasard([{ g: 'T', q: 'la température de l\'eau, avant et après avoir déplacé le capteur', a: 21.4, b: 21.9, u: .3, U: '°C', d: 1 }, { g: 'E', q: 'l\'éclairement en deux points d\'une toiture', a: 790, b: 875, u: 28, U: INC.WM2, d: 0 }, { g: 'U', q: 'la tension d\'une batterie, avec deux voltmètres', a: 12.42, b: 12.56, u: .05, U: 'V', d: 2 }]), e = S.b - S.a, z = +(e / S.u).toPrecision(6);
+  return { theme: 'Comparer deux mesures', enonce: `<p>On mesure ${S.q} : ${fmt(S.a, S.d)} ${S.U} et ${fmt(S.b, S.d)} ${S.U}. Pour chaque mesure, u(${S.g}) = ${fmt(S.u)} ${S.U}.</p>`, parties: [
+    fq.nombre('Calcule l\'écart en nombre d\'incertitudes-types.', 'z =', z, '', { signe: false, calc: true, rel: .05, affiche: cs(z, 2), diag: v => (proche(v, e, .02) ? 'C\'est l\'écart : divise-le par l\'incertitude-type.' : proche(v, 1 / z, .03) ? 'Tu as inversé la fraction.' : ''), solution: demo([`z = ${fr(`|${fmt(S.b, S.d)} − ${fmt(S.a, S.d)}|`, fmt(S.u))}`, `= ${cs(z, 2)}`]) }),
+    fq.choix('Peut-on dire que la valeur est la même dans les deux cas ?', [o('o', 'oui'), o('n', 'non')], z <= 2 ? 'o' : 'n', { melanger: false, indice: 'Compare z à 2.', solution: `<p>z ${z <= 2 ? '≤' : '>'} 2 : les deux mesures ${z <= 2 ? 'sont' : 'ne sont pas'} compatibles.</p>` })] };
+}
+INC.serie({ app: document.getElementById('app'), badge: 'MODULE 5 · QUESTIONS', titre: 'Comparer à une valeur de référence', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
+  questions: () => {
+    L = melanger(COMPARER);
+    // une question de chaque sorte (calculer u, écrire, comparer) à chaque tri
+    const g = b => melanger(PHRASES.filter(p => p.b === b)), u = g('u'), e = g('e'), z = g('z');
+    T = melanger([u[0], e[0], z[0]]).concat(melanger([u[1], z[1], z[2]]));
+    return [sens(), trier(0), placer(), complet(1), complet(2), trier(1), INC.VAR.graphique('STI'), INC.VAR.varie(FZE), copie(), deuxMesures()];
+  },
+  revoir: { href: 'module_5b_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_6.html', label: 'Module 6 : exercices →' } });
+INC.menu('module_5_questions');
+</script>
+</body>
+</html>

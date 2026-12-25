@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : constitution d'une pile — Équilibre chimique et piles</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ep.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ep.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS 2 / 4</span>
+    <h2 class="er-titre">Constitution d'une pile</h2>
+    <p class="er-contexte">En séparant les réactifs, on oblige les électrons à passer par un circuit extérieur : on obtient une pile.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3b : constitution d'une pile.
+   1. Séparer les réactifs : deux demi-piles, fils (électrons), pont salin (ions)
+   2. Anode (oxydation, borne −), cathode (réduction, borne +), tension à vide U0,
+      sens des électrons, du courant et des ions, équation de fonctionnement
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, E, COUL, figPile, versCours } = EP;
+const c = h => `<span class="c">${h}</span>`;
+const CU = { electrode: 'Cu', sol: 'Cu<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup>', couleur: COUL.bleu, metal: COUL.cuivre };
+const ZN = { electrode: 'Zn', sol: 'Zn<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup>', couleur: COUL.solution, metal: COUL.zinc };
+
+/* ---------- 1. Séparer les réactifs ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Séparer les réactifs');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <p>Si le zinc et les ions Cu<sup>2+</sup> sont en contact, les électrons passent directement de l'un à l'autre. On les <b>sépare</b> :</p>
+      ${figPile({ g: CU, d: ZN, appareil: 'V', anode: null })}
+      <div class="cle"><p>Chaque couple forme une <b>demi-pile</b> : le métal (l'<b>électrode</b>) plonge dans une solution de son ion.</p>
+        <p>Les électrons ne circulent que dans les <b>fils</b> et les électrodes.</p>
+        <p>Le <b>pont salin</b> (une solution d'ions mobiles, par exemple NH<sub>4</sub><sup>+</sup> + NO<sub>3</sub><sup>−</sup>) relie les deux solutions et ferme le circuit : ce sont des <b>ions</b> qui s'y déplacent. Dans une pile du commerce, c'est une membrane.</p></div>
+    </div>`);
+  c_.aToi(carte, [
+    { titre: 'Qui se déplace ?', parties: [
+      versCours({ type: 'grille', q: 'Qu\'est-ce qui se déplace dans chaque partie de la pile ?', options: [o('e', 'des électrons'), o('i', 'des ions')],
+        lignes: [{ id: 'fil', label: 'les fils', bonne: 'e', indices: { i: 'Les fils sont des métaux : ce sont des électrons qui s\'y déplacent.' } },
+          { id: 'pont', label: 'le pont salin', bonne: 'i', indices: { e: 'Aucun électron ne traverse une solution.' } },
+          { id: 'sol', label: 'les solutions', bonne: 'i', indices: { e: 'Aucun électron ne traverse une solution.' } }],
+        solution: '<p>Électrons dans les fils et les électrodes ; ions dans les solutions et le pont salin.</p>' }),
+      { type: 'choix', q: 'Pourquoi sépare-t-on les deux couples ?', options: [o('c', 'pour que les électrons passent par le circuit extérieur'), o('m', 'pour que les solutions ne se mélangent pas en couleur'), o('v', 'pour accélérer la réaction')], bonne: 'c', colonne: true,
+        indice: 'Que se passait-il quand le zinc touchait les ions Cu<sup>2+</sup> ?', solution: '<p>Sans séparation, les électrons passent directement du réducteur à l\'oxydant, sans traverser le circuit.</p>' }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Anode, cathode, polarité ---------- */
+// piles de l'« À toi » : métal oxydé (anode), métal de la cathode, ions de la cathode, demi-équations
+const PILES = [
+  { a: 'Ni', b: 'Ag', ox: `Ni = Ni<sup>2+</sup> + 2 ${E}`, red: `Ag<sup>+</sup> + ${E} = Ag`, eq: 'Ni + 2 Ag<sup>+</sup> → Ni<sup>2+</sup> + 2 Ag', faux: 'Ni<sup>2+</sup> + 2 Ag → Ni + 2 Ag<sup>+</sup>', faux2: 'Ni + Ag<sup>+</sup> → Ni<sup>2+</sup> + Ag' },
+  { a: 'Fe', b: 'Cu', ox: `Fe = Fe<sup>2+</sup> + 2 ${E}`, red: `Cu<sup>2+</sup> + 2 ${E} = Cu`, eq: 'Fe + Cu<sup>2+</sup> → Fe<sup>2+</sup> + Cu', faux: 'Fe<sup>2+</sup> + Cu → Fe + Cu<sup>2+</sup>', faux2: `Fe + Cu<sup>2+</sup> + 2 ${E} → Fe<sup>2+</sup> + Cu` },
+  { a: 'Zn', b: 'Pb', ox: `Zn = Zn<sup>2+</sup> + 2 ${E}`, red: `Pb<sup>2+</sup> + 2 ${E} = Pb`, eq: 'Zn + Pb<sup>2+</sup> → Zn<sup>2+</sup> + Pb', faux: 'Zn<sup>2+</sup> + Pb → Zn + Pb<sup>2+</sup>', faux2: `Zn + Pb<sup>2+</sup> + 2 ${E} → Zn<sup>2+</sup> + Pb` },
+];
+function etape2(c_) {
+  const carte = c_.carte('2. Anode, cathode et polarité');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p><b>Anode</b> : électrode où a lieu l'<b>oxydation</b> ; elle cède des électrons au circuit : c'est la <b>borne −</b>.</p>
+        <p><b>Cathode</b> : électrode où a lieu la <b>réduction</b> ; elle reçoit les électrons : c'est la <b>borne +</b>.</p>
+        <p>Dans les fils, les électrons vont de la borne − à la borne + ; le courant circule en sens inverse.</p>
+        <p>Dans le pont salin, les <b>anions</b> vont vers l'anode et les <b>cations</b> vers la cathode. Attention : c'est à l'inverse de l'intuition (les anions vont vers la borne −).</p>
+        <p>Un voltmètre branché entre les bornes mesure la <b>tension à vide U<sub>0</sub></b> (le courant est alors presque nul).</p>
+        <p>L'<b>équation de fonctionnement</b> est la somme des deux demi-équations.</p></div>
+    </div>
+    ${exemple(`<p>Pile cuivre-zinc : le zinc est oxydé, les ions Cu<sup>2+</sup> sont réduits.</p>
+      ${figPile({ g: CU, d: ZN, appareil: 'V', com: 'd', anode: 'd', voir: { pol: true, e: true, I: true, ions: true, roles: true }, demiG: `Cu<sup>2+</sup> + 2 ${E} = Cu`, demiD: `Zn = Zn<sup>2+</sup> + 2 ${E}` })}
+      ${demo(['> Somme des demi-équations (les électrons disparaissent) :', c('Cu<sup>2+</sup>(aq) + Zn(s) → Cu(s) + Zn<sup>2+</sup>(aq)')])}`)}`);
+  const P = hasard(PILES);
+  c_.aToi(carte, [
+    { titre: 'Une autre pile', enonce: `<p>Pile ${P.a}-${P.b} : on sait que le métal ${P.a} est oxydé.</p><p>${P.ox}</p><p>${P.red}</p>`, parties: [
+      versCours({ type: 'grille', q: 'Complète pour chaque électrode.', options: [o('a', 'anode, borne −'), o('c', 'cathode, borne +')],
+        lignes: [{ id: 'a', label: `électrode de ${P.a}`, bonne: 'a', indices: { c: `${P.a} est oxydé : l'oxydation a lieu à l'anode.` } },
+          { id: 'b', label: `électrode de ${P.b}`, bonne: 'c', indices: { a: 'La réduction a lieu à la cathode.' } }],
+        solution: `<p>Anode (−) : ${P.a} ; cathode (+) : ${P.b}.</p>` }),
+      { type: 'choix', q: 'Dans les fils, les électrons vont :', options: [o('ab', `de l'électrode de ${P.a} à celle de ${P.b}`), o('ba', `de l'électrode de ${P.b} à celle de ${P.a}`)], bonne: 'ab', colonne: true,
+        indice: 'Ils partent de l\'anode, où ils sont libérés.', solution: `<p>De l'anode (${P.a}) à la cathode (${P.b}).</p>` },
+      { type: 'choix', q: 'Dans le pont salin, les anions se déplacent vers :', options: [o('a', `la demi-pile de ${P.a} (anode)`), o('b', `la demi-pile de ${P.b} (cathode)`)], bonne: 'a', colonne: true,
+        indice: 'Les anions vont vers l\'anode (c\'est contre-intuitif).', solution: '<p>Les anions vont vers l\'anode, les cations vers la cathode.</p>' },
+      { type: 'choix', q: 'Équation de fonctionnement :', options: [o('ok', P.eq), o('inv', P.faux), o('f', P.faux2)], bonne: 'ok', colonne: true,
+        indices: { inv: `C'est ${P.a} qui est oxydé : c'est un réactif.`, f: 'Les électrons ne figurent pas dans l\'équation, et il faut autant d\'électrons cédés que captés.' },
+        solution: `<p>${P.eq}</p>` }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p>Pile : deux demi-piles reliées par un pont salin (ions) et un circuit extérieur (électrons).</p>
+      <p>Anode : oxydation, borne − ; cathode : réduction, borne +. Électrons de − vers + dans les fils ; anions vers l'anode, cations vers la cathode dans le pont salin.</p>
+      <p>Voltmètre : tension à vide U<sub>0</sub>. Équation de fonctionnement : somme des demi-équations.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3c_cours.html">Cours : fonctionnement d'une pile →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html#constitution">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
+EP.menu('module_3b_cours');
+</script>
+</body>
+</html>

@@ -92,12 +92,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
 .ph-exposant { margin-top: -16px; }
 .ph-exposant .ph-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
-.ph-exposant .ph-pm { width: 30px; height: 34px; font-size: .95rem; }
+.ph-exposant .ph-pm { width: 32px; height: 38px; font-size: .95rem; }
 @media (max-width: 400px) {
   .ph-champ-box.petit .ph-champ, .ph-sci .ph-champ-box.petit .ph-champ { width: 64px; }
   .ph-exposant .ph-champ { width: 48px; }
-  .ph-champ-box.petit .ph-pm { width: 28px; }
-  .ph-exposant .ph-pm { width: 26px; }
   .ph-x10 { font-size: 1.05rem; }
 }
 
@@ -142,7 +140,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte .er-contexte { color: var(--ink); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 /* ---------- Saisies propres à l'application ---------- */
 .ph-partie-fig:empty, .ph-atoi-fig:empty { display: none; }
@@ -318,6 +316,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .et-puce.fait { background: var(--success-bg); color: var(--success-text); }
 .et-puce.fait[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--success); }
 .et-defi-t { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: .88rem; line-height: 1.4; }
+.et-defi-q { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.et-defi-choix { display: flex; flex-wrap: wrap; gap: 6px; }
+.et-defi-choix .btn-secondary { min-height: 40px; padding: 6px 12px; font-size: .88rem; text-align: left; }
+.et-defi-ind:empty { display: none; }
 .et-essayer { min-height: 40px; }
 .et-defis-bilan:empty { display: none; }
 .et-bilan { display: flex; flex-direction: column; gap: 8px; font-size: .88rem; line-height: 1.4; }
@@ -530,6 +532,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .et-sc-sys .et-sc-vitre, .et-sc-vitre { fill: var(--sheet); stroke: var(--accent); stroke-width: 1.2; }
 .et-sc-roue { fill: var(--ink-2); stroke: var(--ink); stroke-width: 1.5; }
 .et-sc-anse { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.et-sc-colline { fill: var(--paper-2); }
 .et-sc-dep { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 7 5; }
 .et-sc-dep-p { fill: var(--accent); }
 .et-sc-marque { stroke: var(--ink); stroke-width: 2; }
@@ -550,13 +553,23 @@ sub, sup { font-size: .7em; line-height: 0; }
 .et-sc-avion { fill: var(--paper-2); stroke: var(--ink-2); stroke-width: 1.5; }
 .et-sc-face { fill: var(--accent); opacity: .75; }
 .et-sc-forme { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 2; }
+/* téléphone : schémas plus larges et textes agrandis (au moins 12 px affichés) */
+@media (max-width: 640px) {
+  .et-sch { padding: 8px 6px; }
+  .et-sch-h .et-sc-txt, .et-sch-h .et-sc-alpha { font-size: 16.2px; }
+  .et-sch-h .et-sc-pt { font-size: 17px; }
+  .et-sch-h .et-nom text { font-size: 17px; }
+  .et-sch .et-nom tspan { font-size: 13px; }
+  .et-sch-v .et-sc-alpha { font-size: 14px; }
+  .et-sch-v .et-sc-pt { font-size: 15px; }
+}
 
 .et-sch { background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; padding: 10px 10px 8px; margin: 6px auto 10px; max-width: 560px; }
 .et-sch-haut { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .et-sch-col { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .et-sch-pt { font-size: .78rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: var(--accent); }
 .et-sch-bas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; margin-top: -2px; }
-.et-sch-v { display: grid; grid-template-columns: minmax(100px, 38%) minmax(0, 1fr); gap: 6px; align-items: stretch; max-width: 460px; }
+.et-sch-v { display: grid; grid-template-columns: minmax(132px, 38%) minmax(0, 1fr); gap: 6px; align-items: stretch; max-width: 460px; }
 .et-sch .sc-ligne { flex-wrap: wrap; }
 .sc-slot .et-replique { display: none; }
 .et-sch-v .et-sc { max-height: 280px; }
@@ -613,12 +626,12 @@ sub, sup { font-size: .7em; line-height: 0; }
   background: var(--sheet); font-size: 1.1rem; line-height: 1.55; font-variant-numeric: tabular-nums; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .cours-exemple .et-demo, .crs-solution .et-demo, .som-fiche .et-demo { background: var(--paper); }
 .er-etape .et-demo p, .et-demo p { margin: 0; padding: 4px 0; }
-.et-demo .et-demo-suite { padding-left: 1.8em; }
+.et-demo .et-demo-suite, .er-etape .et-demo .et-demo-suite { padding-left: 1.8em; }
 .et-demo p:not(.et-demo-com) { white-space: nowrap; }   /* une égalité ne se coupe pas : le bloc défile s'il le faut */
 .et-demo .et-demo-com { color: var(--ink-2); font-size: .95rem; padding-top: 8px; }
 .et-demo .c { color: var(--accent-ink); font-weight: 800; }
 .et-demo .fr { font-size: .95em; }
-@media (max-width: 480px) { .et-demo { font-size: 1rem; padding: 8px 10px; } .et-demo .et-demo-suite { padding-left: 1.1em; } }
+@media (max-width: 480px) { .et-demo { font-size: 1rem; padding: 8px 10px; } .et-demo .et-demo-suite, .er-etape .et-demo .et-demo-suite { padding-left: .5em; } .crs-solution .et-demo, .cours-exemple .et-demo { font-size: .94rem; } }
 
 /* skieur du simulateur des énergies (repris de bilan-forces : .bf-sc-*) */
 .et-sk-ski { fill: none; stroke: var(--accent); stroke-linecap: round; }
@@ -628,3 +641,17 @@ sub, sup { font-size: .7em; line-height: 0; }
 .et-sk-baton { stroke: var(--ink-2); stroke-width: 1.4; stroke-linecap: round; }
 .et-sk-tete { fill: var(--cle-bg); stroke: var(--accent); stroke-width: 1.5; }
 .et-sk-casque { fill: var(--accent); stroke: var(--accent); stroke-width: 1; }
+
+/* fin de série : thèmes ratés et cours à revoir */
+.et-revoir { text-align: left; background: var(--paper); border-radius: 14px; padding: 12px 16px; margin: 14px 0 4px; }
+.et-revoir ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.et-revoir li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 14px; padding: 4px 0; }
+.et-revoir li + li { border-top: 1px solid var(--paper-3); }
+.et-revoir a { font-weight: 700; color: var(--accent-ink); padding: 7px 0; }
+
+/* exercice repris en route : questions déjà faites, repliées */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }
+.ph-ex-rappel { margin-top: 12px; padding: 0; }
+.ph-bilan + .cle { margin-top: 12px; }

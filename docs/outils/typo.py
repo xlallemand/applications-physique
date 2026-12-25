@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Espaces insécables avant  : ; ? !  et à l'intérieur des guillemets « ».
+Espaces insécables avant  : ; ? !  , à l'intérieur des guillemets « » et, en option,
+de part et d'autre des signes = et / (charte §7).
 
 Usage :
     python3 docs/outils/typo.py DOSSIER_OU_FICHIER...            # signale seulement
     python3 docs/outils/typo.py --corriger DOSSIER_OU_FICHIER... # corrige
+    … --egal   # en plus : espaces autour de = et / (à lancer application par application)
 
 Ne touche qu'au TEXTE :
   - fichiers .html : nœuds texte et valeurs d'attributs ; les <script> en ligne
@@ -31,12 +33,32 @@ R_FERM = re.compile(r'[ \t]+»')
 R_COLLE = re.compile(r'[A-Za-zÀ-ÿ0-9)][;?!](?=\s|$|<)|[A-Za-zÀ-ÿ][:](?=\s)|«(?=[^\s  ])|(?<=[^\s  ])»')
 
 
+# espaces ordinaires autour de = ou / : « a = b », « F / m » ; le signe peut toucher une balise ou une expression ${…}
+# (dans un gabarit JS, le texte est coupé à chaque ${…} : le bord du morceau compte comme un voisin)
+R_EG_AVANT = re.compile(r'[ \t]+(?=[=/≈≠≤≥](?:[ \t\u00a0\u202f]|$|<(?!=)))')
+R_EG_APRES = re.compile(r'(?<![<>!=/])([=/≈≠≤≥])[ \t]+(?=\S|$)')
+EGAL = False        # option --egal
+
+
+def corriger_egal(t):
+    """Espaces insécables autour de = et / (hors balises HTML contenues dans le texte)."""
+    if not EGAL or not re.search(r'[=/≈≠≤≥]', t):
+        return t
+    morceaux = re.split(r'(<[a-zA-Z/!][^>]*>?)', t)
+    for i in range(0, len(morceaux), 2):
+        m = morceaux[i]
+        m = R_EG_AVANT.sub(NBSP, m)
+        m = R_EG_APRES.sub(r'\1' + NBSP, m)
+        morceaux[i] = m
+    return ''.join(morceaux)
+
+
 def corriger_texte(t):
     """Remplace les espaces ordinaires fautives dans un morceau de texte."""
     t = R_AVANT.sub(NBSP + r'\1', t)
     t = R_OUV.sub('«' + NBSP, t)
     t = R_FERM.sub(NBSP + '»', t)
-    return t
+    return corriger_egal(t)
 
 
 def segments_js(src):
@@ -193,7 +215,9 @@ def signaler_colles(chemin, texte, traiter):
 def main():
     args = sys.argv[1:]
     corr = '--corriger' in args
-    args = [a for a in args if a != '--corriger']
+    global EGAL
+    EGAL = '--egal' in args
+    args = [a for a in args if a not in ('--corriger', '--egal')]
     if not args:
         print(__doc__)
         sys.exit(2)

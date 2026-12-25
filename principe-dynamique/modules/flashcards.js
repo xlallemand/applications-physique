@@ -91,10 +91,10 @@
     { id: 'm2a', module: 2, titre: 'Forces à distance, forces de contact', apres: ['module_1_cours'], cartes: [
           { id: 'pfd-2a-distance', type: 'definition', competence: 'Définir une force à distance (les objets ne se touchent pas ; la flèche part du centre G)', faces: [
             { q: '<p>Qu\'est-ce qu\'une force à distance ? D\'où part sa flèche ?</p>',
-              r: '<p>Une force exercée par un objet qui <b>ne touche pas</b> le système.</p><p>Sa flèche part du <b>centre G</b> du système. Diagramme objet-action : trait en pointillés.</p>' }] },
+              r: '<p>Une force exercée par un objet qui <b>ne touche pas</b> le système.</p><p>Sa flèche part du <b>centre G</b> du système. Diagramme objet-interaction : trait en pointillés.</p>' }] },
           { id: 'pfd-2a-contact', type: 'definition', competence: 'Définir une force de contact (chaque objet qui touche le système, l\'air compris ; la flèche part du point de contact)', faces: [
             { q: '<p>Qu\'est-ce qu\'une force de contact ? D\'où part sa flèche ?</p>',
-              r: '<p>Une force exercée par un objet qui <b>touche</b> le système : support, fil, main, liquide… et <b>l\'air</b>, toujours.</p><p>Sa flèche part du <b>point de contact</b>. Diagramme objet-action : trait plein.</p>' }] },
+              r: '<p>Une force exercée par un objet qui <b>touche</b> le système : support, fil, main, liquide… et <b>l\'air</b>, toujours.</p><p>Sa flèche part du <b>point de contact</b>. Diagramme objet-interaction : trait plein.</p>' }] },
           { id: 'pfd-2a-trois', type: 'savoir', competence: 'Citer les trois seules forces à distance : poids P⃗ (toujours), force magnétique F⃗mag, force électrique F⃗élec', faces: [
             { q: '<p>Quelles sont les trois seules forces à distance ? Qui les exerce ?</p>',
               r: `<ul><li>Le <b>poids</b> ${V('P')} : la Terre (toujours).</li><li>La <b>force magnétique</b> ${V('F', 'mag')} : un aimant.</li><li>La <b>force électrique</b> ${V('F', 'élec')} : un objet électrisé (frotté, chargé + ou −).</li></ul>` }] },
@@ -112,31 +112,31 @@
       ] },
     /* ---------- Module 2 · Poids ---------- */
     { id: 'm2d', module: 2, titre: 'Poids', apres: ['module_1_cours'], cartes: [
-          { id: 'pfd-2d-poids', type: 'formule', competence: 'Calculer le poids : P = m × g (P en N, m en kg, g en N/kg)', faces: [
+          { id: 'pfd-2d-poids', type: 'formule', competence: 'Calculer le poids : P = m × g (P en N, m en kg, g en N/kg)', faces: [
             { q: '<p>La formule qui donne le poids P ?</p>' + UNITES,
-              r: formule('P = m × g') + unites('P en N · m en kg · g en N/kg') + '<p>g = 9,81 N/kg (10 N/kg si g n\'est pas donné).</p>' },
+              r: formule('P = m × g') + unites('P en N · m en kg · g en N/kg') + '<p>g = 9,81 N/kg (10 N/kg si g n\'est pas donné).</p>' },
             { q: quoi('la masse m, en kg, d\'un système et l\'intensité de la pesanteur g, en N/kg'),
-              r: '<p>Son <b>poids</b> P, en N :</p>' + formule('P = m × g') }] },
+              r: '<p>Son <b>poids</b> P, en N :</p>' + formule('P = m × g') }] },
           { id: 'pfd-2d-def', type: 'definition', competence: 'Définir le poids P⃗ : force exercée par la Terre, verticale, vers le bas, depuis le centre G ; dans tous les bilans', faces: [
             { q: `<p>Qu'est-ce que le poids ${V('P')} ? Sa direction, son sens, son point de départ ?</p>`,
               r: '<p>La force exercée <b>par la Terre</b> sur le système, à distance.</p><p><b>Vertical, vers le bas</b>, depuis le centre G. Il est dans tous les bilans.</p>' }] },
           { id: 'pfd-2d-g', type: 'definition', competence: 'Définir l\'intensité de la pesanteur g : 9,81 N/kg (10 N/kg si g n\'est pas donné)', faces: [
             { q: '<p>Qu\'est-ce que g ? Sa valeur, son unité ?</p>',
-              r: '<p>L\'<b>intensité de la pesanteur</b> : <b>g = 9,81 N/kg</b>.</p><p>Si g n\'est pas donné, on peut prendre 10 N/kg.</p>' }] },
+              r: '<p>L\'<b>intensité de la pesanteur</b> : <b>g = 9,81 N/kg</b>.</p><p>Si g n\'est pas donné, on peut prendre 10 N/kg.</p>' }] },
           { id: 'pfd-2d-kg', type: 'reflexe', competence: 'Réflexe : masse en g, la convertir en kg avant de calculer P', faces: [
-            { q: '<p>La masse est en grammes et tu dois calculer P = m × g : que fais-tu avant de calculer ?</p>',
-              r: '<p>Je <b>convertis la masse en kg</b> : je divise par 1 000.</p><p>Exemple : 400 g = 0,400 kg.</p>' }] },
+            { q: '<p>La masse est en grammes et tu dois calculer P = m × g : que fais-tu avant de calculer ?</p>',
+              r: '<p>Je <b>convertis la masse en kg</b> : je divise par 1 000.</p><p>Exemple : 400 g = 0,400 kg.</p>' }] },
       ] },
     /* ---------- Module 2 · Réaction du support ---------- */
     { id: 'm2e', module: 2, titre: 'Réaction du support', apres: ['module_1_cours'], cartes: [
-          { id: 'pfd-2e-reaction', type: 'savoir', competence: 'Donner toutes les caractéristiques de la réaction du support : R⃗ = R⃗N + f⃗, avec un dessin', faces: [
+          { id: 'pfd-2e-reaction', type: 'savoir', competence: 'Donner toutes les caractéristiques de la réaction du support : R⃗ = R⃗N + f⃗, avec un dessin', faces: [
             { q: '<p>Quelle est la force exercée par un support sur le système ? Donne toutes ses caractéristiques.</p>',
-              r: fig(REACTION) + formule(`${V('R')} = ${V('R', 'N')} + ${V('f')}`) + `<ul><li>${V('R', 'N')} : <b>perpendiculaire</b> au support, depuis le point de contact.</li><li>${V('f')} : frottements, <b>parallèles</b> au support, opposés au glissement.</li></ul>` }] },
+              r: fig(REACTION) + formule(`${V('R')} = ${V('R', 'N')} + ${V('f')}`) + `<ul><li>${V('R', 'N')} : <b>perpendiculaire</b> au support, depuis le point de contact.</li><li>${V('f')} : frottements, <b>parallèles</b> au support, opposés au glissement.</li></ul>` }] },
           { id: 'pfd-2e-sansfrottement', type: 'savoir', competence: 'Savoir que sans frottement, la réaction du support est normale (perpendiculaire) au support', faces: [
             { q: '<p>Comment est la réaction d\'un support quand il n\'y a pas de frottements ?</p>',
-              r: `<p><b>Normale au support</b> (perpendiculaire) : ${V('R')} = ${V('R', 'N')}.</p><p>Elle part du point de contact.</p>` },
+              r: `<p><b>Normale au support</b> (perpendiculaire) : ${V('R')} = ${V('R', 'N')}.</p><p>Elle part du point de contact.</p>` },
             { q: '<p>La réaction d\'un support est normale (perpendiculaire) au support. Que peux-tu dire des frottements ?</p>',
-              r: `<p>Il n'y a <b>pas de frottements</b> : ${V('f')} = ${NUL}, donc ${V('R')} = ${V('R', 'N')}.</p>` }] },
+              r: `<p>Il n'y a <b>pas de frottements</b> : ${V('f')} = ${NUL}, donc ${V('R')} = ${V('R', 'N')}.</p>` }] },
           { id: 'pfd-2e-f', type: 'definition', competence: 'Définir les frottements f⃗ : parallèles au support, opposés au glissement qu\'il y aurait sans eux', faces: [
             { q: `<p>Que sont les frottements ${V('f')} d'un support ? Leur direction, leur sens ?</p>`,
               r: '<p>La partie de la réaction du support <b>parallèle au support</b>.</p><p>Ils sont <b>opposés au glissement</b> qu\'il y aurait sans eux.</p>' },
@@ -145,89 +145,91 @@
       ] },
     /* ---------- Module 2 · Forces qui se compensent ---------- */
     { id: 'm2f', module: 2, titre: 'Forces qui se compensent', apres: ['module_1_cours'], cartes: [
-          { id: 'pfd-2f-compensent', type: 'definition', competence: 'Définir des forces qui se compensent : leur somme vectorielle est nulle, Σ F⃗ = 0⃗', faces: [
+          { id: 'pfd-2f-compensent', type: 'definition', competence: 'Définir des forces qui se compensent : leur somme vectorielle est nulle, Σ F⃗ = 0⃗', faces: [
             { q: '<p>Que veut dire « des forces se compensent » ?</p>',
-              r: '<p>Leur <b>somme vectorielle est nulle</b> :</p>' + formule(`${SF} = ${NUL}`) + `<p>Exemple : palet d'air-hockey, ${V('R', 'N')} et ${V('P')}.</p>` }] },
+              r: '<p>Leur <b>somme vectorielle est nulle</b> :</p>' + formule(`${SF} = ${NUL}`) + `<p>Exemple : palet d'air-hockey, ${V('R', 'N')} et ${V('P')}.</p>` }] },
           { id: 'pfd-2f-resultante', type: 'definition', competence: 'Définir la résultante des forces : la somme des forces', faces: [
             { q: '<p>Qu\'est-ce que la résultante des forces ?</p>',
               r: `<p>La <b>somme des forces</b> qui s'exercent sur le système : ${SF}.</p><p>Quand elle est nulle, les forces se compensent.</p>` }] },
           { id: 'pfd-2f-voiture', type: 'schema', competence: 'Dessiner les forces qui s\'exercent sur une voiture qui démarre : P⃗, R⃗N, F⃗m, f⃗', outils: ['crayon'], faces: [
             { q: '<p>Une voiture démarre vers la droite. Dessine les forces qui s\'exercent sur elle.</p>' + fig(VOITURE_Q),
               r: fig(VOITURE_R) + `<p>Poids ${V('P')} depuis G ; réaction normale ${V('R', 'N')} et force motrice ${V('F', 'm')} au contact roue-route ; frottements ${V('f')} vers l'arrière.</p>` }] },
-          { id: 'pfd-2f-livre', type: 'schema', competence: 'Dessiner les forces qui s\'exercent sur un livre immobile sur un sol en pente : P⃗, R⃗N, f⃗ ; R⃗ = R⃗N + f⃗ compense P⃗', outils: ['crayon'], faces: [
+          { id: 'pfd-2f-livre', type: 'schema', competence: 'Dessiner les forces qui s\'exercent sur un livre immobile sur un sol en pente : P⃗, R⃗N, f⃗ ; R⃗ = R⃗N + f⃗ compense P⃗', outils: ['crayon'], faces: [
             { q: '<p>Un livre est immobile sur un sol en pente. Dessine les forces qui s\'exercent sur lui.</p>' + fig(LIVRE_Q),
-              r: fig(LIVRE_R) + `<p>${V('P')} depuis G ; ${V('R', 'N')} et ${V('f')} depuis le point de contact A.</p><p>La réaction du sol est ${V('R')} = ${V('R', 'N')} + ${V('f')}.</p><p>Elle <b>compense</b> ${V('P')} (${V('R')} + ${V('P')} = ${NUL}) car le livre est immobile.</p>` }] },
+              r: fig(LIVRE_R) + `<p>${V('P')} depuis G ; ${V('R', 'N')} et ${V('f')} depuis le point de contact A.</p><p>La réaction du sol est ${V('R')} = ${V('R', 'N')} + ${V('f')}.</p><p>Elle <b>compense</b> ${V('P')} (${V('R')} + ${V('P')} = ${NUL}) car le livre est immobile.</p>` }] },
       ] },
     /* ---------- Module 3 · Définition de l'accélération ---------- */
     { id: 'm3a', module: 3, titre: 'Définition de l\'accélération', apres: ['module_3a_cours'], cartes: [
-          { id: 'pfd-3a-acceleration', type: 'definition', competence: 'Définir l\'accélération : a = dv/dt, la dérivée de la vitesse par rapport au temps (variation de la vitesse au cours du temps), en m·s−2', faces: [
+          { id: 'pfd-3a-acceleration', type: 'definition', competence: 'Définir l\'accélération : a = dv/dt, la dérivée de la vitesse par rapport au temps (variation de la vitesse au cours du temps), en m·s−2', faces: [
             { q: '<p>Qu\'est-ce que l\'accélération a ? Sa formule, son unité ?</p>',
-              r: formule('a = ' + fr('dv', 'dt') + ' = v′') + `<p>La <b>dérivée de la vitesse</b> par rapport au temps : la variation de la vitesse au cours du temps, en <b>${MS2}</b>.</p>` }] },
-          { id: 'pfd-3a-facons', type: 'methode', competence: 'Choisir comment calculer a selon ce que l\'on connaît : v(t) → a = v′ ; vitesse constante → a = 0 ; vitesses de départ et d\'arrivée → a = Δv / Δt ; forces → a = Σ F / m', faces: [
+              r: formule('a = ' + fr('dv', 'dt') + ' = v′') + `<p>La <b>dérivée de la vitesse</b> par rapport au temps : la variation de la vitesse au cours du temps, en <b>${MS2}</b>.</p>` }] },
+          { id: 'pfd-3a-facons', type: 'methode', competence: 'Choisir comment calculer a selon ce que l\'on connaît : v(t) → a = v′ ; mouvement rectiligne uniforme → a = 0 ; vitesses de départ et d\'arrivée → a = Δv / Δt ; forces → a = Σ F / m', faces: [
             { q: '<p>Comment calculer l\'accélération a selon ce que tu connais ?</p><small>Quatre cas</small>',
-              r: '<ul><li>L\'expression de v(t) : <b>a = v′</b>.</li><li>Une vitesse constante : <b>a = 0</b>.</li><li>Une vitesse de départ et d\'arrivée : <b>a = Δv / Δt</b>.</li><li>Les forces et la masse : <b>a = Σ F / m</b>.</li></ul>' }] },
+              r: '<ul><li>L\'expression de v(t) : <b>a = v′</b>.</li><li>Un mouvement rectiligne uniforme : <b>a = 0</b>.</li><li>Une vitesse de départ et d\'arrivée : <b>a = Δv / Δt</b>.</li><li>Les forces et la masse : <b>a = Σ F / m</b>.</li></ul>' }] },
       ] },
     /* ---------- Module 3 · Dériver la vitesse ---------- */
     { id: 'm3b', module: 3, titre: 'Dériver la vitesse', apres: ['module_3b_cours'], cartes: [
-          { id: 'pfd-3b-exemple', type: 'methode', competence: 'Exercice-type : v = k × t + v0 donne a = k (la dérivée d\'une constante est nulle)', faces: [
-            { q: '<p>v = 7,25 t + 3 (v en m/s, t en s). Que vaut l\'accélération a ?</p><small>Démarche</small>',
-              r: `<ol><li>a = v′ : on dérive v.</li><li>La dérivée de 7,25 t est 7,25.</li><li>La dérivée de la constante 3 est <b>nulle</b>.</li></ol><p><b>a = 7,25 ${MS2}</b>.</p>` }] },
+          { id: 'pfd-3b-exemple', type: 'methode', competence: 'Exercice-type : v = k × t + v0 donne a = k (la dérivée d\'une constante est nulle)', faces: [
+            { q: '<p>v = 7,25 t + 3 (v en m/s, t en s). Que vaut l\'accélération a ?</p><small>Démarche</small>',
+              r: `<ol><li>a = v′ : on dérive v.</li><li>La dérivée de 7,25 t est 7,25.</li><li>La dérivée de la constante 3 est <b>nulle</b>.</li></ol><p><b>a = 7,25 ${MS2}</b>.</p>` }] },
       ] },
     /* ---------- Module 3 · Vitesse constante ---------- */
     { id: 'm3c', module: 3, titre: 'Vitesse constante', apres: ['module_3c_cours'], cartes: [
-          { id: 'pfd-3c-constante', type: 'savoir', competence: 'Savoir qu\'une vitesse constante donne a = 0 (la vitesse ne varie pas)', faces: [
-            { q: '<p>La vitesse d\'un système est constante. Que vaut son accélération ? Pourquoi ?</p>',
-              r: '<p><b>a = 0</b>.</p><p>La vitesse ne varie pas : la dérivée d\'une constante est nulle.</p>' },
+          { id: 'pfd-3c-constante', type: 'savoir', competence: 'Savoir qu\'un mouvement rectiligne uniforme donne a = 0 (la vitesse ne varie pas)', faces: [
+            { q: '<p>Un système est en mouvement rectiligne uniforme. Que vaut son accélération ? Pourquoi ?</p>',
+              r: '<p><b>a = 0</b>.</p><p>La vitesse ne varie pas : la dérivée d\'une constante est nulle.</p>' },
+            { q: '<p>Une voiture prend un virage à vitesse constante. Son accélération est-elle nulle ?</p>',
+              r: '<p><b>Non</b>.</p><p>La <b>direction</b> de la vitesse change : a n\'est pas nulle.</p>' },
             { q: '<p>L\'accélération d\'un système est nulle. Que peux-tu dire de sa vitesse ?</p>',
-              r: '<p>Sa vitesse est <b>constante</b> : elle ne varie pas.</p>' }] },
+              r: '<p>Sa vitesse est <b>constante</b>, en valeur et en direction : il est immobile ou en mouvement rectiligne uniforme.</p>' }] },
       ] },
     /* ---------- Module 3 · Accélération constante ---------- */
     { id: 'm3d', module: 3, titre: 'Accélération constante', apres: ['module_3d_cours'], cartes: [
-          { id: 'pfd-3d-formule', type: 'formule', competence: 'Calculer une accélération constante : a = Δv / Δt = (vfin − vdébut) / durée', faces: [
+          { id: 'pfd-3d-formule', type: 'formule', competence: 'Calculer une accélération constante : a = Δv / Δt = (vfin − vdébut) / durée', faces: [
             { q: '<p>La formule qui donne a à partir d\'une vitesse de départ et d\'une vitesse d\'arrivée ?</p>' + UNITES,
-              r: formule('a = ' + fr('Δv', 'Δt') + ' = ' + fr('v<sub>fin</sub> − v<sub>début</sub>', 'durée')) + unites(`a en ${MS2} · v en m/s · Δt en s`) + '<p>L\'accélération est considérée constante.</p>' },
+              r: formule('a = ' + fr('Δv', 'Δt') + ' = ' + fr('v<sub>fin</sub> − v<sub>début</sub>', 'durée')) + unites(`a en ${MS2} · v en m/s · Δt en s`) + '<p>L\'accélération est considérée constante.</p>' },
             { q: quoi('une vitesse de départ et une vitesse d\'arrivée, en m/s, et la durée Δt, en s, entre les deux'),
-              r: `<p>L'<b>accélération</b> a (considérée constante), en ${MS2} :</p>` + formule('a = ' + fr('Δv', 'Δt')) }] },
+              r: `<p>L'<b>accélération</b> a (considérée constante), en ${MS2} :</p>` + formule('a = ' + fr('Δv', 'Δt')) }] },
           { id: 'pfd-3d-kmh', type: 'formule', competence: 'Convertir une vitesse des km/h aux m/s (on divise par 3,6), et des m/s aux km/h (on multiplie par 3,6)', faces: [
             { q: '<p>Comment convertir une vitesse des km/h aux m/s ?</p>',
-              r: formule('v (m/s) = ' + fr('v (km/h)', '3,6')) + '<p>On <b>divise par 3,6</b>. Exemple : 100 km/h ≈ 27,8 m/s.</p>' },
+              r: formule('v (m/s) = ' + fr('v (km/h)', '3,6')) + '<p>On <b>divise par 3,6</b>. Exemple : 100 km/h ≈ 27,8 m/s.</p>' },
             { q: '<p>Comment convertir une vitesse des m/s aux km/h ?</p>',
-              r: formule('v (km/h) = v (m/s) × 3,6') + '<p>On <b>multiplie par 3,6</b>. Exemple : 27,8 m/s ≈ 100 km/h.</p>' }] },
+              r: formule('v (km/h) = v (m/s) × 3,6') + '<p>On <b>multiplie par 3,6</b>. Exemple : 27,8 m/s ≈ 100 km/h.</p>' }] },
           { id: 'pfd-3d-negatif', type: 'savoir', competence: 'Interpréter un résultat négatif : le système ralentit ; pour la valeur de a, on garde le nombre positif', faces: [
-            { q: '<p>Le calcul de Δv / Δt donne un nombre négatif. Que veut dire ce signe ? Quelle est la valeur de l\'accélération ?</p>',
-              r: `<p>Le système <b>ralentit</b>.</p><p>Pour la <b>valeur</b> de l'accélération, on garde le <b>nombre positif</b> : Δv / Δt = −2 ${MS2} → a = 2 ${MS2}.</p>` }] },
+            { q: '<p>Le calcul de Δv / Δt donne un nombre négatif. Que veut dire ce signe ? Quelle est la valeur de l\'accélération ?</p>',
+              r: `<p>Le système <b>ralentit</b>.</p><p>Pour la <b>valeur</b> de l'accélération, on garde le <b>nombre positif</b> : Δv / Δt = −2 ${MS2} → a = 2 ${MS2}.</p>` }] },
       ] },
     /* ---------- Module 3 · Accélération et forces ---------- */
     { id: 'm3e', module: 3, titre: 'Accélération et forces', apres: ['module_3e_cours'], cartes: [
-          { id: 'pfd-3e-formule', type: 'formule', competence: 'Calculer a à partir des forces : a = Σ F / m (Σ F en N, m en kg, a en m·s−2)', faces: [
+          { id: 'pfd-3e-formule', type: 'formule', competence: 'Calculer a à partir des forces : a = Σ F / m (Σ F en N, m en kg, a en m·s−2)', faces: [
             { q: '<p>La formule qui donne a en fonction de la résultante des forces Σ F et de la masse m ?</p>' + UNITES,
-              r: formule('a = ' + fr('Σ F', 'm')) + unites(`a en ${MS2} · Σ F en N · m en kg`) },
+              r: formule('a = ' + fr('Σ F', 'm')) + unites(`a en ${MS2} · Σ F en N · m en kg`) },
             { q: quoi('la résultante des forces Σ F, en N, sur un système de masse m, en kg'),
-              r: `<p>Son <b>accélération</b> a, en ${MS2} :</p>` + formule('a = ' + fr('Σ F', 'm')) }] },
+              r: `<p>Son <b>accélération</b> a, en ${MS2} :</p>` + formule('a = ' + fr('Σ F', 'm')) }] },
       ] },
     /* ---------- Module 4 · Principe fondamental de la dynamique ---------- */
     { id: 'm4a', module: 4, titre: 'Principe fondamental de la dynamique', apres: ['module_4a_cours'], cartes: [
-          { id: 'pfd-4a-pfd', type: 'formule', competence: 'Énoncer le principe fondamental de la dynamique : dans un référentiel galiléen, m a⃗ = Σ F⃗ext (m en kg, a en m·s−2, Σ F en N)', faces: [
+          { id: 'pfd-4a-pfd', type: 'formule', competence: 'Énoncer le principe fondamental de la dynamique : dans un référentiel galiléen, m a⃗ = Σ F⃗ext (m en kg, a en m·s−2, Σ F en N)', faces: [
             { q: '<p>Énonce le principe fondamental de la dynamique. Dans quel référentiel s\'applique-t-il ?</p>' + UNITES,
-              r: formule(`m ${V('a')} = ${SFext}`) + unites(`m en kg · a en ${MS2} · Σ F en N`) + '<p>Dans un <b>référentiel galiléen</b>.</p>' },
-            { q: formule(`m ${V('a')} = ${SFext}`) + '<p>Comment s\'appelle cette loi ? Dans quel référentiel s\'applique-t-elle ?</p>',
+              r: formule(`m ${V('a')} = ${SFext}`) + unites(`m en kg · a en ${MS2} · Σ F en N`) + '<p>Dans un <b>référentiel galiléen</b>.</p>' },
+            { q: formule(`m ${V('a')} = ${SFext}`) + '<p>Comment s\'appelle cette loi ? Dans quel référentiel s\'applique-t-elle ?</p>',
               r: '<p>Le <b>principe fondamental de la dynamique</b>, dans un <b>référentiel galiléen</b>.</p>' }] },
-          { id: 'pfd-4a-ma', type: 'formule', competence: 'Calculer la résultante : Σ F = m × a', faces: [
+          { id: 'pfd-4a-ma', type: 'formule', competence: 'Calculer la résultante : Σ F = m × a', faces: [
             { q: '<p>La formule qui donne la valeur de la résultante des forces Σ F en fonction de m et de a ?</p>' + UNITES,
-              r: formule('Σ F = m × a') + unites(`Σ F en N · m en kg · a en ${MS2}`) + `<p>Exemple : 1 200 kg × 2,0 ${MS2} = 2 400 N.</p>` },
+              r: formule('Σ F = m × a') + unites(`Σ F en N · m en kg · a en ${MS2}`) + `<p>Exemple : 1 200 kg × 2,0 ${MS2} = 2 400 N.</p>` },
             { q: quoi(`la masse m, en kg, d'un système et son accélération a, en ${MS2}`),
-              r: '<p>La valeur de la <b>résultante des forces</b> Σ F, en N :</p>' + formule('Σ F = m × a') }] },
+              r: '<p>La valeur de la <b>résultante des forces</b> Σ F, en N :</p>' + formule('Σ F = m × a') }] },
       ] },
     /* ---------- Module 4 · Principe d'inertie ---------- */
     { id: 'm4b', module: 4, titre: 'Principe d\'inertie', apres: ['module_4b_cours'], cartes: [
-          { id: 'pfd-4b-inertie', type: 'definition', competence: 'Énoncer le principe d\'inertie : Σ F⃗ = 0⃗ ⇔ immobile ou mouvement rectiligne uniforme', faces: [
+          { id: 'pfd-4b-inertie', type: 'definition', competence: 'Énoncer le principe d\'inertie : Σ F⃗ = 0⃗ ⇔ immobile ou mouvement rectiligne uniforme', faces: [
             { q: '<p>Énonce le principe d\'inertie.</p>',
-              r: `<p><b>${SF} = ${NUL}</b> ⇔ le système est <b>immobile</b> ou en <b>mouvement rectiligne uniforme</b> (a = 0).</p>` },
-            { q: `<p>Comment s'appelle le principe : « ${SF} = ${NUL} ⇔ immobile ou mouvement rectiligne uniforme » ?</p>`,
+              r: `<p><b>${SF} = ${NUL}</b> ⇔ le système est <b>immobile</b> ou en <b>mouvement rectiligne uniforme</b> (a = 0).</p>` },
+            { q: `<p>Comment s'appelle le principe : « ${SF} = ${NUL} ⇔ immobile ou mouvement rectiligne uniforme » ?</p>`,
               r: '<p>Le <b>principe d\'inertie</b>.</p>' }] },
-          { id: 'pfd-4b-uniforme', type: 'reflexe', competence: 'Réflexe : un système en mouvement rectiligne uniforme (parachutiste à vitesse constante) : Σ F⃗ = 0⃗, les forces se compensent', faces: [
+          { id: 'pfd-4b-uniforme', type: 'reflexe', competence: 'Réflexe : un système en mouvement rectiligne uniforme (parachutiste à vitesse constante) : Σ F⃗ = 0⃗, les forces se compensent', faces: [
             { q: `<p>Un parachutiste descend en ligne droite à vitesse constante. Que vaut ${SF} ? Que dis-tu des forces ?</p>`,
-              r: `<p><b>${SF} = ${NUL}</b> : mouvement rectiligne uniforme (principe d'inertie).</p><p>Les forces <b>se compensent</b> : ${V('P')} + ${V('F', 'air')} = ${NUL}. Aucune force n'est nécessaire pour garder la vitesse.</p>` }] },
+              r: `<p><b>${SF} = ${NUL}</b> : mouvement rectiligne uniforme (principe d'inertie).</p><p>Les forces <b>se compensent</b> : ${V('P')} + ${V('F', 'air')} = ${NUL}. Aucune force n'est nécessaire pour garder la vitesse.</p>` }] },
       ] },
     /* ---------- Module 4 · Résultante des forces et accélération ---------- */
     { id: 'm4c', module: 4, titre: 'Résultante des forces et accélération', apres: ['module_4c_cours'], cartes: [
@@ -235,17 +237,17 @@
             { q: `<p>Que peux-tu dire de la direction et du sens de ${V('a')} et de ${SF} ?</p>`,
               r: `<p>${V('a')} et ${SF} ont <b>la même direction et le même sens</b>.</p><p>Une voiture qui freine : ${V('a')} et ${SF} sont opposés à la vitesse.</p>` }] },
           { id: 'pfd-4c-resultante', type: 'methode', competence: 'Construire la résultante sans souci d\'échelle : forces opposées → on soustrait ; perpendiculaires → diagonale du rectangle', outils: ['crayon'], faces: [
-            { q: `<p>Construis la résultante ${SF} = ${V('F', '1')} + ${V('F', '2')}.</p>` + fig(resultante(false)) + '<small>1 carreau = 1 N</small>',
+            { q: `<p>Construis la résultante ${SF} = ${V('F', '1')} + ${V('F', '2')}.</p>` + fig(resultante(false)) + '<small>1 carreau = 1 N</small>',
               r: fig(resultante(true)) + `<p>Forces <b>perpendiculaires</b> : ${SF} est la <b>diagonale du rectangle</b> (flèches bout à bout). Forces <b>opposées</b> : on soustrait.</p>` }] },
       ] },
     /* ---------- Module 4 · Méthode type ---------- */
     { id: 'm4d', module: 4, titre: 'Méthode type', apres: ['module_4d_cours'], cartes: [
-          { id: 'pfd-4d-projection', type: 'formule', competence: 'Projeter sur la direction du mouvement : m a = Fm − f, puis isoler l\'inconnue (Fm = m a + f ; f = Fm − m a)', faces: [
+          { id: 'pfd-4d-projection', type: 'formule', competence: 'Projeter sur la direction du mouvement : m a = Fm − f, puis isoler l\'inconnue (Fm = m a + f ; f = Fm − m a)', faces: [
             { q: '<p>Une voiture démarre en ligne droite. D\'après le schéma, quelle est la relation qui donne m a sur la direction du mouvement ?</p>' + fig(VOITURE_R) + UNITES,
-              r: formule('m a = F<sub>m</sub> − f') + unites(`m en kg · a en ${MS2} · F<sub>m</sub> et f en N`) + `<p>Car m ${V('a')} = ${SFext} :</p><ul><li>${V('P')} et ${V('R', 'N')} se compensent ;</li><li>${V('F', 'm')} est dans le sens de ${V('a')}, ${V('f')} dans le sens opposé à ${V('a')}.</li></ul>` }] },
+              r: formule('m a = F<sub>m</sub> − f') + unites(`m en kg · a en ${MS2} · F<sub>m</sub> et f en N`) + `<p>Car m ${V('a')} = ${SFext} :</p><ul><li>${V('P')} et ${V('R', 'N')} se compensent ;</li><li>${V('F', 'm')} est dans le sens de ${V('a')}, ${V('f')} dans le sens opposé à ${V('a')}.</li></ul>` }] },
           { id: 'pfd-4d-type', type: 'methode', competence: 'Exercice-type : voiture de masse m, accélération a, frottements f : trouver la force motrice Fm (démarche : bilan, forces qui se compensent, Σ F, projection)', outils: ['crayon', 'calculatrice'], faces: [
-            { q: `<p>Une voiture de 850 kg démarre avec a = 2,50 ${MS2}, frottements f = 250 N. Comment trouver la force motrice F<sub>m</sub> ?</p><small>Démarche</small>`,
-              r: `<ol><li>Bilan des forces : ${V('P')}, ${V('R', 'N')}, ${V('F', 'm')}, ${V('f')}.</li><li>${V('P')} et ${V('R', 'N')} se compensent.</li><li>Il reste ${V('F', 'm')} et ${V('f')} : c'est ${SFext}.</li><li>Projection : m a = F<sub>m</sub> − f.</li><li>F<sub>m</sub> = m a + f ≈ 2,4 × 10<sup>3</sup> N.</li></ol>` }] },
+            { q: `<p>Une voiture de 850 kg démarre avec a = 2,50 ${MS2}, frottements f = 250 N. Comment trouver la force motrice F<sub>m</sub> ?</p><small>Démarche</small>`,
+              r: `<ol><li>Bilan des forces : ${V('P')}, ${V('R', 'N')}, ${V('F', 'm')}, ${V('f')}.</li><li>${V('P')} et ${V('R', 'N')} se compensent.</li><li>Il reste ${V('F', 'm')} et ${V('f')} : c'est ${SFext}.</li><li>Projection : m a = F<sub>m</sub> − f.</li><li>F<sub>m</sub> = m a + f ≈ 2,4 × 10<sup>3</sup> N.</li></ol>` }] },
       ] },
   ]);
 })();

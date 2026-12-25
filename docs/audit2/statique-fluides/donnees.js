@@ -1,0 +1,61 @@
+window.AUDIT = {
+ "dossier": "statique-fluides",
+ "serie": "audit2",
+ "titre": "Second audit : Chapitre 9 : Statique des fluides",
+ "date": "23 décembre 2026, branche TSpe",
+ "resume": "<p>Aucune erreur de physique ou de chimie relevée dans les fiches. Les défauts ci-dessous ont été constatés dans la page ou dans le code.</p><p><b>2 propositions</b>, aucune de priorité haute.</p><p><b>Toutes les propositions sont appliquées : vérifie-les ci-dessous.</b></p>",
+ "verifie": [
+  "Toutes les pages ouvertes à 1280 px et 390 px : pas d'erreur JavaScript, de fichier absent ni de débordement.",
+  "Fiches relues en entier ; textes des pages passés au correcteur orthographique.",
+  "138 questions rejouées automatiquement : bonne réponse, mauvaise réponse, réponse affichée puis ressaisie.",
+  "Séries : 150 tirages par question à calcul, réponse arrondie au nombre de chiffres demandé ; note de 0 / 20 quand on affiche toutes les réponses.",
+  "Calculs écrits dans les corrections refaits par programme, puis vérifiés à la main quand le résultat différait.",
+  "Mise en page à 390 px : textes de figures coupés, superposés ou trop petits.",
+  "<b>Audit complémentaire</b> (24 décembre 2026), sur toutes les pages : largeurs de 320 à 1920 px, téléphone à l'horizontale, stockage refusé ou plein, progression abîmée, boutons et réglages actionnés au hasard.",
+  "Séries : jusqu'à 200 tirages pour chercher les questions en double (sauf une quinzaine de séries d'un format à part, simplement rejouées) ; 40 tirages pour comparer la réponse affichée et la correction ; après chaque validation, la question suivante ne se trouve jamais plus haut dans la page.",
+  "Cours, séries et exercices relus ligne à ligne (24 décembre 2026), textes et calculs.",
+  "Code des simulateurs, animations et outils interactifs relu en entier (24 décembre 2026).",
+  "<b>Pas contrôlé :</b> téléphone réel, Safari sur iPhone, son et micro, gestes de glisser-déposer un par un."
+ ],
+ "props": [
+  {
+   "id": "FL2-01",
+   "t": "« La pression absolue de le gaz »",
+   "type": "Présentation",
+   "prio": "moyenne",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "Série 2 : « La pression absolue de le gaz d'une bonbonne ». Même oubli dans la description d'un schéma : « Bassin rempli de eau ».",
+   "prop": "« du gaz d'une bonbonne », « rempli d'eau ».",
+   "ou": "module_2_questions.html, ligne 36 ; sf.js, ligne 801",
+   "page": "modules/module_2_questions.html",
+   "commit": "2b41ea5",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "« du gaz d'une bonbonne », « rempli d'eau ».",
+   "choix2": "valider",
+   "commentaire2": ""
+  },
+  {
+   "id": "FL2-02",
+   "t": "La bonne réponse est toujours en premier",
+   "type": "Pédagogie",
+   "prio": "moyenne",
+   "cout": "faible (5 000 à 15 000 tokens)",
+   "constat": "6 questions à trois choix ou plus gardent un ordre fixe avec la bonne réponse en tête (<code>melanger: false</code>). Un élève qui touche le premier bouton a juste à chaque fois.<ul><li>module_2_cours.html : « Que vaut la pression relative de l'air ambiant ? » (l. 95)</li><li>module_3a_cours.html : « Lequel est le point haut ? » (l. 68) ; « Quelle est la pression à la surface de l'eau de la cuve ? » (l. 86) ; « Compare les pressions en A et en B. » (l. 90) ; « Quelle est la pression juste au-dessus du mercure ? » (l. 94)</li><li>module_4_cours.html : « Que vaut la pression PA en haut de la colonne de mercure ? » (l. 102)</li></ul>",
+   "prop": "Laisser le mélange par défaut. Quand un ordre logique est utile (augmente, diminue, ne change pas), garder cet ordre mais ne pas toujours commencer par la bonne réponse.",
+   "ou": "module_2_cours.html, module_3a_cours.html, module_4_cours.html",
+   "page": "modules/module_2_cours.html",
+   "commit": "c80825d",
+   "avant": "",
+   "apres": "",
+   "choix": "valider",
+   "commentaire": "",
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse.",
+   "choix2": "valider",
+   "commentaire2": ""
+  }
+ ],
+ "phase": "resultat"
+};

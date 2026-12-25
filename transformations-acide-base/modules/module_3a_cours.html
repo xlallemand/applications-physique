@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/sommaire.css">
 <link rel="stylesheet" href="../../assets/cours.css">
 <script src="../../assets/sommaire.js"></script>
+<script src="../../assets/calcul-lignes.js"></script>
 <script src="tab.js"></script>
 <script src="lewis.js"></script>
 <script src="../../assets/cours.js"></script>
@@ -51,11 +52,11 @@ function etape1(c) {
     </div>
     ${exemple(`<div class="tab-lw-figs">${fig('eau', 'H<sub>2</sub>O')}${fig('co2', 'CO<sub>2</sub>')}${fig('ammoniac', 'NH<sub>3</sub>')}${fig('propanoique', 'CH<sub>3</sub>–CH<sub>2</sub>–COOH')}</div>`, 'Exemples du cours')}`);
   c.aToi(carte, [
-    { parties: [{ type: 'choix', q: 'Dans une molécule, un atome d\'oxygène O forme :', colonne: true, melanger: false,
+    { parties: [{ type: 'choix', q: 'Dans une molécule, un atome d\'oxygène O forme :', colonne: true,
       options: [o('ok', '2 liaisons et porte 2 doublets non liants'), o('a', '2 liaisons et porte 1 doublet non liant'), o('b', '3 liaisons et porte 1 doublet non liant')], bonne: 'ok',
       indices: { a: 'O a 6 électrons de valence : 2 servent aux liaisons, les 4 autres forment 2 doublets.', b: 'C\'est l\'atome d\'azote N qui forme 3 liaisons.' },
       solution: '<p>O : 2 liaisons, 2 doublets non liants (8 électrons autour de O : règle de l\'octet).</p>' }] },
-    { parties: [{ type: 'choix', q: 'Quel est le schéma de Lewis de l\'ammoniac NH<sub>3</sub> ?', melanger: false,
+    { parties: [{ type: 'choix', q: 'Quel est le schéma de Lewis de l\'ammoniac NH<sub>3</sub> ?',
       options: [o('ok', lewis(LEWIS.ammoniac)), o('a', lewis({ atomes: LEWIS.ammoniac.atomes.map(a => Object.assign({}, a, { d: [] })), liaisons: LEWIS.ammoniac.liaisons })),
         o('b', lewis({ atomes: [{ t: 'N', x: 0, y: 0, d: [90, 180] }, { t: 'H', x: 1, y: 0 }, { t: 'H', x: 0, y: -1 }], liaisons: [[0, 1, 1], [0, 2, 1]] }))], bonne: 'ok',
       indices: { a: 'Il manque le doublet non liant de N : N a 5 électrons de valence, 3 pour les liaisons, 2 forment un doublet.', b: 'Il faut trois H : N forme 3 liaisons.' },
@@ -78,7 +79,7 @@ function etape2(c) {
       <p class="crs-calc">χ(O) = 3,44 &gt; χ(H) = 2,20</p>
       <p>O attire davantage les électrons de la liaison que H.</p>
       <p>Liaison C–H :</p>
-      <p class="crs-calc">χ(C) = 2,55 ≈ χ(H) = 2,20</p>
+      <p class="crs-calc">χ(C) = 2,55 ≈ χ(H) = 2,20</p>
       <p>C et H les attirent presque autant.</p>`)}`);
   c.aToi(carte, [
     { parties: [{ type: 'choix', q: 'Le plus électronégatif des deux atomes N et C est :', melanger: false, options: [o('N', 'N'), o('C', 'C')], bonne: 'N',
@@ -105,7 +106,7 @@ function etape3(c) {
       <p class="crs-calc">Br<sup>δ−</sup>–Mg<sup>δ+</sup></p>
       <p class="crs-calc">Mg<sup>δ+</sup>–C<sup>δ−</sup></p>
       <p><b>Chlorure d'hydrogène</b> : H<sup>δ+</sup>–Cl<sup>δ−</sup>.</p>`, 'Exemples du cours')}`);
-  const liaison = (a, b, xa, xb, ok) => ({ parties: [{ type: 'choix', q: `Liaison ${a}–${b} (χ(${a}) = ${xa} ; χ(${b}) = ${xb}) :`, melanger: false,
+  const liaison = (a, b, xa, xb, ok) => ({ parties: [{ type: 'choix', q: `Liaison ${a}–${b} (χ(${a}) = ${xa} ; χ(${b}) = ${xb}) :`, melanger: false,
     options: [o('ab', `${a}<sup>δ+</sup>–${b}<sup>δ−</sup>`), o('ba', `${a}<sup>δ−</sup>–${b}<sup>δ+</sup>`), o('np', 'non polarisée')], bonne: ok,
     indice: 'L\'atome le plus électronégatif attire le doublet de la liaison : il porte δ<sup>−</sup>. C–H est non polarisée.',
     solution: ok === 'np' ? '<p>C et H ont des électronégativités proches : la liaison C–H est non polarisée.</p>' : `<p>${ok === 'ab' ? b : a} est le plus électronégatif : il porte δ<sup>−</sup>.</p>` }] });

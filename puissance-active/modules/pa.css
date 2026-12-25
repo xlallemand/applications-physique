@@ -338,7 +338,7 @@ sub { font-size: .72em; }
 .sc-fini .sc-chip { cursor: default; border-color: var(--success); color: var(--success-text); }
 .sc-palette { background: var(--paper); border: 1.5px dashed var(--line-strong); border-radius: 14px; padding: 8px 10px 10px; margin: 6px 0 4px; }
 .sc-palette-t { font-size: .8rem; font-weight: 700; color: var(--ink-2); margin-bottom: 6px !important; }
-.sc-palette-t span { font-weight: 500; color: var(--ink-3); }
+.sc-palette-t span { font-weight: 500; color: var(--ink-2); }
 .sc-palette-liste { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; align-items: center; }
 .sc-palette.vide .sc-palette-liste::before { content: 'Toutes les étiquettes sont placées.'; font-size: .85rem; color: var(--ink-3); font-style: italic; }
 .sc-fini .sc-palette { display: none; }
@@ -414,3 +414,13 @@ sub { font-size: .72em; }
 }
 /* pas de zoom par double appui sur les cases (iOS) */
 .sc-slot, .sc-palette { touch-action: manipulation; }
+
+/* ---------- graphiques u(t), i(t) et règle sur téléphone : textes d'au moins 10 px à l'écran ----------
+   (1 unité du dessin = 1 mm papier ; le graphique fait 180 mm de large) */
+@media (max-width: 640px) {
+  .lg-figure svg text, .lg-svg .lg-graphe text { font-size: 6.2px; }
+  .lg-svg .lg-r-corps text { font-size: 5.6px; }
+  .lg-figure .lg-mesure text, .lg-svg .lg-mesure text { font-size: 3.3px; }
+  .lg-figure .lg-mesure, .lg-svg .lg-mesure { transform: translateY(-1px) scale(1.85); }
+  .lg-figure .lg-impair, .lg-svg .lg-impair { display: none; }
+}

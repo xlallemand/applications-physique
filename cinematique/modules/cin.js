@@ -77,6 +77,20 @@
     return t.map(([k, p], i) => (k < 0 ? (i ? ` ${MOINS} ` : MOINS) : (i ? ' + ' : '')) + (Math.abs(k) === 1 && p ? '' : fmt(Math.abs(k))) + p).join('');
   }
 
+  // a i + b j écrit proprement : a et b sont des nombres ou des polynômes [.., b, c] ; « − 4j » et non « + −4j »,
+  // « i » et non « 1i », terme nul omis, somme entre parenthèses ; u : noms des vecteurs unitaires (défaut i et j)
+  function comb(a, b, u) {
+    u = u || ['i', 'j'];
+    let s = '';
+    [a, b].forEach((c, k) => {
+      const l = Array.isArray(c) ? c : [c], n = l.filter(Boolean).length;
+      if (!n) return;
+      const t = poly(l), neg = n === 1 && t[0] === MOINS, abs = neg ? t.slice(1) : t;
+      s += (s ? (neg ? ` ${MOINS} ` : ' + ') : neg ? MOINS : '') + (n > 1 ? `(${t})` : abs === '1' ? '' : abs + (typeof c === 'number' ? '\u202f' : '')) + window.VEC.nomHTML(u[k]);
+    });
+    return s || window.VEC.nomHTML('0');
+  }
+
   // système de coordonnées avec une accolade à sa hauteur : sys('x(t) = 3t + 2', 'y(t) = 0', …)
   const ACC = '<span class="cin-acc" aria-hidden="true"><svg viewBox="0 0 10 8"><path d="M10,1 Q5,1 5,8"/></svg><i></i>' +
     '<svg viewBox="0 0 10 14"><path d="M5,0 Q5,7 0,7 Q5,7 5,14"/></svg><i></i><svg viewBox="0 0 10 8"><path d="M5,0 Q5,7 10,7"/></svg></span>';
@@ -167,6 +181,19 @@
     if (p.tol != null) return Math.abs(v - p.valeur) <= p.tol + 1e-12;
     return proche(v, p.valeur, p.rel == null ? .005 : p.rel);
   }
+  /* Arrondi correct : la saisie s est la valeur attendue arrondie au même rang qu'elle, avec au moins
+     2 chiffres significatifs (3 si la question les demande), ou la réponse telle qu'on l'affiche.
+     Elle est alors juste, même si l'arrondi l'éloigne de plus de p.rel de la valeur exacte
+     (sauf calcul exact : p.rel < 1 %). */
+  function bienArrondi(s, valeur, p, affichee) {
+    if (p.tol != null || p.rel == null && affichee != null || p.rel < .01) return false;
+    const v = lire(s);
+    if (isNaN(v)) return false;
+    if (affichee != null && v === lire(affichee)) return true;
+    const t = String(s).replace(/[^\d.,]/g, '').replace(',', '.'), d = (t.split('.')[1] || '').length;
+    const chiffres = t.replace('.', '').replace(/^0+/, '').length;
+    return chiffres >= (/(3|trois) chiffres/.test(p.q || '') ? 3 : 2) && Math.abs(v - valeur) <= .5 * Math.pow(10, -d) * (1 + 1e-6);
+  }
   // valeur affichée par « Afficher la réponse »
   function affichage(p) {
     if (p.affiche) return p.affiche;
@@ -176,13 +203,16 @@
     return fmt(p.valeur);
   }
 
-  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.diag(v), p.indice
+  // icône calculatrice après l'unité (p.calc : valeur qui se calcule à la calculatrice, charte §7)
+  const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
+  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.calc, p.diag(v), p.indice
   function pNombre(zone, p, api) {
     const d = el('div', 'ph-valeur');
     if (p.label) d.appendChild(el('span', 'ph-lab', p.label));
     const ch = champ({ signe: p.signe });
     d.appendChild(ch.el);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     ch.input.addEventListener('input', () => api.effacer());
@@ -191,7 +221,7 @@
       if (api.fini()) return;
       const v = lire(ch.input.value);
       if (isNaN(v)) { secouer(d); api.message('Écris un nombre (avec une virgule si besoin).'); return; }
-      if (juste(v, p)) { ch.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (juste(v, p) || bienArrondi(ch.input.value, p.valeur, p, affichage(p))) { ch.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
@@ -391,6 +421,7 @@
       const c = champ({ petit: true, aria: m.aria || 'Nombre à compléter' });
       c.m = m; champs.push(c); grp.appendChild(c.el);
     });
+    if (p.calc) grp.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     champs.forEach((c, k) => {
@@ -456,6 +487,7 @@
     s.appendChild(a.el); s.appendChild(el('span', 'ph-x10', '× 10')); s.appendChild(n.el);
     d.appendChild(s);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
+    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     [a, n].forEach(c => {
@@ -468,7 +500,7 @@
       if (isNaN(va)) { secouer(d); api.message('Écris le nombre devant la puissance de 10.'); return; }
       if (isNaN(vn) || !Number.isInteger(vn)) { secouer(d); api.message('Écris l\'exposant de la puissance de 10 (un nombre entier).'); return; }
       const v = va * Math.pow(10, vn);
-      if (proche(v, p.valeur, p.rel == null ? .03 : p.rel)) { a.desactiver(true); n.desactiver(true); bVal.fermer(); api.reussi(); return; }
+      if (proche(v, p.valeur, p.rel == null ? .03 : p.rel) || bienArrondi(a.input.value, p.valeur / Math.pow(10, vn), p)) { a.desactiver(true); n.desactiver(true); bVal.fermer(); api.reussi(); return; }
       api.erreur((p.diag && p.diag(v)) || p.indice || 'Vérifie ton calcul.');
       secouer(d);
     }
@@ -555,6 +587,7 @@
           ret.innerHTML = '<p class="ph-ok">✓ Juste</p>';
         } else ret.innerHTML = '';
         finies++;
+        if (cb.apres) cb.apres(etat);      // exercices : garde les questions déjà faites
         if (finies < n) {
           // partie suivante (déjà affichée si tout le cours est déplié)
           if (!deplie && rendues < n) {
@@ -570,8 +603,45 @@
       }
     }
     if (mode === 'cours') vivants.add(inst);
+    // exercice repris en route (q.reprise : détails des questions déjà faites) : elles sont repliées, avec leur correction
+    const deja = (q.reprise || []).slice(0, n - 1);
+    if (deja.length) {
+      const d = el('details', 'ph-faites', `<summary>${deja.length > 1 ? `Questions 1 ${deja.length > 2 ? 'à' : 'et'} ${deja.length}` : 'Question 1'} : déjà fait (revoir)</summary>`);
+      zone.appendChild(d);
+      deja.forEach(x => {
+        const p = q.parties[rendues++], bon = p.options && p.options.find(y => y.id === p.bonne);
+        const c = el('div', 'ph-partie', `${p.q ? `<div class="ph-partie-q">${p.q}</div>` : ''}<div class="ph-partie-fig"></div><div class="callout er-retour ph-solution"><p><b>Correction</b></p><div>${p.solution || p.correction || (bon ? `<p>${bon.label}</p>` : '<p>Question déjà faite.</p>')}</div></div>`);
+        d.appendChild(c);
+        if (p.figure) p.figure(c.querySelector('.ph-partie-fig'));
+        finies++; etat.erreurs += x.erreurs; etat.vue = etat.vue || x.vue; etat.details.push(x);
+      });
+    }
     partie();
+    if (deja.length) setTimeout(() => zone.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     if (mode === 'cours' && window.CIN.tout) inst.deplier();
+  }
+
+  /* ---------- Séries : jamais deux fois la même question ----------
+     tirer() → liste de questions. Une question identique à une autre de la série (même énoncé, mêmes figures,
+     mêmes valeurs, mêmes choix) est remplacée par une question du même thème d'un nouveau tirage ;
+     au bout de 30 tirages sans question différente (réserve trop petite), elle est gardée. */
+  function sansDoublon(tirer) {
+    const cle = q => {
+      try {
+        return JSON.stringify(q, (k, v) => (Array.isArray(v) && k === 'options' ? v.map(x => JSON.stringify(x)).sort() : v))
+          .replace(/(id=\\?["']|#)[\w-]+/g, '$1');            // numéros d'éléments des figures : sans importance
+      } catch (e) { return q; }
+    };
+    const L = tirer(), vues = new Set();
+    for (let i = 0; i < L.length; i++) {
+      const autres = new Set(L.slice(i + 1).map(cle));
+      for (let n = 0; n < 30 && vues.has(cle(L[i])); n++) {
+        const q = tirer().find(x => x.theme === L[i].theme && !vues.has(cle(x)) && !autres.has(cle(x)));
+        if (q) L[i] = q;
+      }
+      vues.add(cle(L[i]));
+    }
+    return L;
   }
 
   /* ============================================================
@@ -592,7 +662,7 @@
       app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = opts.questions(); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { qs = sansDoublon(opts.questions); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -638,7 +708,7 @@
         : pct >= 50 ? 'Pas mal ! Recommence pour progresser : les questions changent à chaque fois.' : 'Continue à t\'entraîner : relis le cours, puis recommence.';
       app.innerHTML = `<div class="er-card er-fin"><span class="er-badge">${opts.badge}</span><h2 class="er-titre">Série terminée !</h2>
         ${score === max ? '<p class="er-trophee">🏆 Sans-faute !</p>' : ''}
-        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
+        <div class="er-score">${fmt(note)} / 20</div><p class="er-score-pct">${pct} %</p><p class="er-contexte">${msg}</p>
         <div class="er-recap">${recap.map(r => `<div class="${r.p === 2 ? 'ok' : r.p === 1 ? 'moyen' : 'ko'}">Q${r.n}<b>${r.p}/2</b></div>`).join('')}</div>
         <div class="er-actions" style="justify-content:center"><button type="button" class="btn-secondary" data-a="re">↺ Recommencer avec d'autres questions</button>
         ${opts.revoir ? `<a class="btn-secondary" style="text-decoration:none" href="${opts.revoir.href}">${opts.revoir.label}</a>` : ''}
@@ -836,7 +906,10 @@
         { nom: 'Module et trigonométrie', slug: 'module', cours: 'module_2b_cours', questions: 'module_2b_questions' },
       ] },
     { n: 3, titre: 'Dérivation en physique', desc: 'Notation d/dt, tableau des dérivées, dériver un vecteur', fiche: 'fiche_3',
-      parties: [{ nom: 'Dérivation en physique', cours: 'module_3_cours', questions: 'module_3_questions' }] },
+      parties: [
+        { nom: 'Notation et sens de d/dt', slug: 'notation', cours: 'module_3_cours' },               // pas de série : elle suit la 2e partie
+        { nom: 'Dériver en physique', slug: 'deriver', cours: 'module_3b_cours', questions: 'module_3_questions' },
+      ] },
     { n: 4, titre: 'Position, vitesse, accélération', desc: 'Les trois vecteurs du mouvement, détermination expérimentale', fiche: 'fiche_4',
       parties: [
         { nom: 'Position', slug: 'position', cours: 'module_4a_cours', questions: 'module_4a_questions' },
@@ -865,7 +938,7 @@
     p.pages[cle] = a;
     ecrireProg(p);
   }
-  const partieFaite = (pt, pages) => !!(pages[pt.cours] && pages[pt.cours].fait) && !!pages[pt.questions] && pages[pt.questions].note != null;
+  const partieFaite = (pt, pages) => !!(pages[pt.cours] && pages[pt.cours].fait) && (!pt.questions || !!pages[pt.questions] && pages[pt.questions].note != null);
 
   /* ---------- Où se trouve-t-on ? ---------- */
   function situer(cle) {
@@ -896,7 +969,7 @@
   }
 
   /* ---------- Avancement d'un module (sommaire et accueil) ---------- */
-  const totalModule = m => (m.exercices ? 16 : m.parties.length * 2);
+  const totalModule = m => (m.exercices ? 16 : m.parties.reduce((n, p) => n + (p.questions ? 2 : 1), 0));
   const faitModule = (m, pages, ex) => (m.exercices ? Math.min(16, Object.keys(ex).length)
     : m.parties.reduce((n, pt) => n + (pages[pt.cours] && pages[pt.cours].fait ? 1 : 0) + (pages[pt.questions] && pages[pt.questions].note != null ? 1 : 0), 0));
 
@@ -910,7 +983,7 @@
     const ici = o => s.m === m && s.p === p && s.onglet === o;
     const c = pages[p.cours] || {}, q = pages[p.questions] || {};
     return feuille(lien(m, p, 'cours'), 'C', 'Cours', c.fait ? '✓' : '', ici('cours')) +
-      feuille(lien(m, p, 'questions'), 'Q', 'Questions', q.note != null ? fmt(q.note) + '/20' : '', ici('questions')) +
+      (p.questions ? feuille(lien(m, p, 'questions'), 'Q', 'Questions', q.note != null ? fmt(q.note) + '/20' : '', ici('questions')) : '') +
       feuille(lien(m, p, 'fiche'), '≡', 'Fiche', '', ici('fiche'));
   }
   function sommaire(s, pages, ex) {
@@ -1010,7 +1083,7 @@
         const btFiche = bt(m.fiche, multi ? 'Fiche récapitulative' : 'Fiche', derniere === m.fiche ? 'ici' : '');
         // module à une seule partie : tout dans la même carte ; sinon une carte par partie, puis la fiche
         corps = `<div class="cin-grille${multi ? ' deux' : ''}">` + m.parties.map(pt =>
-          `<div class="cin-partie">${multi ? `<span class="cin-partie-nom${partieFaite(pt, pages) ? ' ok' : ''}">${pt.nom}</span>` : ''}<div class="cin-actions">${btCours(pt)}${btQuestions(pt)}${multi ? '' : btFiche}</div></div>`).join('') +
+          `<div class="cin-partie">${multi ? `<span class="cin-partie-nom${partieFaite(pt, pages) ? ' ok' : ''}">${pt.nom}</span>` : ''}<div class="cin-actions">${btCours(pt)}${pt.questions ? btQuestions(pt) : ''}${multi ? '' : btFiche}</div></div>`).join('') +
           `</div>${multi ? `<div class="cin-actions">${btFiche}</div>` : ''}`;
       }
       return `<div class="cin-module"><button class="cin-ligne" type="button" id="cin-b${m.n}" aria-expanded="${ouv}" aria-controls="cin-m${m.n}">` +
@@ -1051,7 +1124,7 @@
   }
 
   window.CIN = Object.assign(window.CIN || {}, {
-    MOINS, fmt, cs, sci, lire, proche, sgn, fr, dd, poly, sys, el, secouer, melanger, hasard, entre, champ, PARTIES, analyserIJ,
+    MOINS, fmt, cs, sci, lire, proche, sgn, fr, dd, poly, comb, sys, el, secouer, melanger, hasard, entre, champ, PARTIES, analyserIJ,
     question, serie, aToi, Cours, graphe, menu, accueil, PLAN, marquer, confettis,
   });
 })();

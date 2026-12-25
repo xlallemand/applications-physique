@@ -294,6 +294,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   .prg-sim:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
   .prg-sim:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .prg-sim span { color: var(--ink-3); }
+  .prg-sim-note { color: var(--ink-2); font-size: .9em; }
   .prg-aucun { color: var(--ink-3); }
   .prg-fl { width: 48px; text-align: right; }
   .prg-fl .app-f { display: inline-grid; }
@@ -330,6 +331,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   }
 </style>
 <link rel="stylesheet" href="assets/progression.css">
+<link rel="stylesheet" href="assets/aide.css">
 <link rel="stylesheet" href="assets/revisions.css">
 </head>
 <body>
@@ -342,6 +344,8 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     <a class="btn-small rev-nav" id="rev-nav" href="revisions.html">Révisions</a>
     <!-- Enregistrer / reprendre la progression : assets/progression.js -->
     <div class="prog-actions">
+      <!-- Aide : fenêtre « Comment fonctionne le site », assets/aide.js -->
+      <button type="button" class="btn-small" id="aide-ouvrir">Aide</button>
       <button type="button" class="btn-small" id="prog-enregistrer">Enregistrer ma progression</button>
       <button type="button" class="btn-small" id="prog-reprendre">Reprendre depuis un fichier</button>
       <input type="file" id="prog-fichier" class="prog-cache" accept=".html,.htm,text/html" tabindex="-1" aria-hidden="true">
@@ -470,7 +474,10 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     { titre: 'Désintégration radioactive', dom: 'physique', niv: ['spe', 'sti'], dossier: 'decroissance-radioactive',
       desc: "Simulateur : désintégrations noyau par noyau, caractère aléatoire, N(t) = N₀e^(−λt), demi-vie, activité.",
       mots: ['désintégration', 'radioactivité', 'aléatoire', 'hasard', 'probabilité', 'noyau', 'noyaux radioactifs', 'demi-vie', 't1/2', 'constante radioactive', 'λ', 'ln 2 / λ',
-        'exponentielle', 'N(t)', 'N0 e^(−λt)', 'loi de décroissance', 'activité', 'A = λN', 'becquerel', 'Bq', 'dés', 'lancer de dés', 'simulation', 'tirage', 'carbone 14', 'modélisation', 'moindres carrés'] },
+        'exponentielle', 'N(t)', 'N0 e^(−λt)', 'loi de décroissance', 'activité', 'A = λN', 'becquerel', 'Bq', 'dés', 'lancer de dés', 'simulation', 'tirage', 'carbone 14'] },
+    { titre: 'Diagramme de Segrè', dom: 'physique', niv: ['spe'], dossier: 'diagramme-segre',
+      desc: "Atelier : diagramme (N, Z) des noyaux, vallée de la stabilité, désintégrations α, β⁻ et β⁺ d'une case à l'autre.",
+      mots: ['Segrè', 'Segré', 'diagramme (N, Z)', 'vallée de la stabilité', 'noyau', 'noyaux stables', 'isotope', 'radioactivité', 'désintégration', 'alpha', 'bêta', 'famille radioactive', 'uranium 238', 'plomb 206', 'carbone 14'] },
     { titre: 'Chapitre 1 : Énergie et puissance', dom: 'physique', niv: ['sti'], dossier: 'energie-puissance',
       desc: 'Rendement, puissance moyenne et instantanée, énergie et aire sous la courbe.',
       mots: ['rendement', 'watt', 'joule', 'kWh', 'wattheure', 'STEP', 'diagramme énergétique', 'chaîne énergétique'] },
@@ -488,7 +495,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       mots: ['conduction', 'convection', 'rayonnement', 'flux thermique', 'résistance thermique', 'isolation', 'kelvin', 'conductivité thermique'] },
     { titre: 'Chapitre 6 : Principe fondamental de la dynamique', dom: 'physique', niv: ['sti'], dossier: 'principe-dynamique',
       desc: 'Bilan des forces, accélération, Σ F⃗ = m a⃗ et principe d\'inertie.',
-      mots: ['Newton', 'deuxième loi de Newton', 'forces', 'poids', 'accélération', 'inertie', 'diagramme objet-action', 'DOA'] },
+      mots: ['Newton', 'deuxième loi de Newton', 'forces', 'poids', 'accélération', 'inertie', 'diagramme objet-interaction', 'diagramme objet-action', 'DOI', 'DOA'] },
     { titre: "Chapitre 7 : Théorème de l'énergie cinétique", dom: 'physique', niv: ['sti'], dossier: 'energie-cinetique',
       desc: 'Frottements, travail d\'une force, énergie cinétique et théorème de l\'énergie cinétique.',
       mots: ['Ec', '½ m v²', 'travail d\'une force', 'frottements', 'traînée', 'distance d\'arrêt', 'freinage'] },
@@ -536,13 +543,13 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       mots: ['réfraction', 'réflexion', 'indice de réfraction', 'normale', 'angle d\'incidence', 'angle de réfraction', 'sinus', 'prisme', 'dispersion', 'longueur d\'onde', 'monochromatique', 'lumière blanche', 'Snell', 'Descartes'] },
     { titre: 'Image par une lentille convergente', dom: 'physique', niv: ['2de'], dossier: 'lentilles',
       desc: "Foyers, rayons particuliers, construction de l'image, grandissement, banc d'optique, modèle de l'œil et correction de la vision.",
-      mots: ['lentille', 'foyer', 'foyer image', 'foyer objet', 'distance focale', 'vergence', 'dioptrie', 'centre optique', 'axe optique', 'image réelle', 'image renversée', 'gamma', 'Thalès', 'œil réduit', 'cristallin', 'rétine', 'accommodation', 'myopie', 'hypermétropie', 'presbytie', 'lunettes', 'optique'] },
+      mots: ['lentille', 'foyer', 'foyer image', 'foyer objet', 'distance focale', 'vergence', 'dioptrie', 'centre optique', 'axe optique', 'image réelle', 'image renversée', 'gamma', 'Thalès', 'œil réduit', 'cristallin', 'rétine', 'accommodation', 'myopie', 'hypermétropie', 'presbytie', 'lunettes', 'optique', 'loupe'] },
     { titre: "Modèle de l'œil", dom: 'physique', niv: ['2de', 'spe'], dossier: 'modele-oeil',
       desc: "Modèle de l'œil réduit, accommodation, défauts de la vision et leur correction par des lunettes.",
       mots: ['œil', 'oeil', 'cristallin', 'rétine', 'pupille', 'iris', 'diaphragme', 'lentille', 'écran', 'accommodation', 'punctum proximum', 'punctum remotum', 'myopie', 'hypermétropie', 'presbytie', 'lunettes', 'verres correcteurs', 'vergence', 'dioptrie', 'optique'] },
     { titre: "Banc d'optique", dom: 'physique', niv: ['1re', 'spe'], dossier: 'banc-optique',
       desc: "Simulateur : lentilles, miroirs et écrans sur un banc ; TP conjugaison, autocollimation, Bessel et lunette astronomique.",
-      mots: ['banc optique', 'lentille convergente', 'lentille divergente', 'miroir plan', 'miroir concave', 'miroir convexe', 'écran', 'image nette', 'relation de conjugaison', 'distance focale', 'grandissement', 'autocollimation', 'Bessel', 'lunette astronomique', 'lunette afocale', 'objectif', 'oculaire', 'grossissement', 'cercle oculaire', 'objet à l\'infini', 'image intermédiaire', 'collimateur', 'optique', 'TP'] },
+      mots: ['banc optique', 'lentille convergente', 'lentille divergente', 'miroir plan', 'miroir concave', 'miroir convexe', 'écran', 'image nette', 'relation de conjugaison', 'distance focale', 'grandissement', 'autocollimation', 'Bessel', 'lunette astronomique', 'lunette afocale', 'objectif', 'oculaire', 'grossissement', 'cercle oculaire', 'objet à l\'infini', 'image intermédiaire', 'collimateur', 'optique', 'TP', 'loupe'] },
     { titre: 'Réaliser un montage électrique', dom: 'physique', niv: ['2de'], dossier: 'montage-electrique',
       desc: "Du schéma au montage : boucle principale, dipôles en série, puis dérivations, ampèremètre et voltmètre.",
       mots: ['circuit', 'schéma électrique', 'série', 'dérivation', 'ampèremètre', 'voltmètre', 'multimètre', 'générateur'] },
@@ -553,8 +560,8 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       desc: 'Référentiel, vecteurs position, vitesse et accélération, repère de Frenet.',
       mots: ['vecteur vitesse', 'vecteur accélération', 'référentiel', 'trajectoire', 'dérivée', 'repère de Frenet', 'mouvement circulaire', 'uniforme'] },
     { titre: 'Bilan des forces', dom: 'physique', niv: ['2de', '1re', 'spe'], dossier: 'bilan-forces',
-      desc: "Forces à distance et de contact, diagramme objet-action, poids, réaction du support, frottements, représenter une force.",
-      mots: ['force', 'vecteur force', 'newton', 'interaction', 'action mécanique', 'diagramme objets-actions', 'DOA', 'poids', 'réaction normale', 'frottement', 'tension du fil', 'poussée d\'Archimède', 'force de l\'air', 'compensation', 'système', 'centre de masse', 'centre de gravité', 'milieu extérieur', 'dynamomètre', 'actions réciproques', 'principe d\'inertie', 'somme des forces'] },
+      desc: "Forces à distance et de contact, diagramme objet-interaction, poids, réaction du support, frottements, représenter une force.",
+      mots: ['force', 'vecteur force', 'newton', 'interaction', 'action mécanique', 'diagramme objet-interaction', 'diagramme objet-action', 'DOI', 'DOA', 'poids', 'réaction normale', 'frottement', 'tension du fil', 'poussée d\'Archimède', 'force de l\'air', 'compensation', 'système', 'centre de masse', 'centre de gravité', 'milieu extérieur', 'dynamomètre', 'actions réciproques', 'principe d\'inertie', 'somme des forces'] },
     { titre: 'Forces et mouvement : lois de Newton', dom: 'physique', niv: ['spe'], dossier: 'lois-newton',
       desc: "Bilan des forces, référentiel galiléen, principe d'inertie, actions réciproques et deuxième loi de Newton.",
       mots: ['Newton', 'inertie', 'première loi', 'deuxième loi', 'troisième loi', 'actions réciproques', 'ΣF = ma', 'somme des forces', 'résultante', 'galiléen', 'référentiel terrestre', 'géocentrique', 'héliocentrique', 'isolé', 'pseudo-isolé', 'centre de masse', 'accélération', 'chronophotographie', 'projection', 'plan incliné', 'principe fondamental de la dynamique'] },
@@ -581,15 +588,30 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       mots: ['condensateur', 'capacité', 'farad', 'armature', 'charge', 'i = dq/dt', 'i = C du/dt', 'q = Cu', 'convention récepteur', 'convention générateur', 'loi des mailles', 'loi des nœuds', 'équation différentielle', 'exponentielle', 'constante de temps', 'temps caractéristique', 'tau', 'τ = RC', '63 %', '37 %', '5τ', 'tangente à l\'origine', 'asymptote', 'régime transitoire', 'régime permanent', 'permanent', 'décharge', 'circuit RC', 'capteur capacitif', 'écran tactile', 'microcontrôleur', 'airbag'] },
     { titre: 'Transformations nucléaires', dom: 'physique', niv: ['spe'], dossier: 'transformations-nucleaires',
       desc: "Diagramme (N, Z), désintégrations α, β⁻, β⁺, γ, loi de décroissance, demi-vie, datation, radioprotection.",
-      mots: ['noyau', 'nucléon', 'proton', 'neutron', 'isotope', 'Segré', 'diagramme (N, Z)', 'vallée de stabilité', 'radioactivité', 'alpha', 'α', 'bêta', 'β−', 'β+', 'positon', 'électron', 'gamma', 'γ', 'conservation', 'lois de conservation', 'fission', 'fusion',
+      mots: ['noyau', 'nucléon', 'proton', 'neutron', 'isotope', 'Segrè', 'Segré', 'diagramme (N, Z)', 'vallée de stabilité', 'radioactivité', 'alpha', 'α', 'bêta', 'β−', 'β+', 'positon', 'électron', 'gamma', 'γ', 'conservation', 'lois de conservation', 'fission', 'fusion',
         'équation différentielle', 'N0 e^(−λt)', 'exponentielle', 'constante radioactive', 'λ', 'activité', 'becquerel', 'Bq', 'demi-vie', 't1/2', 'ln 2 / λ', 'carbone 14', 'datation', 'uranium', 'plomb',
         'scintigraphie', 'iode 131', 'radiothérapie', 'curiethérapie', 'Becquerel', 'Marie Curie', 'irradiation', 'contamination', 'sievert', 'Sv', 'ALARA', 'radioprotection'] },
+    { titre: 'Thermodynamique', dom: 'physique', niv: ['spe'], dossier: 'thermodynamique',
+      desc: "Gaz parfait, énergie interne, premier principe, résistance thermique, température de la Terre, loi de Newton.",
+      mots: ['thermodynamique', 'gaz parfait', 'PV = nRT', 'équation d\'état', 'pression', 'température', 'kelvin', 'volume molaire', 'masse volumique', 'montgolfière', 'énergie interne', 'ΔU = mcΔT', 'capacité thermique', 'capacité thermique massique', 'premier principe', 'ΔU = W + Q', 'travail', 'transfert thermique', 'chaleur', 'conduction', 'convection', 'rayonnement', 'flux thermique', 'résistance thermique', 'Rth', 'conductivité thermique', 'isolant', 'isolation', 'calorimètre', 'pompe à chaleur', 'réfrigérateur', 'corps noir', 'Stefan-Boltzmann', 'σT⁴', 'albédo', 'bilan radiatif', 'effet de serre', 'température de la Terre', 'loi de Newton', 'refroidissement', 'thermostat', 'équation différentielle', 'temps caractéristique', 'τ', 'exponentielle', 'loi des gaz parfaits'] },
+    { titre: 'Gaz parfait : PV = nRT', dom: 'physique', niv: ['spe'], dossier: 'gaz-parfait',
+      desc: "Simulateur : pression, volume, quantité de matière et température d'un gaz, du microscopique au macroscopique.",
+      mots: ['gaz parfait', 'équation d\'état', 'pression', 'pascal', 'bar', 'manomètre', 'volume', 'm³', 'litre', 'température', 'kelvin', 'degré Celsius', 'T = θ + 273,15', 'zéro absolu', 'quantité de matière', 'mole', 'constante des gaz parfaits', 'R', '8,31', 'agitation thermique', 'chocs', 'particules', 'microscopique', 'macroscopique', 'Boyle-Mariotte', 'Gay-Lussac', 'Charles', 'volume molaire', 'Avogadro', 'Avogadro-Ampère', '24,4 L/mol', 'masse volumique', 'ρ = PM/(RT)', 'montgolfière', 'gaz réel', 'limites du modèle', 'thermodynamique', 'loi des gaz parfaits'] },
+    { titre: 'Lunette astronomique', dom: 'physique', niv: ['spe'], dossier: 'lunette-astronomique',
+      desc: "Lentille convergente, foyers et infini, lunette afocale, image intermédiaire, grossissement G = f′₁/f′₂.",
+      mots: ['lentille convergente', 'foyer objet', 'foyer image', 'distance focale', 'vergence', 'dioptrie', 'conjugaison', 'grandissement', 'infini', 'rayons parallèles', 'plan focal', 'objectif', 'oculaire', 'afocal', 'diamètre apparent', 'grossissement', 'cercle oculaire', 'lunette commerciale 70/700'] },
     { titre: "Mouvements d'un fluide", dom: 'physique', niv: ['spe'], dossier: 'mecanique-fluides',
       desc: "Force pressante, poussée d'Archimède, débit volumique, relation de Bernoulli, effet Venturi, statique des fluides.",
       mots: ['pression', 'pascal', 'force pressante', 'poussée d\'Archimède', 'Archimède', 'fluide déplacé', 'flotter', 'couler', 'volume immergé', 'débit volumique', 'conservation du débit', 'section', 'vitesse d\'écoulement', 'Bernoulli', 'ligne de courant', 'fluide parfait', 'incompressible', 'régime permanent', 'Venturi', 'portance', 'aile d\'avion', 'pulvérisateur', 'trompe à eau', 'Torricelli', 'vidange', 'hydrostatique', 'statique des fluides', 'baromètre', 'tube de Pitot', 'montgolfière'] },
+    { titre: 'Photons et effet photoélectrique', dom: 'physique', niv: ['spe'], dossier: 'photons',
+      desc: "Effet photoélectrique, photon E = hν, travail d'extraction, fréquence seuil, cellules photovoltaïques et applications.",
+      mots: ['photon', 'quantum', 'quanta', 'Planck', 'constante de Planck', 'h', 'E = hν', 'hc/λ', 'électron-volt', 'eV', 'effet photoélectrique', 'Hertz', 'Hallwachs', 'Einstein', 'Lenard', 'Millikan', 'fréquence seuil', 'longueur d\'onde seuil', 'travail d\'extraction', 'énergie cinétique', 'vitesse des électrons', 'électroscope', 'zinc', 'césium', 'cellule photoélectrique', 'photovoltaïque', 'panneau solaire', 'rendement', 'éclairement', 'photorésistance', 'photodiode', 'capteur de lumière', 'niveaux d\'énergie', 'absorption', 'émission', 'spectroscopie', 'DEL', 'diode électroluminescente', 'dualité onde-particule', 'laser', 'émission stimulée', 'pompage optique'] },
     { titre: 'Somme des forces et variation de la vitesse', dom: 'physique', niv: ['1re'], dossier: 'forces-vitesse',
       desc: "Somme vectorielle des forces, variation du vecteur vitesse de même direction et de même sens, rôle de la masse.",
       mots: ['somme des forces', 'résultante', 'variation du vecteur vitesse', 'delta v', 'Δv', 'vecteur vitesse', 'masse', 'principe d\'inertie', 'force', 'mouvement', 'relation approchée'] },
+    { titre: 'Images et couleurs', dom: 'physique', niv: ['1re'], dossier: 'images-couleurs',
+      desc: "Lentilles convergentes : construction de l'image, grandeurs algébriques, grandissement, relation de conjugaison.",
+      mots: ['lentille convergente', 'lentille mince', 'construction', 'rayon lumineux', 'centre optique', 'foyer objet', 'foyer image', 'distance focale', 'image réelle', 'image virtuelle', 'image renversée', 'image droite', 'loupe', 'écran', 'grandeur algébrique', 'mesure algébrique', 'signe', 'grandissement', 'gamma', 'γ', 'conjugaison', 'Thalès', 'infini', 'plan focal'] },
     // ---- Chimie ----
     { titre: 'Rappels de 1ère STI2D', dom: 'chimie', niv: ['sti'], dossier: 'rappels-1ere-sti2d',
       desc: 'Groupes caractéristiques hydroxyle et carboxyle, pictogrammes de sécurité.',
@@ -599,7 +621,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       mots: ['combustion complète', 'CO₂', 'dioxyde de carbone', 'équilibrer', 'masse molaire', 'quantité de matière', 'mole', 'pouvoir calorifique'] },
     { titre: 'Chapitre 15 : Oxydoréduction (piles et accumulateurs)', dom: 'chimie', niv: ['sti'], dossier: 'oxydoreduction-STI2D',
       desc: 'Oxydants, réducteurs, équations, quantités de matière, piles : schéma et capacité.',
-      mots: ['oxydant', 'réducteur', 'couple', 'demi-équation', 'électrons', 'pile', 'accumulateur', 'capacité'] },
+      mots: ['oxydant', 'réducteur', 'couple', 'demi-équation', 'électrons', 'pile', 'accumulateur', 'capacité', 'redox'] },
     { titre: 'Chapitre 16 : Acides et bases', dom: 'chimie', niv: ['sti'], dossier: 'acides-bases',
       desc: 'Couples acide/base, réactions acido-basiques, pH = −log[H₃O⁺] et quantités de matière.',
       mots: ['acide', 'base', 'couple acide/base', 'pH', 'H₃O⁺', 'H3O+', 'concentration', 'logarithme'] },
@@ -611,6 +633,14 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       mots: ['mole', 'masse molaire', 'volume molaire', 'masse volumique', 'densité', 'concentration molaire', 'concentration massique', 'titre massique', 'pourcentage massique',
         'facteur de dilution', 'solution mère', 'solution fille', 'pipette jaugée', 'fiole jaugée', 'réactif limitant', 'xmax', 'stœchiométrique', 'ions', 'crochets',
         'n = m / M', 'c = n / V', 'cm = c × M', 'ρ', 'rho'] },
+    { titre: "Dissolution d'un solide ionique", dom: 'chimie', niv: ['1re', 'spe'], dossier: 'dissolution',
+      desc: "Simulateur : le solide se sépare en ions dans l'eau, équation de dissolution et concentration de chaque ion.",
+      mots: ['dissolution', 'solide ionique', 'ions', 'cation', 'anion', 'équation de dissolution', 'concentration en soluté apporté',
+        'concentration des ions', 'crochets', 'nombre stœchiométrique', 'aq', 'chlorure de cuivre', 'CuCl2', 'sulfate de cuivre', 'NaCl'] },
+    { titre: "Dilution d'une solution", dom: 'chimie', niv: ['2de', '1re', 'spe'], dossier: 'dilution',
+      desc: "Simulateur : schéma pipette → fiole, facteur de dilution, choix du matériel et protocole, en mol/L ou en g/L.",
+      mots: ['dilution', 'diluer', 'facteur de dilution', 'solution mère', 'solution fille', 'pipette jaugée', 'fiole jaugée', 'protocole',
+        'concentration molaire', 'concentration massique', 'cm', 'g/L', 'mol/L', 'c × V = c′ × V′', 'conservation de la quantité de matière', 'gestes', 'trait de jauge'] },
     { titre: 'Nomenclature', dom: 'chimie', niv: ['spe'], dossier: 'nomenclature',
       desc: 'Formules développée, semi-développée et topologique, noms des alcanes et des familles.',
       mots: ['alcane', 'alcool', 'aldéhyde', 'cétone', 'acide carboxylique', 'ester', 'amine', 'amide', 'formule topologique', 'groupe caractéristique'] },
@@ -640,15 +670,30 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
         'vitesse volumique', 'vitesse volumique d\'apparition', 'vitesse volumique de disparition', 'tangente', 'coefficient directeur', 'loi de vitesse', 'ordre 1', 'constante de vitesse', 'k',
         'équation différentielle', 'ln', 'exponentielle', 'ln 2 / k', 'mécanisme réactionnel', 'acte élémentaire', 'intermédiaire réactionnel', 'flèche courbe', 'doublet',
         'doublet non liant', 'site donneur', 'site accepteur', 'électronégativité', 'δ+', 'δ−', 'charge partielle', 'carbocation', 'SN1'] },
+    { titre: 'Équilibre chimique et piles', dom: 'chimie', niv: ['spe'], dossier: 'equilibre-piles',
+      desc: "Quotient de réaction, constante d'équilibre, sens d'évolution spontanée, oxydants et réducteurs usuels, piles et capacité.",
+      mots: ['équilibre dynamique', 'Qr', 'quotient de réaction', 'constante d\'équilibre', 'K', 'sens direct', 'sens indirect', 'critère d\'évolution', 'activité',
+        'eau de Javel', 'dioxygène', 'dichlore', 'acide ascorbique', 'dihydrogène', 'bloc s', 'alcalins', 'alcalino-terreux', 'pile', 'demi-pile', 'pont salin',
+        'anode', 'cathode', 'oxydation', 'réduction', 'tension à vide', 'capacité', 'coulomb', 'Faraday', 'F = 96 500', 'redox'] },
+    { titre: 'Synthèse organique', dom: 'chimie', niv: ['spe'], dossier: 'synthese-organique',
+      desc: "Optimiser une synthèse, rendement, montages et techniques, catégories de réactions, protection, synthèse multi-étapes, chimie verte.",
+      mots: ['rendement', 'catalyseur', 'excès', 'chauffage à reflux', 'réfrigérant', 'Dean-Stark', 'ampoule à décanter', 'phase organique', 'phase aqueuse', 'relargage',
+        'séchage', 'sulfate de magnésium anhydre', 'distillation', 'évaporateur rotatif', 'büchner', 'recristallisation', 'chromatographie sur colonne', 'CCM', 'banc Kofler',
+        'température de fusion', 'substitution', 'addition', 'élimination', 'oxydoréduction', 'acide-base', 'protection', 'déprotection', 'polymère', 'chimie verte', 'utilisation atomique', 'estérification', 'saponification', 'savon'] },
+    { titre: 'Électrolyse', dom: 'chimie', niv: ['spe'], dossier: 'electrolyse',
+      desc: "Transformation forcée, électrolyseur, anode et cathode, quantité d'électrons et durée, stockage et conversion de l'énergie.",
+      mots: ['électrolyse', 'transformation forcée', 'spontanée', 'générateur', 'électrolyseur', 'électrolyte', 'électrode inerte', 'anode', 'cathode', 'oxydation', 'réduction',
+        'recharge', 'Faraday', 'F = 96 500', 'charge électrique', 'Q = I × Δt', 'n(e⁻)', 'dépôt métallique', 'chromage', 'argenture', 'électrolyse de l\'eau', 'dihydrogène',
+        'accumulateur', 'batterie', 'pile à combustible', 'photosynthèse', 'respiration', 'redox'] },
     { titre: 'Oxydoréduction', dom: 'chimie', niv: ['1re', 'spe'], dossier: 'oxydoreduction-spe',
       desc: "Équilibrer les demi-équations avec H₂O, H⁺ et e⁻, puis écrire les réactions d'oxydoréduction.",
-      mots: ['demi-équation', 'oxydant', 'réducteur', 'électrons', 'H⁺', 'milieu acide', 'couple'] },
+      mots: ['demi-équation', 'oxydant', 'réducteur', 'électrons', 'H⁺', 'milieu acide', 'couple', 'redox'] },
     { titre: "Schéma d'une pile", dom: 'chimie', niv: ['spe'], dossier: 'pile',
       desc: "Compléter le schéma et le fonctionnement d'une pile électrochimique.",
-      mots: ['anode', 'cathode', 'électrode', 'pont salin', 'électrons', 'sens du courant'] },
+      mots: ['anode', 'cathode', 'électrode', 'pont salin', 'électrons', 'sens du courant', 'redox'] },
     { titre: 'Équilibrer une réaction', dom: 'chimie', niv: LYCEE, dossier: 'equilibrer-reactions',
-      desc: 'Conservation des atomes et nombres stœchiométriques.',
-      mots: ['équation de réaction', 'coefficients stœchiométriques', 'conservation des atomes', 'nombres stœchiométriques'] },
+      desc: 'Conservation des atomes et de la charge, nombres stœchiométriques, équations avec des ions.',
+      mots: ['équation de réaction', 'coefficients stœchiométriques', 'conservation des atomes', 'nombres stœchiométriques', 'équation avec des ions', 'conservation de la charge', 'précipitation', 'dissolution'] },
     { titre: "Avancement d'une réaction", dom: 'chimie', niv: ['2de', '1re'], dossier: 'avancement-reaction',
       desc: "Réactif limitant et tableau d'avancement, des molécules aux moles.",
       mots: ['tableau d\'avancement', 'réactif limitant', 'avancement maximal', 'xmax', 'stœchiométrie', 'mole', 'état final'] },
@@ -660,7 +705,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       mots: ['tableau périodique', 'Mendeleïev', 'période', 'ligne', 'colonne', 'famille chimique', 'gaz noble', 'halogène', 'alcalin', 'électrons de valence', 'couche externe', 'ion monoatomique', 'liaison covalente', 'doublet non liant', 'règle de l\'octet', 'règle du duet', 'potassium', 'calcium'] },
     { titre: 'Schémas de Lewis', dom: 'chimie', niv: ['2de'], dossier: 'lewis',
       desc: "Liaisons covalentes et doublets non liants, règles du duet et de l'octet, vérifier et compléter un schéma de Lewis.",
-      mots: ['Lewis', 'liaison covalente', 'doublet liant', 'doublet non liant', 'règle du duet', 'règle de l\'octet', 'gaz noble', 'stabilité', 'molécule', 'liaison double', 'liaison triple', 'électrons de valence', 'formule semi-développée', 'eau', 'méthane', 'ammoniac', 'dioxyde de carbone'] },
+      mots: ['Lewis', 'liaison covalente', 'charge d\'un ion', 'lacune électronique', 'ion carboxylate', 'ion oxonium', 'ion ammonium', 'ion hydroxyde', 'acide de Lewis', 'doublet liant', 'doublet non liant', 'règle du duet', 'règle de l\'octet', 'gaz noble', 'stabilité', 'molécule', 'liaison double', 'liaison triple', 'électrons de valence', 'formule semi-développée', 'eau', 'méthane', 'ammoniac', 'dioxyde de carbone'] },
     { titre: 'Chromatographie sur couche mince', dom: 'chimie', niv: ['2de'], dossier: 'chromatographie',
       desc: "Réaliser une CCM pas à pas, puis lire un chromatogramme : corps pur, mélange, espèces identifiées.",
       mots: ['CCM', 'éluant', 'rapport frontal', 'Rf', 'phase stationnaire', 'corps pur', 'mélange', 'révélation'] },
@@ -692,6 +737,18 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     { titre: 'Lecture graphique', dom: 'maths', niv: LYCEE, dossier: 'lecture-graphique',
       desc: 'Lire précisément une valeur sur un graphique.',
       mots: ['graphique', 'courbe', 'abscisse', 'ordonnée', 'échelle', 'lire une valeur'] },
+    { titre: 'Incertitudes de mesure', dom: 'maths', niv: ['spe'], dossier: 'incertitudes', sims: ['monte-carlo'],
+      desc: 'Type A à la calculatrice, type B, notice d\'un appareil, Monte-Carlo, z-score et sources d\'erreur.',
+      mots: ['incertitude-type', 'incertitude relative', 'erreur', 'écart-type', 'moyenne', 'type A', 'type B', 'Monte-Carlo', 'z-score', 'tolérance', 'graduation', 'valeur de référence', 'dispersion', 'loi normale', 'chiffres significatifs', 'calculatrice', 'mode d\'emploi', 'NumWorks', 'Casio', 'TI-83', 'fx-92', 'protocole', 'digit', 'notice', 'multimètre', 'précision', 'Python', 'programme Python'] },
+    { titre: 'Incertitudes de mesure (STI2D)', dom: 'maths', niv: ['sti'], dossier: 'incertitudes-sti2d',
+      desc: 'Calculatrice, notice d\'un appareil, outil numérique, comparaison à une valeur de référence.',
+      mots: ['incertitude-type', 'incertitude relative', 'erreur', 'écart-type', 'moyenne', 'type A', 'type B', 'notice', 'digit', 'multimètre', 'précision', 'nombre d\'incertitudes-types', 'compatible', 'conformité', 'z-score', 'Monte-Carlo', 'outil numérique', 'incertitude composée', 'valeur de référence', 'chiffres significatifs', 'calculatrice', 'mode d\'emploi', 'NumWorks', 'Casio', 'TI-83', 'fx-92', 'protocole'] },
+    { titre: 'Incertitudes de mesure (1re spé)', dom: 'maths', niv: ['1re'], dossier: 'incertitudes-1re',
+      desc: 'Histogramme au tableur, type A, type B, comparaison à une valeur de référence sur un graphique.',
+      mots: ['incertitude-type', 'erreur', 'variabilité', 'dispersion', 'histogramme', 'tableur', 'Excel', 'LibreOffice', 'écart-type', 'moyenne', 'type A', 'type B', 'graduation', 'tolérance', 'barre d\'erreur', 'valeur de référence', 'compatible', 'chiffres significatifs', 'calculatrice', 'mode d\'emploi', 'NumWorks', 'Casio', 'TI-83', 'fx-92', 'protocole', 'instrument'] },
+    { titre: 'Incertitudes de mesure (2de)', dom: 'maths', niv: ['2de'], dossier: 'incertitudes-2de',
+      desc: 'Variabilité, histogramme au tableur, incertitude-type, comparaison à une valeur de référence sur un graphique.',
+      mots: ['incertitude-type', 'erreur', 'variabilité', 'dispersion', 'histogramme', 'tableur', 'Excel', 'LibreOffice', 'écart-type', 'moyenne', 'barre d\'erreur', 'valeur de référence', 'compatible', 'chiffres significatifs', 'calculatrice', 'mode d\'emploi', 'NumWorks', 'Casio', 'TI-83', 'fx-92', 'protocole', 'instrument'] },
     { titre: 'Équations du 1er degré', dom: 'maths', niv: ['col'], dossier: 'equations-college', mobile: true,
       desc: 'Résoudre des équations comme sur une feuille, en séances guidées selon tes compétences.',
       mots: ['équation', 'inconnue', 'résoudre', 'isoler x', 'membre', 'développer', 'parenthèses', 'compétences', 'nombres relatifs', 'fraction irréductible'] },
@@ -720,7 +777,8 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
      PROGRESSIONS : un niveau par onglet { id, nom, court, chapitres }, dans l'ordre des onglets ;
        une nouvelle entrée (1re STI2D…) fait apparaître son onglet, rien d'autre à écrire ;
        les outils mathématiques du niveau (APPS de domaine maths qui portent ce niveau) sont
-       ajoutés tout seuls à la fin, sous l'intertitre « Outils mathématiques » (outil: true)
+       ajoutés tout seuls à la fin, sous l'intertitre « Outils mathématiques » (outil: true) ;
+       leurs liens annexes s'écrivent dans APPS (sims : ids de SIMULATEURS)
        chapitre = { titre, app, dom, sims, hors }
          titre : titre du chapitre (affiché dans le tableau)
          app   : dossier de l'application du chapitre (son avancement, sa description, le lien de la ligne) ;
@@ -741,13 +799,18 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     'oscilloscope': { nom: 'Oscilloscope', lien: 'oscilloscope/index.html' },
     'montage-electrique': { nom: 'Réaliser un montage électrique', lien: 'montage-electrique/index.html' },
     'decroissance-radioactive': { nom: 'Désintégration radioactive', lien: 'decroissance-radioactive/index.html' },
+    'diagramme-segre': { nom: 'Diagramme de Segrè', lien: 'diagramme-segre/index.html' },
     'oxydoreduction-spe': { nom: 'Oxydoréduction', lien: 'oxydoreduction-spe/index.html' },
     'pile': { nom: "Schéma d'une pile", lien: 'pile/index.html' },
     'banc-optique': { nom: "Banc d'optique", lien: 'banc-optique/index.html' },
     'modele-oeil': { nom: "Modèle de l'œil", lien: 'modele-oeil/index.html' },
+    'gaz-parfait': { nom: 'Gaz parfait : PV = nRT', lien: 'gaz-parfait/index.html' },
     'chromatographie': { nom: 'Chromatographie sur couche mince', lien: 'chromatographie/index.html' },
     'spectres-etoiles': { nom: 'Spectres et étoiles', lien: 'spectres-etoiles/index.html' },
-    'carte-grandeurs': { nom: 'Carte des grandeurs (rappels de chimie, Tle spé)', lien: 'rappels-chimie/modules/module_1_carte.html' }
+    'carte-grandeurs': { nom: 'Carte des grandeurs (rappels de chimie, Tle spé)', lien: 'rappels-chimie/modules/module_1_carte.html' },
+    'dissolution': { nom: "Dissolution d'un solide ionique", lien: 'dissolution/index.html' },
+    'dilution': { nom: "Dilution d'une solution", lien: 'dilution/index.html' },
+    'monte-carlo': { nom: 'Simulateur de Monte-Carlo', lien: 'incertitudes/modules/module_3_simulation.html' }
   };
   const PROGRESSIONS = [
     { id: 'sti', nom: 'Terminale STI2D', court: 'Tle STI2D', chapitres: [
@@ -762,7 +825,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       { titre: 'Statique des fluides', app: 'statique-fluides' },
       { titre: 'Énergie transportée par la lumière', app: 'energie-lumiere' },
       { titre: "Changements d'état et transferts thermiques", app: 'changements-etat' },
-      { titre: 'Radioactivité', app: 'radioactivite', sims: ['decroissance-radioactive'] },
+      { titre: 'Radioactivité', app: 'radioactivite', sims: ['decroissance-radioactive', 'diagramme-segre'], notes: { 'diagramme-segre': 'hors programme' } },
       { titre: 'Énergie nucléaire', app: 'energie-nucleaire' },
       { titre: 'Rappels de 1ère STI2D', app: 'rappels-1ere-sti2d', hors: true },
       { titre: 'Combustions', app: 'combustions', sims: ['equilibrer-reactions'] },
@@ -773,7 +836,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       { titre: 'Ondes électromagnétiques', app: 'ondes-electromagnetiques' }
     ] },
     { id: 'spe', nom: 'Terminale spécialité', court: 'Tle spé', chapitres: [
-      { titre: 'Rappels de chimie', app: 'rappels-chimie', sims: ['lewis', 'equilibrer-reactions'] },
+      { titre: 'Rappels de chimie', app: 'rappels-chimie', sims: ['lewis', 'equilibrer-reactions', 'dissolution'] },
       { titre: 'Nomenclature', app: 'nomenclature' },
       { titre: "Méthodes physiques d'analyse d'un système chimique", app: 'analyse-physique' },
       { titre: 'Transformations acide-base', app: 'transformations-acide-base' },
@@ -788,25 +851,25 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       { titre: 'Mouvements des satellites et des planètes', app: 'satellites-planetes' },
       { titre: 'Circuit RC', app: 'circuit-rc', sims: ['oscilloscope', 'montage-electrique'] },
       { titre: 'Cinétique chimique', app: 'cinetique-chimique' },
-      { titre: 'Transformations nucléaires', app: 'transformations-nucleaires', sims: ['decroissance-radioactive'] },
-      { titre: 'Thermodynamique', dom: 'physique' },
-      { titre: 'Équilibre chimique et piles', dom: 'chimie', sims: ['oxydoreduction-spe', 'pile'] },
-      { titre: 'Lunette astronomique', dom: 'physique', sims: ['banc-optique', 'modele-oeil'] },
+      { titre: 'Transformations nucléaires', app: 'transformations-nucleaires', sims: ['diagramme-segre', 'decroissance-radioactive'] },
+      { titre: 'Thermodynamique', app: 'thermodynamique', sims: ['gaz-parfait'] },
+      { titre: 'Équilibre chimique et piles', app: 'equilibre-piles', sims: ['oxydoreduction-spe', 'pile'] },
+      { titre: 'Lunette astronomique', app: 'lunette-astronomique', sims: ['banc-optique', 'modele-oeil'] },
       { titre: "Mouvements d'un fluide (mécanique des fluides)", app: 'mecanique-fluides' },
-      { titre: 'Synthèse organique', dom: 'chimie', sims: ['chromatographie'] },
-      { titre: 'Photons', dom: 'physique' },
-      { titre: "Électrolyse (forcer le sens d'évolution d'un système)", dom: 'chimie', sims: ['oxydoreduction-spe'] }
+      { titre: 'Synthèse organique', app: 'synthese-organique', sims: ['chromatographie'] },
+      { titre: 'Photons', app: 'photons' },
+      { titre: "Électrolyse (forcer le sens d'évolution d'un système)", app: 'electrolyse', sims: ['oxydoreduction-spe'] }
     ] },
     // Première spécialité : chapitres du programme où une application ou un simulateur existe déjà
     { id: '1re', nom: 'Première spécialité', court: '1re spé', chapitres: [
-      { titre: 'Quantité de matière', dom: 'chimie', sims: ['carte-grandeurs'] },
+      { titre: 'Quantité de matière', dom: 'chimie', sims: ['carte-grandeurs', 'dissolution', 'dilution'] },
       { titre: 'Oxydoréduction', app: 'oxydoreduction-spe' },
       { titre: "Suivi de l'évolution d'un système (avancement)", app: 'avancement-reaction', sims: ['equilibrer-reactions'] },
       { titre: 'Structure des entités organiques', app: 'nomenclature-1re' },
       { titre: "Mouvement d'un système (somme des forces et variation de la vitesse)", app: 'forces-vitesse', sims: ['bilan-forces'] },
       { titre: "Travail d'une force, énergie mécanique", app: 'travail-force' },
       { titre: 'Ondes mécaniques', dom: 'physique', sims: ['audiogramme', 'oscilloscope'] },
-      { titre: 'Images et couleurs', dom: 'physique', sims: ['banc-optique', 'modele-oeil'] }
+      { titre: 'Images et couleurs', app: 'images-couleurs', sims: ['banc-optique', 'modele-oeil'] }
     ] },
     // Seconde : ordre et titres des chapitres du dépôt Cours-2nde
     { id: '2de', nom: 'Seconde', court: '2de', chapitres: [
@@ -818,7 +881,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
       { titre: 'Lentilles minces convergentes', app: 'lentilles', sims: ['banc-optique', 'modele-oeil'] },
       { titre: 'Description des mouvements', dom: 'physique' },
       { titre: 'Forces', app: 'bilan-forces' },
-      { titre: 'Solutions aqueuses', dom: 'chimie' },
+      { titre: 'Solutions aqueuses', dom: 'chimie', sims: ['dissolution', 'dilution'], notes: { dissolution: 'sans la partie calculs' } },
       { titre: 'Mole et transformation chimique', app: 'avancement-reaction', sims: ['equilibrer-reactions'] },
       { titre: 'Électricité', app: 'montage-electrique', sims: ['oscilloscope'] },
       { titre: 'Synthèse', dom: 'chimie', sims: ['chromatographie'] }
@@ -827,14 +890,15 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
   // Outils mathématiques du niveau à la fin ; numéro de chaque chapitre (null : hors numérotation), application et domaine
   PROGRESSIONS.forEach(P => {
     APPS.filter(a => a.dom === 'maths' && a.niv.includes(P.id))
-      .forEach(a => P.chapitres.push({ titre: a.titre, app: a.dossier, outil: true }));
+      .forEach(a => P.chapitres.push({ titre: a.titre, app: a.dossier, outil: true, sims: a.sims }));
     let n = 0;
     P.chapitres.forEach(c => {
       c.n = c.hors || c.outil ? null : ++n;
       c.a = c.app ? APPS.find(a => a.dossier === c.app) : null;
       if (c.app && !c.a) console.warn('Progression ' + P.id + ' : application inconnue', c.app);
       c.dom = c.a ? c.a.dom : c.dom;
-      c.sims = (c.sims || []).map(id => SIMULATEURS[id]).filter(Boolean);
+      // notes : précision propre au chapitre, affichée avec le lien (ex. partie du simulateur à laisser de côté)
+      c.sims = (c.sims || []).map(id => SIMULATEURS[id] && Object.assign({}, SIMULATEURS[id], { note: (c.notes || {})[id] })).filter(Boolean);
     });
   });
 
@@ -922,6 +986,8 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     if (!texte) return 0;
     if (mot.length <= 2) return (' ' + texte + ' ').includes(' ' + mot + ' ') ? 1 : 0;
     if ((' ' + texte).includes(' ' + mot)) return 1;
+    // pluriel : « différentielles » trouve le mot entier « différentielle »
+    if (mot.length >= 4 && mot.endsWith('s') && (' ' + texte + ' ').includes(' ' + mot.slice(0, -1) + ' ')) return 1;
     return mot.length >= 4 && texte.includes(mot) ? .6 : 0;
   }
   // Score d'une page : chaque mot doit être trouvé dans la page, son module ou son application
@@ -1317,7 +1383,7 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
     return `<span class="prg-av ${cl}" title="Avancement : ${av.fait} sur ${av.total} (${t})"><b>${cl === 'fini' ? '✓ ' : ''}${av.fait}/${av.total}</b>` +
       `<span class="barre" aria-hidden="true"><i style="width:${Math.round(100 * av.fait / av.total)}%"></i></span></span>`;
   }
-  const liensSims = c => c.sims.map(s => `<a class="prg-sim" href="./${s.lien}" target="_blank" rel="noopener" title="${esc(s.nom)} (nouvelle fenêtre)"><span aria-hidden="true">▸</span>${surligner(s.nom)}</a>`).join('');
+  const liensSims = c => c.sims.map(s => `<a class="prg-sim" href="./${s.lien}" target="_blank" rel="noopener" title="${esc(s.nom)} (nouvelle fenêtre)"><span aria-hidden="true">▸</span>${surligner(s.nom)}${s.note ? `<small class="prg-sim-note">(${esc(s.note)})</small>` : ''}</a>`).join('');
   function tableauProgression(P) {
     const cs = ACC.chapitres();
     const dispo = P.chapitres.filter(c => c.a && !c.hors && !c.outil).length, total = P.chapitres.filter(c => !c.hors && !c.outil).length;
@@ -1560,5 +1626,6 @@ body { margin: 0; background: var(--sheet); line-height: 1.5; }
 })();
 </script>
 <script src="assets/progression.js"></script>
+<script src="assets/aide.js"></script>
 </body>
 </html>

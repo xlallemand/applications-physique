@@ -136,6 +136,10 @@ button.sim-v:focus-visible { outline: 2px solid var(--accent); outline-offset: 1
 .fra-aides { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
 .fra-aides .btn-small[disabled] { opacity: .55; cursor: default; }
 .fra-aide:empty { display: none; }
+/* pavé replié pendant la lecture d'une aide (téléphone) : dernière ligne et bouton « Continuer » */
+.fra-pli { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fra-pli[hidden] { display: none; }
+.fra-pli-l { font-weight: 700; font-size: 1.15rem; overflow-x: auto; }
 .fra-indice { background: var(--cle-bg); border-radius: 12px; padding: 9px 12px; margin-top: 8px; line-height: 1.6; }
 .fra-retour:empty { display: none; }
 .fra-retour .fra-msg { margin-top: 8px; }
@@ -368,3 +372,5 @@ html.fra-tiroir-ouvert { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) { .fra-curseur, .sim-case.actif::after, .sim-non, .sim-nouveau { animation: none; } .fra-t, .fra-chev, .fra-zone-chev { transition: none; } }
 .fra-suite { scroll-margin-bottom: 20px; }
+
+.fra-nb { white-space: nowrap; }

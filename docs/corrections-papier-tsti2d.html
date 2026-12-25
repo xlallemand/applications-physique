@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminale STI2D : exercices et corrections papier à modifier</title>
+<style>
+  /* Fichier autonome : mêmes noms de couleurs que assets/theme.css */
+  :root { --paper:#f3f1ec; --sheet:#fff; --ink:#16181d; --ink-2:#55585f; --line:#dfdbd2; --accent:#2952c8;
+    --cle-bg:#e6ecf9; --success-bg:#e7f3ed; --success-text:#075c40; --danger-bg:#fbecea; --danger-text:#8f2821; --encours-bg:#f8e9dc; --encours-text:#8f3f08; }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 1.2rem; margin: 0 0 12px; }
+  h3 { font-size: 1rem; margin: 16px 0 4px; }
+  p { margin: 6px 0; max-width: 80ch; }
+  nav, section { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin: 16px 0; }
+  nav ul { margin: 0; padding: 0; list-style: none; columns: 3; column-gap: 24px; }
+  nav a { color: var(--accent); text-decoration: none; display: block; padding: 5px 0; }
+  nav a:hover { text-decoration: underline; }
+  nav span { color: var(--ink-2); font-size: .85rem; white-space: nowrap; }
+  /* filtres, toujours visibles en haut */
+  .filtres { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
+  .filtres label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; }
+  .filtres b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+  input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th { text-align: left; font-size: .85rem; color: var(--ink-2); font-weight: 600; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+  td { vertical-align: top; padding: 9px 8px; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .case { width: 52px; } .ex { width: 116px; } .doc { width: 100px; font-size: .92rem; } .pq { width: 25%; font-size: .92rem; color: var(--ink-2); }
+  .dE, .dC { font-weight: 600; }
+  .dE { color: var(--accent); } .dC { color: var(--success-text); }
+  .apres { font-weight: 600; }
+  .t { display: inline-block; font-size: .8rem; font-weight: 600; padding: 1px 8px; border-radius: 6px; margin-right: 4px; }
+  .err { background: var(--danger-bg); color: var(--danger-text); }
+  .aj { background: var(--encours-bg); color: var(--encours-text); }
+  .fac { background: var(--paper); color: var(--ink-2); }
+  .u { white-space: nowrap; }
+  sub, sup { line-height: 0; font-size: .75em; }
+  tr.fait td:not(.case) { opacity: .45; }
+  [hidden] { display: none !important; }
+  .choix { background: var(--cle-bg); }
+  .choix ul { margin: 4px 0 10px; padding-left: 22px; }
+  /* téléphone : une fiche par modification */
+  @media (max-width: 760px) {
+    html { scroll-padding-top: 100px; }
+    nav ul { columns: 1; }
+    section { padding: 14px; }
+    thead { display: none; }
+    table, tbody { display: block; }
+    tr { display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    td { display: block; padding: 0; border: 0; width: auto !important; }
+    .doc { text-align: right; }
+    .avant, .apres, .pq { grid-column: 2 / 4; }
+    .avant::before, .apres::before { content: attr(data-t); display: block; font-size: .8rem; font-weight: 400; color: var(--ink-2); }
+  }
+  /* impression A4 */
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: none; font-size: 10pt; line-height: 1.35; }
+    main { max-width: none; padding: 0; }
+    .filtres, nav { display: none; }
+    section { border: 0; padding: 0; margin: 14px 0; background: none; }
+    h2 { break-after: avoid; } tr { break-inside: avoid; }
+    td { padding: 5px 6px; } .case { width: 34px; } .ex { width: 92px; } .doc { width: 80px; }
+    .t { border: 1px solid currentColor; }
+    input { width: 14px; height: 14px; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Terminale STI2D : exercices et corrections papier à modifier</h1>
+<p>53 modifications, chapitres 2 à 19. Les cases cochées restent enregistrées dans ce navigateur.</p>
+<p><span class="t err">À corriger</span> erreur ou faute &nbsp; <span class="t aj">À ajouter</span> donnée ou explication absente &nbsp; <span class="t fac">Facultatif</span> arrondi, lecture graphique, présentation</p>
+<section class="choix" id="choix"><h2>À savoir avant de commencer</h2>
+<ul><li>Tes feuilles ne sont pas dans le dépôt : « Écrit actuellement » vient du texte repris dans les applications. La formulation de ta feuille peut être un peu différente, et une erreur qui n’est que sur le papier n’est pas dans cette liste.</li>
+<li>Quand l’énoncé vient du manuel, la ligne dit ce qu’il faut signaler aux élèves.</li>
+<li>Chapitres 1, 14 (exercices 1 à 4, 16, 21 et bac A), 18 et rappels de 1ère : rien à reporter.</li></ul>
+</section>
+<nav aria-label="Chapitres"><ul><li><a href="#c2">2. Piles et accumulateurs <span data-c="c2"></span></a></li><li><a href="#c3">3. Puissances active et apparente <span data-c="c3"></span></a></li><li><a href="#c4">4. Transport et distribution de l’électricité <span data-c="c4"></span></a></li><li><a href="#c5">5. Flux et transferts thermiques <span data-c="c5"></span></a></li><li><a href="#c6">6. Principe fondamental de la dynamique <span data-c="c6"></span></a></li><li><a href="#c7">7. Théorème de l’énergie cinétique <span data-c="c7"></span></a></li><li><a href="#c8">8. Mouvements de rotation <span data-c="c8"></span></a></li><li><a href="#c9">9. Statique des fluides <span data-c="c9"></span></a></li><li><a href="#c10">10. Énergie transportée par la lumière <span data-c="c10"></span></a></li><li><a href="#c11">11. Changements d’état et transferts thermiques <span data-c="c11"></span></a></li><li><a href="#c12">12. Radioactivité <span data-c="c12"></span></a></li><li><a href="#c13">13. Énergie nucléaire <span data-c="c13"></span></a></li><li><a href="#c14">14. Combustions <span data-c="c14"></span></a></li><li><a href="#c15">15. Oxydoréduction (piles et accumulateurs) <span data-c="c15"></span></a></li><li><a href="#c16">16. Acides et bases <span data-c="c16"></span></a></li><li><a href="#c17">17. Spectre d’un signal périodique <span data-c="c17"></span></a></li><li><a href="#c19">19. Ondes électromagnétiques <span data-c="c19"></span></a></li></ul></nav>
+<div class="filtres">
+<label><input type="radio" name="doc" value="" checked> Tout</label>
+<label><input type="radio" name="doc" value="E"> Énoncés</label>
+<label><input type="radio" name="doc" value="C"> Corrections</label>
+<label><input type="checkbox" id="fac" checked> Afficher le facultatif</label>
+<b id="compte" aria-live="polite"></b>
+</div>
+<section id="c2"><h2>Chapitre 2 : Piles et accumulateurs</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C f" data-cle="2-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 2, Ex. 7, ligne 1"></td>
+<td class="ex"><b>Ex. 7</b><br>q. c</td>
+<td class="doc"><span class="dC">Correction</span><br>manuel p. 40</td>
+<td class="avant" data-t="Écrit actuellement">6,66 ≈ 6,7 Wh (7 Wh si on ne garde qu’un chiffre significatif)</td><td class="apres" data-t="À écrire">E = Q × U = 0,9 × 7,4 = 6,66<br>≈ 6,7 Wh<br>(7 Wh est juste aussi : 0,9 Ah n’a qu’un chiffre significatif)</td>
+<td class="pq"><span class="t fac">Facultatif</span> les deux réponses sont justes</td></tr>
+<tr class="E e" data-cle="2-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 2, Activité 2, ligne 2"></td>
+<td class="ex"><b>Activité 2</b><br>tableau</td>
+<td class="doc"><span class="dE">Énoncé</span><br>manuel p. 37</td>
+<td class="avant" data-t="Écrit actuellement">Li-ion : 1 500 - 2 500 <span class="u">Wh·kg⁻¹</span></td><td class="apres" data-t="À écrire">Li-ion : 150 - 250 <span class="u">Wh·kg⁻¹</span></td>
+<td class="pq"><span class="t err">À corriger</span> coquille du manuel, facteur 10 ; déjà signalée dans l’application</td></tr>
+</tbody></table></section>
+<section id="c3"><h2>Chapitre 3 : Puissances active et apparente</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C f" data-cle="3-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 3, Tous, ligne 1"></td>
+<td class="ex"><b>Tous</b></td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">S = 230 × 3,0 = 690 W</td><td class="apres" data-t="À écrire">S = 230 × 3,0<br>= 690 VA</td>
+<td class="pq"><span class="t fac">Facultatif</span> partout où S est donnée en watts : le voltampère montre qu’il s’agit de la puissance apparente</td></tr>
+</tbody></table></section>
+<section id="c4"><h2>Chapitre 4 : Transport et distribution de l’électricité</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E e" data-cle="4-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 4, Ex. 8, ligne 1"></td>
+<td class="ex"><b>Ex. 8</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">La puissance à l’entrée du transformateur est de 800 kW.</td><td class="apres" data-t="À écrire">La puissance apparente à l’entrée du transformateur est de 800 kVA.</td>
+<td class="pq"><span class="t err">À corriger</span> S = U × I est une puissance apparente</td></tr>
+<tr class="C e" data-cle="4-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 4, Ex. 8, ligne 2"></td>
+<td class="ex"><b>Ex. 8</b></td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">S = 800 kW<br>Le transformateur ne perd pas de puissance.</td><td class="apres" data-t="À écrire">S = 800 kVA<br>On considère le transformateur parfait : ses pertes, de l’ordre du pour cent, sont négligées.</td>
+<td class="pq"><span class="t err">À corriger</span> un vrai transformateur a des pertes</td></tr>
+<tr class="C e" data-cle="4-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 4, Ex. 12, ligne 3"></td>
+<td class="ex"><b>Ex. 12</b><br>q. d</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">Le fusible est tout juste adapté : l’intensité ne dépasse pas 16 A.</td><td class="apres" data-t="À écrire">Le calibre d’un fusible est une valeur efficace.<br>I<sub>eff</sub> = 11,3 A &lt; 16 A<br>Le fusible est adapté.</td>
+<td class="pq"><span class="t err">À corriger</span> il ne faut pas comparer I<sub>max</sub> au calibre</td></tr>
+<tr class="C e" data-cle="4-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 4, Ex. 14, ligne 4"></td>
+<td class="ex"><b>Ex. 14</b><br>dernière q.</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">25 mA dépasse le seuil de non-lâcher (10 mA) : 50 V n’est pas assez bas pour protéger les personnes.</td><td class="apres" data-t="À écrire">À 50 V, 25 mA dépasse déjà le seuil de non-lâcher (10 mA).<br>50 V est la limite haute de la très basse tension (peau sèche).<br>Peau mouillée : on choisit 25 V ou 12 V.</td>
+<td class="pq"><span class="t err">À corriger</span> l’affirmation est vraie si la tension est assez basse</td></tr>
+<tr class="E e" data-cle="4-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 4, Ex. D, ligne 5"></td>
+<td class="ex"><b>Ex. D</b><br>cos φ</td>
+<td class="doc"><span class="dE">Énoncé</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">EDF impose cos φ ≥ 0,93</td><td class="apres" data-t="À écrire">Le gestionnaire du réseau impose cos φ ≥ 0,93</td>
+<td class="pq"><span class="t err">À corriger</span> ce n’est pas le fournisseur</td></tr>
+</tbody></table></section>
+<section id="c5"><h2>Chapitre 5 : Flux et transferts thermiques</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C a" data-cle="5-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 5, Ex. 8, ligne 1"></td>
+<td class="ex"><b>Ex. 8</b><br>q. d</td>
+<td class="doc"><span class="dC">Correction</span><br>manuel p. 75</td>
+<td class="avant" data-t="Écrit actuellement">(phrase absente)</td><td class="apres" data-t="À écrire">Ce résultat suppose 25 °C d’écart entre les deux faces du verre. Pour une vraie vitre, une couche d’air immobile de chaque côté isole aussi : le flux n’est que d’environ 150 W.</td>
+<td class="pq"><span class="t aj">À ajouter</span> 5,1 × 10³ W à travers 1 m² de verre est irréaliste</td></tr>
+<tr class="E e" data-cle="5-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 5, Ex. 17, ligne 2"></td>
+<td class="ex"><b>Ex. 17</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>manuel p. 77</td>
+<td class="avant" data-t="Écrit actuellement">PPMA (deux fois)</td><td class="apres" data-t="À écrire">PMMA</td>
+<td class="pq"><span class="t err">À corriger</span> polyméthacrylate de méthyle</td></tr>
+<tr class="C a" data-cle="5-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 5, Ex. 19, ligne 3"></td>
+<td class="ex"><b>Ex. 19</b><br>q. e</td>
+<td class="doc"><span class="dC">Correction</span><br>manuel p. 77</td>
+<td class="avant" data-t="Écrit actuellement">L’isolation avec un simple vitrage est beaucoup plus mauvaise.</td><td class="apres" data-t="À écrire">D’après ce calcul, l’isolation avec un simple vitrage est beaucoup plus mauvaise.<br>Ce résultat est irréaliste : en vrai, l’air immobile de chaque côté limite le flux à environ 250 W, soit 6 kWh par jour.</td>
+<td class="pq"><span class="t aj">À ajouter</span> le simple vitrage reste moins isolant, mais pas 100 fois moins</td></tr>
+</tbody></table></section>
+<section id="c6"><h2>Chapitre 6 : Principe fondamental de la dynamique</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="6-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 6, Ex. 19, ligne 1"></td>
+<td class="ex"><b>Ex. 19</b><br>q. 3</td>
+<td class="doc"><span class="dC">Correction</span><br>manuel p. 87</td>
+<td class="avant" data-t="Écrit actuellement">Si la vitesse est constante, alors son accélération est nulle.</td><td class="apres" data-t="À écrire">Le mouvement est rectiligne uniforme (chute verticale, vitesse constante) : l’accélération est nulle.</td>
+<td class="pq"><span class="t err">À corriger</span> vitesse constante ne suffit pas : dans un virage, l’accélération n’est pas nulle</td></tr>
+</tbody></table></section>
+<section id="c7"><h2>Chapitre 7 : Théorème de l’énergie cinétique</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E f" data-cle="7-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 7, Ex. 19, ligne 1"></td>
+<td class="ex"><b>Ex. 19</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>manuel p. 98</td>
+<td class="avant" data-t="Écrit actuellement">g = 9,8 <span class="u">N·kg⁻¹</span></td><td class="apres" data-t="À écrire">g = 9,81 <span class="u">N·kg⁻¹</span></td>
+<td class="pq"><span class="t fac">Facultatif</span> même valeur partout ; le résultat ne change pas</td></tr>
+<tr class="C f" data-cle="7-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 7, Ex. 19, ligne 2"></td>
+<td class="ex"><b>Ex. 19</b><br>μ</td>
+<td class="doc"><span class="dC">Correction</span><br>manuel p. 98</td>
+<td class="avant" data-t="Écrit actuellement">μ = 72,6 / (18,52 × 9,8 × 27,5)</td><td class="apres" data-t="À écrire">μ = 72,6 / (18,52 × 9,81 × 27,5)<br>≈ 0,015</td>
+<td class="pq"><span class="t fac">Facultatif</span> même valeur de g partout</td></tr>
+<tr class="E f" data-cle="7-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 7, Ex. suppl. 1, ligne 3"></td>
+<td class="ex"><b>Ex. suppl. 1</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">g = 9,8 <span class="u">N·kg⁻¹</span></td><td class="apres" data-t="À écrire">g = 9,81 <span class="u">N·kg⁻¹</span></td>
+<td class="pq"><span class="t fac">Facultatif</span> même valeur de g partout</td></tr>
+<tr class="C f" data-cle="7-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 7, Ex. suppl. 1, ligne 4"></td>
+<td class="ex"><b>Ex. suppl. 1</b><br>travail du poids</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">W(P) = −m × 9,8 × 4,5<br>= −44,1 × m</td><td class="apres" data-t="À écrire">W(P) = −m × 9,81 × 4,5<br>≈ −44,1 × m</td>
+<td class="pq"><span class="t fac">Facultatif</span> la suite ne change pas</td></tr>
+<tr class="E f" data-cle="7-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 7, Ex. suppl. 2, ligne 5"></td>
+<td class="ex"><b>Ex. suppl. 2</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">g = 9,8 <span class="u">N·kg⁻¹</span></td><td class="apres" data-t="À écrire">g = 9,81 <span class="u">N·kg⁻¹</span></td>
+<td class="pq"><span class="t fac">Facultatif</span> même valeur de g partout</td></tr>
+<tr class="C f" data-cle="7-5">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 7, Ex. suppl. 2, ligne 6"></td>
+<td class="ex"><b>Ex. suppl. 2</b></td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">W(P) = 1 200 × 9,8 × 0,15<br>= 1 764 J<br>23 364 / 0,15 = 155 760 N</td><td class="apres" data-t="À écrire">W(P) = 1 200 × 9,81 × 0,15<br>≈ 1 766 J<br>23 366 / 0,15 ≈ 155 770 N<br>F ≈ 1,56 × 10⁵ N</td>
+<td class="pq"><span class="t fac">Facultatif</span> le résultat arrondi ne change pas</td></tr>
+<tr class="E f" data-cle="7-6">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 7, Ex. suppl. 5, ligne 7"></td>
+<td class="ex"><b>Ex. suppl. 5</b><br>nouvel exercice</td>
+<td class="doc"><span class="dE">Énoncé</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">(exercice absent)</td><td class="apres" data-t="À écrire">Le skieur. Un skieur de masse m = 80 kg (équipement compris) s’élance sans vitesse du haut d’une piste rectiligne, en A. Il descend jusqu’en B. La piste a une longueur AB = 50 m et le dénivelé entre A et B est h = 12 m. Les frottements (neige et air) sont modélisés par une force f constante, opposée au mouvement, de valeur f = 90 N.<br>Donnée : g = 9,81 <span class="u">N·kg⁻¹</span>.<br>Calculer sa vitesse v<sub>B</sub> en bas de la piste.</td>
+<td class="pq"><span class="t fac">Facultatif</span> exercice sur une pente ajouté dans l’application</td></tr>
+<tr class="C f" data-cle="7-7">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 7, Ex. suppl. 5, ligne 8"></td>
+<td class="ex"><b>Ex. suppl. 5</b><br>nouvel exercice</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">(exercice absent)</td><td class="apres" data-t="À écrire">E<sub>c</sub>(A) = 0 J<br>W(P) = m × g × h<br>= 80 × 9,81 × 12<br>≈ 9 418 J<br>W(R<sub>N</sub>) = 0 J<br>W(f) = −f × AB<br>= −90 × 50<br>= −4 500 J<br>½ × 80 × v<sub>B</sub>² = 9 418 − 4 500<br>v<sub>B</sub>² = 4 918 / 40 ≈ 122,9<br>v<sub>B</sub> ≈ 11,1 <span class="u">m·s⁻¹</span><br>(environ 40 km/h)</td>
+<td class="pq"><span class="t fac">Facultatif</span> avec l’énoncé ci-dessus</td></tr>
+</tbody></table></section>
+<section id="c8"><h2>Chapitre 8 : Mouvements de rotation</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E f" data-cle="8-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 8, Ex. 9, ligne 1"></td>
+<td class="ex"><b>Ex. 9</b><br>q. a</td>
+<td class="doc"><span class="dE">Énoncé</span><br>manuel p. 107</td>
+<td class="avant" data-t="Écrit actuellement">question a) barrée sur la feuille</td><td class="apres" data-t="À écrire">ne plus la barrer</td>
+<td class="pq"><span class="t fac">Facultatif</span> la correction la fait et s’en sert pour la suite</td></tr>
+<tr class="C f" data-cle="8-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 8, Ex. 16, ligne 2"></td>
+<td class="ex"><b>Ex. 16</b><br>lecture de n</td>
+<td class="doc"><span class="dC">Correction</span><br>manuel p. 109</td>
+<td class="avant" data-t="Écrit actuellement">n = 525 tr/min</td><td class="apres" data-t="À écrire">n ≈ 520 tr/min<br>(toute valeur entre 500 et 540 convient)</td>
+<td class="pq"><span class="t fac">Facultatif</span> lecture graphique</td></tr>
+</tbody></table></section>
+<section id="c9"><h2>Chapitre 9 : Statique des fluides</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E f" data-cle="9-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 9, Ex. 22, ligne 1"></td>
+<td class="ex"><b>Ex. 22</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>manuel p. 121</td>
+<td class="avant" data-t="Écrit actuellement">g = 9,81 <span class="u">m·s⁻²</span></td><td class="apres" data-t="À écrire">g = 9,81 <span class="u">N·kg⁻¹</span></td>
+<td class="pq"><span class="t fac">Facultatif</span> même unité que dans les autres exercices</td></tr>
+<tr class="C f" data-cle="9-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 9, Ex. 22, ligne 2"></td>
+<td class="ex"><b>Ex. 22</b><br>P<sub>atm</sub></td>
+<td class="doc"><span class="dC">Correction</span><br>manuel p. 121</td>
+<td class="avant" data-t="Écrit actuellement">13 600 × 9,81 <span class="u">m·s⁻²</span> × 760 × 10⁻³</td><td class="apres" data-t="À écrire">13 600 × 9,81 <span class="u">N·kg⁻¹</span> × 760 × 10⁻³<br>≈ 101 396 Pa</td>
+<td class="pq"><span class="t fac">Facultatif</span> même unité que dans les autres exercices</td></tr>
+<tr class="C a" data-cle="9-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 9, Ex. 20, ligne 3"></td>
+<td class="ex"><b>Ex. 20</b><br>réducteur</td>
+<td class="doc"><span class="dC">Correction</span><br>manuel p. 120</td>
+<td class="avant" data-t="Écrit actuellement">(phrase absente)</td><td class="apres" data-t="À écrire">p₃ est une pression absolue. Un manomètre lirait la pression relative : 6,5 − 0,92 ≈ 5,6 bar. Le réducteur est nécessaire dans les deux cas.</td>
+<td class="pq"><span class="t aj">À ajouter</span> la limite de 2 bars se lit au manomètre</td></tr>
+</tbody></table></section>
+<section id="c10"><h2>Chapitre 10 : Énergie transportée par la lumière</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E e" data-cle="10-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 10, Activité, ligne 1"></td>
+<td class="ex"><b>Activité</b><br>effet photo­électrique, doc. 1</td>
+<td class="doc"><span class="dE">Énoncé</span><br>activité</td>
+<td class="avant" data-t="Écrit actuellement">Becquerel découvre en 1839 l’effet photoélectrique : certains matériaux font des étincelles quand ils sont exposés à la lumière.</td><td class="apres" data-t="À écrire">Becquerel découvre en 1839 l’effet photovoltaïque : une tension électrique apparaît entre deux électrodes éclairées, plongées dans un liquide conducteur.<br>En 1887, Heinrich Hertz (1857-1894) découvre l’effet photoélectrique : des étincelles jaillissent plus facilement entre deux pièces de métal éclairées par des ultraviolets.</td>
+<td class="pq"><span class="t err">À corriger</span> deux effets et deux dates mélangés</td></tr>
+<tr class="E a" data-cle="10-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 10, Activité, ligne 2"></td>
+<td class="ex"><b>Activité</b><br>technologies de cellules</td>
+<td class="doc"><span class="dE">Énoncé</span><br>activité</td>
+<td class="avant" data-t="Écrit actuellement">(tableau sans date)</td><td class="apres" data-t="À écrire">Données anciennes (années 2010) : le marché a beaucoup changé depuis.</td>
+<td class="pq"><span class="t aj">À ajouter</span> le multicristallin n’est plus le plus répandu</td></tr>
+<tr class="C a" data-cle="10-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 10, Activité, ligne 3"></td>
+<td class="ex"><b>Activité</b><br>technologies de cellules</td>
+<td class="doc"><span class="dC">Correction</span><br>activité</td>
+<td class="avant" data-t="Écrit actuellement">Le silicium multicristallin est le plus répandu.</td><td class="apres" data-t="À écrire">D’après le document, le silicium multicristallin est le plus répandu.<br>Aujourd’hui, le monocristallin équipe presque tous les nouveaux panneaux, avec un rendement qui dépasse 20 %.</td>
+<td class="pq"><span class="t aj">À ajouter</span> situation actuelle</td></tr>
+</tbody></table></section>
+<section id="c11"><h2>Chapitre 11 : Changements d’état et transferts thermiques</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C f" data-cle="11-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 11, Ex. 14, ligne 1"></td>
+<td class="ex"><b>Ex. 14</b><br>Q₃</td>
+<td class="doc"><span class="dC">Correction</span><br>manuel p. 146</td>
+<td class="avant" data-t="Écrit actuellement">Q₃ ≈ 1,04 × 10⁵ J</td><td class="apres" data-t="À écrire">Q₃ = 104 500 J<br>≈ 1,05 × 10⁵ J</td>
+<td class="pq"><span class="t fac">Facultatif</span> arrondi ; le total ne change pas (7,64 × 10⁵ J)</td></tr>
+<tr class="C e" data-cle="11-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 11, Ex. 15, ligne 2"></td>
+<td class="ex"><b>Ex. 15</b><br>Q₂</td>
+<td class="doc"><span class="dC">Correction</span><br>manuel p. 146</td>
+<td class="avant" data-t="Écrit actuellement">Pour une liquéfaction, L = −L</td><td class="apres" data-t="À écrire">Pour une liquéfaction,<br>L<sub>liquéfaction</sub> = −L<sub>vap</sub></td>
+<td class="pq"><span class="t err">À corriger</span> L = −L est faux tel quel</td></tr>
+</tbody></table></section>
+<section id="c12"><h2>Chapitre 12 : Radioactivité</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E e" data-cle="12-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, Activité, ligne 1"></td>
+<td class="ex"><b>Activité</b><br>quelques activités</td>
+<td class="doc"><span class="dE">Énoncé</span><br>activité</td>
+<td class="avant" data-t="Écrit actuellement">Uranium 238 : 37,2 MBq/kg</td><td class="apres" data-t="À écrire">Uranium 238 : 12 MBq/kg</td>
+<td class="pq"><span class="t err">À corriger</span> valeur recalculée avec la demi-vie</td></tr>
+<tr class="E e" data-cle="12-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, Activité, ligne 2"></td>
+<td class="ex"><b>Activité</b><br>quelques activités</td>
+<td class="doc"><span class="dE">Énoncé</span><br>activité</td>
+<td class="avant" data-t="Écrit actuellement">Radium 226 : 330 TBq/kg, parmi les sources artificielles</td><td class="apres" data-t="À écrire">Radium 226 : 37 TBq/kg, parmi les sources naturelles (issu de l’uranium 238, isolé par Marie et Pierre Curie)</td>
+<td class="pq"><span class="t err">À corriger</span> valeur recalculée ; le radium 226 est naturel</td></tr>
+<tr class="E f" data-cle="12-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, Activité, ligne 3"></td>
+<td class="ex"><b>Activité</b><br>quelques activités</td>
+<td class="doc"><span class="dE">Énoncé</span><br>activité</td>
+<td class="avant" data-t="Écrit actuellement">≈ environ 24 000 ans</td><td class="apres" data-t="À écrire">≈ 24 000 ans</td>
+<td class="pq"><span class="t fac">Facultatif</span> répétition</td></tr>
+<tr class="C e" data-cle="12-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, Sujet de bac, ligne 4"></td>
+<td class="ex"><b>Sujet de bac</b><br>cobalt 60, Q1</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">Ces désintégrations s’accompagnent d’un rayonnement γ.</td><td class="apres" data-t="À écrire">Le noyau fils est souvent obtenu dans un état excité : il émet alors un rayonnement γ (gamma).</td>
+<td class="pq"><span class="t err">À corriger</span> souvent, pas toujours</td></tr>
+<tr class="E f" data-cle="12-4">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, Ex. 1, 2, 16 à 19 et bac, ligne 5"></td>
+<td class="ex"><b>Ex. 1, 2, 16 à 19 et bac</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">α, β⁻, β⁺, γ</td><td class="apres" data-t="À écrire">α (alpha), β⁻ (bêta moins), β⁺ (bêta plus), γ (gamma)</td>
+<td class="pq"><span class="t fac">Facultatif</span> noms des lettres grecques, comme dans l’application ; à faire aussi dans les corrections</td></tr>
+<tr class="E a" data-cle="12-5">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, Ex. 17, ligne 6"></td>
+<td class="ex"><b>Ex. 17</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">(définition absente)</td><td class="apres" data-t="À écrire">Le gray (Gy) mesure l’énergie reçue par kilogramme de tissu : 1 Gy = 1 <span class="u">J·kg⁻¹</span>.</td>
+<td class="pq"><span class="t aj">À ajouter</span> l’énoncé parle d’une dose de 0,07 gray</td></tr>
+<tr class="C a" data-cle="12-6">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, Ex. 17, ligne 7"></td>
+<td class="ex"><b>Ex. 17</b><br>q. 2. a</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">(phrase absente)</td><td class="apres" data-t="À écrire">L’énoncé simplifie : en réalité, l’iridium 192 se transforme à 95 % en platine 192 par radioactivité β⁻.</td>
+<td class="pq"><span class="t aj">À ajouter</span> l’équation de l’énoncé donne β⁺</td></tr>
+<tr class="E e" data-cle="12-7">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 12, Ex. 19, ligne 8"></td>
+<td class="ex"><b>Ex. 19</b><br>graphique</td>
+<td class="doc"><span class="dE">Énoncé</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">Masse de plutonium 241 désintégrée en fonction du temps</td><td class="apres" data-t="À écrire">Masse de plutonium 241 restante en fonction du temps</td>
+<td class="pq"><span class="t err">À corriger</span> la courbe est décroissante ; déjà signalé dans l’application</td></tr>
+</tbody></table></section>
+<section id="c13"><h2>Chapitre 13 : Énergie nucléaire</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C f" data-cle="13-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 13, Ex. 1, 3 et 5, ligne 1"></td>
+<td class="ex"><b>Ex. 1, 3 et 5</b><br>type de réaction</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">Le plus grand nombre de nucléons est à droite : c’est une fusion.</td><td class="apres" data-t="À écrire">Deux noyaux à gauche : ce n’est pas une radioactivité.<br>Le plus grand nombre de nucléons est à droite : c’est une fusion.</td>
+<td class="pq"><span class="t fac">Facultatif</span> compter d’abord les noyaux à gauche ; un seul noyau à gauche : radioactivité</td></tr>
+<tr class="C f" data-cle="13-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 13, Ex. 3, ligne 2"></td>
+<td class="ex"><b>Ex. 3</b><br>q. 3</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">E = 8,64 × 10⁻¹³ J<br>E = 5,39 MeV</td><td class="apres" data-t="À écrire">E ≈ 8,6 × 10⁻¹³ J<br>E ≈ 5,4 MeV<br>(garder 8,64 × 10⁻¹³ J pour la suite)</td>
+<td class="pq"><span class="t fac">Facultatif</span> Δm = −9,6 × 10⁻³⁰ kg n’a que 2 chiffres significatifs</td></tr>
+<tr class="C f" data-cle="13-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 13, Ex. 3, ligne 3"></td>
+<td class="ex"><b>Ex. 3</b><br>q. 4</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">E = 8,63 × 10¹¹ J</td><td class="apres" data-t="À écrire">E = 8,63 × 10¹¹ J<br>≈ 8,6 × 10¹¹ J</td>
+<td class="pq"><span class="t fac">Facultatif</span> 2 chiffres significatifs</td></tr>
+<tr class="C f" data-cle="13-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 13, Ex. 3, ligne 4"></td>
+<td class="ex"><b>Ex. 3</b><br>q. 5</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">m = 2,05 × 10⁴ kg<br>soit 20,5 tonnes de pétrole</td><td class="apres" data-t="À écrire">m ≈ 2,1 × 10⁴ kg<br>soit environ 21 tonnes de pétrole</td>
+<td class="pq"><span class="t fac">Facultatif</span> 2 chiffres significatifs, comme 42 MJ</td></tr>
+</tbody></table></section>
+<section id="c14"><h2>Chapitre 14 : Combustions</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E f" data-cle="14-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 14, Ex. 15, ligne 1"></td>
+<td class="ex"><b>Ex. 15</b><br>rappel sur le réactif limitant</td>
+<td class="doc"><span class="dE">Énoncé</span><br>manuel p. 178</td>
+<td class="avant" data-t="Écrit actuellement">(exemple absent)</td><td class="apres" data-t="À écrire">Exemple. On enflamme 2 mol de propane avec 8 mol de dioxygène.<br>C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O<br>n(C₃H₈) / 1 = 2 mol<br>n(O₂) / 5 = 1,6 mol<br>1,6 &lt; 2 : le dioxygène est le réactif limitant.<br>n(CO₂) = 3 × 1,6 = 4,8 mol</td>
+<td class="pq"><span class="t fac">Facultatif</span> un cas où le dioxygène manque, alors qu’il y en a plus de moles</td></tr>
+<tr class="C e" data-cle="14-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 14, Bac B, ligne 2"></td>
+<td class="ex"><b>Bac B</b><br>q. 2.2</td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">m(CO₂) ≈ 4,0 × 10² kg</td><td class="apres" data-t="À écrire">m(CO₂) = 9,26 × 10³ × 44<br>= 4,07 × 10⁵ g<br>≈ 4,1 × 10² kg<br>(4,0 × 10² kg accepté si n est arrondi à 1,5 × 10³ mol)</td>
+<td class="pq"><span class="t err">À corriger</span> 407 kg s’arrondit à 4,1 × 10² kg</td></tr>
+</tbody></table></section>
+<section id="c15"><h2>Chapitre 15 : Oxydoréduction (piles et accumulateurs)</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E e" data-cle="15-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, Ex. 2, ligne 1"></td>
+<td class="ex"><b>Ex. 2</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">Écrire la réaction entre Cu et Fe²⁺.<br>On fait disparaître 3,5 g de cuivre Cu. Quelle est la quantité de matière de Fe produite ?<br>M(Cu) = 64 <span class="u">g·mol⁻¹</span></td><td class="apres" data-t="À écrire">Écrire la réaction entre Fe et Cu²⁺.<br>On fait disparaître 3,5 g de fer Fe. Quelle est la quantité de matière de Cu produite ?<br>M(Fe) = 56 <span class="u">g·mol⁻¹</span></td>
+<td class="pq"><span class="t err">À corriger</span> Cu et Fe²⁺ ne réagissent pas spontanément : espèces échangées</td></tr>
+<tr class="C e" data-cle="15-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, Ex. 2, ligne 2"></td>
+<td class="ex"><b>Ex. 2</b></td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">Cu + Fe²⁺ → Cu²⁺ + Fe<br>n(Cu) = 3,5 / 64 = 0,055 mol<br>n(Fe) = 0,055 mol</td><td class="apres" data-t="À écrire">Fe → Fe²⁺ + 2 e⁻<br>Cu²⁺ + 2 e⁻ → Cu<br>Fe + Cu²⁺ → Fe²⁺ + Cu<br>n(Fe) = 3,5 / 56<br>= 0,063 mol<br>n(Cu) = n(Fe) = 0,063 mol</td>
+<td class="pq"><span class="t err">À corriger</span> avec le nouvel énoncé</td></tr>
+<tr class="E e" data-cle="15-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, Ex. 3, ligne 3"></td>
+<td class="ex"><b>Ex. 3</b></td>
+<td class="doc"><span class="dE">Énoncé</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">Écrire la réaction entre Cu²⁺ et Fe²⁺.<br>Solution d’ions Cu²⁺, c = 0,25 <span class="u">mol·L⁻¹</span>, V = 30 mL.<br>Quantité de matière de Fe³⁺ formé ? Concentration en ions Fe³⁺ ? Masse de cuivre produit ?</td><td class="apres" data-t="À écrire">Écrire la réaction entre Fe³⁺ et Cu.<br>Solution d’ions Fe³⁺, c = 0,25 <span class="u">mol·L⁻¹</span>, V = 30 mL. Tous ces ions réagissent.<br>Quantité de matière de Cu²⁺ formé ? Concentration en ions Cu²⁺ ? Masse de cuivre consommé ?</td>
+<td class="pq"><span class="t err">À corriger</span> c’est Fe³⁺ qui attaque le cuivre ; c’est maintenant la même réaction qu’à l’exercice 4</td></tr>
+<tr class="C e" data-cle="15-3">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 15, Ex. 3, ligne 4"></td>
+<td class="ex"><b>Ex. 3</b></td>
+<td class="doc"><span class="dC">Correction</span><br>feuille</td>
+<td class="avant" data-t="Écrit actuellement">Cu²⁺ + 2 Fe²⁺ → Cu + 2 Fe³⁺<br>n(Fe³⁺) = 0,015 mol<br>c(Fe³⁺) = 0,50 <span class="u">mol·L⁻¹</span><br>m(Cu) = 0,48 g</td><td class="apres" data-t="À écrire">2 Fe³⁺ + Cu → 2 Fe²⁺ + Cu²⁺<br>n(Fe³⁺) = 0,25 × 0,030<br>= 7,50 × 10⁻³ mol<br>n(Cu²⁺) = n(Fe³⁺) / 2<br>= 3,75 × 10⁻³ mol<br>c(Cu²⁺) = 3,75 × 10⁻³ / 0,030<br>= 0,125 <span class="u">mol·L⁻¹</span><br>m(Cu) = 3,75 × 10⁻³ × 64<br>= 0,240 g</td>
+<td class="pq"><span class="t err">À corriger</span> avec le nouvel énoncé</td></tr>
+</tbody></table></section>
+<section id="c16"><h2>Chapitre 16 : Acides et bases</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C a" data-cle="16-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 16, Ex. 20, ligne 1"></td>
+<td class="ex"><b>Ex. 20</b><br>volume d’acide</td>
+<td class="doc"><span class="dC">Correction</span><br>manuel p. 203</td>
+<td class="avant" data-t="Écrit actuellement">(phrase absente)</td><td class="apres" data-t="À écrire">Ce calcul néglige les ions HO⁻ de l’eau, qui consomment une partie de l’acide. En réalité, il en faut davantage : on ajoute l’acide petit à petit en surveillant le pH-mètre.</td>
+<td class="pq"><span class="t aj">À ajouter</span> il faudrait environ 70 mL, pas 6,3 mL</td></tr>
+</tbody></table></section>
+<section id="c17"><h2>Chapitre 17 : Spectre d’un signal périodique</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="E e" data-cle="17-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 17, Ex. 11, ligne 1"></td>
+<td class="ex"><b>Ex. 11</b><br>q. b</td>
+<td class="doc"><span class="dE">Énoncé</span><br>manuel p. 220</td>
+<td class="avant" data-t="Écrit actuellement">Quels sont les rangs des harmoniques ?</td><td class="apres" data-t="À écrire">Quels sont les rangs des raies (fondamental compris) ?</td>
+<td class="pq"><span class="t err">À corriger</span> le fondamental n’est pas compté comme un harmonique</td></tr>
+<tr class="C a" data-cle="17-1">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 17, Ex. 11, ligne 2"></td>
+<td class="ex"><b>Ex. 11</b><br>q. b</td>
+<td class="doc"><span class="dC">Correction</span><br>manuel p. 220</td>
+<td class="avant" data-t="Écrit actuellement">Rangs 1, 3, 5, 7, 9, 11 et 13.</td><td class="apres" data-t="À écrire">Le rang 1 est le fondamental ; les harmoniques ont les rangs 3, 5, 7, 9, 11 et 13.</td>
+<td class="pq"><span class="t aj">À ajouter</span> même raison</td></tr>
+<tr class="E e" data-cle="17-2">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 17, Ex. 11, ligne 3"></td>
+<td class="ex"><b>Ex. 11</b><br>q. c</td>
+<td class="doc"><span class="dE">Énoncé</span><br>manuel p. 220</td>
+<td class="avant" data-t="Écrit actuellement">On souhaite transmettre les harmoniques de rang n = 1 à 7.</td><td class="apres" data-t="À écrire">On souhaite transmettre le fondamental et les harmoniques jusqu’au rang 7.</td>
+<td class="pq"><span class="t err">À corriger</span> même raison</td></tr>
+</tbody></table></section>
+<section id="c19"><h2>Chapitre 19 : Ondes électromagnétiques</h2>
+<table><thead><tr><th class="case">Fait</th><th class="ex">Exercice</th><th class="doc">Document</th><th>Écrit actuellement</th><th>À écrire</th><th class="pq">Pourquoi</th></tr></thead><tbody>
+<tr class="C e" data-cle="19-0">
+<td class="case"><input type="checkbox" aria-label="Fait : chapitre 19, Bac 2, ligne 1"></td>
+<td class="ex"><b>Bac 2</b><br>q. 2.5</td>
+<td class="doc"><span class="dC">Correction</span><br>sujet de bac</td>
+<td class="avant" data-t="Écrit actuellement">f₄ − f₂ = 25 kHz<br>25 kHz > 8,4 kHz</td><td class="apres" data-t="À écrire">f₄ − f₃ = 446,043 75 − 446,031 25<br>= 0,012 5 MHz<br>= 12,5 kHz<br>12,5 kHz > 8,4 kHz : la bande passante est suffisante.</td>
+<td class="pq"><span class="t err">À corriger</span> l’énoncé demande l’écart entre deux canaux successifs</td></tr>
+</tbody></table></section>
+</main>
+<script>
+(function () {
+  'use strict';
+  // cases cochées gardées dans le navigateur (sans effet si le stockage est bloqué)
+  const CLE = 'corrections-papier-tsti2d';
+  let faits = {};
+  try { faits = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { /* stockage bloqué */ }
+  const lignes = [...document.querySelectorAll('tbody tr')];
+  const NB = '\u00a0';
+
+  // applique les filtres et met à jour les compteurs
+  function maj() {
+    const doc = document.querySelector('[name=doc]:checked').value, fac = document.getElementById('fac').checked;
+    lignes.forEach(l => {
+      l.hidden = (doc && !l.classList.contains(doc)) || (!fac && l.classList.contains('f'));
+      l.classList.toggle('fait', !!faits[l.dataset.cle]);
+    });
+    document.querySelectorAll('section[id]:not(.choix)').forEach(s => {
+      const v = [...s.querySelectorAll('tbody tr')].filter(l => !l.hidden), n = v.filter(l => l.classList.contains('fait')).length;
+      s.hidden = !v.length;
+      document.querySelector('[data-c=' + s.id + ']').textContent = '(' + n + NB + '/' + NB + v.length + ')';
+    });
+    const v = lignes.filter(l => !l.hidden);
+    document.getElementById('compte').textContent = v.filter(l => l.classList.contains('fait')).length + NB + '/' + NB + v.length + ' faites';
+  }
+  lignes.forEach(l => {
+    const c = l.querySelector('input');
+    c.checked = !!faits[l.dataset.cle];
+    c.addEventListener('change', () => {
+      if (c.checked) faits[l.dataset.cle] = 1; else delete faits[l.dataset.cle];
+      try { localStorage.setItem(CLE, JSON.stringify(faits)); } catch (e) { /* stockage bloqué */ }
+      maj();
+    });
+  });
+  document.querySelector('.filtres').addEventListener('change', maj);
+  maj();
+})();
+</script>
+</body>
+</html>

@@ -44,7 +44,7 @@
     s += `<line x1="130" y1="70" x2="130" y2="170" stroke="${ENCRE3}" stroke-dasharray="4 4"/><line x1="280" y1="150" x2="280" y2="170" stroke="${ENCRE3}" stroke-dasharray="4 4"/>`;
     s += fl(130, 176, 280, 176, COUL.dist, { double: true, ep: 1.8, lt: 8 }) + txt(205, 172, 'τ', { a: 'middle', t: 15, g: 800, c: COUL.dist });
     s += txt(130, 92, 't<tspan dy="3" font-size="9">M</tspan>', { a: 'middle', t: 12, c: ENCRE2 });
-    return svg(W, H, s, `La perturbation arrive en M, puis en M′ un temps τ plus tard${NB}: c’est le retard.`, 'od-fig-moyenne');
+    return svg(W + 40, H, `<g transform="translate(40,0)">${s}</g>`, `La perturbation arrive en M, puis en M′ un temps τ plus tard${NB}: c’est le retard.`, 'od-fig-moyenne');
   }
 
   /* ---------- Écran d'oscilloscope ---------- */
@@ -72,8 +72,12 @@
     return svg(W, H, s, `Écran d’oscilloscope${NB}: signal sinusoïdal${o.sens ? ', ' + o.sens.replace(/<[^>]+>/g, '') : ''}.`, 'od-fig-moyenne');
   }
 
+  // téléphone : les figures larges ont une version étroite, textes à 12 px au moins
+  const petit = () => window.innerWidth < 640;
+
   /* ---------- Longueur d'onde : l'onde à un instant donné ---------- */
   function figLambda() {
+    if (petit()) return figLambdaEtroite();
     const W = 470, H = 150, x0 = 40, lam = 120, yc = 80, A = 34;
     const p = [];
     for (let x = x0; x <= 450; x += 2) p.push([x, yc - A * Math.cos(2 * Math.PI * (x - x0 - 30) / lam)]);
@@ -86,6 +90,21 @@
     return svg(W, H, s, `Onde sinusoïdale à un instant donné${NB}: A et B, en phase, sont distants d’une longueur d’onde λ.`, 'od-fig-moyenne');
   }
 
+  // la même figure sur 300 px de large
+  function figLambdaEtroite() {
+    const W = 300, H = 158, x0 = 36, lam = 84, yc = 78, A = 34, p = [];
+    for (let x = x0; x <= 284; x += 2) p.push([x, yc - A * Math.cos(2 * Math.PI * (x - x0 - 22) / lam)]);
+    let s = `<rect x="12" y="${yc - 18}" width="20" height="36" rx="4" fill="${COUL.E}"/>` + txt(4, yc + 34, 'source', { t: 13 });
+    s += path(p, { c: COUL.onde, ep: 2.4 }) + fl(36, 148, 290, 148, ENCRE2, { ep: 1.2, lt: 7 }) + txt(288, 141, 'x', { a: 'end', t: 13 });
+    const xa = x0 + 22 + lam, xb = xa + lam;
+    [xa, xb].forEach((x, i) => {
+      s += `<circle cx="${x}" cy="${yc - A}" r="5" fill="${ENCRE}"/>` + txt(x, yc - A - 10, i ? 'B' : 'A', { a: 'middle', t: 14, g: 800, c: ENCRE });
+      s += `<line x1="${x}" y1="${yc - A}" x2="${x}" y2="${yc + A + 22}" stroke="${ENCRE3}" stroke-dasharray="4 4"/>`;
+    });
+    s += fl(xa, yc + A + 20, xb, yc + A + 20, ENCRE, { double: true, ep: 1.8, lt: 8 }) + txt((xa + xb) / 2, yc + A + 15, 'λ', { a: 'middle', t: 16, g: 800, c: ENCRE });
+    return svg(W, H, s, `Onde sinusoïdale à un instant donné${NB}: A et B, en phase, sont distants d’une longueur d’onde λ.`, 'od-fig-moyenne');
+  }
+
   /* ---------- Atténuation géométrique : sphères de rayon d et 2d ---------- */
   function figSphere() {
     const W = 420, H = 210, xs = 100, ys = 105;
@@ -93,7 +112,7 @@
     s += `<circle cx="${xs}" cy="${ys}" r="8" fill="${COUL.E}"/>` + txt(xs, ys + 24, 'source', { a: 'middle', t: 11 });
     s += fl(xs, ys, xs + 62, ys, ENCRE, { ep: 1.6, lt: 7 }) + txt(xs + 31, ys - 6, 'd', { a: 'middle', t: 14, g: 800, c: ENCRE });
     s += fl(xs, ys, xs + 88, ys - 88, ENCRE2, { ep: 1.4, lt: 7 }) + txt(xs + 54, ys - 64, '2d', { a: 'middle', t: 14, g: 800, c: ENCRE2 });
-    s += txt(250, 40, 'Surface d’une sphère', { t: 12, c: ENCRE }) + txt(250, 58, `S = 4π d²`, { t: 13, g: 700, c: ENCRE });
+    s += txt(250, 40, 'Surface d’une sphère', { t: 12, c: ENCRE }) + txt(250, 58, `S = 4π d²`, { t: 13, g: 700, c: ENCRE });
     s += txt(250, 92, `distance × 2`, { t: 12, c: ENCRE }) + txt(250, 110, `→ surface × 4`, { t: 12, c: ENCRE }) + txt(250, 128, `→ intensité ÷ 4`, { t: 12, g: 800, c: COUL.son });
     return `<div class="od-fig-cadre"><svg viewBox="0 0 ${W} ${H}" class="od-figure od-fig-moyenne" style="max-width:${W * 1.3}px" role="img" aria-label="La même puissance se répartit sur une sphère${NB}: à une distance double, la surface est 4 fois plus grande et l’intensité 4 fois plus petite."><clipPath id="od-clip-sph"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath><g clip-path="url(#od-clip-sph)">${s}</g></svg></div>`;
   }
@@ -134,7 +153,7 @@
     if (k) s += fl(xe, yc, xe + sens * 44, yc, COUL.E, { ep: 2.4, lt: 9 }) + halo(nomI(xe + sens * 30, yc - 10, 'v', 'E', { c: COUL.E, t: 13 }));
     s += `<circle cx="${xe}" cy="${yc}" r="5" fill="${COUL.E}" stroke="#fff" stroke-width="1.5"/>` + halo(txt(xe - sens * 4, yc + 21, 'E', { a: 'middle', t: 14, g: 800, c: COUL.E }));
     s += `<circle cx="${xr}" cy="${yc}" r="5" fill="${COUL.R}"/>` + halo(txt(xr, yc + 21, 'R', { a: 'middle', t: 14, g: 800, c: COUL.R }));
-    const leg = { immobile: `E immobile${NB}: f<tspan dy="3" font-size="9">R</tspan><tspan dy="-3"> = f</tspan><tspan dy="3" font-size="9">E</tspan>`,
+    const leg = { immobile: `E immobile${NB}: f<tspan dy="3" font-size="9">R</tspan><tspan dy="-3"> = f</tspan><tspan dy="3" font-size="9">E</tspan>`,
       approche: `E se rapproche de R${NB}: f<tspan dy="3" font-size="9">R</tspan><tspan dy="-3"> &gt; f</tspan><tspan dy="3" font-size="9">E</tspan>`,
       eloigne: `E s’éloigne de R${NB}: f<tspan dy="3" font-size="9">R</tspan><tspan dy="-3"> &lt; f</tspan><tspan dy="3" font-size="9">E</tspan>` }[cas];
     s += txt(W / 2, 244, leg.replace(/ = /g, `${NB}=${NB}`).replace(/ &gt; /g, `${NB}&gt;${NB}`).replace(/ &lt; /g, `${NB}&lt;${NB}`), { a: 'middle', t: 13, g: 700, c: ENCRE });
@@ -160,32 +179,63 @@
   // etape : 0 (t = 0 seul), 1 (t = t₂ = T_E, sans les distances), 2 (tout, avec t₃ et T_R)
   function figDemo(etape) {
     etape = etape == null ? 2 : etape;
+    if (petit()) return figDemoEtroite(etape);
     const W = 580, xe0 = 110, xr = 500, xe2 = 220, y1 = 74, y2 = 214, H = etape ? (etape >= 2 ? 330 : 250) : 124;
     // émetteur et récepteur dessinés comme des petits boîtiers posés sur une ligne
     const boite = (x, y, c, n) => `<rect x="${x - 9}" y="${y - 20}" width="18" height="20" rx="3" fill="#fff" stroke="${c}" stroke-width="2.2"/>` + txt(x, y - 26, n, { a: 'middle', t: 14, g: 800, c });
     const T = (x, y, t, o) => txt(x, y, ecr(t), o);
     let s = '';
     // t = 0 : premier bip
-    s += T(8, y1 - 4, 't = 0', { t: 13, g: 800, c: ENCRE });
+    s += T(8, y1 - 4, 't = 0', { t: 13, g: 800, c: ENCRE });
     s += `<line x1="40" y1="${y1}" x2="${W - 10}" y2="${y1}" stroke="${ENCRE2}" stroke-width="1.4"/>` + boite(xe0, y1, COUL.E, 'E') + boite(xr, y1, COUL.R, 'R');
     s += fl(xe0 + 12, y1 - 38, xr - 12, y1 - 38, COUL.onde, { double: true, ep: 1.6, lt: 8 }) + T((xe0 + xr) / 2, y1 - 44, 'd', { a: 'middle', t: 14, g: 800, c: COUL.onde });
     s += T(xe0 + 16, y1 + 20, 'E émet le 1^{er} bip', { t: 12, c: ENCRE2 });
-    s += T(xr + 10, y1 + 20, '1^{er} bip reçu en R à t_1 = d / v', { a: 'end', t: 12, g: 700, c: COUL.R });
+    s += T(xr + 10, y1 + 20, '1^{er} bip reçu en R à t_1 = d / v', { a: 'end', t: 12, g: 700, c: COUL.R });
     if (etape >= 1) {
       // t = t₂ = T_E : second bip, une période plus tard
-      s += T(8, y2 - 4, 't = t_2 = T_E', { t: 13, g: 800, c: ENCRE });
+      s += T(8, y2 - 4, 't = t_2 = T_E', { t: 13, g: 800, c: ENCRE });
       s += `<line x1="40" y1="${y2}" x2="${W - 10}" y2="${y2}" stroke="${ENCRE2}" stroke-width="1.4"/>` + boite(xe2, y2, COUL.E, 'E') + boite(xr, y2, COUL.R, 'R');
       s += `<line x1="${xe0}" y1="${y1}" x2="${xe0}" y2="${y2 + 30}" stroke="${ENCRE3}" stroke-dasharray="4 4"/><line x1="${xe2}" y1="${y2}" x2="${xe2}" y2="${y2 + 30}" stroke="${ENCRE3}" stroke-dasharray="4 4"/>`;
       s += T(xe2 + 16, y2 + 20, 'E émet le 2^{e} bip', { t: 12, c: ENCRE2 });
       if (etape >= 2) {
         s += fl(xe0, y2 + 28, xe2, y2 + 28, COUL.E, { double: true, ep: 1.8, lt: 7 }) + T((xe0 + xe2) / 2, y2 + 46, 'v_E × T_E', { a: 'middle', t: 13, g: 700, c: COUL.E });
         s += fl(xe2 + 12, y2 - 38, xr - 12, y2 - 38, COUL.dist, { double: true, ep: 1.8, lt: 8 }) + T((xe2 + xr) / 2, y2 - 44, 'd − v_E × T_E', { a: 'middle', t: 14, g: 800, c: COUL.dist });
-        s += T(xr + 10, y2 + 46, '2^{e} bip reçu en R à t_3 = T_E + (d − v_E × T_E) / v', { a: 'end', t: 12, g: 700, c: COUL.R });
+        s += T(xr + 10, y2 + 46, '2^{e} bip reçu en R à t_3 = T_E + (d − v_E × T_E) / v', { a: 'end', t: 12, g: 700, c: COUL.R });
         s += T(xr + 10, y2 + 64, 'moment d’émission + durée du trajet', { a: 'end', t: 11, c: ENCRE2 });
-        s += `<rect x="${W / 2 - 150}" y="${y2 + 80}" width="300" height="30" rx="8" fill="#f3f0fa"/>` + T(W / 2, y2 + 100, 'période reçue : T_R = t_3 − t_1', { a: 'middle', t: 14, g: 800, c: ENCRE });
+        s += `<rect x="${W / 2 - 150}" y="${y2 + 80}" width="300" height="30" rx="8" fill="#f3f0fa"/>` + T(W / 2, y2 + 100, 'période reçue : T_R = t_3 − t_1', { a: 'middle', t: 14, g: 800, c: ENCRE });
       }
     }
     return svg(W, H, s, etape ? `Schéma de la démonstration${NB}: à t${NB}=${NB}0, E émet le premier bip, à la distance d de R, reçu à t₁${NB}=${NB}d${NB}/${NB}v${NB}; à t₂${NB}=${NB}T_E, E a avancé de v_E × T_E et émet le second bip, qui parcourt d − v_E × T_E et arrive à t₃${NB}=${NB}T_E + (d − v_E × T_E)${NB}/${NB}v${NB}; période reçue T_R${NB}=${NB}t₃ − t₁.` : `À t${NB}=${NB}0, E émet le premier bip, à la distance d de R${NB}; il arrive en R à t₁${NB}=${NB}d${NB}/${NB}v.`, 'od-fig-large');
+  }
+
+  // la même figure sur téléphone : les instants l'un sous l'autre (t = 0, t₂, t₃)
+  function figDemoEtroite(etape) {
+    const W = 312, xe0 = 34, xe2 = 104, xr = 284, y1 = 96, y2 = 236, y3 = 392, H = etape >= 2 ? 474 : etape ? 268 : 126;
+    const boite = (x, y, c, n) => `<rect x="${x - 9}" y="${y - 20}" width="18" height="20" rx="3" fill="#fff" stroke="${c}" stroke-width="2.2"/>` + txt(x, y - 26, n, { a: 'middle', t: 14, g: 800, c });
+    const T = (x, y, t, o) => txt(x, y, ecr(t), o);
+    const axe = y => `<line x1="8" y1="${y}" x2="${W - 8}" y2="${y}" stroke="${ENCRE2}" stroke-width="1.4"/>`;
+    const titre = (y, a) => T(8, y, a, { t: 13, g: 800, c: ENCRE });
+    // t = 0 : premier bip
+    let s = titre(18, 't = 0 : E émet le 1^{er} bip') + axe(y1) + boite(xe0, y1, COUL.E, 'E') + boite(xr, y1, COUL.R, 'R');
+    s += fl(xe0 + 14, y1 - 12, xr - 14, y1 - 12, COUL.onde, { double: true, ep: 1.6, lt: 8 }) + T((xe0 + xr) / 2, y1 - 20, 'd', { a: 'middle', t: 14, g: 800, c: COUL.onde });
+    s += T(W - 8, y1 + 20, '1^{er} bip reçu en R à t_1 = d / v', { a: 'end', t: 13, g: 700, c: COUL.R });
+    if (etape >= 1) {
+      // t = t₂ = T_E : second bip, une période plus tard
+      s += titre(y2 - 74, 't = t_2 = T_E : E émet le 2^{e} bip') + axe(y2) + boite(xe2, y2, COUL.E, 'E') + boite(xr, y2, COUL.R, 'R');
+      s += `<line x1="${xe0}" y1="${y2 - 26}" x2="${xe0}" y2="${y2 + 18}" stroke="${ENCRE3}" stroke-dasharray="4 4"/>`;
+      if (etape >= 2) {
+        s += `<line x1="${xe2}" y1="${y2}" x2="${xe2}" y2="${y2 + 18}" stroke="${ENCRE3}" stroke-dasharray="4 4"/>`;
+        s += fl(xe0, y2 + 14, xe2, y2 + 14, COUL.E, { double: true, ep: 1.8, lt: 7 }) + T(xe0, y2 + 33, 'v_E × T_E', { t: 13, g: 700, c: COUL.E });
+        s += fl(xe2 + 14, y2 - 12, xr - 14, y2 - 12, COUL.dist, { double: true, ep: 1.8, lt: 8 }) + T((xe2 + xr) / 2, y2 - 20, 'd − v_E × T_E', { a: 'middle', t: 14, g: 800, c: COUL.dist });
+        // t = t₃ : le second bip a parcouru d − v_E T_E
+        s += titre(y3 - 84, 't = t_3 : R reçoit le 2^{e} bip') + axe(y3) + boite(xr, y3, COUL.R, 'R');
+        s += `<line x1="${xe2}" y1="${y3 - 26}" x2="${xe2}" y2="${y3}" stroke="${ENCRE3}" stroke-dasharray="4 4"/>` + fl(xe2, y3 - 12, xr - 12, y3 - 12, COUL.onde, { ep: 1.8, lt: 8 }) + T((xe2 + xr) / 2 - 6, y3 - 20, 'trajet du 2^{e} bip', { a: 'middle', t: 13, c: COUL.onde });
+        s += T(W - 8, y3 + 20, 't_3 = T_E + (d − v_E × T_E) / v', { a: 'end', t: 13, g: 700, c: COUL.R });
+        s += T(W - 8, y3 + 37, 'moment d’émission + durée du trajet', { a: 'end', t: 13, c: ENCRE2 });
+        s += `<rect x="26" y="${y3 + 46}" width="260" height="30" rx="8" fill="#f3f0fa"/>` + T(W / 2, y3 + 66, 'période reçue : T_R = t_3 − t_1', { a: 'middle', t: 14, g: 800, c: ENCRE });
+      }
+    }
+    return svg(W, H, s, `Schéma de la démonstration${NB}: ${etape ? `à t${NB}=${NB}0, E émet le premier bip, reçu à t₁${NB}=${NB}d${NB}/${NB}v${NB}; à t₂${NB}=${NB}T_E, E a avancé de v_E × T_E et émet le second bip, reçu à t₃${NB}=${NB}T_E + (d − v_E × T_E)${NB}/${NB}v${NB}; période reçue T_R${NB}=${NB}t₃ − t₁.` : `E émet le premier bip à la distance d de R${NB}; il arrive en R à t₁${NB}=${NB}d${NB}/${NB}v.`}`, 'od-fig-large');
   }
 
   /* ---------- Vitesse radiale ---------- */
@@ -224,13 +274,13 @@
   }
   function figSpectre(o) {
     o = Object.assign({ k: 1.05, ref: true }, o);
-    const W = 460, L0 = 400, L1 = 700, x = 30, w = 400, h = 30;
+    const e = petit(), W = e ? 306 : 460, L0 = 400, L1 = 700, x = e ? 14 : 30, w = e ? 278 : 400, h = 30, tt = e ? 13 : 11;
     let s = '';
     let y = 18;
-    if (o.ref) { s += txt(x, y - 4, 'Spectre de référence (hydrogène au laboratoire)', { t: 11, c: ENCRE }) + bandeSpectre(x, y, w, h, RAIES_H, L0, L1); y += h + 26; }
-    s += txt(x, y - 4, 'Spectre de l’astre', { t: 11, c: ENCRE }) + bandeSpectre(x, y, w, h, RAIES_H.map(l => l * o.k), L0, L1);
+    if (o.ref) { s += txt(x, y - 4, 'Hydrogène au laboratoire', { t: tt, c: ENCRE }) + bandeSpectre(x, y, w, h, RAIES_H, L0, L1); y += h + 26; }
+    s += txt(x, y - 4, 'Spectre de l’astre', { t: tt, c: ENCRE }) + bandeSpectre(x, y, w, h, RAIES_H.map(l => l * o.k), L0, L1);
     y += h;
-    for (let l = L0; l <= L1; l += 50) s += `<line x1="${f1(x + (l - L0) / (L1 - L0) * w)}" y1="${y}" x2="${f1(x + (l - L0) / (L1 - L0) * w)}" y2="${y + 5}" stroke="${ENCRE2}"/>` + txt(x + (l - L0) / (L1 - L0) * w, y + 17, l === L1 ? '700 nm' : String(l), { a: l === L1 ? 'end' : 'middle', t: 10 });
+    for (let l = L0; l <= L1; l += 50) s += `<line x1="${f1(x + (l - L0) / (L1 - L0) * w)}" y1="${y}" x2="${f1(x + (l - L0) / (L1 - L0) * w)}" y2="${y + 5}" stroke="${ENCRE2}"/>` + txt(x + (l - L0) / (L1 - L0) * w, y + 17, l === L1 ? '700 nm' : e && l === 650 ? '' : String(l), { a: l === L1 ? 'end' : 'middle', t: e ? 12.5 : 10 });
     return svg(W, y + 24, s, `Raies d’absorption de l’hydrogène${NB}: spectre de référence et spectre de l’astre, décalé vers ${o.k > 1 ? 'le rouge' : 'le bleu'}.`, 'od-fig-large');
   }
 
@@ -276,7 +326,7 @@
   // diminution du niveau (dB) selon l'angle θ (degrés) : 15° → −2 dB, 30° → −6 dB, 45° → −12 dB, 60° → −20 dB
   const lobe = th => { const a = Math.abs(th); return -(a * a / 225 + a / 15); };
   function figEx8a() {
-    const W = 420, H = 300, cx = 170, cy = 150, R = 130, Rd = dB => R * (dB + 20) / 20;
+    const W = 420, H = 366, cx = 170, cy = 150, R = 130, Rd = dB => R * (dB + 20) / 20;
     let s = '';
     for (let dB = 0; dB >= -18; dB -= 2) s += `<circle cx="${cx}" cy="${cy}" r="${f1(Rd(dB))}" fill="none" stroke="${dB % 4 ? '#e3dff0' : '#c8c1e0'}" stroke-width="1"/>`;
     for (let a = -90; a <= 90; a += 15) { const t = a * Math.PI / 180; s += `<line x1="${cx}" y1="${cy}" x2="${f1(cx + R * Math.cos(t))}" y2="${f1(cy - R * Math.sin(t))}" stroke="#e3dff0"/>`; }
@@ -289,7 +339,8 @@
     for (let a = -60; a <= 60; a += 1) { const t = a * Math.PI / 180, r = Rd(lobe(a)); p.push([cx + r * Math.cos(t), cy - r * Math.sin(t)]); }
     s += path(p.concat([p[0]]), { c: COUL.onde, ep: 2.6 });
     s += fl(cx + R + 30, cy, cx + R + 70, cy, ENCRE2, { ep: 1.2, lt: 6 }) + txt(cx + R + 30, cy + 20, 'axe principal', { t: 11, c: ENCRE2 });
-    s += txt(300, 40, 'Variation du niveau', { t: 11, c: COUL.onde, g: 700 }) + txt(300, 54, 'd’intensité sonore', { t: 11, c: COUL.onde, g: 700 }) + txt(300, 68, 'selon l’orientation,', { t: 11, c: COUL.onde, g: 700 }) + txt(300, 82, 'à distance constante', { t: 11, c: COUL.onde, g: 700 });
+    // légende sous le diagramme, pour ne cacher aucune graduation
+    s += txt(cx, 340, 'Variation du niveau d’intensité sonore', { a: 'middle', t: 11, c: COUL.onde, g: 700 }) + txt(cx, 355, 'selon l’orientation, à distance constante', { a: 'middle', t: 11, c: COUL.onde, g: 700 });
     return svg(W, H, s, `Diagramme d’émission du haut-parleur${NB}: 0 dB sur l’axe principal, −2 dB à 15°, −6 dB à 30°.`, 'od-fig-moyenne');
   }
   /* ---------- Exercice 8 : salle de concert (doc. B), à l'échelle ---------- */

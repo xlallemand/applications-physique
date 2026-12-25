@@ -107,9 +107,10 @@
       }
       // sinon rien n'est reconstruit : la vérification tourne en continu et recréer les boutons
       // (Essayer, réponses du défi 4) entre l'appui et le relâchement ferait perdre le clic
+      // page cochée dans le sommaire à partir de 4 défis réussis (tous s'il y en a moins)
+      if (!marque && faits.filter(Boolean).length >= Math.min(4, liste.length)) { marque = true; window.SOM.marquer({ fait: true }); }
       if (faits.every(Boolean)) {
         zone.querySelector('[data-a="bilanDefis"]').innerHTML = opts.bilan ? `<div class="callout-success ap-sim-msg-in">${opts.bilan}</div>` : '';
-        if (!marque) { marque = true; window.SOM.marquer({ fait: true }); }
       }
     }
     return { verifier, faits, tousFaits: () => faits.every(Boolean), choisi: () => choisi };

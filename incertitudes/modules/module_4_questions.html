@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : questions — Incertitudes de mesure</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="inc.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="inc.js"></script>
+<script src="figures.js"></script>
+<script src="variantes.js"></script>
+<script src="situations.js"></script>
+<script src="calculatrices.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 4 : 10 questions.
+   1. formule du z-score   2-3. calculer z et conclure   4. lire un graphique   5. ce qui fait varier z
+   6. incertitudes relatives : source principale   7. même question sur un graphique en barres
+   8. choisir l'amélioration   9. trier des propositions   10. combien de mesures
+   Questions 4, 5 et 9 : situations de variantes.js (INC.VAR).
+   ============================================================ */
+const { o, fq, fr, rac, demo, fmt, cs, hasard, melanger, proche, XREF, XEXP, FZ, Z, demoZ, figIntervalle, figSources, COMPOSEES, incert, valeurs, relatives, GL, MS, VAR } = INC;
+
+function formule() {
+  return { theme: 'Formule du z-score', parties: [fq.choix('Quelle est la formule du z-score ?', [o('ok', FZ), o('i', `z = ${fr('u(x)', '|x<sub>exp</sub> − x<sub>ref</sub>|')}`), o('r', `z = ${fr('|x<sub>exp</sub> − x<sub>ref</sub>|', 'x<sub>ref</sub>')}`), o('s', `z = ${fr('x<sub>exp</sub> + x<sub>ref</sub>', 'u(x)')}`)], 'ok', { colonne: true, indices: { i: 'La fraction est inversée : z compte combien de fois u(x) tient dans l\'écart.', r: 'Ça, c\'est l\'écart relatif. Le z-score divise par l\'incertitude-type.', s: 'On calcule un écart : c\'est une différence.' }, solution: `<p>${FZ}</p>` })] };
+}
+const ZS = [
+  { n: 'c<sub>m</sub>', t: 'Un sérum est étiqueté 50 g·L<sup>−1</sup> de glucose.', x: 48.6, r: 50, u: .9, U: GL, d: 1 }, { n: 'c<sub>m</sub>', t: 'Un sérum est étiqueté 50 g·L<sup>−1</sup> de glucose.', x: 47.2, r: 50, u: .8, U: GL, d: 1 },
+  { n: 'v', t: 'Célérité du son attendue : 343 m·s<sup>−1</sup>.', x: 351, r: 343, u: 5, U: MS, d: 0 }, { n: 'v', t: 'Célérité du son attendue : 343 m·s<sup>−1</sup>.', x: 329, r: 343, u: 4, U: MS, d: 0 },
+  { n: 'ρ', t: 'Masse volumique de l\'éthanol : 0,789 g·mL<sup>−1</sup>.', x: .801, r: .789, u: .009, U: 'g·mL<sup>−1</sup>', d: 3 }, { n: 'ρ', t: 'Masse volumique de l\'éthanol : 0,789 g·mL<sup>−1</sup>.', x: .814, r: .789, u: .008, U: 'g·mL<sup>−1</sup>', d: 3 },
+  { n: 'λ', t: 'Longueur d\'onde indiquée sur un laser : 650 nm.', x: 662, r: 650, u: 11, U: 'nm', d: 0 }, { n: 'λ', t: 'Longueur d\'onde indiquée sur un laser : 650 nm.', x: 681, r: 650, u: 9, U: 'nm', d: 0 }];
+let L;
+function zscore(k) {
+  const S = L[k], z = Z(S.x, S.r, S.u), e = Math.abs(S.x - S.r);
+  return { theme: 'z-score', enonce: `<p>${S.t}</p><p>Mesure : ${S.n} = ${fmt(S.x, S.d)} ${S.U} avec u(${S.n}) = ${fmt(S.u)} ${S.U}.</p>`, parties: [
+    fq.nombre('Calcule le z-score.', 'z =', z, '', { signe: false, calc: true, rel: .035, affiche: cs(z, 2), diag: v => (proche(v, e, .02) ? 'C\'est l\'écart : divise-le par u.' : proche(v, 1 / z, .03) ? 'Tu as inversé la fraction.' : proche(v, e / S.r, .03) || proche(v, e / S.r * 100, .03) ? 'Divise par l\'incertitude-type, pas par la valeur de référence.' : v < 0 && proche(-v, z, .04) ? 'La valeur absolue donne un résultat positif.' : ''), solution: demoZ(S.n, S.x, S.r, S.u, S.d) }),
+    fq.choix('Que conclure ?', [o('c', 'valeurs compatibles'), o('n', 'valeurs non compatibles')], z <= 2 ? 'c' : 'n', { melanger: false, indice: 'Compare z à 2.', solution: `<p>z ${z <= 2 ? '≤' : '>'} 2 : valeurs ${z <= 2 ? '' : 'non '}compatibles.</p>` })] };
+}
+let S6;
+function source() {
+  const S = S6, v = valeurs(S), u = incert(S), r = relatives(S, v, u), b = r.reduce((a, c) => (c.r > a.r ? c : a));
+  return { theme: 'Source principale', enonce: `<p>${S.titre} : ${S.formule}</p>${S.gr.map(g => `<p>${g.nom} = ${fmt(g.x)} ${g.unite} et u(${g.nom}) = ${cs(u[g.id], 2)} ${g.unite}</p>`).join('')}`, parties: [
+    fq.choix('Quelle grandeur apporte la plus grande part d\'erreur ?', S.gr.map(g => o(g.id, g.nom)), b.id, { melanger: false, indice: 'Calcule u(x) ÷ x pour chaque grandeur, puis compare.', solution: demo(r.map(x => `${fr(`u(${x.nom})`, x.nom)} = ${cs(x.r, 2)} %`)) + `<p>La plus grande : ${b.nom}.</p>` })] };
+}
+const PROT = [
+  { t: 'Masse volumique d\'un liquide', l: [['masse m (balance)', .03], ['volume V (éprouvette)', 1.2]], bon: 'Mesurer le volume avec une pipette jaugée.', faux: ['Prendre une balance dix fois plus précise.', 'Écrire le résultat avec plus de chiffres.'] },
+  { t: 'Période d\'un pendule, une seule oscillation chronométrée', l: [['longueur L (règle)', .12], ['période T (chronomètre)', 7]], bon: 'Chronométrer 20 oscillations puis diviser par 20.', faux: ['Mesurer la longueur au dixième de millimètre.', 'Utiliser un pendule de masse plus grande.'] },
+  { t: 'Titrage avec V<sub>E</sub> = 4,2 mL', l: [['c<sub>B</sub>', .4], ['V<sub>E</sub> (burette)', 1.9], ['V<sub>A</sub> (pipette jaugée)', .15]], bon: 'Utiliser une solution titrante plus diluée, pour verser un plus grand volume.', faux: ['Remplacer la pipette jaugée par une plus précise.', 'Remplacer la pipette jaugée par une éprouvette.'] },
+  { t: 'Distance focale d\'une lentille', l: [['position de l\'écran (netteté)', 2.5], ['graduation de la règle', .4]], bon: 'Refaire la mise au point plusieurs fois et prendre la moyenne.', faux: ['Prendre une règle graduée plus finement.', 'Garder toutes les décimales de la calculatrice.'] }];
+let PR;
+function barres() {
+  const P = PR[0], b = P.l.reduce((a, c) => (c[1] > a[1] ? c : a));
+  return { theme: 'Poids des sources', enonce: `<p>${P.t}. Incertitude relative de chaque source :</p>`, figure: z => { z.innerHTML = figSources({ liste: P.l.map(x => ({ nom: x[0], r: x[1] })) }); }, parties: [fq.choix('Sur quoi agir en priorité ?', P.l.map((x, i) => o('s' + i, x[0])), 's' + P.l.indexOf(b), { colonne: true, melanger: false, indice: 'La barre la plus longue pèse le plus.', solution: `<p>${b[0]} : ${fmt(b[1])} %, la plus grande incertitude relative.</p>` })] };
+}
+function ameliorer() {
+  const P = PR[1];
+  return { theme: 'Améliorer le protocole', enonce: `<p>${P.t}.</p>${P.l.map(x => `<p>${x[0]} : ${fmt(x[1])} %</p>`).join('')}`, parties: [fq.choix('Quelle proposition améliore le plus la mesure ?', [o('b', P.bon), o('f1', P.faux[0]), o('f2', P.faux[1])], 'b', { colonne: true, indice: 'Agis sur la source qui a la plus grande incertitude relative.', solution: `<p>${P.bon}</p>` })] };
+}
+function repeter() {
+  const k = hasard([2, 3, 5]), s = k * hasard([.1, .2]);
+  return { theme: 'Répéter la mesure', enonce: `<p>Une seule mesure de V a une incertitude-type de ${fmt(s)} mL. On fait la moyenne de n mesures : u = ${fr(fmt(s), rac('n'))}.</p>`, parties: [fq.nombre(`Combien faut-il de mesures pour obtenir u(V) = ${fmt(s / k)} mL ?`, 'n =', k * k, '', { signe: false, calc: true, tol: .01, diag: v => (v === k ? `Avec ${k} mesures, on divise seulement par √${k}.` : 'Cherche n tel que √n = ' + k + '.'), solution: demo([`${rac('n')} = ${fr(fmt(s), fmt(s / k))} = ${k}`, `n = ${k}<sup>2</sup> = ${k * k}`]) })] };
+}
+INC.serie({ app: document.getElementById('app'), badge: 'MODULE 4 · QUESTIONS', titre: 'Exploiter un résultat', intro: '<p class="er-contexte">Garde ta calculatrice à portée de main.</p>',
+  questions: () => { const i = melanger([0, 2, 4, 6]); L = melanger([ZS[i[0]], ZS[i[1] + 1]]); S6 = hasard([COMPOSEES[1], COMPOSEES[3], COMPOSEES[4]]); PR = melanger(PROT); return [formule(), zscore(0), zscore(1), VAR.graphique('SPE'), VAR.varie(FZ), source(), barres(), ameliorer(), VAR.trier(VAR.SPE), repeter()]; },
+  revoir: { href: 'module_4a_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_5.html', label: 'Module 5 : exercices →' } });
+INC.menu('module_4_questions');
+</script>
+</body>
+</html>

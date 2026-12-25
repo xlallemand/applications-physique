@@ -20,11 +20,11 @@
 
 <script>
 /* ============================================================
-   20 questions tirées au hasard : liaisons et doublets d'un atome,
+   10 questions tirées au hasard, une par type : liaisons et doublets d'un atome,
    position dans la classification, H manquants d'une semi-développée,
    reconnaître une écriture, formule brute d'une semi-développée (avec
    une écriture abrégée C₂H₅, bulle ⓘ) et d'une développée, formule
-   impossible, conversions guidées (développée → semi), et 7 molécules à
+   impossible, une conversion guidée (développée → semi), et 3 molécules à
    dessiner directement dans l'éditeur en développée ou semi-développée,
    avec les H automatiques ou à écrire soi-même. Pas de topologique
    (hors programme de 1re) ; molécules des familles au programme.
@@ -53,7 +53,7 @@ const G = {
     const parties = [{ type: 'choix', q: `Combien de liaisons fait ${nom} dans une molécule ?`, options: [o('1', '1'), o('2', '2'), o('3', '3'), o('4', '4')], bonne: String(l), melanger: false,
       indice: 'Règle de l\'octet (4 doublets en tout), duet pour H : H 1 liaison, C 4, N 3, O 2, halogènes 1.', solution: `<p>${x} : <b>${l} liaison${l > 1 ? 's' : ''}</b>.</p>` }];
     if (x !== 'H') parties.push({ type: 'choix', q: 'Combien de doublets non liants porte-t-il ?', options: [o('0', '0'), o('1', '1'), o('2', '2'), o('3', '3')], bonne: String(nl), melanger: false,
-      indice: `4 doublets en tout, dont ${l} liant${l > 1 ? 's' : ''}.`, solution: `<p>4 − ${l} = <b>${nl}</b> doublet${nl > 1 ? 's' : ''} non liant${nl > 1 ? 's' : ''}.</p>` });
+      indice: `4 doublets en tout, dont ${l} liant${l > 1 ? 's' : ''}.`, solution: `<p>4 − ${l} = <b>${nl}</b> doublet${nl > 1 ? 's' : ''} non liant${nl > 1 ? 's' : ''}.</p>` });
     return { theme: 'Liaisons et doublets', parties };
   },
   // position dans la classification
@@ -72,7 +72,7 @@ const G = {
     const ec = hasard(['developpee', 'semi']), s = hasard(DIVERSES);
     const OPTS = [o('developpee', 'développée'), o('semi', 'semi-développée')];
     const IND = { developpee: 'Tous les atomes et toutes les liaisons sont dessinés, H compris : développée.', semi: 'Les H sont regroupés sur leur atome (CH₃, CH₂…) : semi-développée.' };
-    return { theme: 'Reconnaître une écriture', enonce: fig(mol(s), { ecriture: ec, label: 'Formule à reconnaître' }),
+    return { theme: 'Reconnaître une écriture', enonce: fig(mol(s), { ecriture: ec, doublets: false, label: 'Formule à reconnaître' }),
       parties: [{ type: 'choix', q: 'Quelle est cette écriture ?', options: OPTS, bonne: ec, melanger: false, indice: IND[ec], solution: `<p>Formule <b>${EC[ec].toLowerCase()}</b>.</p>` }] };
   },
   // formule brute d'une semi-développée ou d'une développée
@@ -95,7 +95,7 @@ const G = {
       i = hasard(m.atomes.map((a, j) => j).filter(j => (cas === 'trop' ? !ORGA.HALOGENES.includes(m.atomes[j].el) : h[j] > 0)));
       h[i] += cas === 'trop' ? 1 : -1;
     }
-    const ex = i == null ? 'Chaque atome a le bon nombre de liaisons, H compris.' : `${ORGA.etiquetteH(m.atomes[i].el, h[i], true)} : ${ORGA.somme(m, i) + h[i]} liaisons au lieu de ${ORGA.valence(m.atomes[i].el)}.`;
+    const ex = i == null ? 'Chaque atome a le bon nombre de liaisons, H compris.' : `${ORGA.etiquetteH(m.atomes[i].el, h[i], true)} : ${ORGA.somme(m, i) + h[i]} liaison${ORGA.somme(m, i) + h[i] > 1 ? 's' : ''} au lieu de ${ORGA.valence(m.atomes[i].el)}.`;
     return { theme: 'Formule impossible', enonce: fig(m, { ecriture: 'semi', h, label: 'Formule à juger' }),
       parties: [{ type: 'choix', q: 'Cette formule semi-développée est-elle possible ?', options: [o('ok', 'oui, elle est possible'), o('trop', 'non : un atome a trop de liaisons'), o('manque', 'non : il manque des liaisons à un atome')], bonne: cas, melanger: false,
         indice: 'Compte les liaisons de chaque atome, H compris : C 4, O 2.', solution: `<p>${ex}</p>` }] };
@@ -119,23 +119,18 @@ function tirage() {
   const conv = melanger(CONV), petites = melanger(PETITES), brutes = melanger(BRUTES);
   let c = 0;
   const sC = () => conv[c++ % conv.length];
-  return [G.liaisons(), G.classif(), G.h(), G.ecriture(), G.brute(brutes[0], 'semi'), G.bruteCondensee(), G.impossible(), G.brute(brutes[1], 'developpee'),
-    G.conversion(sC()), G.conversion(sC(), true),
+  // une question par type, 3 dessins au plus
+  return [hasard([G.liaisons, G.classif])(), G.h(), G.ecriture(), G.brute(brutes[0], hasard(['semi', 'developpee'])), G.bruteCondensee(), G.impossible(),
+    G.conversion(sC(), hasard([true, false])),
     G.dessin(sC(), 'developpee', 'semi', 'auto'),
-    G.dessin(petites[0], 'semi', 'developpee', 'auto'),
-    G.dessin(sC(), 'developpee', 'semi', 'eleve'),
-    G.dessin(petites[1], 'semi', 'developpee', 'eleve'),
-    G.h(), G.impossible(),
-    G.dessin(sC(), 'developpee', 'semi', 'eleve'),
-    G.dessin(petites[2], 'semi', 'developpee', 'auto'),
-    G.brute(brutes[2], 'semi'), hasard([G.liaisons, G.classif])()];
+    G.dessin(petites[0], 'semi', 'developpee', hasard(['auto', 'eleve'])),
+    G.dessin(sC(), 'developpee', 'semi', 'eleve')];
 }
 
 NOM.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 1 · QUESTIONS', titre: 'Représenter les molécules',
-  intro: '<p class="er-contexte">20 questions tirées au hasard : liaisons et doublets d\'un atome, compléter les H, reconnaître une écriture, formule brute, formule impossible, des <b>conversions</b> de la développée à la semi-développée et des molécules à <b>dessiner</b> directement, avec ou sans H automatiques.</p>',
-  nombre: 20,
+  intro: '<p class="er-contexte">10 questions tirées au hasard : liaisons et doublets d\'un atome, compléter les H, reconnaître une écriture, formule brute, formule impossible, une <b>conversion</b> de la développée à la semi-développée et des molécules à <b>dessiner</b> directement, avec ou sans H automatiques.</p>',
   questions: tirage,
   revoir: { href: 'module_1b_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_2a_cours.html', label: 'Module 2 : nommer les alcanes →' },

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4 : comparer à une valeur de référence — Incertitudes de mesure (2de)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/bases.js"></script>
+<script src="donnees.js"></script>
+<script src="../../assets/cours.js"></script>
+<script src="../../incertitudes/modules/etapes.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 4 · COURS</span>
+    <h2 class="er-titre">Comparer à une valeur de référence</h2>
+    <p class="er-contexte">Une mesure n'est presque jamais égale à la valeur attendue. Un graphique suffit pour savoir si l'écart est normal.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* Cours du module 4 : comparer sur un graphique, expliquer un désaccord (étapes : incertitudes/modules/etapes.js) */
+const E = INC.ETAPES, ref = id => INC.REFS.find(c => c.id === id);
+
+new COURS.Cours(document.getElementById('etapes'), [
+  E.comparer('1. La valeur de référence est-elle dans la barre ?', ref('pendule'), ref('alu'), [Object.assign({ titre: 'Un liquide inconnu' }, ref('ethanol')), Object.assign({ titre: 'Un solide qui fond' }, ref('stearique'))]),
+  E.interpreter('2. Expliquer un désaccord', { txt: 'Trois groupes mesurent la vitesse du son dans l\'air. Valeur de référence : 340 ' + INC.MS + '.', nom: 'v', unite: INC.MS, ref: 340, lignes: [{ x: 337, u: 3, nom: 'groupe A' }, { x: 356, u: 4, nom: 'groupe B', com: 'il faut chercher pourquoi' }, { x: 350, u: 9, nom: 'groupe C', com: 'mais peu précis' }],
+    at: { txt: 'Trois groupes mesurent la température d\'ébullition de l\'eau. Valeur de référence : 100 °C.', nom: 'θ', unite: '°C', ref: 100, lignes: [{ x: 97, u: .5, nom: 'groupe A' }, { x: 99.2, u: .8, nom: 'groupe B' }, { x: 102, u: 1.5, nom: 'groupe C' }], fin: 'Le groupe A a la barre la plus courte : sa mesure est la plus précise. Elle est pourtant décalée, sans doute à cause d\'un thermomètre mal réglé.' } }),
+  E.retenir([
+    '<p>Barre : 2 u(x) de chaque côté de la mesure.</p><p>Valeur de référence dans la barre : mesure <b>compatible</b>.</p><p>En dehors : mesure <b>non compatible</b>.</p>',
+    '<p>Non compatible : appareil mal réglé, erreur de manipulation, conditions différentes…</p>',
+    '<p>Une barre longue contient plus facilement la valeur de référence, mais la mesure est moins précise.</p>',
+  ], [['module_4_simulation.html', 'Simulateur : répéter une mesure →'], ['module_4_questions.html', 'Questions du module 4'], ['module_5.html', 'Exercices'], ['fiche_4.html', 'Fiche récapitulative']]),
+]);
+INC.menu('module_4_cours');
+</script>
+</body>
+</html>

@@ -215,7 +215,7 @@
         const bs = Array.from(box.querySelectorAll('button.ox-ent-b'));
         const diag = b => (b.dataset.f === (ox ? o.a.red : o.b.ox)
           ? `${html(b.dataset.f)} est dans le même couple que ${html(G)} : c'est l'espèce que ${html(G)} devient, pas un réactif. ${regle}.`
-          : `${html(b.dataset.f)} est un ${R.nom}, comme ${html(G)}. Un ${R.nom} ne réagit pas avec un autre ${R.nom} : il réagit avec un <b>${R.autre}</b>. Dans l'autre couple, ${R.leAutre} est écrit ${R.place} (Ox / Red).`);
+          : `${html(b.dataset.f)} est un ${R.nom}, comme ${html(G)}. Un ${R.nom} ne réagit pas avec un autre ${R.nom} : il réagit avec un <b>${R.autre}</b>. Dans l'autre couple, ${R.leAutre} est écrit ${R.place} (Ox / Red).`);
         return choixUnique(bs, b => b.dataset.f === X, api, diag, box);
       },
     };
@@ -237,7 +237,7 @@
     return {
       type: 'perso', outil: 'bon-couple', o,
       q: o.q || `${html(X)} appartient à deux couples. Touche-le dans le couple où il réagit avec ${html(G)}.`,
-      solution: `<p>${html(G)} est un <b>${R.nom}</b> : il réagit avec un <b>${R.autre}</b>. Ici, ${html(X)} joue donc le rôle <b>${R.deAutre}</b> : on le prend dans le couple <span class="ox-entoure">${couple(cX)}</span>, où il est écrit ${R.place} (Ox / Red). Dans le couple ${couple(L)}, il est ${lAilleurs} : ce couple ne sert pas.</p>`,
+      solution: `<p>${html(G)} est un <b>${R.nom}</b> : il réagit avec un <b>${R.autre}</b>. Ici, ${html(X)} joue donc le rôle <b>${R.deAutre}</b> : on le prend dans le couple <span class="ox-entoure">${couple(cX)}</span>, où il est écrit ${R.place} (Ox / Red). Dans le couple ${couple(L)}, il est ${lAilleurs} : ce couple ne sert pas.</p>`,
       monter(zone, api) {
         const box = el('div', 'ox-ent');
         zone.appendChild(box);
@@ -262,7 +262,7 @@
       type: 'perso', outil: 'multiplier', o,
       q: o.q || 'Par combien multiplies-tu chaque demi-équation pour qu\'elles échangent le même nombre d\'électrons ? Règle les nombres avec les flèches.',
       solution: o.solution != null ? o.solution
-        : `<p>${r.mA} × ${r.nA} = ${r.mB} × ${r.nB} = ${r.L} électrons : on multiplie la demi-équation du couple ${couple(o.a)} par ${r.mA} et celle du couple ${couple(o.b)} par ${r.mB}.</p>`,
+        : `<p>${r.mA} × ${r.nA} = ${r.mB} × ${r.nB} = ${r.L} électrons : on multiplie la demi-équation du couple ${couple(o.a)} par ${r.mA} et celle du couple ${couple(o.b)} par ${r.mB}.</p>`,
       monter(zone, api) {
         const k = { A: 1, B: 1 };
         const box = el('div', 'ox-rx');
@@ -281,7 +281,7 @@
         function maj() {
           lignes.forEach(L => {
             const p = box.querySelector(`[data-c="${L.c}"] .ox-rx-ne`);
-            p.innerHTML = ai.ouvert || fini ? `${k[L.c]} × ${L.n} = <b>${elec(k[L.c] * L.n)}</b>` : '';
+            p.innerHTML = ai.ouvert || fini ? `${k[L.c]} × ${L.n} = <b>${elec(k[L.c] * L.n)}</b>` : '';
           });
           const a = box.querySelector('.ox-rx-aide'), eA = k.A * r.nA, eB = k.B * r.nB;
           a.classList.toggle('hidden', !ai.ouvert || fini);
@@ -515,7 +515,7 @@
     // consignes des étapes du mode guidé (texte, puis message une fois l'étape validée ou déjà faite)
     const ETAPES = [
       { titre: 'Les deux demi-équations, dans le sens de la réaction',
-        texte: `Écris chaque demi-équation avec le <b>réactif à gauche du signe =</b> : glisse les espèces de la réserve, puis règle les nombres avec les boutons ▲ ▼. Celle de ${html(o.a.ox)} est une réduction (électrons à gauche), celle de ${html(o.b.red)} une oxydation (électrons à droite). Une demi-équation juste est marquée « ✓ juste ».`,
+        texte: `Écris chaque demi-équation avec le <b>réactif à gauche du signe =</b> : glisse les espèces de la réserve, puis règle les nombres avec les boutons ▲ ▼. Celle de ${html(o.a.ox)} est une réduction (électrons à gauche), celle de ${html(o.b.red)} une oxydation (électrons à droite). Une demi-équation juste est marquée « ✓ juste ».`,
         fait: 'les deux demi-équations sont justes.', donne: 'les deux demi-équations sont écrites dans le sens de la réaction.' },
       { titre: 'Égaliser les électrons',
         texte: 'Règle le <b>multiplicateur ×</b> de chaque demi-équation : les deux doivent échanger <b>le même nombre d\'électrons</b>, le plus petit possible.',
@@ -644,7 +644,7 @@
       if (avecE && k !== 'R') {
         const n = nbElec(k), tot = n * Q.m, autre = k === 'A' ? 'B' : 'A';
         const egal = tot > 0 && tot === nbElec(autre) * EQ[autre].m;
-        cpt.insertAdjacentHTML('beforeend', `<span class="ox-cpt${egal ? ' ok' : ''}"><b>électrons échangés</b> ${Q.m > 1 ? `${Q.m} × ${n} = ` : ''}${tot}${egal ? ' : autant que l\'autre' : ''}</span>`);
+        cpt.insertAdjacentHTML('beforeend', `<span class="ox-cpt${egal ? ' ok' : ''}"><b>électrons échangés</b> ${Q.m > 1 ? `${Q.m} × ${n} = ` : ''}${tot}${egal ? ' : autant que l\'autre' : ''}</span>`);
       }
     }
     // une équation vient de changer : messages effacés, aides à jour, étape contrôlée (mode guidé)
@@ -785,13 +785,13 @@
       if (k === 0) {
         return ordre.map(K => {
           const Q = EQ[K], inv = Q.sens === 'ox', T = reel(window.DEMI.solution(Q.cp).etapes[3], inv);
-          return `<p>Couple ${couple(Q.cp)} : le réactif ${html(inv ? Q.cp.red : Q.cp.ox)} va à gauche, c'est une ${inv ? 'oxydation' : 'réduction'}. Glisse à gauche du signe = : ${membre(T, 'g')} ; à droite : ${membre(T, 'd')}. Règle chaque nombre avec ▲ ▼ : ${window.DEMI.ecrire(T, '=')}.</p>`;
+          return `<p>Couple ${couple(Q.cp)} : le réactif ${html(inv ? Q.cp.red : Q.cp.ox)} va à gauche, c'est une ${inv ? 'oxydation' : 'réduction'}. Glisse à gauche du signe = : ${membre(T, 'g')} ; à droite : ${membre(T, 'd')}. Règle chaque nombre avec ▲ ▼ : ${window.DEMI.ecrire(T, '=')}.</p>`;
         }).join('');
       }
       // 2. les multiplicateurs : plus petit multiple commun des deux nombres d'électrons
       if (k === 1) {
         const n = K => (K === 'A' ? r.nA : r.nB), m = K => (K === 'A' ? r.mA : r.mB);
-        const regle = K => `${m(K) > 1 ? 'règle' : 'laisse'} le multiplicateur de la demi-équation du couple ${couple(EQ[K].cp)} sur <b>${m(K)}</b> (${m(K)} × ${n(K)} = ${r.L})`;
+        const regle = K => `${m(K) > 1 ? 'règle' : 'laisse'} le multiplicateur de la demi-équation du couple ${couple(EQ[K].cp)} sur <b>${m(K)}</b> (${m(K)} × ${n(K)} = ${r.L})`;
         return `<p>La demi-équation du couple ${couple(o.a)} échange ${elec(r.nA)}, celle du couple ${couple(o.b)} ${elec(r.nB)}. Le plus petit multiple commun de ${r.nA} et ${r.nB} est ${r.L} : ${ordre.map(regle).join(' ; ')}.</p>`;
       }
       // 3. l'équation : ce qui se simplifie dans la somme, puis chaque espèce et son nombre

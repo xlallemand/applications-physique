@@ -42,14 +42,14 @@
 // Module 1a : relation du facteur de dilution, choix du matériel, phrase du protocole
 const NB = TPH.NB, fr = TPH.fr, fmt = TPH.fmt;
 const qcm1 = TPH.qcm(document.getElementById('q1'), [
-  { html: 'F = ' + fr('V<sub>fiole</sub>', 'V<sub>pipette</sub>'), juste: true, diag: 'Le volume final (fiole) est F fois plus grand que le volume prélevé (pipette).' },
-  { html: 'F = ' + fr('V<sub>pipette</sub>', 'V<sub>fiole</sub>'), diag: 'F est plus grand que 1' + NB + ': le volume final (fiole) est au numérateur.' },
-  { html: 'F = V<sub>fiole</sub> × V<sub>pipette</sub>', diag: 'Le facteur de dilution est un rapport de volumes, sans unité.' },
-  { html: 'F = V<sub>fiole</sub> − V<sub>pipette</sub>', diag: 'Le facteur de dilution est un rapport de volumes, sans unité.' },
+  { html: 'F = ' + fr('V<sub>fiole</sub>', 'V<sub>pipette</sub>'), juste: true, diag: 'Le volume final (fiole) est F fois plus grand que le volume prélevé (pipette).' },
+  { html: 'F = ' + fr('V<sub>pipette</sub>', 'V<sub>fiole</sub>'), diag: 'F est plus grand que 1' + NB + ': le volume final (fiole) est au numérateur.' },
+  { html: 'F = V<sub>fiole</sub> × V<sub>pipette</sub>', diag: 'Le facteur de dilution est un rapport de volumes, sans unité.' },
+  { html: 'F = V<sub>fiole</sub> − V<sub>pipette</sub>', diag: 'Le facteur de dilution est un rapport de volumes, sans unité.' },
 ], () => {
   // la question réussie se replie en une ligne ; la suite est à droite
   setTimeout(() => {
-    document.getElementById('q1').innerHTML = `<p class="tph-resume">✓ F = ${fr('V<sub>fiole</sub>', 'V<sub>pipette</sub>')}</p>`;
+    document.getElementById('q1').innerHTML = `<p class="tph-resume">✓ F = ${fr('V<sub>fiole</sub>', 'V<sub>pipette</sub>')}</p>`;
     if (!document.getElementById('fin').innerHTML) TITRAGE.ui.defiler(document.getElementById('droite'));
   }, 900);
 });

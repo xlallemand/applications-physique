@@ -157,7 +157,7 @@
     // graduations tous les 20
     for (let N = 0; N <= nMax; N += 20) g += `<line x1="${f1(X(N))}" y1="${f1(Y(0))}" x2="${f1(X(N))}" y2="${f1(mh)}" stroke="#ebe8e1" stroke-width="1"/>` + tx(X(N), Y(0) + 15, N, { t: 11, g: 600, c: ENCRE2 });
     for (let Z = 0; Z <= zMax; Z += 20) g += `<line x1="${f1(X(0))}" y1="${f1(Y(Z))}" x2="${f1(X(nMax))}" y2="${f1(Y(Z))}" stroke="#ebe8e1" stroke-width="1"/>` + tx(X(0) - 5, Y(Z) + 4, Z, { t: 11, g: 600, c: ENCRE2, a: 'end' });
-    if (o.droite !== false) g += `<line x1="${f1(X(0))}" y1="${f1(Y(0))}" x2="${f1(X(zMax))}" y2="${f1(Y(zMax))}" stroke="#55585f" stroke-width="1.2" stroke-dasharray="5 4"/>` + tx(X(zMax * .74) - 6, Y(zMax * .74) - 4, 'N = Z', { t: 11, a: 'end', c: ENCRE2 });
+    if (o.droite !== false) g += `<line x1="${f1(X(0))}" y1="${f1(Y(0))}" x2="${f1(X(zMax))}" y2="${f1(Y(zMax))}" stroke="#55585f" stroke-width="1.2" stroke-dasharray="5 4"/>` + tx(X(zMax * .74) - 6, Y(zMax * .74) - 4, 'N = Z', { t: 11, a: 'end', c: ENCRE2 });
     TN.NOYAUX_NZ.forEach(k => {
       const col = o.types === false && k.type !== 'stable' ? CASE.inconnu : CASE[k.type];
       g += `<rect x="${f1(X(k.N))}" y="${f1(Y(k.Z + 1))}" width="${f1(c + .3)}" height="${f1(c + .3)}" fill="${col.f}"/>`;
@@ -165,7 +165,7 @@
     if (o.cadre) { const q = o.cadre; g += `<rect x="${f1(X(q.n0) - 2)}" y="${f1(Y(q.z1 + 1) - 2)}" width="${f1((q.n1 - q.n0 + 1) * c + 4)}" height="${f1((q.z1 - q.z0 + 1) * c + 4)}" fill="none" stroke="#5a3fc4" stroke-width="2"/>`; }
     g += TN.fl(X(0), Y(0), X(nMax) + 6, Y(0), ENCRE, { ep: 1.4, lt: 8 }) + TN.fl(X(0), Y(0), X(0), mh - 8, ENCRE, { ep: 1.4, lt: 8 });
     g += tx(X(nMax), Y(0) + 26, 'N (neutrons)', { t: 12, a: 'end' }) + tx(X(0) + 6, mh + 4, 'Z (protons)', { t: 12, a: 'start' });
-    return `<div class="tn-fig-cadre"><svg viewBox="0 0 ${f1(L)} ${f1(H)}" width="${f1(L)}" class="tn-figure tn-nz-svg" role="img" aria-label="${o.aria || 'Diagramme (N, Z) : les noyaux stables, en noir, forment la vallée de stabilité, au-dessous de la droite N = Z pour les noyaux lourds ; les noyaux radioactifs sont de part et d\'autre'}">${g}</svg></div>`;
+    return `<div class="tn-fig-cadre"><svg viewBox="0 0 ${f1(L)} ${f1(H)}" width="${f1(L)}" class="tn-figure tn-nz-svg" role="img" aria-label="${o.aria || 'Diagramme (N, Z) : les noyaux stables, en noir, forment la vallée de stabilité, au-dessous de la droite N = Z pour les noyaux lourds ; les noyaux radioactifs sont de part et d\'autre'}">${g}</svg></div>`;
   }
 
   // légende des couleurs du diagramme : petits carrés SVG (attributs de présentation) et texte
@@ -197,7 +197,9 @@
 
   // noyau dessiné : billes (protons en couleur, neutrons en gris), placées en spirale serrée
   function figNoyau(W, A, Z, s) {
-    const n = A, R = 9, L = Math.min(W, 380), H = 170, cx = 90, cy = 85;
+    const n = A, R = 9, H = 170, cy = 85, rn = R * 1.05 * Math.sqrt(n - 1) + R;   // rn : rayon du noyau
+    // téléphone : noyau à gauche, légende (150 px environ) juste à côté
+    const etroit = W < 360, cx = etroit ? rn + 3 : 90, lx = etroit ? cx + rn + 18 : 200, L = Math.max(Math.min(W, 380), etroit ? lx + 150 : 0);
     // ordre mélangé (protons et neutrons alternés au mieux)
     const sorte = [];
     for (let i = 0, p = 0; i < n; i++) { const prop = (p + 1) / (i + 1); if (p < Z && (prop <= Z / n + 1e-9 || i - p >= n - Z)) { sorte.push('p'); p++; } else sorte.push('n'); }
@@ -206,10 +208,9 @@
       const r = R * 1.05 * Math.sqrt(i), a = i * 2.39996;
       g += `<circle cx="${f1(cx + r * Math.cos(a))}" cy="${f1(cy + r * Math.sin(a))}" r="${R}" fill="${sorte[i] === 'p' ? COUL.proton : '#c9c5bd'}" stroke="#ffffff" stroke-width="1.5"/>`;
     }
-    const lx = 200;
-    g += `<circle cx="${lx}" cy="40" r="8" fill="${COUL.proton}"/>` + tx(lx + 14, 45, `${Z} proton${Z > 1 ? 's' : ''} (Z = ${Z})`, { a: 'start', t: 13, c: COUL.proton });
-    g += `<circle cx="${lx}" cy="68" r="8" fill="#c9c5bd"/>` + tx(lx + 14, 73, `${A - Z} neutron${A - Z > 1 ? 's' : ''} (N = ${A - Z})`, { a: 'start', t: 13, c: ENCRE2 });
-    g += tx(lx, 110, `A = ${A} nucléons`, { a: 'start', t: 13 });
+    g += `<circle cx="${lx}" cy="40" r="8" fill="${COUL.proton}"/>` + tx(lx + 14, 45, `${Z} proton${Z > 1 ? 's' : ''} (Z = ${Z})`, { a: 'start', t: 13, c: COUL.proton });
+    g += `<circle cx="${lx}" cy="68" r="8" fill="#c9c5bd"/>` + tx(lx + 14, 73, `${A - Z} neutron${A - Z > 1 ? 's' : ''} (N = ${A - Z})`, { a: 'start', t: 13, c: ENCRE2 });
+    g += tx(lx, 110, `A = ${A} nucléons`, { a: 'start', t: 13 });
     g += `<text x="${lx}" y="150" font-family="${POLICE}" font-weight="700" fill="${ENCRE}"><tspan font-size="13" dy="-10">${A}</tspan><tspan font-size="13" dx="${A >= 10 ? -15 : -8}" dy="22">${Z}</tspan><tspan font-size="26" dy="-6">${s}</tspan></text>`;
     return `<div class="tn-fig-cadre"><svg viewBox="0 0 ${L} ${H}" width="${L}" class="tn-figure" role="img" aria-label="Noyau de symbole ${s}, ${A} nucléons : ${Z} protons et ${A - Z} neutrons">${g}</svg></div>`;
   }
@@ -247,7 +248,7 @@
       traits: [{ x1: 0, y1: .5, x2: 1, y2: .5, coul: COUL.repere, tirets: true }, { x1: 1, y1: .5, x2: 1, y2: 0, coul: COUL.repere, tirets: true },
         { x1: 0, y1: .25, x2: 2, y2: .25, coul: COUL.repere, tirets: true }, { x1: 2, y1: .25, x2: 2, y2: 0, coul: COUL.repere, tirets: true }],
       points: [{ x: 1, y: .5, coul: COUL.repere }, { x: 2, y: .25, coul: COUL.repere }],
-      aria: `Décroissance exponentielle : ${s} vaut ${s}₀ à t = 0, ${s}₀/2 au bout d'une demi-vie, ${s}₀/4 au bout de deux demi-vies` };
+      aria: `Décroissance exponentielle : ${s} vaut ${s}₀ à t = 0, ${s}₀/2 au bout d'une demi-vie, ${s}₀/4 au bout de deux demi-vies` };
     return graphe(W, d);
   }
 

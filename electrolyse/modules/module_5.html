@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 6 : exercices — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ely.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ely.js"></script>
+<script src="figures.js"></script>
+<script src="schema.js"></script>
+<script src="../../assets/exercices-feuille.js"></script>
+<script src="exercices.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Exercices de la feuille : liste, énoncés, reprise à la question
+   où l'on s'est arrêté et scores (assets/exercices-feuille.js) ;
+   contenu dans exercices.js.
+   Résultats gardés dans le navigateur (clé electrolyse-exercices).
+   ============================================================ */
+FEUILLE.init({
+  app: document.getElementById('app'), moteur: ELY, cle: 'electrolyse-exercices', badge: 'MODULE 5',
+  intro: 'Les exercices 1 à 11 de la feuille, avec la même numérotation. Chaque exercice est guidé question par question ; la <b>correction détaillée</b> est toujours disponible. Garde ta calculatrice à portée de main.',
+});
+ELY.menu('module_5');
+</script>
+</body>
+</html>

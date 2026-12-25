@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Synthèse organique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="sor.css">
+<link rel="stylesheet" href="../../assets/orga.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="sor.js"></script>
+<script src="../../assets/orga.js"></script>
+<script src="../../assets/orga-dessin.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 3 (sections : categories, protection, verte) */
+const { fr, reaction: R } = SOR;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Stratégies de synthèse</h2></div>
+
+  <section class="er-card" id="categories">
+    <h3 class="cours-titre">Catégories de réactions</h3>
+    <div class="cle"><p><b>Substitution</b> : un atome ou un groupe est remplacé par un autre (estérification, chlorure d'acyle, amide, hydrolyse).</p>
+      <p><b>Addition</b> : un seul produit, une liaison double (ou un cycle) disparaît (hydratation d'une C=C).</p>
+      <p><b>Élimination</b> : une petite molécule est éliminée (H<sub>2</sub>O, HCl), une liaison double apparaît (déshydratation).</p></div>
+    <div class="cle"><p><b>Oxydoréduction</b> : transfert d'électrons ; un oxydant (MnO<sub>4</sub><sup>−</sup>) transforme un alcool en aldéhyde, cétone ou acide ; un réducteur (NaBH<sub>4</sub>) fait l'inverse.</p>
+      <p><b>Acide-base</b> : échange d'un ion H<sup>+</sup>.</p></div>
+  </section>
+
+  <section class="er-card" id="protection">
+    <h3 class="cours-titre">Protection et synthèse multi-étapes</h3>
+    <div class="cle"><p>Quand une réaction transformerait aussi un groupe à garder : <b>protection</b> de ce groupe, réaction, puis <b>déprotection</b>.</p>
+      <p>Hydroxyle protégé en ester (acide éthanoïque), déprotégé par hydrolyse ; amino protégé par le méthanal, déprotégé par hydrolyse.</p></div>
+    ${R([{ s: 'CCO', nom: 'éthanol' }, { fleche: 'MnO<sub>4</sub><sup>−</sup>', sous: 'oxydoréduction' }, { s: 'CC(=O)O' }, { fleche: 'SOCl<sub>2</sub>', sous: 'substitution' }, { s: 'CC(=O)Cl' }, { fleche: 'CH<sub>3</sub>NH<sub>2</sub>', sous: 'substitution' }, { s: 'CC(=O)NC', nom: 'N-méthyléthanamide' }])}
+    <div class="cle"><p><b>Synthèse multi-étapes</b> : on compare le départ et la cible (chaîne carbonée, groupes) et on choisit chaque réaction dans une banque, un groupe à la fois.</p></div>
+  </section>
+
+  <section class="er-card" id="verte">
+    <h3 class="cours-titre">Polymères et chimie verte</h3>
+    <div class="cle"><p>Polymère : un <b>motif</b> répété n fois ; le <b>monomère</b> est la molécule de départ. Polyéthylène : <span class="sor-nw">n CH<sub>2</sub>=CH<sub>2</sub> → –(CH<sub>2</sub>–CH<sub>2</sub>)<sub>n</sub>–</span> (polyaddition).</p></div>
+    <div class="cle"><p class="crs-formule">UA = ${fr('M(produit désiré)', 'M(tous les produits)')}</p>
+      <p>Avec les coefficients de l'équation. Une addition a UA = 1.</p>
+      <p>Chimie verte : UA proche de 1 (peu de déchets), catalyseurs plutôt que réactifs en excès, moins de solvants et d'énergie, bon rendement.</p></div>
+  </section>
+
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions du module 3</a></div>`;
+SOR.menu('fiche_3');
+</script>
+</body>
+</html>

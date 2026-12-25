@@ -84,7 +84,7 @@ const CHI = { H: 2.20, Li: 0.98, C: 2.55, N: 3.04, O: 3.44, Cl: 3.16, Br: 2.96, 
 function polarite() {
   const [a, b] = hasard([['C', 'Cl'], ['C', 'O'], ['O', 'H'], ['C', 'Br'], ['N', 'H'], ['C', 'Li'], ['C', 'Mg']]);
   const plus = CHI[a] < CHI[b] ? a : b, f = v => String(v.toFixed(2)).replace('.', ',');
-  return { theme: 'Liaison polarisée', enonce: `<p>Électronégativités : χ(${a}) = ${f(CHI[a])} ; χ(${b}) = ${f(CHI[b])}.</p>`,
+  return { theme: 'Liaison polarisée', enonce: `<p>Électronégativités : χ(${a}) = ${f(CHI[a])} ; χ(${b}) = ${f(CHI[b])}.</p>`,
     parties: [choix(`Quel atome de la liaison ${a}–${b} porte la charge partielle δ+ ?`, [o(a, a), o(b, b), o('aucun', 'aucun : la liaison n\'est pas polarisée')], plus, { melanger: false,
       indice: 'Écart supérieur à 0,4 : liaison polarisée ; δ− sur l\'atome le plus électronégatif, δ+ sur l\'autre.',
       solution: demo([`écart : ${f(Math.abs(CHI[a] - CHI[b]))} > 0,4 : la liaison est polarisée.`, `${plus} est le moins électronégatif : il porte δ+.`]) })] };

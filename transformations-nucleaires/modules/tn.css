@@ -90,12 +90,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
 .ph-exposant { margin-top: -16px; }
 .ph-exposant .ph-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
-.ph-exposant .ph-pm { width: 30px; height: 34px; font-size: .95rem; }
+.ph-exposant .ph-pm { width: 32px; height: 38px; font-size: .95rem; }
 @media (max-width: 400px) {
   .ph-champ-box.petit .ph-champ, .ph-sci .ph-champ-box.petit .ph-champ { width: 64px; }
   .ph-exposant .ph-champ { width: 48px; }
-  .ph-champ-box.petit .ph-pm { width: 28px; }
-  .ph-exposant .ph-pm { width: 26px; }
   .ph-x10 { font-size: 1.05rem; }
 }
 
@@ -140,7 +138,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte .er-contexte { color: var(--ink); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 /* ---------- Saisies propres à l'application ---------- */
 .ph-partie-fig:empty, .ph-atoi-fig:empty { display: none; }
@@ -192,7 +190,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .tn-tab tr.inutile td { color: var(--ink-3); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--paper) 6px 12px); }
 .tn-tab td.trouve { background: var(--success-bg); color: var(--success-text); font-weight: 800; }
 .tn-defile { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-@media (max-width: 480px) { .tn-tab th, .tn-tab td { padding: 5px 7px; font-size: .92rem; } }
+@media (max-width: 519px) { .tn-tab th, .tn-tab td, .crs-tab.tn-tab th, .crs-tab.tn-tab td { padding: 5px 7px; font-size: .92rem; white-space: normal; } }
 
 /* ---------- Écritures vectorielles et repère (repris de cinematique/modules/cin.css) ---------- */
 /* ---------- Écritures vectorielles ---------- */
@@ -611,7 +609,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte { background: var(--cle-bg); border-color: var(--cle-line); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 /* grandes parenthèses autour d'une fraction (exercices) */
 .tn-par { font-size: 1.6em; font-weight: 300; line-height: 0; vertical-align: -.12em; }
@@ -649,7 +647,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .tn-nuc { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; }
 .tn-az { display: inline-flex; flex-direction: column; align-items: flex-end; font-size: .62em; line-height: 1.08; font-weight: 700; margin-right: .08em; font-variant-numeric: tabular-nums; }
 .tn-s { font-weight: 700; }
-.tn-eq { display: inline-flex; align-items: center; flex-wrap: nowrap; gap: .3em; white-space: nowrap; }
+.tn-eq { display: inline-flex; align-items: center; vertical-align: middle; flex-wrap: nowrap; gap: .3em; white-space: nowrap; }
 .tn-plus, .tn-fl { font-weight: 700; color: var(--ink-2); padding: 0 .12em; }
 .tn-fl { color: var(--ink); }
 .ph-formule .tn-eq, .ph-calc .tn-eq { font-size: 1em; }
@@ -658,10 +656,12 @@ sub, sup { font-size: .7em; line-height: 0; }
 
 /* ---------- équation à trous ---------- */
 .tn-eqd-l { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px 4px; font-size: 1.6rem; text-align: center; background: var(--paper); border-radius: 16px; }
-.tn-eqd-l .tn-eq { gap: .35em; }
+.tn-eqd-l .tn-eq { gap: .3em .35em; flex-wrap: wrap; justify-content: center; }
+.tn-cote, .tn-terme { display: inline-flex; align-items: center; justify-content: center; gap: .35em; }
+.tn-cote { flex-wrap: wrap; max-width: 100%; }
 .tn-eqd-l .tn-az { font-size: .5em; gap: 3px; }
 .tn-eqd .ph-champ-box.petit .ph-champ { width: 54px; font-size: 16px; padding: 6px 4px; }
-.tn-eqd .ph-champ-box.petit .ph-pm { width: 28px; height: 34px; font-size: 1rem; background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--paper-3); }
+.tn-eqd .ph-champ-box.petit .ph-pm { width: 32px; height: 38px; font-size: 1rem; background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--paper-3); }
 .tn-eqd .ph-champ-box.ko .ph-champ { box-shadow: inset 0 0 0 2px var(--danger); background: var(--danger-bg); }
 .tn-trou { display: inline-flex; align-items: center; justify-content: center; min-width: 1.4em; height: 1.4em; border: 2px dashed var(--ink-3); border-radius: 10px; color: var(--ink-3); font-size: .9em; padding: 0 .15em; }
 .tn-trou.trouve { border: none; color: var(--success-text); }
@@ -767,7 +767,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .tn-carre { vertical-align: -2px; margin-right: 2px; }
 
 /* ============================================================
-   ATELIER « DIAGRAMME DE SEGRÉ » (module 1, modules/segre.js)
+   ATELIER « DIAGRAMME DE SEGRÉ » (application diagramme-segre/)
    ============================================================ */
 .tn-segre .tn-sim-fig > svg { touch-action: none; cursor: grab; }
 .tn-segre-carte { position: absolute; top: 6px; left: 36px; background: var(--sheet); border-radius: 8px; box-shadow: 0 0 0 1px var(--line); cursor: pointer; touch-action: none; line-height: 0; }
@@ -798,3 +798,32 @@ sub, sup { font-size: .7em; line-height: 0; }
   /* diagramme de Segré agrandi : la mini-carte reste à droite de l'axe Z */
   html.projection .tn-segre-carte { left: 52px; }
 }
+
+/* ---------- fiche 2 : tableau des types de radioactivité (dans un encadré .cle : cases blanches) ---------- */
+.cle .tn-tab-types { background: var(--sheet); margin: 10px 0; }
+.tn-tab-types td { vertical-align: middle; line-height: 1.45; }
+/* téléphone : chaque ligne du tableau devient une carte (le titre, puis « intitulé : valeur ») */
+@media (max-width: 519px) {
+  .tn-cartes, .tn-cartes tbody, .tn-cartes tr, .tn-cartes td { display: block; width: 100%; box-sizing: border-box; }
+  .tn-cartes thead, .tn-cartes .tn-tete { display: none; }
+  .cle table.tn-cartes { background: none; margin: 8px 0; }
+  .tn-cartes tr { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+  .tn-cartes tr td { border: none; padding: 4px 0; text-align: left; white-space: normal; font-size: .95rem; }
+  .tn-cartes td[data-l] { display: grid; grid-template-columns: 6.6em 1fr; gap: 10px; align-items: center; }
+  .tn-cartes td[data-l]::before { content: attr(data-l); font-size: .85rem; color: var(--ink-2); line-height: 1.25; }
+  .tn-cartes td:first-child { font-size: 1.05rem; color: var(--accent-ink); }
+  .tn-cartes td:first-child br { display: none; }
+}
+
+/* ---------- cours 3b : « Savoir établir », trois parties de même présentation, formules mises en avant ---------- */
+.tn-etablir-t { font-weight: 800; font-size: 1.1rem; }
+.tn-etablir section { background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-top: 10px; }
+.tn-etablir h4 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1rem; font-weight: 800; color: var(--accent-ink); }
+.tn-etablir h4 span { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--cle-bg); font-size: .9rem; }
+.tn-etablir .crs-formule { background: var(--cle-bg); border-radius: 12px; padding: 8px 12px; }
+.tn-etablir .crs-formule .c { color: var(--accent-ink); }
+
+/* ---------- exercice repris en route : questions déjà faites, repliées ---------- */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }

@@ -222,7 +222,7 @@
         api: {
           erreur: h => { R('r').innerHTML = `<div class="callout-danger ttr-retour"><b>Ce n'est pas ça.</b> ${h}</div>`; },
           effacer: () => { R('r').innerHTML = ''; },
-          reussi: () => { R('r').innerHTML = `<div class="callout-success ttr-retour"><b>Juste${NB}!</b> V<sub>eq</sub> ≈ ${fmt(S.veq, 1)} mL (équivalence du modèle).</div>`; fini(); },
+          reussi: () => { R('r').innerHTML = `<div class="callout-success ttr-retour"><b>Juste${NB}!</b> V<sub>eq</sub> ≈ ${fmt(S.veq, 1)} mL (équivalence du modèle).</div>`; fini(); },
         },
       });
       Cb.surRedessin(() => outil.rendre());

@@ -114,7 +114,8 @@
       EPM.versVue(d);
     });
     const majInd = () => {
-      bInd.innerHTML = nInd >= I.length ? '💡 Tous les indices sont affichés' : nInd ? '💡 Indice suivant (' + (nInd + 1) + '/' + I.length + ')' : '💡 Indice';
+      bInd.innerHTML = nInd >= I.length ? '💡 Indices ✓' : nInd ? '💡 Indice ' + (nInd + 1) + '/' + I.length : '💡 Indice';
+      bInd.setAttribute('aria-label', nInd >= I.length ? 'Tous les indices sont affichés' : 'Indice ' + (nInd + 1) + ' sur ' + I.length);
       bInd.disabled = nInd >= I.length;
     };
     // exemple : une autre question de la même compétence, résolue
@@ -138,7 +139,7 @@
       EQ.finir(b);
       EPM.versVue(b);
     }
-    const bSol = bouton('btn-small', 'Afficher la solution', () => {
+    const bSol = bouton('btn-small', '👁 Solution', () => {
       if (fini) return;
       zSol.innerHTML = '';
       const c = el('div', 'callout', '<b>Réponse.</b> Une résolution détaillée (0 point pour cette question) :' + solutionHTML(q));
@@ -146,6 +147,7 @@
       EQ.finir(c);
       terminer(0);
     });
+    bSol.setAttribute('aria-label', 'Afficher la solution');
     majInd();
     (opts.rappel === false ? [bInd, bEx, bSol] : [bRap, bInd, bEx, bSol]).forEach(b => barre.appendChild(b));
     carte.appendChild(barre);
@@ -176,7 +178,7 @@
         }
         form.appendChild(l);
       });
-      form.appendChild(el('p', 'pm-petit', 'Ton travail : ' + n + ' / ' + MAX + ' équations. ' + (n >= MAX ? 'Retire une formule pas encore utilisée pour en prendre une autre.' : 'Prends les formules qui te seront utiles.')));
+      form.appendChild(el('p', 'pm-petit', 'Ton travail : ' + n + ' / ' + MAX + ' équations. ' + (n >= MAX ? 'Retire une formule pas encore utilisée pour en prendre une autre.' : 'Prends les formules qui te seront utiles.')));
       EQ.finir(form);
     }
 
@@ -195,6 +197,7 @@
 
     const eds = [];               // un éditeur par équation (k : rang de l'équation) : { ed, zone, k, rang }
     const reportee = {};          // équation k reportée dans l'équation j : reportee[k] = j
+    const parQui = {};            // grandeur remplacée par ce report : parQui[k] = id
     let active = -1;
     const ordre = [];             // rangs des équations, dans l'ordre où elles ont été prises
     const actifs = () => ordre.map(k => eds[k]);
@@ -217,7 +220,7 @@
         targetId: q.cible, sample: tirage, funcTools: q.outils.slice(), needsParenTool: /[+\-]/.test(e.txt),
         remplacements: [], racineOuverte: q.racineOuverte, simplifier: true, simplifierMembres: true,
         controle: st => CO.controle(q, st),
-        objectif: objectifHTML(), consigne: 'Déplace, remplace une grandeur (outil « grandeur = … » de la réserve), simplifie, puis vérifie l’étape.',
+        objectif: objectifHTML(), consigne: 'Déplace, remplace une grandeur (outil « grandeur = … » de la réserve), simplifie, puis vérifie l’étape.',
         messages: {
           BULLE_CHOIX: '<b>Simplifier</b> : touche maintenant {g} de l’autre côté du trait de fraction, ou dans l’autre membre. Les deux se barrent.',
           MSG_SIMPL: 'On simplifie une grandeur du numérateur avec la même au dénominateur d’une même fraction, ou une grandeur qui multiplie chacun des deux membres, à la même place (en haut des deux côtés, ou en bas).',
@@ -230,12 +233,21 @@
         surRemplacement: id => {
           // l'équation où la grandeur était seule est reportée dans celle-ci (elle se replie dans le résumé)
           const src = actifs().find(x => x.k !== k && isolee(dernier(x)) === id);
-          if (src && !(src.k in reportee)) reportee[src.k] = k;
+          if (src && !(src.k in reportee)) { reportee[src.k] = k; parQui[src.k] = id; }
           majTout();
         },
         surResolu: () => reussi(k),
       });
       eds[k] = { ed, zone, k };
+      // report annulé (« Annuler » : la grandeur remplacée est revenue ; « Recommencer » : tous les reports) :
+      // l'équation d'où il venait n'est plus « reportée », le résumé suit
+      zone.addEventListener('click', e => {
+        const b = e.target.closest && e.target.closest('.ep-annuler, .ed-recommencer');
+        if (!b || fini) return;
+        const tout = b.classList.contains('ed-recommencer'), ici = idsDe(ed.ops.etat());
+        Object.keys(reportee).forEach(s => { if (reportee[s] === k && (tout || ici.has(parQui[s]))) { delete reportee[s]; delete parQui[s]; } });
+        majTout();
+      });
       ordre.push(k);
       const t = ed.racine.querySelector('.ed-titre');
       if (t) t.textContent = 'Équation ' + numero(k);

@@ -90,12 +90,10 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-x10 { font-size: 1.15rem; font-weight: 800; align-self: center; white-space: nowrap; }
 .ph-exposant { margin-top: -16px; }
 .ph-exposant .ph-champ { width: 58px; font-size: 16px; padding: 6px 4px; }
-.ph-exposant .ph-pm { width: 30px; height: 34px; font-size: .95rem; }
+.ph-exposant .ph-pm { width: 32px; height: 38px; font-size: .95rem; }
 @media (max-width: 400px) {
   .ph-champ-box.petit .ph-champ, .ph-sci .ph-champ-box.petit .ph-champ { width: 64px; }
   .ph-exposant .ph-champ { width: 48px; }
-  .ph-champ-box.petit .ph-pm { width: 28px; }
-  .ph-exposant .ph-pm { width: 26px; }
   .ph-x10 { font-size: 1.05rem; }
 }
 
@@ -117,7 +115,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ph-contexte .er-contexte { color: var(--ink); }
 .ph-donnees { margin-top: 8px !important; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
 .ph-ex-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 6px 0; }
+.ph-retour-liste { border: none; background: none; font: 700 .9rem var(--font-sans); color: var(--ink-2); cursor: pointer; padding: 0; min-height: 46px; margin: -8px 0; }
 .ph-retour-liste:hover { color: var(--ink); }
 /* ---------- Saisies propres à l'application ---------- */
 .ph-partie-fig:empty, .ph-atoi-fig:empty { display: none; }
@@ -187,6 +185,9 @@ sub, sup { font-size: .7em; line-height: 0; }
 
 /* figures (schéma d'une pile) */
 .ox-figure { margin: 10px auto; max-width: 640px; }
+/* schéma d'une pile : dessin étroit (textes lisibles) à la place du dessin large sur téléphone */
+.ox-fp-etroit { display: none; max-width: 400px; }
+@media (max-width: 560px) { .ox-fp-large { display: none; } .ox-fp-etroit { display: block; } }
 .ox-svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
 
 /* infographie : sens de circulation des charges dans une pile (OX.infoCharges)
@@ -256,6 +257,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 
 /* encart « Revois… » vers une autre application */
 .ph-lien-app .btn-small { white-space: nowrap; }
+@media (max-width: 480px) { .ph-lien-app .btn-small { white-space: normal; } }   /* téléphone : le titre long passe à la ligne */
 
 /* ---------- Module 2 : construire l'équation (20 réactions, aide décroissante) ---------- */
 .sup { font-size: 0.7em; vertical-align: super; line-height: 0; }
@@ -305,3 +307,8 @@ sub, sup { font-size: .7em; line-height: 0; }
   .ox-fleche { font-size: 1.4rem; margin: 0 2px; }
   .ox-demi-eq { font-size: 1rem; }
 }
+
+/* ---------- exercice repris en route : questions déjà faites, repliées ---------- */
+.ph-faites { background: var(--paper); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+.ph-faites summary { cursor: pointer; font-weight: 700; color: var(--ink-2); min-height: 28px; }
+.ph-faites[open] summary { margin-bottom: 8px; }

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 : questions — Incertitudes de mesure (2de)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="../../incertitudes/modules/bases.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/bases.js"></script>
+<script src="donnees.js"></script>
+<script src="../../incertitudes/modules/banque.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* Série du module 1 : 10 questions, valeurs tirées au hasard (incertitudes/modules/banque.js).
+   Variabilité, dispersion, choix d'un instrument et d'un protocole, mesures décalées. */
+const Q = INC.QB;
+INC.serie({ app: document.getElementById('app'), badge: 'MODULE 1 · QUESTIONS', titre: 'La mesure varie', intro: '<p class="er-contexte">Aucun calcul dans cette série : regarde bien les figures.</p>',
+  questions: () => { Q.melange(); return [Q.pourquoiVarie(), Q.points(), Q.instrument(0), Q.listes(), Q.protocole(0), Q.decale(), Q.instrument(1), Q.protocole(1), Q.instrument(2), Q.vraiFaux()]; },
+  revoir: { href: 'module_1_cours.html', label: 'Revoir le cours' }, suite: { href: 'module_2_cours.html', label: 'Module 2 : exploiter une série →' } });
+INC.menu('module_1_questions');
+</script>
+</body>
+</html>

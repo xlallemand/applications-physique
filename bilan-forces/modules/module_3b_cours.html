@@ -18,9 +18,9 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 3 · COURS 2 / 6</span>
+    <span class="er-badge">MODULE 3 · COURS 2 / 6</span>
     <h2 class="er-titre">Réaction du support sans frottements</h2>
-    <p class="er-contexte">Le support (sol, table, planche…) touche le système : une bulle dans le diagramme objet-action, <b>une force</b>, la <b>réaction du support</b>. Sans frottement, elle est <b>perpendiculaire au support</b>.</p>
+    <p class="er-contexte">Le support (sol, table, planche…) touche le système : une bulle dans le diagramme objet-interaction, <b>une force</b>, la <b>réaction du support</b>. Sans frottement, elle est <b>perpendiculaire au support</b>.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -35,14 +35,14 @@
    ============================================================ */
 const { exemple } = COURS;
 const { nomV, sceneRemplie, diagrammeDe, diagrammesDe, bilan, SITUATIONS } = BF;
-// exemple : diagramme objet-action à côté du dessin
+// exemple : diagramme objet-interaction à côté du dessin
 const figs = s => `<div class="bf-noms-figs"><div class="bf-do-cadre">${diagrammeDe(s)}</div><div class="bf-sc-cadre">${sceneRemplie(s)}</div></div>`;
 
 /* ---------- 1. Sans frottement : la réaction normale ---------- */
 function etape1(c_) {
   const carte = c_.carte('1. Sans frottement : la réaction normale');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p><b class="cle-titre">Règle.</b> <b>Sans frottement</b>, la force du support est <b>perpendiculaire au support</b> : c'est la réaction normale ${nomV('RN')} (N = normale = perpendiculaire), souvent notée simplement ${nomV('R')}. Elle part du point de contact (ou du centre de la surface de contact).</p></div>
+      <div class="cle"><p><b class="cle-titre">Règle.</b> <b>Sans frottement</b>, la force du support est <b>perpendiculaire au support</b> : c'est la réaction normale ${nomV('RN')} (N = normale = perpendiculaire), souvent notée simplement ${nomV('R')}. Elle part du point de contact (ou du centre de la surface de contact).</p></div>
     </div>
     ${exemple(`<p>${SITUATIONS.brique.enonce}</p>${figs(SITUATIONS.brique)}
       <p>La planche touche la brique : une bulle, une force, ${nomV('RN')}, depuis le point de contact A, perpendiculaire à la planche (ici verticale, vers le haut).</p>`)}`);

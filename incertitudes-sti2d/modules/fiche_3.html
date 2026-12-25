@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="maths">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : fiche récapitulative — Incertitudes de mesure (STI2D)</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="../../incertitudes/modules/inc.css">
+<link rel="stylesheet" href="sti.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="plan.js"></script>
+<script src="../../incertitudes/modules/inc.js"></script>
+<script src="../../incertitudes/modules/figures.js"></script>
+<script src="../../incertitudes/modules/situations.js"></script>
+<script src="../../incertitudes/modules/calculatrices.js"></script>
+<script src="../../incertitudes/modules/notice.js"></script>
+<script src="sti.js"></script>
+<script src="glisser.js"></script>
+<script src="comparer.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page som-fiche" id="fiche"></div>
+
+<script>
+/* Fiche récapitulative du module 3 */
+const { fr, rac, demo } = INC;
+document.getElementById('fiche').innerHTML = `
+  <div class="er-card"><span class="er-badge">MODULE 3 · FICHE RÉCAPITULATIVE</span><h2 class="er-titre">Type B : la notice d'un appareil</h2></div>
+  <section class="er-card" id="type-b"><h3 class="cours-titre">Une seule mesure</h3>
+    <div class="cle"><p>Formule fournie : je remplace.</p><p>Aucune formule fournie, la seule à connaître :</p><p class="ph-formule grand">u(x) = ${fr('graduation', rac('3'))}</p></div>
+    <p>Exemples de formules fournies : thermomètre dont la notice donne la précision, u(T) = ${fr('précision', rac('3'))} ; règle, u(L) = ${fr('graduation', rac('6'))}.</p></section>
+  <section class="er-card" id="notice"><h3 class="cours-titre">Notice d'un appareil</h3>
+    ${INC.figEcran({ val: '12,47', unite: 'V', nom: 'Voltmètre', digit: '1 digit = 0,01 V' })}
+    <div class="cle"><p>1 digit = une unité du dernier chiffre affiché.</p><p>Δ = pourcentage de la valeur lue + nombre de digits × valeur d'un digit.</p><p class="ph-formule">u(x) = ${fr('Δ', rac('3'))} (formule fournie)</p></div><p>Notice « ± 0,5 °C » : Δ = 0,5 °C. Notice « ± 2 % » : Δ = 2 % de la valeur lue.</p><p id="ligne">Multimètre : je choisis la ligne de la fonction et du calibre utilisés.</p>
+    <p>Exemple : 12,47 V, notice ± (0,5 % + 3 digits).</p>${demo(INC.demoDelta(INC.APPAREILS[0]).concat(INC.demoU(INC.APPAREILS[0])))}
+    <p class="inc-res">${INC.resultat('U', 12.47, INC.uNotice(INC.APPAREILS[0]), 'V')}</p></section>
+  <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Revoir le cours</a>
+    <a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions du module 3</a></div>`;
+INC.menu('fiche_3');
+</script>
+</body>
+</html>

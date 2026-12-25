@@ -169,7 +169,7 @@
     } else {
       const t = S.scene === 'poids' ? 'Énergie transmise au skieur par son poids' : `Énergie transmise ${QUI[S.scene]}`;
       m.innerHTML = `<div class="tf-jauge"><span class="tf-jauge-t">${t}</span>${barre('j')}</div>
-        <p class="tf-w" data-a="wl"><span class="tf-w-nom">${S.scene === 'poids' ? W_('P') : W_('F')} =</span> <b class="tf-w-v" data-a="wv"></b><span class="tf-w-nat" data-a="wnat"></span></p>`;
+        <p class="tf-w" data-a="wl"><span class="tf-w-nom">${S.scene === 'poids' ? W_('P') : W_('F')} =</span> <b class="tf-w-v" data-a="wv"></b><span class="tf-w-nat" data-a="wnat"></span></p>`;
     }
     majMesure();
   }
@@ -471,11 +471,11 @@
   // diagnostics d'un calcul de W = F × AB × cos α
   function diagW(v, F, AB, a) {
     const w = F * AB * cosd(a), proche = (x, y) => Math.abs(x - y) <= Math.max(0.02, Math.abs(y) * 0.01);
-    if (a !== 0 && proche(v, F * AB)) return 'Tu as oublié cos α : W = F × AB × cos α, pas F × AB.';
+    if (a !== 0 && proche(v, F * AB)) return 'Tu as oublié cos α : W = F × AB × cos α, pas F × AB.';
     if (!proche(w, F * AB * Math.cos(a)) && proche(v, F * AB * Math.cos(a))) return `${fmt(Math.cos(a), 2)} au lieu de ${fmt(cosd(a), 2)} pour cos α : ta calculatrice est en <b>radians</b>, passe-la en <b>degrés</b>.`;
     if (Math.abs(a) !== 90 && proche(v, F * AB * Math.abs(Math.sin(TF.rad(a))))) return 'Tu as pris l\'angle par rapport à la verticale (ou sin α) : α est l\'angle entre la force et le déplacement, et on prend cos α.';
     if (w !== 0 && proche(v, -w)) return `Le signe : ${Math.abs(a) < 90 ? 'α < 90°, cos α > 0 : le travail est moteur, positif' : 'α > 90°, cos α < 0 : le travail est résistant, négatif'}.`;
-    return `Écris W = F × AB × cos α, puis remplace : ${fmt(F)} × ${fmt(AB, AB < 10 ? 1 : 0)} × cos ${deg(a)}.`;
+    return `Écris W = F × AB × cos α, puis remplace : ${fmt(F)} × ${fmt(AB, AB < 10 ? 1 : 0)} × cos ${deg(a)}.`;
   }
 
   /* ============================================================
@@ -541,7 +541,7 @@
     cos: { nom: 'cos α', f: a => cosd(a), g: { xMin: -1, xMax: 1, xPas: 0.5, dec: 1 } },
     sin: { nom: 'sin α', f: a => TF.sind(a), g: { xMin: -1, xMax: 1, xPas: 0.5, dec: 1 } },
     cos2: { nom: 'cos² α', f: a => cosd(a) * cosd(a), g: { xMin: -1, xMax: 1, xPas: 0.5, dec: 1 } },
-    lin: { nom: '1 − α / 90°', f: a => 1 - a / 90, g: { xMin: -1, xMax: 1, xPas: 0.5, dec: 1 } },
+    lin: { nom: '1 − α / 90°', f: a => 1 - a / 90, g: { xMin: -1, xMax: 1, xPas: 0.5, dec: 1 } },
   };
   function partieAxes() {
     return { type: 'perso', enonce: '<p><b>Vérifie avec un graphique.</b> Choisis la grandeur en abscisse : cherche celle qui donne une <b>droite qui passe par l\'origine</b> (proportionnalité). Les points sont toutes tes mesures.</p>',
@@ -562,13 +562,13 @@
           if (api.fait()) return;
           if (s.value === 'cos') {
             s.disabled = true; z.querySelector('[data-ok]').disabled = true; r.innerHTML = '';
-            api.reussi(`Avec cos α en abscisse, les points sont sur une droite qui passe par l'origine : <b>W est proportionnel à cos α</b>. Ici, le coefficient directeur vaut F × AB = 10 × 1 = 10 J.`);
+            api.reussi(`Avec cos α en abscisse, les points sont sur une droite qui passe par l'origine : <b>W est proportionnel à cos α</b>. Ici, le coefficient directeur vaut F × AB = 10 × 1 = 10 J.`);
             tracer();
             return;
           }
           err++;
-          const diag = { a: 'C\'est le graphique précédent : W n\'est pas proportionnel à α.', sin: 'Pour sin α = 0, il y a deux points (0° et 180°) : W = 10 J et W = −10 J. Ce n\'est pas une droite.',
-            cos2: 'cos² α est toujours positif : les points de 0° et de 180° (W = 10 J et W = −10 J) sont à la même abscisse.', lin: 'Les points forment une courbe en S, pas une droite : regarde les points de 60° et de 120°.' }[s.value];
+          const diag = { a: 'C\'est le graphique précédent : W n\'est pas proportionnel à α.', sin: 'Pour sin α = 0, il y a deux points (0° et 180°) : W = 10 J et W = −10 J. Ce n\'est pas une droite.',
+            cos2: 'cos² α est toujours positif : les points de 0° et de 180° (W = 10 J et W = −10 J) sont à la même abscisse.', lin: 'Les points forment une courbe en S, pas une droite : regarde les points de 60° et de 120°.' }[s.value];
           r.innerHTML = `<div class="callout-danger tf-msg-in"><b>Ce n'est pas ça.</b> ${diag}${err >= 2 ? ' Essaie la fonction que tu as choisie avec le cercle.' : ''}</div>`;
           TF.amener(r);
         };
@@ -590,60 +590,60 @@
       solution: `${F_(1)} : ${REP.c} ${F_(2)} : ${REP.d} ${F_(3)} : ${REP.a} ${F_(4)} : ${REP.b}` },
     partieManip({ section: 'expression', enonce: '<p><b>Lance le wagon</b> (bouton ▶ Lancer, sous la figure). Pendant le déplacement de A à B, chaque barre montre l\'<b>énergie</b> que le personnage transmet au wagon.</p>',
       ok: () => S.dernier && S.dernier.scene === 'wagon4',
-      conclu: `L'énergie transmise par une force au cours d'un déplacement s'appelle le <b>travail</b> de la force, noté W. <b>Travail = énergie transmise.</b>` }),
+      conclu: `L'énergie transmise par une force au cours d'un déplacement s'appelle le <b>travail</b> de la force, noté W. <b>Travail = énergie transmise.</b>` }),
     { type: 'choix', enonce: '<p>Le travail est une <b>énergie</b>. Quelle est son unité (lis les barres) ?</p>',
       options: [['J', 'le joule (J)'], ['N', 'le newton (N)'], ['W', 'le watt (W)'], ['m', 'le mètre (m)']], bonne: 'J',
       indices: { N: 'Le newton est l\'unité des <b>forces</b>. Le travail est une <b>énergie</b>.', W: 'Le watt est l\'unité des <b>puissances</b> (attention : le travail se note W, mais ce n\'est pas son unité).', m: 'Le mètre est l\'unité des longueurs. Le travail est une <b>énergie</b>.' },
-      solution: '<b>Travail = énergie = joules (J)</b>, comme toutes les énergies.' },
-    { type: 'grille', enonce: '<p>Un travail est <b>moteur</b> si la force <b>fournit</b> de l\'énergie au wagon (W > 0), <b>résistant</b> si elle lui en <b>retire</b> (W < 0), <b>nul</b> si W = 0. Choisis pour chaque personnage.</p>',
+      solution: '<b>Travail = énergie = joules (J)</b>, comme toutes les énergies.' },
+    { type: 'grille', enonce: '<p>Un travail est <b>moteur</b> si la force <b>fournit</b> de l\'énergie au wagon (W > 0), <b>résistant</b> si elle lui en <b>retire</b> (W < 0), <b>nul</b> si W = 0. Choisis pour chaque personnage.</p>',
       options: [['m', 'moteur'], ['r', 'résistant'], ['n', 'nul']],
       lignes: [
         { label: `${F_(1)} <span class="tf-gl-d">tire dans le sens du déplacement</span>`, bonne: 'm', indice: 'Il aide le wagon à avancer : il lui fournit de l\'énergie (W > 0).' },
         { label: `${F_(2)} <span class="tf-gl-d">tire en biais, vers l'avant</span>`, bonne: 'm', indice: `${F_(2)} tire un peu vers l'avant : une partie de son effort fait avancer le wagon (W > 0).` },
         { label: `${F_(3)} <span class="tf-gl-d">tire vers l'arrière</span>`, bonne: 'r', indice: `${F_(3)} tire à l'opposé du déplacement : il freine le wagon, il lui retire de l'énergie (W < 0).` },
-        { label: `${F_(4)} <span class="tf-gl-d">tire perpendiculairement aux rails</span>`, bonne: 'n', indice: `${F_(4)} tire sur le côté : sa force ne fait ni avancer ni reculer le wagon (W = 0).` },
+        { label: `${F_(4)} <span class="tf-gl-d">tire perpendiculairement aux rails</span>`, bonne: 'n', indice: `${F_(4)} tire sur le côté : sa force ne fait ni avancer ni reculer le wagon (W = 0).` },
       ],
       solution: 'Une force qui aide le déplacement a un travail <b>moteur</b> (W > 0) ; une force qui s\'y oppose, un travail <b>résistant</b> (W < 0) ; une force perpendiculaire au déplacement, un travail <b>nul</b>.' },
     { type: 'choix', enonce: '<p>Les quatre forces ont la même valeur. Quel personnage transmet le <b>plus d\'énergie</b> au wagon (le plus grand travail) ?</p>',
-      options: [1, 2, 3, 4].map(n => [n, `Personnage ${n}`]), bonne: 1,
+      ordre: true, options: [1, 2, 3, 4].map(n => [n, `Personnage ${n}`]), bonne: 1,
       indices: { 2: `${F_(2)} tire en biais : seule une partie de sa force sert à faire avancer le wagon.`, 3: `${F_(3)} freine le wagon : son travail est résistant.`, 4: `${F_(4)} ne sert à rien : son travail est nul.` },
       solution: `${F_(1)} tire exactement dans le sens du déplacement : toute sa force sert à faire avancer le wagon. Son travail est le plus grand.` },
     { type: 'texte', html: '<div class="callout-accent tf-msg-in">Le travail dépend de la <b>direction</b> de la force par rapport au déplacement (l\'angle α). Dépend-il aussi de la <b>valeur F</b> de la force et de la <b>longueur AB</b> du déplacement ? Une seule personne tire maintenant le wagon : à toi de mesurer.</div>' },
-    partieSerie('F', SC_F, '<p><b>W et la valeur F de la force.</b> AB = 1,0 m et α = 0° restent fixés. Règle F (curseur), puis <b>lance le wagon</b> : le point (F ; W) se place sur le graphique. Recommence avec d\'autres valeurs de F.</p>'),
-    { type: 'choix', enonce: '<p>Que montre le graphique W = f(F) ?</p>',
+    partieSerie('F', SC_F, '<p><b>W et la valeur F de la force.</b> AB = 1,0 m et α = 0° restent fixés. Règle F (curseur), puis <b>lance le wagon</b> : le point (F ; W) se place sur le graphique. Recommence avec d\'autres valeurs de F.</p>'),
+    { type: 'choix', enonce: '<p>Que montre le graphique W = f(F) ?</p>',
       options: [['prop', 'Les points sont sur une droite qui passe par l\'origine : W est proportionnel à F'], ['aug', 'W augmente avec F, mais n\'est pas proportionnel à F'], ['non', 'W ne dépend pas de F']], bonne: 'prop',
-      indices: { aug: 'Regarde bien : les points sont alignés avec l\'origine (F = 0, W = 0). C\'est la définition de la proportionnalité.', non: 'W change quand F change : regarde les points.' },
+      indices: { aug: 'Regarde bien : les points sont alignés avec l\'origine (F = 0, W = 0). C\'est la définition de la proportionnalité.', non: 'W change quand F change : regarde les points.' },
       solution: 'Quand F double, W double : <b>W est proportionnel à F</b>.' },
-    partieSerie('AB', SC_AB, '<p><b>W et la longueur AB du déplacement.</b> F = 10 N et α = 0° restent fixés. Règle AB (curseur, ou fais glisser le point B), puis <b>lance le wagon</b>. Recommence avec d\'autres valeurs de AB.</p>'),
-    { type: 'choix', enonce: '<p>Que montre le graphique W = f(AB) ?</p>',
+    partieSerie('AB', SC_AB, '<p><b>W et la longueur AB du déplacement.</b> F = 10 N et α = 0° restent fixés. Règle AB (curseur, ou fais glisser le point B), puis <b>lance le wagon</b>. Recommence avec d\'autres valeurs de AB.</p>'),
+    { type: 'choix', enonce: '<p>Que montre le graphique W = f(AB) ?</p>',
       options: [['prop', 'Les points sont sur une droite qui passe par l\'origine : W est proportionnel à AB'], ['inv', 'W diminue quand AB augmente'], ['non', 'W ne dépend pas de AB']], bonne: 'prop',
       indices: { inv: 'Regarde le graphique : W augmente avec AB.', non: 'W change quand AB change : regarde les points.' },
       solution: 'Quand AB double, W double : <b>W est proportionnel à AB</b>.' },
-    partieSerie('alpha', SC_A, '<p><b>W et l\'angle α.</b> F = 10 N et AB = 1,0 m restent fixés. Règle α entre 0° et 180° (curseur, boutons ±, ou fais tourner la flèche), puis <b>lance le wagon</b>. Fais au moins 6 mesures.</p>'),
+    partieSerie('alpha', SC_A, '<p><b>W et l\'angle α.</b> F = 10 N et AB = 1,0 m restent fixés. Règle α entre 0° et 180° (curseur, boutons ±, ou fais tourner la flèche), puis <b>lance le wagon</b>. Fais au moins 6 mesures.</p>'),
     { type: 'choix', enonce: '<p>W est-il proportionnel à α ?</p>',
       options: [['non', 'Non : les points ne sont pas sur une droite qui passe par l\'origine'], ['oui', 'Oui : W change quand α change']], bonne: 'non',
-      indices: { oui: 'W change avec α, mais cela ne suffit pas : pour α = 0°, W n\'est pas nul, et W diminue quand α augmente. Les points ne sont pas sur une droite qui passe par l\'origine.' },
-      solution: 'W est <b>maximal pour α = 0°</b>, <b>nul pour 90°</b>, <b>négatif et minimal pour 180°</b> : W n\'est pas proportionnel à α.' },
-    partieManip({ section: 'expression', enonce: '<p><b>Quelques valeurs particulières.</b> Règle α sur chacune des valeurs du tableau et lance le wagon : la case se remplit (les mesures déjà faites y sont déjà). Ici, F × AB = 10 × 1 = 10 J.</p>',
+      indices: { oui: 'W change avec α, mais cela ne suffit pas : pour α = 0°, W n\'est pas nul, et W diminue quand α augmente. Les points ne sont pas sur une droite qui passe par l\'origine.' },
+      solution: 'W est <b>maximal pour α = 0°</b>, <b>nul pour 90°</b>, <b>négatif et minimal pour 180°</b> : W n\'est pas proportionnel à α.' },
+    partieManip({ section: 'expression', enonce: '<p><b>Quelques valeurs particulières.</b> Règle α sur chacune des valeurs du tableau et lance le wagon : la case se remplit (les mesures déjà faites y sont déjà). Ici, F × AB = 10 × 1 = 10 J.</p>',
       html: '<div data-t></div>', maj: z => { z.querySelector('[data-t]').innerHTML = tableParticuliers(); },
       ok: () => PART.every(a => mesureA(a) != null) }),
-    () => ({ type: 'choix', enonce: `<p>Compare la dernière ligne du tableau avec le <b>cercle trigonométrique</b> : cos α se lit sur l'axe horizontal, sin α sur l'axe vertical.</p>${tableParticuliers()}${cercleTrigo()}<p>Quelle fonction de α prend les <b>mêmes valeurs</b> que W / (F × AB) ?</p>`,
-      options: [['cos', 'cos α'], ['sin', 'sin α'], ['cos2', 'cos² α'], ['lin', '1 − α / 90°']], bonne: 'cos',
-      indices: { sin: 'Sur le cercle, sin α se lit sur l\'axe vertical : sin 0° = 0, alors que W / (F × AB) = 1 pour α = 0°.',
-        cos2: 'cos² α est un carré : il est toujours positif. Or W / (F × AB) est négatif pour α > 90°.',
-        lin: 'Bien vu : 1 − α / 90° donne aussi 1 à 0°, 0 à 90° et −1 à 180°. Mais à 60°, elle donne 1 − 60 / 90 ≈ 0,33, alors que W / (F × AB) = 0,5. Sur le cercle, quelle grandeur vaut 0,5 pour 60° ?' },
-      solution: 'Sur le cercle, cos 0° = 1, cos 60° = 0,5, cos 90° = 0, cos 120° = −0,5 et cos 180° = −1 : ce sont les valeurs de W / (F × AB).' }),
+    () => ({ type: 'choix', enonce: `<p>Compare la dernière ligne du tableau avec le <b>cercle trigonométrique</b> : cos α se lit sur l'axe horizontal, sin α sur l'axe vertical.</p>${tableParticuliers()}${cercleTrigo()}<p>Quelle fonction de α prend les <b>mêmes valeurs</b> que W / (F × AB) ?</p>`,
+      options: [['cos', 'cos α'], ['sin', 'sin α'], ['cos2', 'cos² α'], ['lin', '1 − α / 90°']], bonne: 'cos',
+      indices: { sin: 'Sur le cercle, sin α se lit sur l\'axe vertical : sin 0° = 0, alors que W / (F × AB) = 1 pour α = 0°.',
+        cos2: 'cos² α est un carré : il est toujours positif. Or W / (F × AB) est négatif pour α > 90°.',
+        lin: 'Bien vu : 1 − α / 90° donne aussi 1 à 0°, 0 à 90° et −1 à 180°. Mais à 60°, elle donne 1 − 60 / 90 ≈ 0,33, alors que W / (F × AB) = 0,5. Sur le cercle, quelle grandeur vaut 0,5 pour 60° ?' },
+      solution: 'Sur le cercle, cos 0° = 1, cos 60° = 0,5, cos 90° = 0, cos 120° = −0,5 et cos 180° = −1 : ce sont les valeurs de W / (F × AB).' }),
     partieAxes(),
     { type: 'choix', scene: TOUT,
       enonce: '<p>Tu as trouvé que W est <b>proportionnel à F</b>, <b>proportionnel à AB</b> et <b>proportionnel à cos α</b>. Quelle est l\'expression du travail ?</p>',
-      options: [['a', 'W = F × AB'], ['b', 'W = F + AB + cos α'], ['c', 'W = F × AB × cos α'], ['d', 'W = F × AB / cos α'], ['e', 'W = F × AB × sin α']], bonne: 'c',
+      options: [['a', 'W = F × AB'], ['b', 'W = F + AB + cos α'], ['c', 'W = F × AB × cos α'], ['d', 'W = F × AB / cos α'], ['e', 'W = F × AB × sin α']], bonne: 'c',
       indices: { a: 'Avec F × AB, W serait le même pour tous les angles : il manque la dépendance en cos α.', b: 'Une somme n\'est pas proportionnelle à chaque terme : si F double, F + AB + cos α ne double pas.',
         d: 'W est proportionnel à cos α : on multiplie par cos α, on ne divise pas.', e: 'Avec sin α, le travail serait nul à 0°. Or W est maximal à 0°.' },
-      solution: `${W_('F')} = F × AB × cos α : F en newtons, AB en mètres, W en <b>joules</b>.` },
-    { type: 'texte', html: `<div class="cle tf-cle"><p class="tf-formule">${W_('F')} = F × AB × cos α</p><p>Le travail est une <b>énergie</b> : 1 J = 1 N × 1 m. α est l'angle entre ${vec('F')} et le déplacement ${vec('AB')}, <b>en degrés</b>.</p></div>` },
-    { type: 'nombre', enonce: `<p>Vérifie avec ta calculatrice, réglée en <b>degrés</b> : F = 10 N, AB = 1,0 m et α = 40°. Calcule ${W_('F')} (3 chiffres significatifs), puis compare avec le simulateur.</p>`,
-      label: 'W =', unite: 'J', calc: true, valeur: 10 * Math.cos(TF.rad(40)), tol: 0.01, affiche: '7,66', diag: v => diagW(v, 10, 1, 40),
-      solution: `${W_('F')} = 10 × 1,0 × cos 40° ≈ 7,66 J : c'est la valeur du simulateur.`, regler: () => regler({ F: 10, AB: 1, alpha: 40 }, true) },
+      solution: `${W_('F')} = F × AB × cos α : F en newtons, AB en mètres, W en <b>joules</b>.` },
+    { type: 'texte', html: `<div class="cle tf-cle"><p class="tf-formule">${W_('F')} = F × AB × cos α</p><p>Le travail est une <b>énergie</b> : 1 J = 1 N × 1 m. α est l'angle entre ${vec('F')} et le déplacement ${vec('AB')}, <b>en degrés</b>.</p></div>` },
+    { type: 'nombre', enonce: `<p>Vérifie avec ta calculatrice, réglée en <b>degrés</b> : F = 10 N, AB = 1,0 m et α = 40°. Calcule ${W_('F')} (3 chiffres significatifs), puis compare avec le simulateur.</p>`,
+      label: 'W =', unite: 'J', calc: true, valeur: 10 * Math.cos(TF.rad(40)), tol: 0.01, affiche: '7,66', diag: v => diagW(v, 10, 1, 40),
+      solution: `${W_('F')} = 10 × 1,0 × cos 40° ≈ 7,66 J : c'est la valeur du simulateur.`, regler: () => regler({ F: 10, AB: 1, alpha: 40 }, true) },
   ];
 
   /* ============================================================
@@ -653,26 +653,26 @@
     <tbody><tr><th>W (J)</th>${TF.TRAJETS.map(t => `<td>${S.ch.faits[t.n] != null ? fmt(S.ch.faits[t.n], 1) : '…'}</td>`).join('')}<td>${S.ch.faits.libre != null ? fmt(S.ch.faits.libre, 1) : '…'}</td></tr></tbody></table></div>`;
   const PARTIES_CHEMINS = [
     partieManip({ section: 'chemins', scene: { scene: 'chemins', valeurs: { ch: { trajet: 1 } } },
-      enonce: `<p>La force ${vec('F')} reste la même pendant tout le trajet : <b>F = 10 N</b>, horizontale, dirigée vers B (α = 0° par rapport à ${vec('AB')}). AB = 1 m. On va de A à B par quatre trajets différents : <b>appuie sur un trajet</b> pour le parcourir. Fais les quatre trajets.</p>`,
+      enonce: `<p>La force ${vec('F')} reste la même pendant tout le trajet : <b>F = 10 N</b>, horizontale, dirigée vers B (α = 0° par rapport à ${vec('AB')}). AB = 1 m. On va de A à B par quatre trajets différents : <b>appuie sur un trajet</b> pour le parcourir. Fais les quatre trajets.</p>`,
       html: '<div data-t></div>', maj: z => { z.querySelector('[data-t]').innerHTML = tableTrajets(); },
       ok: () => [1, 2, 3, 4].every(n => S.ch.faits[n] != null) }),
     { type: 'choix', enonce: '<p>Que remarques-tu ?</p>',
       options: [['ok', 'Le travail est le même pour les quatre trajets : il ne dépend pas du chemin suivi'], ['long', 'Plus le trajet est long, plus le travail est grand'], ['court', 'Le trajet direct (le plus court) donne le plus grand travail']], bonne: 'ok',
-      indices: { long: 'Regarde le tableau : le trajet 4 est le plus long, et pourtant W = 10 J comme les autres.', court: 'Regarde le tableau : le trajet 1 donne W = 10 J, comme les autres.' },
-      solution: 'Tous les trajets donnent W = 10 J : pour une force constante, le travail <b>ne dépend pas du chemin suivi</b>, seulement des points A et B.' },
+      indices: { long: 'Regarde le tableau : le trajet 4 est le plus long, et pourtant W = 10 J comme les autres.', court: 'Regarde le tableau : le trajet 1 donne W = 10 J, comme les autres.' },
+      solution: 'Tous les trajets donnent W = 10 J : pour une force constante, le travail <b>ne dépend pas du chemin suivi</b>, seulement des points A et B.' },
     { type: 'grille', enonce: '<p>Refais le <b>trajet 3</b> en regardant le texte au-dessus de la figure. Pour chaque partie du trajet, quel est l\'angle entre la force et le déplacement, et que devient le travail ?</p>',
-      options: [['0', 'α = 0° : W augmente'], ['90', 'α = 90° : W ne change pas'], ['180', 'α = 180° : W diminue']],
+      options: [['0', 'α = 0° : W augmente'], ['90', 'α = 90° : W ne change pas'], ['180', 'α = 180° : W diminue']],
       lignes: [
         { label: 'Partie 1 <span class="tf-gl-d">déplacement vertical vers le haut</span>', bonne: '90', indice: 'La force est horizontale et le déplacement vertical : ils sont perpendiculaires.' },
         { label: 'Partie 2 <span class="tf-gl-d">déplacement horizontal, vers la droite</span>', bonne: '0', indice: 'Ici le déplacement est horizontal, vers la droite, comme la force : même direction, même sens.' },
         { label: 'Partie 3 <span class="tf-gl-d">déplacement vertical vers le bas</span>', bonne: '90', indice: 'Le déplacement vers le bas est perpendiculaire à la force horizontale (pas opposé).' },
       ],
-      solution: 'Seule la partie horizontale apporte du travail : W = 0 + 10 J + 0 = 10 J, comme sur le trajet direct.',
+      solution: 'Seule la partie horizontale apporte du travail : W = 0 + 10 J + 0 = 10 J, comme sur le trajet direct.',
       regler: () => { regler({ ch: { trajet: 3 } }); lire(); }, reglerNom: 'Refaire le trajet 3' },
     partieManip({ section: 'chemins', enonce: '<p><b>À toi de tracer un chemin.</b> Appuie sur « Tracé libre », pose le doigt (ou la souris) sur A et trace un chemin, aussi tordu que tu veux, jusqu\'à B.</p>',
       html: '<div data-t></div>', maj: z => { z.querySelector('[data-t]').innerHTML = tableTrajets(); },
       ok: () => S.ch.faits.libre != null,
-      conclu: 'Ton chemin donne lui aussi W = 10 J : les parties où le travail augmente et celles où il diminue se compensent.' }),
+      conclu: 'Ton chemin donne lui aussi W = 10 J : les parties où le travail augmente et celles où il diminue se compensent.' }),
     { type: 'texte', html: '<div class="cle tf-cle"><p>Pour une <b>force constante</b>, le travail <b>ne dépend pas du chemin suivi</b> : il ne dépend que des points de départ A et d\'arrivée B.</p></div>' },
   ];
 
@@ -685,7 +685,7 @@
   const P_SKI = 80 * G, W_SKI = 80 * G * 100;
   const PARTIES_POIDS = [
     partieManip({ section: 'poids', scene: SC_PO,
-      enonce: `<p>Le skieur (m = 80 kg) descend la piste de A (${zA_} = 130 m) à B (${zB_} = 30 m). Son poids ${vec('P')} est une force <b>constante</b> : verticale, vers le bas. <b>Lance le skieur</b> sur la piste de ski : le travail de son poids s'affiche.</p>`,
+      enonce: `<p>Le skieur (m = 80 kg) descend la piste de A (${zA_} = 130 m) à B (${zB_} = 30 m). Son poids ${vec('P')} est une force <b>constante</b> : verticale, vers le bas. <b>Lance le skieur</b> sur la piste de ski : le travail de son poids s'affiche.</p>`,
       ok: () => S.po.faits.ski != null }),
     { type: 'choix', enonce: '<p>Relance le skieur en regardant la barre « énergie transmise ». Quand le skieur <b>remonte une bosse</b>, son poids :</p>',
       options: [['r', 'lui retire de l\'énergie : travail résistant'], ['m', 'lui fournit de l\'énergie : travail moteur'], ['n', 'ne travaille pas']], bonne: 'r',
@@ -699,49 +699,49 @@
       indices: { ski: 'Regarde le tableau : les trois chemins donnent la même valeur.', vh: 'Regarde le tableau : les trois chemins donnent la même valeur.' },
       solution: 'Le poids est une force constante : son travail <b>ne dépend pas du chemin suivi</b>. On peut donc le calculer sur le chemin le plus simple.' },
     { type: 'grille', enonce: `<p>Sur le chemin « <b>Vertical puis horizontal</b> », quel est l'angle entre ${vec('P')} (vers le bas) et le déplacement, pour chaque partie ?</p>`,
-      options: [['0', 'α = 0°'], ['90', 'α = 90°'], ['180', 'α = 180°']],
+      options: [['0', 'α = 0°'], ['90', 'α = 90°'], ['180', 'α = 180°']],
       lignes: [
         { label: 'Partie 1 <span class="tf-gl-d">verticale, vers le bas</span>', bonne: '0', indice: `${vec('P')} et le déplacement sont tous les deux vers le bas : même direction, même sens.` },
         { label: 'Partie 2 <span class="tf-gl-d">horizontale</span>', bonne: '90', indice: `${vec('P')} est vertical, le déplacement horizontal : ils sont perpendiculaires.` },
       ],
-      solution: `Sur la partie horizontale, ${vec('P')} est perpendiculaire au déplacement : <b>W = 0</b>. Tout le travail se fait sur la partie verticale, où α = 0° : W = P × h, avec h la hauteur descendue. Le calcul est très simple.`,
+      solution: `Sur la partie horizontale, ${vec('P')} est perpendiculaire au déplacement : <b>W = 0</b>. Tout le travail se fait sur la partie verticale, où α = 0° : W = P × h, avec h la hauteur descendue. Le calcul est très simple.`,
       regler: () => { regler({ po: { chemin: 'vh' } }); lire(); }, reglerNom: 'Refaire ce chemin' },
-    { type: 'nombre', enonce: `<p>Calcule la valeur du poids du skieur : P = m × g, avec m = 80 kg et g = 9,81 N/kg (3 chiffres significatifs).</p>`,
-      label: 'P =', unite: 'N', calc: true, valeur: P_SKI, rel: 0.004, affiche: '785',
-      diag: v => (prochain(v, 80) ? 'C\'est la masse : multiplie par g = 9,81 N/kg.' : prochain(v, 80 / G, 0.02) ? 'On multiplie par g, on ne divise pas : P = m × g.' : 'P = m × g = 80 × 9,81.'),
-      solution: 'P = 80 × 9,81 ≈ 785 N.' },
-    { type: 'nombre', enonce: `<p>Sur la partie verticale, le skieur descend de h = ${zA_} − ${zB_} = 130 − 30 = 100 m, avec α = 0°. Calcule le travail du poids W = P × h × cos 0° (3 chiffres significatifs).</p>`,
-      label: 'W =', unite: 'J', calc: true, valeur: W_SKI, rel: 0.004, affiche: '7,85 × 10^4',
-      diag: v => (prochain(v, P_SKI) || prochain(v, 785) ? 'C\'est le poids P : multiplie par la hauteur h = 100 m.' : prochain(v, -W_SKI) ? 'Le skieur descend : le poids l\'aide, le travail est moteur, positif.' : prochain(v, 8000) ? 'Le poids vaut P = m × g ≈ 785 N, pas 80 N.' : 'W = P × h × cos 0° = 785 × 100 × 1.'),
-      solution: () => `cos 0° = 1, donc W = 785 × 100 × 1 ≈ 7,85 × 10<sup>4</sup> J : c'est bien la valeur du simulateur (${joules(W_SKI)}).` },
+    { type: 'nombre', enonce: `<p>Calcule la valeur du poids du skieur : P = m × g, avec m = 80 kg et g = 9,81 N/kg (3 chiffres significatifs).</p>`,
+      label: 'P =', unite: 'N', calc: true, valeur: P_SKI, rel: 0.004, affiche: '785',
+      diag: v => (prochain(v, 80) ? 'C\'est la masse : multiplie par g = 9,81 N/kg.' : prochain(v, 80 / G, 0.02) ? 'On multiplie par g, on ne divise pas : P = m × g.' : 'P = m × g = 80 × 9,81.'),
+      solution: 'P = 80 × 9,81 ≈ 785 N.' },
+    { type: 'nombre', enonce: `<p>Sur la partie verticale, le skieur descend de h = ${zA_} − ${zB_} = 130 − 30 = 100 m, avec α = 0°. Calcule le travail du poids W = P × h × cos 0° (3 chiffres significatifs).</p>`,
+      label: 'W =', unite: 'J', calc: true, valeur: W_SKI, rel: 0.004, affiche: '7,85 × 10^4',
+      diag: v => (prochain(v, P_SKI) || prochain(v, 785) ? 'C\'est le poids P : multiplie par la hauteur h = 100 m.' : prochain(v, -W_SKI) ? 'Le skieur descend : le poids l\'aide, le travail est moteur, positif.' : prochain(v, 8000) ? 'Le poids vaut P = m × g ≈ 785 N, pas 80 N.' : 'W = P × h × cos 0° = 785 × 100 × 1.'),
+      solution: () => `cos 0° = 1, donc W = 785 × 100 × 1 ≈ 7,85 × 10<sup>4</sup> J : c'est bien la valeur du simulateur (${joules(W_SKI)}).` },
     { type: 'choix', enonce: '<p>Pour une descente de hauteur h, le travail du poids s\'écrit donc :</p>',
-      options: [['mgh', 'W = m × g × h'], ['mhg', 'W = m × h / g'], ['mg_h', 'W = m × g / h'], ['plus', 'W = m + g + h']], bonne: 'mgh',
-      indices: { mhg: 'W = P × h et P = m × g : on multiplie par g.', mg_h: 'W = P × h : on multiplie par la hauteur, on ne divise pas.', plus: 'W = P × h et P = m × g : ce sont des produits.' },
-      solution: 'W = P × h = m × g × h.' },
+      options: [['mgh', 'W = m × g × h'], ['mhg', 'W = m × h / g'], ['mg_h', 'W = m × g / h'], ['plus', 'W = m + g + h']], bonne: 'mgh',
+      indices: { mhg: 'W = P × h et P = m × g : on multiplie par g.', mg_h: 'W = P × h : on multiplie par la hauteur, on ne divise pas.', plus: 'W = P × h et P = m × g : ce sont des produits.' },
+      solution: 'W = P × h = m × g × h.' },
     partieManip({ section: 'poids', scene: { scene: 'poids', libres: ['m', 'zA', 'zB'] },
       enonce: `<p>Fais maintenant <b>remonter</b> le skieur (tiré par le téléski) : règle ${zB_} plus haut que ${zA_} (curseurs, ou fais glisser A et B), puis lance-le.</p>`,
       ok: () => S.dernier && S.dernier.scene === 'poids' && S.dernier.zB > S.dernier.zA }),
-    { type: 'choix', enonce: `<p>Pendant la montée, sur une partie verticale, ${vec('P')} (vers le bas) et le déplacement (vers le haut) font un angle de 180°, et cos 180° = −1. Le travail du poids est :</p>`,
-      options: [['r', 'résistant : W = −m × g × (hauteur montée)'], ['m', 'moteur : W = m × g × (hauteur montée)'], ['n', 'nul']], bonne: 'r',
+    { type: 'choix', enonce: `<p>Pendant la montée, sur une partie verticale, ${vec('P')} (vers le bas) et le déplacement (vers le haut) font un angle de 180°, et cos 180° = −1. Le travail du poids est :</p>`,
+      options: [['r', 'résistant : W = −m × g × (hauteur montée)'], ['m', 'moteur : W = m × g × (hauteur montée)'], ['n', 'nul']], bonne: 'r',
       indices: { m: 'Le poids est vers le bas et le skieur monte : le poids s\'oppose au déplacement.', n: 'Le déplacement vertical n\'est pas perpendiculaire au poids : il est opposé.' },
       solution: 'Le poids s\'oppose à la montée : il retire de l\'énergie au skieur, le travail est <b>résistant</b> (négatif).' },
-    { type: 'choix', enonce: '<p>Pour garder une seule relation W(P⃗) = m × g × h dans les deux cas, on définit <b>h = <i>z</i><sub>A</sub> − <i>z</i><sub>B</sub></b> (altitude de départ moins altitude d\'arrivée). Alors :</p>',
+    { type: 'choix', enonce: '<p>Pour garder une seule relation W(P⃗) = m × g × h dans les deux cas, on définit <b>h = <i>z</i><sub>A</sub> − <i>z</i><sub>B</sub></b> (altitude de départ moins altitude d\'arrivée). Alors :</p>',
       options: [['ok', 'h > 0 quand on descend, h < 0 quand on monte'], ['inv', 'h > 0 quand on monte, h < 0 quand on descend'], ['pos', 'h est toujours positif']], bonne: 'ok',
       indices: { inv: `En descente, le départ est plus haut que l'arrivée : ${zA_} > ${zB_}, donc ${zA_} − ${zB_} > 0.`, pos: `En montée, ${zA_} < ${zB_} : ${zA_} − ${zB_} est négatif.` },
-      solution: `h = ${zA_} − ${zB_} est <b>positif quand on descend</b> et <b>négatif quand on monte</b> : W = m g h a le bon signe dans les deux cas.` },
+      solution: `h = ${zA_} − ${zB_} est <b>positif quand on descend</b> et <b>négatif quand on monte</b> : W = m g h a le bon signe dans les deux cas.` },
     { type: 'grille', enonce: '<p>Relie chaque situation à la nature du travail du poids.</p>',
       options: [['m', 'moteur'], ['r', 'résistant'], ['n', 'nul']],
       lignes: [
         { label: 'Le skieur descend <span class="tf-gl-d">h > 0, W > 0</span>', bonne: 'm', indice: 'W > 0 : le poids fournit de l\'énergie, le travail est moteur.' },
         { label: 'Le skieur monte <span class="tf-gl-d">h < 0, W < 0</span>', bonne: 'r', indice: 'W < 0 : le poids retire de l\'énergie, le travail est résistant.' },
-        { label: 'Il arrive à la même altitude <span class="tf-gl-d">h = 0</span>', bonne: 'n', indice: 'h = 0 donc W = 0, quel que soit le chemin.' },
+        { label: 'Il arrive à la même altitude <span class="tf-gl-d">h = 0</span>', bonne: 'n', indice: 'h = 0 donc W = 0, quel que soit le chemin.' },
       ],
       solution: 'Descente : travail moteur ; montée : travail résistant ; même altitude : travail nul.' },
-    { type: 'texte', html: `<div class="cle tf-cle"><p class="tf-formule">${W_('P')} = m × g × h, avec h = ${zA_} − ${zB_}</p><p><b>En pratique :</b> calcule m × g × (hauteur), puis mets le signe : <b>+ si l'objet descend</b> (travail moteur), <b>− s'il monte</b> (travail résistant).</p></div>` },
-    { type: 'nombre', enonce: '<p>Une randonneuse de 60 kg <b>monte</b> de 500 m d\'altitude. Calcule le travail de son poids (g = 9,81 N/kg, 3 chiffres significatifs).</p>',
-      label: 'W =', unite: 'J', calc: true, valeur: -60 * G * 500, rel: 0.006, affiche: '−2,94 × 10^5',
-      diag: v => (prochain(v, 60 * G * 500) ? 'Elle <b>monte</b> : h = <i>z</i><sub>A</sub> − <i>z</i><sub>B</sub> = −500 m. Ne compte pas h positivement pour une montée : le travail est résistant, négatif.' : prochain(Math.abs(v), 30000) ? 'Le poids vaut P = m × g : multiplie aussi par g.' : 'W = m × g × h = 60 × 9,81 × (−500).'),
-      solution: `${W_('P')} = 60 × 9,81 × (−500) ≈ −2,94 × 10<sup>5</sup> J : travail résistant.` },
+    { type: 'texte', html: `<div class="cle tf-cle"><p class="tf-formule">${W_('P')} = m × g × h, avec h = ${zA_} − ${zB_}</p><p><b>En pratique :</b> calcule m × g × (hauteur), puis mets le signe : <b>+ si l'objet descend</b> (travail moteur), <b>− s'il monte</b> (travail résistant).</p></div>` },
+    { type: 'nombre', enonce: '<p>Une randonneuse de 60 kg <b>monte</b> de 500 m d\'altitude. Calcule le travail de son poids (g = 9,81 N/kg, 3 chiffres significatifs).</p>',
+      label: 'W =', unite: 'J', calc: true, valeur: -60 * G * 500, rel: 0.006, affiche: '−2,94 × 10^5',
+      diag: v => (prochain(v, 60 * G * 500) ? 'Elle <b>monte</b> : h = <i>z</i><sub>A</sub> − <i>z</i><sub>B</sub> = −500 m. Ne compte pas h positivement pour une montée : le travail est résistant, négatif.' : prochain(Math.abs(v), 30000) ? 'Le poids vaut P = m × g : multiplie aussi par g.' : 'W = m × g × h = 60 × 9,81 × (−500).'),
+      solution: `${W_('P')} = 60 × 9,81 × (−500) ≈ −2,94 × 10<sup>5</sup> J : travail résistant.` },
   ];
 
   /* ============================================================
@@ -752,20 +752,20 @@
   function preparer(cfg) { SEC.defis.cfg = cfg; appliquer(cfg, true); }
   const ref = {};                                       // situations de départ des défis « double W »
   const fixerRef = k => { ref[k] = { F: S.F, AB: S.AB, alpha: S.alpha, W: Wforce() }; };
-  const refTxt = k => (ref[k] ? ` Départ : F = ${ref[k].F} N, AB = ${fmt(ref[k].AB, 1)} m, α = ${deg(ref[k].alpha)}, W = ${joules(ref[k].W)}.` : ' Appuie d\'abord sur « Essayer ».');
+  const refTxt = k => (ref[k] ? ` Départ : F = ${ref[k].F} N, AB = ${fmt(ref[k].AB, 1)} m, α = ${deg(ref[k].alpha)}, W = ${joules(ref[k].W)}.` : ' Appuie d\'abord sur « Essayer ».');
   const fo = d => d.scene === 'force' && d.F > 0 && d.AB > 0;
   const DEFIS = [
     { t: `Rends le travail de ${vec('F')} <b>nul</b> sans mettre F ni AB à zéro, puis lance le wagon.`, cfg: libreV({ F: 10, AB: 1.5, alpha: 30 }), ok: d => fo(d) && Math.abs(d.W) < 1e-9 },
-    { t: 'Pour F = 12 N et AB = 1,5 m, obtiens le <b>plus grand travail</b> possible, puis lance le wagon.', cfg: libreV({ F: 12, AB: 1.5, alpha: 120 }), ok: d => fo(d) && d.F === 12 && d.AB === 1.5 && d.alpha === 0 },
+    { t: 'Pour F = 12 N et AB = 1,5 m, obtiens le <b>plus grand travail</b> possible, puis lance le wagon.', cfg: libreV({ F: 12, AB: 1.5, alpha: 120 }), ok: d => fo(d) && d.F === 12 && d.AB === 1.5 && d.alpha === 0 },
     { t: 'Obtiens un <b>travail résistant</b> : la force doit retirer de l\'énergie au wagon.', cfg: libreV({ F: 10, AB: 1, alpha: 60 }), ok: d => fo(d) && d.W < -1e-9 },
     { t: () => `<b>Double W</b> en ne changeant que F, puis lance le wagon.${refTxt('F')}`, cfg: libreV({ F: 6, AB: 0.8, alpha: 30 }), apres: () => fixerRef('F'),
       ok: d => ref.F && fo(d) && d.AB === ref.F.AB && d.alpha === ref.F.alpha && d.F === 2 * ref.F.F },
     { t: () => `<b>Double W</b> en ne changeant que AB, puis lance le wagon.${refTxt('AB')}`, cfg: libreV({ F: 10, AB: 0.6, alpha: 45 }), apres: () => fixerRef('AB'),
       ok: d => ref.AB && fo(d) && d.F === ref.AB.F && d.alpha === ref.AB.alpha && Math.abs(d.AB - 2 * ref.AB.AB) < 1e-9 },
-    { t: 'Trouve un angle α pour lequel <b>W = F × AB / 2</b>, puis lance le wagon.', cfg: libreV({ F: 10, AB: 1, alpha: 0 }), ok: d => fo(d) && Math.abs(cosd(d.alpha) - 0.5) < 1e-9 },
-    { t: 'Obtiens <b>W = −F × AB</b> : le travail le plus résistant possible.', cfg: libreV({ F: 8, AB: 1.2, alpha: 90 }), ok: d => fo(d) && cosd(d.alpha) === -1 },
+    { t: 'Trouve un angle α pour lequel <b>W = F × AB / 2</b>, puis lance le wagon.', cfg: libreV({ F: 10, AB: 1, alpha: 0 }), ok: d => fo(d) && Math.abs(cosd(d.alpha) - 0.5) < 1e-9 },
+    { t: 'Obtiens <b>W = −F × AB</b> : le travail le plus résistant possible.', cfg: libreV({ F: 8, AB: 1.2, alpha: 90 }), ok: d => fo(d) && cosd(d.alpha) === -1 },
     { t: `Poids : le skieur (80 kg) <b>descend de 120 m</b>. Règle ${zA_} et ${zB_}, puis lance-le.`, cfg: poidsV({ chemin: 'ski', m: 80, zA: 150, zB: 60 }), ok: d => d.scene === 'poids' && d.m === 80 && d.zA - d.zB === 120 },
-    { t: `Poids : règle ${zA_} = ${zB_} et lance le skieur sur la piste : malgré les bosses, le travail de son poids est <b>nul</b>.`, cfg: poidsV({ chemin: 'ski', zA: 100, zB: 40 }), ok: d => d.scene === 'poids' && d.chemin === 'ski' && d.zA === d.zB },
+    { t: `Poids : règle ${zA_} = ${zB_} et lance le skieur sur la piste : malgré les bosses, le travail de son poids est <b>nul</b>.`, cfg: poidsV({ chemin: 'ski', zA: 100, zB: 40 }), ok: d => d.scene === 'poids' && d.chemin === 'ski' && d.zA === d.zB },
     { t: 'Poids : fais <b>monter</b> le skieur : le travail de son poids devient résistant.', cfg: poidsV({ chemin: 'ski', zA: 120, zB: 20 }), ok: d => d.scene === 'poids' && d.zB > d.zA },
     { t: 'Chemins : <b>trace toi-même</b> un chemin de A à B, le plus long possible, et parcours-le.', cfg: { scene: 'chemins', valeurs: { ch: { trajet: 'libre', libre: null } } }, ok: d => d.scene === 'chemins' && d.trajet === 'libre' },
   ];
@@ -794,55 +794,59 @@
   const EXERCICES = [
     { type: 'choix', enonce: '<p>Quelle est l\'unité du travail d\'une force ?</p>',
       options: [['J', 'le joule (J)'], ['N', 'le newton (N)'], ['W', 'le watt (W)'], ['Nm', 'le newton par mètre']], bonne: 'J',
-      indices: { N: 'Le newton est l\'unité des <b>forces</b>. Le travail est une <b>énergie</b>.', W: 'Le watt est l\'unité des <b>puissances</b> (le travail se note W, mais ce n\'est pas son unité).', Nm: 'W = F × AB : on <b>multiplie</b> des newtons par des mètres, ce qui donne des joules.' },
-      solution: 'Le travail est une énergie : il s\'exprime en joules (1 J = 1 N × 1 m).' },
-    { type: 'nombre', enonce: `<p>F = 10 N, AB = 1,0 m et α = 40°. Calcule ${W_('F')} (3 chiffres significatifs).</p>`, label: 'W =', unite: 'J', calc: true,
+      indices: { N: 'Le newton est l\'unité des <b>forces</b>. Le travail est une <b>énergie</b>.', W: 'Le watt est l\'unité des <b>puissances</b> (le travail se note W, mais ce n\'est pas son unité).', Nm: 'W = F × AB : on <b>multiplie</b> des newtons par des mètres, ce qui donne des joules.' },
+      solution: 'Le travail est une énergie : il s\'exprime en joules (1 J = 1 N × 1 m).' },
+    { type: 'nombre', enonce: `<p>F = 10 N, AB = 1,0 m et α = 40°. Calcule ${W_('F')} (3 chiffres significatifs).</p>`, label: 'W =', unite: 'J', calc: true,
       valeur: 10 * Math.cos(TF.rad(40)), tol: 0.01, affiche: '7,66', diag: v => diagW(v, 10, 1, 40),
-      solution: `${W_('F')} = F × AB × cos α = 10 × 1,0 × cos 40° ≈ 7,66 J.`, regler: () => preparer(libreV({ F: 10, AB: 1, alpha: 40 })) },
-    { type: 'nombre', enonce: '<p>Calcule cos 30° à la calculatrice (2 décimales).</p>', label: 'cos 30° =', unite: '', calc: true, valeur: Math.cos(TF.rad(30)), tol: 0.006, affiche: '0,87',
+      solution: `${W_('F')} = F × AB × cos α = 10 × 1,0 × cos 40° ≈ 7,66 J.`, regler: () => preparer(libreV({ F: 10, AB: 1, alpha: 40 })) },
+    { type: 'nombre', enonce: '<p>Calcule cos 30° à la calculatrice (2 décimales).</p>', label: 'cos 30° =', unite: '', calc: true, valeur: Math.cos(TF.rad(30)), tol: 0.006, affiche: '0,87',
       diag: v => (Math.abs(v - Math.cos(30)) < 0.01 ? '0,15 au lieu de 0,87 : ta calculatrice est en <b>radians</b>, passe-la en <b>degrés</b>.' : Math.abs(v - 0.5) < 0.01 ? '0,5, c\'est cos 60° (ou sin 30°) : tape bien cos(30).' : 'Vérifie que ta calculatrice est en degrés, puis tape cos(30).'),
-      solution: 'cos 30° ≈ 0,87 (calculatrice en degrés).' },
+      solution: 'cos 30° ≈ 0,87 (calculatrice en degrés).' },
     { type: 'phrase', enonce: '<p>Complète la phrase.</p>',
-      morceaux: ['Pour α = 90°, cos α = ', { options: ['0', '1', '−1'], bonne: '0', indices: { 1: 'cos 0° = 1 ; cos 90° = 0.', '−1': 'cos 180° = −1 ; cos 90° = 0.' } },
+      morceaux: ['Pour α = 90°, cos α = ', { options: ['0', '1', '−1'], bonne: '0', indices: { 1: 'cos 0° = 1 ; cos 90° = 0.', '−1': 'cos 180° = −1 ; cos 90° = 0.' } },
         ' : la force est ', { options: ['perpendiculaire', 'parallèle', 'opposée'], bonne: 'perpendiculaire', indices: { parallèle: 'Une force parallèle au déplacement fait un angle de 0° (ou 180°).', opposée: 'Une force opposée au déplacement fait un angle de 180°.' } },
-        ' au déplacement, et son travail est ', { options: ['nul', 'moteur', 'résistant'], bonne: 'nul', indices: { moteur: 'cos 90° = 0, donc W = F × AB × 0.', résistant: 'cos 90° = 0, donc W = F × AB × 0.' } }, '.'],
-      solution: 'cos 90° = 0 : une force perpendiculaire au déplacement ne travaille pas (W = 0).', regler: () => preparer(libreV({ alpha: 90, F: S.F || 10 })) },
-    { type: 'choix', enonce: '<p>Deux personnes tirent un wagon avec des forces de même valeur : la première dans le sens du déplacement, la seconde en biais (α = 40°). Le travail de la seconde est :</p>',
+        ' au déplacement, et son travail est ', { options: ['nul', 'moteur', 'résistant'], bonne: 'nul', indices: { moteur: 'cos 90° = 0, donc W = F × AB × 0.', résistant: 'cos 90° = 0, donc W = F × AB × 0.' } }, '.'],
+      solution: 'cos 90° = 0 : une force perpendiculaire au déplacement ne travaille pas (W = 0).', regler: () => preparer(libreV({ alpha: 90, F: S.F || 10 })) },
+    { type: 'choix', enonce: '<p>Deux personnes tirent un wagon avec des forces de même valeur : la première dans le sens du déplacement, la seconde en biais (α = 40°). Le travail de la seconde est :</p>',
       options: [['petit', 'plus petit que celui de la première'], ['grand', 'plus grand'], ['meme', 'le même'], ['nul', 'nul']], bonne: 'petit',
-      indices: { grand: 'cos 40° ≈ 0,77 < cos 0° = 1 : seule une partie de sa force fait avancer le wagon.', meme: 'Les forces ont la même valeur, mais pas le même angle : cos 40° ≠ cos 0°.', nul: 'Elle tire un peu vers l\'avant : α = 40° < 90°, son travail est moteur.' },
-      solution: 'W₂ = F × AB × cos 40° ≈ 0,77 × F × AB : plus petit que W₁ = F × AB.', regler: () => preparer(libreV({ alpha: 40, F: 10, AB: 1 })), reglerNom: 'Voir le wagon' },
+      indices: { grand: 'cos 40° ≈ 0,77 < cos 0° = 1 : seule une partie de sa force fait avancer le wagon.', meme: 'Les forces ont la même valeur, mais pas le même angle : cos 40° ≠ cos 0°.', nul: 'Elle tire un peu vers l\'avant : α = 40° < 90°, son travail est moteur.' },
+      solution: 'W₂ = F × AB × cos 40° ≈ 0,77 × F × AB : plus petit que W₁ = F × AB.', regler: () => preparer(libreV({ alpha: 40, F: 10, AB: 1 })), reglerNom: 'Voir le wagon' },
     { type: 'nombre', enonce: `${luge}<p>Un enfant tire sa luge sur 15 m, sur un sol horizontal, avec une force de 40 N. La corde fait un angle de <b>60° avec la verticale</b>. Calcule le travail de cette force (3 chiffres significatifs).</p>`,
-      label: 'W =', unite: 'J', calc: true, valeur: 40 * 15 * Math.cos(TF.rad(30)), rel: 0.005, affiche: '520',
-      diag: v => (prochain(v, 300) ? '60° est l\'angle avec la <b>verticale</b>. α est l\'angle entre la force et le déplacement (horizontal) : α = 90° − 60° = 30°.' : diagW(v, 40, 15, 30)),
-      solution: 'α = 90° − 60° = 30° ; W = 40 × 15 × cos 30° ≈ 520 J.' },
-    { type: 'nombre', enonce: '<p>Un skieur de masse 80 kg descend une piste : son altitude diminue de 120 m. Calcule le travail de son poids (g = 9,81 N/kg, 3 chiffres significatifs).</p>',
-      label: 'W =', unite: 'J', calc: true, valeur: 80 * G * 120, rel: 0.006, affiche: '9,42 × 10^4',
-      diag: v => (prochain(v, -80 * G * 120) ? 'Il <b>descend</b> : h = <i>z</i><sub>A</sub> − <i>z</i><sub>B</sub> = +120 m, le travail du poids est moteur, positif.' : prochain(v, 9600) ? 'Le poids vaut P = m × g : multiplie aussi par g = 9,81 N/kg.' : prochain(v, 80 * G) ? 'Tu as calculé le poids P = m g ; multiplie par la hauteur h = 120 m.' : 'W = m × g × h = 80 × 9,81 × 120.'),
-      solution: `${W_('P')} = m g h = 80 × 9,81 × 120 ≈ 9,42 × 10<sup>4</sup> J (moteur).`, regler: () => preparer(poidsV({ chemin: 'ski', m: 80, zA: 150, zB: 30 })) },
-    { type: 'nombre', enonce: '<p>Une randonneuse de 60 kg <b>monte</b> de 500 m d\'altitude. Calcule le travail de son poids (g = 9,81 N/kg, 3 chiffres significatifs).</p>',
-      label: 'W =', unite: 'J', calc: true, valeur: -60 * G * 500, rel: 0.006, affiche: '−2,94 × 10^5',
-      diag: v => (prochain(v, 60 * G * 500) ? 'Elle <b>monte</b> : h = <i>z</i><sub>A</sub> − <i>z</i><sub>B</sub> = −500 m. Ne compte pas h positivement pour une montée : le travail est résistant, négatif.' : prochain(Math.abs(v), 30000) ? 'Le poids vaut P = m × g : multiplie aussi par g.' : 'W = m × g × h = 60 × 9,81 × (−500).'),
-      solution: `${W_('P')} = 60 × 9,81 × (−500) ≈ −2,94 × 10<sup>5</sup> J (résistant).` },
+      label: 'W =', unite: 'J', calc: true, valeur: 40 * 15 * Math.cos(TF.rad(30)), rel: 0.005, affiche: '520',
+      diag: v => (prochain(v, 300) ? '60° est l\'angle avec la <b>verticale</b>. α est l\'angle entre la force et le déplacement (horizontal) : α = 90° − 60° = 30°.' : diagW(v, 40, 15, 30)),
+      solution: 'α = 90° − 60° = 30° ; W = 40 × 15 × cos 30° ≈ 520 J.' },
+    { type: 'nombre', enonce: '<p>Un skieur de masse 80 kg descend une piste : son altitude diminue de 120 m. Calcule le travail de son poids (g = 9,81 N/kg, 3 chiffres significatifs).</p>',
+      label: 'W =', unite: 'J', calc: true, valeur: 80 * G * 120, rel: 0.006, affiche: '9,42 × 10^4',
+      diag: v => (prochain(v, -80 * G * 120) ? 'Il <b>descend</b> : h = <i>z</i><sub>A</sub> − <i>z</i><sub>B</sub> = +120 m, le travail du poids est moteur, positif.' : prochain(v, 9600) ? 'Le poids vaut P = m × g : multiplie aussi par g = 9,81 N/kg.' : prochain(v, 80 * G) ? 'Tu as calculé le poids P = m g ; multiplie par la hauteur h = 120 m.' : 'W = m × g × h = 80 × 9,81 × 120.'),
+      solution: `${W_('P')} = m g h = 80 × 9,81 × 120 ≈ 9,42 × 10<sup>4</sup> J (moteur).`, regler: () => preparer(poidsV({ chemin: 'ski', m: 80, zA: 150, zB: 30 })) },
+    { type: 'nombre', enonce: '<p>Une randonneuse de 60 kg <b>monte</b> de 500 m d\'altitude. Calcule le travail de son poids (g = 9,81 N/kg, 3 chiffres significatifs).</p>',
+      label: 'W =', unite: 'J', calc: true, valeur: -60 * G * 500, rel: 0.006, affiche: '−2,94 × 10^5',
+      diag: v => (prochain(v, 60 * G * 500) ? 'Elle <b>monte</b> : h = <i>z</i><sub>A</sub> − <i>z</i><sub>B</sub> = −500 m. Ne compte pas h positivement pour une montée : le travail est résistant, négatif.' : prochain(Math.abs(v), 30000) ? 'Le poids vaut P = m × g : multiplie aussi par g.' : 'W = m × g × h = 60 × 9,81 × (−500).'),
+      solution: `${W_('P')} = 60 × 9,81 × (−500) ≈ −2,94 × 10<sup>5</sup> J (résistant).` },
+    { type: 'nombre', enonce: `<p>Un skieur glisse en ligne droite de A à B, avec AB = 120 m. La piste exerce sur lui des frottements ${vec('f')} de valeur constante f = 35,0 N, <b>opposés au déplacement</b>. Calcule leur travail (3 chiffres significatifs).</p>`,
+      label: 'W =', unite: 'J', calc: true, valeur: -35 * 120, rel: 0.004, affiche: '−4,20 × 10^3',
+      diag: v => (prochain(v, 35 * 120) ? `${vec('f')} est opposée au déplacement : α = 180° et cos 180° = −1. Le travail est résistant, négatif.` : Math.abs(v) < 1e-9 ? `${vec('f')} est parallèle à la piste, pas perpendiculaire : α = 180°.` : 'W = f × AB × cos α, avec α = 180°.'),
+      solution: `<br>α = 180° et cos 180° = −1<br>${W_('f')} = f × AB × cos 180°<br>${W_('f')} = −f × AB<br>${W_('f')} = −35,0 × 120<br>${W_('f')} = −4,20 × 10<sup>3</sup> J (résistant).` },
     { type: 'choix', enonce: '<p>Une valise de 20 kg roule sur 50 m dans un couloir horizontal. Le travail de son poids vaut :</p>',
       options: [['0', '0 J'], ['p', '9,81 × 10<sup>3</sup> J'], ['m', '−9,81 × 10<sup>3</sup> J'], ['1000', '1,0 × 10<sup>3</sup> J']], bonne: '0',
-      indices: { p: 'Tu as calculé m × g × 50 : mais 50 m est un déplacement horizontal. Le poids est vertical, perpendiculaire au déplacement.', m: 'L\'altitude ne change pas : il n\'y a ni montée ni descente.', 1000: 'W = m g h, et h = 0.' },
-      solution: `${vec('P')} est perpendiculaire au déplacement horizontal (h = 0) : W = 0.` },
+      indices: { p: 'Tu as calculé m × g × 50 : mais 50 m est un déplacement horizontal. Le poids est vertical, perpendiculaire au déplacement.', m: 'L\'altitude ne change pas : il n\'y a ni montée ni descente.', 1000: 'W = m g h, et h = 0.' },
+      solution: `${vec('P')} est perpendiculaire au déplacement horizontal (h = 0) : W = 0.` },
     { type: 'choix', enonce: `<p>Pour aller de A à B, un chemin droit et un chemin long et sinueux. ${vec('F')} est constante. Sur quel chemin son travail est-il le plus grand ?</p>`,
       options: [['meme', 'le même sur les deux'], ['long', 'sur le chemin long'], ['droit', 'sur le chemin droit']], bonne: 'meme',
       indices: { long: 'Le chemin long a des portions où la force travaille positivement et d\'autres négativement : la somme est la même.', droit: 'Essaie dans la section Chemins : tous les chemins donnent le même travail.' },
-      solution: 'Pour une force constante, W = F × AB × cos α ne dépend que de A et B, pas du chemin suivi.', regler: () => preparer({ scene: 'chemins', valeurs: { ch: { trajet: 2 } } }), reglerNom: 'Voir les chemins' },
+      solution: 'Pour une force constante, W = F × AB × cos α ne dépend que de A et B, pas du chemin suivi.', regler: () => preparer({ scene: 'chemins', valeurs: { ch: { trajet: 2 } } }), reglerNom: 'Voir les chemins' },
     { type: 'nombre', enonce: '<p>Un remorqueur tire un pétrolier avec une force constante de 100 kN sur 2,0 km ; le câble fait un angle de 20° avec le déplacement. Calcule le travail de la force (2 chiffres significatifs).</p>',
-      label: 'W =', unite: 'J', calc: true, valeur: 100e3 * 2000 * Math.cos(TF.rad(20)), rel: 0.03, affiche: '1,9 × 10^8',
+      label: 'W =', unite: 'J', calc: true, valeur: 100e3 * 2000 * Math.cos(TF.rad(20)), rel: 0.03, affiche: '1,9 × 10^8',
       diag: v => (prochain(v, 100e3 * 2 * Math.cos(TF.rad(20)), 0.03) || prochain(v, 100 * 2000 * Math.cos(TF.rad(20)), 0.03) || prochain(v, 100 * 2 * Math.cos(TF.rad(20)), 0.03)
-        ? 'Convertis d\'abord : F = 100 kN = 100 × 10<sup>3</sup> N et AB = 2,0 km = 2,0 × 10<sup>3</sup> m.' : diagW(v, 100e3, 2000, 20)),
-      solution: 'W = 100 × 10<sup>3</sup> × 2,0 × 10<sup>3</sup> × cos 20° ≈ 1,9 × 10<sup>8</sup> J.' },
+        ? 'Convertis d\'abord : F = 100 kN = 100 × 10<sup>3</sup> N et AB = 2,0 km = 2,0 × 10<sup>3</sup> m.' : diagW(v, 100e3, 2000, 20)),
+      solution: 'W = 100 × 10<sup>3</sup> × 2,0 × 10<sup>3</sup> × cos 20° ≈ 1,9 × 10<sup>8</sup> J.' },
     { type: 'phrase', enonce: '<p>Complète la phrase.</p>',
       morceaux: ['Le travail est résistant (W < 0) quand α est compris entre ', { options: ['0°', '90°', '180°'], bonne: '90°', indices: { '0°': 'Entre 0° et 90°, cos α > 0 : le travail est moteur.' } },
-        ' et ', { options: ['0°', '90°', '180°'], bonne: '180°' }, ' : cos α est alors ', { options: ['positif', 'nul', 'négatif'], bonne: 'négatif', indices: { positif: 'cos 120° = −0,5 : regarde le cercle trigonométrique.', nul: 'cos α n\'est nul que pour 90°.' } }, '.'],
-      solution: 'Pour 90° < α ≤ 180°, cos α < 0 : W < 0, travail résistant.' },
+        ' et ', { options: ['0°', '90°', '180°'], bonne: '180°' }, ' : cos α est alors ', { options: ['positif', 'nul', 'négatif'], bonne: 'négatif', indices: { positif: 'cos 120° = −0,5 : regarde le cercle trigonométrique.', nul: 'cos α n\'est nul que pour 90°.' } }, '.'],
+      solution: 'Pour 90° < α ≤ 180°, cos α < 0 : W < 0, travail résistant.' },
     { type: 'choix', enonce: '<p>La Lune tourne autour de la Terre sur un cercle, à vitesse constante. La force d\'attraction de la Terre, dirigée vers le centre du cercle :</p>',
       options: [['nul', 'ne travaille pas'], ['moteur', 'a un travail moteur'], ['res', 'a un travail résistant']], bonne: 'nul',
-      indices: { moteur: 'À chaque instant, la force (vers le centre) est perpendiculaire au déplacement (tangent au cercle) : cos 90° = 0.', res: 'À chaque instant, la force (vers le centre) est perpendiculaire au déplacement (tangent au cercle) : cos 90° = 0.' },
+      indices: { moteur: 'À chaque instant, la force (vers le centre) est perpendiculaire au déplacement (tangent au cercle) : cos 90° = 0.', res: 'À chaque instant, la force (vers le centre) est perpendiculaire au déplacement (tangent au cercle) : cos 90° = 0.' },
       solution: 'La force est perpendiculaire au déplacement à chaque instant : son travail est nul (la vitesse ne change pas).' },
   ];
   function construireDefis(z) {
@@ -879,15 +883,15 @@
      ============================================================ */
   function construireBilan(z) {
     z.innerHTML = `<div class="tf-bilan">
-      <div class="cle"><p><b class="cle-titre">Travail = énergie.</b> Le travail ${W_('F')} d'une force constante ${vec('F')} est l'<b>énergie</b> qu'elle transmet au système au cours du déplacement de A à B. Il s'exprime en <b>joules (J)</b> : 1 J = 1 N × 1 m.</p></div>
-      <div class="cle"><p class="tf-formule">${W_('F')} = F × AB × cos α</p>
+      <div class="cle"><p><b class="cle-titre">Travail = énergie.</b> Le travail ${W_('F')} d'une force constante ${vec('F')} est l'<b>énergie</b> qu'elle transmet au système au cours du déplacement de A à B. Il s'exprime en <b>joules (J)</b> : 1 J = 1 N × 1 m.</p></div>
+      <div class="cle"><p class="tf-formule">${W_('F')} = F × AB × cos α</p>
         <p>F en N, AB en m ; α : angle entre ${vec('F')} et ${vec('AB')}, <b>en degrés</b> (calculatrice en degrés). W est proportionnel à F, à AB et à cos α.</p></div>
       <div class="cle"><p><b class="cle-titre">Signe du travail.</b></p>
-        <p>α < 90° : W > 0, travail <b>moteur</b> : la force fournit de l'énergie (maximal pour α = 0°) ;</p>
-        <p>α = 90° : W = 0, travail <b>nul</b> : la force est perpendiculaire au déplacement ;</p>
-        <p>α > 90° : W < 0, travail <b>résistant</b> : la force retire de l'énergie (minimal pour α = 180°).</p></div>
+        <p>α < 90° : W > 0, travail <b>moteur</b> : la force fournit de l'énergie (maximal pour α = 0°) ;</p>
+        <p>α = 90° : W = 0, travail <b>nul</b> : la force est perpendiculaire au déplacement ;</p>
+        <p>α > 90° : W < 0, travail <b>résistant</b> : la force retire de l'énergie (minimal pour α = 180°).</p></div>
       <div class="cle"><p><b class="cle-titre">Chemin suivi.</b> Pour une force constante, le travail <b>ne dépend pas du chemin suivi</b> : seulement des points A et B.</p></div>
-      <div class="cle"><p><b class="cle-titre">Travail du poids.</b></p><p class="tf-formule">${W_('P')} = m × g × h, avec h = ${zA_} − ${zB_}</p>
+      <div class="cle"><p><b class="cle-titre">Travail du poids.</b></p><p class="tf-formule">${W_('P')} = m × g × h, avec h = ${zA_} − ${zB_}</p>
         <p>h > 0 quand l'objet descend : travail <b>moteur</b> ; h < 0 quand il monte : travail <b>résistant</b>. En pratique : m × g × (hauteur), avec <b>+ si ça descend</b> et <b>− si ça monte</b>.</p></div>
     </div>`;
   }
@@ -903,9 +907,9 @@
     majLancers();
   }
   const CONSTRUIRE = {
-    expression: z => lancerSuite('expression', z, PARTIES_EXPRESSION, `Tu as trouvé l'expression du travail : ${W_('F')} = F × AB × cos α.`),
+    expression: z => lancerSuite('expression', z, PARTIES_EXPRESSION, `Tu as trouvé l'expression du travail : ${W_('F')} = F × AB × cos α.`),
     chemins: z => lancerSuite('chemins', z, PARTIES_CHEMINS, 'Le travail d\'une force constante ne dépend pas du chemin suivi.'),
-    poids: z => lancerSuite('poids', z, PARTIES_POIDS, `${W_('P')} = m g h, avec h > 0 en descente et h < 0 en montée.`),
+    poids: z => lancerSuite('poids', z, PARTIES_POIDS, `${W_('P')} = m g h, avec h > 0 en descente et h < 0 en montée.`),
     defis: construireDefis,
     bilan: construireBilan,
     libre: construireLibre,

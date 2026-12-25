@@ -20,7 +20,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 2 · COURS 2 / 4</span>
+    <span class="er-badge">MODULE 2 · COURS 2 / 4</span>
     <h2 class="er-titre">Nommer un alcane ramifié</h2>
     <p class="er-contexte">Le nom d'un alcane ramifié se construit en trois étapes : trouver la <b>chaîne la plus longue</b> (elle donne la fin du nom), <b>numéroter</b>, puis écrire les <b>ramifications</b> dans l'ordre alphabétique.</p>
   </div>
@@ -52,20 +52,29 @@ function bonNom(s, q, types) {
 }
 
 /* ---------- 1. La chaîne la plus longue et les ramifications ---------- */
+// 3-éthyl-2-méthylpentane : deux chaînes de 5 C, l'une porte un méthyl et un éthyl, l'autre une seule ramification
+const DEUX = { s: 'CC(C)C(CC)CC', bonne: [0, 1, 3, 4, 5], autre: [5, 4, 3, 6, 7] };
+function avecChaine(chaine, titre, nom) {
+  const m = NOM.mol(DEUX.s), r = ORGA.nommer(m);
+  return `<div class="nom-mol"><div class="nom-mol-t">${titre}</div>${ORGA.dessinHTML(m, { ecriture: 'semi', couleurs: nom ? r.couleurs : { chaine } })}${nom ? `<div class="nom-mol-n">${ORGA.nomHTML(r.parties)}</div>` : ''}</div>`;
+}
 function etape1(c) {
   const carte = c.carte('1. La chaîne la plus longue et les ramifications');
   c.ajouter(carte, `${video('https://www.youtube.com/watch?v=9LPnknbY0ds', 'nommer un alcane ramifié')}
     <div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Étape 1.</b> On trouve la <b>chaîne carbonée la plus longue</b> : elle donne la fin du nom. Elle n'est <b>pas forcément dessinée en ligne droite</b>.</p>
         <p>Les autres C forment les <b>ramifications</b> : leur nom est celui de l'alcane, en remplaçant « ane » par « yl » : –CH₃ <b>méthyl</b>, –CH₂–CH₃ <b>éthyl</b>, –CH₂–CH₂–CH₃ <b>propyl</b>.</p></div>
+      <div class="cle"><p><b class="cle-titre">Deux chaînes de même longueur ?</b> On choisit celle qui porte <b>le plus de ramifications</b>.</p></div>
     </div>
     ${exemple(`<div class="nom-mols">${molHTML('CC(C)CCC', { nom: true })}${molHTML('CC(C)C', { nom: true, legende: '<p class="nom-avert">Si le méthyl est ailleurs (au bout), c\'est du butane.</p>' })}</div>
-      <p>Chaîne la plus longue en bleu ; la ramification (méthyl) en orange.</p>`)}`);
+      <p>Chaîne la plus longue en bleu ; la ramification (méthyl) en orange.</p>`)}
+    ${exemple(`<p>Une même molécule, deux chaînes de 5 C :</p>
+      <div class="nom-mols">${avecChaine(DEUX.bonne, '✓ 2 ramifications : on choisit celle-ci', true)}${avecChaine(DEUX.autre, '✗ 1 seule ramification')}</div>`)}`);
   const [a, b] = melanger(['CCCC(C)CC', 'CC(C)CC(C)C', 'CCC(CC)CC', 'CC(CC)CCC', 'CCC(C)(CC)C', 'CCCC(CCC)C']).slice(0, 2);
   c.aToi(carte, [
     { titre: 'Chaîne principale', parties: [ORGA.partieChaine(a, { q: 'Touche les C de la chaîne la plus longue, puis valide.' })] },
     { titre: 'Chaîne principale', parties: [ORGA.partieChaine(b, { ecriture: 'topo', q: 'En topologique : touche les sommets et les bouts de traits de la chaîne la plus longue.' })] },
-    { titre: 'Nom d\'une ramification', parties: [{ type: 'choix', q: 'Comment s\'appelle la ramification –CH₂–CH₂–CH₃ ?', options: [o('propyl', 'propyl'), o('propane', 'propane'), o('ethyl', 'éthyl'), o('butyl', 'butyl')], bonne: 'propyl', melanger: false,
+    { titre: 'Nom d\'une ramification', parties: [{ type: 'choix', q: 'Comment s\'appelle la ramification –CH₂–CH₂–CH₃ ?', options: [o('propyl', 'propyl'), o('propane', 'propane'), o('ethyl', 'éthyl'), o('butyl', 'butyl')], bonne: 'propyl',
       indices: { propane: 'Une ramification : « ane » devient « yl ».', ethyl: 'Compte les C : il y en a 3.', butyl: 'Compte les C : il y en a 3 (prop).' }, solution: '<p>3 C : prop + yl, <b>propyl</b>.</p>' }] },
   ]);
   return carte;
@@ -76,7 +85,7 @@ function etape2(c) {
   const carte = c.carte('2. Numéroter, regrouper les ramifications identiques');
   c.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Étape 2.</b> On numérote la chaîne principale <b>par la droite ou par la gauche</b>, pour que les numéros des ramifications soient <b>les plus petits possibles</b>.</p>
-        <p>Les ramifications identiques sont regroupées : <b>di</b> (2), <b>tri</b> (3), <b>tétra</b> (4), <b>penta</b>, <b>hexa</b>, avec un numéro pour chacune. 2,3,5-triméthyl… = un –CH₃ sur les carbones 2, 3 et 5.</p></div>
+        <p>Les ramifications identiques sont regroupées : <b>di</b> (2), <b>tri</b> (3), <b>tétra</b> (4), <b>penta</b>, <b>hexa</b>, avec un numéro pour chacune. 2,3,5-triméthyl… = un –CH₃ sur les carbones 2, 3 et 5.</p></div>
     </div>
     ${exemple(`<div class="nom-mols">${molHTML('CC(C)C(C)CCC', { nom: true })}${molHTML('CCCCC(C)C(C)(C)CCC', { nom: true })}${molHTML('CC(C)C(C)(C)C(C)CC', { nom: true })}</div>
       <p>2,3-diméthylhexane : en numérotant par l'autre bout, on aurait 4,5 : plus grands. Deux méthyl sur le même C : deux numéros (4,4).</p>`)}`);
@@ -114,7 +123,7 @@ function etape3(c) {
 /* ---------- À retenir ---------- */
 function aRetenir(c) {
   const carte = c.carte('À retenir');
-  c.ajouter(carte, `<div class="cle"><p><b>1.</b> La chaîne la plus longue donne la fin du nom (pas forcément en ligne droite) ; ramifications : « ane » → « yl ».</p></div>
+  c.ajouter(carte, `<div class="cle"><p><b>1.</b> La chaîne la plus longue donne la fin du nom (pas forcément en ligne droite ; à égalité, celle qui a le plus de ramifications) ; ramifications : « ane » → « yl ».</p></div>
     <div class="cle"><p><b>2.</b> Numérotation : les plus petits numéros ; ramifications identiques : di, tri, tétra…</p></div>
     <div class="cle"><p><b>3.</b> Ordre alphabétique (di, tri… ne comptent pas) ; virgule entre deux chiffres, tiret entre chiffre et lettre.</p></div>
     <div class="nom-mols">${molHTML('CCCC(CC)C(C)(C)C', { nom: true })}</div>

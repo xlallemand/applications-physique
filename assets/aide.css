@@ -1,0 +1,77 @@
+/* ============================================================
+   Aide du portail (assets/aide.js)
+   La fenêtre reprend l'habillage de assets/progression.css ;
+   ici : bouton du bandeau, parties, schéma de la sauvegarde,
+   boîte de révision, icônes des applications mobiles.
+   Couleurs : variables de assets/theme.css uniquement.
+   ============================================================ */
+
+/* fenêtre un peu plus large que celle de la progression */
+.aide-fenetre { width: min(680px, calc(100vw - 24px)); }
+
+/* ---------- Parties ---------- */
+.aide-partie { margin-top: 18px; padding: 16px 18px; border-radius: 16px; background: var(--paper); }
+.aide-partie h3 { margin: 0; font-size: 1.05rem; font-weight: 800; letter-spacing: -.02em; }
+.aide-partie p { margin: 10px 0 0; }
+.aide-partie code { font-size: .82em; background: var(--sheet); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+
+/* ---------- Schéma : navigateur → fichier → autre appareil ---------- */
+.aide-flux { display: flex; align-items: stretch; gap: 6px; margin-top: 12px; }
+.aide-etape {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 12px 8px; border-radius: 14px; background: var(--sheet); line-height: 1.3;
+}
+.aide-etape svg { width: 40px; height: 40px; fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.aide-etape circle { fill: var(--accent); stroke: none; }
+.aide-etape > span { display: flex; flex-direction: column; margin-top: 6px; }
+.aide-etape b { font-size: .92rem; }
+.aide-etape small { margin-top: 2px; color: var(--ink-2); font-size: .8rem; }
+.aide-fleche { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 28px; }
+.aide-fleche svg { width: 28px; height: 14px; fill: none; stroke: var(--ink-3); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Boîte de révision : 7 cases ---------- */
+.aide-boite { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.aide-boite li {
+  display: flex; flex-direction: column; align-items: center; padding: 8px 2px; border-radius: 12px;
+  background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--paper-3); line-height: 1.2;
+}
+.aide-boite b { font-size: .78rem; color: var(--ink-3); }
+.aide-boite span { margin-top: 2px; font-weight: 800; font-size: .95rem; white-space: nowrap; }
+.aide-regles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.aide-regles span { padding: 6px 12px; border-radius: 999px; font-size: .86rem; font-weight: 600; }
+.aide-sue { background: var(--success-bg); color: var(--success-text); }
+.aide-ratee { background: var(--danger-bg); color: var(--danger-text); }
+
+/* ---------- Applications mobiles : icônes ---------- */
+.aide-applis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.aide-appli {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px; border-radius: 14px;
+  text-align: center; text-decoration: none; color: var(--ink); font-size: .82rem; font-weight: 700; line-height: 1.25;
+  background: var(--sheet); touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.aide-appli img { width: 56px; height: 56px; border-radius: 14px; }
+.aide-appli:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.aide-appli:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 520px) {
+  .aide-partie { padding: 14px; }
+  /* schéma en colonne, flèches vers le bas */
+  .aide-flux { flex-direction: column; }
+  .aide-etape { flex-direction: row; gap: 10px; text-align: left; padding: 10px 12px; }
+  .aide-etape svg { flex-shrink: 0; width: 34px; height: 34px; }
+  .aide-etape > span { margin-top: 0; }
+  .aide-fleche { width: auto; height: 22px; }
+  .aide-fleche svg { transform: rotate(90deg); }
+  .aide-boite { gap: 4px; }
+  .aide-boite span { font-size: .82rem; }
+  .aide-applis { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Bandeau d'accueil sur téléphone ----------
+   le bouton « Aide » ajoute une ligne au-dessus de « Enregistrer ma progression » :
+   le bandeau s'allonge pour que le titre reste visible */
+@media (max-width: 760px) {
+  .hero { height: auto; min-height: 190px; }
+  .hero-texte { padding-top: 6px; }
+}

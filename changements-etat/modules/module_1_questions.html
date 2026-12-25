@@ -112,15 +112,15 @@ function qProprietes() {
   return hasard([
     () => ({ theme: 'Liaison hydrogène', enonce: '<p>On met un glaçon dans un verre d\'eau.</p>',
       parties: [fq.choix('Que fait le glaçon, et pourquoi ?', [o('ok', 'il flotte : la glace est moins dense que l\'eau liquide'), o('coule', 'il coule : la glace est plus dense que l\'eau liquide'), o('air', 'il flotte parce qu\'il contient de l\'air')], 'ok',
-        { melanger: false, colonne: true, indices: { coule: 'L\'eau fait exception : à cause des liaisons hydrogène, la glace est moins dense que l\'eau liquide.', air: 'Même sans bulles d\'air, la glace flotte : c\'est l\'arrangement des molécules (liaisons hydrogène) qui compte.' },
+        { colonne: true, indices: { coule: 'L\'eau fait exception : à cause des liaisons hydrogène, la glace est moins dense que l\'eau liquide.', air: 'Même sans bulles d\'air, la glace flotte : c\'est l\'arrangement des molécules (liaisons hydrogène) qui compte.' },
           solution: '<p>Les liaisons hydrogène rangent les molécules de la glace en laissant des espaces : la glace est <b>moins dense</b>, elle flotte.</p>' })] }),
     () => ({ theme: 'Liaison hydrogène', enonce: '<p>Dans la molécule d\'eau H<sub>2</sub>O, l\'atome O attire les électrons des liaisons O–H.</p>',
       parties: [fq.choix('Quelles sont les charges partielles ?', [o('ok', 'δ<sup>+</sup> sur chaque H, 2δ<sup>−</sup> sur O'), o('inv', 'δ<sup>−</sup> sur chaque H, 2δ<sup>+</sup> sur O'), o('rien', 'aucune : la molécule est neutre')], 'ok',
-        { melanger: false, colonne: true, indices: { inv: 'L\'atome O attire les électrons (charges négatives) : c\'est lui qui porte la charge négative.', rien: 'La molécule est neutre au total, mais les charges sont mal réparties : 2δ<sup>−</sup> + 2 × δ<sup>+</sup> = 0.' },
+        { colonne: true, indices: { inv: 'L\'atome O attire les électrons (charges négatives) : c\'est lui qui porte la charge négative.', rien: 'La molécule est neutre au total, mais les charges sont mal réparties : 2δ<sup>−</sup> + 2 × δ<sup>+</sup> = 0.' },
           solution: '<p>O attire les électrons : <b>2δ<sup>−</sup></b> sur O, <b>δ<sup>+</sup></b> sur chaque H (la molécule reste neutre).</p>' })] }),
     () => ({ theme: 'Liaison hydrogène', enonce: '<p>On approche une règle frottée (électrisée) d\'un mince filet d\'eau qui coule d\'un robinet.</p>',
       parties: [fq.choix('Que se passe-t-il ?', [o('ok', 'le filet d\'eau est dévié vers la règle'), o('rien', 'rien : l\'eau n\'est pas chargée'), o('repousse', 'le filet est toujours repoussé par la règle')], 'ok',
-        { melanger: false, colonne: true, indices: { rien: 'La molécule est neutre, mais elle a un côté δ<sup>+</sup> et un côté δ<sup>−</sup> : elle est attirée par un objet chargé.', repousse: 'Les molécules se tournent pour présenter à la règle leur côté de charge opposée : il y a attraction.' },
+        { colonne: true, indices: { rien: 'La molécule est neutre, mais elle a un côté δ<sup>+</sup> et un côté δ<sup>−</sup> : elle est attirée par un objet chargé.', repousse: 'Les molécules se tournent pour présenter à la règle leur côté de charge opposée : il y a attraction.' },
           solution: '<p>Le filet est <b>dévié vers la règle</b> : les molécules d\'eau ont des charges partielles δ<sup>+</sup> et δ<sup>−</sup>.</p>' })] }),
   ])();
 }
@@ -131,10 +131,10 @@ const CHALEURS = [['eau', 'fus', 334], ['eau', 'vap', 2257], ['éthanol', 'vap',
 function qLInverse() {
   const [corps, t, L] = hasard(CHALEURS), inv = INV[t];
   const ok = `−${fmt(L)} kJ·kg${sup('−1')}`;
-  return { theme: 'Signe de la chaleur latente', enonce: `<p>Pour ${ARTICLE[corps]}, L<sub>${NOMS[t]}</sub> = ${fmt(L)} kJ·kg${sup('−1')}.</p>`,
-    parties: [fq.choix(`Que vaut L<sub>${NOMS[inv]}</sub> ?`, [o('m', ok), o('p', `${fmt(L)} kJ·kg${sup('−1')}`), o('z', '0 kJ·kg' + sup('−1'))], 'm', { melanger: false,
+  return { theme: 'Signe de la chaleur latente', enonce: `<p>Pour ${ARTICLE[corps]}, L<sub>${NOMS[t]}</sub> = ${fmt(L)} kJ·kg${sup('−1')}.</p>`,
+    parties: [fq.choix(`Que vaut L<sub>${NOMS[inv]}</sub> ?`, [o('m', ok), o('p', `${fmt(L)} kJ·kg${sup('−1')}`), o('z', '0 kJ·kg' + sup('−1'))], 'm', { 
       indices: { p: `La ${NOMS[inv]} est l'inverse de la ${NOMS[t]} : le corps cède l'énergie qu'il avait reçue, L est négative.`, z: 'Le corps cède de l\'énergie en changeant d\'état : L n\'est pas nulle.' },
-      solution: `<p>L<sub>${NOMS[inv]}</sub> = −L<sub>${NOMS[t]}</sub> = <b>${ok}</b>.</p>` })] };
+      solution: `<p>L<sub>${NOMS[inv]}</sub> = −L<sub>${NOMS[t]}</sub> = <b>${ok}</b>.</p>` })] };
 }
 function qLSigne() {
   const t = hasard(Object.keys(NOMS)), r = recoit(t);
@@ -145,7 +145,7 @@ function qLSigne() {
 }
 function qLQuels() {
   return { theme: 'Signe de la chaleur latente', enonce: '<p>Pour quels changements d\'état la chaleur latente L est-elle <b>positive</b> ?</p>',
-    parties: [fq.choix('Choisis la bonne liste.', [o('ok', 'fusion, vaporisation, sublimation'), o('inv', 'solidification, liquéfaction, condensation'), o('mix', 'fusion, liquéfaction, condensation')], 'ok', { melanger: false, colonne: true,
+    parties: [fq.choix('Choisis la bonne liste.', [o('ok', 'fusion, vaporisation, sublimation'), o('inv', 'solidification, liquéfaction, condensation'), o('mix', 'fusion, liquéfaction, condensation')], 'ok', { colonne: true,
       indices: { inv: 'Pour ces changements d\'état, le corps cède de l\'énergie : L < 0.', mix: 'La liquéfaction et la condensation se font en refroidissant : le corps cède de l\'énergie.' },
       solution: '<p>L > 0 quand le corps reçoit de l\'énergie : <b>fusion, vaporisation, sublimation</b> (vers un état plus désordonné).</p>' })] };
 }

@@ -23,7 +23,7 @@
   <section class="er-card" id="types">
     <h3 class="cours-titre">Les trois types de radioactivité</h3>
     <div class="som-defile"><table class="som-tab rad-tab" id="tableau"></table></div>
-    <div class="cle"><p><b>Reconnaître la particule</b> dans une équation : He → α ; e avec −1 → électron, β<sup>−</sup> ; e avec +1 → positron, β<sup>+</sup>.</p></div>
+    <div class="cle"><p><b>Reconnaître la particule</b> dans une équation : He → α (alpha) ; e avec −1 → électron, β<sup>−</sup> (bêta moins) ; e avec +1 → positron, β<sup>+</sup> (bêta plus).</p></div>
   </section>
 
   <section class="er-card" id="equations">
@@ -35,8 +35,11 @@
   </section>
 
   <section class="er-card">
-    <h3 class="cours-titre">Rayonnement γ</h3>
-    <div class="cle"><p>Onde électromagnétique qui accompagne chaque désintégration : le noyau fils excité se désexcite, <b>Y* → Y + γ</b>. Très pénétrant (une vingtaine de centimètres de plomb pour s'en protéger) et très énergétique : E = h × f.</p></div>
+    <h3 class="cours-titre">Rayonnement γ (gamma)</h3>
+    <div class="cle"><p>Onde électromagnétique qui accompagne souvent une désintégration : quand le noyau fils est obtenu dans un état excité, il se désexcite, <b>Y* → Y + γ</b>. (Le carbone 14 et le phosphore 32 n'en émettent pas.) Très pénétrant (une vingtaine de centimètres de plomb pour s'en protéger) et très énergétique : E = h × f.</p></div>
+    <h3 class="cours-titre">Se protéger</h3>
+    <div class="cle"><p><b>Distance, écran, durée.</b> α (alpha) : feuille de papier ; β (bêta) : quelques mm d'aluminium ; γ (gamma) : une vingtaine de cm de plomb.</p>
+      <p><b>Gray</b> (Gy) : énergie reçue par kilogramme. <b>Sievert</b> (Sv) : effet biologique de la dose sur le corps.</p></div>
   </section>
 
   <div class="er-actions som-fiche-liens">
@@ -47,10 +50,10 @@
 <script>
 const { nuc, n, equation } = RAD;
 document.getElementById('tableau').innerHTML = `<tr><th>Type</th><th>Particule émise</th><th>Symbole</th><th>Exemple</th></tr>
-  <tr><td><b>α</b></td><td>noyau d'hélium</td><td>${nuc(4, 2, 'He')}</td><td>${equation([n(235, 92)], [n(4, 2, 'He'), n(231, 90)])}</td></tr>
-  <tr><td><b>β<sup>−</sup></b></td><td>électron</td><td>${nuc(0, -1, 'e')}</td><td>${equation([n(14, 6)], [n(0, -1, 'e'), n(14, 7)])}</td></tr>
-  <tr><td><b>β<sup>+</sup></b></td><td>positron (positon)</td><td>${nuc(0, 1, 'e')}</td><td>${equation([n(15, 8)], [n(0, 1, 'e'), n(15, 7)])}</td></tr>`;
-document.getElementById('exemple').innerHTML = `${equation([n(238, 92)], [n('A', 'Z', 'X'), n(4, 2, 'He')])} : A = 238 − 4 = 234 ; Z = 92 − 2 = 90, c'est le thorium : ${nuc(234, 90, 'Th')}.`;
+  <tr><td><b>α</b> (alpha)</td><td>noyau d'hélium</td><td>${nuc(4, 2, 'He')}</td><td>${equation([n(235, 92)], [n(4, 2, 'He'), n(231, 90)])}</td></tr>
+  <tr><td><b>β<sup>−</sup></b> (bêta moins)</td><td>électron</td><td>${nuc(0, -1, 'e')}</td><td>${equation([n(14, 6)], [n(0, -1, 'e'), n(14, 7)])}</td></tr>
+  <tr><td><b>β<sup>+</sup></b> (bêta plus)</td><td>positron (positon)</td><td>${nuc(0, 1, 'e')}</td><td>${equation([n(15, 8)], [n(0, 1, 'e'), n(15, 7)])}</td></tr>`;
+document.getElementById('exemple').innerHTML = `${equation([n(238, 92)], [n('A', 'Z', 'X'), n(4, 2, 'He')])} : A = 238 − 4 = 234 ; Z = 92 − 2 = 90, c'est le thorium : ${nuc(234, 90, 'Th')}.`;
 RAD.menu('fiche_2');
 </script>
 </body>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 2 : le diagramme objets-actions — Bilan des forces</title>
+<title>Module 2 : le diagramme objet-interaction — Bilan des forces</title>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="bf.css">
@@ -19,8 +19,8 @@
 <div class="er-page">
   <div class="er-card">
     <span class="er-badge">MODULE 2 · COURS</span>
-    <h2 class="er-titre">Méthode du diagramme objet-action</h2>
-    <p class="er-contexte">Pour faire le <b>bilan des forces</b>, on utilise <b>toujours</b> la même méthode : le <b>diagramme objet-action</b>. Elle permet de lister toutes les forces <b>sans en oublier</b> et <b>sans en inventer</b>. On dessine d'abord le diagramme, puis les forces sur le schéma.</p>
+    <h2 class="er-titre">Méthode du diagramme objet-interaction</h2>
+    <p class="er-contexte">Pour faire le <b>bilan des forces</b>, on utilise <b>toujours</b> la même méthode : le <b>diagramme objet-interaction</b>. Elle permet de lister toutes les forces <b>sans en oublier</b> et <b>sans en inventer</b>. On dessine d'abord le diagramme, puis les forces sur le schéma.</p>
   </div>
   <div id="etapes"></div>
 </div>
@@ -29,7 +29,7 @@
 /* ============================================================
    Cours par étapes (assets/cours.js) : notion → exemple → « À toi ».
    Module 2 (2de à Tle, repris de principe-dynamique, module 2, cours 2) :
-   la méthode du diagramme objet-action, à utiliser partout.
+   la méthode du diagramme objet-interaction, à utiliser partout.
    1. Dessiner le diagramme : inventaire des objets (sans oublier la
    Terre et le sol), le système au centre, les actions à distance
    (pointillés) puis une bulle pour chaque objet en contact (trait plein) ;
@@ -39,9 +39,9 @@
 const { exemple } = COURS;
 const { nomV, scene, diagrammeDe, bilan, SITUATIONS } = BF;
 
-/* ---------- 1. Dessiner le diagramme objet-action ---------- */
+/* ---------- 1. Dessiner le diagramme objet-interaction ---------- */
 function etape1(c_) {
-  const carte = c_.carte('1. Dessiner le diagramme objet-action');
+  const carte = c_.carte('1. Dessiner le diagramme objet-interaction');
   const clou = SITUATIONS.clou;
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Méthode.</b> À utiliser <b>partout</b>. On fait l'inventaire des objets, <b>sans oublier la Terre et le sol</b>. On écrit le <b>système</b> dans une bulle (un ovale), au centre, puis on dessine :</p>
@@ -64,7 +64,7 @@ function etape2(c_) {
         <ul class="er-liste"><li>une force <b>à distance</b> part du <b>centre de masse G</b> du système ;</li><li>une force <b>de contact</b> part du <b>point de contact</b>.</li></ul>
         <p>Pour chaque force : sa <b>direction</b> et son <b>sens</b>.</p></div>
     </div>
-    ${exemple(`<p>Bilan des forces qui s'exercent sur un <b>ballon</b> de foot : le diagramme objet-action, puis les forces dessinées.</p>${BF.ballonHTML()}`)}`);
+    ${exemple(`<p>Bilan des forces qui s'exercent sur un <b>ballon</b> de foot : le diagramme objet-interaction, puis les forces dessinées.</p>${BF.ballonHTML()}`)}`);
   c_.aToi(carte, [Object.assign({ titre: 'La masse suspendue au ressort' }, bilan(SITUATIONS.ressort, { jusqua: 'trace' })),
     Object.assign({ titre: 'La balle lancée' }, bilan(SITUATIONS.balle, { jusqua: 'trace' }))]);
   return carte;
@@ -73,11 +73,11 @@ function etape2(c_) {
 /* ---------- À retenir ---------- */
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p><b>Diagramme objet-action</b>, à utiliser partout : il liste toutes les forces, sans en oublier et sans en inventer. Le système au centre, puis :</p>
+  c_.ajouter(carte, `<div class="cle"><p><b>Diagramme objet-interaction</b>, à utiliser partout : il liste toutes les forces, sans en oublier et sans en inventer. Le système au centre, puis :</p>
       <ul class="er-liste"><li>les actions à distance : la Terre (toujours), plus rarement un aimant ou un objet électrisé ; trait en pointillés ;</li>
       <li>une bulle pour chaque objet en contact, l'air compris ; trait plein ; chacun donne une force ;</li><li>trait barré : force négligeable.</li></ul></div>
     <div class="cle"><p>On dessine ensuite les forces sur le schéma : à distance depuis le centre G, de contact depuis le point de contact.</p></div>
-    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur le diagramme objet-action →</a>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2_questions.html">Questions sur le diagramme objet-interaction →</a>
       <a class="btn-secondary" style="text-decoration:none" href="module_3a_cours.html">Module 3 : les forces usuelles</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html">Fiche récapitulative</a></div>`);
   return carte;

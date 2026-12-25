@@ -90,8 +90,8 @@
     'co-ester': () => [{ s: 1743, w: 13, a: A.forte + .3, row: 'co-ester', lien: 'CO' }],
     'co-acide': () => [{ s: 1712, w: 15, a: A.forte + .2, row: 'co-acide', lien: 'CO' }],
     'co-amide': () => [{ s: 1670, w: 16, a: A.forte, row: 'co-amide', lien: 'CO' }],
-    'cc': () => [{ s: 1660, w: 10, a: A.moyenne * .8, row: 'cc', lien: 'CC' }],
-    'nh2-cond': () => [{ s: 3350, w: 70, a: 1.5, row: 'nh-cond', lien: 'NH' }, { s: 3180, w: 70, a: 1.4, row: 'nh-cond', lien: 'NH' }, { s: 1620, w: 14, a: 1.6, row: 'nh-def', lien: 'NH' }],
+    'cc': () => [{ s: 1645, w: 10, a: A.moyenne * .8, row: 'cc', lien: 'CC' }],
+    'nh2-cond': () => [{ s: 3290, w: 62, a: 1.6, row: 'nh-cond', lien: 'NH' }, { s: 3150, w: 70, a: 1.4, row: 'nh-cond', lien: 'NH' }, { s: 1620, w: 14, a: 1.6, row: 'nh-def', lien: 'NH' }],
   };
   // générateur pseudo-aléatoire reproductible (même spectre à chaque affichage)
   function graine(n) { let x = n || 1; return () => { x = (x * 16807) % 2147483647; return (x - 1) / 2147483646; }; }
@@ -138,13 +138,17 @@
     'hydroxycetone': { nom: '1-hydroxypropan-2-one', phase: 'liquide', smiles: 'CC(=O)CO', bandes: bandes(['co-cetone'], [[1420, .6], [1360, .8], [1060, 1.0], [880, .3]])
       .concat([{ s: 3390, w: 150, a: 1.9, row: 'oh-cond', lien: 'OH' }, { s: 2935, w: 16, a: .55, row: 'ch', lien: 'CH' }, { s: 2890, w: 14, a: .4, row: 'ch', lien: 'CH' }])
       .map(b => (b.row === 'co-carbonyle' ? Object.assign({}, b, { s: 1722 }) : b)), liens: { OH: [[4]], CO: [[1, 2]], CH: [[0], [3]] } },
+    'amine': { nom: 'propan-1-amine', phase: 'liquide', smiles: 'CCCN', bandes: bandes(['nh2-cond', 'ch'], [[1460, .6], [1385, .4], [1070, .7, 14], [850, 1.0, 40]]), liens: { NH: [[3]], CH: [[0], [1], [2]] } },
+    'amide': { nom: 'propanamide', phase: 'solide', smiles: 'CCC(=O)N', bandes: bandes(['nh2-cond', 'ch', 'co-amide'], [[1465, .7], [1410, 1.1], [1300, .5], [1145, .4], [810, .5, 30]]), liens: { NH: [[4]], CO: [[2, 3]], CH: [[0], [1]] } },
+    'alcene': { nom: 'hex-1-ène', phase: 'liquide', smiles: 'C=CCCCC', bandes: bandes(['ch', 'cc'], [[1465, .7], [1380, .4], [992, .9], [910, 1.7]])
+      .concat([{ s: 3080, w: 14, a: .6, row: 'ch', lien: 'CH' }]), liens: { CC: [[0, 1]], CH: [[0], [1], [2], [3], [4], [5]] } },
   };
 
   /* ---------- Repère d'un spectre IR ---------- */
   function geomIR(W, H, o) {
     o = o || {};
     const smin = o.smin || 400, smax = o.smax || 4000;
-    const g = { W, H, smin, smax, gx: 40, dx: 14, hy: 14, by: 36 };
+    const g = { W, H, smin, smax, gx: 40, dx: 14, hy: 28, by: 36 };
     g.x = s => g.gx + (smax - s) / (smax - smin) * (W - g.gx - g.dx);
     g.s = x => smax - (x - g.gx) / (W - g.gx - g.dx) * (smax - smin);
     g.y = t => g.hy + (100 - t) / 100 * (H - g.hy - g.by);
@@ -160,7 +164,7 @@
   /* code SVG d'un spectre IR à la largeur W */
   function svgIR(W, courbes, o) {
     o = o || {};
-    const H = o.H || Math.max(190, Math.min(300, Math.round(W * .42)));
+    const H = o.H || Math.max(204, Math.min(314, Math.round(W * .42) + 14));
     const g = geomIR(W, H, o);
     const frac = o.fraction;
     let s = '';
@@ -169,24 +173,28 @@
     // quadrillage
     const pasS = (g.smax - g.smin) > 2000 ? 500 : 250;
     for (let x = Math.ceil(g.smin / pasS) * pasS; x <= g.smax; x += pasS) s += `<line x1="${f1(g.x(x))}" y1="${g.hy}" x2="${f1(g.x(x))}" y2="${H - g.by}" stroke="${COUL.grille}" stroke-width="1"/>`;
-    for (let t = 0; t <= 100; t += 20) s += `<line x1="${g.gx}" y1="${f1(g.y(t))}" x2="${W - g.dx}" y2="${f1(g.y(t))}" stroke="${COUL.grille}" stroke-width="1"/>`;
+    for (let t = 0; t <= 100; t += 20) s += `<line x1="${g.gx}" y1="${f1(g.y(t))}" x2="${W - g.dx}" y2="${f1(g.y(t))}" stroke="${COUL.grille}" stroke-width="1"/>`;
     // axes (nombre d'onde décroissant vers la droite)
-    s += `<line x1="${g.gx}" y1="${H - g.by}" x2="${W - g.dx}" y2="${H - g.by}" stroke="${ENCRE}" stroke-width="1.4"/><line x1="${g.gx}" y1="${g.hy - 6}" x2="${g.gx}" y2="${H - g.by}" stroke="${ENCRE}" stroke-width="1.4"/>`;
-    s += AP.fl(g.gx, g.hy + 6, g.gx, g.hy - 8, ENCRE, { ep: 1.4, lt: 7 });
-    const etiqS = W < 420 ? 1000 : 500;
-    for (let x = Math.ceil(g.smin / etiqS) * etiqS; x <= g.smax; x += etiqS) s += `<text x="${f1(g.x(x))}" y="${H - g.by + 15}" font-size="11" fill="${ENCRE2}" text-anchor="middle" font-family="${POLICE}">${nb(x)}</text>`;
+    s += `<line x1="${g.gx}" y1="${H - g.by}" x2="${W - g.dx}" y2="${H - g.by}" stroke="${ENCRE}" stroke-width="1.4"/><line x1="${g.gx}" y1="${g.hy - 12}" x2="${g.gx}" y2="${H - g.by}" stroke="${ENCRE}" stroke-width="1.4"/>`;
+    s += AP.fl(g.gx, g.hy + 6, g.gx, g.hy - 18, ENCRE, { ep: 1.4, lt: 7 });
+    const etiqS = W < 420 ? 1000 : 500;
+    for (let x = Math.ceil(g.smin / etiqS) * etiqS; x <= g.smax; x += etiqS) s += `<text x="${f1(g.x(x))}" y="${H - g.by + 15}" font-size="11" fill="${ENCRE2}" text-anchor="middle" font-family="${POLICE}">${nb(x)}</text>`;
     for (let t = 0; t <= 100; t += (H < 230 ? 50 : 20)) s += `<text x="${g.gx - 5}" y="${f1(g.y(t) + 4)}" font-size="11" fill="${ENCRE2}" text-anchor="end" font-family="${POLICE}">${frac ? fmt(t / 100) : t}</text>`;
     s += `<text x="${W - g.dx}" y="${H - 6}" font-size="11.5" font-weight="700" fill="${ENCRE}" text-anchor="end" font-family="${POLICE}">nombre d'onde σ (cm<tspan dy="-4" font-size="8">−1</tspan><tspan dy="4">)</tspan></text>`;
-    s += `<text x="${g.gx + 8}" y="${g.hy + 4}" font-size="11.5" font-weight="700" fill="${ENCRE}" font-family="${POLICE}">${frac ? 'transmittance' : 'transmittance T (%)'}</text>`;
+    s += `<text x="${g.gx + 8}" y="${g.hy - 9}" font-size="11.5" font-weight="700" fill="${ENCRE}" font-family="${POLICE}">${frac ? 'transmittance' : 'transmittance T (%)'}</text>`;
     // courbes
     courbes.forEach(c => { s += `<path d="${chemin(g, c.bandes)}" fill="none" stroke="${c.coul || COUL.spectre}" stroke-width="${c.ep || 1.8}" stroke-linejoin="round"${c.tirets ? ' stroke-dasharray="6 4"' : ''}${c.op ? ` opacity="${c.op}"` : ''}/>`; });
     // repère vertical
     if (o.repere != null) s += `<line x1="${f1(g.x(o.repere))}" y1="${g.hy}" x2="${f1(g.x(o.repere))}" y2="${H - g.by}" stroke="${COUL.inc}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
     // étiquettes de bandes
     // (au-dessous du bas de la bande, ou à sa droite si elle descend trop bas ; halo blanc pour rester lisible)
+    const mises = [];   // étiquettes déjà placées : celle qui en recouvrirait une autre est remontée d'une ligne
     (o.etiq || []).forEach(e => {
       const t = T(courbes[e.c || 0].bandes, e.s), bas = g.y(t) + 18 > H - g.by - 2;
-      const x = bas ? g.x(e.s) + 7 : g.x(e.s), y = bas ? g.y(t) + 2 : g.y(t) + (e.dy == null ? 16 : e.dy);
+      const x = bas ? g.x(e.s) + 7 : g.x(e.s), l = e.t.replace(/<[^>]+>/g, '').length * 6.4, x0 = bas ? x : x - l / 2;
+      let y = bas ? g.y(t) + 2 : g.y(t) + (e.dy == null ? 16 : e.dy);
+      while (mises.some(m => Math.abs(m.y - y) < 13 && x0 < m.x1 && x0 + l > m.x0)) y -= 14;
+      mises.push({ x0, x1: x0 + l, y });
       s += `<text x="${f1(x)}" y="${f1(y)}" font-size="11.5" font-weight="800" fill="${e.coul || COUL.bande}" text-anchor="${bas ? 'start' : 'middle'}" stroke="#ffffff" stroke-width="3" paint-order="stroke" font-family="${POLICE}">${e.t}</text>`;
     });
     return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="ap-figure ap-ir" role="img" aria-label="${(o.titre || 'Spectre infrarouge').replace(/"/g, '')}">${s}</svg>`;

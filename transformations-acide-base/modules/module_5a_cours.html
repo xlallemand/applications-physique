@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../assets/sommaire.css">
 <link rel="stylesheet" href="../../assets/cours.css">
 <script src="../../assets/sommaire.js"></script>
+<script src="../../assets/calcul-lignes.js"></script>
 <script src="tab.js"></script>
 <script src="../../assets/cours.js"></script>
 <style>
@@ -62,19 +63,19 @@ new COURS.Cours(document.getElementById('etapes'), [
       </div>
       <div class="cours-exemple">
         <p class="cours-exemple-t">Exemples</p>
-        ${TAB.demo(['log(1 000) = log(10<sup>3</sup>)', '= <span class="c">3</span>',
-          `log(0,01) = log(10<sup>${M}2</sup>)`, `= <span class="c">${M}2</span>`,
+        ${TAB.demo(['log(1 000) = log(10<sup>3</sup>)', '= <span class="c">3</span>',
+          `log(0,01) = log(10<sup>${M}2</sup>)`, `= <span class="c">${M}2</span>`,
           'log(10<sup>4,7</sup>) = <span class="c">4,7</span>',
           '10<sup>log 7</sup> = <span class="c">7</span>'])}
         <p class="er-petit">À la calculatrice : touche <b>log</b>.</p>
         <p class="er-petit">La fonction 10<sup>x</sup> est souvent sur la même touche (« 2nde » ou « shift », puis « log »).</p>
       </div>`);
     cours.aToi(c, [
-      nombre('log(100) =', 2, { indice: '100 = 10<sup>2</sup>, et log(10<sup>a</sup>) = a.', solution: 'log(100) = log(10<sup>2</sup>) = 2' }),
-      nombre('log(0,001) =', -3, { indice: `0,001 = 10<sup>${M}3</sup>. Utilise le bouton ± pour un nombre négatif.`, solution: `log(0,001) = log(10<sup>${M}3</sup>) = ${M}3` }),
-      nombre(`log(10<sup>${M}5,2</sup>) =`, -5.2, { tol: 1e-6, indice: 'log(10<sup>a</sup>) = a, même si a n\'est pas un nombre entier.', solution: `log(10<sup>${M}5,2</sup>) = ${M}5,2` }),
-      nombre('10<sup>log 2,5</sup> =', 2.5, { tol: 1e-6, indice: '10<sup>log a</sup> = a : les deux fonctions s\'annulent.', solution: '10<sup>log 2,5</sup> = 2,5' }),
-      nombre('h =', 6, { q: 'Résoudre l\'équation 10<sup>h</sup> = 1 000 000.', indice: 'y = log(x) ⇔ x = 10<sup>y</sup> : ici h = log(1 000 000), et 1 000 000 = 10<sup>6</sup>.', solution: '10<sup>h</sup> = 1 000 000 ⇔ h = log(1 000 000) = log(10<sup>6</sup>) = 6' }),
+      nombre('log(100) =', 2, { indice: '100 = 10<sup>2</sup>, et log(10<sup>a</sup>) = a.', solution: 'log(100) = log(10<sup>2</sup>) = 2' }),
+      nombre('log(0,001) =', -3, { indice: `0,001 = 10<sup>${M}3</sup>. Utilise le bouton ± pour un nombre négatif.`, solution: `log(0,001) = log(10<sup>${M}3</sup>) = ${M}3` }),
+      nombre(`log(10<sup>${M}5,2</sup>) =`, -5.2, { tol: 1e-6, indice: 'log(10<sup>a</sup>) = a, même si a n\'est pas un nombre entier.', solution: `log(10<sup>${M}5,2</sup>) = ${M}5,2` }),
+      nombre('10<sup>log 2,5</sup> =', 2.5, { tol: 1e-6, indice: '10<sup>log a</sup> = a : les deux fonctions s\'annulent.', solution: '10<sup>log 2,5</sup> = 2,5' }),
+      nombre('h =', 6, { q: 'Résoudre l\'équation 10<sup>h</sup> = 1 000 000.', indice: 'y = log(x) ⇔ x = 10<sup>y</sup> : ici h = log(1 000 000), et 1 000 000 = 10<sup>6</sup>.', solution: '10<sup>h</sup> = 1 000 000 ⇔ h = log(1 000 000) = log(10<sup>6</sup>) = 6' }),
     ]);
     return c;
   },
@@ -115,14 +116,15 @@ new COURS.Cours(document.getElementById('etapes'), [
       </div>`);
     // échelle logarithmique : une graduation par puissance de 10
     (function () {
-      const W = 600, H = 96, x0 = 24, pas = (W - 48) / 12;
-      let e = `<line x1="${x0}" y1="40" x2="${W - 24}" y2="40" class="ph-axe"/>`;
+      // sur téléphone, dessin à la largeur de l'écran : les textes gardent leur taille (12 px au moins)
+      const tel = innerWidth < 560, W = tel ? 290 : 600, H = 96, x0 = tel ? 17 : 24, pas = (W - 2 * x0) / 12;
+      let e = `<line x1="${x0}" y1="40" x2="${W - x0}" y2="40" class="ph-axe"/>`;
       for (let n = -6; n <= 6; n++) {
         const x = x0 + (n + 6) * pas;
         e += `<line x1="${x}" y1="32" x2="${x}" y2="48" class="ph-axe"/>`;
-        if (n % 2 === 0) e += `<text x="${x}" y="78" text-anchor="middle" class="ph-graduation" style="font-size:22px">10</text><text x="${x + 13}" y="62" class="ph-graduation" style="font-size:15px">${String(n).replace('-', M)}</text>`;
+        if (n % 2 === 0) e += `<text x="${x}" y="78" text-anchor="middle" class="ph-graduation" style="font-size:${tel ? 14 : 22}px">10</text><text x="${x + (tel ? 8 : 13)}" y="${tel ? 70 : 62}" class="ph-graduation" style="font-size:${tel ? 12 : 15}px">${String(n).replace('-', M)}</text>`;
       }
-      e += `<text x="${x0 - 10}" y="20" class="ph-txt-bleu" style="font-size:19px">0,000 001</text><text x="${W - 8}" y="20" text-anchor="end" class="ph-txt-bleu" style="font-size:19px">1 000 000</text>`;
+      e += `<text x="${x0 - 10}" y="20" class="ph-txt-bleu" style="font-size:${tel ? 13 : 19}px">0,000 001</text><text x="${W - 8}" y="20" text-anchor="end" class="ph-txt-bleu" style="font-size:${tel ? 13 : 19}px">1 000 000</text>`;
       c.querySelector('[data-x="echelle"]').innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="ph-graphe" role="img" aria-label="Échelle logarithmique de 10 puissance −6 à 10 puissance 6">${e}</svg>`;
     })();
     // point mobile sur la courbe
@@ -134,7 +136,7 @@ new COURS.Cours(document.getElementById('etapes'), [
         <line x1="${g.px(x)}" y1="${g.py(y)}" x2="${g.px(0)}" y2="${g.py(y)}" class="ph-lecture"/>
         <circle cx="${g.px(x)}" cy="${g.py(y)}" r="7" class="ph-point-mobile"/>`;
       const xs = x < 1 ? fmt(+x.toPrecision(2)) : fmt(Math.round(x * 100) / 100);
-      lect.innerHTML = `x = ${xs} &nbsp;→&nbsp; log(x) = ${fmt(y, 2)}<br><span class="er-petit">car 10<sup>${fmt(y, 2)}</sup> ≈ ${xs}</span>`;
+      lect.innerHTML = `x = ${xs} &nbsp;→&nbsp; log(x) = ${fmt(y, 2)}<br><span class="er-petit">car 10<sup>${fmt(y, 2)}</sup> ≈ ${xs}</span>`;
     }
     curseur.addEventListener('input', lire);
     lire();
@@ -142,7 +144,7 @@ new COURS.Cours(document.getElementById('etapes'), [
       choix('log(1) = ?', [{ id: '0', label: '0' }, { id: '1', label: '1' }, { id: '10', label: '10' }, { id: 'x', label: 'n\'existe pas' }], '0',
         { melanger: false, indice: '1 = 10<sup>0</sup>.', solution: 'log 1 = log(10<sup>0</sup>) = 0 : la courbe coupe l\'axe des abscisses en x = 1.' }),
       choix('Le nombre log(0,2) est :', [{ id: 'p', label: 'positif' }, { id: 'n', label: 'négatif' }, { id: 'z', label: 'nul' }], 'n',
-        { melanger: false, indice: 'Regarde la courbe : que vaut log x quand x est entre 0 et 1 ?', solution: '0,2 est compris entre 0 et 1, donc log(0,2) &lt; 0 (à la calculatrice : log(0,2) ≈ −0,70).' }),
+        { melanger: false, indice: 'Regarde la courbe : que vaut log x quand x est entre 0 et 1 ?', solution: '0,2 est compris entre 0 et 1, donc log(0,2) &lt; 0 (à la calculatrice : log(0,2) ≈ −0,70).' }),
       choix('Quand x se rapproche de 0 (en restant positif), log(x) :', [
         { id: 'moins', label: `devient de plus en plus négatif : il tend vers ${M}∞` },
         { id: 'zero', label: 'se rapproche de 0' },

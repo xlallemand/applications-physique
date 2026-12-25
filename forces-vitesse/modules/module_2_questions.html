@@ -7,11 +7,13 @@
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
 <link rel="stylesheet" href="../../bilan-forces/modules/bf.css">
+<link rel="stylesheet" href="fv.css">
 <link rel="stylesheet" href="../../assets/sommaire.css">
 <script src="../../assets/sommaire.js"></script>
 <script src="../../cinematique/modules/vecteurs.js"></script>
 <script src="fv.js"></script>
 <script src="../../bilan-forces/modules/bf.js"></script>
+<script src="deltav.js"></script>
 <script src="../../bilan-forces/modules/situations.js"></script>
 </head>
 <body>
@@ -21,8 +23,9 @@
 <script>
 /* ============================================================
    Série du module 2 : 10 questions : trois sommes de forces à tracer
-   (opposées, perpendiculaires, trois forces), deux Δv⃗ à tracer (Σ F⃗ à
-   45° : plusieurs longueurs possibles), deux sens de Σ F⃗ d'après la
+   (opposées, perpendiculaires, trois forces), un Δv⃗ à tracer d'après Σ F⃗
+   (à 45° : plusieurs longueurs possibles), un Δv⃗ à construire à partir de
+   v⃗₁ et v⃗₂ (deltav.js), deux sens de Σ F⃗ d'après la
    variation de la vitesse, Δv⃗ d'après un bilan des forces tout fait
    (situations de bilan-forces/modules/situations.js), rôle de la masse,
    calcul de Δv avec m Δv / Δt ≈ Σ F.
@@ -42,14 +45,14 @@ const A45 = [[[0, 2], [2, 0], [0, -4]], [[-3, 0], [0, 1], [0, 2]], [[-4, 0], [2,
 // sens de Σ F⃗ d'après la variation de la vitesse
 const SENS = [['Une voiture roule en ligne droite vers la droite et freine.', 'arriere', 'Elle ralentit : Δv est vers l\'arrière, donc Σ F aussi.'],
   ['Un cycliste roule en ligne droite et accélère.', 'avant', 'Il accélère : Δv est vers l\'avant, donc Σ F aussi.'],
-  ['Un parachutiste descend verticalement à vitesse constante.', 'nulle', 'Mouvement rectiligne uniforme : Δv = 0, donc Σ F = 0.'],
+  ['Un parachutiste descend verticalement à vitesse constante.', 'nulle', 'Mouvement rectiligne uniforme : Δv = 0, donc Σ F = 0.'],
   ['Un ascenseur monte et ralentit avant de s\'arrêter à l\'étage.', 'arriere', 'Il ralentit : Δv est vers le bas, opposé au mouvement, donc Σ F aussi.'],
-  ['Un train roule en ligne droite à vitesse constante.', 'nulle', 'Mouvement rectiligne uniforme : Δv = 0, donc Σ F = 0.'],
+  ['Un train roule en ligne droite à vitesse constante.', 'nulle', 'Mouvement rectiligne uniforme : Δv = 0, donc Σ F = 0.'],
   ['Une pomme tombe de l\'arbre, de plus en plus vite.', 'avant', 'Elle accélère vers le bas : Δv est dans le sens du mouvement, donc Σ F aussi.']];
 // Δv⃗ d'après un bilan des forces tout fait
-const DIRS = { bas: 'verticale, vers le bas', haut: 'verticale, vers le haut', pente: 'parallèle à la pente, vers le bas de la pente', gauche: 'horizontale, vers la gauche', nul: 'aucune : Δv = 0' };
-const BILANS = [['balle', 'bas', 'Seul le poids s\'exerce : Σ F = P, verticale vers le bas ; Δv aussi (la balle monte de moins en moins vite).'],
-  ['poidsLance', 'bas', 'Seul le poids s\'exerce : Σ F = P, verticale vers le bas ; Δv aussi.'],
+const DIRS = { bas: 'verticale, vers le bas', haut: 'verticale, vers le haut', pente: 'parallèle à la pente, vers le bas de la pente', gauche: 'horizontale, vers la gauche', droite: 'horizontale, vers la droite', nul: 'aucune : Δv = 0' };
+const BILANS = [['balle', 'bas', 'Seul le poids s\'exerce : Σ F = P, verticale vers le bas ; Δv aussi (la balle monte de moins en moins vite).'],
+  ['poidsLance', 'bas', 'Seul le poids s\'exerce : Σ F = P, verticale vers le bas ; Δv aussi.'],
   ['skieurSans', 'pente', 'R<sub>N</sub> et P ne se compensent pas : leur somme est parallèle à la pente, vers le bas ; Δv aussi.'],
   ['glisse', 'pente', 'La brique va de plus en plus vite vers le bas de la pente : Σ F et Δv sont parallèles à la pente, vers le bas.'],
   ['voitureFrein', 'gauche', 'Les réactions perpendiculaires compensent le poids ; il reste les frottements et la force de l\'air, vers l\'arrière (la gauche) : Σ F et Δv sont horizontales, vers la gauche.']];
@@ -57,7 +60,7 @@ const BILANS = [['balle', 'bas', 'Seul le poids s\'exerce : Σ F = P, verticale
 const CALCULS = [[2.0, 3.0, 0.50], [1200, 3600, 2.0], [0.40, 2.0, 0.10], [80, 120, 1.5], [5.0, 8.0, 0.25]];
 
 function somme(theme, l, sol) {
-  return { theme, enonce: `<p>${l.length === 2 ? 'Deux' : 'Trois'} forces s'exercent au point G (1 carreau = 1 N).</p>`, parties: [partieResultante({ forces: fs(l), etendue: 4, solution: `<p>${sol}</p>` })] };
+  return { theme, enonce: `<p>${l.length === 2 ? 'Deux' : 'Trois'} forces s'exercent au point G (1 carreau = 1 N).</p>`, parties: [partieResultante({ forces: fs(l), etendue: 4, solution: `<p>${sol}</p>` })] };
 }
 function dv(l) {
   return { theme: 'Variation de la vitesse', enonce: `<p>${l.length} forces s'exercent sur un palet ; leur somme ${SF} est tracée en noir.</p>`,
@@ -65,32 +68,38 @@ function dv(l) {
 }
 function sens(cas) {
   return { theme: 'Sens de la somme des forces', enonce: `<p>${cas[0]}</p>`, parties: [fq.choix(`Comment est dirigée ${SF} ?`, [o('avant', 'dans le sens du mouvement'), o('arriere', 'dans le sens opposé au mouvement'), o('nulle', 'elle est nulle')], cas[1],
-    { melanger: false, indice: `${SF} a la même direction et le même sens que ${DV} : la vitesse augmente-t-elle, diminue-t-elle, ou reste-t-elle constante ?`, solution: `<p>${cas[2]}</p>` })] };
+    { melanger: false, indices: cas[1] === 'avant' ? {} : { avant: FV.MVT }, indice: `${SF} a la même direction et le même sens que ${DV} : la vitesse augmente-t-elle, diminue-t-elle, ou reste-t-elle constante ?`, solution: `<p>${cas[2]}</p>` })] };
 }
 function bilan(cas) {
+  // explication propre au choix : sens du mouvement, vecteur nul, force oubliée
+  const ind = { nul: 'La vitesse change : ' + DV + ' n\'est pas nul. Les forces dessinées ne se compensent pas.' };
+  if (cas[1] === 'bas') ind.haut = FV.MVT;
+  if (cas[1] === 'gauche') ind.droite = FV.MVT;
+  if (cas[1] === 'pente') ind.bas = 'Ce serait vrai avec le poids seul. Ajoute la réaction du support : la somme est le long de la pente.';
   const s = S[cas[0]], opts = Object.keys(DIRS).map(k => o(k, DIRS[k]));
   return { theme: 'Bilan des forces et variation de la vitesse', enonce: `<p>${s.enonce}</p><div class="bf-sc-cadre">${sceneRemplie(s)}</div><p>Toutes les forces qui s'exercent sur le système sont dessinées.</p>`,
-    parties: [fq.choix(`Quelle est la direction et le sens de ${DV}, entre deux instants voisins ?`, opts, cas[1], { melanger: false, colonne: true, indice: `Fais la somme des forces : ${DV} a la même direction et le même sens que ${SF}.`, solution: `<p>${cas[2]}</p>` })] };
+    parties: [fq.choix(`Quelle est la direction et le sens de ${DV}, entre deux instants voisins ?`, opts, cas[1], { melanger: false, colonne: true, indices: ind, indice: `Fais la somme des forces : ${DV} a la même direction et le même sens que ${SF}.`, solution: `<p>${cas[2]}</p>` })] };
 }
 function masse() {
   const [k, nom] = hasard([[2, 'deux'], [3, 'trois']]);
   return { theme: 'Rôle de la masse', enonce: `<p>Une même somme des forces ${SF} s'exerce pendant la même durée Δt sur deux chariots A et B. Le chariot B a une masse ${nom} fois plus grande que celle de A.</p>`,
-    parties: [fq.choix(`Compare les variations de vitesse Δv<sub>A</sub> et Δv<sub>B</sub> :`, [o('div', `Δv<sub>B</sub> = Δv<sub>A</sub> / ${k}`), o('egal', 'Δv<sub>B</sub> = Δv<sub>A</sub>'), o('mul', `Δv<sub>B</sub> = ${k} × Δv<sub>A</sub>`)], 'div',
-      { melanger: false, indices: { egal: 'La masse compte : m × Δv / Δt ≈ Σ F.', mul: 'Plus la masse est grande, plus il est difficile de changer la vitesse.' }, solution: `<p>m × Δv ≈ Σ F × Δt est le même pour les deux chariots : la masse est ${nom} fois plus grande, donc Δv est ${nom} fois plus petite.</p>` })] };
+    parties: [fq.choix(`Compare les variations de vitesse Δv<sub>A</sub> et Δv<sub>B</sub> :`, [o('div', `Δv<sub>B</sub> = Δv<sub>A</sub> / ${k}`), o('egal', 'Δv<sub>B</sub> = Δv<sub>A</sub>'), o('mul', `Δv<sub>B</sub> = ${k} × Δv<sub>A</sub>`)], 'div',
+      { melanger: false, indices: { egal: 'La masse compte : m × Δv / Δt ≈ Σ F.', mul: 'Plus la masse est grande, plus il est difficile de changer la vitesse.' }, solution: `<p>m × Δv ≈ Σ F × Δt est le même pour les deux chariots : la masse est ${nom} fois plus grande, donc Δv est ${nom} fois plus petite.</p>` })] };
 }
 function calcul() {
   const [m, F, t] = hasard(CALCULS), v = F * t / m;
-  return { theme: 'Calcul de Δv', enonce: `<p>Un système de masse m = ${fmt(m)} kg est soumis à une somme des forces de valeur Σ F = ${fmt(F)} N pendant Δt = ${fmt(t)} s.</p>`,
-    parties: [fq.nombre('Calcule la valeur de la variation de vitesse Δv (m × Δv / Δt ≈ Σ F).', 'Δv ≈', v, 'm/s', { signe: false, calc: true, rel: .02,
-      diag: x => (proche(x, F * m / t, .02) || proche(x, F / (m * t), .02) ? 'Isole Δv : Δv = Σ F × Δt / m.' : proche(x, F / m, .02) ? 'Tu as oublié de multiplier par Δt.' : 'Δv = Σ F × Δt / m.'),
-      solution: calc(`Δv = Σ F × Δt / m = ${fmt(F)} × ${fmt(t)} / ${fmt(m)} = ${c(fmt(+v.toPrecision(3)) + ' m/s')}`) })] };
+  return { theme: 'Calcul de Δv', enonce: `<p>Un système de masse m = ${fmt(m)} kg est soumis à une somme des forces de valeur Σ F = ${fmt(F)} N pendant Δt = ${fmt(t)} s.</p>`,
+    parties: [fq.nombre('Calcule la valeur de la variation de vitesse Δv (m × Δv / Δt ≈ Σ F).', 'Δv ≈', v, 'm/s', { signe: false, calc: true, rel: .02,
+      diag: x => (proche(x, F * m / t, .02) || proche(x, F / (m * t), .02) ? 'Isole Δv : Δv = Σ F × Δt / m.' : proche(x, F / m, .02) ? 'Tu as oublié de multiplier par Δt.' : 'Δv = Σ F × Δt / m.'),
+      solution: calc(`Δv = Σ F × Δt / m = ${fmt(F)} × ${fmt(t)} / ${fmt(m)} = ${c(fmt(+v.toPrecision(3)) + ' m/s')}`) })] };
 }
 
 function tirage() {
   const qs = [somme('Somme de deux forces opposées', hasard(PAIRES), 'Forces opposées : on soustrait ; Σ <span class="vec-nom">F</span> est dans le sens de la plus grande.'),
     somme('Somme de deux forces perpendiculaires', hasard(PERP), 'Forces perpendiculaires : Σ <span class="vec-nom">F</span> est la diagonale du rectangle.'),
     somme('Somme de trois forces', hasard(TRIPLES), 'Les forces opposées se réduisent ; avec la force perpendiculaire, Σ <span class="vec-nom">F</span> est la diagonale du rectangle.')];
-  melanger(A45).slice(0, 2).forEach(l => qs.push(dv(l)));
+  const m = hasard(FV.MVTS);
+  qs.push(dv(hasard(A45)), { theme: 'Construire Δv', enonce: `<p>${m.enonce}</p>${FV.mouvement(m)}`, parties: [FV.partieDeltaV(m), FV.partieSens(m)] });
   melanger(SENS).slice(0, 2).forEach(cas => qs.push(sens(cas)));
   qs.push(bilan(hasard(BILANS)), masse(), calcul());
   return melanger(qs);

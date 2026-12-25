@@ -31,7 +31,7 @@
   <section class="er-card">
     <h3 class="cours-titre">Symbole d'un noyau</h3>
     <div class="cle"><p class="som-formule rad-lisible" id="symbole"></p>
-      <p>Nucléons = protons + neutrons. <b>Z</b> : nombre de protons (fixe l'élément) ; <b>A</b> : nombre de nucléons ; <b>A − Z</b> : nombre de neutrons.</p></div>
+      <p>Nucléons = protons + neutrons. <b>Z</b> : nombre de protons (fixe l'élément) ; <b>A</b> : nombre de nucléons ; <b>A − Z</b> : nombre de neutrons.</p></div>
     <p class="cours-exemple-t">Exemples</p>
     <p class="rad-lisible" id="exemples"></p>
   </section>
@@ -51,7 +51,7 @@
 <script>
 const { nuc } = RAD;
 document.getElementById('symbole').innerHTML = nuc('A', 'Z', 'X');
-document.getElementById('exemples').innerHTML = `${nuc(56, 26, 'Fe')} : 26 protons et 56 − 26 = 30 neutrons ; ${nuc(238, 92, 'U')} : 92 protons et 238 − 92 = 146 neutrons.`;
+document.getElementById('exemples').innerHTML = `${nuc(56, 26, 'Fe')} : 26 protons et 56 − 26 = 30 neutrons ; ${nuc(238, 92, 'U')} : 92 protons et 238 − 92 = 146 neutrons.`;
 document.getElementById('isotopes').innerHTML = `${nuc(12, 6, 'C')}, ${nuc(13, 6, 'C')}, ${nuc(14, 6, 'C')} ; ${nuc(235, 92, 'U')} et ${nuc(238, 92, 'U')} ; ${nuc(1, 1, 'H')}, ${nuc(2, 1, 'H')} (deutérium), ${nuc(3, 1, 'H')} (tritium).`;
 RAD.menu('fiche_1');
 </script>

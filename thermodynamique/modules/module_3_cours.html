@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : résistance thermique — Thermodynamique</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="th.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="th.js"></script>
+<script src="figures.js"></script>
+<script src="../../assets/cours.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page">
+  <div class="er-card">
+    <span class="er-badge">MODULE 3 · COURS</span>
+    <h2 class="er-titre">Résistance thermique d'une paroi</h2>
+    <p class="er-contexte">Une paroi qui sépare deux milieux à des températures différentes est traversée par un flux thermique, par conduction. Ce flux dépend de l'écart de température et de la résistance thermique de la paroi.</p>
+  </div>
+  <div id="etapes"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cours 3 : résistance thermique (reprise mise à niveau de transferts-thermiques, modules 3 et 4).
+   1. Φ = (Tc − Tf) / Rth ; paroi réglable (TH.outilParoi) ; calcul de Φ et de Rth
+   2. Rth = e / (λS) : bon isolant (λ faible, e grand) ; calcul d'une épaisseur
+   3. Parois en couches accolées : les résistances s'ajoutent (plâtre, laine de verre, béton)
+   ============================================================ */
+const { exemple, hasard } = COURS;
+const { o, demo, fmt, cs, sci, fr, proche, CALC, UNITES, Rth } = TH;
+const c = h => `<span class="c">${h}</span>`;
+
+/* ---------- 1. Φ = ΔT / Rth ---------- */
+function etape1(c_) {
+  const carte = c_.carte('1. Φ = (T<sub>c</sub> − T<sub>f</sub>) / R<sub>th</sub>');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p class="crs-formule">Φ = ${fr('T<sub>c</sub> − T<sub>f</sub>', Rth)}</p>
+        <p>Φ : flux à travers la paroi en W, du côté chaud vers le côté froid ; T<sub>c</sub> − T<sub>f</sub> : écart de température en K (même valeur que θ<sub>c</sub> − θ<sub>f</sub> en °C) ; ${Rth} : <b>résistance thermique</b> de la paroi en ${UNITES.Rth}.</p>
+        <p>Plus ${Rth} est grande, plus la paroi est isolante : le flux est plus faible.</p></div>
+    </div>
+    <p class="er-consigne">Change le matériau, l'épaisseur, la surface ou les températures : observe ${Rth} et Φ.</p>
+    ${TH.outilParoi({ e: 0.20, mat: 'beton', S: 10, Tc: 19, Tf: 5 })}
+    ${exemple(`<p>Un mur laisse passer Φ = 30 W quand θ<sub>i</sub> = 19 °C et θ<sub>e</sub> = 10 °C.</p>${demo([`${Rth} = ${fr('T<sub>c</sub> − T<sub>f</sub>', 'Φ')}`, `= ${fr('19 − 10', '30')}`, `= ${c('0,30 K·W<sup>−1</sup>')}`])}`)}`);
+  const [R, ti, te] = hasard([[0.050, 20, 5], [0.12, 19, -3], [0.020, 21, 11], [0.25, 18, 0]]);
+  const phi = (ti - te) / R;
+  c_.aToi(carte, [
+    { titre: 'Calcule le flux', enonce: `<p>Une paroi de résistance thermique ${Rth} = ${TH.donnee(R)} ${UNITES.Rth} sépare l'intérieur (${fmt(ti)} °C) de l'extérieur (${fmt(te)} °C).</p>`, parties: [
+      { type: 'choix', q: 'Le flux thermique traverse la paroi :', options: [o('i', 'de l\'intérieur vers l\'extérieur'), o('e', 'de l\'extérieur vers l\'intérieur')], bonne: 'i', indice: 'Du côté chaud vers le côté froid.', solution: '<p>Du chaud (intérieur) vers le froid (extérieur).</p>' },
+      { type: 'nombre', q: 'Calcule Φ.', label: 'Φ =', valeur: phi, rel: .01, unite: 'W' + CALC, signe: false,
+        diag: v => (proche(v, (ti - te) * R, .02) ? `Φ = écart de température divisé par ${Rth}.` : proche(v, (ti - te + 273.15) / R, .02) || proche(v, (ti + te) / R, .02) ? 'Utilise l\'écart de température T<sub>c</sub> − T<sub>f</sub>.' : `Φ = (T<sub>c</sub> − T<sub>f</sub>) / ${Rth}.`),
+        solution: demo([`Φ = ${fr('T<sub>c</sub> − T<sub>f</sub>', Rth)}`, `= ${fr(`${fmt(ti)} − ${TH.par(te)}`, TH.donnee(R))}`, `≈ ${cs(phi, 2)} W`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 2. Rth = e / (λS) ---------- */
+function etape2(c_) {
+  const carte = c_.carte('2. Ce qui fait une bonne isolation');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p class="crs-formule">${Rth} = ${fr('e', 'λ S')}</p>
+        <p>(fournie) e : épaisseur en m ; S : surface en m<sup>2</sup> ; λ : <b>conductivité thermique</b> du matériau en ${UNITES.lam}.</p>
+        <p>Un bon isolant a une conductivité λ <b>faible</b> ; plus il est <b>épais</b>, mieux il isole.</p></div>
+      <p>Ordres de grandeur de λ : béton 1,75 ; brique 0,84 ; bois 0,15 ; laine de verre 0,035 ; polystyrène extrudé 0,033 (${UNITES.lam}).</p>
+    </div>
+    ${exemple(`<p>Panneau de laine de verre : e = 10 cm, S = 20 m<sup>2</sup>, λ = 0,035 ${UNITES.lam}.</p>${demo([`${Rth} = ${fr('e', 'λ S')}`, `= ${fr('0,10', '0,035 × 20')}`, `≈ ${c('0,14 K·W<sup>−1</sup>')}`])}`)}`);
+  const [nom, lam, S, R] = hasard([['de polystyrène extrudé', 0.033, 80, 0.0675], ['de laine de verre', 0.035, 20, 0.20], ['de liège expansé', 0.042, 50, 0.10]]);
+  const e = R * lam * S;
+  c_.aToi(carte, [
+    { titre: 'Choisis et calcule', parties: [
+      { type: 'choix', q: 'Pour isoler, quel matériau choisir, à épaisseur égale ?', options: [o('p', 'polystyrène (λ = 0,033)'), o('b', 'bois (λ = 0,15)'), o('t', 'béton (λ = 1,75)')], bonne: 'p',
+        indice: `${Rth} = e/(λS) : plus λ est faible, plus ${Rth} est grande.`, solution: '<p>La plus faible conductivité thermique : le polystyrène.</p>' },
+      { type: 'nombre', q: `On veut un panneau ${nom} (λ = ${fmt(lam)} ${UNITES.lam}) de surface ${TH.donnee(S)} m<sup>2</sup> et de résistance ${Rth} = ${TH.donnee(R)} ${UNITES.Rth}. Quelle épaisseur faut-il, en cm ?`, label: 'e =', valeur: e * 100, rel: .02, unite: 'cm' + CALC, signe: false,
+        diag: v => (proche(v, e, .03) ? 'Tu as la réponse en m : convertis en cm.' : proche(v, R / (lam * S) * 100, .03) ? `e = ${Rth} × λ × S (on multiplie).` : `On isole e dans ${Rth} = e/(λS) : e = ${Rth} λ S.`),
+        solution: demo([`e = ${Rth} λ S`, `= ${TH.donnee(R)} × ${fmt(lam)} × ${TH.donnee(S)}`, `≈ ${cs(e, 2)} m`, `= ${cs(e * 100, 2)} cm`]) }] },
+  ]);
+  return carte;
+}
+
+/* ---------- 3. Parois composées ---------- */
+function etape3(c_) {
+  const carte = c_.carte('3. Paroi en plusieurs couches');
+  c_.ajouter(carte, `<div class="cours-bloc">
+      <div class="cle"><p>Pour des couches <b>accolées</b>, traversées l'une après l'autre par le même flux, les résistances thermiques <b>s'ajoutent</b> :</p><p class="crs-formule">${Rth} = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub></p></div>
+    </div>
+    ${TH.paroiCouches({ couches: [{ nom: 'béton', motif: 'beton', R: '0,013' }, { nom: 'laine', motif: 'isolant', R: '0,125' }, { nom: 'plâtre', motif: 'platre', R: '0,039' }], chaud: 'd', Tc: '20 °C', Tf: '5 °C', aria: 'Mur de 20 m² : béton, laine de verre, plâtre ; intérieur à 20 °C, extérieur à 5 °C ; flux de l\'intérieur vers l\'extérieur' })}
+    ${exemple(`<p>Mur de 20 m<sup>2</sup> (résistances en ${UNITES.Rth}), intérieur à 20 °C, extérieur à 5 °C.</p>${demo([`${Rth} = 0,013 + 0,125 + 0,039`, '= 0,177 K·W<sup>−1</sup>', `Φ = ${fr('20 − 5', '0,177')}`, `≈ ${c('84,7 W')}`, `> avec le béton seul : ${fr('15', '0,013')} ≈ 1,2 × 10<sup>3</sup> W, 14 fois plus`])}`)}
+    <div class="ph-lien-app"><p>Pour aller plus loin (parois composées, double vitrage) :</p>
+      <span class="er-actions" style="margin:0"><a class="btn-small" href="../../transferts-thermiques/index.html" target="_blank" rel="noopener">Transferts thermiques ↗</a></span></div>`);
+  const [r1, r2, ti, te] = hasard([[0.010, 0.090, 20, 0], [0.020, 0.18, 19, 4], [0.0060, 0.044, 21, -4]]);
+  const Rt = r1 + r2, phi = (ti - te) / Rt;
+  c_.aToi(carte, [
+    { titre: 'Mur isolé', enonce: `<p>Un mur (${Rth} = ${TH.donnee(r1)} ${UNITES.Rth}) est doublé d'un isolant (${Rth} = ${TH.donnee(r2)} ${UNITES.Rth}). Intérieur : ${fmt(ti)} °C ; extérieur : ${fmt(te)} °C.</p>`, parties: [
+      { type: 'nombre', q: 'Calcule la résistance thermique totale.', label: `${Rth} =`, valeur: Rt, rel: .005, unite: UNITES.Rth, signe: false,
+        diag: () => 'Les couches sont accolées : les résistances s\'ajoutent.', solution: `<p>${Rth} = ${TH.donnee(r1)} + ${TH.donnee(r2)} = ${TH.donnee(+Rt.toFixed(4))} ${UNITES.Rth}.</p>` },
+      { type: 'nombre', q: 'Calcule le flux à travers le mur isolé.', label: 'Φ =', valeur: phi, rel: .01, unite: 'W' + CALC, signe: false,
+        diag: v => (proche(v, (ti - te) / r1, .02) ? 'Utilise la résistance totale, pas celle du mur seul.' : `Φ = (T<sub>c</sub> − T<sub>f</sub>) / ${Rth}.`),
+        solution: demo([`Φ = ${fr('T<sub>c</sub> − T<sub>f</sub>', Rth)}`, `= ${fr(`${fmt(ti)} − ${TH.par(te)}`, TH.donnee(+Rt.toFixed(4)))}`, `≈ ${cs(phi, 2)} W`]) }] },
+  ], 'Ce qu\'il faut retenir →');
+  return carte;
+}
+
+function aRetenir(c_) {
+  const carte = c_.carte('À retenir');
+  c_.ajouter(carte, `<div class="cle"><p class="crs-formule">Φ = ${fr('T<sub>c</sub> − T<sub>f</sub>', Rth)}</p><p>Φ en W, du chaud vers le froid ; écart de température en K (ou en °C) ; ${Rth} en ${UNITES.Rth}.</p></div>
+    <div class="cle"><p class="th-nobr">${Rth} = ${fr('e', 'λ S')}</p><p>(fournie) Bon isolant : λ faible, e grande. Couches accolées : les résistances s'ajoutent.</p></div>
+    <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_3_questions.html">Questions sur la résistance thermique →</a>
+      <a class="btn-secondary" style="text-decoration:none" href="fiche_3.html">Fiche récapitulative</a></div>`);
+  return carte;
+}
+
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+TH.menu('module_3_cours');
+</script>
+</body>
+</html>

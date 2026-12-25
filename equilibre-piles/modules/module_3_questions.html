@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="chimie">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 : questions — Équilibre chimique et piles</title>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../equilibrer-reactions/modules/er.css">
+<link rel="stylesheet" href="ep.css">
+<link rel="stylesheet" href="../../assets/sommaire.css">
+<script src="../../assets/sommaire.js"></script>
+<script src="ep.js"></script>
+<script src="figures.js"></script>
+</head>
+<body>
+<div id="app-nav"></div>
+<div class="er-page" id="app"></div>
+
+<script>
+/* ============================================================
+   Série du module 3 : 10 questions (piles et valeurs tirées au hasard).
+   1. anode et cathode                   2. borne − d'une pile
+   3. sens des électrons                 4. ions du pont salin
+   5. polarité lue au voltmètre ou à l'ampèremètre (tirage au sort)
+   6. équation de fonctionnement         7. Q = I × Δt
+   8. n(e⁻) à partir de x_max            9. capacité et durée de fonctionnement
+   10. pile usée
+   ============================================================ */
+const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, E, COUL, figPile } = EP;
+const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .02, calc: true, signe: false, cs: 2 }, opts);
+const sc = (q, label, valeur, unite, opts) => Object.assign({ type: 'sci', q, label, valeur, unite, calc: true, cs: 2 }, opts);
+const F = 96500;
+// piles : métal oxydé (a), métal de la cathode (b), demi-équations, équation de fonctionnement et erreurs
+const PILES = [
+  { a: 'Zn', b: 'Cu', ox: `Zn = Zn<sup>2+</sup> + 2 ${E}`, red: `Cu<sup>2+</sup> + 2 ${E} = Cu`, eq: 'Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu', f1: 'Zn<sup>2+</sup> + Cu → Zn + Cu<sup>2+</sup>', f2: `Zn + Cu<sup>2+</sup> + 2 ${E} → Zn<sup>2+</sup> + Cu` },
+  { a: 'Cu', b: 'Ag', ox: `Cu = Cu<sup>2+</sup> + 2 ${E}`, red: `Ag<sup>+</sup> + ${E} = Ag`, eq: 'Cu + 2 Ag<sup>+</sup> → Cu<sup>2+</sup> + 2 Ag', f1: 'Cu + Ag<sup>+</sup> → Cu<sup>2+</sup> + Ag', f2: 'Cu<sup>2+</sup> + 2 Ag → Cu + 2 Ag<sup>+</sup>' },
+  { a: 'Al', b: 'Cu', ox: `Al = Al<sup>3+</sup> + 3 ${E}`, red: `Cu<sup>2+</sup> + 2 ${E} = Cu`, eq: '2 Al + 3 Cu<sup>2+</sup> → 2 Al<sup>3+</sup> + 3 Cu', f1: 'Al + Cu<sup>2+</sup> → Al<sup>3+</sup> + Cu', f2: '3 Al + 2 Cu<sup>2+</sup> → 3 Al<sup>3+</sup> + 2 Cu' },
+  { a: 'Fe', b: 'Ag', ox: `Fe = Fe<sup>2+</sup> + 2 ${E}`, red: `Ag<sup>+</sup> + ${E} = Ag`, eq: 'Fe + 2 Ag<sup>+</sup> → Fe<sup>2+</sup> + 2 Ag', f1: 'Fe + Ag<sup>+</sup> → Fe<sup>2+</sup> + Ag', f2: 'Fe<sup>2+</sup> + 2 Ag → Fe + 2 Ag<sup>+</sup>' },
+];
+const DE = { Cu: 'de cuivre', Zn: 'de zinc', Ag: 'd\'argent' };   // « électrode d'argent »
+const DEMI = m => ({ electrode: m, sol: { Zn: 'Zn<sup>2+</sup>', Cu: 'Cu<sup>2+</sup>', Ag: 'Ag<sup>+</sup>', Al: 'Al<sup>3+</sup>', Fe: 'Fe<sup>2+</sup>', Ni: 'Ni<sup>2+</sup>' }[m],
+  couleur: m === 'Cu' ? COUL.bleu : COUL.solution, metal: m === 'Cu' ? COUL.cuivre : m === 'Ag' ? COUL.argent : COUL.zinc });
+
+function anode() {
+  const [q, b, opts, ind] = hasard([
+    ['À l\'anode d\'une pile a lieu :', 'ox', [o('ox', 'une oxydation'), o('red', 'une réduction')], 'Anode : oxydation ; cathode : réduction.'],
+    ['La cathode d\'une pile est :', 'p', [o('p', 'la borne +'), o('m', 'la borne −')], 'La cathode reçoit les électrons : c\'est la borne +.'],
+    ['L\'anode d\'une pile est :', 'm', [o('p', 'la borne +'), o('m', 'la borne −')], 'L\'anode cède des électrons au circuit : c\'est la borne −.'],
+  ]);
+  return { theme: 'Anode et cathode', parties: [fq.choix(q, opts, b, { indice: ind, solution: `<p>${ind}</p>` })] };
+}
+function borne() {
+  const P = hasard(PILES);
+  return { theme: 'Polarité', enonce: `<p>Dans une pile ${P.a}-${P.b}, le métal ${P.a} est oxydé : ${P.ox}.</p>`,
+    parties: [fq.choix('La borne − de la pile est l\'électrode de :', [o('a', P.a), o('b', P.b)], 'a', { 
+      indice: 'Le métal oxydé est l\'anode, borne −.', solution: `<p>${P.a} est oxydé : c'est l'anode, borne −.</p>` })] };
+}
+function electrons() {
+  const P = hasard(PILES);
+  return { theme: 'Sens des électrons', enonce: `<p>Pile ${P.a}-${P.b} : ${P.a} est la borne −.</p>`,
+    parties: [fq.choix('Dans le circuit extérieur, les électrons vont :', [o('ab', `de ${P.a} vers ${P.b}`), o('ba', `de ${P.b} vers ${P.a}`)], 'ab', { 
+        indice: 'Ils partent de la borne −.', solution: `<p>De la borne − (${P.a}) vers la borne + (${P.b}).</p>` }),
+      fq.choix('Le courant électrique va :', [o('ab', `de ${P.a} vers ${P.b}`), o('ba', `de ${P.b} vers ${P.a}`)], 'ba', { 
+        indice: 'Le courant circule en sens inverse des électrons.', solution: `<p>De la borne + (${P.b}) vers la borne − (${P.a}).</p>` })] };
+}
+function pont() {
+  const P = hasard(PILES);
+  return { theme: 'Pont salin', enonce: `<p>Pile ${P.a}-${P.b} : ${P.a} est oxydé. Le pont salin contient des ions K<sup>+</sup> et NO<sub>3</sub><sup>−</sup>.</p>`,
+    parties: [{ type: 'grille', q: 'Vers quelle demi-pile se déplace chaque ion ?', options: [o('a', `vers ${P.a}`), o('b', `vers ${P.b}`)],
+      lignes: [{ id: 'k', label: 'K<sup>+</sup> (cation)', bonne: 'b', indices: { a: 'Les cations vont vers la cathode.' } },
+        { id: 'n', label: 'NO<sub>3</sub><sup>−</sup> (anion)', bonne: 'a', indices: { b: 'Les anions vont vers l\'anode (c\'est contre-intuitif).' } }],
+      solution: `<p>Anions vers l'anode (${P.a}), cations vers la cathode (${P.b}).</p>` }] };
+}
+function voltmetre() {
+  const [g, d, com, val, moins] = hasard([['Zn', 'Cu', 'g', '+1,10 V', 'Zn'], ['Zn', 'Cu', 'd', '−1,10 V', 'Zn'], ['Cu', 'Ag', 'g', '+0,46 V', 'Cu'], ['Cu', 'Ag', 'd', '−0,46 V', 'Cu']]);
+  return { theme: 'Polarité au voltmètre', enonce: `<p>La borne COM du voltmètre est reliée à l'électrode ${DE[com === 'g' ? g : d]} ; il affiche ${val}.</p>`,
+    figure: z => { z.innerHTML = figPile({ g: DEMI(g), d: DEMI(d), appareil: 'V', com, anode: null }); },
+    parties: [fq.choix('La borne − de la pile est l\'électrode de :', [o(g, g), o(d, d)], moins, { melanger: false,
+      indice: 'U = V<sub>borne V</sub> − V<sub>COM</sub> : valeur positive, COM est relié à la borne − ; valeur négative, à la borne +.',
+      solution: `<p>${val[0] === '+' ? 'Valeur positive : COM est relié à la borne −' : 'Valeur négative : COM est relié à la borne +'}. Borne − : ${moins}.</p>` })] };
+}
+function amperemetre() {
+  const [g, d, com, val, moins] = hasard([['Cu', 'Ag', 'g', '+25 mA', 'Cu'], ['Cu', 'Ag', 'd', '−25 mA', 'Cu'], ['Zn', 'Cu', 'g', '+40 mA', 'Zn'], ['Zn', 'Cu', 'd', '−40 mA', 'Zn']]);
+  return { theme: 'Polarité à l\'ampèremètre', enonce: `<p>La borne COM de l'ampèremètre est reliée à l'électrode ${DE[com === 'g' ? g : d]} ; il affiche ${val}.</p>`,
+    figure: z => { z.innerHTML = figPile({ g: DEMI(g), d: DEMI(d), appareil: 'mA', com, R: true, anode: null }); },
+    parties: [fq.choix('La borne − de la pile est l\'électrode de :', [o(g, g), o(d, d)], moins, { melanger: false,
+      indice: 'Valeur positive : le courant entre par mA et sort par COM. Le courant va de la borne + vers la borne − dans le circuit extérieur.',
+      solution: `<p>Le courant va de ${moins === g ? d : g} vers ${moins} dans le circuit extérieur : ${moins} est la borne −.</p>` })] };
+}
+function equation() {
+  const P = hasard(PILES);
+  return { theme: 'Équation de fonctionnement', enonce: `<p>Pile ${P.a}-${P.b} : à l'anode, ${P.ox} ; à la cathode, ${P.red}.</p>`,
+    parties: [fq.choix('Équation de fonctionnement :', [o('ok', P.eq), o('f1', P.f1), o('f2', P.f2)], 'ok', { colonne: true,
+      indices: { f1: 'Il faut autant d\'électrons cédés que captés : multiplie les demi-équations.', f2: 'Vérifie les réactifs, les produits et les électrons (ils ne figurent pas dans l\'équation).' },
+      solution: `<p>${P.eq}</p>` })] };
+}
+function charge() {
+  const [I, dtTxt, dt] = hasard([[0.20, '2,0 h', 7200], [0.050, '30 min', 1800], [1.5, '10 min', 600], [0.30, '1 h 30 min', 5400]]);
+  const Q = I * dt;
+  return { theme: 'Q = I × Δt', enonce: `<p>Une pile débite un courant de ${EP.donnee(I)} A pendant ${dtTxt}.</p>`,
+    parties: [sc('Calcule la charge Q qui a circulé.', 'Q =', Q, 'C', {
+      diag: v => (proche(v, I * dt / 60, .03) || proche(v, I * dt / 3600, .03) ? 'Convertis la durée en secondes.' : 'Q = I × Δt, avec Δt en s.'),
+      solution: demo([`Δt = ${dtTxt}`, `= ${fmt(dt)} s`, 'Q = I × Δt', `= ${EP.donnee(I)} × ${fmt(dt)}`, `= ${sci(Q, 2)} C`]) })] };
+}
+function electronsEchanges() {
+  const [P, xm] = hasard([[PILES[0], 0.020], [PILES[1], 0.025], [PILES[2], 8.0e-3], [PILES[3], 0.015]]);
+  const ne = { Zn: 2, Cu: 2, Al: 6, Fe: 2 }[P.a], n = ne * xm;
+  return { theme: 'Quantité d\'électrons', enonce: `<p>Pile ${P.a}-${P.b} : ${P.eq}, avec x<sub>max</sub> = ${sci(xm, 2)} mol.</p><p>${P.ox} ; ${P.red}</p>`,
+    parties: [sc(`Calcule la quantité d'électrons échangés n(${E}).`, `n(${E}) =`, n, 'mol', { calc: false,
+      diag: v => (proche(v, xm, .02) ? 'Combien d\'électrons sont échangés pour un avancement x ? Regarde la demi-équation multipliée.' : `n(${E}) = ${ne} x<sub>max</sub>.`),
+      solution: demo([P.a === 'Al' ? `> 2 × (${P.ox}) : 6 électrons cédés par avancement x` : `> ${P.ox} : ${ne} électrons par avancement x`, `n(${E}) = ${ne} x<sub>max</sub>`, `= ${sci(n, 2)} mol`]) })] };
+}
+function capacite() {
+  const [n, I] = hasard([[0.050, 0.20], [0.10, 0.25], [2.0e-2, 0.10], [0.060, 0.50]]);
+  const Q = n * F, dt = Q / I;
+  return { theme: 'Capacité et durée', enonce: `<p>Une pile peut échanger au plus n(${E}) = ${sci(n, 2)} mol d'électrons. Elle débite I = ${fmt(I * 1000)} mA. F = 9,65 × 10<sup>4</sup> C·mol<sup>−1</sup>.</p>`,
+    parties: [sc('Calcule sa capacité Q<sub>max</sub>.', 'Q<sub>max</sub> =', Q, 'C', { diag: () => `Q<sub>max</sub> = n(${E}) × F.`, solution: demo([`Q<sub>max</sub> = n(${E}) × F`, `= ${sci(n, 2)} × 9,65 × 10<sup>4</sup>`, `≈ ${sci(Q, 2)} C`]) }),
+      nb('Calcule sa durée de fonctionnement, en heures.', 'Δt =', dt / 3600, 'h', { affiche: cs(dt / 3600, 2),
+        diag: v => (proche(v, dt, .03) ? 'Divise par 3 600 pour avoir des heures.' : proche(v, Q / (I * 1000) / 3600, .03) ? 'L\'intensité doit être en ampères.' : 'Δt = Q<sub>max</sub> / I (en s), puis divise par 3 600.'),
+        solution: demo(['Δt = Q<sub>max</sub> / I', `= ${fr(sci(Q, 2), EP.donnee(I))}`, `≈ ${sci(dt, 2)} s`, `≈ ${cs(dt / 3600, 2)} h`]) })] };
+}
+
+function usee() {
+  // pile qui débite, puis pile usée : lien entre Q_r et K
+  const P = hasard(PILES);
+  return { theme: 'Pile usée', enonce: `<p>Une pile ${P.a}-${P.b} a débité longtemps. Elle ne débite plus : I = 0.</p>`,
+    parties: [fq.choix('Que vaut Q<sub>r</sub> ?', [o('k', 'Q<sub>r</sub> = K'), o('0', 'Q<sub>r</sub> = 0'), o('m', 'Q<sub>r</sub> < K'), o('i', 'la même valeur qu\'au départ, Q<sub>r,i</sub>')], 'k', {
+      indices: { 0: 'Q<sub>r</sub> = 0 voudrait dire qu\'aucun produit ne s\'est formé.', m: 'Si Q<sub>r</sub> < K, le système évolue encore : la pile débite.', i: 'Quand la pile débite, les concentrations changent : Q<sub>r</sub> aussi.' },
+      solution: '<p>Plus d\'évolution : le système est à l\'équilibre, donc Q<sub>r</sub> = K. La pile est usée.</p>' })] };
+}
+
+EP.serie({
+  app: document.getElementById('app'),
+  badge: 'MODULE 3 · QUESTIONS', titre: 'Piles',
+  intro: '<p class="er-contexte">Anode et cathode, sens des électrons et des ions, polarité mesurée, équation de fonctionnement, capacité et durée de fonctionnement, pile usée. Les piles et les valeurs changent à chaque série.</p>',
+  questions: () => [anode(), borne(), electrons(), pont(), hasard([voltmetre, amperemetre])(), equation(), charge(), electronsEchanges(), capacite(), usee()],
+  revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' },
+  suite: { href: 'module_4.html', label: 'Exercices 1 à 10 →' },
+});
+EP.menu('module_3_questions');
+</script>
+</body>
+</html>

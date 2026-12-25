@@ -17,7 +17,7 @@
 <div id="app-nav"></div>
 <div class="er-page">
   <div class="er-card">
-    <span class="er-badge">MODULE 4 · COURS 2 / 3</span>
+    <span class="er-badge">MODULE 4 · COURS 2 / 3</span>
     <h2 class="er-titre">Applications médicales</h2>
     <p class="er-contexte">« Après les rayons qui dévoilent, les rayons qui soignent » : la radioactivité sert à <b>voir</b> l'intérieur du corps (scintigraphie) et à <b>soigner</b> (radiothérapie).</p>
   </div>
@@ -40,8 +40,8 @@ function etape1(c_) {
   const carte = c_.carte('1. Voir et soigner');
   c_.ajouter(carte, `<div class="cours-bloc">
       <div class="cle"><p><b class="cle-titre">Scintigraphie</b> (imagerie) : on injecte ou on fait avaler au patient un <b>traceur radioactif</b>, qui se fixe sur l'organe à étudier. Un détecteur (gamma-caméra) enregistre les rayonnements γ émis : on obtient une image du fonctionnement de l'organe.</p>
-        <p>Exemple : la thyroïde fixe l'iode ; avec de l'<b>iode 131</b> (β<sup>−</sup> et γ, ${T12} = 8 jours), on visualise une thyroïde qui fonctionne mal.</p></div>
-      <div class="cle"><p><b class="cle-titre">Radiothérapie</b> : les rayonnements détruisent les cellules cancéreuses. En <b>curiethérapie</b>, une source radioactive est placée au contact de la tumeur : fils d'<b>iridium 192</b> (${T12} ≈ 74 jours), grains d'<b>iode 125</b> (${T12} ≈ 60 jours, cancer de la prostate).</p></div>
+        <p>Exemple : la thyroïde fixe l'iode ; avec de l'<b>iode 131</b> (β<sup>−</sup> et γ, ${T12} = 8 jours), on visualise une thyroïde qui fonctionne mal.</p></div>
+      <div class="cle"><p><b class="cle-titre">Radiothérapie</b> : les rayonnements détruisent les cellules cancéreuses. En <b>curiethérapie</b>, une source radioactive est placée au contact de la tumeur : fils d'<b>iridium 192</b> (${T12} ≈ 74 jours), grains d'<b>iode 125</b> (${T12} ≈ 60 jours, cancer de la prostate).</p></div>
       <p>On choisit des isotopes de demi-vie courte : leur activité diminue vite une fois l'examen ou le traitement terminé.</p>
     </div>
     ${exemple(`<p class="crs-calc tn-lisible">${equation([n(131, 53)], [n(131, 54), n(0, -1, 'e')])}</p>
@@ -54,10 +54,10 @@ function etape1(c_) {
       options: [o('g', 'le rayonnement γ émis par le traceur'), o('a', 'les particules α émises par le traceur'), o('x', 'des rayons X envoyés à travers le patient')], bonne: 'g',
       indices: { a: 'Les particules α sont arrêtées dans le corps : elles ne sortent pas.', x: 'Ça, c\'est la radiographie : en scintigraphie, la source est dans le patient.' },
       solution: 'Le rayonnement γ, très pénétrant, sort du corps et est détecté.' }] },
-    { titre: 'Activité restante', enonce: `<p>Un patient a reçu une dose d'iode 131 (${T12} = 8 jours) d'activité A<sub>0</sub> = ${fmt(A0)} MBq.</p>`,
-      parties: [{ type: 'nombre', q: `Quelle est l'activité de cette dose au bout de ${j} jours ?`, label: 'A =', valeur: A, rel: .02, unite: 'MBq' + CALC, signe: false,
-        diag: v => (proche(v, A0 / (2 * j / 8), .03) ? `${j / 8} demi-vies : on divise ${j / 8} fois par 2, donc par 2<sup>${j / 8}</sup>.` : `${j} jours = ${j / 8} demi-vies : A = A<sub>0</sub>/2<sup>${j / 8}</sup>.`),
-        solution: demo([`${j} / 8 = ${j / 8} demi-vie${j > 8 ? 's' : ''}`, `A = ${fmt(A0)} / 2<sup>${j / 8}</sup>`, `= ${c(fmt(A) + ' MBq')}`]) }] },
+    { titre: 'Activité restante', enonce: `<p>Un patient a reçu une dose d'iode 131 (${T12} = 8 jours) d'activité A<sub>0</sub> = ${fmt(A0)} MBq.</p>`,
+      parties: [{ type: 'nombre', q: `Quelle est l'activité de cette dose au bout de ${j} jours ?`, label: 'A =', valeur: A, rel: .02, unite: 'MBq' + CALC, signe: false,
+        diag: v => (proche(v, A0 / (2 * j / 8), .03) ? `${j / 8} demi-vies : on divise ${j / 8} fois par 2, donc par 2<sup>${j / 8}</sup>.` : `${j} jours = ${j / 8} demi-vies : A = A<sub>0</sub>/2<sup>${j / 8}</sup>.`),
+        solution: demo([`${j} / 8 = ${j / 8} demi-vie${j > 8 ? 's' : ''}`, `A = ${fmt(A0)} / 2<sup>${j / 8}</sup>`, `= ${c(fmt(A) + ' MBq')}`]) }] },
     { titre: 'Radiothérapie', parties: [{ type: 'choix', q: 'En curiethérapie, la source radioactive est placée :', colonne: true,
       options: [o('ok', 'au contact de la tumeur'), o('loin', 'loin du patient'), o('bouche', 'dans la boisson du patient')], bonne: 'ok',
       indices: { loin: 'En curiethérapie, on veut irradier la tumeur au plus près, en épargnant le reste.', bouche: 'Les fils d\'iridium et les grains d\'iode 125 sont implantés dans ou contre la tumeur.' },
@@ -76,9 +76,9 @@ function etape2(c_) {
         <li><b>1914-1918</b> : Marie Curie équipe des voitures d'appareils de radiographie, les « <b>Petites Curies</b> », pour soigner les blessés près du front.</li>
         <li>Dès le début du XX<sup>e</sup> siècle, le radium sert à traiter des tumeurs : « après les rayons qui dévoilent (les rayons X), les rayons qui soignent ».</li></ul>
     </div>
-    ${exemple('<p>Le becquerel (Bq), unité d\'activité, honore Henri Becquerel ; l\'ancienne unité, le curie (Ci), honorait Pierre et Marie Curie : 1 Ci = 3,7 × 10<sup>10</sup> Bq, l\'activité d\'un gramme de radium.</p>')}`);
+    ${exemple('<p>Le becquerel (Bq), unité d\'activité, honore Henri Becquerel ; l\'ancienne unité, le curie (Ci), honorait Pierre et Marie Curie : 1 Ci = 3,7 × 10<sup>10</sup> Bq, l\'activité d\'un gramme de radium.</p>')}`);
   c_.aToi(carte, [
-    { titre: 'Histoire', parties: [{ type: 'choix', q: 'Quel élément Marie et Pierre Curie ont-ils nommé d\'après le pays natal de Marie Curie ?', melanger: false,
+    { titre: 'Histoire', parties: [{ type: 'choix', q: 'Quel élément Marie et Pierre Curie ont-ils nommé d\'après le pays natal de Marie Curie ?',
       options: [o('po', 'le polonium'), o('ra', 'le radium'), o('u', 'l\'uranium')], bonne: 'po',
       indices: { ra: 'Le radium doit son nom à son rayonnement intense.', u: 'L\'uranium était connu bien avant (1789) ; c\'est sur lui que Becquerel a découvert la radioactivité.' },
       solution: 'Le polonium, d\'après la Pologne.' }] },

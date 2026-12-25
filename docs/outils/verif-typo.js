@@ -3,6 +3,9 @@
 //
 // Usage :  node docs/outils/verif-typo.js DOSSIER_OU_PAGE.html...
 //   ex. :  node docs/outils/verif-typo.js periode-frequence
+//   --egal : contrôle aussi les espaces de part et d'autre de = et / (charte §7),
+//            même quand le signe touche une balise ; dans un test Playwright :
+//            await contexte.addInitScript('window.__typoEgal = true');
 // Chaque page est ouverte (1280 px) ; tout texte affiché pendant le chargement
 // est examiné. Pour couvrir les messages qui n'apparaissent qu'après une
 // réponse (erreurs, corrections), ajouter SURVEILLANCE aux tests Playwright :
@@ -19,7 +22,19 @@ const SURVEILLANCE = `(() => {
   window.__typo = [];
   // ponctuation double précédée d'autre chose qu'une espace insécable
   const R = /(\\S)([ \\t\\n]*)([:;?!])(?=[\\s\\u00a0\\u202f<]|$)|«(?![\\u00a0\\u202f])|(?<![\\u00a0\\u202f])»/g;
+  // espace ordinaire (donc coupable en fin de ligne) à côté de = ou /
+  const RE = /[ \\t\\n]+[=\/≈≠≤≥](?=[\\s\\u00a0]|$)|(?:^|[\\s\\u00a0])[=\/≈≠≤≥][ \\t\\n]+/g;
+  function egal(t, ou) {
+    if (!window.__typoEgal || !t) return;
+    RE.lastIndex = 0;
+    let m;
+    while ((m = RE.exec(t))) {
+      const ext = t.slice(Math.max(0, m.index - 20), m.index + 18).replace(/\\s+/g, ' '), cle = ou + '=' + ext;
+      if (!vus.has(cle)) { vus.add(cle); window.__typo.push(ou + ' (= ou /) : ' + ext); }
+    }
+  }
   function examiner(t, ou) {
+    egal(t, ou);
     if (!t || !/[:;?!«»]/.test(t)) return;
     R.lastIndex = 0;
     let m;
@@ -61,7 +76,8 @@ const releve = page => page.evaluate(() => window.__typo || []);
 
 async function principal(args) {
   const { chromium } = require('playwright');
-  const pages = [];
+  const pages = [], egal = args.indexOf('--egal') >= 0;
+  args = args.filter(a => a !== '--egal');
   for (const a of args) {
     if (fs.statSync(a).isDirectory()) {
       (function tour(d) {
@@ -75,6 +91,7 @@ async function principal(args) {
   }
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
+  if (egal) await ctx.addInitScript('window.__typoEgal = true');
   await ctx.addInitScript(SURVEILLANCE);
   let total = 0;
   for (const p of pages) {
