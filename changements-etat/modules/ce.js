@@ -1494,7 +1494,7 @@
         : `<div class="${cls}">${dedans}</div>`}</div>`;
     });
     const min = bulles.length * 116 + (bulles.length - 1) * 70 + 16;
-    const aria = 'Schéma des étapes : ' + bulles.map(b => (b.e == null ? '?' : pb.noms[b.e]) + ' à ' + (b.t == null ? '?' : fmt(b.t)) + ' °C').join(', puis ');
+    const aria = 'Schéma des étapes : ' + bulles.map(b => (b.e == null ? 'inconnu' : pb.noms[b.e]) + ' à ' + (b.t == null ? 'température inconnue' : fmt(b.t) + '\u00a0°C')).join(', puis ');
     return `<div class="ce-ligne-cont"><div class="ce-sch" data-min="${min}" role="${o.edit ? 'group' : 'img'}" aria-label="${aria}">${h}</div></div>`;
   }
   // schéma juste du problème, avec les énergies déjà trouvées
