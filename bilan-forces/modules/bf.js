@@ -1462,7 +1462,7 @@
       raison: 'Solide homogène : G est au <b>centre de symétrie</b>. Ici, il n\'y a pas de matière en G : le centre de masse peut être hors du solide.' },
     marteau: { titre: 'Marteau (tête en acier, manche en bois)', homogene: false,
       dessin: '<rect x="40" y="102" width="232" height="16" rx="3" class="bf-cm-leger"/><rect x="262" y="70" width="44" height="80" rx="4" class="bf-cm-lourd"/>' +
-        '<text x="120" y="96" class="bf-cm-t">manche en bois</text><text x="284" y="166" text-anchor="middle" class="bf-cm-t">tête en acier</text>',
+        '<text x="120" y="138" class="bf-cm-t">manche en bois</text><text x="284" y="166" text-anchor="middle" class="bf-cm-t">tête en acier</text>',
       pts: { G: [246, 110], A: [173, 110], B: [284, 110], C: [70, 110] },
       diags: { A: 'Ce point est au milieu de la longueur : ce serait G si le marteau était homogène. La tête en acier est bien plus lourde que le manche : G est plus près de la tête.',
         B: 'Le manche a aussi une masse : il « tire » G un peu vers lui. G est près de la tête, mais pas en son centre.',
