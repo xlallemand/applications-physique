@@ -635,7 +635,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .av-tab thead th.av-op-plus::before { content: '+'; }
 .av-tab thead th.av-op-fleche::before { content: '→'; }
 .av-tab thead th.av-esp + th.av-esp { border-left: none; }
-.av-tab-unite { font-size: .85rem; color: var(--ink-3); margin-top: 4px !important; text-align: right; }
+.av-tab-unite { font-size: .85rem; color: var(--ink-2); margin-top: 4px !important; text-align: right; }
 .av-court { display: none; }
 @media (max-width: 560px) {
   .av-tab { font-size: .82rem; }

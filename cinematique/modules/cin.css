@@ -245,7 +245,7 @@ html.cin-nav { scroll-padding-top: 66px; }
   font-size: 1.3rem; font-weight: 800; color: var(--ink); white-space: pre-wrap; cursor: text; outline: none;
 }
 .cin-ij-champ:focus { box-shadow: inset 0 0 0 2px var(--accent); }
-.cin-ij-vide { font-size: .9rem; font-weight: 600; color: var(--ink-3); }
+.cin-ij-vide { font-size: .9rem; font-weight: 600; color: var(--ink-2); }
 .cin-ij-u { padding: 0 1px; }
 .cin-ij-curseur { display: inline-block; width: 2px; height: 1.2em; background: var(--accent); margin-left: 2px; animation: cin-clignote 1s steps(1) infinite; }
 @keyframes cin-clignote { 50% { opacity: 0; } }
@@ -364,7 +364,7 @@ html.cin-nav { scroll-padding-top: 66px; }
 .cin-som-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px; }
 .cin-som-app { font-weight: 800; font-size: 1.12rem; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
 .cin-som-tete .cin-pilule { padding: 7px 12px; font-size: .8rem; }
-.cin-som-lab { margin: 0; padding: 0 6px; font-size: .66rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.cin-som-lab { margin: 0; padding: 0 6px; font-size: .66rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
 .cin-som-arbre { display: flex; flex-direction: column; gap: 2px; }
 .cin-smod { border-radius: 14px; }
 .cin-smod.ici { background: var(--cle-bg); }
@@ -379,7 +379,7 @@ html.cin-nav { scroll-padding-top: 66px; }
 .cin-smod.ici .cin-snum:not(.fait), .cin-ou .cin-snum { background: var(--accent); color: #fff; }
 .cin-st { flex: 1; min-width: 0; font-size: .86rem; font-weight: 700; line-height: 1.2; }
 .cin-smod.ici .cin-st { color: var(--accent-ink); font-weight: 800; }
-.cin-sn { font-size: .7rem; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cin-sn { font-size: .7rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cin-sligne[aria-expanded="true"] .cin-chev, .cin-spt[aria-expanded="true"] .cin-chev { transform: rotate(90deg); }
 .cin-senf { margin: 0 8px 6px 20px; padding-left: 12px; border-left: 2px solid var(--cle-line); display: flex; flex-direction: column; gap: 1px; }
 .cin-senf[hidden], .cin-spages[hidden] { display: none; }
@@ -441,7 +441,7 @@ html.cin-nav { scroll-padding-top: 66px; }
 .cin-ligne-t { flex: 1; min-width: 0; font-weight: 800; font-size: 1.02rem; line-height: 1.25; letter-spacing: -.01em; }
 .cin-ligne-t small { display: block; margin-top: 2px; font-size: .82rem; font-weight: 600; letter-spacing: 0; color: var(--ink-2); }
 @media (max-width: 640px) { .cin-ligne-t small { display: none; } }
-.cin-ligne-n { font-size: .78rem; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cin-ligne-n { font-size: .78rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cin-chev { color: var(--ink-3); font-weight: 800; font-size: 1.1rem; transition: transform .15s; }
 .cin-ligne[aria-expanded="true"] .cin-chev { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { .cin-chev { transition: none; } }

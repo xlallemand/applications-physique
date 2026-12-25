@@ -588,7 +588,7 @@ sub, sup { font-size: .7em; line-height: 0; }
 .ti-eqb-fini .ti-eqb-m { border-style: solid; border-color: var(--success); }
 .ti-eqb-fl { font-size: 1.3rem; font-weight: 800; }
 .ti-eqb-plus { font-weight: 800; color: var(--ink-2); }
-.ti-eqb-vide { color: var(--ink-3); font-style: italic; font-size: .88rem; }
+.ti-eqb-vide { color: var(--ink-2); font-style: italic; font-size: .88rem; }
 .ti-eqb-t { display: inline-flex; align-items: center; gap: 2px; padding: 2px 4px; border-radius: 10px; background: var(--paper); font-variant-numeric: tabular-nums; }
 .ti-eqb-t > b { min-width: 14px; text-align: center; }
 .ti-eqb-f { font-weight: 700; font-size: 1.02rem; padding: 0 2px; }

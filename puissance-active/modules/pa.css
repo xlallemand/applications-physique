@@ -338,7 +338,7 @@ sub { font-size: .72em; }
 .sc-fini .sc-chip { cursor: default; border-color: var(--success); color: var(--success-text); }
 .sc-palette { background: var(--paper); border: 1.5px dashed var(--line-strong); border-radius: 14px; padding: 8px 10px 10px; margin: 6px 0 4px; }
 .sc-palette-t { font-size: .8rem; font-weight: 700; color: var(--ink-2); margin-bottom: 6px !important; }
-.sc-palette-t span { font-weight: 500; color: var(--ink-3); }
+.sc-palette-t span { font-weight: 500; color: var(--ink-2); }
 .sc-palette-liste { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; align-items: center; }
 .sc-palette.vide .sc-palette-liste::before { content: 'Toutes les étiquettes sont placées.'; font-size: .85rem; color: var(--ink-3); font-style: italic; }
 .sc-fini .sc-palette { display: none; }
