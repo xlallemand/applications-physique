@@ -18,7 +18,7 @@
 </head>
 <body>
 <div id="app-nav"></div>
-<div class="er-page som-fiche" id="fiche"></div>
+<div class="er-page som-fiche la-fiche-1" id="fiche"></div>
 
 <script>
 /* Fiche récapitulative du module 1 */
@@ -35,25 +35,21 @@ document.getElementById('fiche').innerHTML = `
     ${LA.figImageLentille()}
   </section>
 
-  <section class="er-card" id="algebrique">
-    <h3 class="cours-titre">Grandeurs algébriques</h3>
-    <div class="cle"><p>${OA} : longueur OA <b>et</b> sens du trajet de O vers A.</p>
-      <p>Vers la droite (sens de la lumière) ou vers le haut : signe +. Vers la gauche ou vers le bas : signe −.</p>
-      <p>${bar('AO')} = −${OA}.</p></div>
-    ${LA.figAlg(LA.sitAlg({ f: 3, a: -8, h: 2 }), { cotes: ['OA', 'OAp', 'OF', 'OFp', 'AB', 'ApBp'], valeurs: 'valeur', dec: 1, largeurMax: 640 })}
-  </section>
-
   <section class="er-card" id="relations">
-    <h3 class="cours-titre">Relations</h3>
-    <div class="cle"><p class="som-formule">${fr('1', OAp)} − ${fr('1', OA)} = ${fr('1', 'f′')}</p>
-      <p>Distances algébriques, positives dans le sens de la lumière.</p>
-      <p>Vergence : C = 1 / f′, en dioptries (δ), f′ en m.</p></div>
-    <div class="cle"><p><b class="cle-titre">Grandissement (définition).</b></p>
-      <p class="som-formule">γ = ${fr(ApBp, AB)}</p>
-      <p>γ < 0 : image renversée ; <span style="white-space:nowrap">|γ| < 1</span> : plus petite que l'objet (|γ| : valeur absolue de γ).</p></div>
-    <div class="cle"><p><b class="cle-titre">Propriété.</b></p>
-      <p class="som-formule">γ = ${fr(OAp, OA)}</p></div>
-    ${LA.thales()}
+    <h3 class="cours-titre">Position et taille de l'image</h3>
+    <div class="cle"><p><b class="cle-titre">Grandeur algébrique</b> ${OA} : la longueur <b>et</b> le sens, de O vers A.</p>
+      <p>Signe + vers la droite (sens de la lumière) et vers le haut, − vers la gauche et vers le bas.</p></div>
+    ${LA.figAlg(LA.sitAlg({ f: 3, a: -8, h: 2 }), { cotes: ['OA', 'OAp', 'AB', 'ApBp'], valeurs: 'valeur', dec: 1, largeurMax: 640 })}
+    <div class="la-relations">
+      <div class="cle"><p><b class="cle-titre">Relation de conjugaison.</b></p>
+        <p class="som-formule">${fr('1', OAp)} − ${fr('1', OA)} = ${fr('1', 'f′')}</p></div>
+      <div class="cle"><p><b class="cle-titre">Grandissement.</b></p>
+        <p class="som-formule">γ = ${fr(ApBp, AB)} = ${fr(OAp, OA)}</p>
+        <p>γ < 0 : image renversée.</p></div>
+      <div class="cle"><p><b class="cle-titre">Vergence.</b></p>
+        <p class="som-formule">C = ${fr('1', 'f′')}</p>
+        <p>C en dioptries (δ), f′ en m.</p></div>
+    </div>
   </section>
 
   <div class="er-actions som-fiche-liens"><a class="btn-secondary" style="text-decoration:none" href="module_1_cours.html">Revoir le cours</a>

@@ -26,42 +26,41 @@
   <div class="er-card">
     <span class="er-badge">MODULE 1 · COURS</span>
     <h2 class="er-titre">Lentille convergente : rappels</h2>
-    <p class="er-contexte">La lunette astronomique est faite de deux lentilles convergentes. Rappels de première : foyers, rayons particuliers, construction de l'image, <b>grandeurs algébriques</b>, relation de conjugaison, grandissement et vergence.</p>
+    <p class="er-contexte">La lunette astronomique est faite de deux lentilles convergentes. Voici l'<b>essentiel</b> du cours de première, en deux étapes. Pour approfondir, suis les liens vers le <b>cours de première</b>.</p>
   </div>
   <div id="etapes"></div>
 </div>
 
 <script>
 /* ============================================================
-   Cours 1 : lentille convergente (rappels).
+   Cours 1 : lentille convergente (rappels rapides, liens vers le cours de première « Images et couleurs »).
    1. Foyers, rayons particuliers, construction de l'image (exemple : f′ = 3,0 cm,
       AB = 2,0 cm à 8,0 cm de la lentille → OA′ = 4,8 cm, γ = −0,60)
-   2. Grandeurs algébriques : signe de OA, OA′, OF, OF′, AB, A′B′ (figures et questions : algebrique.js)
-   3. Relation de conjugaison, grandissement, vergence
+   2. Grandeurs algébriques (figures et questions : algebrique.js), conjugaison, grandissement, vergence
+   Images réelles seulement : ni loupe ni image virtuelle.
    ============================================================ */
 const { exemple, hasard } = COURS;
 const { o, demo, fmt, cs, fr, proche, bar, versCours } = LA;
 const c = h => `<span class="c">${h}</span>`;
-const OA = bar('OA'), OAp = bar('OA′'), AB = bar('AB'), ApBp = bar('A′B′'), OF = bar('OF'), OFp = bar('OF′');
+const OA = bar('OA'), OAp = bar('OA′'), AB = bar('AB'), ApBp = bar('A′B′');
+// encadré « Pour approfondir » : liens [page, libellé] vers les cours de première (nouvelle fenêtre)
+const approfondir = liens => `<div class="ph-lien-app"><p>Pour approfondir : cours de première.</p>${liens.map(([page, nom]) => `<a class="btn-small" href="../../images-couleurs/modules/${page}.html" target="_blank" rel="noopener">${nom} ↗</a>`).join('')}</div>`;
 
-/* ---------- 1. Foyers et rayons particuliers ---------- */
+/* ---------- 1. Foyers, rayons particuliers, image ---------- */
 function etape1(c_) {
-  const carte = c_.carte('1. Foyers et rayons particuliers');
+  const carte = c_.carte('1. Construire l\'image');
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Une lentille convergente a un <b>centre optique</b> O, un <b>foyer objet</b> F et un <b>foyer image</b> F′, symétriques par rapport à O sur l'axe optique.</p>
-      <div class="cle"><p><b class="cle-titre">Distance focale.</b> f′ = ${OFp} > 0, en m (ou en cm).</p></div>
-      <div class="cle"><p><b class="cle-titre">Trois rayons particuliers</b> (la lumière va de gauche à droite) :</p>
-        <ul class="er-liste"><li>un rayon qui passe par <b>O</b> n'est pas dévié ;</li>
-          <li>un rayon <b>parallèle à l'axe</b> ressort en passant par <b>F′</b> ;</li>
-          <li>un rayon qui passe par <b>F</b> ressort <b>parallèle à l'axe</b>.</li></ul>
-        </div>
-      <div class="cle"><p><b class="cle-titre">Définition de B′, image de B.</b> <b>Tous</b> les rayons issus de B qui traversent la lentille passent par <b>B′</b>.</p>
-        <p>Deux rayons particuliers suffisent donc pour trouver B′. A′ est sur l'axe, à la verticale de B′.</p></div>
-      <div class="ph-lien-app"><p>Revois : image par une lentille convergente (construction pas à pas).</p><a class="btn-small" href="../../lentilles/modules/module_1_questions.html" target="_blank" rel="noopener">Image par une lentille convergente ↗</a></div>
+      <p>Une lentille convergente a un centre optique O, un <b>foyer objet</b> F et un <b>foyer image</b> F′, symétriques par rapport à O. Distance focale : f′ = ${bar('OF′')} > 0.</p>
+      <div class="cle"><p><b class="cle-titre">Trois rayons particuliers.</b></p>
+        <ul class="er-liste"><li>Rayon qui passe par <b>O</b> : non dévié.</li>
+          <li>Rayon <b>parallèle à l'axe</b> : ressort en passant par <b>F′</b>.</li>
+          <li>Rayon qui passe par <b>F</b> : ressort <b>parallèle à l'axe</b>.</li></ul></div>
+      <div class="cle"><p><b class="cle-titre">Définition de B′, image de B.</b> <b>Tous</b> les rayons issus de B qui traversent la lentille passent par <b>B′</b>. Deux suffisent pour le trouver.</p></div>
+      ${approfondir([['module_1_cours', 'Construire l\'image d\'un objet']])}
     </div>
-    ${exemple(`<p>Lentille de distance focale f′ = 3,0 cm ; objet AB de 2,0 cm placé à 8,0 cm devant la lentille (1 carreau = 1 cm).</p>
+    ${exemple(`<p>f′ = 3,0 cm ; AB = 2,0 cm, à 8,0 cm devant la lentille (1 carreau = 1 cm).</p>
       ${LA.figImageLentille()}
-      <p>On lit sur la figure : A′ est à 4,8 cm après la lentille et A′B′ mesure 1,2 cm, vers le bas : l'image est <b>renversée</b>.</p>`)}`);
+      <p>L'image A′B′ est <b>renversée</b>, à 4,8 cm après la lentille, et mesure 1,2 cm.</p>`)}`);
   c_.aToi(carte, [
     { titre: 'Les rayons particuliers', parties: [
       versCours({ type: 'choix', q: 'Un rayon issu de B, parallèle à l\'axe optique, ressort de la lentille :', options: [o('fp', 'en passant par F′'), o('f', 'en passant par F'), o('p', 'parallèle à l\'axe'), o('o', 'sans être dévié')], bonne: 'fp',
@@ -69,71 +68,41 @@ function etape1(c_) {
         solution: '<p>Un rayon parallèle à l\'axe ressort en passant par le foyer image F′.</p>' }),
       versCours({ type: 'choix', q: 'Et un rayon issu de B qui passe par le foyer objet F ressort :', options: [o('p', 'parallèle à l\'axe'), o('fp', 'en passant par F′'), o('o', 'sans être dévié'), o('b', 'vers B')], bonne: 'p',
         indices: { fp: 'Ce sont les rayons parallèles à l\'axe qui ressortent par F′.', o: 'Seul le rayon qui passe par O n\'est pas dévié.', b: 'La lumière ne revient pas en arrière.' },
-        solution: '<p>Un rayon qui passe par F ressort parallèle à l\'axe optique.</p>' }),
-      versCours({ type: 'choix', q: 'Sur la figure de l\'exemple, l\'image A′B′ est :', options: [o('r', 'renversée et plus petite que AB'), o('d', 'droite et plus petite que AB'), o('g', 'renversée et plus grande que AB'), o('i', 'à l\'infini')], bonne: 'r',
-        indices: { d: 'B′ est sous l\'axe alors que B est au-dessus.', g: 'A′B′ mesure 1,2 cm, AB 2,0 cm.', i: 'Les rayons issus de B se croisent en B′ : l\'image est à distance finie.' },
-        solution: '<p>B′ est sous l\'axe : l\'image est renversée ; elle mesure 1,2 cm < 2,0 cm.</p>' })] },
+        solution: '<p>Un rayon qui passe par F ressort parallèle à l\'axe optique.</p>' })] },
   ]);
   return carte;
 }
 
-/* ---------- 2. Grandeurs algébriques ---------- */
-function etape2(c_) {
-  const carte = c_.carte('2. Grandeurs algébriques : une longueur et un signe');
-  // même lentille que l'exemple de l'étape 1
-  const ex = LA.sitAlg({ f: 3, a: -8, h: 2 }), TOUS = ['OA', 'OAp', 'OF', 'OFp', 'AB', 'ApBp'];
-  const TRAJET = { OA: 'gauche', OAp: 'droite', OF: 'gauche', OFp: 'droite', AB: 'haut', ApBp: 'bas' };
-  const ligne = id => { const g = LA.gAlg(id), v = g.v(ex); return `<tr><td>${bar(g.nom)}</td><td>${g.de} → ${g.vers}</td><td>${TRAJET[id]}</td><td><b>${LA.signe(v, 1)} cm</b></td></tr>`; };
-  c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Dire « A est à 8 cm de O » ne suffit pas : A est-il avant ou après la lentille ? Une <b>grandeur algébrique</b> donne la longueur <b>et</b> le sens. On la note avec une <b>barre</b> : ${OA}.</p>
-      <div class="cle"><p><b class="cle-titre">Lire une grandeur algébrique.</b></p>
-        <ul class="er-liste"><li>Pars de la <b>première</b> lettre, va vers la <b>seconde</b> : pour ${OA}, de O vers A.</li>
-          <li>Tu vas <b>vers la droite</b> (sens de la lumière) ou <b>vers le haut</b> : signe <b>+</b>.</li>
-          <li>Tu vas <b>vers la gauche</b> ou <b>vers le bas</b> : signe <b>−</b>.</li></ul></div>
-      <div class="cle"><p><b class="cle-titre">L'ordre des lettres compte.</b> ${bar('AO')} = −${OA} : même longueur, sens opposé. Sans barre, OA est une longueur, toujours positive.</p></div>
-    </div>
-    ${exemple(`<p>La lentille de l'étape 1 : f′ = 3,0 cm. Chaque flèche va de la première lettre à la seconde (trait plein : signe + ; tirets : signe −).</p>
-      ${LA.figAlg(ex, { cotes: TOUS, valeurs: 'valeur', dec: 1, largeurMax: 640, aria: 'Lentille de distance focale 3 cm : OA = −8 cm, OA′ = +4,8 cm, OF = −3 cm, OF′ = +3 cm, AB = +2 cm, A′B′ = −1,2 cm' })}
-      <div class="crs-defile"><table class="crs-tab"><thead><tr><th>Grandeur</th><th>Trajet</th><th>Sens</th><th>Valeur</th></tr></thead>
-        <tbody>${TOUS.map(ligne).join('')}</tbody></table></div>`)}`);
-  // image réelle à lire, puis image virtuelle (loupe) : les signes de OA′ et A′B′ changent
-  const [reelle, lue, place] = LA.melanger(LA.SIT_REELLES).slice(0, 3).map(s => LA.tirerSit([s])), loupe = LA.tirerSit(LA.SIT_LOUPES);
-  c_.aToi(carte, [
-    { titre: 'Le signe', enonce: LA.figAlg(reelle), parties: [versCours(LA.algSignes(reelle, TOUS))] },
-    { titre: 'Le signe et la valeur : sur l\'axe', enonce: LA.figAlg(lue), parties: ['OA', 'OAp'].map(id => versCours(LA.algValeur(lue, id))) },
-    { titre: 'Le signe et la valeur : perpendiculairement à l\'axe', enonce: LA.figAlg(lue), parties: ['AB', 'ApBp'].map(id => versCours(LA.algValeur(lue, id))) },
-    { titre: 'Une image du même côté que l\'objet', enonce: `<p>L'objet est entre F et O (loupe) : l'image n'est plus au même endroit.</p>${LA.figAlg(loupe)}`, parties: ['OAp', 'ApBp'].map(id => versCours(LA.algValeur(loupe, id))) },
-    { titre: 'De la phrase à la valeur', parties: ['objet', 'ecran', 'renversee', 'retour'].map(k => versCours(LA.algPhrase(k))) },
-    { titre: 'De la valeur à la figure', parties: [versCours(LA.algPlacer(place))] },
-  ]);
-  return carte;
-}
-
-/* ---------- 3. Conjugaison, grandissement, vergence ---------- */
+/* ---------- 2. Grandeurs algébriques, conjugaison, grandissement, vergence ---------- */
 // cas tirés au hasard : f′ (cm), OA (cm)
 const CAS = [[2.0, -6.0], [4.0, -12], [5.0, -10], [5.0, -20], [10, -15], [10, -30], [4.0, -6.0], [2.0, -10]];
-function etape3(c_) {
-  const carte = c_.carte('3. Relation de conjugaison, grandissement, vergence');
+function etape2(c_) {
+  const carte = c_.carte('2. Calculer la position et la taille de l\'image');
+  const COTES = ['OA', 'OAp', 'AB', 'ApBp'];
   c_.ajouter(carte, `<div class="cours-bloc">
-      <p>Dans ces relations, les distances sont <b>algébriques</b> : comptées à partir de O, positives dans le sens de la lumière.</p>
+      <p>Dans ces relations, chaque grandeur a une longueur et un <b>signe</b>.</p>
+      <div class="cle"><p><b class="cle-titre">Grandeur algébrique</b> ${OA} : la longueur <b>et</b> le sens, de O vers A.</p>
+        <p>Signe <b>+</b> vers la droite (sens de la lumière) et vers le haut ; signe <b>−</b> vers la gauche et vers le bas.</p></div>
       <div class="cle"><p><b class="cle-titre">Relation de conjugaison.</b></p>
         <p class="crs-formule">${fr('1', OAp)} − ${fr('1', OA)} = ${fr('1', 'f′')}</p></div>
-      <div class="cle"><p><b class="cle-titre">Grandissement (définition).</b></p>
-        <p class="crs-formule">γ = ${fr(ApBp, AB)}</p>
-        <p>γ < 0 : image renversée ; |γ| < 1 : image plus petite que l'objet (|γ| : valeur absolue de γ, le nombre sans son signe).</p></div>
-      <div class="cle"><p><b class="cle-titre">Propriété.</b> γ se calcule aussi avec les positions :</p>
-        <p class="crs-formule">γ = ${fr(OAp, OA)}</p></div>
-      <p><b>Pourquoi ?</b> Regarde le rayon issu de B qui passe par O.</p>
-      ${LA.thales()}
-      <div class="cle"><p><b class="cle-titre">Vergence.</b> C = ${fr('1', 'f′')}, en dioptries (δ) avec f′ en m ; C > 0 pour une lentille convergente.</p></div>
+      <div class="cle"><p><b class="cle-titre">Grandissement.</b> Définition, puis propriété :</p>
+        <p class="crs-formule">γ = ${fr(ApBp, AB)} = ${fr(OAp, OA)}</p>
+        <p>γ < 0 : l'image est renversée.</p></div>
+      <div class="cle"><p><b class="cle-titre">Vergence.</b></p>
+        <p class="crs-formule">C = ${fr('1', 'f′')}</p>
+        <p>C en dioptries (δ), f′ en mètres.</p></div>
+      ${approfondir([['module_2a_cours', 'Grandeurs algébriques'], ['module_2b_cours', 'Grandissement'], ['module_2c_cours', 'Relation de conjugaison']])}
     </div>
     ${exemple(`<p>Même lentille : f′ = 3,0 cm ; ${OA} = −8,0 cm ; ${AB} = 2,0 cm.</p>
+      ${LA.figAlg(LA.sitAlg({ f: 3, a: -8, h: 2 }), { cotes: COTES, valeurs: 'valeur', dec: 1, largeurMax: 640, aria: 'Lentille de distance focale 3 cm : OA = −8 cm, OA′ = +4,8 cm, AB = +2 cm, A′B′ = −1,2 cm' })}
       ${demo([`${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}`, `= ${fr('1', '3,0')} + ${fr('1', '−8,0')}`, `${OAp} = ${c('4,8 cm')}`,
         `γ = ${fr(OAp, OA)}`, `= ${fr('4,8', '−8,0')}`, `= ${c('−0,60')}`,
-        `${ApBp} = γ × ${AB}`, `= −0,60 × 2,0`, `= ${c('−1,2 cm')}`, '> On retrouve les valeurs lues sur la figure.',
+        `${ApBp} = γ × ${AB}`, `= −0,60 × 2,0`, `= ${c('−1,2 cm')}`,
         `C = ${fr('1', 'f′')}`, `= ${fr('1', '0,030 m')}`, `≈ ${c('33 δ')}`])}`)}`);
+  const sit = LA.tirerSit(LA.SIT_REELLES);
   const [f, a] = hasard(CAS), ap = 1 / (1 / f + 1 / a), g = ap / a, V = 100 / f;
   c_.aToi(carte, [
+    { titre: 'Le signe', enonce: LA.figAlg(sit), parties: [versCours(LA.algSignes(sit, COTES))] },
     { titre: 'Calcule la position et la taille de l\'image', enonce: `<p>Lentille convergente de distance focale f′ = ${cs(f, 2)} cm ; objet AB de 1,0 cm avec ${OA} = ${cs(a, 2)} cm.</p>`, parties: [
       versCours({ type: 'nombre', q: `Calcule ${OAp}.`, label: `${OAp} =`, valeur: ap, unite: 'cm', rel: .02, calc: true, affiche: cs(ap, 2),
         diag: v => (proche(v, 1 / (1 / f - 1 / a), .02) ? `Attention au signe : ${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}, avec ${OA} < 0.` : proche(v, -ap, .02) ? 'L\'image est après la lentille : distance positive.' : `${fr('1', OAp)} = ${fr('1', 'f′')} + ${fr('1', OA)}, puis prends l'inverse.`),
@@ -152,16 +121,16 @@ function aRetenir(c_) {
   const carte = c_.carte('À retenir');
   c_.ajouter(carte, `<div class="cle"><p>Rayon par O : non dévié. Rayon parallèle à l'axe : ressort par F′. Rayon par F : ressort parallèle à l'axe.</p>
       <p>B′ est l'image de B : <b>tous</b> les rayons issus de B passent par B′ après la lentille.</p></div>
-    <div class="cle"><p>Grandeur algébrique ${OA} : on va de O vers A. Signe + vers la droite et vers le haut, signe − vers la gauche et vers le bas.</p></div>
     <div class="cle"><p class="crs-formule">${fr('1', OAp)} − ${fr('1', OA)} = ${fr('1', 'f′')}</p>
-      <p class="crs-formule">γ = ${fr(ApBp, AB)} (définition) = ${fr(OAp, OA)} (propriété)</p>
+      <p class="crs-formule">γ = ${fr(ApBp, AB)} = ${fr(OAp, OA)}</p>
+      <p>Grandeurs algébriques : + vers la droite et vers le haut, − vers la gauche et vers le bas.</p>
       <p>C = 1 / f′ (δ, f′ en m).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions du module 1 →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);
   return carte;
 }
 
-new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, etape3, aRetenir]);
+new COURS.Cours(document.getElementById('etapes'), [etape1, etape2, aRetenir]);
 LA.menu('module_1_cours');
 </script>
 </body>

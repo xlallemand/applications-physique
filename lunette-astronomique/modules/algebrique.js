@@ -7,7 +7,8 @@
    LA.sitAlg({ f, a, h, ech })   a : OA (négatif), h : AB, ech : cm par carreau (1 par défaut)
                                  → { f, a, h, ap (OA′), hp (A′B′), g (grandissement), ech }
    LA.SIT_REELLES, LA.SIT_LOUPES situations lisibles sur le quadrillage (images réelles, images virtuelles) ;
-                                 loupes : jamais A au milieu de [FO] (OA = −f′ / 2 mettrait l'image exactement en F)
+                                 loupes : jamais A au milieu de [FO] (OA = −f′ / 2 mettrait l'image exactement en F) ;
+                                 SIT_LOUPES et LA.thales servent seulement à « Images et couleurs » : la lunette n'a ni loupe ni image virtuelle
 
    Textes
    LA.signe(v)                   nombre écrit avec son signe : +3 ; −1,5

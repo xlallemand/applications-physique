@@ -144,7 +144,7 @@ function nature() {
   const k = cas(), plus = Math.abs(k.g) > 1;
   return { theme: 'Nature de l\'image', enonce: `<p>${donnees(k)}</p><p>On calcule γ ≈ ${cs(k.g, 2)}.</p>`,
     parties: [fq.choix('L\'image A′B′ est :', [o('rp', 'renversée, plus petite que AB'), o('rg', 'renversée, plus grande que AB'), o('dp', 'droite, plus petite que AB'), o('dg', 'droite, plus grande que AB')], plus ? 'rg' : 'rp',
-      { indice: 'γ < 0 : renversée ; |γ| > 1 : plus grande ; |γ| < 1 : plus petite.', solution: `<p>γ < 0 : renversée ; |γ| ${plus ? '> 1 : plus grande' : '< 1 : plus petite'}.</p>` })] };
+      { indice: 'γ < 0 : renversée. γ entre −1 et 0 : plus petite ; γ < −1 : plus grande.', solution: `<p>γ < 0 : l'image est renversée.</p><p>${plus ? 'γ < −1 : elle est plus grande que l\'objet.' : 'γ est entre −1 et 0 : elle est plus petite que l\'objet.'}</p>` })] };
 }
 
 /* ---------- 10 : objet au foyer objet ---------- */
