@@ -26,7 +26,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Module 5, « Ions et lacune (1re et Tle) » : H<sub>3</sub>O<sup>+</sup>, HO<sup>−</sup>, NH<sub>4</sub><sup>+</sup>, HCO<sub>2</sub><sup>−</sup> (ion carboxylate), BF<sub>3</sub>, AlCl<sub>3</sub>. Pour chaque atome : électrons de valence de l'atome seul, électrons dans l'édifice (1 par liaison, 2 par doublet non liant), charge ; puis toucher l'atome qui a une lacune, ou « Aucune lacune ». La charge s'écrit sur le schéma, la lacune est un petit rectangle vide."
+   "fait": "Module 5, « Ions et lacune (1re et Tle) » : H<sub>3</sub>O<sup>+</sup>, HO<sup>−</sup>, NH<sub>4</sub><sup>+</sup>, HCO<sub>2</sub><sup>−</sup> (ion carboxylate), BF<sub>3</sub>, AlCl<sub>3</sub>. Pour chaque atome : électrons de valence de l'atome seul, électrons dans l'édifice (1 par liaison, 2 par doublet non liant), charge ; puis toucher l'atome qui a une lacune, ou « Aucune lacune ». La charge s'écrit sur le schéma, la lacune est un petit rectangle vide.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LE-02",
@@ -43,7 +45,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Construis la molécule d'eau », « d'ammoniac », « de méthane »."
+   "fait": "« Construis la molécule d'eau », « d'ammoniac », « de méthane ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LE-03",
@@ -60,7 +64,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces ajoutées dans les fichiers de l'application."
+   "fait": "Espaces ajoutées dans les fichiers de l'application.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

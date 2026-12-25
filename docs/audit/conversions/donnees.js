@@ -27,7 +27,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Même diagnostic que dans les cours, dans les six séries (à l'envers, oubli du × 2 ou × 3, signe, puissance du nombre oubliée, litres confondus avec les m³)."
+   "fait": "Même diagnostic que dans les cours, dans les six séries (à l'envers, oubli du × 2 ou × 3, signe, puissance du nombre oubliée, litres confondus avec les m³).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CV-02",
@@ -44,7 +46,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "modifier",
    "commentaire": "il faut quand même être sûr de couvrir tous les préfixes",
-   "fait": "Unités courantes pour chaque préfixe. Niveaux 1 à 3 : dix préfixes différents par série, le onzième passe en tête de la série suivante. Niveau 4 : les 11 préfixes sont dans chaque série."
+   "fait": "Unités courantes pour chaque préfixe. Niveaux 1 à 3 : dix préfixes différents par série, le onzième passe en tête de la série suivante. Niveau 4 : les 11 préfixes sont dans chaque série.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CV-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'étape d'addition des puissances de 10 est affichée à tous les niveaux."
+   "fait": "L'étape d'addition des puissances de 10 est affichée à tous les niveaux.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CV-04",
@@ -78,7 +84,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Bouton grisé et phrase « Place les cinq préfixes pour vérifier. »"
+   "fait": "Bouton grisé et phrase « Place les cinq préfixes pour vérifier. »",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CV-05",
@@ -95,7 +103,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Correction du cours : (−2) entre parenthèses, vrai signe moins, une égalité par ligne, police du site."
+   "fait": "Correction du cours : (−2) entre parenthèses, vrai signe moins, une égalité par ligne, police du site.",
+   "choix2": "modifier",
+   "commentaire2": "modifier uniquement le --3, pas les étapes numérotées."
   },
   {
    "id": "CV-06",
@@ -112,7 +122,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Défilement jusqu'à la correction, pavé retiré après la réponse, interrupteur sur une petite ligne."
+   "fait": "Défilement jusqu'à la correction, pavé retiré après la réponse, interrupteur sur une petite ligne.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CV-07",
@@ -129,7 +141,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« 1 200 » est lu 1200 ; « 3,7 » en exposant et les cases vides donnent un message sous les cases, la question n'est pas comptée."
+   "fait": "« 1 200 » est lu 1200 ; « 3,7 » en exposant et les cases vides donnent un message sous les cases, la question n'est pas comptée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CV-08",
@@ -146,7 +160,9 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "modifier",
    "commentaire": "Pour la phrase Mon Micro N'a Pas froid, mettre les bons guillemets, sans modifier la phrase.",
-   "fait": "« Mon Micro N'a Pas Froid » entre guillemets français, initiales en couleur, phrase inchangée ; 391 espaces corrigées."
+   "fait": "« Mon Micro N'a Pas Froid » entre guillemets français, initiales en couleur, phrase inchangée ; 391 espaces corrigées.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

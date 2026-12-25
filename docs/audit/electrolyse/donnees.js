@@ -28,7 +28,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice de la bague en vermeil (n° 10) : ρ(Au) = 19,3 g·cm<sup>−3</sup> ; m = 3,18 × 10<sup>−2</sup> g, Δt = 1,6 × 10<sup>2</sup> s. L'énoncé diffère donc de la feuille papier."
+   "fait": "Exercice de la bague en vermeil (n° 10) : ρ(Au) = 19,3 g·cm<sup>−3</sup> ; m = 3,18 × 10<sup>−2</sup> g, Δt = 1,6 × 10<sup>2</sup> s. L'énoncé diffère donc de la feuille papier.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL-02",
@@ -45,7 +47,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tout arrondi correct à 2 chiffres significatifs est accepté dans les séries et les exercices."
+   "fait": "Tout arrondi correct à 2 chiffres significatifs est accepté dans les séries et les exercices.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL-03",
@@ -62,7 +66,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« La chaîne complète électricité → H<sub>2</sub> → électricité a un rendement faible (environ 30 %) » dans le cours 4, la fiche 4 et la série 4. Les choix de réponse qui parlaient du rendement de l'électrolyse ont été réécrits."
+   "fait": "« La chaîne complète électricité → H<sub>2</sub> → électricité a un rendement faible (environ 30 %) » dans le cours 4, la fiche 4 et la série 4. Les choix de réponse qui parlaient du rendement de l'électrolyse ont été réécrits.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL-04",
@@ -79,7 +85,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté."
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL-05",
@@ -96,7 +104,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les phrases passent à la ligne ; les longs calculs aussi, avant un signe = ou une flèche."
+   "fait": "Les phrases passent à la ligne ; les longs calculs aussi, avant un signe = ou une flèche.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL-06",
@@ -113,7 +123,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le schéma de pile du cours 1 et de la fiche 1 est redessiné au format de l'animation, sur tous les écrans : textes d'environ 11 px à 390 px."
+   "fait": "Le schéma de pile du cours 1 et de la fiche 1 est redessiné au format de l'animation, sur tous les écrans : textes d'environ 11 px à 390 px.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL-07",
@@ -131,7 +143,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Les questions à choix des exercices sont toutes mélangées.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Mauvaise réponse : « Ce n'est pas ça. », sans explication » (EL2-04). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Mauvaise réponse : « Ce n'est pas ça. », sans explication » (EL2-04). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL-08",
@@ -148,7 +162,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "0,20 A ; 1,0 g ; 2,0 h ; 5,0 m³ ; 2,2 mol au lieu de 2,2 × 10<sup>0</sup> mol."
+   "fait": "0,20 A ; 1,0 g ; 2,0 h ; 5,0 m³ ; 2,2 mol au lieu de 2,2 × 10<sup>0</sup> mol.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL-09",
@@ -165,7 +181,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Dépôt d'argent », « la masse d'argent » ; note supprimée."
+   "fait": "« Dépôt d'argent », « la masse d'argent » ; note supprimée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL-10",
@@ -183,7 +201,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces ajoutées dans toute l'application.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Exercice 10 : la réponse affichée contient du code » (EL2-02) ; « Des calculs écrits qui ne donnent pas le résultat affiché » (EL2-03) ; « Mauvaise réponse : « Ce n'est pas ça. », sans explication » (EL2-04). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Exercice 10 : la réponse affichée contient du code » (EL2-02) ; « Des calculs écrits qui ne donnent pas le résultat affiché » (EL2-03) ; « Mauvaise réponse : « Ce n'est pas ça. », sans explication » (EL2-04). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

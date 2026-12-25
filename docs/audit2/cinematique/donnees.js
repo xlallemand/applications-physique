@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le cadre s'élargit quand « départ » ou une flèche dépasse (y compris pour les trajectoires en parabole). Série 4d : quadrillage plus haut d'un carreau, nom du vecteur entier."
+   "fait": "Le cadre s'élargit quand « départ » ou une flèche dépasse (y compris pour les trajectoires en parabole). Série 4d : quadrillage plus haut d'un carreau, nom du vecteur entier.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CI2-02",
@@ -48,7 +50,9 @@ window.AUDIT = {
    "commit": "",
    "avant": "",
    "apres": "",
-   "relecture": true
+   "relecture": true,
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CI2-03",
@@ -66,7 +70,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le dessin garde de la place sous l'axe des x : la flèche et son nom restent entiers jusqu'à t = 4 s, sur ordinateur et sur téléphone.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

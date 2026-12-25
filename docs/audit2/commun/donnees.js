@@ -26,7 +26,9 @@ window.AUDIT = {
    "page": "",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE2-02",
@@ -40,7 +42,9 @@ window.AUDIT = {
    "page": "",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE2-03",
@@ -54,7 +58,9 @@ window.AUDIT = {
    "page": "",
    "commit": "",
    "avant": "captures/03.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE2-04",
@@ -68,7 +74,9 @@ window.AUDIT = {
    "page": "",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE2-05",
@@ -85,7 +93,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La case affiche l'arrondi écrit dans la correction, dans les 13 applications concernées. Vérifié sur 200 tirages par série."
+   "fait": "La case affiche l'arrondi écrit dans la correction, dans les 13 applications concernées. Vérifié sur 200 tirages par série.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE2-06",
@@ -102,7 +112,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Règle commune à toutes les séries : une question identique à une question déjà tirée est tirée à nouveau. Plus aucun doublon sur 150 tirages par série."
+   "fait": "Règle commune à toutes les séries : une question identique à une question déjà tirée est tirée à nouveau. Plus aucun doublon sur 150 tirages par série.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE2-07",
@@ -119,7 +131,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Icône ajoutée dans 20 applications, après examen de chaque question : seulement quand le calcul ne se fait pas de tête. Rien à ajouter dans equations-en-physique, oxydoreduction-spe et rappels-1ere-sti2d (aucun calcul à la calculatrice)."
+   "fait": "Icône ajoutée dans 20 applications, après examen de chaque question : seulement quand le calcul ne se fait pas de tête. Rien à ajouter dans equations-en-physique, oxydoreduction-spe et rappels-1ere-sti2d (aucun calcul à la calculatrice).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE2-08",
@@ -136,7 +150,9 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Ni bandeau, ni sommaire, ni boutons ; figures, formules et encadrés jamais coupés. Les 228 fiches ont été imprimées en PDF et regardées. Les règles sont dans assets/theme.css, seul fichier chargé par toutes les fiches. Seul le tableau des familles de la nomenclature, plus haut qu'une page, continue sur la suivante, entre deux lignes."
+   "fait": "Ni bandeau, ni sommaire, ni boutons ; figures, formules et encadrés jamais coupés. Les 228 fiches ont été imprimées en PDF et regardées. Les règles sont dans assets/theme.css, seul fichier chargé par toutes les fiches. Seul le tableau des familles de la nomenclature, plus haut qu'une page, continue sur la suivante, entre deux lignes.",
+   "choix2": "modifier",
+   "commentaire2": "Ajouter la règle dans un fichier .md pour que ce soit fait dans chaque nouvelle application. Vérifier les applications lunette astronomique de TSpé qui a été modifiée depuis l'audit et celle de 1ère sur les lentilles qui a été développée après l'audit."
   },
   {
    "id": "GE2-09",
@@ -153,7 +169,9 @@ window.AUDIT = {
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tous les mots signalés donnent un résultat, au singulier comme au pluriel. « Python » mène à « Mesures et incertitudes » (Tle), seule version qui a des programmes Python."
+   "fait": "Tous les mots signalés donnent un résultat, au singulier comme au pluriel. « Python » mène à « Mesures et incertitudes » (Tle), seule version qui a des programmes Python.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "GE2-10",
@@ -167,7 +185,9 @@ window.AUDIT = {
    "page": "",
    "commit": "",
    "avant": "captures/10.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE2-11",
@@ -181,7 +201,9 @@ window.AUDIT = {
    "page": "",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE2-12",
@@ -195,7 +217,9 @@ window.AUDIT = {
    "page": "",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE2-13",
@@ -209,7 +233,9 @@ window.AUDIT = {
    "page": "",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "GE2-14",
@@ -223,7 +249,9 @@ window.AUDIT = {
    "page": "",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

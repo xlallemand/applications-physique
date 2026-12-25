@@ -30,7 +30,9 @@ window.AUDIT = {
    "page": "modules/module_4d_cours.html",
    "commit": "",
    "avant": "captures/01.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

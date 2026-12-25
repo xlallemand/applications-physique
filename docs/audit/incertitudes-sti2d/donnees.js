@@ -27,7 +27,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espace insécable entre le nombre et l'unité (ou le %) dans les données, les énoncés et l'outil. Contrôlé sur les pages affichées : aucune espace ordinaire restante.",
-   "depuis": "Des espaces insécables ont été ajoutées sur les mêmes lignes. Ce résultat reste valable."
+   "depuis": "Des espaces insécables ont été ajoutées sur les mêmes lignes. Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "IT-02",
@@ -44,7 +46,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Quatre variantes pour l'écart-type, quatre expériences STI2D pour le tri (capteur, panneau solaire, véhicule électrique, chauffage de l'eau), trois pour « ce qui change z », quatre grandeurs et quatre formes de graphique."
+   "fait": "Quatre variantes pour l'écart-type, quatre expériences STI2D pour le tri (capteur, panneau solaire, véhicule électrique, chauffage de l'eau), trois pour « ce qui change z », quatre grandeurs et quatre formes de graphique.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "IT-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Comme en spécialité : cours b, le digit et la précision Δ ; cours c (nouvelle page), choisir la bonne ligne de la notice."
+   "fait": "Comme en spécialité : cours b, le digit et la précision Δ ; cours c (nouvelle page), choisir la bonne ligne de la notice.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "IT-04",
@@ -78,7 +84,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice 3 : 0,5 sur √3. Exercice 10 : « l'écart de 7 points est réel »."
+   "fait": "Exercice 3 : 0,5 sur √3. Exercice 10 : « l'écart de 7 points est réel ».",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

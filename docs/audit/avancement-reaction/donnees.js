@@ -27,7 +27,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Module 8 : cinq énoncés (magnésium, propane, zinc dans l'acide, précipité d'hydroxyde de cuivre, arbre d'argent), six questions chacun, correction une ligne par calcul, reprise à la question où l'on s'est arrêté."
+   "fait": "Module 8 : cinq énoncés (magnésium, propane, zinc dans l'acide, précipité d'hydroxyde de cuivre, arbre d'argent), six questions chacun, correction une ligne par calcul, reprise à la question où l'on s'est arrêté.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AV-02",
@@ -61,7 +63,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Section ajoutée à la fiche 1 ; une question par entraînement (modules 4, 6 et 7) remplace un tableau.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AV-04",
@@ -79,7 +83,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« Reprendre à la question n » ou « Recommencer » sur la page de départ ; vaut aussi pour le module 7.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AV-05",
@@ -96,7 +102,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tableau collé sous le bandeau, signe et nombre sur une seule ligne : une question du module 4 mesure environ 1 660 px au lieu de 2 350."
+   "fait": "Tableau collé sous le bandeau, signe et nombre sur une seule ligne : une question du module 4 mesure environ 1 660 px au lieu de 2 350.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AV-06",
@@ -129,7 +137,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Entraînement : tableaux en mol » et « Entraînement : puissances de 10 »."
+   "fait": "« Entraînement : tableaux en mol » et « Entraînement : puissances de 10 ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AV-08",
@@ -146,7 +156,9 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "x_max dans les hypothèses des fiches 2, 3 et 5, un calcul par ligne."
+   "fait": "x_max dans les hypothèses des fiches 2, 3 et 5, un calcul par ligne.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AV-09",
@@ -163,7 +175,9 @@ window.AUDIT = {
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "1,0 et 0,50 mol gardés dans les tableaux, les calculs et les réponses ; « 1 molécule ». Dans l'exercice du propane, 1,00 mol au lieu de 1,0."
+   "fait": "1,0 et 0,50 mol gardés dans les tableaux, les calculs et les réponses ; « 1 molécule ». Dans l'exercice du propane, 1,00 mol au lieu de 1,0.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AV-10",
@@ -180,7 +194,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables corrigées, pages affichées recontrôlées."
+   "fait": "Espaces insécables corrigées, pages affichées recontrôlées.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

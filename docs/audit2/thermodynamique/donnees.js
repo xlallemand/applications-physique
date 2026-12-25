@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« l'intérieur du réfrigérateur »."
+   "fait": "« l'intérieur du réfrigérateur ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TH2-02",
@@ -50,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Δn = 0,133 − 8,88 × 10<sup>−2</sup> = 4,4 × 10<sup>−2</sup> mol, donc 0,18 g : le calcul écrit donne le résultat affiché."
+   "fait": "Δn = 0,133 − 8,88 × 10<sup>−2</sup> = 4,4 × 10<sup>−2</sup> mol, donc 0,18 g : le calcul écrit donne le résultat affiché.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TH2-03",
@@ -67,7 +71,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Parenthèses autour des 7 dénominateurs (exercices 1, 3, 8 et 12)."
+   "fait": "Parenthèses autour des 7 dénominateurs (exercices 1, 3, 8 et 12).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TH2-04",
@@ -81,7 +87,9 @@ window.AUDIT = {
    "page": "modules/module_1a_cours.html",
    "commit": "",
    "avant": "captures/04.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TH2-05",
@@ -95,7 +103,9 @@ window.AUDIT = {
    "page": "modules/module_1b_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TH2-06",
@@ -112,7 +122,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Les exercices 1 à 14 de la feuille » ; « Réponse a. » supprimé ; « 14 438 / 40 »."
+   "fait": "« Les exercices 1 à 14 de la feuille » ; « Réponse a. » supprimé ; « 14 438 / 40 ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TH2-07",
@@ -126,7 +138,9 @@ window.AUDIT = {
    "page": "modules/module_4b_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TH2-08",
@@ -144,7 +158,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Elle montre la courbe d'avant le déplacement du curseur : la comparaison se voit.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

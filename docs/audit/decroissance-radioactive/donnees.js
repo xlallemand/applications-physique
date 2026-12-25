@@ -26,7 +26,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Choix des 5 questions et du défi 1 mélangés à chaque ouverture de la page."
+   "fait": "Choix des 5 questions et du défi 1 mélangés à chaque ouverture de la page.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DR-02",
@@ -43,7 +45,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une explication pour chacun des 10 mauvais choix des questions, et pour les deux mauvais choix du défi 1."
+   "fait": "Une explication pour chacun des 10 mauvais choix des questions, et pour les deux mauvais choix du défi 1.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DR-03",
@@ -60,7 +64,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Défis et questions réussis gardés dans le navigateur ; à la réouverture, le premier défi à faire est affiché. Il n'y a pas de bouton pour tout effacer."
+   "fait": "Défis et questions réussis gardés dans le navigateur ; à la réouverture, le premier défi à faire est affiché. Il n'y a pas de bouton pour tout effacer.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DR-04",
@@ -77,7 +83,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "80 espaces corrigées dans le code ; contrôle de la page affichée : 0 manque."
+   "fait": "80 espaces corrigées dans le code ; contrôle de la page affichée : 0 manque.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

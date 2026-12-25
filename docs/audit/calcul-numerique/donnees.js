@@ -27,7 +27,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Quatrième écriture : a × 100 et n − 2 ; pour 1,0, « 10,0 × » et « 100 × »."
+   "fait": "Quatrième écriture : a × 100 et n − 2 ; pour 1,0, « 10,0 × » et « 100 × ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CN-02",
@@ -44,7 +46,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une explication écrite pour chacune des 60 mauvaises réponses."
+   "fait": "Une explication écrite pour chacune des 60 mauvaises réponses.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CN-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« c'est le produit de 3 facteurs 10 : 10 × 10 × 10 »."
+   "fait": "« c'est le produit de 3 facteurs 10 : 10 × 10 × 10 ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CN-04",
@@ -78,7 +84,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Écriture décimale affichée quand elle est demandée (PU1, PU2, ES3)."
+   "fait": "Écriture décimale affichée quand elle est demandée (PU1, PU2, ES3).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CN-05",
@@ -95,7 +103,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Reprendre à la question 3 » pour la séance et pour le test de positionnement ; la question reprise a de nouveaux nombres. Le défi repart de zéro."
+   "fait": "« Reprendre à la question 3 » pour la séance et pour le test de positionnement ; la question reprise a de nouveaux nombres. Le défi repart de zéro.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CN-06",
@@ -128,7 +138,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Temps arrondi à la seconde avant de séparer les minutes."
+   "fait": "Temps arrondi à la seconde avant de séparer les minutes.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CN-08",
@@ -145,7 +157,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« 10⁴ est un nombre positif : 10 000 a 4 zéros »."
+   "fait": "« 10⁴ est un nombre positif : 10 000 a 4 zéros ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CN-09",
@@ -162,7 +176,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces corrigées et contrôlées sur 10 800 questions tirées. En plus : les exposants des boutons de choix, écrits sur la ligne (« m 3 »), sont remis à leur place."
+   "fait": "Espaces corrigées et contrôlées sur 10 800 questions tirées. En plus : les exposants des boutons de choix, écrits sur la ligne (« m 3 »), sont remis à leur place.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

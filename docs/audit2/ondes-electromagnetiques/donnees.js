@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Titre de l'axe écrit sous les graduations."
+   "fait": "Titre de l'axe écrit sous les graduations.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EM2-02",
@@ -50,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse. Séries comprises."
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse. Séries comprises.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EM2-03",
@@ -68,7 +72,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "fa4 = 698,5 Hz.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

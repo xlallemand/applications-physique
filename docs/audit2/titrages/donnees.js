@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« la phénolphtaléine passe de l'incolore au rose », « la zone de l'hélianthine »."
+   "fait": "« la phénolphtaléine passe de l'incolore au rose », « la zone de l'hélianthine ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TI2-02",
@@ -47,7 +49,9 @@ window.AUDIT = {
    "page": "modules/module_2b_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "TI2-03",
@@ -64,7 +68,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sur téléphone, la bulle s'ouvre sous la phrase, dans la largeur de l'écran."
+   "fait": "Sur téléphone, la bulle s'ouvre sous la phrase, dans la largeur de l'écran.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TI2-04",
@@ -82,7 +88,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "L'onglet ne change plus si une autre situation a été choisie.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

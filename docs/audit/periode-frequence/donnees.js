@@ -27,7 +27,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Chaque instrument n'est tiré que pour une période qu'il peut produire. En dehors, le signal vient d'un générateur (GBF). 800 tirages : diapason de 1,5 à 4,2 ms, clarinette et trompette de 1,5 à 6 ms."
+   "fait": "Chaque instrument n'est tiré que pour une période qu'il peut produire. En dehors, le signal vient d'un générateur (GBF). 800 tirages : diapason de 1,5 à 4,2 ms, clarinette et trompette de 1,5 à 6 ms.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PF-02",
@@ -44,7 +46,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Type : X (deux traits verticaux, pour mesurer une durée sur l'axe horizontal) » dans la consigne, la fiche et la bulle ; l'inverse pour Y."
+   "fait": "« Type : X (deux traits verticaux, pour mesurer une durée sur l'axe horizontal) » dans la consigne, la fiche et la bulle ; l'inverse pour Y.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PF-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Quatre mesures complètes : deux axes gradués, un signal à l'échelle, un oscilloscope. Six questions courtes : trouver le signal non périodique, juger un motif surligné, choisir la base de temps, comparer deux fréquences sur deux écrans, calculer f, calculer T. Chaque choix faux a son explication."
+   "fait": "Quatre mesures complètes : deux axes gradués, un signal à l'échelle, un oscilloscope. Six questions courtes : trouver le signal non périodique, juger un motif surligné, choisir la base de temps, comparer deux fréquences sur deux écrans, calculer f, calculer T. Chaque choix faux a son explication.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PF-04",
@@ -78,7 +84,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Fiche d'une page : signal périodique et non périodique, motif surligné avec T, et les deux erreurs classiques (morceau trop court, deux motifs)."
+   "fait": "Fiche d'une page : signal périodique et non périodique, motif surligné avec T, et les deux erreurs classiques (morceau trop court, deux motifs).",
+   "choix2": "modifier",
+   "commentaire2": "Dans les 2 erreurs à éviter, remplacer la première par la sélection d'une demi-période entre 2 intersections consécutives avec l'axe des abscisses."
   },
   {
    "id": "PF-05",
@@ -95,7 +103,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables ajoutées. La bulle ⓘ reste collée au mot qui précède et à la ponctuation qui suit."
+   "fait": "Espaces insécables ajoutées. La bulle ⓘ reste collée au mot qui précède et à la ponctuation qui suit.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

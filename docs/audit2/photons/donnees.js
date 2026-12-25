@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« photon absorbé » écrit à droite de la flèche ; figure du cours 1a élargie."
+   "fait": "« photon absorbé » écrit à droite de la flèche ; figure du cours 1a élargie.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PH2-02",
@@ -50,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 2b : intensité écrite au dixième. Exercice 5 (l'expérience de Lenard) et série 2 : énergie gardée avec un chiffre de plus."
+   "fait": "Cours 2b : intensité écrite au dixième. Exercice 5 (l'expérience de Lenard) et série 2 : énergie gardée avec un chiffre de plus.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PH2-03",
@@ -67,7 +71,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse."
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PH2-04",
@@ -81,7 +87,9 @@ window.AUDIT = {
    "page": "modules/module_2b_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PH2-05",
@@ -98,7 +106,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'introduction annonce les exercices 1 à 5, puis A et B. L'ordre de la page n'a pas changé."
+   "fait": "L'introduction annonce les exercices 1 à 5, puis A et B. L'ordre de la page n'a pas changé.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PH2-06",
@@ -116,7 +126,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le bandeau indique qu'aucun photon qui atteint le métal n'a une énergie suffisante.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

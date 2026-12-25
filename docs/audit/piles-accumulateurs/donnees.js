@@ -26,7 +26,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Nombres de cellules entiers et trois chiffres significatifs dans les réponses affichées (24 ; 45,8 h ; 29,4 et 34,5 Wh/kg)."
+   "fait": "Nombres de cellules entiers et trois chiffres significatifs dans les réponses affichées (24 ; 45,8 h ; 29,4 et 34,5 Wh/kg).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PA-02",
@@ -43,7 +45,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "7 Wh est accepté à l'exercice 7, comme dans la correction."
+   "fait": "7 Wh est accepté à l'exercice 7, comme dans la correction.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PA-03",
@@ -60,7 +64,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La question sur les véhicules hybrides et le Li-ion est posée d'après le tableau."
+   "fait": "La question sur les véhicules hybrides et le Li-ion est posée d'après le tableau.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PA-04",
@@ -77,7 +83,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les choix sont mélangés à chaque ouverture, dans les exercices et la série 4."
+   "fait": "Les choix sont mélangés à chaque ouverture, dans les exercices et la série 4.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PA-05",
@@ -94,7 +102,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les exercices reprennent là où l'élève s'est arrêté."
+   "fait": "Les exercices reprennent là où l'élève s'est arrêté.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PA-06",
@@ -111,7 +121,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le tableau des technologies tient en entier sur téléphone, les utilisations sont écrites dessous."
+   "fait": "Le tableau des technologies tient en entier sur téléphone, les utilisations sont écrites dessous.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PA-07",
@@ -129,7 +141,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « Énergie de la pile bouton : 587 J » (PA2-01). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « Énergie de la pile bouton : 587 J » (PA2-01). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

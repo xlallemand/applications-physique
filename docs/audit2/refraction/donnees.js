@@ -27,7 +27,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "La consigne s'efface dès que la question s'affiche.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

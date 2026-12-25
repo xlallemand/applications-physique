@@ -30,7 +30,9 @@ window.AUDIT = {
    "page": "modules/module_3b_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "OR2-02",
@@ -48,7 +50,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "La question 14 fait réagir Sn²⁺ avec I₂ et la question 18 fait réagir Fe²⁺ avec Br₂. Les demi-équations données, la difficulté et le barème ne changent pas ; la solution et les indices sont calculés à partir des réactifs.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

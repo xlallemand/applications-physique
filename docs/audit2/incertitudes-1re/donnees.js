@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« acide benzoïque » passe sur une seconde ligne. La règle vaut pour toutes les barres d'incertitude : deux noms de référence qui se touchent sont écrits sur deux étages, ce qui sert aussi à l'exercice sur le métal de la clé en 2de, sur téléphone. Les autres figures ne changent pas."
+   "fait": "« acide benzoïque » passe sur une seconde ligne. La règle vaut pour toutes les barres d'incertitude : deux noms de référence qui se touchent sont écrits sur deux étages, ce qui sert aussi à l'exercice sur le métal de la clé en 2de, sur téléphone. Les autres figures ne changent pas.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "IP2-02",
@@ -50,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« à cause du temps de réaction de chacun », dans les versions de 2<sup>de</sup> et de 1<sup>re</sup>."
+   "fait": "« à cause du temps de réaction de chacun », dans les versions de 2<sup>de</sup> et de 1<sup>re</sup>.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

@@ -30,7 +30,9 @@ window.AUDIT = {
    "page": "modules/module_5.html",
    "commit": "",
    "avant": "captures/01.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CC2-02",
@@ -44,7 +46,9 @@ window.AUDIT = {
    "page": "modules/module_1a_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CC2-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« onglet « Courbes » » et « aide : » s'affichent normalement."
+   "fait": "« onglet « Courbes » » et « aide : » s'affichent normalement.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CC2-04",
@@ -79,7 +85,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« Aucun ion H⁺ ou HO⁻ dans l'équation : le pH ne permet pas de suivre la réaction. »",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

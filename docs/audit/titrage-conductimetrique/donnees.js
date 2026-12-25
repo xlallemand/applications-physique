@@ -42,7 +42,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Dès les premiers 2 mL versés, une petite courbe σ = f(V) prend la place du montage, avec la valeur de σ et V<sub>E</sub>. Le montage reste visible avant de verser. La grande courbe est toujours en dessous."
+   "fait": "Dès les premiers 2 mL versés, une petite courbe σ = f(V) prend la place du montage, avec la valeur de σ et V<sub>E</sub>. Le montage reste visible avant de verser. La grande courbe est toujours en dessous.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TC-03",
@@ -59,7 +61,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sur téléphone, le montage ne porte plus que V et σ, en gros. Le tableau tient en entier dès 360 px."
+   "fait": "Sur téléphone, le montage ne porte plus que V et σ, en gros. Le tableau tient en entier dès 360 px.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

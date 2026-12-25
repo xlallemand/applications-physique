@@ -28,7 +28,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Pour ces noyaux, le mauvais choix a maintenant Z + A en haut, avec son explication."
+   "fait": "Pour ces noyaux, le mauvais choix a maintenant Z + A en haut, avec son explication.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TN-02",
@@ -45,7 +47,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté."
+   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TN-03",
@@ -62,7 +66,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Activités et âges à 2 ou 3 chiffres significatifs : 1,5 × 10<sup>6</sup> Bq, 5,73 × 10<sup>3</sup> ans, 3,96 × 10<sup>3</sup> ans. Les activités initiales élevées sont aussi en écriture scientifique."
+   "fait": "Activités et âges à 2 ou 3 chiffres significatifs : 1,5 × 10<sup>6</sup> Bq, 5,73 × 10<sup>3</sup> ans, 3,96 × 10<sup>3</sup> ans. Les activités initiales élevées sont aussi en écriture scientifique.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TN-04",
@@ -79,7 +85,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté."
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TN-05",
@@ -96,7 +104,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sous 520 px de large, une carte par radioactivité (fiche 2) et une par méthode de datation (cours 4a)."
+   "fait": "Sous 520 px de large, une carte par radioactivité (fiche 2) et une par méthode de datation (cours 4a).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TN-06",
@@ -113,7 +123,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réactifs sur une ligne, flèche et produits en dessous quand la place manque ; un « + » reste avec le noyau qui le suit. Plus rien ne défile à 390 px."
+   "fait": "Réactifs sur une ligne, flèche et produits en dessous quand la place manque ; un « + » reste avec le noyau qui le suit. Plus rien ne défile à 390 px.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TN-07",
@@ -130,7 +142,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« de l'oxygène », « L'azote 13 », « c'est l'azote », « d'iode 131 », « de l'iode 131 »."
+   "fait": "« de l'oxygène », « L'azote 13 », « c'est l'azote », « d'iode 131 », « de l'iode 131 ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TN-08",
@@ -147,7 +161,9 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "14 explications écrites, avec les valeurs de A et Z de chaque désintégration."
+   "fait": "14 explications écrites, avec les valeurs de A et Z de chaque désintégration.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TN-09",
@@ -165,7 +181,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables ajoutées ; le simulateur s'ouvre dans une nouvelle fenêtre.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La bonne réponse est toujours en premier » (TN2-01) ; « Des calculs écrits qui ne donnent pas le résultat affiché » (TN2-03) ; « Datation : message d'aide qui ne s'affichait jamais » (TN2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La bonne réponse est toujours en premier » (TN2-01) ; « Des calculs écrits qui ne donnent pas le résultat affiché » (TN2-03) ; « Datation : message d'aide qui ne s'affichait jamais » (TN2-06). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tout arrondi correct est accepté (au moins 2 chiffres significatifs), dans les trois séries et dans les exercices. Contrôlé sur 150 tirages de chaque série : plus aucun refus."
+   "fait": "Tout arrondi correct est accepté (au moins 2 chiffres significatifs), dans les trois séries et dans les exercices. Contrôlé sur 150 tirages de chaque série : plus aucun refus.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET2-02",
@@ -50,7 +52,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Zone de dessin agrandie : « α = 180° » et le nom du poids sont entiers."
+   "fait": "Zone de dessin agrandie : « α = 180° » et le nom du poids sont entiers.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "ET2-03",
@@ -65,7 +69,9 @@ window.AUDIT = {
    "commit": "",
    "avant": "",
    "apres": "",
-   "relecture": true
+   "relecture": true,
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "ET2-04",
@@ -83,7 +89,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Un message explique pourquoi le mouvement n'est pas possible, le défi demande un vrai arrêt, et l'origine se déplace au doigt.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

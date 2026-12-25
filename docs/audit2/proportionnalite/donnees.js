@@ -30,7 +30,9 @@ window.AUDIT = {
    "page": "modules/module_4.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PN2-02",
@@ -48,7 +50,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Une réponse affichée compte 0 point, même si l'élève change ensuite de méthode, comme l'annonce le barème.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

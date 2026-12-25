@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Titre de l'axe écrit au-dessus du graphique, aligné à gauche."
+   "fait": "Titre de l'axe écrit au-dessus du graphique, aligné à gauche.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "PU2-02",
@@ -47,7 +49,9 @@ window.AUDIT = {
    "page": "modules/module_1_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PU2-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "page": "modules/module_2_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "PU2-04",
@@ -79,7 +85,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le pourcentage est calculé à partir des valeurs tirées au sort.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

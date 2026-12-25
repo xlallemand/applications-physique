@@ -30,7 +30,9 @@ window.AUDIT = {
    "page": "modules/module_3_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "IN2-02",
@@ -48,7 +50,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Exercice 6 : 0,085 % partout, comme le 0,00085 calculé plus haut. Exercice 7 : 0,081 / 4,52 = 0,0179, et la racine de 0,0039² + 0,0179² donne bien 0,0183.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "IN2-03",
@@ -66,7 +70,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le message annonce maintenant 0,00070, comme la simulation.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "IN2-04",
@@ -84,7 +90,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Tous les protocoles sont de nouveau disponibles en mode Libre.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

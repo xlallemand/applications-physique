@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« au glaçon », « au bol de soupe »."
+   "fait": "« au glaçon », « au bol de soupe ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TR2-02",
@@ -50,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Q<sub>B</sub> = 67,7 × 24 × 3 600 ≈ 5,8 × 10<sup>6</sup> J : flux gardé avec trois chiffres."
+   "fait": "Q<sub>B</sub> = 67,7 × 24 × 3 600 ≈ 5,8 × 10<sup>6</sup> J : flux gardé avec trois chiffres.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TR2-03",
@@ -65,7 +69,9 @@ window.AUDIT = {
    "commit": "",
    "avant": "",
    "apres": "",
-   "relecture": true
+   "relecture": true,
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

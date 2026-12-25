@@ -27,7 +27,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sous 480 px, dessin plus court : deux longueurs d'onde, textes d'environ 12 px."
+   "fait": "Sous 480 px, dessin plus court : deux longueurs d'onde, textes d'environ 12 px.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SN-02",
@@ -44,7 +46,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice repris à la question où il avait été laissé."
+   "fait": "Exercice repris à la question où il avait été laissé.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SN-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 1 du module 3 et fiche 3 : deux phrases et une échelle à quatre niveaux (60, 80, 100, 120 dB)."
+   "fait": "Cours 1 du module 3 et fiche 3 : deux phrases et une échelle à quatre niveaux (60, 80, 100, 120 dB).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SN-04",
@@ -78,7 +84,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Phrase ajoutée dans le cours sur l'audiogramme et la fiche 4."
+   "fait": "Phrase ajoutée dans le cours sur l'audiogramme et la fiche 4.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SN-05",
@@ -95,7 +103,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le mot est à droite de l'axe, sous la courbe."
+   "fait": "Le mot est à droite de l'axe, sous la courbe.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SN-06",
@@ -112,7 +122,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Version étroite de la figure, textes de 15 px."
+   "fait": "Version étroite de la figure, textes de 15 px.",
+   "choix2": "modifier",
+   "commentaire2": "Modifier la figure pour montrer que l'onde est circulaire (placer les rectangles sur des sphères)"
   },
   {
    "id": "SN-07",
@@ -129,7 +141,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "25 dB, 42 dB et n = 5 s'affichent sans zéros inutiles."
+   "fait": "25 dB, 42 dB et n = 5 s'affichent sans zéros inutiles.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "SN-08",
@@ -147,7 +161,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, pages affichées recontrôlées.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

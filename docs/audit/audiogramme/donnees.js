@@ -25,7 +25,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Après le test, le seuil habituel est tracé en gris pointillé et une partie « 4. Lire la courbe » apparaît : trois questions, un message par mauvaise réponse, puis la correction."
+   "fait": "Après le test, le seuil habituel est tracé en gris pointillé et une partie « 4. Lire la courbe » apparaît : trois questions, un message par mauvaise réponse, puis la correction.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AU-02",
@@ -58,7 +60,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Ajouté dans l'encadré « Ici, c'est une simulation »."
+   "fait": "Ajouté dans l'encadré « Ici, c'est une simulation ».",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

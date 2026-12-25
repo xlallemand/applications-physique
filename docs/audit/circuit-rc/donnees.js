@@ -28,7 +28,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté, dans les séries et les exercices."
+   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté, dans les séries et les exercices.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RCC-02",
@@ -45,7 +47,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Téléphone tenu droit : schéma sur toute la largeur, lettres à 13 px, zone de toucher de K de 57 × 48 px. La page s'allonge d'environ 90 px."
+   "fait": "Téléphone tenu droit : schéma sur toute la largeur, lettres à 13 px, zone de toucher de K de 57 × 48 px. La page s'allonge d'environ 90 px.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RCC-03",
@@ -62,7 +66,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Choix mélangés à chaque ouverture dans les exercices et les cours, sauf oui / non, schémas nommés et sens de flèches."
+   "fait": "Choix mélangés à chaque ouverture dans les exercices et les cours, sauf oui / non, schémas nommés et sens de flèches.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RCC-04",
@@ -79,7 +85,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une explication écrite pour chaque mauvais choix, étapes de l'exercice 16 comprises."
+   "fait": "Une explication écrite pour chaque mauvais choix, étapes de l'exercice 16 comprises.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RCC-05",
@@ -96,7 +104,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté. « L'airbag » s'ouvre partie par partie, avec un score et une reprise pour chacune."
+   "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté. « L'airbag » s'ouvre partie par partie, avec un score et une reprise pour chacune.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RCC-06",
@@ -113,7 +123,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Encadré « Comportement capacitif » au cours 2a (nuage et sol, câble coaxial, cellule) et question « Condensateur ou pas ? » dans la série 2, qui passe à 11 questions."
+   "fait": "Encadré « Comportement capacitif » au cours 2a (nuage et sol, câble coaxial, cellule) et question « Condensateur ou pas ? » dans la série 2, qui passe à 11 questions.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RCC-07",
@@ -130,7 +142,9 @@ window.AUDIT = {
    "apres": "captures/07-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Schéma a » et « Schéma b » écrits au-dessus des figures de l'exercice 8 ; correction de l'exercice 14 commentée (u<sub>C</sub> à t = 0, à τ et à 5τ) avec la courbe."
+   "fait": "« Schéma a » et « Schéma b » écrits au-dessus des figures de l'exercice 8 ; correction de l'exercice 14 commentée (u<sub>C</sub> à t = 0, à τ et à 5τ) avec la courbe.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RCC-08",
@@ -147,7 +161,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Données et résultats à 2 chiffres significatifs dans les cours 1 et 2a et la série 1 ; 1,39 × 10<sup>−2</sup> C dans le calcul de l'exercice 4."
+   "fait": "Données et résultats à 2 chiffres significatifs dans les cours 1 et 2a et la série 1 ; 1,39 × 10<sup>−2</sup> C dans le calcul de l'exercice 4.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RCC-09",
@@ -164,7 +180,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les deux notes de travail sont retirées ; « Aux bornes du générateur », « de la résistance », « du condensateur »."
+   "fait": "Les deux notes de travail sont retirées ; « Aux bornes du générateur », « de la résistance », « du condensateur ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RCC-10",
@@ -182,7 +200,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables ajoutées partout ; 0 manque sur les pages affichées.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Une réponse bien arrondie est refusée » (RCC2-01) ; « Quotients de puissances de 10 écrits sans parenthèses » (RCC2-03). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Une réponse bien arrondie est refusée » (RCC2-01) ; « Quotients de puissances de 10 écrits sans parenthèses » (RCC2-03). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

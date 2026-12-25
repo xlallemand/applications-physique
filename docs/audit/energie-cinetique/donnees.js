@@ -26,7 +26,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 2, fiche 2 : une force motrice fournit de l'énergie, une force résistante en retire ; la vitesse dépend de la somme des travaux (renvoi au module 4)."
+   "fait": "Cours 2, fiche 2 : une force motrice fournit de l'énergie, une force résistante en retire ; la vitesse dépend de la somme des travaux (renvoi au module 4).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EC-02",
@@ -43,7 +45,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Distance de freinage » partout ; encadré « distance d'arrêt = distance de réaction + distance de freinage » dans le cours et la fiche 4."
+   "fait": "« Distance de freinage » partout ; encadré « distance d'arrêt = distance de réaction + distance de freinage » dans le cours et la fiche 4.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EC-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Exercice 5 « Le skieur » (pente, dénivelé 12 m, frottements), avec un schéma de pente ; une question de descente dans la série 4.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EC-04",
@@ -78,7 +84,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "190 N accepté, et la correction le dit."
+   "fait": "190 N accepté, et la correction le dit.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EC-05",
@@ -95,7 +103,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les choix sont mélangés à chaque ouverture."
+   "fait": "Les choix sont mélangés à chaque ouverture.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EC-06",
@@ -112,7 +122,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'exercice commencé est gardé : « Reprendre à la question n »."
+   "fait": "L'exercice commencé est gardé : « Reprendre à la question n ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EC-07",
@@ -129,7 +141,9 @@ window.AUDIT = {
    "apres": "captures/07-apres.jpg",
    "choix": "modifier",
    "commentaire": "Prendre g=9,81 partout",
-   "fait": "Ton choix : g = 9,81 N·kg⁻¹ partout (cours 4, séries, fiche 4, exercices 19, 1 et 2). La pomme arrive à 14,0 m/s au lieu de 14,1 ; la force du pieu reste 1,56 × 10⁵ N."
+   "fait": "Ton choix : g = 9,81 N·kg⁻¹ partout (cours 4, séries, fiche 4, exercices 19, 1 et 2). La pomme arrive à 14,0 m/s au lieu de 14,1 ; la force du pieu reste 1,56 × 10⁵ N.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EC-08",
@@ -146,7 +160,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Boutons des cartes de révision corrigés dans le module commun."
+   "fait": "Boutons des cartes de révision corrigés dans le module commun.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EC-09",
@@ -164,7 +180,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées dans toute l'application.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

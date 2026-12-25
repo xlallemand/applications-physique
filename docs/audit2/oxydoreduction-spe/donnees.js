@@ -27,7 +27,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le bouton devient « Afficher les aides » dès que la demi-équation est terminée.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

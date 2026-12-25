@@ -27,7 +27,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Quatre variantes tirées au hasard pour le rôle de l'écart-type, trois pour « ce qui change z », quatre expériences pour le tri, quatre grandeurs et quatre formes de graphique (on cherche tantôt le groupe compatible, tantôt celui qui ne l'est pas). La formule du z-score reste fixe.",
-   "depuis": "Des espaces insécables ont été ajoutées sur les mêmes lignes. Ce résultat reste valable."
+   "depuis": "Des espaces insécables ont été ajoutées sur les mêmes lignes. Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "IN-02",
@@ -44,7 +46,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours b : le digit et la précision Δ. Cours c (nouvelle page) : choisir la bonne ligne de la notice. La grandeur calculée devient le cours d. Sur téléphone, tout le cours affiché fait 8 800 px et 4 000 px. La fiche 3 rappelle le choix de la ligne."
+   "fait": "Cours b : le digit et la précision Δ. Cours c (nouvelle page) : choisir la bonne ligne de la notice. La grandeur calculée devient le cours d. Sur téléphone, tout le cours affiché fait 8 800 px et 4 000 px. La fiche 3 rappelle le choix de la ligne.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "IN-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espace insécable entre le nombre et l'unité (ou le %) dans tous les textes. Contrôlé sur les pages affichées : aucune espace ordinaire restante."
+   "fait": "Espace insécable entre le nombre et l'unité (ou le %) dans tous les textes. Contrôlé sur les pages affichées : aucune espace ordinaire restante.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

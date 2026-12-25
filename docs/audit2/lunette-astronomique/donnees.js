@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse."
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LA2-02",
@@ -50,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Distances données avec trois chiffres : le calcul écrit donne le résultat affiché."
+   "fait": "Distances données avec trois chiffres : le calcul écrit donne le résultat affiché.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LA2-03",
@@ -68,7 +72,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le calcul utilise l'approximation des petits angles, comme le cours.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

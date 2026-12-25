@@ -27,7 +27,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Pour un écart inférieur à 1 %, la tolérance est de 15 % de la valeur : 0 et l'erreur de facteur 10 sont refusés, avec l'indication « Multiplie par 100 »."
+   "fait": "Pour un écart inférieur à 1 %, la tolérance est de 15 % de la valeur : 0 et l'erreur de facteur 10 sont refusés, avec l'indication « Multiplie par 100 ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AP2-02",
@@ -42,7 +44,9 @@ window.AUDIT = {
    "commit": "",
    "avant": "",
    "apres": "",
-   "relecture": true
+   "relecture": true,
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "AP2-03",
@@ -60,7 +64,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le graphique va jusqu'à 450 mS·m⁻¹.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

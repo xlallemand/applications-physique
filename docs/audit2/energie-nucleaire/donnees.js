@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Dénominateurs entre parenthèses ou en fraction partout où l'écriture prêtait à confusion. Fiches, cours, séries et exercices."
+   "fait": "Dénominateurs entre parenthèses ou en fraction partout où l'écriture prêtait à confusion. Fiches, cours, séries et exercices.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NU2-02",
@@ -47,7 +49,9 @@ window.AUDIT = {
    "page": "modules/module_3_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "NU2-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "page": "modules/module_1a_cours.html",
    "commit": "",
    "avant": "captures/03.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "NU2-04",
@@ -79,7 +85,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "La solution écrit 1,052 × 10²⁵ ; le résultat (1,68 × 10¹² J) ne change pas.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NU2-05",
@@ -97,7 +105,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Les boutons des étapes sautées sont retirés avec la réponse. Contrôlé sur les cinq tableaux du cours : il n'en reste aucun.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

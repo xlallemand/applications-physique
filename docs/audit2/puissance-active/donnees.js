@@ -30,7 +30,9 @@ window.AUDIT = {
    "page": "modules/module_4_exercices.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   }
  ]
 };

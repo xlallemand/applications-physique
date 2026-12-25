@@ -27,7 +27,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La page défile quand l'écran est court : dessin d'au moins 185 px (42 px avant), jamais sous les textes. L'encadré sur la stabilité est dans l'onglet « Charges » (« stable » ou « pas stable » reste écrit à côté du nom de l'ion), la consigne dans l'onglet « Électrons ». Même réglage au module 1."
+   "fait": "La page défile quand l'écran est court : dessin d'au moins 185 px (42 px avant), jamais sous les textes. L'encadré sur la stabilité est dans l'onglet « Charges » (« stable » ou « pas stable » reste écrit à côté du nom de l'ion), la consigne dans l'onglet « Électrons ». Même réglage au module 1.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AI-02",
@@ -44,7 +46,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "K⁺ et Ca²⁺ dans la question sur les noms, et une phrase dans le simulateur."
+   "fait": "K⁺ et Ca²⁺ dans la question sur les noms, et une phrase dans le simulateur.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AI-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Fiche du module 1 (l'atome) et fiche du module 3 (les ions), avec les liens vers le simulateur et la série."
+   "fait": "Fiche du module 1 (l'atome) et fiche du module 3 (les ions), avec les liens vers le simulateur et la série.",
+   "choix2": "modifier",
+   "commentaire2": "Faire également une fiche pour les modules 2 et 4"
   },
   {
    "id": "AI-04",
@@ -78,7 +84,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "modifier",
    "commentaire": "seulement la phrase sous le dessin (pas de questions)",
-   "fait": "Phrase ajoutée à côté du dessin du module 1 ; pas de nouvelles questions."
+   "fait": "Phrase ajoutée à côté du dessin du module 1 ; pas de nouvelles questions.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AI-05",
@@ -95,7 +103,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Cet ion est-il stable ? » et « cet ion n'est pas stable »."
+   "fait": "« Cet ion est-il stable ? » et « cet ion n'est pas stable ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AI-06",
@@ -112,7 +122,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Défis gardés au rechargement ; bouton « Refaire les défis » quand tous sont réussis."
+   "fait": "Défis gardés au rechargement ; bouton « Refaire les défis » quand tous sont réussis.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "AI-07",
@@ -129,7 +141,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Espaces insécables corrigées, y compris dans les dessins de l'atome (partagés avec « Classification périodique » et « Lewis »)."
+   "fait": "Espaces insécables corrigées, y compris dans les dessins de l'atome (partagés avec « Classification périodique » et « Lewis »).",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

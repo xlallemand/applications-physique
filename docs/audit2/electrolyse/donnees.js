@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les demi-équations des exercices 2 et 7 sont écrites sous les cases « anode » et « cathode »."
+   "fait": "Les demi-équations des exercices 2 et 7 sont écrites sous les cases « anode » et « cathode ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL2-02",
@@ -50,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "La case affiche « 160 », la correction garde 1,6 × 10<sup>2</sup> s."
+   "fait": "La case affiche « 160 », la correction garde 1,6 × 10<sup>2</sup> s.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL2-03",
@@ -67,7 +71,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Quantités de matière gardées avec un chiffre de plus dans les exercices 3, 4, 6 et 7 et dans la série 3 ; c'est signalé à l'élève dans les exercices. Résultats inchangés."
+   "fait": "Quantités de matière gardées avec un chiffre de plus dans les exercices 3, 4, 6 et 7 et dans la série 3 ; c'est signalé à l'élève dans les exercices. Résultats inchangés.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL2-04",
@@ -84,7 +90,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une explication pour chaque mauvais choix des sept questions."
+   "fait": "Une explication pour chaque mauvais choix des sept questions.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL2-05",
@@ -101,7 +109,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse. Série 1, série 4 et « Une pile est usée quand » comprises."
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse. Série 1, série 4 et « Une pile est usée quand » comprises.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL2-06",
@@ -115,7 +125,9 @@ window.AUDIT = {
    "page": "modules/module_2_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "EL2-07",
@@ -133,7 +145,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Les questions écrivent « d'argent », comme déjà « d'or ».",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EL2-08",
@@ -151,7 +165,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le défi 1 n'est validé que si l'élève use lui-même la pile ; « Essayer » permet de refaire la situation.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

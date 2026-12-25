@@ -28,7 +28,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté ; les valeurs qui finissent par 5 sont arrondies comme à la calculatrice."
+   "fait": "Tout arrondi correct à 2 chiffres significatifs au moins est accepté ; les valeurs qui finissent par 5 sont arrondies comme à la calculatrice.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TH-02",
@@ -45,7 +47,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Choix mélangés dans les cours, les séries et les exercices. L'ordre reste fixe pour oui / non, augmente / diminue, multipliée / divisée, conduction / convection / rayonnement."
+   "fait": "Choix mélangés dans les cours, les séries et les exercices. L'ordre reste fixe pour oui / non, augmente / diminue, multipliée / divisée, conduction / convection / rayonnement.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TH-03",
@@ -62,7 +66,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une explication par mauvais choix dans les 35 questions concernées."
+   "fait": "Une explication par mauvais choix dans les 35 questions concernées.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TH-04",
@@ -80,7 +86,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Un exercice commencé reprend à la question où l'on s'est arrêté.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Exercices : introduction copiée et deux détails » (TH2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « Exercices : introduction copiée et deux détails » (TH2-06). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TH-05",
@@ -97,7 +105,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Sur téléphone, les flèches portent des numéros ; les six valeurs sont dans une légende sous le dessin. Écran large inchangé."
+   "fait": "Sur téléphone, les flèches portent des numéros ; les six valeurs sont dans une légende sous le dessin. Écran large inchangé.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TH-06",
@@ -114,7 +124,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "n, V, P, R, e, S écrits avec 2 chiffres significatifs (0,050 mol ; 0,80 L ; 2,0 bar) et résultats à 2 chiffres. Une température calculée s'écrit donc 3,9 × 10<sup>2</sup> K."
+   "fait": "n, V, P, R, e, S écrits avec 2 chiffres significatifs (0,050 mol ; 0,80 L ; 2,0 bar) et résultats à 2 chiffres. Une température calculée s'écrit donc 3,9 × 10<sup>2</sup> K.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TH-07",
@@ -131,7 +143,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Du sable reçoit… », « Une surface d'océan », « 78 e<sup>−t/τ</sup> − 18 » ; parenthèses seulement autour des nombres négatifs."
+   "fait": "« Du sable reçoit… », « Une surface d'océan », « 78 e<sup>−t/τ</sup> − 18 » ; parenthèses seulement autour des nombres négatifs.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TH-08",
@@ -148,7 +162,9 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Phrases qui passent à la ligne, une étape par ligne, divisions écrites en fractions. Plus aucun encadré ne défile à 390 px, exercices compris."
+   "fait": "Phrases qui passent à la ligne, une étape par ligne, divisions écrites en fractions. Plus aucun encadré ne défile à 390 px, exercices compris.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "TH-09",
@@ -166,7 +182,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables ajoutées, titres du sommaire compris.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Quotients de puissances de 10 écrits sans parenthèses » (TH2-03) ; « Exercices : introduction copiée et deux détails » (TH2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Quotients de puissances de 10 écrits sans parenthèses » (TH2-03) ; « Exercices : introduction copiée et deux détails » (TH2-06). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

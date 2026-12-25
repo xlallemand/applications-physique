@@ -27,7 +27,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Méthode en deux questions : « Un seul noyau à gauche ? », puis « Où est le plus grand A ? ». Même ordre dans l'outil (une étape de comptage en plus), le cours, la fiche, la série et l'exercice 1."
+   "fait": "Méthode en deux questions : « Un seul noyau à gauche ? », puis « Où est le plus grand A ? ». Même ordre dans l'outil (une étape de comptage en plus), le cours, la fiche, la série et l'exercice 1.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NU-02",
@@ -44,7 +46,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Étape 4 du cours 1 : schéma de la réaction en chaîne, barres de contrôle, chaîne énergétique de la centrale. Deux questions dans la série 1, une carte dans la fiche."
+   "fait": "Étape 4 du cours 1 : schéma de la réaction en chaîne, barres de contrôle, chaîne énergétique de la centrale. Deux questions dans la série 1, une carte dans la fiche.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NU-03",
@@ -61,7 +65,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'exercice commencé est gardé : « Reprendre à la question n »."
+   "fait": "L'exercice commencé est gardé : « Reprendre à la question n ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NU-04",
@@ -79,7 +85,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "2,1 × 10⁴ kg accepté et affiché (21 000 kg) ; exercice 4 : 9 000 kg.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « Quotients de puissances de 10 écrits sans parenthèses » (NU2-01). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « Quotients de puissances de 10 écrits sans parenthèses » (NU2-01). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NU-05",
@@ -96,7 +104,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Remarque « on perd des chiffres en soustrayant » dans le cours 2 ; 2 chiffres demandés quand Δm n'en a que 2 (cours, série 2, exercice 3)."
+   "fait": "Remarque « on perd des chiffres en soustrayant » dans le cours 2 ; 2 chiffres demandés quand Δm n'en a que 2 (cours, série 2, exercice 3).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NU-06",
@@ -113,7 +123,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les messages existaient, mais ne disaient pas de quelle ligne ils parlaient : chacun commence maintenant par le nom de la ligne fausse."
+   "fait": "Les messages existaient, mais ne disaient pas de quelle ligne ils parlaient : chacun commence maintenant par le nom de la ligne fausse.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "NU-07",
@@ -131,7 +143,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées, contrôle sans reste.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « Quotients de puissances de 10 écrits sans parenthèses » (NU2-01). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Icône calculatrice absente de 23 applications » (GE2-07) ; « Quotients de puissances de 10 écrits sans parenthèses » (NU2-01). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

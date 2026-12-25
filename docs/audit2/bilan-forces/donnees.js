@@ -30,7 +30,9 @@ window.AUDIT = {
    "page": "modules/module_4_questions.html",
    "commit": "",
    "avant": "captures/01.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "BF2-02",
@@ -47,7 +49,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Le diagramme montre toutes les bulles cochées, même si l'élève coche tout : au-delà de trois par rangée, elles sont réparties sur la largeur."
+   "fait": "Le diagramme montre toutes les bulles cochées, même si l'élève coche tout : au-delà de trois par rangée, elles sont réparties sur la largeur.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "BF2-03",
@@ -62,7 +66,9 @@ window.AUDIT = {
    "commit": "",
    "avant": "",
    "apres": "",
-   "relecture": true
+   "relecture": true,
+   "choix": "modifier",
+   "commentaire": "Ecrire partout \"diagramme objet-interaction\""
   }
  ]
 };

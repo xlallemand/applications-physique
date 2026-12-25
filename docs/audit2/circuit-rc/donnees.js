@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'énoncé demande 2 chiffres significatifs ; la case et la correction affichent la même valeur (1 000 ms) et tout arrondi correct est accepté."
+   "fait": "L'énoncé demande 2 chiffres significatifs ; la case et la correction affichent la même valeur (1 000 ms) et tout arrondi correct est accepté.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RCC2-02",
@@ -50,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Question 1.5 : 0,632 × 5,0. Cartouche d'airbag : 31,4 g dans la case et dans la correction."
+   "fait": "Question 1.5 : 0,632 × 5,0. Cartouche d'airbag : 31,4 g dans la case et dans la correction.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RCC2-03",
@@ -67,7 +71,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Parenthèses autour des 6 dénominateurs (exercices 4, 6, 13, 17 et sujet de bac)."
+   "fait": "Parenthèses autour des 6 dénominateurs (exercices 4, 6, 13, 17 et sujet de bac).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RCC2-04",
@@ -85,7 +91,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le calcul garde un chiffre de plus : d ≈ 0,412 m, v ≈ 17,2 m·s⁻¹, puis 17,2 × 3,6 ≈ 62 km·h⁻¹.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RCC2-05",
@@ -103,7 +111,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Pendant un glissement, la courbe gardée est celle d'avant le geste. Essayé en passant de 5 V à 10 V.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

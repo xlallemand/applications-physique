@@ -27,7 +27,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "La séance prend les 5 compétences vues le moins récemment : les autres viennent aux séances suivantes.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EPM2-02",
@@ -45,7 +47,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "La séance proposée se refait dès qu'une compétence ou la classe change. Une fois la séance commencée, le changement vaut pour la suivante ; le texte des réglages le dit dans les deux cas.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EPM2-03",
@@ -63,7 +67,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "L'adresse suit la fiche ouverte : le lien marche à chaque fois.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EPM2-04",
@@ -81,7 +87,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Elle attend maintenant les prérequis de 1re : trois équations, repérer l'équation inutile, remplacer dans un carré ou une racine.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EPM2-05",
@@ -99,7 +107,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "La mention de la Découverte est retirée.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "EPM2-06",
@@ -117,7 +127,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le résumé revient à l'équation d'avant et la mention disparaît.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

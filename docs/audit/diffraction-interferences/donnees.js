@@ -28,7 +28,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Choix mélangés à chaque ouverture dans les exercices, les séries et les cours, sauf oui / non et les paires (constructives / destructives, brillante / sombre)."
+   "fait": "Choix mélangés à chaque ouverture dans les exercices, les séries et les cours, sauf oui / non et les paires (constructives / destructives, brillante / sombre).",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DI-02",
@@ -45,7 +47,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Une explication écrite pour chaque mauvais choix des 53 questions des exercices."
+   "fait": "Une explication écrite pour chaque mauvais choix des 53 questions des exercices.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DI-03",
@@ -62,7 +66,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un exercice commencé reprend à la première question non faite ; les questions déjà faites restent consultables, repliées."
+   "fait": "Un exercice commencé reprend à la première question non faite ; les questions déjà faites restent consultables, repliées.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DI-04",
@@ -79,7 +85,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Zéros gardés : 0,20 mm, 2,0 m, 2,0 mm, 8,0 cm, dans les séries 2 et 3 et les cours 2a et 3a."
+   "fait": "Zéros gardés : 0,20 mm, 2,0 m, 2,0 mm, 8,0 cm, dans les séries 2 et 3 et les cours 2a et 3a.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DI-05",
@@ -96,7 +104,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Versions téléphone des figures, textes à 12 px au moins : montage, triangle, ondes en M, cuve, fentes d'Young, plaque, vue de côté, franges, bulle, antireflet. L'axe x du cours 3b est tracé de haut en bas. Sur ordinateur, rien ne change."
+   "fait": "Versions téléphone des figures, textes à 12 px au moins : montage, triangle, ondes en M, cuve, fentes d'Young, plaque, vue de côté, franges, bulle, antireflet. L'axe x du cours 3b est tracé de haut en bas. Sur ordinateur, rien ne change.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DI-06",
@@ -113,7 +123,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Bouton « Agrandir la figure » sous la règle (téléphone seulement) : figure entière en plein écran, tournée en paysage."
+   "fait": "Bouton « Agrandir la figure » sous la règle (téléphone seulement) : figure entière en plein écran, tournée en paysage.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DI-07",
@@ -130,7 +142,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice 2 numéroté 1, 2, 3 ; remarque sur la lecture de k retirée de l'exercice 6 ; phrase du cours 3c réécrite avec la différence de marche."
+   "fait": "Exercice 2 numéroté 1, 2, 3 ; remarque sur la lecture de k retirée de l'exercice 6 ; phrase du cours 3c réécrite avec la différence de marche.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DI-08",
@@ -148,7 +162,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables ajoutées partout, titres du sommaire compris ; 0 manque sur les pages affichées.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Des calculs écrits qui ne donnent pas le résultat affiché » (DI2-02) ; « « Afficher la réponse » donne trop de chiffres » (GE2-05). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « Des calculs écrits qui ne donnent pas le résultat affiché » (DI2-02) ; « « Afficher la réponse » donne trop de chiffres » (GE2-05). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

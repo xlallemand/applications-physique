@@ -30,7 +30,9 @@ window.AUDIT = {
    "page": "modules/module_3a_cours.html",
    "commit": "",
    "avant": "captures/01.jpg",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "DI2-02",
@@ -47,7 +49,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Cours 3d : mesures gardées avec un chiffre de plus (ℓ au dixième, i au centième de millimètre) ; le calcul écrit donne le résultat affiché."
+   "fait": "Cours 3d : mesures gardées avec un chiffre de plus (ℓ au dixième, i au centième de millimètre) ; le calcul écrit donne le résultat affiché.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DI2-03",
@@ -65,7 +69,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Ce cas devient « Lumière (λ = 500 nm) et hublot de 20 cm » : rapport immense, diffraction négligeable, en accord avec la correction.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DI2-04",
@@ -83,7 +89,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "θ ≈ λ / a partout, un intervalle de θ en lumière blanche, et M reste sur la figure.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "DI2-05",
@@ -101,7 +109,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« Étape suivante » repart sur la surface de l'eau, avec les valeurs du parcours.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

@@ -29,7 +29,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Réalisée. Une réponse égale à la valeur arrondie à 2 chiffres significatifs est acceptée dans les séries, le cours 3 et l'exercice 8.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « La même question deux fois dans une série » (GE2-06). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-02",
@@ -46,7 +48,9 @@ window.AUDIT = {
    "apres": "captures/02-apres.jpg",
    "choix": "modifier",
    "commentaire": "Ne pas faire diluer de solutions commerciales. Uniquement des solutions suffisamment diluées pour que le protocole du cours ne soit pas dangereux.",
-   "fait": "Réalisée selon ta consigne : la question « Diluer une solution commerciale » devient « Diluer une solution du laboratoire », avec des solutions à 0,50 mol/L au plus (acide chlorhydrique, hydroxyde de sodium…). Plus aucune solution commerciale concentrée n'est à diluer, donc pas d'encadré de sécurité."
+   "fait": "Réalisée selon ta consigne : la question « Diluer une solution commerciale » devient « Diluer une solution du laboratoire », avec des solutions à 0,50 mol/L au plus (acide chlorhydrique, hydroxyde de sodium…). Plus aucune solution commerciale concentrée n'est à diluer, donc pas d'encadré de sécurité.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-03",
@@ -63,7 +67,9 @@ window.AUDIT = {
    "apres": "captures/03-apres.jpg",
    "choix": "modifier",
    "commentaire": "Mettre en remarque à la validation que c a été arrondie  et que ce n'est pas exactement 100% mais 99,8%",
-   "fait": "Réalisée selon ta consigne : l'acide éthanoïque reste, et la correction ajoute la remarque « Ce n'est pas exactement 100 %, mais 99,8 % : la concentration a été arrondie »."
+   "fait": "Réalisée selon ta consigne : l'acide éthanoïque reste, et la correction ajoute la remarque « Ce n'est pas exactement 100 %, mais 99,8 % : la concentration a été arrondie ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-04",
@@ -80,7 +86,9 @@ window.AUDIT = {
    "apres": "captures/04-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Trois solutions ajoutées : hydroxyde de sodium à 30 %, éthanol à 70 %, acide phosphorique à 85 %."
+   "fait": "Réalisée. Trois solutions ajoutées : hydroxyde de sodium à 30 %, éthanol à 70 %, acide phosphorique à 85 %.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-05",
@@ -97,7 +105,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée."
+   "fait": "Réalisée.",
+   "choix2": "modifier",
+   "commentaire2": "Annuler la modification pour la carte. Conserver celle pour le tableau."
   },
   {
    "id": "RC-06",
@@ -114,7 +124,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. En plus : pour un mélange stœchiométrique, le tableau accepte les deux réactifs comme limitants et le dit. Cette partie du code est commune avec « Avancement d'une réaction »."
+   "fait": "Réalisée. En plus : pour un mélange stœchiométrique, le tableau accepte les deux réactifs comme limitants et le dit. Cette partie du code est commune avec « Avancement d'une réaction ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-07",
@@ -131,7 +143,9 @@ window.AUDIT = {
    "apres": "captures/07-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée."
+   "fait": "Réalisée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-08",
@@ -148,7 +162,9 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée."
+   "fait": "Réalisée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-09",
@@ -165,7 +181,9 @@ window.AUDIT = {
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Les résultats déjà enregistrés par les élèves sont conservés."
+   "fait": "Réalisée. Les résultats déjà enregistrés par les élèves sont conservés.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-10",
@@ -182,7 +200,9 @@ window.AUDIT = {
    "apres": "captures/10-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée."
+   "fait": "Réalisée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-11",
@@ -199,7 +219,9 @@ window.AUDIT = {
    "apres": "captures/11-apres.jpg",
    "choix": "modifier",
    "commentaire": "ajouter un lien vers le cours sur transformation totale",
-   "fait": "Réalisée, avec le lien demandé vers le cours « Transformation totale ou non totale » (application « Équilibre chimique et piles »), dans le cours 6 et dans la fiche 6. Question de vocabulaire ajoutée à la série."
+   "fait": "Réalisée, avec le lien demandé vers le cours « Transformation totale ou non totale » (application « Équilibre chimique et piles »), dans le cours 6 et dans la fiche 6. Question de vocabulaire ajoutée à la série.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-12",
@@ -216,7 +238,9 @@ window.AUDIT = {
    "apres": "captures/12-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée."
+   "fait": "Réalisée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-13",
@@ -233,7 +257,9 @@ window.AUDIT = {
    "apres": "captures/13-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée."
+   "fait": "Réalisée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-14",
@@ -250,7 +276,9 @@ window.AUDIT = {
    "apres": "captures/14-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Le tableau tient en entier à partir de 390 px de large ; à 360 px, il défile de 15 px dans son cadre."
+   "fait": "Réalisée. Le tableau tient en entier à partir de 390 px de large ; à 360 px, il défile de 15 px dans son cadre.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-15",
@@ -267,7 +295,9 @@ window.AUDIT = {
    "apres": "captures/15-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée. Formules à 12,6 px, indices à 9,5 px ; les étiquettes « dissolution » et « proportions stœchiométriques » restent à 10,6 px. Sous 1240 px de large, le panneau passe sous la carte."
+   "fait": "Réalisée. Formules à 12,6 px, indices à 9,5 px ; les étiquettes « dissolution » et « proportions stœchiométriques » restent à 10,6 px. Sous 1240 px de large, le panneau passe sous la carte.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-16",
@@ -284,7 +314,9 @@ window.AUDIT = {
    "apres": "captures/16-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée dans les séries, les cours, la carte et les exercices. Écart : dans les tableaux d'avancement (code commun avec « Avancement d'une réaction »), les nombres restent écrits « 1 » et non « 1,0 »."
+   "fait": "Réalisée dans les séries, les cours, la carte et les exercices. Écart : dans les tableaux d'avancement (code commun avec « Avancement d'une réaction »), les nombres restent écrits « 1 » et non « 1,0 ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-17",
@@ -301,7 +333,9 @@ window.AUDIT = {
    "apres": "captures/17-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée."
+   "fait": "Réalisée.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-18",
@@ -318,7 +352,9 @@ window.AUDIT = {
    "apres": "captures/18-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée : sur 1 000 séries des modules 5 et 6, plus aucun doublon."
+   "fait": "Réalisée : sur 1 000 séries des modules 5 et 6, plus aucun doublon.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-19",
@@ -335,7 +371,9 @@ window.AUDIT = {
    "apres": "captures/19-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Réalisée partout, pas seulement dans les corrections citées : les suites d'égalités sont coupées automatiquement. Les corrections sont donc plus longues à faire défiler. Au passage, des valeurs intermédiaires trop arrondies ont été corrigées."
+   "fait": "Réalisée partout, pas seulement dans les corrections citées : les suites d'égalités sont coupées automatiquement. Les corrections sont donc plus longues à faire défiler. Au passage, des valeurs intermédiaires trop arrondies ont été corrigées.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "RC-20",
@@ -353,7 +391,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Réalisée. Pas de capture : la différence ne se voit qu'aux retours à la ligne. Les espaces ont aussi été corrigées dans trois fichiers communs (dilution, tableau d'avancement, équilibrage).",
-   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « « Afficher la réponse » donne trop de chiffres » (GE2-05). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour un autre défaut : « « Afficher la réponse » donne trop de chiffres » (GE2-05). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"

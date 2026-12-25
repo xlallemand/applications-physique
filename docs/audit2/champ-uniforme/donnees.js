@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Tout arrondi correct est accepté (au moins 2 chiffres significatifs), ainsi que la valeur affichée par l'application. La correction vaut pour les cinq séries et pour les exercices. Contrôlé sur 150 tirages de chaque série : plus aucun refus."
+   "fait": "Tout arrondi correct est accepté (au moins 2 chiffres significatifs), ainsi que la valeur affichée par l'application. La correction vaut pour les cinq séries et pour les exercices. Contrôlé sur 150 tirages de chaque série : plus aucun refus.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU2-02",
@@ -47,7 +49,9 @@ window.AUDIT = {
    "page": "modules/module_3b_cours.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CU2-03",
@@ -64,7 +68,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« Accélération d'un électron », « Accélération d'un proton »."
+   "fait": "« Accélération d'un électron », « Accélération d'un proton ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU2-04",
@@ -78,7 +84,9 @@ window.AUDIT = {
    "page": "modules/module_3_simulation.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "CU2-05",
@@ -96,7 +104,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« plus de 10¹⁴ fois plus faible ».",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU2-06",
@@ -114,7 +124,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« ≈ 0,3 % ».",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU2-07",
@@ -132,7 +144,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« Dans un ancien oscilloscope (à tube cathodique), les électrons sont déviés vers l'armature chargée positivement. »",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CU2-08",
@@ -150,7 +164,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Défi et messages corrigés, explication ajoutée, et le point suit la balle sur les courbes.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

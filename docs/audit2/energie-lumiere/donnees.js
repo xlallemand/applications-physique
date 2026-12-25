@@ -33,7 +33,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Exercice 15 : 342 × 223 ≈ 7,6 × 10<sup>4</sup> W. Fiche 3 : dénominateurs entre parenthèses."
+   "fait": "Exercice 15 : 342 × 223 ≈ 7,6 × 10<sup>4</sup> W. Fiche 3 : dénominateurs entre parenthèses.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LU2-02",
@@ -50,7 +52,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse."
+   "fait": "Ordre des choix mélangé à chaque affichage ; un ordre logique est gardé quand il est utile, sans commencer toujours par la bonne réponse.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LU2-03",
@@ -64,7 +68,9 @@ window.AUDIT = {
    "page": "modules/module_4_questions.html",
    "commit": "",
    "avant": "",
-   "apres": ""
+   "apres": "",
+   "choix": "valider",
+   "commentaire": ""
   },
   {
    "id": "LU2-04",
@@ -82,7 +88,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Le trait s'amortit sur sa fin et arrive dans l'axe de la pointe.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "LU2-05",
@@ -100,7 +108,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "« h f » est placé plus haut dans ce cas.",
-   "relecture": true
+   "relecture": true,
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ]
 };

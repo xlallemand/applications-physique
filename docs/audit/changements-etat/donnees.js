@@ -26,7 +26,9 @@ window.AUDIT = {
    "apres": "captures/01-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« L_liquéfaction = −L_vap » et « L_solidification = −L_fus » dans le cours 5c, les corrections et les messages."
+   "fait": "« L_liquéfaction = −L_vap » et « L_solidification = −L_fus » dans le cours 5c, les corrections et les messages.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-02",
@@ -43,7 +45,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un seul arrondi pour la case, le schéma et la correction : 9,41 ; −3,14 ; 1,05."
+   "fait": "Un seul arrondi pour la case, le schéma et la correction : 9,41 ; −3,14 ; 1,05.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-03",
@@ -60,7 +64,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Un message par erreur : sens inverse, même état (« c'est la température qui change »), autre changement d'état."
+   "fait": "Un message par erreur : sens inverse, même état (« c'est la température qui change »), autre changement d'état.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-04",
@@ -77,7 +83,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "L'exercice commencé est gardé : « Reprendre à la question n »."
+   "fait": "L'exercice commencé est gardé : « Reprendre à la question n ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-05",
@@ -94,7 +102,9 @@ window.AUDIT = {
    "apres": "captures/05-apres.jpg",
    "choix": "modifier",
    "commentaire": "ajouter que condensation pour gaz → liquide est un terme courant",
-   "fait": "Encadré dans le cours 1 et la fiche 1 : « condensation » est aussi un terme courant pour gaz → liquide (buée, condenseur), regarder l'état final."
+   "fait": "Encadré dans le cours 1 et la fiche 1 : « condensation » est aussi un terme courant pour gaz → liquide (buée, condenseur), regarder l'état final.",
+   "choix2": "modifier",
+   "commentaire2": "remplace \"c'est la liquéfaction\" par \". Le terme juste scientifiquement est liquéfaction. On peut également l'appeler condensation liquide.\""
   },
   {
    "id": "CE-06",
@@ -111,7 +121,9 @@ window.AUDIT = {
    "apres": "captures/06-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Δt = Q / P : étape 4 du module 3 (bouilloire, puis « À toi »), une question de la série, la fiche."
+   "fait": "Δt = Q / P : étape 4 du module 3 (bouilloire, puis « À toi »), une question de la série, la fiche.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-07",
@@ -128,7 +140,9 @@ window.AUDIT = {
    "apres": "",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Les choix sont mélangés, sauf les listes ordonnées."
+   "fait": "Les choix sont mélangés, sauf les listes ordonnées.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-08",
@@ -145,7 +159,9 @@ window.AUDIT = {
    "apres": "captures/08-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "Courbe de chauffage redessinée pour le téléphone ; « pression » et « sublimation » ne sont plus sur les courbes."
+   "fait": "Courbe de chauffage redessinée pour le téléphone ; « pression » et « sublimation » ne sont plus sur les courbes.",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-09",
@@ -162,7 +178,9 @@ window.AUDIT = {
    "apres": "captures/09-apres.jpg",
    "choix": "valider",
    "commentaire": "",
-   "fait": "« 1,5 kg d'éthanol liquide », « d'huile », « de cuivre »."
+   "fait": "« 1,5 kg d'éthanol liquide », « d'huile », « de cuivre ».",
+   "choix2": "valider",
+   "commentaire2": ""
   },
   {
    "id": "CE-10",
@@ -180,7 +198,9 @@ window.AUDIT = {
    "choix": "valider",
    "commentaire": "",
    "fait": "Espaces insécables corrigées. Le contrôle signale encore 7 lignes : un « à ? » dans le texte pour lecteur d'écran et une ligne sans valeur, sans effet à l'écran.",
-   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La bonne réponse est toujours en premier » (CE2-01) ; « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable."
+   "depuis": "Le second audit a retouché les mêmes lignes pour d'autres défauts : « La bonne réponse est toujours en premier » (CE2-01) ; « Icône calculatrice absente de 23 applications » (GE2-07). Ce résultat reste valable.",
+   "choix2": "valider",
+   "commentaire2": ""
   }
  ],
  "phase": "resultat"
