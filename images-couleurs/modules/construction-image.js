@@ -44,9 +44,7 @@
   ];
   // image réelle plus petite, plus grande
   const PETITES = REELLES.filter(s => -s.a > 2 * s.f), GRANDES = REELLES.filter(s => -s.a < 2 * s.f);
-  const LOUPES = [
-    { f: 4, a: -2, h: [1, 1.5] }, { f: 3, a: -1.5, h: [1, 1.5] }, { f: 3, a: -2, h: [1] }, { f: 5, a: -2.5, h: [1, 1.5] }, { f: 6, a: -3, h: [1, 1.5] },
-  ];
+  const LOUPES = LA.SIT_LOUPES;
 
   function rayon(sit, type) {
     const B = [sit.a, sit.h];

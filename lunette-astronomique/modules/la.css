@@ -612,6 +612,16 @@ sub, sup { font-size: .7em; line-height: 0; }
 .la-cons-fig .opt-svg, .la-dessin .opt-svg { max-width: 640px; margin: 0 auto; }
 .la-dessin { margin: 8px auto; }
 .la-dessin .opt-svg { border-radius: 12px; }
+/* théorème de Thalès (LA.thales) : figure et justification côte à côte, l'une sous l'autre sur téléphone */
+.la-thales { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 4px 20px; align-items: center; margin: 8px 0; }
+.la-thales .la-dessin { width: 100%; }
+.la-thales .er-liste + p { margin-top: 12px; }
+.cours-bloc > .cle + p { margin-top: 12px; }
+@media print {
+  .la-thales { grid-template-columns: 5fr 6fr; break-inside: avoid; }
+  /* fiche 1 : figures plus petites (elle tient sur deux pages) */
+  .som-fiche #rayons > .la-dessin, .som-fiche #algebrique > .la-dessin { width: 68%; }
+}
 .la-aide-t { margin: 4px 0 8px !important; font-size: .92rem; color: var(--ink-2); font-weight: 600; line-height: 1.4; }
 .la-trace-cmd { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .la-faisceau { fill: var(--cle-bg); stroke: none; opacity: .85; }

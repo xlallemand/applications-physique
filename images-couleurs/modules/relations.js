@@ -4,6 +4,7 @@
    Toutes les longueurs sont en cm ; f, a (OA), ap (OA′), h (AB), hp (A′B′) sont des valeurs algébriques.
 
    IC.CAS_REELS, IC.CAS_LOUPES    [f′, OA] : OA′ et γ tombent juste avec deux chiffres significatifs
+                                  (loupes : jamais OA = −f′ / 2, qui mettrait l'image exactement en F)
    IC.cas(liste)                  un cas tiré au hasard → { f, a, ap, g, h, hp }
    IC.donnees(k, ids)             « f′ = 3,0 cm ; OA = −8,0 cm » (ids : 'f', 'a', 'ap', 'h', 'g')
    IC.n(v)                        nombre à deux chiffres significatifs
@@ -19,7 +20,7 @@
   const { o, fr, cs, demo, proche, hasard } = LA;
 
   const CAS_REELS = [[2, -6], [4, -12], [10, -30], [10, -15], [4, -6], [6, -9], [5, -15], [3, -8], [12, -20], [5, -30], [6, -30], [8, -40]];
-  const CAS_LOUPES = [[5, -3], [6, -4], [10, -6], [4, -3], [10, -5], [12, -8], [8, -4], [20, -12]];
+  const CAS_LOUPES = [[5, -3], [6, -4], [10, -6], [4, -3], [12, -4], [12, -8], [15, -10], [20, -12]];
   const n = v => cs(v, 2);
   const par_ = v => (v < 0 ? `(${n(v)})` : n(v));                 // nombre négatif entre parenthèses dans un produit
   function cas(liste, h) {
@@ -81,7 +82,7 @@
     ['dg', 'dp', 'rg', 'rp'].filter(id => id !== bonne).forEach(id => {
       const t = [];
       if (id[0] !== bonne[0]) t.push('Le sens est donné par le signe de γ : γ > 0, image droite ; γ < 0, image renversée.');
-      if (id[1] !== bonne[1]) t.push('La taille est donnée par la valeur de γ sans son signe : comparée à 1.');
+      if (id[1] !== bonne[1]) t.push('La taille est donnée par |γ|, la valeur absolue de γ, comparée à 1.');
       indices[id] = t.join(' ');
     });
     return { type: 'choix', q: 'L\'image est :', bonne, indices, options: ['dg', 'dp', 'rg', 'rp'].map(id => o(id, `${texte[id[0]]}, ${texte[id[1]]}`)), colonne: true,

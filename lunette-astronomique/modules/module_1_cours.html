@@ -54,7 +54,9 @@ function etape1(c_) {
         <ul class="er-liste"><li>un rayon qui passe par <b>O</b> n'est pas dévié ;</li>
           <li>un rayon <b>parallèle à l'axe</b> ressort en passant par <b>F′</b> ;</li>
           <li>un rayon qui passe par <b>F</b> ressort <b>parallèle à l'axe</b>.</li></ul>
-        <p>Deux de ces rayons, issus de B, suffisent : ils se croisent en B′, image de B. A′ est sur l'axe, à la verticale de B′.</p></div>
+        </div>
+      <div class="cle"><p><b class="cle-titre">Définition de B′, image de B.</b> <b>Tous</b> les rayons issus de B qui traversent la lentille passent par <b>B′</b>.</p>
+        <p>Deux rayons particuliers suffisent donc pour trouver B′. A′ est sur l'axe, à la verticale de B′.</p></div>
       <div class="ph-lien-app"><p>Revois : image par une lentille convergente (construction pas à pas).</p><a class="btn-small" href="../../lentilles/modules/module_1_questions.html" target="_blank" rel="noopener">Image par une lentille convergente ↗</a></div>
     </div>
     ${exemple(`<p>Lentille de distance focale f′ = 3,0 cm ; objet AB de 2,0 cm placé à 8,0 cm devant la lentille (1 carreau = 1 cm).</p>
@@ -116,9 +118,13 @@ function etape3(c_) {
       <p>Dans ces relations, les distances sont <b>algébriques</b> : comptées à partir de O, positives dans le sens de la lumière.</p>
       <div class="cle"><p><b class="cle-titre">Relation de conjugaison.</b></p>
         <p class="crs-formule">${fr('1', OAp)} − ${fr('1', OA)} = ${fr('1', 'f′')}</p></div>
-      <div class="cle"><p><b class="cle-titre">Grandissement.</b></p>
-        <p class="crs-formule">γ = ${fr(ApBp, AB)} = ${fr(OAp, OA)}</p>
-        <p>γ < 0 : image renversée ; |γ| < 1 : image plus petite que l'objet.</p></div>
+      <div class="cle"><p><b class="cle-titre">Grandissement (définition).</b></p>
+        <p class="crs-formule">γ = ${fr(ApBp, AB)}</p>
+        <p>γ < 0 : image renversée ; |γ| < 1 : image plus petite que l'objet (|γ| : valeur absolue de γ, le nombre sans son signe).</p></div>
+      <div class="cle"><p><b class="cle-titre">Propriété.</b> γ se calcule aussi avec les positions :</p>
+        <p class="crs-formule">γ = ${fr(OAp, OA)}</p></div>
+      <p><b>Pourquoi ?</b> Regarde le rayon issu de B qui passe par O.</p>
+      ${LA.thales()}
       <div class="cle"><p><b class="cle-titre">Vergence.</b> C = ${fr('1', 'f′')}, en dioptries (δ) avec f′ en m ; C > 0 pour une lentille convergente.</p></div>
     </div>
     ${exemple(`<p>Même lentille : f′ = 3,0 cm ; ${OA} = −8,0 cm ; ${AB} = 2,0 cm.</p>
@@ -144,10 +150,11 @@ function etape3(c_) {
 
 function aRetenir(c_) {
   const carte = c_.carte('À retenir');
-  c_.ajouter(carte, `<div class="cle"><p>Rayon par O : non dévié. Rayon parallèle à l'axe : ressort par F′. Rayon par F : ressort parallèle à l'axe.</p></div>
+  c_.ajouter(carte, `<div class="cle"><p>Rayon par O : non dévié. Rayon parallèle à l'axe : ressort par F′. Rayon par F : ressort parallèle à l'axe.</p>
+      <p>B′ est l'image de B : <b>tous</b> les rayons issus de B passent par B′ après la lentille.</p></div>
     <div class="cle"><p>Grandeur algébrique ${OA} : on va de O vers A. Signe + vers la droite et vers le haut, signe − vers la gauche et vers le bas.</p></div>
     <div class="cle"><p class="crs-formule">${fr('1', OAp)} − ${fr('1', OA)} = ${fr('1', 'f′')}</p>
-      <p class="crs-formule">γ = ${fr(ApBp, AB)} = ${fr(OAp, OA)}</p>
+      <p class="crs-formule">γ = ${fr(ApBp, AB)} (définition) = ${fr(OAp, OA)} (propriété)</p>
       <p>C = 1 / f′ (δ, f′ en m).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions du module 1 →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);

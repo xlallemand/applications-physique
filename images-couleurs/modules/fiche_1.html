@@ -41,16 +41,17 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="reelle">
     <h3 class="cours-titre">Image réelle</h3>
-    <div class="cle"><p>Deux rayons issus de B se croisent en B′. A′ est sur l'axe, à la verticale de B′.</p>
+    <div class="cle"><p><b class="cle-titre">Définition de B′, image de B.</b> <b>Tous</b> les rayons issus de B qui traversent la lentille passent par <b>B′</b>.</p></div>
+    <div class="cle"><p>Deux rayons issus de B suffisent pour trouver B′. A′ est sur l'axe, à la verticale de B′.</p>
       <p>On peut recueillir l'image sur un écran.</p></div>
     ${IC.figImage(sitAlg({ f: 2, a: -6, h: 2 }), { types: ['parallele', 'centre', 'foyer'] })}
   </section>
 
   <section class="er-card" id="virtuelle">
     <h3 class="cours-titre">Image virtuelle : la loupe</h3>
-    <div class="cle"><p>Objet entre F et O : les rayons s'écartent. Leurs <b>prolongements</b>, vers l'arrière, se croisent en B′.</p>
+    <div class="cle"><p>Objet entre F et O : les rayons s'écartent. Leurs <b>prolongements</b>, vers l'arrière, passent tous par B′.</p>
       <p>On voit l'image en regardant à travers la lentille.</p></div>
-    ${IC.figImage(sitAlg({ f: 4, a: -2, h: 1 }))}
+    ${IC.figImage(sitAlg({ f: 3, a: -2, h: 1 }))}
   </section>
 
   <section class="er-card" id="place">

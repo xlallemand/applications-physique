@@ -80,7 +80,8 @@ function etape2(c) {
   const carte = c.carte('2. Construire l\'image');
   const ex = sitAlg({ f: 2, a: -6, h: 2 });
   c.ajouter(carte, `<div class="cours-bloc">
-      <p>Tous les rayons issus de B qui traversent la lentille se croisent au même point : <b>B′, l'image de B</b>. Deux rayons suffisent donc pour trouver B′.</p>
+      <div class="cle"><p><b class="cle-titre">Définition de B′, image de B.</b> <b>Tous</b> les rayons issus de B qui traversent la lentille passent par <b>B′</b>.</p></div>
+      <p>Deux rayons suffisent donc pour trouver B′.</p>
       <div class="cle"><p><b class="cle-titre">Méthode.</b></p>
         <ul class="er-liste"><li>Trace <b>deux</b> des trois rayons particuliers, issus de B.</li>
           <li>Ils se croisent en <b>B′</b>.</li>
@@ -106,10 +107,10 @@ function etape2(c) {
 /* ---------- 3. La loupe ---------- */
 function etape3(c) {
   const carte = c.carte('3. La loupe : une image virtuelle');
-  const ex = sitAlg({ f: 4, a: -2, h: 1 });
+  const ex = sitAlg({ f: 3, a: -2, h: 1 });
   c.ajouter(carte, `<div class="cours-bloc">
       <p>Place l'objet <b>entre F et O</b>. Après la lentille, les rayons issus de B <b>s'écartent</b> : ils ne se croisent pas.</p>
-      <div class="cle"><p><b class="cle-titre">Image virtuelle.</b> Prolonge les rayons qui sortent <b>vers l'arrière</b>, en pointillés : les prolongements se croisent en B′.</p>
+      <div class="cle"><p><b class="cle-titre">Image virtuelle.</b> Prolonge les rayons qui sortent <b>vers l'arrière</b>, en pointillés : les prolongements de <b>tous</b> les rayons issus de B passent par B′.</p>
         <p>On ne peut pas recueillir cette image sur un écran : on la voit <b>en regardant à travers la lentille</b>.</p></div>
     </div>
     ${exemple(`${IC.figImage(ex)}
@@ -119,7 +120,7 @@ function etape3(c) {
         <tr><td>plus de 2f′</td><td>réelle, renversée</td><td>plus petite</td></tr>
         <tr><td>entre f′ et 2f′</td><td>réelle, renversée</td><td>plus grande</td></tr>
         <tr><td>moins de f′</td><td>virtuelle, droite</td><td>plus grande</td></tr></tbody></table></div></div>`);
-  const pl = IC.Planche(tirerSit(IC.LOUPES)), f = hasard([5, 10, 20]);
+  const pl = IC.Planche(tirerSit(IC.LOUPES.filter(s => s.f !== ex.f))), f = hasard([5, 10, 20]);
   const ou = (d, bonne, sol) => versCours({ type: 'choix', q: `L'objet est à ${d} cm de la lentille. L'image est :`, colonne: true, bonne,
     options: [o('p', 'réelle, plus petite que l\'objet'), o('g', 'réelle, plus grande que l\'objet'), o('v', 'virtuelle, plus grande que l\'objet')],
     indice: `Compare ${d} cm à f′ = ${f} cm et à 2f′ = ${2 * f} cm.`, solution: `<p>${sol}</p>` });
@@ -136,7 +137,7 @@ function etape3(c) {
 function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p>Rayon par O : non dévié.</p><p>Rayon parallèle à l'axe : ressort par F′.</p><p>Rayon par F : ressort parallèle à l'axe.</p></div>
-    <div class="cle"><p>Deux rayons issus de B se croisent en B′. A′ est sur l'axe, à la verticale de B′.</p></div>
+    <div class="cle"><p>B′ est l'image de B : <b>tous</b> les rayons issus de B passent par B′ après la lentille.</p><p>Deux rayons suffisent pour trouver B′. A′ est sur l'axe, à la verticale de B′.</p></div>
     <div class="cle"><p>Rayons qui se croisent : image <b>réelle</b>, visible sur un écran.</p><p>Prolongements qui se croisent : image <b>virtuelle</b> (loupe).</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Questions : constructions →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);

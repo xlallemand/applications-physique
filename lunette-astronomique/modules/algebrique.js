@@ -6,7 +6,8 @@
    Situation (en carreaux, toutes les valeurs sont algébriques) :
    LA.sitAlg({ f, a, h, ech })   a : OA (négatif), h : AB, ech : cm par carreau (1 par défaut)
                                  → { f, a, h, ap (OA′), hp (A′B′), g (grandissement), ech }
-   LA.SIT_REELLES, LA.SIT_LOUPES situations lisibles sur le quadrillage (images réelles, images virtuelles)
+   LA.SIT_REELLES, LA.SIT_LOUPES situations lisibles sur le quadrillage (images réelles, images virtuelles) ;
+                                 loupes : jamais A au milieu de [FO] (OA = −f′ / 2 mettrait l'image exactement en F)
 
    Textes
    LA.signe(v)                   nombre écrit avec son signe : +3 ; −1,5
@@ -19,6 +20,8 @@
    LA.figAlg(sit, o)             lentille, objet AB, image A′B′ (code HTML) ; o.cotes : ids des grandeurs
                                  dessinées par une flèche qui va du premier point au second ; o.valeurs :
                                  'valeur' (OA = −6 cm), 'signe' (OA < 0) ou rien (nom seul) ; o.dec : décimales ; o.rayons : deux rayons
+
+   LA.thales()                   pourquoi A′B′ / AB = OA′ / OA : figure (triangles OAB et OA′B′) et justification (code HTML)
 
    Parties de question (moteur LA ; dans un cours : LA.versCours)
    LA.algSignes(sit, ids)        un signe par ligne (grille)
@@ -48,7 +51,7 @@
     { f: 1.5, a: -6, h: [3] }, { f: 2.5, a: -5, h: [1.5, 2] },
   ];
   const SIT_LOUPES = [
-    { f: 4, a: -2, h: [1, 1.5] }, { f: 3, a: -1.5, h: [1, 1.5] }, { f: 3, a: -2, h: [1] }, { f: 5, a: -2.5, h: [1, 1.5] }, { f: 6, a: -3, h: [1, 1.5] },
+    { f: 3, a: -2, h: [1] }, { f: 6, a: -2, h: [2] }, { f: 5, a: -3, h: [1] }, { f: 4.5, a: -3, h: [1] },
   ];
 
   /* ============================================================
@@ -157,6 +160,21 @@
     });
   }
 
+  /* ---------- théorème de Thalès : A′B′ / AB = OA′ / OA ---------- */
+  function thales() {
+    const sit = sitAlg({ f: 2, a: -6, h: 3 }), O = [0, 0], A = [sit.a, 0], B = [sit.a, sit.h], Ai = [sit.ap, 0], Bi = [sit.ap, sit.hp];
+    const figure = LA.dessin({ lentilles: [{ x: 0, f: sit.f, h: 3, foyers: false }], xmin: -7.4, xmax: 4.6, ymax: 3.5, ymin: -3.3, pas: pasFigure() + 4, quadrillage: false, largeurMax: 460,
+      aria: 'Le rayon qui passe par O forme deux triangles, OAB et OA′B′, rectangles en A et en A′' }, F => {
+      OPT.thales(F.S, { O: F.c(O), A: F.c(A), B: F.c(B), Ai: F.c(Ai), Bi: F.c(Bi) });
+      F.rayon('rayons', B, O); F.rayon('rayons', O, F.bord(O, V.norm(Bi)));
+      objetImage(F, sit);
+    });
+    return `<div class="la-thales">${figure}<div><ul class="er-liste"><li>A, O et A′ sont alignés sur l'axe optique.</li>
+        <li>B, O et B′ sont alignés : le rayon qui passe par O n'est pas dévié.</li>
+        <li>(AB) et (A′B′) sont parallèles : toutes deux sont perpendiculaires à l'axe.</li></ul>
+      <p>Théorème de Thalès dans les triangles OAB et OA′B′ : <span style="white-space:nowrap">${LA.fr('A′B′', 'AB')} = ${LA.fr('OA′', 'OA')}.</span></p></div></div>`;
+  }
+
   /* ============================================================
      PARTIES DE QUESTION
      ============================================================ */
@@ -245,5 +263,5 @@
     return sitAlg({ f: s.f, a: s.a, h: hasard(s.h), ech });
   }
 
-  Object.assign(LA, { sitAlg, pasFigure, tirerSit: tirer, SIT_REELLES, SIT_LOUPES, signe, gAlg: id => G[id], pourquoi, figAlg, objetImage, rayonsPales, sensPositifs, algSignes, algValeur, algPhrase, algPlacer });
+  Object.assign(LA, { sitAlg, pasFigure, tirerSit: tirer, SIT_REELLES, SIT_LOUPES, signe, gAlg: id => G[id], pourquoi, figAlg, thales, objetImage, rayonsPales, sensPositifs, algSignes, algValeur, algPhrase, algPlacer });
 })();

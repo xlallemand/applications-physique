@@ -42,10 +42,14 @@ document.getElementById('fiche').innerHTML = `
 
   <section class="er-card" id="grandissement">
     <h3 class="cours-titre">Grandissement</h3>
-    <div class="cle"><p class="som-formule">γ = ${fr(B.ApBp, B.AB)} = ${fr(B.OAp, B.OA)}</p>
+    <div class="cle"><p><b class="cle-titre">Définition.</b></p>
+      <p class="som-formule">γ = ${fr(B.ApBp, B.AB)}</p>
       <p>γ > 0 : image droite ; γ < 0 : image renversée.</p>
       <p><span style="white-space:nowrap">|γ| > 1</span> : plus grande que l'objet ; <span style="white-space:nowrap">|γ| < 1</span> : plus petite.</p>
-      <p>γ n'a pas d'unité.</p></div>
+      <p>|γ| est la valeur absolue de γ : le nombre sans son signe. γ n'a pas d'unité.</p></div>
+    <div class="cle"><p><b class="cle-titre">Propriété.</b></p>
+      <p class="som-formule">γ = ${fr(B.OAp, B.OA)}</p></div>
+    ${LA.thales()}
   </section>
 
   <section class="er-card" id="conjugaison">

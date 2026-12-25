@@ -323,6 +323,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 /* ---------- Cours et fiche : figures ---------- */
 .lt-num-rond { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 1.4; }
 .lt-cours-fig { max-width: 520px; margin: 10px auto; }
+/* un paragraphe après un encadré ou une liste respire */
+.cours-bloc > .cle + p, .cours-bloc > .er-liste + p { margin-top: 12px; }
 .lt-cours-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 10px 0; }
 .lt-cours-figs p { margin-top: 6px !important; font-size: .95rem; line-height: 1.45; }
 @media (max-width: 640px) { .lt-cours-figs { grid-template-columns: minmax(0, 1fr); } }
