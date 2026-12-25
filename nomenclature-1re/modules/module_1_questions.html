@@ -95,7 +95,7 @@ const G = {
       i = hasard(m.atomes.map((a, j) => j).filter(j => (cas === 'trop' ? !ORGA.HALOGENES.includes(m.atomes[j].el) : h[j] > 0)));
       h[i] += cas === 'trop' ? 1 : -1;
     }
-    const ex = i == null ? 'Chaque atome a le bon nombre de liaisons, H compris.' : `${ORGA.etiquetteH(m.atomes[i].el, h[i], true)} : ${ORGA.somme(m, i) + h[i]} liaisons au lieu de ${ORGA.valence(m.atomes[i].el)}.`;
+    const ex = i == null ? 'Chaque atome a le bon nombre de liaisons, H compris.' : `${ORGA.etiquetteH(m.atomes[i].el, h[i], true)} : ${ORGA.somme(m, i) + h[i]} liaison${ORGA.somme(m, i) + h[i] > 1 ? 's' : ''} au lieu de ${ORGA.valence(m.atomes[i].el)}.`;
     return { theme: 'Formule impossible', enonce: fig(m, { ecriture: 'semi', h, label: 'Formule à juger' }),
       parties: [{ type: 'choix', q: 'Cette formule semi-développée est-elle possible ?', options: [o('ok', 'oui, elle est possible'), o('trop', 'non : un atome a trop de liaisons'), o('manque', 'non : il manque des liaisons à un atome')], bonne: cas, melanger: false,
         indice: 'Compte les liaisons de chaque atome, H compris : C 4, O 2.', solution: `<p>${ex}</p>` }] };

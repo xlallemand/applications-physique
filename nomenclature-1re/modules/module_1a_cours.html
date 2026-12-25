@@ -127,7 +127,7 @@ function etape3(c) {
       <p>Le C du milieu est lié à 2 C et à 1 O : 3 liaisons, il lui faut <b>1 H</b> (4 en tout). Les C des bouts sont liés à 1 C : <b>3 H</b>. L'O est lié à 1 C : <b>1 H</b> (2 liaisons en tout).</p>`)}`);
   const jug = formuleJugee();
   const OPTS_J = [o('ok', 'oui, elle est possible'), o('trop', 'non : un atome a trop de liaisons'), o('manque', 'non : il manque des liaisons à un atome')];
-  const ex = jug.i == null ? '' : `${ORGA.etiquetteH(jug.m.atomes[jug.i].el, jug.h[jug.i], true)} : ${ORGA.somme(jug.m, jug.i) + jug.h[jug.i]} liaisons au lieu de ${ORGA.valence(jug.m.atomes[jug.i].el)}.`;
+  const ex = jug.i == null ? '' : `${ORGA.etiquetteH(jug.m.atomes[jug.i].el, jug.h[jug.i], true)} : ${ORGA.somme(jug.m, jug.i) + jug.h[jug.i]} liaison${ORGA.somme(jug.m, jug.i) + jug.h[jug.i] > 1 ? 's' : ''} au lieu de ${ORGA.valence(jug.m.atomes[jug.i].el)}.`;
   c.aToi(carte, [
     { titre: 'Compléter les H', enonce: '<p>Formule semi-développée : écris les H de chaque atome. Un atome qui a déjà toutes ses liaisons ne porte aucun H.</p>',
       parties: [ORGA.partieH(hasard(A_COMPLETER), { q: 'Touche chaque atome et choisis le nombre de H qu\'il porte, puis valide.' })] },
