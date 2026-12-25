@@ -1303,7 +1303,7 @@
     });
     s.push(`<path class="os-rappel" d="M${S[0]},${S[1]}V${H + 72}"/>`);
     s.push(`<circle class="os-source" cx="${S[0]}" cy="${S[1]}" r="9"/><text class="os-txt-fig" x="${S[0] - 20}" y="${S[1] + 5}" text-anchor="middle">S</text>`);
-    return `<svg class="os-svg" viewBox="0 0 ${L} ${H + 78}" role="img" aria-label="L'onde s'éloigne de la source S dans toutes les directions : trois sphères de centre S. La même puissance traverse une surface A de la sphère de rayon r, 4A de la sphère de rayon 2r et 9A de la sphère de rayon 3r">${s.join('')}</svg>`;
+    return `<svg class="os-svg" viewBox="0 0 ${L} ${H + 78}" role="img" aria-label="L'onde s'éloigne de la source S dans toutes les directions : trois sphères de centre S. La même puissance traverse une surface A de la sphère de rayon r, 4A de la sphère de rayon 2r et 9A de la sphère de rayon 3r">${s.join('')}</svg>`;
   }
 
   /* ============================================================
