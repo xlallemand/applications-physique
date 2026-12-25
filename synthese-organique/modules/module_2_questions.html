@@ -43,7 +43,7 @@ function role() {
       indice: 'Pense à ce qui se passerait sans cet élément.', solution: `<p>${el.charAt(0).toUpperCase() + el.slice(1)} : ${bonne}.</p>` })] };
 }
 function eau() {
-  return { theme: 'Réfrigérant', parties: [fq.choix('Dans un réfrigérant, l\'eau :', [o('b', 'entre en bas et sort en haut'), o('h', 'entre en haut et sort en bas'), o('i', 'peut entrer d\'un côté ou de l\'autre')], 'b', { colonne: true, melanger: false,
+  return { theme: 'Réfrigérant', parties: [fq.choix('Dans un réfrigérant, l\'eau :', [o('b', 'entre en bas et sort en haut'), o('h', 'entre en haut et sort en bas'), o('i', 'peut entrer d\'un côté ou de l\'autre')], 'b', { colonne: true,
     indice: 'Le réfrigérant doit être entièrement rempli d\'eau.', solution: '<p>Entrée en bas, sortie en haut : le réfrigérant est rempli d\'eau et refroidit bien les vapeurs.</p>' })] };
 }
 function principe() {

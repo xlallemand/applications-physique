@@ -76,7 +76,7 @@ function etape1(c_) {
       parties: [{ type: 'nombre', q: 'Calcule l\'intensité du courant, en ampères.', label: 'I =', valeur: I, rel: .02, unite: 'A' + CALC, signe: false,
         diag: v => (proche(v, Q / mn, .03) ? 'Convertis la durée en secondes : 1 min = 60 s.' : proche(v, Q * mn * 60, .03) ? 'I = Q / Δt : on divise la charge par la durée.' : 'I = Q / Δt, avec Δt en secondes.'),
         solution: demo([`Δt = ${fmt(mn, 1)} × 60`, `= ${fmt(mn * 60)} s`, '> donc :', 'I = ' + fr('Q', 'Δt'), '= ' + fr(fmt(Q, 1), fmt(mn * 60)), `= ${c(cs(I, 2) + ' A')}`]) }] },
-    { titre: 'Le signe de i', parties: [{ type: 'choix', q: 'Sur un fil, i est fléchée vers la droite. Un ampèremètre indique i = −2,0 mA. Le courant circule :', melanger: false,
+    { titre: 'Le signe de i', parties: [{ type: 'choix', q: 'Sur un fil, i est fléchée vers la droite. Un ampèremètre indique i = −2,0 mA. Le courant circule :',
       options: [o('g', 'vers la gauche'), o('d', 'vers la droite'), o('r', 'on ne peut pas savoir')], bonne: 'g',
       indices: { d: 'i est négative : le courant circule dans le sens opposé à la flèche.', r: 'Le signe de i indique le sens du courant par rapport à la flèche.' },
       solution: '<p>i &lt; 0 : le courant circule dans le sens opposé à la flèche, donc vers la gauche.</p>' }] },

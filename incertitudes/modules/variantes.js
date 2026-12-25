@@ -21,7 +21,7 @@
         indices: { r: 'L\'écart-type se calcule avec les mesures seules, sans valeur de référence.', n: 'Les deux séries ont 8 mesures. L\'écart-type mesure leur dispersion.' }, solution: '<p>Plus l\'écart-type est petit, plus les mesures sont resserrées autour de la moyenne.</p>' }); },
     () => { const [v, U] = hasard([['12,4', 'mL'], ['5,02', 'V'], ['21,3', '°C']]);
       return fq.choix(`Un appareil affiche 6 fois de suite ${v} ${U}. Combien vaut l'écart-type de ces 6 mesures ?`, [o('z', `0 ${U}`), o('v', `${v} ${U}`), o('n', `1 ${U}`)], 'z', { indices: { v: 'C\'est la moyenne.', n: 'Les mesures sont toutes égales : elles ne sont pas dispersées du tout.' }, solution: '<p>Les mesures sont toutes égales à leur moyenne : la dispersion est nulle.</p>' }); },
-    () => fq.choix('Dans une série de mesures très resserrées, on remplace une mesure par une valeur très éloignée. Que fait l\'écart-type ?', [o('p', 'Il augmente.'), o('m', 'Il diminue.'), o('r', 'Il ne change pas.')], 'p', { melanger: false,
+    () => fq.choix('Dans une série de mesures très resserrées, on remplace une mesure par une valeur très éloignée. Que fait l\'écart-type ?', [o('p', 'Il augmente.'), o('m', 'Il diminue.'), o('r', 'Il ne change pas.')], 'p', {
       indices: { m: 'Les mesures sont maintenant plus dispersées.', r: 'L\'écart-type tient compte de toutes les mesures, donc aussi de celle-ci.' }, solution: '<p>Les mesures sont plus dispersées : l\'écart-type augmente.</p>' }),
   ];
   const dispersion = () => ({ theme: 'Le rôle de l\'écart-type', parties: [hasard(DISPERSION)()] });

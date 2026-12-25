@@ -84,7 +84,7 @@ const G3 = [
     const [v, t] = hasard([[18, 6], [12, 4], [30, 10], [10, 4]]);
     return { theme: 'Signe de l\'accélération', enonce: `<p>Un véhicule passe de ${v} m/s à l'arrêt en ${t} s.</p>`,
       parties: [fq.nombre('Calcule Δv / Δt, avec son signe.', 'a =', -v / t, MS2, { rel: .01, diag: x => proche(x, v / t, .02) ? `Δv = 0 − ${v} : le résultat est négatif.` : 'a = (v<sub>fin</sub> − v<sub>début</sub>) / Δt.', solution: calc(`a = ${fr('0 − ' + v, t)} = ${c(fmt(-v / t) + ' ' + MS2)}`) }),
-        fq.choix('Que signifie ce signe ?', [o('ok', 'le véhicule ralentit'), o('a', 'le véhicule recule'), o('b', 'le véhicule accélère')], 'ok', { melanger: false, indices: { a: 'Le signe de a ne dit pas le sens du déplacement.', b: 'La vitesse diminue.' }, solution: '<p>a &lt; 0 : la vitesse diminue, le véhicule ralentit. La valeur de l\'accélération est le nombre positif.</p>' })] };
+        fq.choix('Que signifie ce signe ?', [o('ok', 'le véhicule ralentit'), o('a', 'le véhicule recule'), o('b', 'le véhicule accélère')], 'ok', { indices: { a: 'Le signe de a ne dit pas le sens du déplacement.', b: 'La vitesse diminue.' }, solution: '<p>a &lt; 0 : la vitesse diminue, le véhicule ralentit. La valeur de l\'accélération est le nombre positif.</p>' })] };
   },
   function norme() {
     const [v, t] = hasard([[10, 4], [15, 5], [8, 2]]);

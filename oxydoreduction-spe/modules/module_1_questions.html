@@ -127,7 +127,7 @@ function qGrille() {
 function qProduits() {
   const [i, j] = hasard(REACTIONS), a = SIMPLES[i], b = SIMPLES[j];
   return { theme: 'Une réaction', enonce: `<p>On met en présence ${a.ox} et ${b.red}. Couples : ${couple(a)} et ${couple(b)}.</p>`,
-    parties: [fq.choix('Quels sont les produits de la réaction ?', [o('ok', `${a.red} et ${b.ox}`), o('inv', `${a.ox} et ${b.red}`), o('ox', `${a.ox} et ${b.ox}`), o('red', `${a.red} et ${b.red}`)], 'ok', { melanger: false,
+    parties: [fq.choix('Quels sont les produits de la réaction ?', [o('ok', `${a.red} et ${b.ox}`), o('inv', `${a.ox} et ${b.red}`), o('ox', `${a.ox} et ${b.ox}`), o('red', `${a.red} et ${b.red}`)], 'ok', {
       indices: { inv: 'Ce sont les réactifs.', ox: `${a.ox} est un réactif : il capte des électrons et devient ${a.red}.`, red: `${b.red} est un réactif : il cède des électrons et devient ${b.ox}.` },
       solution: `<p>${a.ox} est réduit en <b>${a.red}</b>, ${b.red} est oxydé en <b>${b.ox}</b>.</p>` })] };
 }

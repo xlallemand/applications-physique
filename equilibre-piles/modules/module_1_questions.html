@@ -89,7 +89,7 @@ function sensEvol() {
 function zero() {
   const [r, abs] = hasard([[REACTIONS.agfe, 'Fe<sup>3+</sup>'], [REACTIONS.sncu, 'Sn<sup>2+</sup>'], [REACTIONS.agpb, 'Ag<sup>+</sup>']]);
   return { theme: 'Un produit absent', enonce: `<p>${equation(r)}, K = ${r.Ktxt}.</p><p>On mélange les réactifs ; au départ, il n'y a pas d'ions ${abs}.</p>`,
-    parties: [fq.choix(`Que vaut ${QRI} ?`, [o('0', '0'), o('1', '1'), o('k', 'K'), o('inf', 'il est infini')], '0', { melanger: false,
+    parties: [fq.choix(`Que vaut ${QRI} ?`, [o('0', '0'), o('1', '1'), o('k', 'K'), o('inf', 'il est infini')], '0', {
         indice: `[${abs}]<sub>i</sub> = 0 est au numérateur.`, solution: `<p>[${abs}]<sub>i</sub> = 0 au numérateur : ${QRI} = 0.</p>` }),
       fq.choix('Le système évolue dans le :', SENS, 'd', { melanger: false, indice: `${QRI} = 0 < K.`,
         solution: `<p>${QRI} = 0 < K : sens direct, quelle que soit la valeur de K (même K = ${r.Ktxt}).</p>` })] };

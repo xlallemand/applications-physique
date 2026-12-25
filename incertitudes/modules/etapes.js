@@ -103,7 +103,7 @@
     c.aToi(k, [
       { titre: 'Calcule', enonce: `<p>${A.txt}</p>`, parties: [versCours({ type: 'nombre', q: `Calcule u(${A.gr}).`, label: `u(${A.gr}) =`, valeur: ua, unite: A.unite, signe: false, calc: true, tol: INC.tolU(ua), affiche: ecrireU(ua),
         diag: v => (proche(v, A.s / A.n, .02) ? `Divise par √${A.n}, pas par ${A.n}.` : proche(v, A.s, .01) ? 'C\'est l\'écart-type : divise-le par √n.' : proche(v, A.s * Math.sqrt(A.n), .02) ? 'Il faut diviser par √n, pas multiplier.' : ''), solution: demo([`u(${A.gr}) = ${fr(fmt(A.s), rac(A.n))}`, `= ${ecrireU(ua)} ${A.unite}`]) })] },
-      { titre: 'Plus de mesures', parties: [versCours(fq.choix('Tu fais davantage de mesures, avec le même instrument. L\'incertitude-type de la moyenne :', [o('d', 'diminue'), o('a', 'augmente'), o('m', 'ne change pas')], 'd', { melanger: false, indices: { a: 'On divise par √n : quand n augmente, le résultat est plus petit.', m: 'L\'écart-type ne change presque pas, mais on le divise par √n.' }, solution: '<p>On divise par √n : plus n est grand, plus u(x) est petite.</p>' }))] }]);
+      { titre: 'Plus de mesures', parties: [versCours(fq.choix('Tu fais davantage de mesures, avec le même instrument. L\'incertitude-type de la moyenne :', [o('d', 'diminue'), o('a', 'augmente'), o('m', 'ne change pas')], 'd', { indices: { a: 'On divise par √n : quand n augmente, le résultat est plus petit.', m: 'L\'écart-type ne change presque pas, mais on le divise par √n.' }, solution: '<p>On divise par √n : plus n est grand, plus u(x) est petite.</p>' }))] }]);
     return k;
   };
 
@@ -176,7 +176,7 @@
     c.ajouter(k, `<div class="cours-bloc"><p>Un appareil mal réglé décale toutes les mesures dans le même sens.</p><div class="cle"><p>Des mesures <b>resserrées</b> ne sont pas forcément <b>justes</b>.</p></div></div>
       ${exemple(`<p>On pèse une masse de 100 g avec deux balances.</p>${figPoints(Object.assign({ lignes: [{ nom: 'balance 1', L: [99.5, 100, 100, 100, 100.5] }, { nom: 'balance 2', L: [102.5, 103, 103, 103, 103.5] }] }, ax))}<p>La balance 2 est aussi régulière que la balance 1, mais elle n'a pas été remise à zéro.</p>`)}`);
     c.aToi(k, [{ titre: 'Une troisième balance', enonce: figPoints(Object.assign({ lignes: [{ nom: 'balance 3', L: [98.5, 99, 99.5, 100, 100.5, 101, 101.5] }] }, ax)), parties: [
-      versCours(fq.choix('Que dire de ses mesures ?', [o('e', 'Étalées autour de la masse exacte.'), o('d', 'Resserrées, mais décalées.'), o('j', 'Resserrées et proches de la masse exacte.')], 'e', { colonne: true, melanger: false, indice: 'Regarde la largeur du groupe de points, puis sa position par rapport au trait pointillé.', solution: '<p>Elles sont dispersées, mais pas décalées.</p>' })) ] }]);
+      versCours(fq.choix('Que dire de ses mesures ?', [o('e', 'Étalées autour de la masse exacte.'), o('d', 'Resserrées, mais décalées.'), o('j', 'Resserrées et proches de la masse exacte.')], 'e', { colonne: true, indice: 'Regarde la largeur du groupe de points, puis sa position par rapport au trait pointillé.', solution: '<p>Elles sont dispersées, mais pas décalées.</p>' })) ] }]);
     return k;
   };
   const retenir = (cles, liens) => c => {
