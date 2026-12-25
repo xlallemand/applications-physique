@@ -285,10 +285,8 @@ sub, sup { font-size: .7em; line-height: 0; }
 .rc-complexe .er-actions { margin-top: 10px; gap: 8px; }
 .rc-complexe-etapes { margin-top: 12px; padding: 10px 12px; border-left: 4px solid var(--cle-line); border-radius: 4px 12px 12px 4px; background: var(--paper); }
 .rc-fiche-carte svg { display: block; width: 100%; max-width: 720px; margin: 0 auto; height: auto; }
-/* téléphone : la carte garde une taille lisible et défile dans son cadre */
+/* téléphone : le tableau des formules défile dans son cadre */
 @media (max-width: 640px) {
-  .rc-fiche-carte { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .rc-fiche-carte svg { width: 760px; max-width: none; margin: 0; }
   .som-fiche .rc-recap { min-width: 620px; }
   .som-fiche .rc-recap td:first-child { width: 32%; }
 }
