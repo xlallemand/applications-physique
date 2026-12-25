@@ -7,6 +7,8 @@
    INC.maCalculatrice()         modèle choisi par l'élève (ou null) ; gardé dans incertitudes-calculatrice
    INC.modeEmploi(zone, o)      choix du modèle, puis onglets « Mode d'emploi » et « Un souci ? »
                                 o.surModele(modele) : appelé à chaque changement de modèle
+   INC.ecranResultats(id, st, annote)   écran de résultats du modèle id pour la série st : { html, lu (valeurs affichées) } ;
+                                annote : moyenne, écart-type et n signalés ; sinon chaque ligne est un bouton data-l (lecture.js)
    INC.diagSerie(st, quoi, v)   diagnostic d'une valeur lue ou calculée ('n', 'moy', 's', 'u') pour la série st (INC.stats)
    INC.ouvrirCalculatrice(onglet)   ouvre le volet « Ma calculatrice »
    Un bouton « Ma calculatrice » est ajouté sur chaque page (sauf <html data-sans-calculatrice>) :
@@ -319,6 +321,19 @@
     ],
   };
 
+  /* ---------- Écran de résultats d'une série quelconque (cours : apprendre à le lire) ---------- */
+  function ecranResultats(id, st, annote) {
+    const m = MODELES.find(x => x.id === id), ch = id === 'numworks' ? 7 : 9, v = {}, col = m.marque === 'Texas Instruments' ? '=' : ' =';
+    ['moy', 'som', 'som2', 's', 'sigma', 'n', 'min', 'max'].forEach(k => { v[k] = aff(st[k], ch, m.sep); });
+    const noms = id === 'numworks' ? [['n', 'Effectif total'], ['min', 'Minimum'], ['max', 'Maximum'], ['moy', 'Moyenne x̄'], ['sigma', 'Écart type σ'], ['som', 'Somme'], ['s', 'Écart type échantillon s']]
+      : [['moy', 'x̄'], ['som', 'Σx'], ['som2', 'Σx²'], ...(m.marque === 'Texas Instruments' ? [['s', m.nomS], ['sigma', m.nomSig]] : [['sigma', m.nomSig], ['s', m.nomS]]), ['n', 'n'], ['min', m.marque === 'Texas Instruments' ? 'minX' : 'min(x)']].map(x => [x[0], x[1] + col]);
+    const marque = { moy: 'moy', s: 's', n: 'n', sigma: 'non' };
+    const corps = noms.map(x => (annote ? lg(x[1], v[x[0]], marque[x[0]]) : `<button type="button" class="inc-l" data-l="${x[0]}"><span>${x[1]}</span><b>${v[x[0]]}</b></button>`)).join('');
+    const aria = `Résultats affichés par la calculatrice ${m.nom}`, E = id === 'numworks' ? eNW('Stats', corps, aria) : m.marque === 'Texas Instruments' ? eTI((annote ? ligne(inv('Stats 1 var'), 'centre') : '') + corps, aria) : eFX(corps, aria);
+    // écran à toucher : ses lignes sont des boutons, ce n'est plus une image
+    return { html: annote ? E.replace(`<i>${NOTES.n}</i>`, '<i>nombre de mesures</i>') : E.replace('role="img"', 'role="group"'), lu: v };
+  }
+
   const MODELES = [numworks, ti83, ti82, g35, g90, gmath, glight, fx92c, fx92p];
   const GROUPES = [
     { nom: 'NumWorks', ids: ['numworks'] },
@@ -529,20 +544,21 @@
 
   /* ============================================================
      PARTIES DE QUESTION : une série à traiter à la calculatrice
-     INC.partiesSerie(st, o) → parties { n, moyenne, écart-type, incertitude-type } ; o.unite, o.nom ('m'), o.dec
+     INC.partiesSerie(st, o) → parties { n, moyenne, écart-type, incertitude-type } ; o.unite, o.moy ('m̄', symbole de la moyenne), o.dec
      ============================================================ */
+  // moyenne et écart-type : lus dans le mode statistiques (p.stat) ; incertitude-type de la moyenne : calculée (p.calc)
   function partiesSerie(st, o) {
-    const m = () => maCalculatrice(), corr = o.correction ? 'correction' : 'solution';
-    const p = (x, sol) => Object.assign(x, { calc: true, signe: false }, { [corr]: sol });
+    const m = () => maCalculatrice(), corr = o.correction ? 'correction' : 'solution', M = o.moy || 'x̄', U = `u(${M})`;
+    const p = (x, sol) => Object.assign(x, { signe: false }, { [corr]: sol });
     return [
-      p({ type: 'nombre', q: 'Tape la série dans ta calculatrice. Quelle est la moyenne ?', label: `${o.moy || 'x̄'} =`, valeur: st.moy, unite: o.unite, tol: Math.pow(10, -o.dec) * .51, dec: o.dec + 1, diag: v => diagSerie(st, 'moy', v, m()) },
-        `<p>${o.moy || 'x̄'} = ${fmt(st.moy, o.dec + 1)} ${o.unite}</p>`),
-      p({ type: 'nombre', q: `Quel est l'écart-type ${SIG} ? (Garde au moins 3 chiffres significatifs.)`, label: `${SIG} =`, valeur: st.s, unite: o.unite, rel: .015, affiche: INC.cs(st.s, 4), diag: v => diagSerie(st, 's', v, m()) },
-        `<p>${SIG} = ${INC.cs(st.s, 4)} ${o.unite}</p>`),
-      p({ type: 'nombre', q: `Calcule l'incertitude-type u(${o.nom || 'x'}).`, label: `u(${o.nom || 'x'}) =`, valeur: st.u, unite: o.unite, tol: Math.pow(10, -INC.decimales(st.u)) * .51 + st.u * .01, affiche: ecrireU(st.u), diag: v => diagSerie(st, 'u', v, m()) },
-        demo([`u(${o.nom || 'x'}) = ${fr(SIG, rac('n'))}`, `= ${fr(INC.cs(st.s, 4), rac(st.n))}`, `= ${INC.cs(st.u, 4)} ${o.unite}`, '> 2 chiffres significatifs :', `u(${o.nom || 'x'}) = ${ecrireU(st.u)} ${o.unite}`])),
+      p({ type: 'nombre', stat: true, q: 'Tape la série dans ta calculatrice. Quelle est la moyenne ?', label: `${M} =`, valeur: st.moy, unite: o.unite, tol: Math.pow(10, -o.dec) * .51, dec: o.dec + 1, diag: v => diagSerie(st, 'moy', v, m()) },
+        `<p>${M} = ${fmt(st.moy, o.dec + 1)} ${o.unite}</p>`),
+      p({ type: 'nombre', stat: true, q: `Quel est l'écart-type ${SIG} ? (Garde au moins 3 chiffres significatifs.)`, label: `${SIG} =`, valeur: st.s, unite: o.unite, rel: .015, affiche: INC.cs(st.s, 4), diag: v => diagSerie(st, 's', v, m()) },
+        `<p>${SIG} = ${INC.cs(st.s, 4)} ${o.unite}</p>`),
+      p({ type: 'nombre', calc: true, q: `Calcule l'incertitude-type de la moyenne, ${U}.`, label: `${U} =`, valeur: st.u, unite: o.unite, tol: Math.pow(10, -INC.decimales(st.u)) * .51 + st.u * .01, affiche: ecrireU(st.u), diag: v => diagSerie(st, 'u', v, m()) },
+        demo([`${U} = ${fr(SIG, rac('n'))}`, `= ${fr(INC.cs(st.s, 4), rac(st.n))}`, `= ${INC.cs(st.u, 4)} ${o.unite}`, '> 2 chiffres significatifs :', `${U} = ${ecrireU(st.u)} ${o.unite}`])),
     ];
   }
 
-  Object.assign(INC, { CALCULATRICES: MODELES, SERIE_EX: SERIE, maCalculatrice, choisirCalculatrice, modeEmploi, diagSerie, ouvrirCalculatrice: ouvrir, fermerCalculatrice: fermer, partiesSerie, touche: T });
+  Object.assign(INC, { CALCULATRICES: MODELES, SERIE_EX: SERIE, maCalculatrice, choisirCalculatrice, modeEmploi, ecranResultats, diagSerie, ouvrirCalculatrice: ouvrir, fermerCalculatrice: fermer, partiesSerie, touche: T });
 })();

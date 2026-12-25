@@ -5,15 +5,14 @@
      variabilite(t), instrument(t), decalage(t)   la mesure varie ; influence de l'instrument et du protocole ; mesures décalées
      histogramme(t, D1, D2)       D = { txt, L, vals, dec, nom, unite }
      dispersion(t, P)             P = { nom, unite, dec, vals, a: [titre, eff], b: [titre, eff] } : deux histogrammes
-     moyenne(t, D1, D2)           moyenne calculée à la main (peu de valeurs)
+     moyenne(t, D1, D2)           moyenne : le calcul est montré, l'élève reconnaît le bon calcul et la bonne valeur
      ecartType(t, P)              deux histogrammes et leurs écarts-types
-     alaCalculatrice(t, S)        S = situation de INC.SERIES_A
      sens(t, C1, C2)              signification de l'incertitude-type : barre de 2 u(x) de chaque côté
-     evaluer(t, o)                u = écart-type / √n ; o = { typeA, C, n, s (exemple), at: { txt, n, s, gr, unite } }
      ecrire(t, o)                 écrire un résultat ; o = { ex: [[nom, x, u, unite], …], at: [[titre, nom, x, u, unite], …] }
      comparer(t, C1, C2, L)       C1 compatible, C2 non compatible ; L : situations d'« À toi »
      interpreter(t, G)            G = { nom, unite, ref, lignes, txt } : plusieurs groupes sur le même graphique
-     retenir(cles, liens)         « À retenir »
+     retenir(cles, liens, suite)  « À retenir » ; suite : HTML placé après les encadrés (INC.infographie de lecture.js)
+   Les étapes communes aux quatre applications (lire une calculatrice, lire un tableur, évaluer u) sont dans lecture.js.
    ============================================================ */
 (function () {
   'use strict';
@@ -48,11 +47,12 @@
 
   /* ---------- Moyenne ---------- */
   const moyenne = (t, D1, D2) => c => {
-    const k = c.carte(t), s1 = stats(D1.L), s2 = stats(D2.L), calc = (D, s) => demo([`${D.moy} = ${fr(D.L.map(v => fmt(v, D.dec)).join(' + '), D.L.length)}`, `= ${fr(fmt(+s.som.toFixed(6), D.dec), D.L.length)}`, `= ${fmt(+s.moy.toFixed(6))} ${D.unite}`]);
+    const k = c.carte(t), s1 = stats(D1.L), s2 = stats(D2.L), net = v => fmt(+v.toFixed(6)), tot = (D, n) => fr(D.L.map(v => fmt(v, D.dec)).join(' + '), n), calc = (D, s) => demo([`${D.moy} = ${tot(D, D.L.length)}`, `= ${fr(fmt(+s.som.toFixed(6), D.dec), D.L.length)}`, `= ${net(s.moy)} ${D.unite}`]);
     c.ajouter(k, `<div class="cours-bloc"><div class="cle"><p>La <b>moyenne</b> des mesures est la meilleure estimation de la grandeur. Elle se note x̄.</p><p class="ph-formule">x̄ = ${fr('somme des mesures', 'nombre de mesures')}</p></div></div>
       ${exemple(`<p>${D1.txt}</p>${lst(D1.L, D1.dec, D1.unite)}${calc(D1, s1)}`)}`);
-    c.aToi(k, [{ titre: 'Calcule une moyenne', enonce: `<p>${D2.txt}</p>${lst(D2.L, D2.dec, D2.unite)}`, parties: [
-      versCours({ type: 'nombre', q: 'Calcule la moyenne.', label: `${D2.moy} =`, valeur: s2.moy, unite: D2.unite, signe: false, calc: true, rel: .0005, diag: v => (proche(v, s2.som, .001) ? `C'est la somme : divise-la par ${D2.L.length}.` : v < s2.min || v > s2.max ? 'La moyenne est forcément entre la plus petite et la plus grande mesure.' : ''), solution: calc(D2, s2) }) ] }]);
+    c.aToi(k, [{ titre: 'Reconnais une moyenne', enonce: `<p>${D2.txt}</p>${lst(D2.L, D2.dec, D2.unite)}`, parties: [
+      versCours(fq.choix('Quel calcul donne la moyenne ?', [o('m', tot(D2, D2.L.length)), o('s', D2.L.map(v => fmt(v, D2.dec)).join(' + ')), o('2', tot(D2, 2))], 'm', { indices: { s: `C'est la somme : il reste à la diviser par le nombre de mesures.`, 2: `Il y a ${D2.L.length} mesures, pas 2.` }, solution: calc(D2, s2) })),
+      versCours(fq.choix('Une calculatrice affiche trois nombres pour cette série. Lequel est la moyenne ? Tu peux le trouver sans calcul.', [s2.moy, s2.som, s2.s].map((v, i) => o('mst'[i], i === 2 ? cs(v, 3) : net(v))), 'm', { indices: { s: 'La moyenne est forcément entre la plus petite et la plus grande mesure. Ici, c\'est la somme.', t: 'La moyenne est forcément entre la plus petite et la plus grande mesure.' }, solution: `<p>${net(s2.moy)} ${D2.unite} est entre ${fmt(s2.min, D2.dec)} ${D2.unite} et ${fmt(s2.max, D2.dec)} ${D2.unite}, comme toutes les mesures.</p>` })) ] }]);
     return k;
   };
 
@@ -64,16 +64,6 @@
       ${exemple(`${deux(P)}<p>À gauche : écart-type ${s(P.a)} ${P.unite}.</p><p>À droite : écart-type ${s(P.b)} ${P.unite}. Les mesures sont plus dispersées.</p>`)}`);
     c.aToi(k, [{ titre: 'Associe', enonce: `<p>${P.txt2}</p>${deux(Q)}`, parties: [
       versCours({ type: 'grille', q: 'Quel est l\'écart-type de chaque série ?', options: [Q.a, Q.b].map((q, i) => o('ab'[i], `${s2(q)} ${Q.unite}`)).sort((x, y) => (x.label > y.label ? 1 : -1)), lignes: [Q.a, Q.b].map((q, i) => ({ id: 'ab'[i], label: q[0], bonne: 'ab'[i], indice: 'Le plus grand écart-type va avec l\'histogramme le plus large.' })), solution: '<p>Plus l\'histogramme est large, plus l\'écart-type est grand.</p>' }) ] }]);
-    return k;
-  };
-  const alaCalculatrice = (t, S, n) => c => {
-    const k = c.carte(t), { L, st } = INC.tirerSerie(S, n), E = stats(INC.SERIE_EX);
-    c.ajouter(k, `<div class="cours-bloc"><p>Tu n'as pas à calculer l'écart-type à la main : la calculatrice ou le tableur le donne.</p>
-        <div class="cle"><p><b class="cle-titre">Calculatrice</b> : mode statistiques. Prends <b>s</b>, <b>sx</b> ou <b>Sx</b> : c'est <b>le plus grand</b> des deux écarts-types affichés. On le note aussi ${SIG}.</p>
-          <p><b class="cle-titre">Tableur</b> : <span class="bas-code">=MOYENNE(…)</span> et <span class="bas-code">=ECARTYPE.STANDARD(…)</span>.</p></div>
-        <div class="er-actions"><button type="button" class="btn-primary" data-calculatrice="mode">Mode d'emploi de ma calculatrice</button></div></div>
-      ${exemple(`<p>On pèse cinq fois le même objet :</p>${lst(E.L, 2, 'g')}<p>La calculatrice affiche :</p>${demo([`m̄ = ${fmt(E.moy, 3)} g`, `s = ${cs(E.s, 3)} g`, `σ = ${cs(E.sigma, 3)} g`, '> On garde le plus grand :', `écart-type = ${cs(E.s, 3)} g`])}`)}`);
-    c.aToi(k, [{ titre: 'Une série à traiter', enonce: `<p>${S.txt(n)}</p>${lst(L, S.dec, S.unite)}`, parties: INC.partiesSerie(st, { unite: S.unite, nom: S.gr, moy: S.moy, dec: S.dec }).slice(0, 2).map(versCours) }]);
     return k;
   };
 
@@ -90,20 +80,6 @@
       { titre: 'Trace la barre', enonce: `<p>${C2.t}</p>`, parties: [versCours(partieBarre(C2))] },
       { titre: 'Deux groupes', enonce: `<p>Deux groupes ont mesuré la même grandeur.</p>${figBarre({ lignes: [{ x: C2.x, u: C2.u, nom: 'groupe A' }, { x: C2.x + C2.u, u: C2.u / 2, nom: 'groupe B' }], nom: C2.n, unite: C2.U })}`, parties: [
         versCours(fq.choix('Quel groupe a la mesure la plus précise ?', [o('a', 'groupe A'), o('b', 'groupe B')], 'b', { melanger: false, indices: { a: 'Une barre longue veut dire une grande incertitude-type.' }, solution: '<p>Sa barre est la plus courte : son incertitude-type est la plus petite.</p>' })) ] }]);
-    return k;
-  };
-
-  /* ---------- Évaluer u par une approche statistique ---------- */
-  const evaluer = (t, P) => c => {
-    const k = c.carte(t), E = P.ex, A = P.at, u = E.s / Math.sqrt(E.n), ua = A.s / Math.sqrt(A.n), et = P.typeA ? SIG : 'écart-type';
-    c.ajouter(k, `<div class="cours-bloc"><p>On a fait <b>n mesures</b> de la même grandeur. Le résultat est leur moyenne x̄.</p>
-        <div class="cle"><p>${P.typeA ? '<b class="cle-titre">Évaluation de type A</b> (approche statistique) : l\'' : 'L\''}incertitude-type de la moyenne est</p><p class="ph-formule grand">u(x) = ${fr(et, rac('n'))}</p></div>
-        <p>${P.typeA ? 'n est le nombre de mesures. ' : 'Cette formule est toujours donnée dans l\'énoncé. '}Plus on fait de mesures, plus u(x) est petite.</p><p>La barre de 2 u(x) de chaque côté se place alors autour de la <b>moyenne</b> : elle a environ ${P95} de chances de contenir la vraie valeur.</p></div>
-      ${exemple(`<p>${E.txt}</p>${demo([`u(${E.gr}) = ${fr(et, rac('n'))}`, `= ${fr(fmt(E.s), rac(E.n))}`, Number.isInteger(Math.sqrt(E.n)) ? `= ${fr(fmt(E.s), Math.sqrt(E.n))}` : '', `= ${ecrireU(u)} ${E.unite}`])}`)}`);
-    c.aToi(k, [
-      { titre: 'Calcule', enonce: `<p>${A.txt}</p>`, parties: [versCours({ type: 'nombre', q: `Calcule u(${A.gr}).`, label: `u(${A.gr}) =`, valeur: ua, unite: A.unite, signe: false, calc: true, tol: INC.tolU(ua), affiche: ecrireU(ua),
-        diag: v => (proche(v, A.s / A.n, .02) ? `Divise par √${A.n}, pas par ${A.n}.` : proche(v, A.s, .01) ? 'C\'est l\'écart-type : divise-le par √n.' : proche(v, A.s * Math.sqrt(A.n), .02) ? 'Il faut diviser par √n, pas multiplier.' : ''), solution: demo([`u(${A.gr}) = ${fr(fmt(A.s), rac(A.n))}`, `= ${ecrireU(ua)} ${A.unite}`]) })] },
-      { titre: 'Plus de mesures', parties: [versCours(fq.choix('Tu fais davantage de mesures, avec le même instrument. L\'incertitude-type de la moyenne :', [o('d', 'diminue'), o('a', 'augmente'), o('m', 'ne change pas')], 'd', { indices: { a: 'On divise par √n : quand n augmente, le résultat est plus petit.', m: 'L\'écart-type ne change presque pas, mais on le divise par √n.' }, solution: '<p>On divise par √n : plus n est grand, plus u(x) est petite.</p>' }))] }]);
     return k;
   };
 
@@ -162,10 +138,22 @@
       versCours(fq.choix('Quel groupe a les mesures les plus dispersées ?', [o('1', 'groupe 1'), o('2', 'groupe 2')], '2', { melanger: false, indice: 'Compare la plus petite et la plus grande valeur de chaque liste.', solution: '<p>Groupe 1 : de 24,9 g à 25,1 g.</p><p>Groupe 2 : de 24,6 g à 25,5 g.</p>' })) ] }]);
     return k;
   };
+  // TP : masse de l'eau mesurée par neuf groupes, en g, pour un volume visé de 50 mL
+  const TP = [
+    { nom: 'bécher', L: [47.32, 51.85, 49.10, 52.64, 48.27, 50.71, 46.58, 53.12, 49.66] },
+    { nom: 'éprouvette graduée', L: [49.61, 50.32, 49.18, 50.05, 49.84, 50.47, 49.37, 49.92, 50.16] },
+    { nom: 'fiole jaugée', L: [49.87, 49.95, 49.81, 49.90, 49.98, 49.85, 49.92, 49.78, 49.93] }];
   const instrument = t => c => {
     const k = c.carte(t);
     c.ajouter(k, `<div class="cours-bloc"><div class="cle"><p>L'<b>instrument</b> change la dispersion : un instrument plus précis donne des mesures plus resserrées.</p><p>Le <b>protocole</b> aussi : la façon de mesurer compte autant que l'instrument.</p></div></div>
-      ${exemple(`<p>On prélève plusieurs fois 50 mL d'eau avec trois récipients.</p>${figPoints({ lignes: [{ nom: 'bécher', L: [46, 48, 49, 51, 52, 54] }, { nom: 'éprouvette graduée', L: [49, 50, 50, 50, 51, 51] }, { nom: 'pipette jaugée', L: [50, 50, 50, 50, 50, 50] }], nom: 'V', unite: 'mL', min: 44, max: 56, pas: 2, dec: 0 })}<p>La pipette jaugée est la plus précise.</p>`, 'Exemple : changer d\'instrument')}
+      ${exemple(`<p>Neuf groupes d'élèves doivent mesurer <b>50 mL</b> d'eau, avec trois récipients : un bécher, une éprouvette graduée et une fiole jaugée.</p>
+        <p>À chaque fois, ils pèsent l'eau obtenue sur une balance précise au centième de gramme. Comme 1 mL d'eau pèse environ 1 g, la masse montre le volume vraiment mesuré.</p>
+        <div class="ph-defile"><table class="inc-tab inc-tab-tp"><thead><tr><th>Groupe</th>${TP.map(x => `<th>${INC.cap(x.nom)}<br><span>m (g)</span></th>`).join('')}</tr></thead><tbody>${TP[0].L.map((v, i) => `<tr><th>${i + 1}</th>${TP.map(x => `<td>${fmt(x.L[i], 2)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+        ${figPoints({ lignes: TP, nom: 'm', unite: 'g', min: 46, max: 54, pas: 1, dec: 0, decL: 2 })}
+        ${TP.map(x => `<p>${INC.cap(x.nom)} : de ${fmt(Math.min(...x.L), 2)} g à ${fmt(Math.max(...x.L), 2)} g.</p>`).join('')}
+        <p>Même avec la fiole jaugée, les neuf masses ne sont pas identiques. On le voit en agrandissant l'axe :</p>
+        ${figPoints({ lignes: [TP[2]], nom: 'm', unite: 'g', min: 49.75, max: 50, pas: .05, dec: 2 })}
+        <p>La dispersion est grande avec le bécher, petite avec l'éprouvette, très petite avec la fiole : la fiole jaugée est la plus précise.</p>`, 'Exemple : un TP pour changer d\'instrument')}
       ${exemple(`<p>On cherche la période T d'un pendule, avec un chronomètre à main.</p><p>On mesure 10 périodes d'un coup : 14,3 s.</p>${demo([`T = ${fr('14,3', '10')}`, '= 1,43 s'])}<p>L'erreur due au temps de réaction est divisée par 10.</p>`, 'Exemple : changer de protocole')}`);
     c.aToi(k, [{ titre: 'Une feuille de papier', enonce: '<p>On veut mesurer l\'épaisseur d\'une feuille avec une règle graduée au millimètre.</p>', parties: [
       versCours(fq.choix('Quel protocole choisir ?', [o('p', 'Mesurer une pile de 100 feuilles, puis diviser par 100.'), o('u', 'Mesurer une feuille, dix fois de suite.'), o('g', 'Écraser la feuille avant de la mesurer.')], 'p', { colonne: true, indices: { u: 'Une feuille est bien plus fine qu\'une graduation : la règle ne peut pas la mesurer.', g: 'Ce serait mesurer une autre épaisseur.' }, solution: '<p>L\'erreur de lecture est partagée entre les 100 feuilles.</p>' })) ] }]);
@@ -179,10 +167,10 @@
       versCours(fq.choix('Que dire de ses mesures ?', [o('e', 'Étalées autour de la masse exacte.'), o('d', 'Resserrées, mais décalées.'), o('j', 'Resserrées et proches de la masse exacte.')], 'e', { colonne: true, indice: 'Regarde la largeur du groupe de points, puis sa position par rapport au trait pointillé.', solution: '<p>Elles sont dispersées, mais pas décalées.</p>' })) ] }]);
     return k;
   };
-  const retenir = (cles, liens) => c => {
+  const retenir = (cles, liens, suite) => c => {
     const k = c.carte('À retenir');
-    c.ajouter(k, cles.map(x => `<div class="cle">${x}</div>`).join('') + `<div class="er-actions">${liens.map((l, i) => `<a class="${i ? 'btn-secondary' : 'btn-primary'}" style="text-decoration:none" href="${l[0]}">${l[1]}</a>`).join('')}</div>`);
+    c.ajouter(k, cles.map(x => `<div class="cle">${x}</div>`).join('') + (suite || '') + `<div class="er-actions">${liens.map((l, i) => `<a class="${i || suite ? 'btn-secondary' : 'btn-primary'}" style="text-decoration:none" href="${l[0]}">${l[1]}</a>`).join('')}</div>`);
     return k;
   };
-  INC.ETAPES = { histogramme, dispersion, moyenne, ecartType, alaCalculatrice, sens, evaluer, ecrire, comparer, interpreter, retenir, variabilite, resserre, instrument, decalage, deux, lst };
+  INC.ETAPES = Object.assign(INC.ETAPES || {}, { histogramme, dispersion, moyenne, ecartType, sens, ecrire, comparer, interpreter, retenir, variabilite, resserre, instrument, decalage, deux, lst });
 })();

@@ -3,7 +3,7 @@
    Le moteur (questions, séries, figures, modes d'emploi des calculatrices, notice d'un appareil) est celui de
    l'application de Terminale spécialité : incertitudes/modules/ (inc.js, figures.js, situations.js, calculatrices.js,
    notice.js, inc.css). Ce fichier se charge AVANT inc.js, qui utilise window.INC_APP à la place de son propre plan.
-   Propres à cette application : sti.js (situations), glisser.js (étiquettes à glisser), outil.js (outil numérique :
+   Propres à cette application : sti.js (situations), outil.js (outil numérique :
    simulation de Monte-Carlo simplifiée), comparer.js (écart en nombre d'incertitudes-types), exercices.js, sti.css.
    ============================================================ */
 (function () {

@@ -51,7 +51,7 @@
   function serie(k) {
     const p = partiesSerie(S.st, { unite: C.unite, nom: C.gr, moy: C.moy, dec: C.dec })[k];
     if (k === 1) p.q = `Même série : ${p.q.charAt(0).toLowerCase()}${p.q.slice(1)}`;
-    return { theme: ['Moyenne à la calculatrice', 'Écart-type à la calculatrice', 'Incertitude-type'][k], enonce: k < 2 ? `<p>${C.txt(S.L.length)}</p>${ecrireSerie(S.L, C.dec)}<p class="er-petit">Valeurs en ${C.unite}, n = ${S.L.length}.</p>` : `<p>${S.L.length} mesures ont donné un écart-type ${SIG} = ${cs(S.st.s, 4)} ${C.unite}.</p><p>Formule : u(${C.gr}) = ${fr(SIG, rac('n'))}</p>`, parties: [p] };
+    return { theme: ['Moyenne à la calculatrice', 'Écart-type à la calculatrice', 'Incertitude-type de la moyenne'][k], enonce: k < 2 ? `<p>${C.txt(S.L.length)}</p>${ecrireSerie(S.L, C.dec)}<p class="er-petit">Valeurs en ${C.unite}, n = ${S.L.length}.</p>` : `<p>${S.L.length} mesures ont donné un écart-type ${SIG} = ${cs(S.st.s, 4)} ${C.unite}.</p><p>Formule : u(${C.moy}) = ${fr(SIG, rac('n'))}</p>`, parties: [p] };
   }
   function lireEcran() {
     const m = INC.maCalculatrice() || INC.CALCULATRICES[0], st = S.st, a = v => String(+v.toPrecision(6)).replace('.', m.sep);
@@ -84,9 +84,9 @@
       fq.choix('Quel groupe a la mesure la moins précise ?', L.map((l, i) => o('g' + i, l.nom)), 'g' + g, { melanger: false, indice: 'Cherche la barre la plus longue.', solution: `<p>Le ${L[g].nom} : sa barre est la plus longue.</p>` })] };
   }
   function calculU(facile) {
-    const n = facile ? hasard([4, 9, 16, 25]) : hasard([5, 6, 8, 10, 12]), r = Math.sqrt(n), D = hasard(facile ? [{ g: 'V', q: 'd\'un volume', U: 'mL', u: .2 }, { g: 'm', q: 'd\'une masse', U: 'g', u: .015 }, { g: 'T', q: 'd\'une période', U: 's', u: .03 }] : [{ g: 'V', q: 'd\'un volume', U: 'mL', u: .083 }, { g: 'm', q: 'd\'une masse', U: 'g', u: .0126 }, { g: 'v', q: 'd\'une vitesse', U: INC.MS, u: 1.42 }]), s = +(D.u * r).toPrecision(facile ? 6 : 2), u = s / r;
-    return { theme: 'Calculer u', enonce: `<p>${n} mesures ${D.q} donnent un écart-type ${facile ? '' : SIG + ' '}de ${fmt(s)} ${D.U}.</p><p>Formule : u(${D.g}) = ${fr(facile ? 'écart-type' : SIG, rac('n'))}</p>`, parties: [fq.nombre('Calcule l\'incertitude-type.', `u(${D.g}) =`, u, D.U, { signe: false, calc: true, tol: INC.tolU(u), affiche: ecrireU(u),
-      diag: v => (proche(v, s / n, .02) ? `Tu as divisé par n. Divise par √${n}${facile ? `, qui vaut ${r}` : ''}.` : proche(v, s * r, .02) ? 'Il faut diviser par √n, pas multiplier.' : proche(v, s, .01) ? 'C\'est l\'écart-type : divise-le par √n.' : ''), solution: demo([`u(${D.g}) = ${fr(fmt(s), rac(n))}`, facile ? `= ${fr(fmt(s), r)}` : '', `= ${ecrireU(u)} ${D.U}`]) })] };
+    const n = facile ? hasard([4, 9, 16, 25]) : hasard([5, 6, 8, 10, 12]), r = Math.sqrt(n), D = hasard(facile ? [{ g: 'V̄', q: 'd\'un volume', U: 'mL', u: .2 }, { g: 'm̄', q: 'd\'une masse', U: 'g', u: .015 }, { g: 'T̄', q: 'd\'une période', U: 's', u: .03 }] : [{ g: 'V̄', q: 'd\'un volume', U: 'mL', u: .083 }, { g: 'm̄', q: 'd\'une masse', U: 'g', u: .0126 }, { g: 'v̄', q: 'd\'une vitesse', U: INC.MS, u: 1.42 }]), s = +(D.u * r).toPrecision(facile ? 6 : 2), u = s / r;
+    return { theme: 'Calculer u', enonce: `<p>${n} mesures ${D.q} donnent un écart-type ${facile ? '' : SIG + ' '}de ${fmt(s)} ${D.U}.</p><p>Formule : u(${D.g}) = ${fr(facile ? 'écart-type' : SIG, rac('n'))}</p>`, parties: [fq.nombre('Calcule l\'incertitude-type de la moyenne.', `u(${D.g}) =`, u, D.U, { signe: false, calc: true, tol: INC.tolU(u), affiche: ecrireU(u),
+      diag: v => (proche(v, s / n, .02) ? `Tu as divisé par n. Divise par √${n}${facile ? `, qui vaut ${r}` : ''}.` : proche(v, s * r, .02) ? 'Il faut diviser par √n, pas multiplier.' : proche(v, s, .01) ? 'C\'est l\'écart-type, donc l\'incertitude-type d\'une seule mesure : divise-le par √n.' : ''), solution: demo([`u(${D.g}) = ${fr(fmt(s), rac(n))}`, facile ? `= ${fr(fmt(s), r)}` : '', `= ${ecrireU(u)} ${D.U}`]) })] };
   }
   // nombre de mesures ou instrument : ce qui change l'écart-type, ce qui change u
   function nombre() {

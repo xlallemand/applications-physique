@@ -1,5 +1,5 @@
 /* ============================================================
-   Étiquettes à glisser dans des cases (application « Incertitudes de mesure (STI2D) »).
+   Étiquettes à glisser dans des cases (applications « Incertitudes de mesure » ; styles : inc.css).
    Souris ou doigt : on glisse l'étiquette dans la case. Ou bien : on touche l'étiquette, puis la case
    (clavier : Entrée). Toucher une étiquette déjà posée la renvoie dans la réserve.
    INC.etiquettes(zone, { html, chips: [{ id, h, nom }], change() })

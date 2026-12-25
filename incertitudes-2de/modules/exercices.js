@@ -30,10 +30,10 @@
 
   /* ---------- 3. Vitesse du son ---------- */
   const C3 = { n: 'v', x: 337, u: 2.5, r: 340, U: MS, d: 0, oui: 'La mesure est en accord avec la valeur de référence.', non: '' };
-  const ex3 = { id: '3', groupe: 'b', titre: 'La vitesse du son', desc: 'Calculer u(v), écrire le résultat, comparer sur un graphique',
-    contexte: `<p>Une classe mesure 16 fois la vitesse v du son dans l'air.</p><p>Moyenne : 337,218 ${MS}</p><p>Écart-type : 9,84 ${MS}</p><p>Formule fournie : u(v) = ${fr('écart-type', rac('n'))}, avec n le nombre de mesures.</p>`,
+  const ex3 = { id: '3', groupe: 'b', titre: 'La vitesse du son', desc: 'Calculer une incertitude-type, écrire le résultat, comparer sur un graphique',
+    contexte: `<p>Une classe mesure 16 fois la vitesse v du son dans l'air.</p><p>Moyenne : v̄ = 337,218 ${MS}</p><p>Écart-type : 9,84 ${MS}</p><p>Formule fournie, pour la moyenne de n mesures :</p><p class="ph-formule">u(v̄) = ${fr('écart-type', rac('n'))}</p>`,
     parties: () => [
-      fq.nombre('Calcule l\'incertitude-type.', 'u(v) =', 2.46, MS, { signe: false, calc: true, rel: .025, affiche: '2,5', diag: v => (proche(v, .615, .02) ? 'Tu as divisé par 16. Divise par √16, qui vaut 4.' : proche(v, 9.84, .01) ? 'C\'est l\'écart-type : divise-le par √16.' : ''), solution: demo([`u(v) = ${fr('9,84', rac('16'))}`, `= ${fr('9,84', '4')}`, `= 2,5 ${MS}`]) }),
+      fq.nombre('Calcule l\'incertitude-type de la moyenne.', 'u(v̄) =', 2.46, MS, { signe: false, calc: true, rel: .025, affiche: '2,5', diag: v => (proche(v, .615, .02) ? 'Tu as divisé par 16. Divise par √16, qui vaut 4.' : proche(v, 9.84, .01) ? 'C\'est l\'écart-type, donc l\'incertitude-type d\'une seule mesure : divise-le par √16.' : ''), solution: demo([`u(v̄) = ${fr('9,84', rac('16'))}`, `= ${fr('9,84', '4')}`, `= 2,5 ${MS}`]) }),
       { type: 'resultat', q: 'Écris le résultat.', nom: 'v', x: 337.218, u: 2.46, unite: MS, solution: demo([`u(v) = 2,5 ${MS}`, '> 1 décimale :', `v = 337,2 ${MS}`]) },
       partieBarre(C3, { q: `Pour le graphique, on arrondit : v = 337 ${MS} et u(v) = 2,5 ${MS}. Place les deux bouts de la barre : <b>2 u(v)</b> de chaque côté.` }),
       partieConclure(C3, `Valeur de référence : 340 ${MS}. La mesure est-elle compatible ?`)] };

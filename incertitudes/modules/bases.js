@@ -11,7 +11,8 @@
                             o.x, o.u ou o.lignes = [{ x, u, nom }] ; o.ref ou o.refs = [{ v, nom }] ; o.nom, o.unite ;
                             o.pct (false : mention retirée) ; o.min, o.max, o.pas, o.dec facultatifs
    INC.figHisto(o)          histogramme : o.vals, o.eff (nombre de mesures), o.dec, o.nom, o.unite, o.moy, o.titre
-   INC.figPoints(o)         mesures placées sur un axe : o.lignes = [{ nom, L }], o.ref, o.nom, o.unite, o.min, o.max, o.pas, o.dec
+   INC.figPoints(o)         mesures placées sur un axe : o.lignes = [{ nom, L }], o.ref, o.nom, o.unite, o.min, o.max, o.pas, o.dec ;
+                            o.decL (décimales des mesures, si l'axe en a moins) ; les points trop proches s'empilent
    INC.compter(L, vals)     nombre de mesures de chaque valeur ; INC.etaler(vals, eff) : la liste des mesures
    QUESTIONS
    INC.partieHisto(o)       construire un histogramme : o.L, o.vals, o.dec, o.nom, o.unite
@@ -106,7 +107,9 @@
   /* ---------- Mesures placées sur un axe ---------- */
   function figPoints(o) {
     return fig(Wt => {
-      const W = Math.min(Wt, 560), piles = l => { const m = {}; return l.L.map(v => { const k = v.toFixed(6); m[k] = (m[k] || 0) + 1; return [v, m[k]]; }); };
+      const W = Math.min(Wt, 560), ech = (W - 52) / (o.max - o.min);
+      // hauteur de chaque point (du plus éloigné de la moyenne au plus proche) : premier étage où il ne touche aucun point déjà posé
+      const piles = l => { const P = [], m = l.L.reduce((a, b) => a + b, 0) / l.L.length; l.L.slice().sort((a, b) => Math.abs(b - m) - Math.abs(a - m) || a - b).forEach(v => { let k = 1; while (P.some(p => p[1] === k && Math.abs(p[0] - v) * ech < 9.6)) k++; P.push([v, k]); }); return P; };
       const hs = o.lignes.map(l => 40 + 10 * Math.max(...piles(l).map(p => p[1])));
       const haut = o.ref != null ? 26 : 6, base = haut + hs.reduce((a, b) => a + b, 0) + 28, ax = dessinerAxe(o, o, W, base, 26), X = ax.X;
       let c = ax.c, y = haut;
@@ -116,7 +119,7 @@
         y += hs[i];
         c += `<line x1="12" y1="${y}" x2="${W - 12}" y2="${y}" stroke="${COUL.grille}" stroke-width="1.4"/>` + piles(l).map(p => `<circle cx="${f1(X(p[0]))}" cy="${f1(y + 4 - 10 * p[1])}" r="4.6" fill="${COUL.x}"/>`).join('');
       });
-      return svg(W, base + 28, c, o.lignes.map(l => `${sans(l.nom)} : ${l.L.map(v => fmt(v, o.dec)).join(', ')}`).join('. ') + (o.ref != null ? `. Valeur de référence : ${fmt(o.ref)}` : ''));
+      return svg(W, base + 28, c, o.lignes.map(l => `${sans(l.nom)} : ${l.L.map(v => fmt(v, o.decL == null ? o.dec : o.decL)).join(', ')}`).join('. ') + (o.ref != null ? `. Valeur de référence : ${fmt(o.ref)}` : ''));
     });
   }
 

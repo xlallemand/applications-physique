@@ -1,6 +1,6 @@
 /* ============================================================
    Outil numérique : incertitude-type composée d'une grandeur calculée (STI2D).
-   L'élève glisse les valeurs et les incertitudes-types dans l'outil (glisser.js), puis lance la simulation.
+   L'élève glisse les valeurs et les incertitudes-types dans l'outil (incertitudes/modules/glisser.js), puis lance la simulation.
    C'est une vraie simulation de Monte-Carlo, en JavaScript dans le navigateur (INC.monteCarlo, situations.js) :
    100 000 tirages de chaque grandeur, calcul du résultat à chaque fois, moyenne et écart-type.
    INC.donneesCalcul(S)      données de la situation, en HTML
