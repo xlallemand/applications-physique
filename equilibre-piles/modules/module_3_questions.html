@@ -21,9 +21,10 @@
    Série du module 3 : 10 questions (piles et valeurs tirées au hasard).
    1. anode et cathode                   2. borne − d'une pile
    3. sens des électrons                 4. ions du pont salin
-   5. polarité lue au voltmètre          6. polarité lue à l'ampèremètre
-   7. équation de fonctionnement         8. Q = I × Δt
-   9. n(e⁻) à partir de x_max            10. capacité et durée de fonctionnement
+   5. polarité lue au voltmètre ou à l'ampèremètre (tirage au sort)
+   6. équation de fonctionnement         7. Q = I × Δt
+   8. n(e⁻) à partir de x_max            9. capacité et durée de fonctionnement
+   10. pile usée
    ============================================================ */
 const { o, fq, fmt, cs, sci, proche, fr, demo, hasard, E, COUL, figPile } = EP;
 const nb = (q, label, valeur, unite, opts) => Object.assign({ type: 'nombre', q, label, valeur, unite, rel: .02, calc: true, signe: false, cs: 2 }, opts);
@@ -132,7 +133,7 @@ EP.serie({
   app: document.getElementById('app'),
   badge: 'MODULE 3 · QUESTIONS', titre: 'Piles',
   intro: '<p class="er-contexte">Anode et cathode, sens des électrons et des ions, polarité mesurée, équation de fonctionnement, capacité et durée de fonctionnement, pile usée. Les piles et les valeurs changent à chaque série.</p>',
-  questions: () => [anode(), borne(), electrons(), pont(), voltmetre(), amperemetre(), equation(), charge(), electronsEchanges(), capacite(), usee()],
+  questions: () => [anode(), borne(), electrons(), pont(), hasard([voltmetre, amperemetre])(), equation(), charge(), electronsEchanges(), capacite(), usee()],
   revoir: { href: 'module_3a_cours.html', label: 'Revoir le cours' },
   suite: { href: 'module_4.html', label: 'Exercices 1 à 10 →' },
 });
