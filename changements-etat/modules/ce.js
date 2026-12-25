@@ -1710,12 +1710,14 @@
   function partieSomme(pb, o) {
     const Qs = pb.etapes.map(e => e.Q), abs = Qs.reduce((s, x) => s + Math.abs(x), 0), Qn = pb.nomQ;
     const nom = pb.etapes.map(e => nomQ(pb, e.k)).join(' + ');
+    // somme écrite : un chiffre de plus (ou deux) si les énergies arrondies ne redonnent pas le total affiché
+    const k3 = [3, 4, 5].find(k => +Qs.reduce((s, x) => s + +x.toPrecision(k), 0).toPrecision(3) === +pb.Q.toPrecision(3)) || 6;
     return Object.assign({ type: 'sci', calc: true, q: `Calcule l'énergie totale ${Qn} = ${nom} (3 chiffres significatifs).`, label: `${Qn} =`, valeur: pb.Q, unite: 'J', cs: 3, rel: .01,
       figure: z => { z.innerHTML = schemaPb(pb); },
       diag: v => (Qs.some(x => x < 0) && Qs.some(x => x > 0) && proche(v, abs, .01) ? 'Additionne les énergies avec leur signe : une énergie négative se retranche.'
         : Qs.some((x, k) => proche(v, pb.Q - x, .01)) ? `Il manque une flèche : ${Qn} = ${nom}.`
           : `${Qn} = ${nom}, chaque énergie avec son signe.`),
-      solution: `<p class="ph-calc">${Qn} = ${nom}</p><p class="ph-calc">${Qn} = ${Qs.map(x => sci(x, 3)).join(' + ').replace(/\+ −/g, '− ')} ≈ <span class="c">${sci(pb.Q, 3)} J</span></p>` }, o);
+      solution: `<p class="ph-calc">${Qn} = ${nom}</p><p class="ph-calc">${Qn} = ${Qs.map(x => sci(x, k3)).join(' + ').replace(/\+ −/g, '− ')} ≈ <span class="c">${sci(pb.Q, 3)} J</span></p>` }, o);
   }
   function partieSens(pb, o) {
     const Qn = pb.nomQ, recoit = pb.Q > 0;
