@@ -1268,24 +1268,42 @@
      à r, 2r, 3r de la source (SVG à la largeur de son conteneur)
      ============================================================ */
   const svgDistance = () => fig(W => dessinDistance(W < 480));
+  // L'onde est sphérique : trois sphères de centre S (rayons r, 2r, 3r), coupées par le plan de la figure selon des cercles.
+  // Sur chacune, à cheval sur le cercle, la surface traversée est limitée par les quatre mêmes directions : son aire est A, 4A, 9A.
   // petit : dessin plus étroit pour le téléphone, textes à la même taille
   function dessinDistance(petit) {
-    const S = [petit ? 16 : 40, 130], s = [];
-    const cote = k => 40 * k, X = k => S[0] + (petit ? 88 : 140) * k;
-    // rayons issus de la source vers les coins du plus grand carré
-    [-1, 1].forEach(sg => s.push(`<line class="os-rayon" x1="${S[0]}" y1="${S[1]}" x2="${X(3) + 30}" y2="${S[1] + sg * (cote(3) / 2) * (X(3) + 30 - S[0]) / (X(3) - S[0])}"/>`));
-    [1, 2, 3].forEach(k => {
-      const x = X(k), c = cote(k), y = S[1] - c / 2;
-      // carré vu de face, partagé en k × k cases d'aire A
-      s.push(`<rect class="os-carre" x="${x - c / 2 * .35}" y="${y}" width="${c * .35}" height="${c}"/>`);
-      for (let i = 1; i < k; i++) s.push(`<line class="os-case" x1="${x - c / 2 * .35}" y1="${y + 40 * i}" x2="${x + c / 2 * .35}" y2="${y + 40 * i}"/>`);
-      for (let i = 1; i < k; i++) s.push(`<line class="os-case" x1="${x - c / 2 * .35 + c * .35 * i / k}" y1="${y}" x2="${x - c / 2 * .35 + c * .35 * i / k}" y2="${y + c}"/>`);
-      s.push(`<text class="os-txt-fig" x="${x}" y="${y - 8}" text-anchor="middle">${k === 1 ? 'A' : k * k + 'A'}</text>`);
-      s.push(`<line class="os-cote" x1="${S[0]}" y1="${252 - 22 * (3 - k) - 4}" x2="${x}" y2="${252 - 22 * (3 - k) - 4}"/><line class="os-cote" x1="${x}" y1="${252 - 22 * (3 - k) - 10}" x2="${x}" y2="${252 - 22 * (3 - k) + 2}"/>`);
-      s.push(`<text class="os-txt-fig" x="${(S[0] + x) / 2 + 30}" y="${252 - 22 * (3 - k) - 8}" text-anchor="middle">${k === 1 ? 'r' : k + 'r'}</text>`);
+    const r = petit ? 76 : 106, S = petit ? [58, 150] : [180, 190], H = S[1] * 2, L = S[0] + 3 * r + (petit ? 44 : 60), s = [];
+    const T = 0.24, FX = 0.5, FY = 0.28;                   // tangente du demi-angle d'ouverture ; fuyantes (profondeur dessinée en biais)
+    // point de la sphère de rayon R dans la direction (u, v), u et v de −1 à 1 d'un bord à l'autre de la surface
+    const pt = (R, u, v) => {
+      const a = T * u, b = T * v, n = Math.hypot(1, a, b);
+      return [S[0] + R * (1 + a * FX) / n, S[1] - R * (b + a * FY) / n];
+    };
+    const P = p => p[0].toFixed(1) + ',' + p[1].toFixed(1);
+    // ligne courbe tracée sur la sphère, de (u1, v1) à (u2, v2)
+    const arc = (R, u1, v1, u2, v2) => Array.from({ length: 13 }, (_, i) => P(pt(R, u1 + (u2 - u1) * i / 12, v1 + (v2 - v1) * i / 12)));
+    [3, 2, 1].forEach(k => s.push(`<circle class="os-sphere" cx="${S[0]}" cy="${S[1]}" r="${k * r}"/>`));
+    // surfaces A, 4A, 9A, partagées en k × k cases d'aire A
+    [3, 2, 1].forEach(k => {
+      const R = k * r;
+      s.push(`<path class="os-carre" d="M${[...arc(R, -1, 1, 1, 1), ...arc(R, 1, 1, 1, -1), ...arc(R, 1, -1, -1, -1), ...arc(R, -1, -1, -1, 1)].join('L')}Z"/>`);
+      for (let i = 1; i < k; i++) {
+        const w = 2 * i / k - 1;
+        s.push(`<path class="os-case" d="M${arc(R, w, -1, w, 1).join('L')}M${arc(R, -1, w, 1, w).join('L')}"/>`);
+      }
     });
-    s.push(`<circle class="os-source" cx="${S[0]}" cy="${S[1]}" r="9"/><text class="os-txt-fig" x="${S[0]}" y="${S[1] - 16}" text-anchor="middle">S</text>`);
-    return `<svg class="os-svg" viewBox="0 0 ${petit ? 330 : 560} 262" role="img" aria-label="La puissance de la source S traverse une surface A à la distance r, 4A à 2r et 9A à 3r">${s.join('')}</svg>`;
+    // rayons issus de la source vers les quatre coins de la plus grande surface
+    [[-1, 1], [1, 1], [1, -1], [-1, -1]].forEach(([u, v]) => s.push(`<path class="os-rayon" d="M${S[0]},${S[1]}L${P(pt(3 * r, u, v))}"/>`));
+    [1, 2, 3].forEach(k => {
+      const x = S[0] + k * r, y = H + 18 + 24 * (k - 1);
+      s.push(`<text class="os-txt-fig" x="${pt(k * r, .6, 1)[0].toFixed(1)}" y="${(pt(k * r, 1, 1)[1] - 7).toFixed(1)}" text-anchor="middle">${k === 1 ? 'A' : k * k + 'A'}</text>`);
+      // rayon de la sphère, reporté sous la figure
+      s.push(`<path class="os-rappel" d="M${x},${(pt(k * r, 0, -1)[1] + 6).toFixed(1)}V${y}"/><line class="os-cote" x1="${S[0]}" y1="${y}" x2="${x}" y2="${y}"/><line class="os-cote" x1="${x}" y1="${y - 6}" x2="${x}" y2="${y + 6}"/>`);
+      s.push(`<text class="os-txt-fig" x="${x - r / 2}" y="${y - 4}" text-anchor="middle">${k === 1 ? 'r' : k + 'r'}</text>`);
+    });
+    s.push(`<path class="os-rappel" d="M${S[0]},${S[1]}V${H + 72}"/>`);
+    s.push(`<circle class="os-source" cx="${S[0]}" cy="${S[1]}" r="9"/><text class="os-txt-fig" x="${S[0] - 20}" y="${S[1] + 5}" text-anchor="middle">S</text>`);
+    return `<svg class="os-svg" viewBox="0 0 ${L} ${H + 78}" role="img" aria-label="L'onde s'éloigne de la source S dans toutes les directions : trois sphères de centre S. La même puissance traverse une surface A de la sphère de rayon r, 4A de la sphère de rayon 2r et 9A de la sphère de rayon 3r">${s.join('')}</svg>`;
   }
 
   /* ============================================================
