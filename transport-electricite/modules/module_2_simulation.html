@@ -109,7 +109,7 @@ const RAIL_H = 64, RAIL_B = 296;                   // fils du haut et du bas des
 const PAS = 9;                                     // hauteur d'une spire dessinée
 
 // indice en SVG : u₁ → u<tspan>1</tspan>
-const ind = (l, i) => `${l}<tspan dy="5" font-size="72%">${i}</tspan>`;
+const ind = (l, i, t) => `${l}<tspan dy="5" font-size="${t || '78%'}">${i}</tspan>`;
 const trait = (pts, coul, ep) => `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="${coul || C.encre}" stroke-width="${ep || 2.2}" stroke-linejoin="round" stroke-linecap="round"/>`;
 
 // flèche de tension (de bas en haut) avec son nom à côté
@@ -152,7 +152,7 @@ function dessinerSchema() {
   s += `<path fill-rule="evenodd" fill="${C.noyau}" stroke="${C.noyauBord}" stroke-width="1.5" d="M218,36 h184 a14,14 0 0 1 14,14 v260 a14,14 0 0 1 -14,14 h-184 a14,14 0 0 1 -14,-14 v-260 a14,14 0 0 1 14,-14 z M254,82 h112 a4,4 0 0 1 4,4 v188 a4,4 0 0 1 -4,4 h-112 a4,4 0 0 1 -4,-4 v-188 a4,4 0 0 1 4,-4 z"/>`;
   s += `<rect x="227" y="59" width="166" height="242" rx="20" fill="none" stroke="${C.flux}" stroke-width="1.2" stroke-dasharray="5 6" opacity=".7"/>`;
   s += `<path d="M316,59 l-8,-4 v8 z" fill="${C.flux}" opacity=".8"/><path d="M304,301 l8,-4 v8 z" fill="${C.flux}" opacity=".8"/>`;
-  s += `<text x="310" y="78" font-size="11" fill="${C.encre3}" text-anchor="middle">flux magnétique</text>`;
+  s += `<text x="310" y="80" font-size="14" fill="${C.encre3}" text-anchor="middle">flux magnétique</text>`;
 
   // ---- circuit primaire : générateur, ampèremètre A1, voltmètre V1 ----
   s += trait([[196, e1.haut], [184, e1.haut], [184, RAIL_H], [26, RAIL_H], [26, RAIL_B], [184, RAIL_B], [184, e1.bas], [196, e1.bas]]);
@@ -179,8 +179,8 @@ function dessinerSchema() {
 
   // ---- enroulements (par-dessus le noyau) et nombres de spires ----
   s += e1.s + e2.s;
-  s += `<text x="262" y="112" font-size="15" font-weight="800" fill="${C.encre}">${ind('N', 1)}<tspan dy="-5"> = ${N1}</tspan></text>`;
-  s += `<text x="358" y="262" font-size="15" font-weight="800" fill="${C.encre}" text-anchor="end">${ind('N', 2)}<tspan dy="-5"> = ${N2}</tspan></text>`;
+  s += `<text x="262" y="112" font-size="15" font-weight="800" fill="${C.encre}">${ind('N', 1, '90%')}<tspan dy="-5"> = ${N1}</tspan></text>`;
+  s += `<text x="358" y="262" font-size="15" font-weight="800" fill="${C.encre}" text-anchor="end">${ind('N', 2, '90%')}<tspan dy="-5"> = ${N2}</tspan></text>`;
   s += '</svg>';
   document.getElementById('schema').innerHTML = s;
 }

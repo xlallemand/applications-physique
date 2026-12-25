@@ -946,8 +946,8 @@
       s += fl(xR - 30, 152, xR - 30, 98, 'ce-f-fin', 9) + txt(xR - 38, 130, 'U', 'ce-t-a', 'end');
       s += fl(xR, 58, xR, 82, 'ce-f-fin', 9) + txt(xR + 8, 76, 'I', 'ce-t-a');
       // appareils M₁ et M₂
-      s += ligne(216, yh, 264, yh, 'ce-fil-cache') + `<circle cx="240" cy="${yh}" r="24" class="ce-app"/>` + txt(240, yh + 6, 'M<tspan dy="4" font-size="11">1</tspan>', 'ce-t-app', 'middle');
-      s += ligne(xM, 96, xM, 144, 'ce-fil-cache') + `<circle cx="${xM}" cy="120" r="24" class="ce-app"/>` + txt(xM, 126, 'M<tspan dy="4" font-size="11">2</tspan>', 'ce-t-app', 'middle');
+      s += ligne(216, yh, 264, yh, 'ce-fil-cache') + `<circle cx="240" cy="${yh}" r="24" class="ce-app"/>` + txt(240, yh + 6, 'M<tspan dy="4" font-size="13">1</tspan>', 'ce-t-app', 'middle');
+      s += ligne(xM, 96, xM, 144, 'ce-fil-cache') + `<circle cx="${xM}" cy="120" r="24" class="ce-app"/>` + txt(xM, 126, 'M<tspan dy="4" font-size="13">2</tspan>', 'ce-t-app', 'middle');
       // bornes
       [[216, yh], [264, yh], [xM, 96], [xM, 144]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="3.6" class="ce-borne"/>`; });
       if (o.com) s += txt(268, yh - 10, 'COM', 'ce-t-com') + txt(xM - 8, 162, 'COM', 'ce-t-com', 'end');

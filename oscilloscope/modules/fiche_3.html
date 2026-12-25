@@ -65,7 +65,7 @@ SOM.menu('fiche_3');
 // en comptant les carreaux : sinus de 6 V (CH1 : 2 V/carreau) et triangle de 1,2 V (CH2 : 500 mV/carreau)
 const deux = { voies: [{ signal: { forme: 'sinus', periode: 2, ampl: 6, phase: 0.3 }, sens: 2, pos: 0 },
                        { signal: { forme: 'triangle', periode: 1, ampl: 1.2, phase: 0.1 }, sens: 0.5, pos: 0 }], baseTemps: 0.5 };
-document.getElementById('figCarreaux').innerHTML = OSC.svg(deux, { motif: OSC.flecheV(1.6, 4, 1, 'U<tspan baseline-shift="sub" font-size="2.8">max</tspan>') });
+document.getElementById('figCarreaux').innerHTML = OSC.svg(deux, { motif: OSC.flecheV(1.6, 4, 1, 'U<tspan baseline-shift="sub" font-size="3.5">max</tspan>') });
 // avec les curseurs : sinus de 4,6 V (CH1 : 2 V/carreau), centré puis décalé de 2,4 V
 const sig = dec => ({ voies: [{ signal: { forme: 'sinus', periode: 2, ampl: 4.6, phase: 0.3, decal: dec }, sens: 2, pos: 0 }], baseTemps: 0.5 });
 const eC = { menu: true, mode: 'Manuel', type: 'Y', pos: { X: [2, 8], Y: [1.7, 6.3] } };

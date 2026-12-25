@@ -202,8 +202,8 @@
       <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--ink)" stroke-width="1.5"/>
       ${curve}
       ${pts}
-      <text x="${padL + plotW}" y="${padT + plotH + (opts.mini ? 22 : 28)}" font-size="${opts.mini ? 17 : 10}" fill="var(--ink)" text-anchor="end" font-weight="700">${opts.xLabel}</text>
-      <text x="${opts.mini ? padL - 4 : padL - 38}" y="${padT - (opts.mini ? 8 : 12)}" font-size="${opts.mini ? 17 : 10}" fill="var(--ink)" text-anchor="start" font-weight="700">${opts.yLabel}</text>
+      <text x="${padL + plotW}" y="${padT + plotH + (opts.mini ? 24 : 28)}" font-size="${opts.mini ? 21 : 10}" fill="var(--ink)" text-anchor="end" font-weight="700">${opts.xLabel}</text>
+      <text x="${opts.mini ? padL - 4 : padL - 38}" y="${padT - (opts.mini ? 8 : 12)}" font-size="${opts.mini ? 21 : 10}" fill="var(--ink)" text-anchor="start" font-weight="700">${opts.yLabel}</text>
     </svg>`;
   }
 
