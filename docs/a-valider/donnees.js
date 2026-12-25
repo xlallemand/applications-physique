@@ -60,7 +60,7 @@ window.AVALIDER = {
      "prop": "Ajouter les espaces insécables.",
      "fait": "Espaces insécables ajoutées dans les six applications.",
      "ou": "Pages citées ci-dessus",
-     "commit": "bbcbb569",
+     "commit": "bbcbb569 3037f986",
      "choix": "valider",
      "serie": "audit2",
      "tour": "resultat"
@@ -149,7 +149,7 @@ window.AVALIDER = {
      "prop": "Ajouter une courte description à chaque figure et un nom à chaque champ.",
      "fait": "Chaque figure signalée a une description et chaque champ a un nom, y compris dans les séries.",
      "ou": "Pages ci-dessus",
-     "commit": "e113e1f8",
+     "commit": "e113e1f8 3037f986",
      "choix": "valider",
      "serie": "audit2",
      "tour": "resultat"
