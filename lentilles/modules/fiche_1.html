@@ -40,9 +40,10 @@
 
   <section class="er-card">
     <h3 class="cours-titre">Construire l'image</h3>
+    <div class="cle"><p><b class="cle-titre">Définition de B′, image de B.</b> <b>Tous</b> les rayons issus de B qui traversent la lentille passent par <b>B′</b>.</p></div>
     <div class="som-fiche-figs deux">
       <div><div id="fig"></div></div>
-      <div class="cle"><ol class="er-liste">
+      <div class="cle" style="text-align:left"><ol class="er-liste">
         <li>Trace deux rayons particuliers issus de B.</li>
         <li>B′ est à l'intersection des rayons qui sortent de la lentille.</li>
         <li>A′ est sur l'axe optique, à la verticale de B′.</li></ol>
@@ -52,8 +53,13 @@
 
   <section class="er-card">
     <h3 class="cours-titre">Le grandissement</h3>
-    <div class="cle"><p class="som-formule">γ = <span class="som-fr"><span>A′B′</span><span>AB</span></span> = <span class="som-fr"><span>OA′</span><span>OA</span></span></p>
+    <div class="cle"><p><b class="cle-titre">Définition.</b></p>
+      <p class="som-formule">γ = <span class="som-fr"><span>A′B′</span><span>AB</span></span></p>
       <p>γ &gt; 1 : image plus grande que l'objet. γ &lt; 1 : image plus petite. γ n'a pas d'unité.</p></div>
+    <div class="cle"><p><b class="cle-titre">Propriété.</b></p>
+      <p class="som-formule">γ = <span class="som-fr"><span>OA′</span><span>OA</span></span></p></div>
+    <div class="lt-cours-fig" id="thales"></div>
+    <p class="som-fiche-leg">Théorème de Thalès dans les triangles OAB et OA′B′ : (AB) et (A′B′) sont parallèles.</p>
     <p class="cours-exemple-t">Exemple</p>
     <p class="crs-calc">γ = <span class="som-fr"><span>1</span><span>2</span></span> = <b>0,5</b></p>
     <p class="crs-calc">γ = <span class="som-fr"><span>3</span><span>6</span></span> = <b>0,5</b></p>
@@ -69,6 +75,7 @@
 // Fiche récapitulative du module 1 : construction terminée (figures-cours.js, même exemple que le cours)
 SOM.menu('fiche_1');
 LT.figEtape(document.getElementById('fig'), 4);
+LT.figThales(document.getElementById('thales'));
 </script>
 </body>
 </html>

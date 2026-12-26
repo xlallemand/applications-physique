@@ -179,7 +179,7 @@
 
   /* ---------- cercle oculaire ---------- */
   function figCercle() {
-    const fo = petit() ? 6 : 8, fe = 2, x2 = fo + fe, hC = 2.5, k = fe / (x2 - fe);      // k = |γ| de l'oculaire pour l'objectif
+    const fo = petit() ? 6 : 8, fe = 2, x2 = fo + fe, hC = 2.5, k = fe / (x2 - fe);      // k : taille du cercle oculaire / taille de l'objectif
     const xc = x2 + x2 * k;                                                 // position du cercle oculaire
     return LA.dessin({ lentilles: [{ x: 0, f: fo, h: hC, nom: '1', etiquette: 'Objectif' }, { x: x2, f: fe, h: 2.5, nom: '2', etiquette: 'Oculaire' }],
       xmin: petit() ? -1.3 : -1.5, xmax: petit() ? 12.6 : 15.5, ymax: petit() ? 4 : 3.6, places: petit() ? { 'F′<sub>2</sub>': [10, -1.35] } : null, pas: petit() ? 22 : 26, largeurMax: 660,

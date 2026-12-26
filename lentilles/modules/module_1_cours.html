@@ -35,7 +35,7 @@
    1. Centre optique, axe optique, foyers F et F′, distance focale f′.
    2. Les trois rayons particuliers.
    3. Construction pas à pas (f′ = 2 cm, OA = 6 cm, AB = 2 cm → OA′ = 3 cm, A′B′ = 1 cm).
-   4. Grandissement γ = A′B′ / AB = OA′ / OA.
+   4. Grandissement γ = A′B′ / AB (définition) ; γ = OA′ / OA (propriété, théorème de Thalès).
    Figures : figures-cours.js ; tracé d'un rayon et points à placer : construction.js.
    ============================================================ */
 const { exemple, fmt, hasard } = COURS;
@@ -107,7 +107,8 @@ function etape2(c) {
 function etape3(c) {
   const carte = c.carte('3. Construire l\'image pas à pas');
   c.ajouter(carte, `<div class="cours-bloc">
-      <p>Tous les rayons partis de B se croisent, après la lentille, au même point : <b>B′</b>, l'image de B. <b>Deux rayons suffisent</b> donc pour trouver B′.</p>
+      <div class="cle"><p><b class="cle-titre">Définition de B′, image de B.</b> <b>Tous</b> les rayons issus de B qui traversent la lentille passent par <b>B′</b>.</p></div>
+      <p><b>Deux rayons suffisent</b> donc pour trouver B′.</p>
       <div class="cle"><p><b class="cle-titre">Méthode.</b></p><ol class="er-liste">
         <li>Trace un rayon particulier issu de B.</li><li>Trace un deuxième rayon particulier issu de B.</li>
         <li>B′ est à l'intersection des deux rayons qui sortent de la lentille.</li>
@@ -134,13 +135,21 @@ function etape4(c) {
   const carte = c.carte('4. Le grandissement');
   c.ajouter(carte, `<div class="cours-bloc">
       <p>Le <b>grandissement γ</b> (gamma) compare la taille de l'image à celle de l'objet.</p>
-      <div class="cle"><p class="crs-formule">γ = ${fr('A′B′', 'AB')} = ${fr('OA′', 'OA')}</p><p>Les deux longueurs d'un quotient sont dans la même unité ; γ n'a pas d'unité.</p></div>
+      <div class="cle"><p><b class="cle-titre">Définition.</b></p><p class="crs-formule">γ = ${fr('A′B′', 'AB')}</p><p>A′B′ et AB sont dans la même unité ; γ n'a pas d'unité.</p></div>
       <p>Si <b>γ > 1</b>, l'image est plus grande que l'objet. Si <b>γ < 1</b>, elle est plus petite. Si <b>γ = 1</b>, elle a la même taille.</p>
+      <div class="cle"><p><b class="cle-titre">Propriété.</b> Les distances à la lentille donnent le même quotient :</p><p class="crs-formule">γ = ${fr('OA′', 'OA')}</p></div>
+      <p><b>Pourquoi ?</b> Regarde le rayon issu de B qui passe par O.</p>
+      <div class="lt-cours-fig" data-f="thales"></div>
+      <ul class="er-liste"><li>A, O et A′ sont alignés sur l'axe optique.</li>
+        <li>B, O et B′ sont alignés : le rayon qui passe par O n'est pas dévié.</li>
+        <li>(AB) et (A′B′) sont parallèles : toutes deux sont perpendiculaires à l'axe.</li></ul>
+      <p>Théorème de Thalès dans les triangles OAB et OA′B′ : <span style="white-space:nowrap">${fr('A′B′', 'AB')} = ${fr('OA′', 'OA')}.</span></p>
     </div>
     ${exemple(`<p>Avec l'image construite à l'étape 3 :</p>
       <p class="crs-calc">γ = ${fr('A′B′', 'AB')} = ${fr('1', '2')} = <span class="c">0,5</span></p>
       <p class="crs-calc">γ = ${fr('OA′', 'OA')} = ${fr('3', '6')} = <span class="c">0,5</span></p>
       <p>γ < 1 : l'image est deux fois plus petite que l'objet.</p>`)}`);
+  LT.figThales(carte.querySelector('[data-f="thales"]'));
   const [AB, ABi] = hasard([[4, 3], [2, 1.2], [2.5, 1.5], [2, 3]]), g = ABi / AB;
   const g2 = hasard([0.4, 0.6, 1.5]), AB2 = hasard([2, 3, 4]);
   c.aToi(carte, [
@@ -161,8 +170,9 @@ function aRetenir(c) {
   const carte = c.carte('À retenir');
   c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Foyers.</b> F avant la lentille, F′ après : OF = OF′ = f′.</p></div>
     <div class="cle"><p><b class="cle-titre">Trois rayons.</b></p><ul class="er-liste"><li>par O : non dévié ;</li><li>parallèle à l'axe : ressort par F′ ;</li><li>par F : ressort parallèle à l'axe.</li></ul></div>
-    <div class="cle"><p><b class="cle-titre">Image.</b> B′ est à l'intersection de deux rayons issus de B ; A′ est sur l'axe, à la verticale de B′.</p></div>
-    <div class="cle"><p><b class="cle-titre">Grandissement.</b></p><p class="crs-formule">γ = ${fr('A′B′', 'AB')} = ${fr('OA′', 'OA')}</p></div>
+    <div class="cle"><p><b class="cle-titre">Image.</b> <b>Tous</b> les rayons issus de B passent par B′ après la lentille. B′ est donc à l'intersection de deux rayons issus de B ; A′ est sur l'axe, à la verticale de B′.</p></div>
+    <div class="cle"><p><b class="cle-titre">Grandissement (définition).</b></p><p class="crs-formule">γ = ${fr('A′B′', 'AB')}</p></div>
+    <div class="cle"><p><b class="cle-titre">Propriété</b> (théorème de Thalès).</p><p class="crs-formule">γ = ${fr('OA′', 'OA')}</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_1_questions.html">Commencer l'entraînement →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_1.html">Fiche récapitulative</a></div>`);
   return carte;

@@ -314,7 +314,7 @@
         : egal(v, 1 / g, 0.02 / g) ? { diag: par === 'tailles' ? 'γ = A′B′ / AB : la taille de l\'image divisée par la taille de l\'objet.' : 'γ = OA′ / OA : la distance de l\'image divisée par la distance de l\'objet.' }
         : { diag: `Calcule ${txt} avec les valeurs en centimètres.` },
       remplir: i => { i.value = gTxt; },
-      solution: `${calcul} ${exact ? '=' : '≈'} ${gTxt}. On trouve la même valeur avec ${autre}. ${g < 1 - 1e-9 ? 'γ < 1 : l\'image est plus petite que l\'objet.' : g > 1 + 1e-9 ? 'γ > 1 : l\'image est plus grande que l\'objet.' : 'γ = 1 : l\'image a la même taille que l\'objet.'}`,
+      solution: `${calcul} ${exact ? '=' : '≈'} ${gTxt}. On trouve la même valeur avec ${autre}. ${g < 1 - 1e-9 ? 'γ < 1 : l\'image est plus petite que l\'objet.' : g > 1 + 1e-9 ? 'γ > 1 : l\'image est plus grande que l\'objet.' : 'γ = 1 : l\'image a la même taille que l\'objet.'}`,
     };
   }
 

@@ -41,19 +41,19 @@ function verifierN() {
 let C, S;
 function deLaSerie(k) {
   const p = k < 3 ? partiesSerie(S.st, { unite: C.unite, nom: C.gr, moy: C.moy, dec: C.dec })[k] : { type: 'resultat', q: 'Écris le résultat.', nom: C.gr, x: S.st.moy, u: S.st.u, unite: C.unite, solution: `<p class="inc-res">${INC.resultat(C.gr, S.st.moy, S.st.u, C.unite)}</p>` };
-  const rappel = [`${C.moy} = ${cs(S.st.moy, 6)} ${C.unite}`, `${SIG} = ${cs(S.st.s, 4)} ${C.unite}`, `u(${C.gr}) = ${cs(S.st.u, 4)} ${C.unite}`];
+  const rappel = [`${C.moy} = ${cs(S.st.moy, 6)} ${C.unite}`, `${SIG} = ${cs(S.st.s, 4)} ${C.unite}`, `u(${C.moy}) = ${cs(S.st.u, 4)} ${C.unite}`];
   if (k === 1) p.q = `Même série : ${p.q.charAt(0).toLowerCase()}${p.q.slice(1)}`;
-  return { theme: ['Moyenne', 'Écart-type', 'Incertitude-type', 'Écrire le résultat'][k], enonce: k < 2 ? `<p>${C.txt(S.L.length)}</p>${ecrireSerie(S.L, C.dec)}<p class="er-petit">Valeurs en ${C.unite}, n = ${S.L.length}.</p>` : `<p>Pour les ${S.L.length} mesures précédentes :</p>${demo(k === 2 ? [rappel[1], `n = ${S.L.length}`] : [rappel[0], rappel[2]])}`, parties: [p] };
+  return { theme: ['Moyenne', 'Écart-type', 'Incertitude-type de la moyenne', 'Écrire le résultat'][k], enonce: k < 2 ? `<p>${C.txt(S.L.length)}</p>${ecrireSerie(S.L, C.dec)}<p class="er-petit">Valeurs en ${C.unite}, n = ${S.L.length}.</p>` : `<p>Pour les ${S.L.length} mesures précédentes :</p>${demo(k === 2 ? [rappel[1], `n = ${S.L.length}`] : [rappel[0], rappel[2]])}`, parties: [p] };
 }
 function depuisSigma() {
   const n = hasard([4, 9, 12, 16, 25]), s = hasard([.24, .036, 1.8, .52]), u = s / Math.sqrt(n);
-  return { theme: 'Calculer u', enonce: `<p>${n} mesures d'une masse donnent ${SIG} = ${fmt(s)} g.</p>`, parties: [fq.nombre('Calcule l\'incertitude-type, avec 2 chiffres significatifs.', 'u(m) =', u, 'g', { signe: false, calc: true, tol: Math.pow(10, -INC.decimales(u)) * .51, affiche: INC.ecrireU(u),
-    diag: v => (proche(v, s / n, .03) ? `Tu as divisé par n : il faut diviser par √${n}.` : proche(v, s * Math.sqrt(n), .03) ? 'Il faut diviser par √n, pas multiplier.' : proche(v, s / Math.sqrt(n - 1), .02) ? 'Divise par √n : le n − 1 est déjà dans l\'écart-type.' : ''),
-    solution: demo([`u(m) = ${fr(SIG, rac('n'))}`, `= ${fr(fmt(s), rac(n))}`, `= ${INC.ecrireU(u)} g`]) })] };
+  return { theme: 'Calculer u', enonce: `<p>${n} mesures d'une masse donnent ${SIG} = ${fmt(s)} g.</p>`, parties: [fq.nombre('Calcule l\'incertitude-type de la moyenne, avec 2 chiffres significatifs.', 'u(m̄) =', u, 'g', { signe: false, calc: true, tol: Math.pow(10, -INC.decimales(u)) * .51, affiche: INC.ecrireU(u),
+    diag: v => (proche(v, s / n, .03) ? `Tu as divisé par n : il faut diviser par √${n}.` : proche(v, s * Math.sqrt(n), .03) ? 'Il faut diviser par √n, pas multiplier.' : proche(v, s, .01) ? 'C\'est l\'incertitude-type d\'une seule mesure : divise-la par √n.' : proche(v, s / Math.sqrt(n - 1), .02) ? 'Divise par √n : le n − 1 est déjà dans l\'écart-type.' : ''),
+    solution: demo([`u(m̄) = ${fr(SIG, rac('n'))}`, `= ${fr(fmt(s), rac(n))}`, `= ${INC.ecrireU(u)} g`]) })] };
 }
 function nombre() {
   const k = hasard([[4, 2], [9, 3], [100, 10]]);
-  return { theme: 'Nombre de mesures', parties: [fq.choix(`On fait ${k[0]} fois plus de mesures, avec la même dispersion. L'incertitude-type est :`, [o('r', `divisée par ${k[1]}`), o('n', `divisée par ${k[0]}`), o('m', 'inchangée'), o('p', `multipliée par ${k[1]}`)], 'r', { indices: { n: 'On divise par √n, pas par n.', m: 'n intervient dans u = σ ÷ √n.', p: 'Plus de mesures : l\'incertitude-type diminue.' }, solution: demo([`${rac(k[0])} = ${k[1]}`, `> u(x) est divisée par ${k[1]}.`]) })] };
+  return { theme: 'Nombre de mesures', parties: [fq.choix(`On fait ${k[0]} fois plus de mesures, avec la même dispersion. L'incertitude-type de la moyenne est :`, [o('r', `divisée par ${k[1]}`), o('n', `divisée par ${k[0]}`), o('m', 'inchangée'), o('p', `multipliée par ${k[1]}`)], 'r', { indices: { n: 'On divise par √n, pas par n.', m: 'C\'est l\'incertitude-type d\'une seule mesure qui ne change pas. Pour la moyenne, on divise par √n.', p: 'Plus de mesures : la moyenne est plus précise.' }, solution: demo([`${rac(k[0])} = ${k[1]}`, `> u(x̄) est divisée par ${k[1]}.`]) })] };
 }
 function bizarre() {
   const Q = hasard([

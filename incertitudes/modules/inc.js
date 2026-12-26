@@ -7,7 +7,8 @@
    NOMBRES ET QUESTIONS
    INC.fmt, INC.cs, INC.sci, INC.lire, INC.proche    écriture et lecture des nombres (virgule)
    INC.o, INC.fq.choix, INC.fq.nombre                fabriques d'options et de parties de question
-   INC.PARTIES                                       parties : 'choix', 'nombre' (p.calc : icône calculatrice),
+   INC.PARTIES                                       parties : 'choix', 'nombre' (p.calc : icône calculatrice ;
+                                                     p.stat : icône fonctions statistiques, écrite en toutes lettres la première fois),
                                                      'gabarit' (expression à trous), 'sci', 'grille', 'resultat', 'perso'
    INC.versCours(p)                                  une de ces parties dans un cours (assets/cours.js)
    INC.question(zone, q, cb, mode), INC.serie(opts)  question en plusieurs parties ; série notée sur 20
@@ -195,14 +196,19 @@
 
   // icône calculatrice après l'unité (p.calc : valeur qui se calcule à la calculatrice, charte §7)
   const CALC = '<span class="calc-icone" role="img" aria-label="À calculer à la calculatrice" title="À calculer à la calculatrice"></span>';
-  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.calc, p.diag(v), p.indice
+  // icône statistiques (p.stat : valeur à lire dans le mode statistiques de la calculatrice, charte §7) ;
+  // en toutes lettres la première fois : dans chaque exercice, dans chaque série, dans chaque cours
+  const STAT = '<span class="stat-icone" role="img" aria-label="Avec les fonctions statistiques de la calculatrice" title="Avec les fonctions statistiques de la calculatrice"></span>';
+  let statDit = false;
+  // Valeur numérique : p.label, p.valeur, p.tol (écart absolu) ou p.rel (écart relatif), p.unite, p.calc, p.stat, p.diag(v), p.indice
   function pNombre(zone, p, api) {
     const d = el('div', 'ph-valeur');
     if (p.label) d.appendChild(el('span', 'ph-lab', p.label));
     const ch = champ({ signe: p.signe });
     d.appendChild(ch.el);
     if (p.unite) d.appendChild(el('span', 'ph-unite', p.unite));
-    if (p.calc) d.insertAdjacentHTML('beforeend', CALC);
+    if (p.calc || p.stat) d.insertAdjacentHTML('beforeend', p.stat ? STAT : CALC);
+    if (p.stat && !statDit) { statDit = true; zone.appendChild(el('p', 'inc-stat-dit', `${STAT.replace(/role="img" aria-label="[^"]*" title="[^"]*"/, 'aria-hidden="true"')}<span>Utilise les fonctions statistiques de ta calculatrice.</span>`)); }
     zone.appendChild(d);
     const bVal = boutonValider(zone);
     ch.input.addEventListener('input', () => api.effacer());
@@ -440,6 +446,7 @@
      ============================================================ */
   function question(zone, q, cb, mode) {
     mode = mode || 'serie';
+    if (mode === 'exercice') statDit = false;
     const etat = { erreurs: 0, vue: false, fini: false, details: [] };
     const n = q.parties.length, aides = [];
     let rendues = 0, finies = 0, deplie = false;
@@ -531,7 +538,7 @@
       else app.querySelector('[data-a="go"]').onclick = demarrer;
       window.scrollTo(0, 0);
     }
-    function demarrer() { qs = SOM.sansDoublon(() => opts.questions(niv)); idx = 0; score = 0; recap = []; afficher(); }
+    function demarrer() { statDit = false; qs = SOM.sansDoublon(() => opts.questions(niv)); idx = 0; score = 0; recap = []; afficher(); }
 
     function afficher() {
       if (idx >= qs.length) return fin();
@@ -833,7 +840,7 @@
   const accueil = zone => window.SOM.accueil(zone);
 
   window.INC = Object.assign(window.INC || {}, {
-    MOINS, fmt, cs, sci, lire, proche, fr, demo, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC,
+    MOINS, fmt, cs, sci, lire, proche, fr, demo, o, fq, el, secouer, melanger, hasard, entre, champ, PARTIES, versCours, boutonValider, CALC, STAT,
     question, serie, confettis, fig, monter, outil, cap, fenetre,
     rac, carre, XB, XREF, XEXP, SIG, stats, decimales, ecrireU, ecrireX, resultat,
     ENCRE, ENCRE2, ENCRE3, COUL, POLICE, f1, fl, txt, svg, svgTxt,

@@ -36,26 +36,30 @@
 <script>
 /* ============================================================
    Cours 2b : grandissement.
-   1. Avec les longueurs : |γ| = A′B′ / AB = OA′ / OA (sans signe)
+   1. Avec les longueurs : |γ| = A′B′ / AB (définition) ; |γ| = OA′ / OA (propriété, théorème de Thalès)
    2. Avec les grandeurs algébriques : le signe de γ dit si l'image est retournée
    3. γ à partir des positions, taille de l'image
    ============================================================ */
 const { exemple, hasard } = COURS;
 const { o, fr, demo, fmt, versCours, sitAlg, melanger, proche } = LA, B = IC.B, n = IC.n, cal = IC.cal;
-const EX = sitAlg({ f: 2, a: -6, h: 2 }), LOUPE = sitAlg({ f: 4, a: -2, h: 1 });
-const FORMULE = `γ = ${fr(B.ApBp, B.AB)} = ${fr(B.OAp, B.OA)}`;
+const EX = sitAlg({ f: 2, a: -6, h: 2 }), LOUPE = sitAlg({ f: 3, a: -2, h: 1 });
 
 /* ---------- 1. Avec les longueurs ---------- */
 function etape1(c) {
   const carte = c.carte('1. Comparer les longueurs');
   c.ajouter(carte, `<div class="cours-bloc">
-      <p>Pour comparer l'image à l'objet, on <b>divise</b> la taille de l'image par celle de l'objet. On utilise d'abord des <b>longueurs</b> (sans barre, toutes positives).</p>
-      <div class="cle"><p class="crs-formule">|γ| = ${fr('A′B′', 'AB')} = ${fr('OA′', 'OA')}</p>
-        <p>|γ| se lit « valeur de gamma sans son signe ». C'est un nombre <b>sans unité</b>.</p>
+      <p>Pour comparer l'image à l'objet, on <b>divise</b> la taille de l'image par celle de l'objet : on obtient le grandissement γ. On utilise d'abord des <b>longueurs</b> (sans barre, toutes positives).</p>
+      <div class="cle"><p><b class="cle-titre">Définition.</b></p>
+        <p class="crs-formule">|γ| = ${fr('A′B′', 'AB')}</p>
+        <p>Les deux barres | | désignent la <b>valeur absolue</b> : le nombre sans son signe. |−2| = 2 et |2| = 2. |γ| se lit « valeur absolue de gamma ».</p>
+        <p>C'est un nombre <b>sans unité</b>.</p>
         <ul class="er-liste"><li>|γ| > 1 : image <b>plus grande</b> que l'objet.</li>
           <li>|γ| = 1 : image de <b>même taille</b>.</li>
           <li>|γ| < 1 : image <b>plus petite</b> que l'objet.</li></ul></div>
-      <p>Les deux quotients sont égaux : le rayon qui passe par O forme deux triangles, OAB et OA′B′, de mêmes angles (théorème de Thalès).</p>
+      <div class="cle"><p><b class="cle-titre">Propriété.</b> Les distances à la lentille donnent le même quotient :</p>
+        <p class="crs-formule">|γ| = ${fr('OA′', 'OA')}</p></div>
+      <p><b>Pourquoi ?</b> Regarde le rayon issu de B qui passe par O.</p>
+      ${LA.thales()}
     </div>
     ${exemple(`<p>1 carreau = 1 cm. On compte : AB = 2 cm, A′B′ = 1 cm, OA = 6 cm, OA′ = 3 cm.</p>
       ${LA.figAlg(EX, { rayons: true })}
@@ -97,13 +101,14 @@ function etape2(c) {
   const carte = c.carte('2. Le signe de γ : l\'image est-elle retournée ?');
   c.ajouter(carte, `<div class="cours-bloc">
       <p>|γ| = 2 dit que l'image est deux fois plus grande. Mais est-elle à l'endroit ? On remplace les longueurs par des <b>grandeurs algébriques</b> : γ prend un <b>signe</b>.</p>
-      <div class="cle"><p class="crs-formule">γ = ${fr(B.ApBp, B.AB)}</p>
+      <div class="cle"><p><b class="cle-titre">Définition du grandissement.</b></p>
+        <p class="crs-formule">γ = ${fr(B.ApBp, B.AB)}</p>
         <p>L'objet est dressé vers le haut : ${B.AB} > 0. Le signe de γ est donc celui de ${B.ApBp}.</p>
         <ul class="er-liste"><li>Image <b>droite</b> : ${B.ApBp} > 0, donc <b>γ > 0</b>.</li>
           <li>Image <b>renversée</b> : ${B.ApBp} < 0, donc <b>γ < 0</b>.</li></ul></div>
       <div class="cle"><p><b class="cle-titre">Deux informations dans γ.</b></p>
         <ul class="er-liste"><li>Son <b>signe</b> donne le <b>sens</b> : + droite, − renversée.</li>
-          <li>Sa <b>valeur sans le signe</b> donne la <b>taille</b> : on la compare à 1.</li></ul></div>
+          <li>Sa <b>valeur absolue</b> |γ| donne la <b>taille</b> : on la compare à 1.</li></ul></div>
     </div>
     ${exemple(`<p>Le même objet et ses images pour six valeurs de γ (écrites au-dessus).</p>
       ${figGamma()}
@@ -129,7 +134,8 @@ function etape2(c) {
 function etape3(c) {
   const carte = c.carte('3. γ avec la position de l\'image');
   c.ajouter(carte, `<div class="cours-bloc">
-      <div class="cle"><p class="crs-formule">${FORMULE}</p></div>
+      <p>Le théorème de Thalès (étape 1) reste vrai avec les signes : γ se calcule aussi avec les positions.</p>
+      <div class="cle"><p><b class="cle-titre">Propriété.</b></p><p class="crs-formule">γ = ${fr(B.OAp, B.OA)}</p></div>
       <p>L'objet est avant la lentille : ${B.OA} < 0, toujours. C'est donc la place de l'image qui donne le signe de γ.</p>
       <div class="cle"><ul class="er-liste"><li>Image <b>réelle</b> (après la lentille) : ${B.OAp} > 0, donc γ < 0 : image <b>renversée</b>.</li>
           <li>Image <b>virtuelle</b> (avant la lentille) : ${B.OAp} < 0, donc γ > 0 : image <b>droite</b>.</li></ul></div>
@@ -140,7 +146,7 @@ function etape3(c) {
       ${demo([`γ = ${fr(B.OAp, B.OA)}`, `= ${fr('+3', '−6')}`, `= ${cal('−0,5')}`, `${B.ApBp} = γ × ${B.AB}`, '= −0,5 × 2', `= ${cal('−1 cm')}`])}
       <p><b>Image virtuelle</b>, avec une loupe.</p>
       ${LA.figAlg(LOUPE, { cotes: ['OA', 'OAp', 'AB', 'ApBp'], valeurs: 'valeur' })}
-      ${demo([`γ = ${fr(B.OAp, B.OA)}`, `= ${fr('−4', '−2')}`, `= ${cal('+2')}`, `${B.ApBp} = γ × ${B.AB}`, '= 2 × 1', `= ${cal('+2 cm')}`])}`)}`);
+      ${demo([`γ = ${fr(B.OAp, B.OA)}`, `= ${fr('−6', '−2')}`, `= ${cal('+3')}`, `${B.ApBp} = γ × ${B.AB}`, '= 3 × 1', `= ${cal('+3 cm')}`])}`)}`);
   const k1 = IC.cas(IC.CAS_REELS), k2 = IC.cas(IC.CAS_LOUPES);
   c.aToi(carte, [
     { titre: 'Une image sur un écran', enonce: `<p>${IC.donnees(k1, ['a', 'ap', 'h'])}</p>`, parties: [IC.qGamma(k1, 'distances'), IC.qSensTaille(k1), IC.qTaille(k1)].map(versCours) },
@@ -151,9 +157,10 @@ function etape3(c) {
 
 function aRetenir(c) {
   const carte = c.carte('À retenir');
-  c.ajouter(carte, `<div class="cle"><p class="crs-formule">${FORMULE}</p><p>γ n'a pas d'unité.</p></div>
+  c.ajouter(carte, `<div class="cle"><p><b class="cle-titre">Définition.</b></p><p class="crs-formule">γ = ${fr(B.ApBp, B.AB)}</p><p>γ n'a pas d'unité.</p></div>
+    <div class="cle"><p><b class="cle-titre">Propriété</b> (théorème de Thalès).</p><p class="crs-formule">γ = ${fr(B.OAp, B.OA)}</p></div>
     <div class="cle"><p><b>Signe de γ : le sens.</b> γ > 0 : image droite. γ < 0 : image renversée.</p>
-      <p><b>|γ| : la taille.</b> |γ| > 1 : plus grande. |γ| < 1 : plus petite.</p></div>
+      <p><b>|γ|, valeur absolue de γ : la taille.</b> |γ| > 1 : plus grande. |γ| < 1 : plus petite.</p></div>
     <div class="cle"><p>${B.ApBp} = γ × ${B.AB}</p><p>${B.OAp} = γ × ${B.OA}</p></div>
     <div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="module_2c_cours.html">Cours suivant : relation de conjugaison →</a>
       <a class="btn-secondary" style="text-decoration:none" href="fiche_2.html#grandissement">Fiche récapitulative</a></div>`);

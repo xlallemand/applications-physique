@@ -1,8 +1,8 @@
 /* ============================================================
    Atelier « Histogramme au tableur » (2de et 1re spécialité) : une feuille de calcul à compléter.
    L'élève tape les vraies formules (MOYENNE, ECARTYPE.STANDARD, NB.SI), choisit le graphique, puis le lit.
-   En dessous : la marche à suivre dans Excel et dans LibreOffice Calc, et un bouton pour copier les mesures.
-   INC.atelierTableur(zone, o)   o = { txt, L (12 mesures), vals (6 valeurs au plus), dec, nom, unite, suite [href, texte] }
+   En dessous : la marche à suivre dans Excel, LibreOffice Calc et OnlyOffice, et un bouton pour copier les mesures.
+   INC.atelierTableur(zone, o)   o = { txt, L (12 mesures), vals (6 valeurs au plus), dec, nom, unite }
      Feuille : mesures en A2:A13 ; moyenne en D1, écart-type en D2 ; valeurs en C5:C10, effectifs en D5:D10.
    ============================================================ */
 (function () {
@@ -10,6 +10,20 @@
   const INC = window.INC;
   const { el, fmt, cs, stats, compter, figHisto, o: opt, fq, boutonValider, secouer } = INC;
   const code = t => `<span class="bas-code">${t}</span>`;
+
+  /* ---------- Aide « Comment taper une formule ? » : pour qui n'a jamais utilisé de tableur ----------
+     Les exemples portent sur d'autres cellules et une autre fonction que celles demandées. */
+  const MINI = [12, 15, 11];
+  const mini = (choix, contenu) => `<div class="bas-tab bas-mini"><table><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody>${['Prix (€)'].concat(MINI, 'Total').map((v, i) => `<tr><th>${i + 1}</th><td class="${typeof v === 'string' ? 't' : contenu ? 'plage' : ''}">${v}</td><td class="${choix === 'B' + (i + 1) ? 'actif' : ''}">${choix === 'B' + (i + 1) ? contenu || '' : ''}</td></tr>`).join('')}</tbody></table></div>`;
+  const morceaux = L => `<dl class="bas-morceaux">${L.map(x => `<div><dt>${code(x[0])}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`;
+  const aideFormule = nbSi => INC.fenetre('Comment taper une formule ?', 'Taper une formule, pas à pas', `
+    <p><b>1. Repère les cellules.</b> Chaque case d'une feuille de calcul s'appelle une <b>cellule</b>. Son nom : la lettre de la colonne, puis le numéro de la ligne. Ici, la cellule encadrée s'appelle <b>B5</b>.</p>${mini('B5')}
+    <p><b>2. Tape la formule dans la cellule où tu veux voir le résultat.</b> Une formule demande au tableur de calculer à ta place. Pour additionner les trois prix, on écrit dans B5 :</p>
+    <p class="bas-formule-ex">${code('=SOMME(A2:A4)')}</p>
+    ${morceaux([['=', 'Toujours en premier. Sans lui, le tableur croit que tu écris du texte et ne calcule rien.'], ['SOMME', 'Le nom de la fonction : ce que le tableur doit calculer, ici une addition.'], ['( )', 'Les parenthèses entourent les cellules à utiliser. Une parenthèse ouverte doit être refermée.'], ['A2:A4', 'Les cellules à utiliser, de A2 jusqu\'à A4. Le signe « : » se lit « jusqu\'à ».']])}
+    <p><b>3. Valide avec la touche Entrée</b> (ici, ou avec le bouton Valider). La cellule affiche le résultat. La formule est toujours là, cachée derrière.</p>${mini('B5', 38)}
+    ${nbSi ? `<p><b>4. Une fonction peut demander deux informations.</b> On les sépare par un <b>point-virgule</b>. Pour compter les prix égaux au nombre écrit dans la cellule B1 :</p><p class="bas-formule-ex">${code('=NB.SI(A2:A4;B1)')}</p>${morceaux([['A2:A4', 'Où chercher.'], [';', 'Il sépare les deux informations.'], ['B1', 'La cellule qui contient la valeur cherchée.']])}` : ''}
+    <div class="cle"><p>Majuscules ou minuscules : les deux marchent. N'ajoute pas d'espace.</p><p>Sur un clavier d'ordinateur, <b>(</b> est sur la touche 5 et <b>)</b> est juste à droite du 0.</p></div>`);
 
   function atelierTableur(zone, D) {
     const st = stats(D.L), eff = compter(D.L, D.vals), nb = D.L.length, fin = nb + 1, P = `A2:A${fin}`, nv = D.vals.length, n1 = 5, n2 = 4 + nv;
@@ -36,6 +50,7 @@
       F.actif = cel; feuille();
       const d = el('div', 'bas-form', `<span>${cel}</span><input type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Formule de la cellule ${cel}">`);
       z.appendChild(d);
+      z.appendChild(el('div', 'bas-aide', aideFormule(/^=NB/.test(montre))));
       const i = d.querySelector('input'), b = boutonValider(z), clore = () => { i.disabled = true; b.fermer(); apres(); F.actif = ''; feuille(); };
       const valider = () => {
         if (api.fini()) return;
@@ -62,7 +77,7 @@
     feuille();
     INC.question($('p'), { parties }, { fin() {
       window.SOM.marquer({ fait: true });
-      $('b').innerHTML = `<div class="callout-success er-retour ph-bilan"><p><b class="er-ok">Feuille terminée.</b> Refais-la maintenant sur un vrai tableur, avec la marche à suivre.</p></div><div class="er-actions"><a class="btn-primary" style="text-decoration:none" href="${D.suite[0]}">${D.suite[1]}</a></div>`;
+      $('b').innerHTML = `<div class="callout-success er-retour ph-bilan"><p><b class="er-ok">Feuille terminée.</b> Refais-la maintenant sur un vrai tableur, avec la marche à suivre.</p></div>`;
       setTimeout(() => $('b').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     } }, 'exercice');
 
@@ -71,9 +86,11 @@
     const LOG = {
       excel: { nom: 'Excel', e: [`Sélectionne les nombres, de D${n1} à D${n2}. Onglet <b>Insertion</b>, puis l'icône des colonnes : choisis <b>Histogramme groupé</b>.`, `Clic droit sur le graphique, <b>Sélectionner des données</b>. Sous « Étiquettes de l'axe horizontal », clique sur <b>Modifier</b> et sélectionne C${n1} à C${n2}.`, `Clic droit sur une colonne, <b>Mettre en forme une série de données</b> : règle la <b>largeur de l'intervalle</b> à 0 %. Les colonnes se touchent.`, `Bouton <b>+</b> à droite du graphique, <b>Titres des axes</b> : écris « ${D.nom} (${D.unite}) » et « Nombre de mesures ».`] },
       calc: { nom: 'LibreOffice Calc', e: [`Sélectionne les cellules C4 à D${n2}. Menu <b>Insertion</b>, <b>Diagramme</b> : choisis <b>Colonne</b>, puis Suivant.`, `Étape « Plage de données » : coche <b>Première colonne comme étiquette</b> et <b>Première ligne comme étiquette</b>.`, `Étape « Éléments du diagramme » : écris les titres des axes, « ${D.nom} (${D.unite}) » et « Nombre de mesures ». Termine.`, `Clic droit sur une colonne, <b>Formater les séries de données</b>, onglet Options : règle l'<b>espacement</b> à 0 %. Les colonnes se touchent.`] },
+      onlyoffice: { nom: 'OnlyOffice', avant: `Pour taper les fonctions en français : onglet <b>Fichier</b>, <b>Paramètres avancés</b>, partie « Paramètres régionaux ». Choisis « français » dans <b>Langue des formules</b>, puis <b>Appliquer</b>.`,
+        e: [`Sélectionne les nombres, de D${n1} à D${n2}. Onglet <b>Insertion</b>, <b>Graphique</b> : choisis <b>Histogramme groupé</b>.`, `Le graphique sélectionné, ouvre l'onglet <b>Création de graphique</b>, puis <b>Sélectionner les données</b>. Sous « Étiquettes de l'axe horizontal », clique sur <b>Modifier</b> et sélectionne C${n1} à C${n2}.`, `Même onglet, <b>Paramètres avancés</b>. Dans « Axe horizontal », choisis le titre <b>Sans superposition</b> ; dans « Axe vertical », le titre <b>Pivoté</b>.`, `Clique sur chaque titre d'axe du graphique pour l'écrire : « ${D.nom} (${D.unite}) » et « Nombre de mesures ».`] },
     };
     $('m').innerHTML = `<h3 class="cours-titre" style="margin-top:0">À toi, sur un vrai tableur</h3><div class="er-actions" style="justify-content:flex-start"><button type="button" class="btn-primary" data-copie>Copier les mesures</button><div class="inc-seg" role="group" aria-label="Logiciel">${Object.keys(LOG).map(k => `<button type="button" data-l="${k}">${LOG[k].nom}</button>`).join('')}</div></div><p class="ph-msg" data-dit aria-live="polite"></p><ol class="bas-etapes" data-e></ol>`;
-    const choisir = k => { zone.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === k))); $('e').innerHTML = debut.concat(LOG[k].e).map(x => `<li>${x}</li>`).join(''); };
+    const choisir = k => { zone.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === k))); $('e').innerHTML = (LOG[k].avant ? [LOG[k].avant] : []).concat(debut, LOG[k].e).map(x => `<li>${x}</li>`).join(''); };
     zone.querySelectorAll('[data-l]').forEach(b => { b.onclick = () => choisir(b.dataset.l); });
     choisir('excel');
     $('copie').onclick = () => {

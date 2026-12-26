@@ -47,7 +47,7 @@ function phrases() {
 }
 function longueurs(k) {
   const g = Math.abs(k.g);
-  return { theme: 'Comparer les longueurs', enonce: `<p>Un objet de ${n(k.h)} cm a une image de ${n(Math.abs(k.hp))} cm.</p>`, parties: [{ type: 'nombre', q: 'Calcule |γ|, la valeur du grandissement sans son signe.', label: '|γ| =', valeur: g, rel: .02, calc: true, signe: false, affiche: n(g),
+  return { theme: 'Comparer les longueurs', enonce: `<p>Un objet de ${n(k.h)} cm a une image de ${n(Math.abs(k.hp))} cm.</p>`, parties: [{ type: 'nombre', q: 'Calcule |γ|, la valeur absolue du grandissement.', label: '|γ| =', valeur: g, rel: .02, calc: true, signe: false, affiche: n(g),
     diag: v => (proche(v, 1 / g, .02) ? 'Tu as inversé le quotient : l\'image est en haut, l\'objet en bas.' : `|γ| = ${fr('A′B′', 'AB')}.`), solution: demo([`|γ| = ${fr('A′B′', 'AB')}`, `= ${fr(n(Math.abs(k.hp)), n(k.h))}`, `= ${IC.cal(n(g))}`]) }] };
 }
 function interpreter() {

@@ -106,6 +106,9 @@
 .opt-rayon.opt-virtuel .opt-rayon-trait { stroke-dasharray: 6 5; stroke-width: 1.5; }
 .opt-rayon.opt-faux .opt-rayon-trait { stroke: var(--danger); }
 .opt-rayon.opt-faux .opt-rayon-fleche { fill: var(--danger); }
+/* théorème de Thalès : triangle de l'objet (encre) et triangle de l'image (accent) */
+.opt-thales-objet { fill: var(--ink); fill-opacity: .12; stroke: none; }
+.opt-thales-image { fill: var(--accent); fill-opacity: .28; stroke: none; }
 /* point posé par l'élève et pavé de flèches */
 .opt-pose { fill: var(--accent-ink); stroke: var(--sheet); stroke-width: 2; }
 .opt-pave { display: inline-grid; grid-template-columns: repeat(4, 58px); gap: 8px; }

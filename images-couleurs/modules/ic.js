@@ -32,6 +32,9 @@
       parties: [
         { nom: 'L\'infini et le plan focal', slug: 'infini', cours: 'module_4_cours', noms: { cours: 'Cours : l\'infini et le plan focal' } },
         { nom: 'Préparer la terminale', externe: { app: 'lunette-astronomique', page: 'module_2_cours', nom: 'Préparer la terminale : l\'infini et le plan focal sont conjugués', appNom: 'Lunette astronomique' } }] },
+    // module 5 : le simulateur est dans l'application « Modèle de l'œil » (page externe ↗, assets/sommaire.js)
+    { n: 5, titre: 'L\'œil', desc: 'À savoir faire : expliquer comment l\'œil accommode, reconnaître un œil myope ou hypermétrope et choisir la lentille qui corrige sa vision',
+      parties: [{ nom: 'Voir net : accommoder, corriger', externe: { app: 'modele-oeil', page: 'module_2_simulation', nom: 'Simulateur : accommodation et correction de la vision', appNom: 'Modèle de l\'œil' } }] },
   ];
   window.SOM.init({ nom: 'Images et couleurs', id: 'images-couleurs', plan: PLAN });
 

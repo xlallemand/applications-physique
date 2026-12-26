@@ -19,6 +19,8 @@
 <script src="../../incertitudes/modules/bases.js"></script>
 <script src="donnees.js"></script>
 <script src="../../assets/cours.js"></script>
+<script src="../../incertitudes/modules/glisser.js"></script>
+<script src="../../incertitudes/modules/lecture.js"></script>
 <script src="../../incertitudes/modules/etapes.js"></script>
 </head>
 <body>
@@ -33,7 +35,7 @@
 </div>
 
 <script>
-/* Cours du module 2 : histogramme, dispersion, moyenne, écart-type, calculatrice (étapes : incertitudes/modules/etapes.js) */
+/* Cours du module 2 : histogramme, dispersion, moyenne, écart-type, lire une calculatrice et un tableur (étapes : etapes.js et lecture.js de incertitudes/modules/) */
 const E = INC.ETAPES;
 const vals = (v0, pas, n) => Array.from({ length: n }, (_, i) => +(v0 + i * pas).toFixed(6));
 // histogrammes : une série de l'exemple, une série à placer
@@ -48,12 +50,15 @@ new COURS.Cours(document.getElementById('etapes'), [
   E.dispersion('2. Lire la dispersion', P),
   E.moyenne('3. La moyenne', M1, M2),
   E.ecartType('4. L\'écart-type', P),
-  E.alaCalculatrice('5. À la calculatrice ou au tableur', INC.SERIES_A[4], 6),
+  E.lireCalculatrice('5. Lire les résultats d\'une calculatrice'),
+  E.lireTableur('6. Lire les résultats d\'un tableur'),
   E.retenir([
     '<p>Histogramme : en abscisse la grandeur, en ordonnée le nombre de mesures.</p>',
     '<p>Moyenne : meilleure estimation de la grandeur.</p>',
-    '<p>Écart-type : dispersion des mesures. Plus il est petit, plus les mesures sont resserrées.</p>',
-  ], [['module_2_tableur.html', 'Atelier : histogramme au tableur →'], ['module_2_calculatrice.html', 'Ma calculatrice'], ['module_2_questions.html', 'Questions du module 2'], ['fiche_2.html', 'Fiche récapitulative']]),
+    '<p>Écart-type : dispersion des mesures. Plus il est petit, plus les mesures sont resserrées.</p><p>Calculatrice : ligne s, sx ou Sx, le plus grand des deux écarts-types affichés.</p>',
+  ], [['module_2_questions.html', 'Questions du module 2'], ['fiche_2.html', 'Fiche récapitulative']], INC.infographie({ fait: 'Tu sais reconnaître la moyenne et l\'écart-type dans des résultats.', cartes: [
+    { href: 'module_2_tableur.html', image: 'tableur', titre: 'Atelier au tableur', liste: ['taper les formules', 'tracer l\'histogramme'] },
+    { href: 'module_2_calculatrice.html', image: 'calculatrice', titre: 'Ma calculatrice', liste: ['taper une série de mesures', 'lire la moyenne et l\'écart-type'] }] })),
 ]);
 INC.menu('module_2_cours');
 </script>

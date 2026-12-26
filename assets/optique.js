@@ -97,6 +97,9 @@
        → { p(), regler(p), poser(p) (sans l'aimant), el, verrouiller(), deverrouiller(), retirer() }
    OPT.pave(conteneur, { gauche, droite, haut, bas, aria: [4 textes] })   boutons ◀ ▶ ▲ ▼ de 58 × 50 px
 
+   OPT.thales(S, { O, A, B, Ai, Bi })   figure du théorème de Thalès (points en coordonnées de la scène) : triangles OAB
+                                    et OA′B′ colorés, angles droits en A et A′
+
    Styles : assets/optique.css (classes opt-). Couleurs : variables de assets/theme.css
    par les classes ; couleurs calculées (spectre) en attributs de présentation.
 
@@ -805,9 +808,17 @@
     };
   }
 
+  // triangles OAB et OA′B′ (Thalès : le grandissement γ est aussi OA′ / OA) et leurs angles droits
+  function thales(S, p) {
+    [[p.A, p.B, 'opt-thales-objet'], [p.Ai, p.Bi, 'opt-thales-image']].forEach(([A, B, cls]) => {
+      S.poly('milieux', [p.O, A, B], cls);
+      S.angleDroit('deco', A, V.angle(V.sub(p.O, A)), V.angle(V.sub(B, A)), 10);
+    });
+  }
+
   window.OPT = {
     V, ecart, refracter, reflechir, limite, devier, tracer, dansPolygone, demiPlan, demiDisque, distSegment,
     scene, pivot, fleches, cible, etiquettes, surAppui, svgTexte, svgEl,
-    conjuguer, emergent, incident, intersection, aimanter, aimantRayon, poignee, pave,
+    conjuguer, emergent, incident, intersection, aimanter, aimantRayon, poignee, pave, thales,
   };
 })();

@@ -43,13 +43,15 @@
    ============================================================ */
 const { exemple } = COURS;
 const { bar, versCours, tirerSit, sitAlg, melanger, signe } = LA, B = IC.B;
-const EX = sitAlg({ f: 2, a: -6, h: 2 }), EX_LOUPE = sitAlg({ f: 4, a: -2, h: 1 });
+const EX = sitAlg({ f: 2, a: -6, h: 2 }), EX_LOUPE = sitAlg({ f: 3, a: -2, h: 1 });
 // un tableau « grandeur, trajet, sens, valeur »
 const SENS = { h: ['gauche', 'droite'], v: ['bas', 'haut'] };
 const ligne = (sit, id) => { const g = LA.gAlg(id), v = g.v(sit); return `<tr><td>${bar(g.nom)}</td><td>${g.de} → ${g.vers}</td><td>${SENS[g.axe][v > 0 ? 1 : 0]}</td><td><b>${signe(v)} cm</b></td></tr>`; };
 const tableau = (sit, ids) => `<div class="crs-defile"><table class="crs-tab"><thead><tr><th>Grandeur</th><th>Trajet</th><th>Sens</th><th>Valeur</th></tr></thead><tbody>${ids.map(id => ligne(sit, id)).join('')}</tbody></table></div>`;
 // situations toutes différentes dans la page
-const SITS = melanger(LA.SIT_REELLES).map(s => tirerSit([s])), LOUPES = melanger(LA.SIT_LOUPES).map(s => tirerSit([s]));
+const SITS = melanger(LA.SIT_REELLES).map(s => tirerSit([s])), LOUPES = melanger(LA.SIT_LOUPES.filter(s => s.f !== EX_LOUPE.f)).map(s => tirerSit([s]));
+// l'image à placer au doigt (LOUPES[2]) n'est pas la plus éloignée : carreaux assez grands sur téléphone
+if (LOUPES[2].ap < Math.min(LOUPES[0].ap, LOUPES[1].ap)) LOUPES.reverse();
 
 /* ---------- 1. Le long de l'axe ---------- */
 function etape1(c) {

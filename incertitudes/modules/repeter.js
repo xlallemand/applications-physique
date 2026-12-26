@@ -21,11 +21,11 @@
   // défis : depart (réglages), but, ok(e, st), fin (ce qu'il faut retenir)
   const DEFIS = [
     { t: 'Mesure 5 fois la période du pendule. Trouves-tu toujours la même valeur ?', p: 0, ok: (e, st) => e.n >= 5, fin: 'Les valeurs sont différentes alors que le pendule n\'a pas changé : c\'est la <b>variabilité</b> de la mesure.' },
-    { t: 'Fais au moins 100 mesures et regarde la forme de l\'histogramme.', p: 0, ok: e => e.n >= 100, fin: 'Beaucoup de mesures sont proches de la moyenne, peu en sont loin.' },
+    { t: 'Garde ce protocole : chronomètre à la main, 1 oscillation. Fais 1 000 mesures et regarde la forme de l\'histogramme.', p: 0, bloque: true, ok: e => e.p === 0 && e.n >= 1000, fin: 'L\'histogramme prend la forme d\'une cloche : beaucoup de mesures sont proches de la moyenne, peu en sont loin.' },
     { t: 'Change de protocole pour obtenir un écart-type inférieur à 0,03 s, avec au moins 20 mesures.', p: 0, ok: (e, st) => e.n >= 20 && st.s < .03, fin: 'Le protocole et l\'instrument changent la dispersion : les mesures sont plus resserrées.' },
-    { t: 'Garde ce protocole : 1 oscillation. Obtiens quand même une incertitude-type u(T) inférieure à 0,012 s.', p: 0, bloque: true, ok: (e, st) => e.n >= 20 && st.u < .012, fin: 'Plus on fait de mesures, plus l\'incertitude-type de la moyenne est petite. L\'écart-type, lui, ne change presque pas.' },
+    { t: 'Garde ce protocole : 1 oscillation. Obtiens quand même une incertitude-type de la moyenne, u(T̄), inférieure à 0,012 s.', p: 0, bloque: true, ok: (e, st) => e.n >= 20 && st.u < .012, fin: 'Plus on fait de mesures, plus l\'incertitude-type de la moyenne est petite. L\'écart-type, lui, ne change presque pas.' },
     { t: 'Coche « Chronomètre mal réglé ». Obtiens une valeur de référence <b>en dehors</b> de la barre, avec au moins 20 mesures.', p: 1, ok: (e, st) => e.biais && e.n >= 20 && dehors(st), fin: 'Les mesures sont resserrées, mais toutes décalées : le résultat n\'est pas compatible avec la valeur de référence.' },
-    { t: 'Répare le chronomètre (décoche la case). Obtiens un résultat compatible, avec u(T) inférieure à 0,005 s.', p: 1, biais: true, ok: (e, st) => !e.biais && st.u < .005 && !dehors(st), fin: 'La valeur de référence est dans la barre, et la barre est courte : résultat compatible et précis.' },
+    { t: 'Répare le chronomètre (décoche la case). Obtiens un résultat compatible, avec u(T̄) inférieure à 0,005 s.', p: 1, biais: true, ok: (e, st) => !e.biais && st.u < .005 && !dehors(st), fin: 'La valeur de référence est dans la barre, et la barre est courte : résultat compatible et précis.' },
   ];
   const dehors = st => Math.abs(st.moy - SITU[0].ref) > 2 * st.u;
 
@@ -38,10 +38,10 @@
       bande: '<div data-a="defi"></div>', bas: '<p class="bas-rep-res" data-a="res"></p><p class="bas-rep-l" data-a="leg"></p>',
       onglets: [{ id: 'defis', nom: 'Défis', sections: ['m', 'p'] }, { id: 'libre', nom: 'Libre', sections: ['m', 'g', 'p'] }],
       sections: [
-        { id: 'm', html: `<div class="bas-rep-b"><button type="button" class="btn-primary" data-n="1">1 mesure</button><button type="button" class="btn-primary" data-n="10">+ 10</button><button type="button" class="btn-primary" data-n="50">+ 50</button></div><div class="inc-ligne"><button type="button" class="btn-secondary" data-a="vider">↺ Effacer les mesures</button></div>` },
+        { id: 'm', html: `<div class="bas-rep-b"><button type="button" class="btn-primary" data-n="1">1 mesure</button><button type="button" class="btn-primary" data-n="10">+ 10</button><button type="button" class="btn-primary" data-n="100">+ 100</button></div><div class="inc-ligne"><button type="button" class="btn-secondary" data-a="vider">↺ Effacer les mesures</button></div>` },
         { id: 'g', html: `<span class="inc-lab">Grandeur mesurée</span><div class="bas-rep-p">${SITU.map(s => `<button type="button" data-g="${s.id}">${s.nom}</button>`).join('')}</div>` },
         { id: 'p', html: '<span class="inc-lab">Protocole</span><div class="bas-rep-p" data-a="prot"></div><label class="inc-cocher"><input type="checkbox" data-a="biais"><span data-a="nb"></span></label>' }],
-      // en mode Libre, reglages() rend tous les protocoles disponibles (le défi 4 les bloque)
+      // en mode Libre, reglages() rend tous les protocoles disponibles (les défis 2 et 4 les bloquent)
       surOnglet(id) { if (!e.pret || id === e.mode) return; e.mode = id; if (id === 'defis') defi(e.defi); else { e.gagne = false; C.message(''); bande(); reglages(); } },
     });
     const { $ } = C;
@@ -104,11 +104,11 @@
           // l'étiquette se place du côté où elle ne croise pas la ligne de référence
           droite = W - b > lt + 8 && !(xr > b && xr < b + lt), libre = a > lt + 8 && !(xr < a && xr > a - lt), gauche = droite ? false : libre || m > W * .5;
         c += `<rect x="${f1(a)}" y="${f1(y - 9)}" width="${f1(b - a)}" height="18" fill="${COUL.bande}" fill-opacity=".7"/><path d="M${f1(a)},${f1(y - 9)} v18 M${f1(b)},${f1(y - 9)} v18 M${f1(a)},${f1(y)} H${f1(b)}" stroke="${COUL.x}" stroke-width="2.2" fill="none"/><circle cx="${f1(m)}" cy="${f1(y)}" r="${b - a < 14 ? 3 : 4.5}" fill="${COUL.x}"/>`
-          + halo(gauche ? a - 8 : b + 8, y + 4, svgTxt(`moyenne et 2 u(${S.gr})`, 12), { t: 12, g: 800, c: COUL.xTexte, a: gauche ? 'end' : 'start' });
+          + halo(gauche ? a - 8 : b + 8, y + 4, svgTxt(`moyenne et 2 u(${S.moy})`, 12), { t: 12, g: 800, c: COUL.xTexte, a: gauche ? 'end' : 'start' });
       }
       C.fig.innerHTML = `<svg viewBox="0 0 ${f1(W)} ${f1(H)}" role="img" aria-label="Histogramme de ${e.n} mesures">${c}</svg>`;
       const u = S.unite, D = S.dec + 1;
-      $('res').innerHTML = !e.n ? 'Aucune mesure pour l\'instant.' : `<span>n = <b>${e.n}</b></span>${e.n < 5 ? `<span>dernière mesure : <b>${fmt(e.dernier, S.dec)} ${u}</b></span>` : ''}${barre ? `<span>moyenne ${S.moy} = <b>${fmt(e.st.moy, D)} ${u}</b></span><span>écart-type = <b>${cs(e.st.s, 2)} ${u}</b></span><span>u(${S.gr}) = <b>${cs(e.st.u, 2)} ${u}</b></span>` : ''}`;
+      $('res').innerHTML = !e.n ? 'Aucune mesure pour l\'instant.' : `<span>n = <b>${e.n}</b></span>${e.n < 5 ? `<span>dernière mesure : <b>${fmt(e.dernier, S.dec)} ${u}</b></span>` : ''}${barre ? `<span>moyenne ${S.moy} = <b>${fmt(e.st.moy, D)} ${u}</b></span><span>écart-type = <b>${cs(e.st.s, 2)} ${u}</b></span><span>u(${S.moy}) = <b>${cs(e.st.u, 2)} ${u}</b></span>` : ''}`;
       $('leg').textContent = barre ? `Barre sous l'axe : si on refaisait toute la série, environ ${P95} des moyennes se trouveraient dans un intervalle de cette largeur.` : 'La barre apparaît à partir de 5 mesures.';
     }
     zone.querySelectorAll('[data-n]').forEach(b => { b.onclick = () => mesurer(+b.dataset.n); });

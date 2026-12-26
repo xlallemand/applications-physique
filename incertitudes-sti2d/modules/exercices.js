@@ -36,10 +36,10 @@
   /* ---------- 2. Passage d'un train ---------- */
   const L2 = [78.2, 79.5, 77.4, 80.1, 78.8, 76.9, 79.0, 78.1], u2 = 1.06 / Math.sqrt(8);
   const ex2 = { id: '2', groupe: 'a', titre: 'Le passage d\'un train', desc: 'Moyenne, incertitude-type avec σ donné, justifier les chiffres significatifs',
-    contexte: `<p>On mesure le niveau sonore L au passage de 8 trains identiques.</p>${ecrireSerie(L2, 1)}<p class="er-petit">Valeurs en dB, n = 8.</p><p>L'écart-type expérimental est ${SIG} = 1,06 dB.</p><p>Formule fournie : u(L) = ${fr(SIG, rac('n'))}</p>`,
+    contexte: `<p>On mesure le niveau sonore L au passage de 8 trains identiques.</p>${ecrireSerie(L2, 1)}<p class="er-petit">Valeurs en dB, n = 8.</p><p>L'écart-type expérimental est ${SIG} = 1,06 dB.</p><p>Formule fournie, pour la moyenne :</p><p class="ph-formule">u(L<sub>moy</sub>) = ${fr(SIG, rac('n'))}</p>`,
     parties: () => [
-      nombre('Calcule la valeur moyenne du niveau sonore.', 'L<sub>moy</sub> =', 78.5, 'dB', '78,5', demo([`L<sub>moy</sub> = ${fr('628,0', '8')}`, '= 78,5 dB']), { rel: .0008 }),
-      nombre('Calcule u(L).', 'u(L) =', u2, 'dB', '0,37', demo([`u(L) = ${fr('1,06', rac('8'))}`, '= 0,37 dB']), { diag: v => (proche(v, 1.06 / 8, .02) ? 'Divise par √8, pas par 8.' : proche(v, 1.06, .01) ? 'C\'est l\'écart-type : divise-le par √n.' : '') }),
+      nombre('Calcule la valeur moyenne du niveau sonore.', 'L<sub>moy</sub> =', 78.5, 'dB', '78,5', demo([`L<sub>moy</sub> = ${fr('628,0', '8')}`, '= 78,5 dB']), { rel: .0008, stat: true }),
+      nombre('Calcule l\'incertitude-type de la moyenne.', 'u(L<sub>moy</sub>) =', u2, 'dB', '0,37', demo([`u(L<sub>moy</sub>) = ${fr('1,06', rac('8'))}`, '= 0,37 dB']), { diag: v => (proche(v, 1.06 / 8, .02) ? 'Divise par √8, pas par 8.' : proche(v, 1.06, .01) ? 'C\'est l\'écart-type, donc l\'incertitude-type d\'une seule mesure : divise-le par √n.' : '') }),
       res('Écris le résultat.', 'L', 78.5, u2, 'dB', '<p class="inc-res">L = 78,50 dB avec l\'incertitude-type u(L) = 0,37 dB</p>'),
       choix('Comment justifier le nombre de chiffres de L ?', [['b', 'u(L) a 2 chiffres significatifs, donc 2 décimales : L s\'écrit aussi avec 2 décimales.'], ['m', 'Les mesures ont 1 décimale : L s\'écrit avec 1 décimale.'], ['t', 'On garde tous les chiffres de la calculatrice.']], 'b', '<p>La dernière décimale de L est la même que celle de u(L).</p>', { indices: { m: 'C\'est l\'incertitude-type qui fixe la dernière décimale.', t: 'Les chiffres au-delà de l\'incertitude-type n\'ont pas de sens.' } })] };
 
