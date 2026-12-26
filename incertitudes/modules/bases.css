@@ -67,7 +67,7 @@
 }
 
 /* simulateur : répéter une mesure */
-.bas-rep-b { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.bas-rep-b { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .bas-rep-b button { min-height: 46px; padding: 4px 2px; font-size: .92rem; white-space: nowrap; }
 .bas-rep-p { display: flex; flex-direction: column; gap: 6px; }
 .bas-rep-p button { min-height: 44px; padding: 6px 14px; border: none; border-radius: 14px; background: var(--paper); color: var(--ink); font: 700 .92rem/1.3 var(--font-sans); text-align: left; cursor: pointer; }

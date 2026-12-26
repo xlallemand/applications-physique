@@ -38,7 +38,7 @@
       bande: '<div data-a="defi"></div>', bas: '<p class="bas-rep-res" data-a="res"></p><p class="bas-rep-l" data-a="leg"></p>',
       onglets: [{ id: 'defis', nom: 'Défis', sections: ['m', 'p'] }, { id: 'libre', nom: 'Libre', sections: ['m', 'g', 'p'] }],
       sections: [
-        { id: 'm', html: `<div class="bas-rep-b"><button type="button" class="btn-primary" data-n="1">1 mesure</button><button type="button" class="btn-primary" data-n="10">+ 10</button><button type="button" class="btn-primary" data-n="100">+ 100</button><button type="button" class="btn-primary" data-n="1000">+ 1 000</button></div><div class="inc-ligne"><button type="button" class="btn-secondary" data-a="vider">↺ Effacer les mesures</button></div>` },
+        { id: 'm', html: `<div class="bas-rep-b"><button type="button" class="btn-primary" data-n="1">1 mesure</button><button type="button" class="btn-primary" data-n="10">+ 10</button><button type="button" class="btn-primary" data-n="100">+ 100</button></div><div class="inc-ligne"><button type="button" class="btn-secondary" data-a="vider">↺ Effacer les mesures</button></div>` },
         { id: 'g', html: `<span class="inc-lab">Grandeur mesurée</span><div class="bas-rep-p">${SITU.map(s => `<button type="button" data-g="${s.id}">${s.nom}</button>`).join('')}</div>` },
         { id: 'p', html: '<span class="inc-lab">Protocole</span><div class="bas-rep-p" data-a="prot"></div><label class="inc-cocher"><input type="checkbox" data-a="biais"><span data-a="nb"></span></label>' }],
       // en mode Libre, reglages() rend tous les protocoles disponibles (les défis 2 et 4 les bloquent)
