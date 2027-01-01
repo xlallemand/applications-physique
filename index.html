@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Physique-Chimie : le site a changé d'adresse</title>
+<script>
+// Renvoie chaque ancienne adresse vers la même page du nouveau site,
+// en gardant la fin (?… et #…, dont les liens de reprise #reprise=…)
+(function () {
+  'use strict';
+  var ANCIEN = '/applications-physique/', NOUVEAU = '/physique-chimie/';
+  var p = location.pathname, reste = p.indexOf(ANCIEN) === 0 ? p.slice(ANCIEN.length) : '';
+  // restés à la racine du nouveau site ; tout le reste est dans applications/
+  var racine = /^($|index\.html$|revisions\.html$|docs(\/|$)|Elea27(\/|$)|programme(\/|$)|applications(\/|$))/.test(reste);
+  location.replace(NOUVEAU + (racine ? '' : 'applications/') + reste + location.search + location.hash);
+})();
+</script>
+<style>body { font-family: system-ui, Arial, sans-serif; margin: 3rem 1.2rem; text-align: center; }</style>
+</head>
+<body>
+<h1>Le site a changé d'adresse</h1>
+<p><a href="/physique-chimie/">Ouvrir le nouveau site</a></p>
+</body>
+</html>

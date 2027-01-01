@@ -1,0 +1,100 @@
+/* ============================================================
+   Programme de révision (programme/index.html et envoi.html)
+   Couleurs : variables de assets/theme.css uniquement.
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.pr-page { max-width: 36rem; margin: 0 auto; padding: 20px 16px 56px; line-height: 1.5; }
+.pr-page p { margin: 0; }
+.pr-page h1 { font-size: 1.9rem; line-height: 1.1; font-weight: 800; letter-spacing: -.035em; margin: 2px 0 8px; }
+.pr-page h2 { font-size: 1.15rem; font-weight: 800; margin: 28px 0 10px; }
+.pr-jour { color: var(--accent-ink); font-weight: 700; }
+.pr-but { color: var(--ink-2); }
+.pr-retour { margin-bottom: 14px; }
+
+/* avancement de la séance */
+.pr-av { display: flex; align-items: center; gap: 12px; margin: 14px 0; font-size: .92rem; font-weight: 700; color: var(--ink-2); }
+.pr-av .progress-bar { flex: 1; background: var(--paper-2); }
+
+/* étapes */
+.pr-etapes { display: grid; gap: 8px; }
+.pr-etape {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 68px; padding: 12px 16px;
+  border: 0; border-radius: 20px; background: var(--paper); color: var(--ink); text-align: left; cursor: pointer;
+  font: inherit; transition: background .15s;
+}
+.pr-etape:hover { background: var(--paper-2); }
+.pr-etape.suivante { background: var(--cle-bg); box-shadow: inset 0 0 0 2px var(--accent); }
+.pr-num {
+  flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--sheet); color: var(--accent-ink); font-weight: 800;
+}
+.pr-etape.fait .pr-num { background: var(--success); color: #fff; }
+.pr-et { flex: 1; min-width: 0; }
+.pr-et b { display: block; line-height: 1.25; }
+.pr-et small { font-size: .87rem; color: var(--ink-2); }
+.pr-note { flex: none; font-weight: 800; white-space: nowrap; }
+.pr-go { width: 100%; margin-top: 14px; padding: 16px 24px; font-size: 1.08rem; }
+.pr-page .pr-info { border-radius: 18px; padding: 14px 18px; background: var(--cle-bg); margin: 14px 0 0; }
+
+/* compte rendu */
+.pr-cr { margin-top: 26px; border-radius: 22px; padding: 18px; background: var(--paper); }
+.pr-cr.pret { background: var(--success-bg); }
+.pr-cr h2 { margin: 0 0 4px; }
+.pr-cr label { display: block; font-weight: 700; font-size: .92rem; margin: 14px 0 6px; }
+.pr-cr textarea, .pr-champ {
+  width: 100%; border: 1.5px solid var(--line-strong); border-radius: 14px; padding: 10px 14px;
+  font: inherit; font-size: 1rem; color: var(--ink); background: var(--sheet); resize: vertical;
+}
+.pr-cr textarea:focus, .pr-champ:focus { outline: none; border-color: var(--accent); }
+.pr-wa {
+  display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; padding: 16px 20px;
+  border-radius: 999px; background: var(--success-text); color: #fff; font-weight: 800; font-size: 1.05rem; text-decoration: none; text-align: center;
+}
+.pr-cr summary { cursor: pointer; margin-top: 14px; font-weight: 700; font-size: .92rem; color: var(--ink-2); }
+.pr-cr pre {
+  white-space: pre-wrap; overflow-wrap: anywhere; font: .9rem/1.5 var(--font-sans); background: var(--sheet);
+  border-radius: 14px; padding: 12px 14px; margin: 10px 0;
+}
+.pr-petit { font-size: .88rem; color: var(--ink-2); }
+.pr-petit a { color: var(--accent-ink); }
+.pr-cr .pr-petit { margin-top: 10px; }
+
+/* toutes les séances */
+.pr-plan { display: grid; gap: 4px; }
+.pr-ligne {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 14px; border: 0; border-radius: 16px;
+  background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+button.pr-ligne:hover { background: var(--paper); }
+.pr-ligne.ici { background: var(--paper); }
+.pr-ligne.repos { cursor: default; color: var(--ink-2); }
+.pr-ligne-j { flex: none; width: 4.6em; font-weight: 800; font-size: .92rem; }
+.pr-ligne-t { flex: 1; min-width: 0; line-height: 1.3; }
+.pr-ligne-n { flex: none; font-weight: 700; font-size: .88rem; color: var(--ink-2); }
+.pr-ligne-n.fait { color: var(--success-text); }
+
+/* étape ouverte : bandeau, application, barre du bas */
+.pr-vue { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; background: var(--sheet); height: 100vh; height: 100dvh; }
+.pr-bandeau { flex: none; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 5px 8px; background: var(--ink); color: #fff; }
+.pr-bandeau button {
+  flex: none; min-height: 38px; border: 0; border-radius: 999px; padding: 0 14px; background: rgba(255,255,255,.16); color: #fff;
+  font: 700 .9rem/1 var(--font-sans); cursor: pointer;
+}
+.pr-bandeau span { flex: 1; min-width: 0; font-size: .86rem; font-weight: 700; line-height: 1.2; text-align: center; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.pr-cadre { flex: 1; min-height: 0; position: relative; }
+.pr-cadre iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--sheet); }
+.pr-absent { position: absolute; inset: 0; display: grid; place-content: center; gap: 14px; padding: 24px; background: var(--sheet); text-align: center; }
+.pr-absent p { margin: 0; max-width: 30ch; }
+.pr-bas { flex: none; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); background: var(--success-bg); border-top: 1px solid var(--line); }
+.pr-bas.neutre { background: var(--paper); }
+.pr-bas > * { max-width: 36rem; margin-left: auto; margin-right: auto; }
+.pr-bas p { margin-top: 0; margin-bottom: 10px; line-height: 1.35; }
+.pr-bas-b { display: flex; gap: 8px; }
+.pr-bas-b button { flex: 1; padding: 13px 14px; }
+.pr-bas-b .btn-secondary { flex: 0 1 auto; }
+.pr-aide { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; background: var(--sheet); }
+
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

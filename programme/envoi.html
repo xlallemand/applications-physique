@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr" data-matiere="physique">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Envoyer le programme</title>
+<link rel="stylesheet" href="../applications/assets/theme.css">
+<link rel="stylesheet" href="programme.css">
+</head>
+<body>
+<!-- Page de l'enseignant : prépare le message WhatsApp avec le lien du programme.
+     Le numéro reste dans ce navigateur et dans le lien envoyé (ancre #t=, jamais transmise au site). -->
+<main class="pr-page">
+  <h1>Envoyer le programme</h1>
+  <section class="pr-cr">
+    <label for="tel" style="margin-top:0">Ton numéro WhatsApp : il recevra les comptes rendus</label>
+    <input class="pr-champ" id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+    <p class="pr-petit" id="info"></p>
+    <label for="msg">Message</label>
+    <textarea id="msg" rows="11"></textarea>
+    <a class="pr-wa" id="wa" href="#">Envoyer sur WhatsApp</a>
+    <p class="pr-petit"><a id="essai" href="index.html">Ouvrir la page de l'élève</a></p>
+  </section>
+</main>
+<script>
+(function () {
+  'use strict';
+  const SITE = 'https://xlallemand.github.io/applications-physique/programme/', CLE = 'programme-envoi';
+  const $ = id => document.getElementById(id);
+  // 06 12 34 56 78, +33 6…, 0033 6… → 33612345678 ('' si le numéro est incomplet)
+  function numero(s) {
+    let n = s.replace(/[^\d+]/g, '').replace(/^\+/, '').replace(/^00/, '');
+    if (/^0\d{9}$/.test(n)) n = '33' + n.slice(1);
+    n = n.replace(/^330(?=\d{9}$)/, '33');
+    return /^[1-9]\d{9,14}$/.test(n) ? n : '';
+  }
+  const message = lien => `Salut !
+Voici ton programme de révision de physique-chimie : 30 min par jour jusqu'au dimanche 3 janvier (pas de séance le 1er).
+
+👉 ${lien}
+
+C'est le même lien tous les jours : il ouvre la séance du jour. À la fin, appuie sur « Envoyer sur WhatsApp » pour m'envoyer ton compte rendu, il s'écrit tout seul.
+
+Aujourd'hui : équilibrer une réaction. Bon courage !`;
+  let lien = '';
+  function majLien() {
+    const n = numero($('tel').value), nouveau = SITE + (n ? '#t=' + n : '');
+    // le message a pu être modifié à la main : seul le lien est remplacé
+    $('msg').value = lien && $('msg').value.includes(lien) ? $('msg').value.replace(lien, nouveau) : message(nouveau);
+    lien = nouveau;
+    $('info').textContent = n ? 'Les comptes rendus arriveront au +' + n + '.' : $('tel').value.trim() ? 'Numéro incomplet.' : 'Sans numéro, l\'élève devra choisir le destinataire à chaque envoi.';
+    $('essai').href = 'index.html' + (n ? '#t=' + n : '');
+    try { localStorage.setItem(CLE, $('tel').value); } catch (e) { /* stockage indisponible */ }
+    majWA();
+  }
+  const majWA = () => { $('wa').href = 'https://wa.me/?text=' + encodeURIComponent($('msg').value); };
+  try { $('tel').value = localStorage.getItem(CLE) || ''; } catch (e) { /* stockage indisponible */ }
+  $('tel').addEventListener('input', majLien);
+  $('msg').addEventListener('input', majWA);
+  majLien();
+})();
+</script>
+</body>
+</html>
